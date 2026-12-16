@@ -3,7 +3,7 @@ Working levels and grades; TBD means not yet decided, not an omission to fill by
 | Level | Grade | Class / parent | Active kit | Automatic passives (in addition to Relax) | Talent milestone / choices | Equipment |
 |---|---|---|---|---|---|---|
 |1|NG|Human Fighter|Power Strike / Mortal Blow / Power Shot, weapon gated|Weapon Mastery, Armor Mastery|5: Boost Attack Speed / Boost HP / Boost Evasion|1h sword, 1h blunt, 2h sword, polearm, dagger, bow; Wooden/Bronze; compatible shield|
-|10|D|Warrior / HF|Power Smash or Wild Sweep; Stun Attack; rest TBD|Sword Blunt, Polearm, Light/Heavy mastery; rest TBD|15 Boost HP / Fast HP Recovery / Accuracy|D weapon/armor choices TBD|
+|10|D|Warrior / HF|Q Power Smash/Wild Sweep; W Stun Attack; E War Cry; D Battle Roar|Sword Blunt, Polearm, Light/Heavy mastery; rest TBD|15 Boost HP / Fast HP Recovery / Accuracy|D weapon/armor choices TBD|
 |10|D|Knight / HF|Q Hate, W Shield Stun, E Guard Stance (collective aura), D empty|Heavy, Shield mastery; rest TBD|15 Shield Mastery / Focus Mind / Deflect Arrow|TBD|
 |10|D|Rogue / HF|Mortal Blow and Power Shot (separate weapon-gated slots); rest TBD|Dagger/Bow/Light mastery candidates; TBD|15 Boost Evasion / Critical Chance / Quick Step|TBD|
 |20|C|Gladiator / Warrior|Q contextual Triple Slash/Double Sonic Slash/Triple Sonic Slash; W Sonic Blaster; E War Cry; D Sonic Focus|Dual Weapon, Light/Heavy mastery, Final Frenzy|25 Sonic Move / Vicious Stance / Lionheart|Dual swords; light/heavy|
