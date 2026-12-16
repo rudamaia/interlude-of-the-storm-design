@@ -8,15 +8,15 @@ Working levels and grades; TBD means not yet decided, not an omission to fill by
 |10|D|Rogue / HF|Mortal Blow or Power Shot; rest TBD|Dagger/Bow/Light mastery candidates; TBD|15 TBD|TBD|
 |20|C|Gladiator / Warrior|Q contextual Triple Slash/Double Sonic Slash/Triple Sonic Slash; W Sonic Blaster; E War Cry; D Sonic Focus|Dual Weapon, Light/Heavy mastery, Final Frenzy|25 Sonic Move / Vicious Stance / Lionheart|Dual swords; light/heavy|
 |20|C|Warlord / Warrior|Whirlwind, Thunder Storm, Provoke, Battle Roar|Polearm, matching armor mastery, Final Frenzy|25 Thrill Fight / Focus Attack / Lionheart|Polearm; armor details TBD|
-|20|C|Paladin / Knight|Hate, Shield Stun, Holy Blessing/Sacrifice, Ultimate Defense|Heavy, Shield mastery; Final Fortress correction pending source check|25 Majesty / Holy Armor / Sanctuary|Exact weapon/set TBD|
-|20|C|Dark Avenger / Knight|Hate, Shield Stun, Drain Health, Summon Dark Panther|Heavy, Shield mastery, Final Fortress (verify)|25 Reflect Damage / Judgment / Lionheart|Exact weapon/set TBD|
+|20|C|Paladin / Knight|Hate, Shield Stun, Holy Blessing/Sacrifice, Ultimate Defense|Heavy, Shield mastery; Final Fortress|25 Majesty / Holy Armor / Sanctuary|Exact weapon/set TBD|
+|20|C|Dark Avenger / Knight|Hate, Shield Stun, Drain Health, Summon Dark Panther|Heavy, Shield mastery, Final Fortress|25 Reflect Damage / Judgment / Lionheart|Exact weapon/set TBD|
 |20|C|Treasure Hunter / Rogue|Deadly Blow, Backstab, Dash, Trick|Dagger, Light mastery, Boost Evasion, Boost Attack Speed, Critical Chance, Critical Power, Quick Step|25 Esprit / Focus Chance / Vicious Stance|Dagger; light/heavy|
-|20|C|Hawkeye / Rogue|Power Shot, Stun Shot, Double Shot, Rapid Fire (verify)|Bow, Light mastery, Boost Evasion, Critical Chance, Quick Step, Long Shot|25 Snipe / Vicious Stance / Hawk Eye|Bow; light/heavy|
-|30|B|Duelist / Gladiator|Inherited; D Focus/Rage; R Sonic Barrier|Inherited; new TBD|35 TBD|Dual swords; armor choices TBD|
-|30|B|Dreadnought / Warlord|TBD|TBD|35 TBD|TBD|
-|30|B|Phoenix Knight / Paladin|TBD|TBD|35 TBD|TBD|
-|30|B|Hell Knight / Dark Avenger|TBD|TBD|35 TBD|TBD|
-|30|B|Adventurer / Treasure Hunter|TBD|TBD|35 TBD|TBD|
-|30|B|Sagittarius / Hawkeye|TBD|TBD|35 TBD|TBD|
-|35|A|All third jobs|No change specified|TBD|Third-job talent choice TBD|A grade choices TBD|
+|20|C|Hawkeye / Rogue|Power Shot, Stunning Shot, Double Shot, Rapid Shot|Bow, Light mastery, Boost Evasion, Critical Chance, Quick Step, Long Shot|25 Snipe / Vicious Stance / Hawk Eye|Bow; light/heavy|
+|30|B|Duelist / Gladiator|Q contextual slashes; W Sonic Blaster; E Riposte Stance; D Rage/Focus; R Sonic Barrier|Inherited + Master of Combat (War Cry absorbed)|35 Skill Mastery / Wisdom / Health|Dual swords; light/heavy|
+|30|B|Dreadnought / Warlord|Q Whirlwind; W Shock Blast; E Provoke; D Battle Roar; R Earthquake|Inherited + Master of Combat|35 Skill Mastery / Wisdom / Health|Polearm; armor details TBD|
+|30|B|Phoenix Knight / Paladin|Q Hate; W Shield Stun/Shield Slam; E Holy Blessing/Touch of Life; D Vengeance; R Soul of the Phoenix|Inherited + Knighthood|35 Wisdom / Health / Shield Mastery (extra rank)|1h compatible weapon + shield; heavy|
+|30|B|Hell Knight / Dark Avenger|Q Hate; W Shield Stun/Shield Slam; E Touch of Death; D Summon Dark Panther; R Vengeance|Inherited + Knighthood|35 Wisdom / Health / Magic Resistance|1h compatible weapon + shield; heavy|
+|30|B|Adventurer / Treasure Hunter|Q Lethal Blow; W Backstab; E Dash; D Bluff; R Mirage|Inherited + Assassination|35 Skill Mastery / Wisdom / Acrobatic Move|Dagger; light/heavy|
+|30|B|Sagittarius / Hawkeye|Q Power Shot; W Stunning Shot/Hamstring Shot; E Lethal Shot; D Rapid Shot; R Symbol of the Sniper|Inherited + Archery|35 Skill Mastery / Wisdom / Esprit|Bow; light/heavy|
+|35|A|All third jobs|No new slot|Inherited|Choose one of the three class-specific talents above|A grade choices TBD|
 |40|S|All third jobs|No change specified|TBD|No talent confirmed|S grade choices TBD|
