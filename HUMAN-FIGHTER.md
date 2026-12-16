@@ -3,9 +3,16 @@ See PROGRESSION-TABLE.md for full matrix. All names below are game-design select
 ## Level 1
 Known attacks Power Strike (compatible sword/blunt), Mortal Blow (dagger), Power Shot (bow). Only equipped weapon's compatible skills available. Polearm AoE basic attack, no invented active. Weapon Mastery and Armor Mastery automatic (verify exact original names); Relax adapted to extra out-of-combat HP regen, inherited throughout tree. Six weapon families: one-handed sword, one-handed blunt, two-handed sword, polearm, dagger, bow. Shield compatible offhand. Wooden light set HP bonus vs Bronze heavy defense. One weapon and armor until next grade. Level 5 choose Boost Attack Speed, Boost HP or Boost Evasion.
 ## Level 10
-Warrior: Power Smash replaces Power Strike, Wild Sweep for polearm (same primary slot), Stun Attack blunt-only; sword/blunt and polearm masteries, light/heavy masteries. Other original skills such as War Cry, Battle Roar, Vicious Stance discussed but exact active kit and talents pending.
-Knight: Hate (PvE aggro; PvP forced basic attack and approach), Shield Stun; Guard Stance adapted ally protection suggested but not specified. Heavy and shield masteries. Exact kit, passives and talents pending.
-Rogue: Mortal Blow or Power Shot depending on weapon; mobility and dagger/bow/light masteries discussed. Exact kit, passives and talents pending. No simultaneous bow/dagger.
+Warrior: Power Smash replaces Power Strike, Wild Sweep for polearm (same primary slot), Stun Attack blunt-only; sword/blunt and polearm masteries, light/heavy masteries. Mortal Blow and Power Shot removed. Remaining slot decisions pending.
+Knight: Hate (PvE aggro; PvP forced basic attack and approach), Shield Stun; Guard Stance adapted ally protection suggested but not specified. Heavy and shield masteries. Remaining slot and passive details pending.
+Rogue: Mortal Blow and Power Shot occupy separate weapon-gated slots; mobility and dagger/bow/light masteries discussed. Remaining slot and passive details pending. No simultaneous bow/dagger.
+## Level 15 — owner approved
+Choose one per first job; permanent through all descendants. Extra ranks stack with earlier talents and later automatic passives; numeric tuning deferred.
+- Warrior: Boost HP (additional maximum HP rank); Fast HP Recovery (HP regeneration including combat); Accuracy (permanent physical attack accuracy, adapted toggle).
+- Knight: Shield Mastery (additional shield block rank); Focus Mind (MP regeneration); Deflect Arrow (permanent bow damage reduction, adapted buff).
+- Rogue: Boost Evasion (additional evasion rank); Critical Chance (additional basic attack critical chance); Quick Step (additional movement speed rank).
+These are newly approved replacements for unrecovered historical exact choices, not a claim of historical recovery. Prefer genuine passives; exceptions above explicitly approved. Retail provenance still requires verification.
+
 ## Level 20
 Gladiator: Q Triple Slash at 0–1 charges, Double Sonic Slash at 2, Triple Sonic Slash at 3+; W Sonic Blaster; E War Cry; D Sonic Focus manual charge. No AoE skills. Dual swords mandatory. Dual Weapon Mastery, matching light/heavy mastery, Final Frenzy, Relax. Level 25 Sonic Move (Focus triggers temporary speed), Vicious Stance (permanent basic crit damage), Lionheart (War Cry triggers temporary control resistance).
 Warlord: Whirlwind AoE, Thunder Storm AoE stun, Provoke PvE aggro/PvP polearm vulnerability, Battle Roar temporary max HP and heal. Polearm, matching armor mastery, Final Frenzy, Relax. Talents Thrill Fight attack speed, Focus Attack single-target basics instead of AoE, Lionheart control resistance (trigger pending). Exact armor choices/sets pending.

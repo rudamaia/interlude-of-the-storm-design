@@ -9,3 +9,6 @@ This addendum clarifies the level-10/15 status in HUMAN-FIGHTER.md, PROGRESSION-
 
 ## Level 15 evidence gap
 Owner states level 10–15 were already decided. The accessible original conversation establishes the directions above but does not contain a recoverable definitive list of three named talents per first job. Do not fabricate these or claim owner never decided them. Recover any additional conversation evidence if available; otherwise ask only about missing exact names/effects, not the entire first-job design. Treat the approved level-10 core as closed, with only unspecified mechanics/slots requiring clarification. This addendum is a recovery of prior decisions, not new design approval.
+
+## Superseding approval
+The historical evidence gap remains, but the owner subsequently approved all nine replacement level-15 choices. See HUMAN-FIGHTER.md and decision 22. Do not reopen them merely because this recovery record lacks the original choices.
