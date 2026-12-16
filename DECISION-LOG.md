@@ -27,3 +27,5 @@ Status: approved unless marked proposed/pending. This is a reconstructed rationa
 23. Owner approved Knight Guard Stance as an activated collective shield-required protection aura, redirecting a portion of damage from allies within radius to Knight. Blue radius circle follows Knight and matching blue outlines identify protected allies. Protection updates on entry/exit. E slot, D empty; replaced at level 20. Numerical parameters deferred.
 
 24. Owner approved Warrior level-10 full active kit: Q contextual Power Smash/Wild Sweep, W blunt-only Stun Attack, E War Cry (temporary P.Atk), D Battle Roar (temporary max HP and HP recovery). Gladiator retains War Cry, Warlord retains Battle Roar; remaining slots evolve as in level-20 specification.
+
+25. Owner approved Rogue level-10 kit: Q Mortal Blow dagger-only, W Power Shot bow-only, E Dash for both weapons, D empty. Automatic Dagger Mastery, Bow Mastery, Light Armor Mastery, Relax. Later automatic passives enter at second job as already specified.
