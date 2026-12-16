@@ -34,3 +34,5 @@ Status: approved unless marked proposed/pending. This is a reconstructed rationa
 
 27. Owner approved passive inheritance: Automatic passives of the same name evolve in rank without duplicate stacking; generic masteries are replaced by specialized masteries, and incompatible equipment masteries have no effect. Selected talent bonuses are independent permanent ranks. Relax persists throughout the tree.
 28. Owner approved Sanctuary: Hate applies outgoing damage reduction against allies, excluding the tank, with an additional post-taunt window; Phoenix Knight Vengeance also applies it. Duration and magnitude deferred.
+
+29. Owner revised Panther death behavior: On owner death, an existing Panther continues attacking its current target until that target dies or the owner respawns at base. If already idle, or once its target dies, it remains stationary and passive, acquiring no new targets or retaliating. In-place resurrection restores owner control of the surviving Panther; base respawn despawns it. Applies to Dark Avenger and Hell Knight. This is an approved MOBA design decision, not a verified claim of exact retail Interlude behavior.

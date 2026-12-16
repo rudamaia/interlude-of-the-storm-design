@@ -23,3 +23,5 @@ Working levels and grades; TBD means not yet decided, not an omission to fill by
 
 Passive inheritance: Automatic passives of the same name evolve in rank without duplicate stacking; generic masteries are replaced by specialized masteries, and incompatible equipment masteries have no effect. Selected talent bonuses are independent permanent ranks. Relax persists throughout the tree.
 Sanctuary: Hate (and Phoenix Knight Vengeance) applies ally-only outgoing damage reduction, persisting beyond taunt; numerical parameters deferred.
+
+Dark Avenger/Hell Knight Panther death behavior: On owner death, an existing Panther continues attacking its current target until that target dies or the owner respawns at base. If already idle, or once its target dies, it remains stationary and passive, acquiring no new targets or retaliating. In-place resurrection restores owner control of the surviving Panther; base respawn despawns it. Applies to Dark Avenger and Hell Knight.

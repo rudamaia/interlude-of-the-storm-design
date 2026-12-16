@@ -9,3 +9,5 @@ Do not invent numbers during current design discussion. Import/verify Interlude 
 - Adventurer: positional blow success, Bluff facing manipulation, target-lock interruption and Mirage per-attacker limit; Lethal Blow/Shot low-health payoff without random kills.
 - Sagittarius: range differences between basic attacks and skills; overlapping zone/archer composition, stun/slow shared cooldown, Snipe movement reset.
 - Verify all base-tree item and skill formulas against pinned retail-era evidence where possible, not merely community server tables. No numerical values established.
+
+Panther: preserve last target during owner death; validate invalid/unreachable target edge cases, resurrection and base respawn transitions. See decision 29.

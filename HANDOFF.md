@@ -4,3 +4,5 @@ Next: confirm remaining first-job passive details (all first-job active kits and
 Then Human Mystic and other races once owner sets priority. No implementation/numeric tuning authorized by this design pass. Use original, distinct game assets and presentation; reference names in this design record are comparative labels, not a directive to reproduce existing assets. Keep source provenance separate from MOBA adaptations. Owner prefers concrete proposals and one decision at a time unless explicitly delegating design scope.
 
 Passive inheritance rule and Sanctuary qualitative behavior now approved (decisions 27–28). Remaining audit must distinguish actual unresolved qualitative decisions from numerical tuning.
+
+Panther owner-death behavior approved (decision 29); no immediate despawn on owner death. Remaining AI edge cases and numeric tuning deferred.
