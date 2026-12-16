@@ -4,7 +4,7 @@ Do not invent numbers during current design discussion. Import/verify Interlude 
 ## Third-job validation backlog
 - Skill Mastery: eligible cooldown-reset / self-buff-extension proc rules, no R or hard-control extensions; ensure shared-slot resets cannot grant both actions.
 - Duelist: charge generation/spend cadence, invulnerability window, Riposte costs/penalties and reflection eligibility, War Cry absorption without inflated permanent bonus, inherited talent internal cooldowns.
-- Dreadnought: Shock Blast AoE control/defense shred vs Earthquake's local disruption; sustain vs tank roles; Warlord talent triggers still open.
+- Dreadnought: Shock Blast AoE control/defense shred vs Earthquake's local disruption; sustain vs tank roles; Warlord talent triggers approved: Battle Roar for Thrill Fight, Provoke for Lionheart; tune durations and bonuses, plus extra Polearm Mastery rank.
 - Tanks: shield block, taunt duration and targeting, HP-cost healing/curse eligibility and no lethal self-cost, Vengeance mobility restriction, prevention of overlapping mass taunts, resurrection delay/HP/expiry/counterplay, panther leash, targeting, summon/recall cadence, AI and combat stats.
 - Adventurer: positional blow success, Bluff facing manipulation, target-lock interruption and Mirage per-attacker limit; Lethal Blow/Shot low-health payoff without random kills.
 - Sagittarius: range differences between basic attacks and skills; overlapping zone/archer composition, stun/slow shared cooldown, Snipe movement reset.

@@ -7,7 +7,7 @@ Working levels and grades; TBD means not yet decided, not an omission to fill by
 |10|D|Knight / HF|Q Hate, W Shield Stun, E Guard Stance (collective aura), D empty|Heavy, Shield mastery; rest TBD|15 Shield Mastery / Focus Mind / Deflect Arrow|TBD|
 |10|D|Rogue / HF|Q Mortal Blow (dagger); W Power Shot (bow); E Dash; D empty|Dagger/Bow/Light Armor Mastery|15 Boost Evasion / Critical Chance / Quick Step|D weapon/armor catalog TBD|
 |20|C|Gladiator / Warrior|Q contextual Triple Slash/Double Sonic Slash/Triple Sonic Slash; W Sonic Blaster; E War Cry; D Sonic Focus|Dual Weapon, Light/Heavy mastery, Final Frenzy|25 Sonic Move / Vicious Stance / Lionheart|Dual swords; light/heavy|
-|20|C|Warlord / Warrior|Whirlwind, Thunder Storm, Provoke, Battle Roar|Polearm, matching armor mastery, Final Frenzy|25 Thrill Fight / Focus Attack / Lionheart|Polearm; armor details TBD|
+|20|C|Warlord / Warrior|Whirlwind, Thunder Storm, Provoke, Battle Roar|Polearm, matching armor mastery, Final Frenzy|25 Thrill Fight / Lionheart / Polearm Mastery|Polearm; armor details TBD|
 |20|C|Paladin / Knight|Hate, Shield Stun, Holy Blessing/Sacrifice, Ultimate Defense|Heavy, Shield mastery; Final Fortress|25 Majesty / Holy Armor / Sanctuary|Exact weapon/set TBD|
 |20|C|Dark Avenger / Knight|Hate, Shield Stun, Drain Health, Summon Dark Panther|Heavy, Shield mastery, Final Fortress|25 Reflect Damage / Judgment / Lionheart|Exact weapon/set TBD|
 |20|C|Treasure Hunter / Rogue|Deadly Blow, Backstab, Dash, Trick|Dagger, Light mastery, Boost Evasion, Boost Attack Speed, Critical Chance, Critical Power, Quick Step|25 Esprit / Focus Chance / Vicious Stance|Dagger; light/heavy|
