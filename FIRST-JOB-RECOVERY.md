@@ -12,3 +12,5 @@ Owner states level 10–15 were already decided. The accessible original convers
 
 ## Superseding approval
 The historical evidence gap remains, but the owner subsequently approved all nine replacement level-15 choices. See HUMAN-FIGHTER.md and decision 22. Do not reopen them merely because this recovery record lacks the original choices.
+
+Guard Stance exact qualitative effect subsequently approved as collective damage-redirection aura; see decision 23 and HUMAN-FIGHTER.md.
