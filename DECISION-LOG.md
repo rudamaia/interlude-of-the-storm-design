@@ -136,3 +136,7 @@ Status: approved unless marked proposed/pending. This is a reconstructed rationa
 78. Owner approved universal Return to Base (Recall): available to every class from level 1 via dedicated input outside Q/W/E/D/R; channel interrupted by movement, actions or incoming damage; successful channel teleports to allied base where HP and MP recover; no consumables or MP cost. Channel duration deferred to balance. Distinct from class-specific teleport skills.
 
 79. Owner approved global HP/MP recovery: natural regeneration in and out of combat, applicable passive modifiers retain their individual conditions; accelerated HP/MP recovery at base; full HP/MP on base respawn. No universal accelerated out-of-combat regeneration and no HP/MP potion consumables. Rates and combat-state timing deferred to balancing.
+
+80. Owner approved six primary attributes STR, DEX, CON, INT, WIT, MEN; preserve original racial/archetype base attributes and equipment/skill modifiers. No manually allocated attribute points, dyes or tattoos. Original Interlude formulas are the baseline, adapted only where MOBA needs justify it. Exact formulas and numerical tuning deferred.
+
+81. Owner approved natural derived-stat progression by level and class, distinct from fixed racial/archetype primary attributes. Preserve original Interlude growth relationships as baseline, adapting the original level progression to 40 MOBA levels during numerical balancing. Equipment, skills and talents modify effective stats separately. Exact formulas and curves deferred.
