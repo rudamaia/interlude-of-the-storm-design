@@ -148,3 +148,5 @@ Status: approved unless marked proposed/pending. This is a reconstructed rationa
 84. Owner approved action-specific variable Shot Charges consumption, rather than weapon-specific costs. Eligible basic attacks, offensive skills and healing skills have individually tunable costs; AoE consumes once per execution, not per target; actions without shot benefits consume none. Exact costs deferred to balancing.
 
 85. Owner confirmed Model A for Shot Charges: no regeneration during combat, natural regeneration exclusively out of combat, full restoration at base. Capacity, recharge rate and combat exit timing deferred to balancing.
+
+86. Owner approved three Shot Charges activation modes: OFF (no consumption), SKILLS ONLY (eligible skills only), ALL (eligible basic attacks and skills). One dedicated input cycles the modes outside Q/W/E/D/R. All modes use the shared pool and action-specific costs; insufficient-charge behavior and initial mode remain open.
