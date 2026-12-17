@@ -3,8 +3,8 @@ Working levels and grades; TBD means not yet decided, not an omission to fill by
 | Level | Grade | Class / parent | Active kit | Automatic passives (in addition to Relax) | Talent milestone / choices | Equipment |
 |---|---|---|---|---|---|---|
 |1|NG|Human Fighter|Power Strike / Mortal Blow / Power Shot, weapon gated|Weapon Mastery, Armor Mastery|5: Boost Attack Speed / Boost HP / Boost Evasion|1h sword, 1h blunt, 2h sword, polearm, dagger, bow; Wooden/Bronze; compatible shield|
-|10|D|Warrior / HF|Q Power Smash/Wild Sweep; W Stun Attack; E War Cry; D Battle Roar|Sword Blunt, Polearm, Light/Heavy mastery; rest TBD|15 Boost HP / Fast HP Recovery / Accuracy|D weapon/armor choices TBD|
-|10|D|Knight / HF|Q Hate, W Shield Stun, E Guard Stance (collective aura), D empty|Heavy, Shield mastery; rest TBD|15 Shield Mastery / Focus Mind / Deflect Arrow|TBD|
+|10|D|Warrior / HF|Q Power Smash/Wild Sweep; W Stun Attack; E War Cry; D Battle Roar|Sword/Blunt, Polearm, Light/Heavy mastery|15 Boost HP / Fast HP Recovery / Accuracy|D weapon/armor choices TBD|
+|10|D|Knight / HF|Q Hate, W Shield Stun, E Guard Stance (collective aura), D empty|Heavy, Shield mastery|15 Shield Mastery / Focus Mind / Deflect Arrow|TBD|
 |10|D|Rogue / HF|Q Mortal Blow (dagger); W Power Shot (bow); E Dash; D empty|Dagger/Bow/Light Armor Mastery|15 Boost Evasion / Critical Chance / Quick Step|D weapon/armor catalog TBD|
 |20|C|Gladiator / Warrior|Q contextual Triple Slash/Double Sonic Slash/Triple Sonic Slash; W Sonic Blaster; E War Cry; D Sonic Focus|Dual Weapon, Light/Heavy mastery, Final Frenzy|25 Sonic Move / Vicious Stance / Lionheart|Dual swords; light/heavy|
 |20|C|Warlord / Warrior|Whirlwind, Thunder Storm, Provoke, Battle Roar|Polearm, matching armor mastery, Final Frenzy|25 Thrill Fight / Lionheart / Polearm Mastery|Polearm; armor details TBD|
@@ -25,3 +25,5 @@ Passive inheritance: Automatic passives of the same name evolve in rank without 
 Sanctuary: Hate (and Phoenix Knight Vengeance) applies ally-only outgoing damage reduction, persisting beyond taunt; numerical parameters deferred.
 
 Dark Avenger/Hell Knight Panther death behavior: On owner death, an existing Panther continues attacking its current target until that target dies or the owner respawns at base. If already idle, or once its target dies, it remains stationary and passive, acquiring no new targets or retaliating. In-place resurrection restores owner control of the surviving Panther; base respawn despawns it. Applies to Dark Avenger and Hell Knight.
+
+Final Frenzy (Gladiator/Warlord and descendants) progressively increases P.Atk below an HP threshold; Final Fortress (Paladin/Dark Avenger and descendants) progressively increases P.Def below an HP threshold. Both are automatic, with bonuses decreasing as HP recovers; thresholds, curves and magnitudes deferred.

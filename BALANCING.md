@@ -11,3 +11,5 @@ Do not invent numbers during current design discussion. Import/verify Interlude 
 - Verify all base-tree item and skill formulas against pinned retail-era evidence where possible, not merely community server tables. No numerical values established.
 
 Panther: preserve last target during owner death; validate invalid/unreachable target edge cases, resurrection and base respawn transitions. See decision 29.
+
+Final Frenzy (Gladiator/Warlord and descendants) progressively increases P.Atk below an HP threshold; Final Fortress (Paladin/Dark Avenger and descendants) progressively increases P.Def below an HP threshold. Both are automatic, with bonuses decreasing as HP recovers; thresholds, curves and magnitudes deferred.

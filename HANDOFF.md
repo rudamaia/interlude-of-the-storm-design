@@ -6,3 +6,5 @@ Then Human Mystic and other races once owner sets priority. No implementation/nu
 Passive inheritance rule and Sanctuary qualitative behavior now approved (decisions 27–28). Remaining audit must distinguish actual unresolved qualitative decisions from numerical tuning.
 
 Panther owner-death behavior approved (decision 29); no immediate despawn on owner death. Remaining AI edge cases and numeric tuning deferred.
+
+Final Frenzy and Final Fortress progressive low-HP behavior approved (decision 30). First-job kits and talents, inheritance, Sanctuary and Panther death behavior are approved. Remaining work: final consistency audit, equipment catalogs, global mechanics, numerical tuning; Panther AI edge cases remain implementation backlog.
