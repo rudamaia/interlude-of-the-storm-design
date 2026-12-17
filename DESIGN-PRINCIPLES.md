@@ -81,3 +81,33 @@ Owner approved no global crowd-control diminishing returns. Preserve Interlude r
 Owner approved no friendly fire: offensive basic attacks, skills, AoE and hostile debuffs cannot affect allies; beneficial healing, buffs and resurrection respect allied affiliation and skill eligibility. Summons inherit owner affiliation. No PK, Karma, PvP Flag or forced allied attacks. Neutral monsters have separate eligibility rules. Existing approved HP costs and allied damage transfer mechanics remain intact.
 
 Owner approved target-based combat as global baseline, preserving original Interlude skill targeting, positional requirements and AoE geometry, subject to existing approved MOBA adaptations. Do not arbitrarily convert targeted skills into skillshots. Existing Target Lockout and forced targeting rules remain. Exact ranges, geometry and eligibility require original-source verification and balancing.
+
+Owner confirmed movement and input controls follow the existing implemented Heroes of the Storm model. Do not redesign or specify movement/automatic approach here; existing implementation is authoritative for controls. Decision 93 remains valid for skill targeting semantics. Implementation behavior was reported by owner, not independently audited.
+
+Owner approved removal of temporary buffs and debuffs on death, retaining equipment, talents, passives and ongoing cooldown timers. Explicit death-persistent effects such as Soul of Phoenix are exceptions. Resurrection does not restore removed buffs. Existing approved skill-specific death behavior remains intact.
+
+Owner approved level-up resource handling: preserve current HP and MP percentages when their maxima increase through natural level progression; no additional restoration of HP, MP or Shot Charges; no cooldown reset. Dead characters receive shared progression without resurrection. Existing skill-specific resource rules remain intact.
+
+Owner approved uninterrupted class evolution during combat at levels 10/20/30. Retained skills preserve cooldowns; direct upgrades inherit remaining cooldown time; genuinely new skills are immediately available. Passives and masteries update automatically; HP/MP percentages and existing buffs/debuffs persist. Existing explicit skill-specific transition rules remain intact.
+
+Owner approved talent selection at levels 5/15/25/35: immediate application, permanent choice for the match, manual selection may be deferred without blocking progression or class evolution, pending talents remain available at later milestones, no cooldown reset, preserve HP/MP percentages when maxima change. Talents are cumulative unlike replaceable equipment.
+
+Owner approved HotS-style Fog of War: shared allied vision, unseen areas concealed, terrain occlusion, and bush concealment as an environmental MOBA mechanic. Do not invent class invisibility or detection skills for the Interlude kits. Mirage, Trick and Bluff remain target disruption/Target Lockout, not invisibility. Exact visibility parameters and implementation details deferred.
+
+Owner approved HotS-style collision and body blocking: allied and enemy heroes and minions have physical collision; positioning enables tactical blocking. Movement skills and summons follow their specific rules, including existing anti-exploit summon constraints. Collider dimensions and pathfinding details deferred to implementation.
+
+Owner approved no universal mounts or mount-based travel acceleration. Preserve class movement speed advantages both in and out of combat, including rotations and objective access. Movement skills, talents and buffs retain their strategic value. Map scale and travel distances should account for natural class movement speeds. Numerical map and speed tuning deferred.
+
+Owner approved excluding Healing Fountains. Preserve natural class sustain, recovery passives, talents, equipment, support skills and strategic return to base. No universal lane-side healing fountains. Existing base recovery and shot recharge rules remain intact.
+
+Owner approved excluding Regeneration Globes. Minions do not drop universal HP/MP recovery globes. Preserve class-specific sustain, support skills and strategic return to base, consistent with decisions 101–102.
+
+Owner approved HotS-style Mercenary Camps using Lineage II monsters: neutral camps grant shared team XP on eligible kills, capture after defeating camp monsters, captured monsters push the corresponding lane, periodic camp respawn and distinct camp categories. Monster selection, locations, stats, capture and respawn timing deferred to map design and balancing.
+
+Owner approved Raid Bosses as high-difficulty strategic map objectives using Lineage II identity and HotS objective structure. Boss-specific abilities, resistances, shared team XP and map-specific strategic rewards, including lane pressure or temporary team benefits. Encourage cooperative tank/healer/DPS play; preserve existing approved boss immunities including Lethal restrictions. Boss selection, encounter design, rewards and numerical values deferred to map design and balancing.
+
+Owner approved HotS-style defensive structures and victory condition with Lineage II castle/fortification visual identity: Towers, Gates, Walls, Forts, Keeps and Core. Destroying enemy Core wins the match; eligible structure destruction grants shared team XP. Layout, lane count, structure-specific mechanics and numerical values deferred to map design and balancing.
+
+Owner approved 5v5 matches with unrestricted team composition: no mandatory roles, race or class quotas, or duplicate-class restrictions. Individual class progression may diverge during the match. Team synergies and weaknesses emerge naturally from chosen kits.
+
+Owner approved aCis primary-stat curves as MOBA mathematical baseline, not a claim of exact retail equivalence. Human Fighter STR/DEX/CON/INT/WIT/MEN = 40/30/43/21/11/25. B(x)=floor(100*a^(x-b)+0.5)/100; (a,b) respectively (1.036,34.845), (1.009,19.360), (1.030,27.632), (1.020,31.375), (1.050,20), (1.010,-0.060). Historical Prima 2004 comparison was reported in discussion; source provenance and exact constants should be independently rechecked before implementation. Reference: https://github.com/VytautasBoznis/l2.skilas.lt/blob/master/aCis_gameserver/java/net/sf/l2j/gameserver/skills/Formulas.java . Next: class HP/MP growth, distinguish original data from MOBA level mapping.
