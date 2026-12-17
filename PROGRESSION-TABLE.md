@@ -29,3 +29,5 @@ Dark Avenger/Hell Knight Panther death behavior: On owner death, an existing Pan
 Final Frenzy (Gladiator/Warlord and descendants) progressively increases P.Atk below an HP threshold; Final Fortress (Paladin/Dark Avenger and descendants) progressively increases P.Def below an HP threshold. Both are automatic, with bonuses decreasing as HP recovers; thresholds, curves and magnitudes deferred.
 
 Accuracy talent increases physical basic-attack accuracy with any compatible weapon; it does not modify skill-specific hit formulas. Persists through all Warrior descendants.
+
+Battle Roar (Warrior, Warlord, Dreadnought): activation temporarily increases maximum HP and heals; healing can reach the temporary cap. On expiry restore normal maximum HP and clamp current HP to that cap without additional damage or removal of healing below the cap. Repeated activations do not stack maximum HP bonuses. Thrill Fight retains its activation trigger.

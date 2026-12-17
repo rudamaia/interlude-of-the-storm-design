@@ -44,3 +44,5 @@ Status: approved unless marked proposed/pending. This is a reconstructed rationa
 32. Owner corrected premature closure in decision 31: active kits and talent choices remain approved, but inherited-passive review and minor qualitative mechanics remain open. Complete those, equipment catalogs and global mechanics before starting Human Mystic. Numerical balance remains separate.
 
 33. Owner approved: Accuracy talent increases physical basic-attack accuracy with any compatible weapon; it does not modify skill-specific hit formulas. Persists through all Warrior descendants.
+
+34. Owner approved: Battle Roar (Warrior, Warlord, Dreadnought): activation temporarily increases maximum HP and heals; healing can reach the temporary cap. On expiry restore normal maximum HP and clamp current HP to that cap without additional damage or removal of healing below the cap. Repeated activations do not stack maximum HP bonuses. Thrill Fight retains its activation trigger.
