@@ -1,0 +1,78 @@
+grade	family	id	name
+NG	Sword	68	Falchion
+NG	Blunt	155	Buzdygan
+NG	Greatsword	5284	Zweihander
+NG	Polearm	16	Long Spear
+NG	Dagger	217	Shining Knife
+NG	Bow	273	Composition Bow
+NG	Shield	625	Bone Shield
+NG	Light	23	Wooden Breastplate
+NG	Heavy	26	Bronze Breastplate
+D	Sword	2499	Elven Long Sword
+D	Blunt	159	Bonebreaker
+D	Greatsword	70	Claymore
+D	Polearm	297	Glaive
+D	Dagger	225	Mithril Dagger
+D	Bow	280	Light Crossbow
+D	Shield	2493	Brigandine Shield
+D	Light	395	Manticore Skin Shirt
+D	Heavy	352	Brigandine Tunic
+C	Sword	135	Samurai Longsword
+C	Blunt	2503	Yaksa Mace
+C	Greatsword	5286	Berserker Blade
+C	Polearm	299	Orcish Poleaxe
+C	Dagger	228	Crystal Dagger
+C	Bow	286	Eminence Bow
+C	Dual	2582	Katana*Katana
+C	Shield	107	Composite Shield
+C	Shield	2497	Full Plate Shield
+C	Light	398	Plated Leather
+C	Light	401	Drake Leather Armor
+C	Light	400	Theca Leather Armor
+C	Heavy	60	Composite Armor
+C	Heavy	356	Full Plate Armor
+B	Sword	79	Sword of Damascus
+B	Blunt	171	Deadman's Glory
+B	Greatsword	7883	Guardian Sword
+B	Polearm	97	Lance
+B	Dagger	234	Demon Dagger
+B	Bow	287	Bow of Peril
+B	Dual	2626	Samurai Long Sword*Samurai Long Sword
+B	Shield	110	Doom Shield
+B	Shield	633	Zubei's Shield
+B	Shield	673	Avadon Shield
+B	Light	2391	Blue Wolf Leather Armor
+B	Light	2392	Leather Armor of Doom
+B	Light	2384	Zubei's Leather Shirt
+B	Light	2390	Avadon Leather Armor
+B	Heavy	358	Blue Wolf Breastplate
+B	Heavy	2381	Doom Plate Armor
+B	Heavy	357	Zubei's Breastplate
+B	Heavy	2376	Avadon Breastplate
+A	Sword	2500	Dark Legion's Edge
+A	Blunt	8680	Barakiel's Axe
+A	Greatsword	8679	Sword of Ipos
+A	Polearm	8683	Tiphon's Spear
+A	Dagger	8682	Naga Storm
+A	Bow	8684	Shyeed's Bow
+A	Dual	5706	Damascus*Damascus
+A	Shield	641	Dark Crystal Shield
+A	Shield	2498	Shield of Nightmare
+A	Light	2385	Dark Crystal Leather Armor
+A	Light	2393	Tallum Leather Armor
+A	Light	2394	Nightmarish Leather Armor
+A	Light	2395	Majestic Leather Armor
+A	Heavy	365	Dark Crystal Breastplate
+A	Heavy	2382	Tallum Plate Armor
+A	Heavy	374	Armor of Nightmare
+A	Heavy	2383	Majestic Plate Armor
+S	Sword	6364	Forgotten Blade
+S	Blunt	6365	Basalt Battlehammer
+S	Greatsword	6372	Heaven's Divider
+S	Polearm	6370	Saint Spear
+S	Dagger	6367	Angel Slayer
+S	Bow	7575	Draconic Bow
+S	Dual	6580	Tallum Blade*Dark Legion's Edge
+S	Shield	6377	Imperial Crusader Shield
+S	Light	6379	Draconic Leather Armor
+S	Heavy	6373	Imperial Crusader Breastplate

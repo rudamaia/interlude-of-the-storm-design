@@ -1,0 +1,43 @@
+# Interlude of Storms · Dark Fighter
+
+This is the Dark Elf martial tree. The owner delegated the whole tree on 17 December 2026. Each choice below belongs to the game design. The linked Interlude tables establish skill availability and original roles. Match levels, slot assignments and adaptations belong to Interlude of Storms.
+
+## Pick a route
+
+| Level 10 | Level 20 | Level 30 | What distinguishes the route |
+|---|---|---|---|
+| Palus Knight | Shillien Knight | Shillien Templar | Draw pressure, drain life and direct the fight with cubics and a shield. |
+| Palus Knight | Bladedancer | Spectral Dancer | Fight with dual swords, choose a party dance and time area control. |
+| Assassin | Abyss Walker | Ghost Hunter | Expose an enemy's back and punish melee retaliation. |
+| Assassin | Phantom Ranger | Ghost Sentinel | Trade attack speed for power and use missing HP to threaten a countershot. |
+
+Use the [Palus Knight kits](DarkFighter/PALUS-KNIGHT.md) or [Assassin kits](DarkFighter/ASSASSIN.md) for slot changes, inherited passives, talent effects and counterplay. The [equipment matrix](DarkFighter/GEAR.md) maps all six grades to client IDs. The [progression table](PROGRESSION-TABLE.md#dark-fighter) summarizes each kit.
+
+## Level 1 · Dark Fighter (31)
+
+A weapon changes the opening attack. It never chooses the first job for you. A one-handed sword, blunt or greatsword gives **Q Power Strike (3)**. A dagger gives **Q Mortal Blow (16)**. A bow gives **Q Power Shot (56)**. A polearm relies on its multi-target basic and leaves Q empty. A shield is optional only with a one-handed sword or blunt.
+
+Every setup has **W Drain Health (70)**, a targeted dark spell that restores HP to its caster from damage dealt. Resolve resistance first. No HP returns on a failed hit, against an immune target or from overkill damage. Cap the heal at missing HP. The shot toggle uses the magical channel once for the cast. The returned HP consumes no second charge. E, D and R start empty.
+
+**Weapon Mastery (141)** and **Armor Mastery (142)** are automatic and give way to specialized masteries at transfer. Natural recovery applies to everyone. Relax is specific to the Human scaffold. Dark Fighter draws its early sustain from Drain Health. The three familiar weapon attacks and the extra spell are compressed from the [Dark Fighter Interlude tree](https://l2interlude.com/en/class/dark-fighter/) into the first match stage. No Assassin or Palus Knight action arrives before its transfer.
+
+## Level 5 · One permanent talent
+
+| Reference | Effect in a match | Decision |
+|---|---|---|
+| Attack Aura (77) | Increase the user's P.Atk. | A permanent personal rank. It cannot be cast on allies. |
+| Defense Aura (91) | Increase the user's P.Def. | The defensive counterpart. It grants neither magical resistance nor shield block. |
+| Shadow Sense (294) | Increase physical basic-attack accuracy on the first attack initiated from concealed brush. | The original condition is night. A match has no guaranteed night cycle, so use existing brush visibility. Snapshot concealment against the target before the attack reveals the attacker. No bonus for merely standing in visible grass, for blows or for spells. |
+
+Both auras are passive adaptations of real self-buffs. Standard effect-group rules govern overlapping buffs. Shadow Sense does not grant stealth, sight or bonus damage. Attack release and hit resolution still follow global rules. These choices remain useful in any branch, including a future shift from sword to bow.
+
+## Progression contract
+
+- At team levels 10, 20 and 30, select a direct child of the active class. Even after an XP jump, resolve ancestry in order. A class choice and any mandatory gear replacement take effect together. Until then, the previous kit remains usable. Never grant a later class ability on the strength of a build template alone.
+- At 5, 15, 25 and 35, choose one of three talents belonging to the class at that stage. An unspent choice survives later transfers and stays attached to its original choices. A selected extra rank is independent of an automatic rank. Equipment-specific bonuses apply only with matching gear. The job records list the effective automatic passives after replacement.
+- Only the third job gets R. Holds use the named key and are resolved once per press. A hold never fires its tap first. Keep target eligibility, immunity groups, taunt replacement, target lockout, the shared shot pool and CP-free lethal rules from [the global decisions](DECISION-LOG.md). Team level governs unlocks, while each player chooses their own class, gear and talents.
+- A grade unlock never strips existing equipment. Level 35 brings A grade and the last talent. Level 40 brings S grade without another talent or skill slot. No shop, helmet, CP resource or invented class skill is required.
+
+## Data and verification
+
+[Class records](DarkFighter/classes.json) use the local Mobius CT0 identifiers. [Equipment rows](DarkFighter/gear.tsv) reference the Interlude client. [Short skill descriptions](DarkFighter/skills.tsv) describe the match version. The Unity checkout builds the catalog and summary with `python3 tools/build_dark_fighter.py` and checks them with `--check`. Class membership and animation availability are separate checks. An animation record does not imply a unique effect prefab or a working combat implementation.

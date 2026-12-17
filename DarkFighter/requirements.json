@@ -1,0 +1,19 @@
+{
+  "113":{"weapons":["Bow"]},
+  "141":{"weapons":["Sword","Blunt","Greatsword","Dagger","Bow","Polearm"]},
+  "142":{"armor":["Heavy","Light"]},
+  "144":{"weapons":["Dual"]},
+  "153":{"shield":true},
+  "208":{"weapons":["Bow"]},
+  "209":{"weapons":["Dagger"]},
+  "217":{"weapons":["Sword","Blunt"]},
+  "232":{"armor":["Heavy"]},
+  "233":{"armor":["Light"]},
+  "274":{"weapons":["Dual"]},
+  "310":{"weapons":["Dual"]},
+  "316":{"shield":true},
+  "352":{"shield":true},
+  "429":{"armor":["Heavy"],"shield":true},
+  "431":{"weapons":["Bow"]},
+  "432":{"weapons":["Dagger"]}
+}

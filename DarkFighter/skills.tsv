@@ -1,0 +1,70 @@
+id	description	target
+3	Deliver a powerful melee strike with a sword, greatsword or blunt weapon.	Enemy
+11	Use a dagger to break an enemy's target lock and briefly prevent them from targeting you.	Enemy
+16	Attempt a dagger blow. Your angle of attack affects whether it lands.	Enemy
+18	Taunt nearby enemies. Draw monster threat and force enemy heroes to approach and use basic attacks.	Area
+19	Fire a quick pair of arrows at the same enemy in a single attack.	Enemy
+22	Summon a cubic that periodically drains health from your target and heals you.	Self
+28	Taunt an enemy. Draw monster threat or force an enemy hero to approach and use basic attacks.	Enemy
+30	Strike with a dagger from behind. A landed blow can trigger Half Lethal.	Enemy
+33	Summon a cubic that can lower your target's physical attack, physical defense and attack speed.	Self
+56	Fire a powerful shot at an enemy with a bow.	Enemy
+70	Deal dark magic damage and heal yourself based on the health the target actually loses.	Enemy
+77	Permanently increase your physical attack.	Passive
+91	Permanently increase your physical defense.	Passive
+101	Shoot an enemy with an arrow that can stun.	Enemy
+105	Deal water magic damage and attempt to slow an enemy's movement.	Enemy
+110	Root yourself to gain physical defense, magic defense and resistance to buff removal. You can still act.	Self
+113	Increase the range of your basic attacks with a bow.	Passive
+115	Attempt to reduce an enemy's physical attack.	Enemy
+122	Attempt to reduce an enemy's physical defense against all attackers.	Enemy
+141	Increase your physical attack.	Passive
+142	Increase your physical defense.	Passive
+143	Allows both types of cubic to be active at the same time.	Passive
+144	Increase physical attack while wielding dual swords.	Passive
+147	Increase your magic defense.	Passive
+153	Increase shield defense while carrying a shield.	Passive
+169	Increase your movement speed.	Passive
+171	Regenerate more HP and MP while moving under your own power at a run, even in combat.	Passive
+191	Regenerate MP faster.	Passive
+193	Increase damage from ordinary physical critical hits.	Passive
+198	Increase your evasion.	Passive
+208	Increase physical attack while wielding a bow.	Passive
+209	Increase physical attack while wielding a dagger.	Passive
+217	Increase physical attack while wielding a sword or blunt weapon.	Passive
+223	Strike with a sword or dual swords and attempt to make the enemy bleed.	Enemy
+225	Gain evasion while moving under your own power at a run, even in combat.	Passive
+232	Increase physical defense while wearing heavy armor.	Passive
+233	Increase physical defense and evasion while wearing light armor.	Passive
+263	Attempt a powerful dagger blow. A landed blow can trigger Half Lethal.	Enemy
+274	Dance of Fury also increases physical basic attack critical damage for its recipients.	Passive
+275	Increase physical attack speed for yourself and nearby allies.	Party
+276	You and nearby allies cast faster and are less likely to have spells interrupted by damage.	Party
+279	Strike an enemy with lightning and attempt to paralyze them, preventing movement and actions.	Enemy
+289	Drain an enemy's health with a short-range magic attack. Heal from the health they actually lose.	Enemy
+291	Gain physical defense at low HP. The bonus fades as you recover.	Passive
+294	Gain accuracy on the first physical basic attack you start while concealed in brush.	Passive
+310	Dance of Fury also lets its recipients heal from damage dealt by their landed melee basic attacks.	Passive
+314	Fire an arrow that hits harder as your own HP falls.	Enemy
+316	Your shield can block eligible attacks from any direction.	Passive
+321	Attempt a dagger blow that can turn the enemy away and trigger Half Lethal. Gain a burst of movement speed.	Enemy
+328	Increase resistance to roots, sleep and mental effects.	Passive
+329	Increase resistance to poison and bleeding.	Passive
+330	Eligible casts can reset their cooldown or double a self-buff's duration. Strength affects the chance.	Passive
+343	Fire a powerful arrow. A landed shot can trigger Half or Full Lethal.	Enemy
+344	Attempt a powerful dagger blow. A landed blow can trigger Half or Full Lethal.	Enemy
+352	Bash with your shield to interrupt an enemy's physical attack and briefly prevent them from targeting you.	Enemy
+354	Shoot an enemy with an arrow that can slow their movement.	Enemy
+358	Use a dagger to try to turn and stun an enemy, break their target lock and stop them from retargeting you.	Enemy
+365	Increase magic critical chance for yourself and nearby allies.	Party
+367	Petrify nearby enemies, preventing movement, actions, healing, damage and new combat effects.	Area
+368	Root yourself, taunt nearby enemies and gain physical and magic defense and buff-removal resistance.	Area
+369	Fire an arrow and gain temporary evasion as it launches.	Enemy
+402	Attempt to root a target and draw monster threat. Other holds cannot replace or extend Arrest.	Enemy
+408	Slash nearby enemies with dual swords and attempt to lower their physical and magic attack.	Area
+414	Gain bow accuracy, physical attack and critical damage while slowing your bow attack speed.	Self
+428	Reduce the MP cost of songs and dances.	Passive
+429	Gain physical defense in heavy armor and shield defense while carrying a shield.	Passive
+431	Increase bow physical attack and basic attack range.	Passive
+432	Increase dagger physical attack and improve your chance to land blows.	Passive
+447	Gain a chance to reflect damage you take from melee physical skills for a short time.	Self

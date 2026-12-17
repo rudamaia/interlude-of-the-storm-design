@@ -111,3 +111,29 @@ Owner approved hybrid progression templates: each grade independently supports a
 Owner approved editing future, unapplied template choices during a match, including switching between automatic and manual selection. Applied equipment choices remain locked until the next grade. Equipment progression conceptual design is complete.
 
 Owner approved Heroes of the Storm-style team-wide shared XP: one XP pool and level per team, independent opposing team progression. Each eligible XP event is credited once, not multiplied by nearby allies. All team members unlock class, talent and equipment milestones simultaneously, with individual choices and existing nonblocking equipment rules preserved. XP collection eligibility, minion soak mechanics, sources, catch-up and numerical XP curve remain open; HotS-style shared XP does not automatically approve every HotS collection rule.
+
+<!-- DARK-FIGHTER:BEGIN -->
+
+## Dark Fighter
+
+The equipment column shows legal configurations for each transfer. See the [equipment catalog](DarkFighter/GEAR.md) for the named gear and its Interlude IDs.
+
+| Level | Grade | Class / parent | Active kit | Automatic passives | Talent milestone / choices | Equipment |
+|---|---|---|---|---|---|---|
+|1|NG|Dark Fighter|Q Power Strike (Sword/Blunt/Greatsword) · Q Mortal Blow (Dagger) · Q Power Shot (Bow) · W Drain Health|Weapon Mastery, Armor Mastery|5 — Attack Aura / Defense Aura / Shadow Sense|Sword/Blunt/Greatsword/Polearm/Dagger/Bow, Light/Heavy, optional shield with sword/blunt|
+|10|D|Palus Knight / Dark Fighter|Q Aggression · W Drain Health · E Sting (Sword) · Hold E Freezing Strike · D Ultimate Defense|Magic Resistance, Shield Mastery, Focus Mind, Sword Blunt Mastery, Heavy Armor Mastery|15 — Magic Resistance / Focus Mind / Heavy Armor Mastery|Sword/Blunt, Heavy, required shield|
+|10|D|Assassin / Dark Fighter|Q Mortal Blow (Dagger) · W Power Shot (Bow) · E Freezing Strike (Dagger/Bow) · D Power Break (Dagger/Bow)|Bow Mastery, Dagger Mastery, Light Armor Mastery|15 — Quick Step / Boost Evasion / Esprit|Dagger/Bow, Light/Heavy|
+|20|C|Shillien Knight / Palus Knight|Q Aggression · Hold Q Aura of Hate · W Life Leech · E Sting (Sword) · Hold E Freezing Strike · D Summon Vampiric Cubic · Hold D Summon Phantom Cubic|Cubic Mastery, Magic Resistance, Shield Mastery, Focus Mind, Sword Blunt Mastery, Heavy Armor Mastery, Final Fortress, Aegis|25 — Shield Mastery / Sword Blunt Mastery / Final Fortress|Sword/Blunt, Heavy, required shield|
+|20|C|Bladedancer / Palus Knight|Q Arrest · W Hex · E Sting (Dual) · Hold E Demonic Blade Dance (Dual) · D Dance of Fury (Dual) · Hold D Dance of Concentration (Dual)|Dual Weapon Mastery, Magic Resistance, Focus Mind, Heavy Armor Mastery|25 — Dual Weapon Mastery / Dance of Fire / Dance of the Vampire|Dual, Heavy/Light|
+|20|C|Abyss Walker / Assassin|Q Deadly Blow (Dagger) · W Backstab (Dagger) · E Blinding Blow (Dagger) · D Hex (Dagger) · Hold D Trick (Dagger)|Dagger Mastery, Light Armor Mastery, Quick Step, Boost Evasion, Critical Power|25 — Dagger Mastery / Critical Power / Light Armor Mastery|Dagger, Light/Heavy|
+|20|C|Phantom Ranger / Assassin|Q Stunning Shot (Bow) · W Double Shot (Bow) · Hold W Fatal Counter (Bow) · E Freezing Strike (Bow) · D Hex (Bow) · Hold D Dead Eye (Bow)|Bow Mastery, Light Armor Mastery, Quick Step, Boost Evasion, Long Shot|25 — Bow Mastery / Long Shot / Light Armor Mastery|Bow, Light/Heavy|
+|30|B|Shillien Templar / Shillien Knight|Q Aggression · Hold Q Vengeance · W Life Leech · E Sting (Sword) · Hold E Shield Bash · D Summon Vampiric Cubic · Hold D Summon Phantom Cubic · R Lightning Strike|Cubic Mastery, Magic Resistance, Shield Mastery, Focus Mind, Sword Blunt Mastery, Heavy Armor Mastery, Final Fortress, Aegis, Knighthood|35 — Wisdom / Health / Knighthood|Sword/Blunt, Heavy, required shield|
+|30|B|Spectral Dancer / Bladedancer|Q Arrest · W Hex · E Sting (Dual) · Hold E Demonic Blade Dance (Dual) · D Dance of Fury (Dual) · Hold D Siren's Dance (Dual) · R Dance of Medusa (Dual)|Dual Weapon Mastery, Magic Resistance, Focus Mind, Heavy Armor Mastery, Inner Rhythm|35 — Wisdom / Health / Inner Rhythm|Dual, Heavy/Light|
+|30|B|Ghost Hunter / Abyss Walker|Q Lethal Blow (Dagger) · W Backstab (Dagger) · E Blinding Blow (Dagger) · D Hex (Dagger) · Hold D Bluff (Dagger) · R Counterattack (Dagger)|Dagger Mastery, Light Armor Mastery, Quick Step, Boost Evasion, Critical Power, Assassination|35 — Skill Mastery / Wisdom / Acrobatic Move|Dagger, Light/Heavy|
+|30|B|Ghost Sentinel / Phantom Ranger|Q Stunning Shot (Bow) · W Lethal Shot (Bow) · Hold W Fatal Counter (Bow) · E Hamstring Shot (Bow) · D Hex (Bow) · Hold D Dead Eye (Bow) · R Evade Shot (Bow)|Bow Mastery, Light Armor Mastery, Quick Step, Boost Evasion, Long Shot, Archery|35 — Skill Mastery / Wisdom / Acrobatic Move|Bow, Light/Heavy|
+|35|A|All Dark Fighter third jobs|Existing kit|Inherited|Choose one of the three level-35 talents above|A-grade choices for the equipped class|
+|40|S|All Dark Fighter third jobs|Existing kit|Inherited|Previous choices persist|S-grade choices for the equipped class|
+
+See the [Dark Fighter rules](DARK-FIGHTER.md) for stance, targeting and talent effects. The [item matrix](DarkFighter/GEAR.md) lists each grade and shield option.
+
+<!-- DARK-FIGHTER:END -->

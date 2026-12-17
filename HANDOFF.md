@@ -1,4 +1,10 @@
 # Resume here
+
+## 17 December 2026 · Interlude of Storms
+
+The owner delegated all decisions for the [Dark Fighter tree](DARK-FIGHTER.md). Read decisions 94–97, the [two branches](DarkFighter/) and the generated matrix before continuing. The four routes, their skills, inherited passives, talent options and six grades are defined. Tune numbers separately. The Unity workshop is a progression and presentation test. Combat integration and live match balance must be verified independently. The Human Fighter notes below retain the chronology of their earlier decisions. Later entries in the decision log govern where they conflict.
+
+## Human Fighter history
 As of 2026-12-16 the Human Fighter active kits and talent selections are approved; final inherited-passive and mechanical review remains open: 16 classes, 48 talent options across levels 5/15/25/35, active kits and passive inheritance. Duelist and Dreadnought directly approved; Phoenix Knight, Hell Knight, Adventurer and Sagittarius finalized under explicit delegation. Later owner approvals supersede earlier recovery gaps and Focus Attack talent. Do not reopen approved choices unless requested.
 
 Read HUMAN-FIGHTER.md, PROGRESSION-TABLE.md, DECISION-LOG.md, DESIGN-PRINCIPLES.md, BALANCING.md and THIRD-JOB-REFERENCES.md. FIRST-JOB-RECOVERY.md is historical evidence, not an active backlog.
