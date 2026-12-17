@@ -121,3 +121,5 @@ Owner directs buff/debuff mechanics to follow original retail Interlude, not gen
 Owner approved recalibrating buff durations for 30–45 minute MOBA matches while preserving original Interlude relative duration relationships and effect identities. Exact durations deferred to numerical balancing; original compatibility and replacement rules remain unchanged.
 
 Owner approved no artificial simultaneous buff slot cap. Compatible buffs coexist without slot overflow or eviction; original Interlude incompatibility, replacement and dispel rules remain. Divine Inspiration is unnecessary as a slot expansion mechanic. This explicitly supersedes original slot-cap/overflow preservation in decision 88.
+
+Owner approved no global crowd-control diminishing returns. Preserve Interlude resistance categories, effect-specific success probabilities and existing approved control mechanics. Evaluate sustained stun-lock risk through duration, cooldown and success probability balancing; exact formulas and values deferred.
