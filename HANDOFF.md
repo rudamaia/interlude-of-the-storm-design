@@ -4,6 +4,8 @@
 
 Read decisions 98–115 alongside the earlier Human and Dark Fighter specifications. Both trees have generated class kits, equipment, passive gates and talents. All C/B/A weapons and shields are confirmed. Edit the shared fighter catalog here and follow [the two generator checks](AGENTS.md). The Unity menu is **Interlude of the Storm → Fighter Workshop**.
 
+Use **Catalog** to preview all 77 approved items on either model. It leaves class eligibility and the selected build intact. For example, the Warrior can retain a D-grade Claymore while awaiting transfer. Neither successor supports greatswords, so C through S greatswords are available for visual inspection only in these two trees.
+
 The workshop compares builds and previews actions by button or keyboard. Tap and hold share a key. Holy Blessing allows self or ally, Sacrifice and Touch of Life require another ally, and party dances originate from the caster. The item compiler validates 103 base and shield modifiers across the 27 sets. The shared runtime handles legal progression, cast commitments, resource and cooldown state, team XP and effect eligibility. The roster clock advances recovery and respawn, reports completed Recalls and freezes on Core victory. Skill Mastery supports mutually exclusive shared cooldown resets and eligible self-buff duration increases. The map must still bind Recall input, report movement and apply the return position. Global balance, per-skill impact execution, authoritative match integration and map systems remain separate work. The original duel still has its own combat simulation. Keep original item numbers and skill costs distinct from future match tuning.
 
 
