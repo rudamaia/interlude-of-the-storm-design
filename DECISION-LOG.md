@@ -56,3 +56,5 @@ Status: approved unless marked proposed/pending. This is a reconstructed rationa
 38. Owner approved: Shield Block: preserve Interlude baseline of automatic probabilistic directional frontal blocking, normal shield defense contribution and Perfect Block (near-zero damage). Shield Mastery and shield attributes follow original mechanics. Verify exact angle, probabilities, skill exceptions and modifiers against retail-era evidence; numerical tuning deferred.
 
 39. Owner approved: Guard Stance: calculate damage against the protected ally normally, then redirect the approved fraction of post-mitigation damage to Knight without a second P.Def, M.Def, evasion or Shield Block calculation. Direct attacks retain normal defenses. Redirect fraction deferred.
+
+40. Owner approved: Guard Stance overlap: multiple Knights may protect the same area; only the most effective eligible Guard Stance applies per incoming attack. Knights may protect other Knights. Redirected damage cannot be redirected again.
