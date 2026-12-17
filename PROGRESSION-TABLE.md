@@ -19,7 +19,7 @@ Working levels and grades; TBD means not yet decided, not an omission to fill by
 |30|B|Adventurer / Treasure Hunter|Q Lethal Blow; W Backstab; E Dash; D Bluff; R Mirage|Inherited + Assassination|35 Skill Mastery / Wisdom / Acrobatic Move|Dagger; light/heavy|
 |30|B|Sagittarius / Hawkeye|Q Power Shot; W Stunning Shot/Hamstring Shot; E Lethal Shot; D Rapid Shot; R Symbol of the Sniper|Inherited + Archery|35 Skill Mastery / Wisdom / Esprit|Bow; light/heavy|
 |35|A|All third jobs|No new slot|Inherited|Choose one of the three class-specific talents above|A grade choices TBD|
-|40|S|All third jobs|No change specified|TBD|No talent confirmed|S grade choices TBD|
+|40|S|All third jobs|No new slot specified|Inherited; no new passive specified|No new talent confirmed|S grade choices TBD|
 
 Passive inheritance: Automatic passives of the same name evolve in rank without duplicate stacking; generic masteries are replaced by specialized masteries, and incompatible equipment masteries have no effect. Selected talent bonuses are independent permanent ranks. Relax persists throughout the tree.
 Sanctuary: Hate (and Phoenix Knight Vengeance) applies ally-only outgoing damage reduction, persisting beyond taunt; numerical parameters deferred.

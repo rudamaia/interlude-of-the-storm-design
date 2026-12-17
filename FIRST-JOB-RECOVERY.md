@@ -1,3 +1,5 @@
+> Historical recovery record. Subsequent owner approvals in decisions 22–30 supersede the open design items below. Consult HUMAN-FIGHTER.md and HANDOFF.md for current status.
+
 # First-job recovery — 2026-12-16
 This addendum clarifies the level-10/15 status in HUMAN-FIGHTER.md, PROGRESSION-TABLE.md and HANDOFF.md. Do not reopen the approved level-10 decisions merely because older documents say TBD. Third-job work is unaffected.
 
