@@ -27,3 +27,5 @@ Guard Stance overlap: multiple Knights may protect the same area; only the most 
 PvP Hate/Vengeance overlap: newest valid taunt replaces previous taunt per target, without adding durations. Sanctuary and Lionheart retain independent effect timers.
 
 Tank death immediately ends its active PvP Hate/Vengeance taunts and restores target control. Sanctuary persists for its remaining independent duration. Phoenix Knight resurrection does not restore previous taunts.
+
+Snipe (Hawkeye/Sagittarius level 25 talent): supersedes the stationary passive design. Active bow-required skill on hold D, tap D remains Rapid Shot; independent cooldowns. Increases P.Atk, Accuracy, Critical Rate and Attack Range; mandatory immobility for full duration, no voluntary cancellation; attacks and skills permitted; dynamic range indicator. Duration, cooldown and magnitudes deferred. Original retail details still require source verification.

@@ -53,3 +53,5 @@ Sanctuary is an enemy-bound debuff, not an aura: protects all allies regardless 
 Treasure Hunter, Adventurer, Hawkeye and Sagittarius may equip heavy armor without artificial penalties; Light Armor Mastery benefits are inactive while wearing heavy armor. Equipment attributes and loss of mastery define the tradeoff.
 
 Esprit and Acrobatic Move require actual voluntary running displacement, including in combat; blocked movement and forced displacement do not qualify. Numerical activation timing deferred.
+
+Snipe (Hawkeye/Sagittarius level 25 talent): supersedes the stationary passive design. Active bow-required skill on hold D, tap D remains Rapid Shot; independent cooldowns. Increases P.Atk, Accuracy, Critical Rate and Attack Range; mandatory immobility for full duration, no voluntary cancellation; attacks and skills permitted; dynamic range indicator. Duration, cooldown and magnitudes deferred. Original retail details still require source verification.
