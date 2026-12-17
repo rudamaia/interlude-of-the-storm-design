@@ -83,3 +83,5 @@ Owner approved no friendly fire: offensive basic attacks, skills, AoE and hostil
 Owner approved target-based combat as global baseline, preserving original Interlude skill targeting, positional requirements and AoE geometry, subject to existing approved MOBA adaptations. Do not arbitrarily convert targeted skills into skillshots. Existing Target Lockout and forced targeting rules remain. Exact ranges, geometry and eligibility require original-source verification and balancing.
 
 Owner confirmed movement and input controls follow the existing implemented Heroes of the Storm model. Do not redesign or specify movement/automatic approach here; existing implementation is authoritative for controls. Decision 93 remains valid for skill targeting semantics. Implementation behavior was reported by owner, not independently audited.
+
+Owner approved removal of temporary buffs and debuffs on death, retaining equipment, talents, passives and ongoing cooldown timers. Explicit death-persistent effects such as Soul of Phoenix are exceptions. Resurrection does not restore removed buffs. Existing approved skill-specific death behavior remains intact.
