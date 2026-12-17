@@ -26,3 +26,21 @@ Source: https://github.com/Hl4p3x/L2JServer_C6_Interlude/tree/f3d3b329657c0f031d
 |92|Sagittarius|76|2729.9|56.44|1155.6|24.9|
 
 All six routes checked monotonic across 40 levels. CSV values rounded to six decimal places for export; formula is authoritative. No equipment or skills included. Delayed class choice behavior not specified by this table (assumes on-time transfers).
+
+
+## Dark Fighter growth validation
+Same pinned C6 source and decision 116 method. STR/DEX/CON/INT/WIT/MEN 41/34/32/25/12/26; CON32 multiplier 1.14, MEN26 multiplier 1.30. All four routes monotonic across 40 levels; shared MP confirmed. Source coefficients HP .37 and MP .14. See [dark-fighter-hp-mp.csv](dark-fighter-hp-mp.csv). On-time transfers assumed; delayed transfer and Unity integration pending. Independent coefficient corroboration remains pending.
+
+|ID|Class|Base level|HP base|HP add|MP base|MP add|
+|---|---|---|---|---|---|---|
+|31|DE Fighter|1|94.0|13.65|30.0|5.46|
+|32|Palus Knight|20|379.0|35.20|144.0|9.90|
+|33|Shillien Knight|40|1143.8|54.60|359.1|19.50|
+|34|Bladedancer|40|1143.8|58.50|359.1|19.50|
+|35|Assassin|20|379.0|33.00|144.0|9.90|
+|36|Abyss Walker|40|1096.0|49.40|359.1|19.50|
+|37|Phantom Ranger|40|1096.0|52.00|359.1|19.50|
+|106|Shillien Templar|76|3374.0|69.72|1155.6|24.90|
+|107|Spectral Dancer|76|3533.3|74.70|1155.6|24.90|
+|108|Ghost Hunter|76|3113.8|63.08|1155.6|24.90|
+|109|Ghost Sentinel|76|3220.0|66.40|1155.6|24.90|
