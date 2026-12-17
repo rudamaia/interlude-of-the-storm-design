@@ -146,3 +146,5 @@ Status: approved unless marked proposed/pending. This is a reconstructed rationa
 83. Owner approved one shared rechargeable Shot Charges pool per character for Soulshots and Blessed Spiritshots. Eligible action determines physical or magical shot effect automatically; both draw from the same reserve. Capacity, consumption costs, recharge and toggle details remain subject to design and balance.
 
 84. Owner approved action-specific variable Shot Charges consumption, rather than weapon-specific costs. Eligible basic attacks, offensive skills and healing skills have individually tunable costs; AoE consumes once per execution, not per target; actions without shot benefits consume none. Exact costs deferred to balancing.
+
+85. Owner confirmed Model A for Shot Charges: no regeneration during combat, natural regeneration exclusively out of combat, full restoration at base. Capacity, recharge rate and combat exit timing deferred to balancing.
