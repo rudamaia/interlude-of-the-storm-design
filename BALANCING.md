@@ -117,3 +117,5 @@ Owner approved no friendly fire: offensive basic attacks, skills, AoE and hostil
 Owner approved target-based combat as global baseline, preserving original Interlude skill targeting, positional requirements and AoE geometry, subject to existing approved MOBA adaptations. Do not arbitrarily convert targeted skills into skillshots. Existing Target Lockout and forced targeting rules remain. Exact ranges, geometry and eligibility require original-source verification and balancing.
 
 Owner approved removal of temporary buffs and debuffs on death, retaining equipment, talents, passives and ongoing cooldown timers. Explicit death-persistent effects such as Soul of Phoenix are exceptions. Resurrection does not restore removed buffs. Existing approved skill-specific death behavior remains intact.
+
+Owner approved level-up resource handling: preserve current HP and MP percentages when their maxima increase through natural level progression; no additional restoration of HP, MP or Shot Charges; no cooldown reset. Dead characters receive shared progression without resurrection. Existing skill-specific resource rules remain intact.
