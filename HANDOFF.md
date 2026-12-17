@@ -93,3 +93,5 @@ Owner approved Heroes of the Storm-style team-wide shared XP: one XP pool and le
 Owner approved automatic proximity-based minion XP collection: at minion death, at least one living allied hero must be within XP radius. Credit full XP once to the shared team pool, regardless of number of eligible heroes; no last-hit requirement or experience globes. Without an eligible nearby hero, XP is lost. Exact radius deferred to balance.
 
 Owner approved six team XP sources: lane minions (proximity), neutral monsters (team kill), enemy heroes (team kill), enemy structures (team destruction), map objectives (team capture), and passive XP over time. All credit the shared team pool once. XP values, passive rate, curve and catch-up mechanics deferred to balancing.
+
+Owner approved global death and respawn: no XP, level, equipment, talent or class loss; respawn at base except specific resurrection mechanics; respawn time increases with team level; cooldowns continue during death; base respawn restores full HP and MP; dead players continue receiving team progression unlocks. Existing resurrection-specific rules remain intact. Respawn duration curve deferred to balance.
