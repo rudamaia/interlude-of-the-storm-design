@@ -55,3 +55,5 @@ Full Lethal: approved CP-free mechanic sets PvP target HP to 1 and instantly kil
 Touch of Death: remove only the CP component, without compensatory HP damage. Preserve caster HP cost, low-HP eligibility, buff removal, reduced healing received and reduced debuff resistance. Exact retail conditions and values remain pending verification/tuning.
 
 Master of Combat: Duelist and Dreadnought retain specialized weapon P.Atk bonuses and replace the original Max CP component with permanent Max HP. Conversion need not be proportional; values deferred. This completes the identified CP-dependent skill review.
+
+Skill Mastery: owner reaffirmed existing MOBA design: probabilistic cooldown reset or doubled eligible effect duration; hard CC may receive cooldown reset but not doubled duration; exclude R ultimates, persistent summons, resurrection and toggles. Proc rates, STR influence and remaining skill-specific eligibility deferred.
