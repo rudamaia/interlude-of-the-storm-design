@@ -1,6 +1,13 @@
 # Resume here
 
-## 17 December 2026 · Interlude of Storms
+## Current fighter implementation
+
+Read decisions 98–115 alongside the earlier Human and Dark Fighter specifications. Both trees have generated class kits, equipment, passive gates and talents. All C/B/A weapons and shields are confirmed. Edit the shared fighter catalog here and follow [the two generator checks](AGENTS.md). The Unity menu is **Interlude of the Storm → Fighter Workshop**.
+
+The workshop compares builds and previews actions by button or keyboard. Tap and hold share a key. Holy Blessing allows self or ally, Sacrifice and Touch of Life require another ally, and party dances originate from the caster. The item compiler validates 103 base and shield modifiers across the 27 sets. The shared runtime handles legal progression, cast commitments, resource and cooldown state, team XP and effect eligibility. Global balance, per-skill impact execution, authoritative match integration and map systems remain separate work. The original duel still has its own combat simulation. Keep original item numbers and skill costs distinct from future match tuning.
+
+
+## 17 December 2026 · Interlude of the Storm
 
 The owner delegated all decisions for the [Dark Fighter tree](DARK-FIGHTER.md). Read decisions 94–97, the [two branches](DarkFighter/) and the generated matrix before continuing. The four routes, their skills, inherited passives, talent options and six grades are defined. Tune numbers separately. The Unity workshop is a progression and presentation test. Combat integration and live match balance must be verified independently. The Human Fighter notes below retain the chronology of their earlier decisions. Later entries in the decision log govern where they conflict.
 
@@ -78,15 +85,15 @@ Approved No Grade catalog: Falchion (one-handed sword), Flanged Mace (one-handed
 
 Approved D Grade (level 10): Elven Long Sword, Bonebreaker, Claymore, Glaive, Mithril Dagger, Light Crossbow; Brigandine heavy and Manticore Skin light only; Brigandine Shield with original conditional set bonus. Preserve original set bonuses, exclude helmets. Exact retail stats, item IDs, generic gloves/boots and assets require validation; numerical tuning deferred.
 
-C Grade level 20: owner approved five armor sets: Composite and Full Plate heavy; Plated Leather, Drake Leather and Theca Leather light. Preserve distinct original set bonuses and conditional shield bonuses where applicable, excluding helmets. Proposed weapon catalog: Samurai Longsword, Yaksa Mace, Berserker Blade, Orcish Poleaxe, Crystal Dagger, Eminence Bow, Katana x Katana dual swords; proposed shields Composite Shield and Full Plate Shield. Exact retail item identities, stats, set bonuses, component pieces and assets remain to be validated; weapon/shield selection not separately approved.
+C grade at level 20 opens the five armor sets and approved weapons and shields in the [fighter catalog](fighter-gear.tsv).
 
-B Grade level 30: owner approved eight armor sets: Blue Wolf, Doom, Zubei and Avadon, each Heavy and Light. Proposed weapons: Damascus, Deadman's Glory, Guardian Sword, Lance, Demon's Dagger, Bow of Peril, Samurai Longsword x Samurai Longsword.
+B grade at level 30 opens eight armor sets, seven weapons and the Doom, Zubei and Avadon shields.
 
-A Grade level 35: owner approved eight armor sets: Dark Crystal, Tallum, Nightmare and Majestic, each Heavy and Light. Proposed weapons: Dark Legion's Edge, Barakiel's Axe, Sword of Ipos, Tiphon's Spear, Naga Storm, Shyeed's Bow; dual swords pending correction. Proposed shields Dark Crystal Shield and Nightmare Shield.
+A grade at level 35 opens eight armor sets and seven weapons including Damascus*Damascus, plus the Dark Crystal and Nightmare shields.
 
-S Grade level 40: owner approved Forgotten Blade, Basalt Battlehammer, Heaven's Divider, Saint Spear, Angel Slayer, Draconic Bow, Tallum Blade x Dark Legion's Edge, Imperial Crusader Shield, Imperial Crusader Heavy and Draconic Leather Light. Tallum Blade x Dark Legion's Edge is S, not A. All 27 armor sets approved. Original item identities, stats, exact components, shield bonuses and assets require verification; C/B/A weapons and shields remain candidates. Numerical MOBA balance deferred.
+S Grade level 40: owner approved Forgotten Blade, Basalt Battlehammer, Heaven's Divider, Saint Spear, Angel Slayer, Draconic Bow, Tallum Blade x Dark Legion's Edge, Imperial Crusader Shield, Imperial Crusader Heavy and Draconic Leather Light. Tallum Blade x Dark Legion's Edge is S, not A. All 27 armor sets approved. Original item identities, stats, exact components, shield bonuses and assets require verification; All weapons and shields are approved under decision 114. Numerical MOBA balance deferred.
 
-Owner directive: equipment grade unlock does not force replacement or interrupt gameplay. Until a player chooses equipment, retain current equipment, stats, set bonuses and visuals. Confirmed armor selection replaces the entire visual and statistical set atomically. Players may configure progression templates before the match or choose equipment in real time. Preconfigured choices apply at the relevant milestone; manual choices remain pending without interrupting gameplay. No shop or base visit required. Owner waived further item catalog revalidation as a design-stage gate; implementation asset mapping and numeric balance remain separate. Previously approved global mechanics need not be reopened. Hybrid template/manual overrides and skipped-grade behavior remain open.
+Owner directive: equipment grade unlock does not force replacement or interrupt gameplay. Until a player chooses equipment, retain current equipment, stats, set bonuses and visuals. Confirmed armor selection replaces the entire visual and statistical set atomically. Players may configure progression templates before the match or choose equipment in real time. Preconfigured choices apply at the relevant milestone; manual choices remain pending without interrupting gameplay. No shop or base visit required. Owner waived further item catalog revalidation as a design-stage gate; implementation asset mapping and numeric balance remain separate. Previously approved global mechanics need not be reopened. Decisions 71–73 define skipped grades and editable templates.
 
 Owner approved skipping equipment grades: when a higher grade is unlocked, players may select that grade directly without completing pending intermediate grade choices. Superseded intermediate choices are discarded without penalty. Current equipment remains active until replacement is confirmed.
 

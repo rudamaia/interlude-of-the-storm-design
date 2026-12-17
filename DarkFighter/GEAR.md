@@ -21,7 +21,7 @@ Shield eligibility requires a class that permits a shield and a compatible one-h
 
 ## Interlude item matrix
 
-Each cell lists the shared catalog for that grade and family. Filter by the class table before presenting choices. Armor IDs identify the set chest or full-body item. [Machine-readable catalog](gear.tsv)
+Each cell lists the shared catalog for that grade and family. Filter by the class table before presenting choices. Armor IDs identify the set chest or full-body item. [Machine-readable catalog](../fighter-gear.tsv)
 
 | Family | NG (1) | D (10) | C (20) | B (30) | A (35) | S (40) |
 |---|---|---|---|---|---|---|
@@ -38,6 +38,6 @@ Each cell lists the shared catalog for that grade and family. Filter by the clas
 
 ## Catalog decisions
 
-- The extracted Interlude client names are canonical for this tree. The requested names Flanged Mace and Great Spear refer to the same item IDs as Buzdygan #155 and Long Spear #16. Use the Interlude names as a scoped naming correction. The local weapon data places Buzdygan in the one-hand slot and Long Spear in the two-hand slot. Composition Bow #273 is the local client name for the proposed Composite Bow. [Buzdygan name history and ID](https://la2wiki.com/high-five/item/flanged-mace) · [Flanged Mace ID in an Interlude listing](https://l2spawn.com/en/guide/interlude/item/155-flanged-mace/) · [Long Spear name history and ID](https://la2wiki.com/interlude/item/long-spear)
+- The extracted Interlude client names are canonical for this tree. The requested names Flanged Mace and Great Spear refer to the same item IDs as Buzdygan #155 and Long Spear #16. Use the Interlude names as a scoped naming correction. The local weapon data places Buzdygan in the one-hand slot and Long Spear in the two-hand slot. Composition Bow #273 is the local client name for the requested Composite Bow. [Buzdygan name history and ID](https://la2wiki.com/high-five/item/flanged-mace) · [Flanged Mace ID in an Interlude listing](https://l2spawn.com/en/guide/interlude/item/155-flanged-mace/) · [Long Spear name history and ID](https://la2wiki.com/interlude/item/long-spear)
 - Select Damascus*Damascus #5706 for A-grade dual swords and Tallum Blade*Dark Legion's Edge #6580 for S grade. Include the B-grade Doom, Zubei and Avadon shields. Doom Shield and Avadon Shield activate their named sets' shield bonuses. Zubei's Shield is a standalone shield choice. The Blue Wolf armor records specify no shield component.
-- IDs, base item names and grade codes were checked against the local Itemname-e, Armorgrp and Weapongrp Interlude tables. The grade codes run from 0 for No Grade through 5 for S. The Dark Fighter restrictions, transfer behavior and selections for previously proposed entries are delegated design decisions. Component asset verification and numerical tuning remain implementation work.
+- IDs, base item names and grade codes were checked against the local Itemname-e, Armorgrp and Weapongrp Interlude tables. The grade codes run from 0 for No Grade through 5 for S. The owner approved the equipment catalog in decision 114. Dark Fighter restrictions and transfer behavior are delegated design decisions. Component asset verification and numerical tuning remain implementation work.

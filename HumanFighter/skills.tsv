@@ -1,0 +1,96 @@
+id	description	target
+1	At zero or one Sonic Charge, strike one enemy with three quick dual-sword slashes.	Enemy
+3	Deliver a powerful single-target melee strike with a sword, greatsword or blunt weapon.	Enemy
+4	Gain a brief burst of movement speed.	Self
+5	At two Sonic Charges, channel sonic force into a powerful double slash.	Enemy
+6	Send a focused blast of sonic force at a distant enemy.	Enemy
+8	Manually build Sonic Charges without a target. Generation and spending refresh one shared timer. All charges clear when the timer expires or you die.	Self
+11	Break an enemy's lock on you. Interrupt their attack sequence and briefly prevent them from targeting you again.	Enemy
+16	Attempt a dagger blow. Your angle of attack affects whether it lands.	Enemy
+19	Fire a quick pair of arrows at the same enemy in a single attack.	Enemy
+28	Taunt one enemy. Draw monster threat or compel an enemy hero to approach and use basic attacks. The newest taunt takes precedence and ends if the tank dies.	Enemy
+30	Strike an enemy from behind with a dagger. A landed blow can trigger Half Lethal.	Enemy
+36	Sweep your polearm in a wide arc to damage nearby enemies.	Area
+48	Sweep your polearm in a wide arc to damage and stun nearby enemies.	Area
+56	Fire a powerful shot at one enemy with a bow.	Enemy
+69	Spend your own HP to heal another ally. Share a cooldown with Holy Blessing. Sacrifice requires enough HP to leave you alive.	Ally
+70	Deal dark magic damage and heal yourself based on the health the target loses.	Enemy
+78	Temporarily increase your physical attack.	Self
+82	Permanently increase physical defense at the cost of physical attack.	Passive
+86	Permanently reflect a portion of incoming melee basic-attack damage.	Passive
+92	Bash an enemy with your shield to deal damage and stun them.	Enemy
+97	Hate applies a debuff that reduces damage the enemy deals to your allies at any distance, with you as the sole exception. Phoenix Knight applies it with Vengeance as well. The debuff can outlast the taunt and your death.	Passive
+99	Temporarily increase bow attack speed. Snipe uses a separate cooldown if selected.	Self
+100	Strike an enemy with a blunt weapon to deal damage and stun them.	Enemy
+101	Fire an arrow that damages and stuns an enemy.	Enemy
+110	Root yourself to gain physical defense, magic defense and resistance to buff removal.	Self
+112	Permanently reduce damage taken from bow attacks.	Passive
+113	Increase the range of your basic attacks with a bow.	Passive
+121	Temporarily increase maximum HP and heal up to the temporary cap. Only one maximum-HP bonus applies. Expiry restores your normal maximum and clamps current HP to it.	Self
+130	Battle Roar also grants temporary attack speed.	Passive
+131	Permanently increase accuracy at the cost of physical defense.	Passive
+137	Increase the critical chance of physical basic attacks.	Passive
+141	Increase physical attack with an equipped weapon. Specialized weapon masteries replace this bonus after transfer.	Passive
+142	Increase physical defense with equipped light or heavy armor. Specialized armor masteries replace this bonus after transfer.	Passive
+144	Increase physical attack while wielding dual swords.	Passive
+147	Permanently increase magic defense.	Passive
+153	Improve frontal shield blocking when a shield is equipped. Each selected talent rank adds to your automatic mastery.	Passive
+168	Permanently increase attack speed.	Passive
+169	Permanently increase movement speed.	Passive
+171	Regenerate more HP and MP while moving under your own power at a run, including during combat.	Passive
+191	Permanently increase MP regeneration.	Passive
+193	Increase the damage of physical basic-attack critical hits.	Passive
+197	Permanently increase magic defense.	Passive
+198	Permanently increase evasion.	Passive
+208	Increase physical attack while wielding a bow.	Passive
+209	Increase physical attack while wielding a dagger.	Passive
+211	Permanently increase maximum HP. Each selected rank adds a separate bonus.	Passive
+212	Permanently increase HP regeneration, including during combat.	Passive
+216	Increase physical attack while wielding a polearm. The selected talent rank adds to your automatic mastery.	Passive
+225	Gain evasion while moving under your own power at a run, including during combat.	Passive
+226	Regenerate more HP while out of combat. This passive follows every Human Fighter class transfer.	Passive
+227	Increase physical defense and evasion while wearing light armor.	Passive
+231	Increase physical defense while wearing heavy armor.	Passive
+232	Increase physical defense while wearing heavy armor.	Passive
+233	Increase physical defense while wearing light armor.	Passive
+245	Sweep your polearm to damage multiple enemies.	Area
+255	Deliver a powerful single-target melee strike with a sword, greatsword or blunt weapon.	Enemy
+256	Permanently improve accuracy for physical basic attacks with any compatible weapon.	Passive
+257	Increase physical attack while wielding a sword, greatsword or blunt weapon.	Passive
+261	At three or more Sonic Charges, channel sonic force into a powerful triple slash.	Enemy
+262	Spend mana to heal yourself or an ally. Share a cooldown with the held healing skill.	AllyOrSelf
+263	Attempt a powerful dagger blow. A landed blow can trigger Half Lethal.	Enemy
+283	Summon one Dark Panther or recall your existing Panther. It follows you and attacks your valid target. On your death it finishes attacking its current target, then waits. An in-place revival restores control. A base respawn dismisses it.	Self
+286	Draw nearby monster threat. Enemy heroes affected take more damage from your team's polearm basic attacks and offensive polearm skills.	Area
+287	Gain temporary control resistance after a class-specific trigger. Gladiator uses War Cry, Duelist enters Riposte Stance subject to a separate lockout, Warlord and Dreadnought use Provoke, and Dark Avenger and Hell Knight use Hate. Hell Knight's Vengeance taunt can also trigger it once per cast.	Passive
+288	Activate a moving protection aura with your shield. The strongest eligible aura redirects part of each nearby ally's post-mitigation damage to you once, without a second mitigation check. Blue markers show the radius and protected allies.	Self
+290	Below a health threshold, physical attack increases as your HP falls and returns toward normal as you recover.	Passive
+291	Below a health threshold, physical defense increases as your HP falls and returns toward normal as you recover.	Passive
+312	Permanently increase damage from physical basic-attack critical hits without MP upkeep.	Passive
+313	Hold D with a bow to gain physical attack, accuracy, critical chance and basic attack range. You can attack and cast while rooted for the full effect. The range indicator updates and Rapid Shot has a separate cooldown.	Self
+328	Permanently increase resistance to roots, sleep and mental effects.	Passive
+329	Permanently increase resistance to poison and bleeding.	Passive
+330	Eligible casts can reset their cooldown or double a timed self-buff. Hard-control casts can reset their cooldown. Ultimates, persistent summons, resurrection and toggles are excluded.	Passive
+340	Toggle a stance that reflects eligible melee basic damage and may reflect eligible buff or debuff effects. It spends MP over time and reduces attack speed, accuracy and movement speed.	Self
+341	Spend your own HP to heal another ally and temporarily improve their recovery, healing received and resistance to debuffs and dispels. Share a cooldown with Holy Blessing. The cast requires enough HP to leave you alive.	Ally
+342	At low HP, spend your own HP to curse an enemy in melee range, remove eligible buffs and temporarily reduce healing received and debuff resistance. The cast requires enough HP to leave you alive.	Enemy
+343	Fire a powerful arrow. A landed shot can trigger Half or Full Lethal on eligible enemies at any remaining HP.	Enemy
+344	Attempt a powerful dagger blow. A landed blow can trigger Half or Full Lethal on eligible enemies at any remaining HP.	Enemy
+345	Launch a ranged strike that builds Sonic Charges on hit. Share a cooldown with held Sonic Focus.	Enemy
+347	Strike in a wide area around yourself with a polearm. Break affected enemies' locks on you, interrupt their attack sequences and briefly prevent them from targeting you again.	Area
+353	Interrupt an enemy's physical attack with your shield. Break their lock on you and briefly prevent them from targeting you again. Share a cooldown with Shield Stun.	Enemy
+354	Fire a damaging arrow that slows one enemy. Share a cooldown with Stunning Shot.	Enemy
+356	Permanently trade frontal dagger blow success for a higher chance from the flank and still higher from behind. Backstab continues to require rear positioning.	Passive
+358	Briefly turn an enemy away. Interrupt their attack sequence, break their lock on you and temporarily prevent them from targeting you again.	Enemy
+361	Strike a distant target and nearby enemies with a damaging shock wave. Stun affected enemies, temporarily lower their physical and magic defenses, break their locks on you, interrupt their attack sequences and briefly prevent them from targeting you again.	Enemy
+368	Root yourself with your shield raised to gain physical defense, magic defense and resistance to dispels. Draw nearby monster threat and force nearby enemy heroes to approach and use basic attacks. The taunt ends if you die.	Area
+401	Shield Stun applies critical vulnerability on a successful hit. Hell Knight can also apply it with Shield Slam.	Passive
+429	Gain physical defense in heavy armor and shield defense while carrying a shield.	Passive
+430	Permanently increase maximum HP and physical attack with your class weapon, dual swords for Duelist or a polearm for Dreadnought. Duelist's attack bonus incorporates part of War Cry's offense.	Passive
+431	Increase physical attack and basic attack range with a bow. The personal range indicator updates.	Passive
+432	Increase physical attack and improve blow success while wielding a dagger.	Passive
+438	Arm a visible, temporary self-revival mark while alive. Lethal damage spends the mark and you revive in place after a telegraphed delay. Cooldown starts on activation and persists through death.	Self
+442	Spend Sonic Charges to gain temporary invulnerability.	Self
+445	Open a defensive window during which incoming attacks can break the attacker's lock on you, interrupt their attack sequence and briefly prevent reacquisition. Each attacker has a separate retrigger limit.	Self
+451	Successful Sonic Focus charge generation grants temporary movement speed. Sonic Rage can trigger the same non-stacking bonus when it generates charges.	Passive
+459	Create a visible, stationary zone that strengthens bow attacks for friendly bow users inside it, including you. The effect ends when you leave. Each caster can maintain one zone and identical zones never stack.	Area

@@ -70,3 +70,8 @@ The level-5 choice of Attack Aura (77), Defense Aura (91) or Shadow Sense (294) 
 ## Reference alignment
 
 The local skill matrix supplies IDs, ranks, class enrollment and presentation references. The local English skill names supply effect descriptions and weapon requirements. The local matrix labels Dance of Fire as Fire Dance and Dance of the Vampire as Dance of Vampire; the English client names are used here. Public Interlude trees independently establish the Palus split and the parent acquisition of Aggression, Drain Health, Sting, Freezing Strike, Heavy Armor Mastery and Focus Mind. Bladedancer's shieldless use of dual swords drops the incompatible parent masteries but retains the parent heavy passive. This ruleset compresses original class enrollment into match transfers, carries relevant parent skills to descendants and retains sword/dual Sting for the legal equipment. [Palus Knight tree](https://la2wiki.com/interlude/class/palus-knight) · [Sting](https://la2wiki.com/interlude/skill/sting) · [Bladedancer list with parent skills](https://l2interlude.com/en/class/bladedancer/) · [Shillien Knight Interlude list](https://linedia.ru/en/wiki/Shillien_Knight_%28Interlude%29)
+
+
+### Performance motions
+
+The dance family uses a dual-sword combat motion in the workshop. Decision 115 excludes the social emote. Demonic Blade Dance #408 keeps its separate magic cast and release sequence.

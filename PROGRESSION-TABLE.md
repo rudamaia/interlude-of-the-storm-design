@@ -1,25 +1,36 @@
 # Full progression matrix
-Working levels and grades; TBD means not yet decided, not an omission to fill by guessing.
-| Level | Grade | Class / parent | Active kit | Automatic passives (in addition to Relax) | Talent milestone / choices | Equipment |
+Both fighter trees use the [approved equipment catalog](fighter-gear.tsv). Class restrictions apply at every grade.
+
+<!-- HUMAN-FIGHTER:BEGIN -->
+
+## Human Fighter
+
+The equipment column shows legal configurations for each transfer. See the [equipment catalog](HumanFighter/GEAR.md) for the named gear and its Interlude IDs.
+
+| Level | Grade | Class / parent | Active kit | Automatic passives | Talent milestone / choices | Equipment |
 |---|---|---|---|---|---|---|
-|1|NG|Human Fighter|Power Strike / Mortal Blow / Power Shot, weapon gated|Weapon Mastery, Armor Mastery|5: Boost Attack Speed / Boost HP / Boost Evasion|1h sword, 1h blunt, 2h sword, polearm, dagger, bow; Wooden/Bronze; compatible shield|
-|10|D|Warrior / HF|Q Power Smash/Wild Sweep; W Stun Attack; E War Cry; D Battle Roar|Sword/Blunt, Polearm, Light/Heavy mastery|15 Boost HP / Fast HP Recovery / Accuracy|D weapon/armor choices TBD|
-|10|D|Knight / HF|Q Hate, W Shield Stun, E Guard Stance (collective aura), D empty|Heavy, Shield mastery|15 Shield Mastery / Focus Mind / Deflect Arrow|TBD|
-|10|D|Rogue / HF|Q Mortal Blow (dagger); W Power Shot (bow); E Dash; D empty|Dagger/Bow/Light Armor Mastery|15 Boost Evasion / Critical Chance / Quick Step|D weapon/armor catalog TBD|
-|20|C|Gladiator / Warrior|Q contextual Triple Slash/Double Sonic Slash/Triple Sonic Slash; W Sonic Blaster; E War Cry; D Sonic Focus|Dual Weapon, Light/Heavy mastery, Final Frenzy|25 Sonic Move / Vicious Stance / Lionheart|Dual swords; light/heavy|
-|20|C|Warlord / Warrior|Whirlwind, Thunder Storm, Provoke, Battle Roar|Polearm, matching armor mastery, Final Frenzy|25 Thrill Fight / Lionheart / Polearm Mastery|Polearm; armor details TBD|
-|20|C|Paladin / Knight|Hate, Shield Stun, Holy Blessing/Sacrifice, Ultimate Defense|Heavy, Shield mastery; Final Fortress|25 Majesty / Holy Armor / Sanctuary|Exact weapon/set TBD|
-|20|C|Dark Avenger / Knight|Hate, Shield Stun, Drain Health, Summon Dark Panther|Heavy, Shield mastery, Final Fortress|25 Reflect Damage / Judgment / Lionheart|Exact weapon/set TBD|
-|20|C|Treasure Hunter / Rogue|Deadly Blow, Backstab, Dash, Trick|Dagger, Light mastery, Boost Evasion, Boost Attack Speed, Critical Chance, Critical Power, Quick Step|25 Esprit / Focus Chance / Vicious Stance|Dagger; light/heavy|
-|20|C|Hawkeye / Rogue|Power Shot, Stunning Shot, Double Shot, Rapid Shot (hold D: Snipe if talented)|Bow, Light mastery, Boost Evasion, Critical Chance, Quick Step, Long Shot|25 Snipe / Vicious Stance / Hawk Eye|Bow; light/heavy|
-|30|B|Duelist / Gladiator|Q contextual slashes; W Sonic Blaster; E Riposte Stance; D Rage/Focus; R Sonic Barrier|Inherited + Master of Combat (War Cry absorbed)|35 Skill Mastery / Wisdom / Health|Dual swords; light/heavy|
-|30|B|Dreadnought / Warlord|Q Whirlwind; W Shock Blast; E Provoke; D Battle Roar; R Earthquake|Inherited + Master of Combat|35 Skill Mastery / Wisdom / Health|Polearm; armor details TBD|
-|30|B|Phoenix Knight / Paladin|Q Hate; W Shield Stun/Shield Slam; E Holy Blessing/Touch of Life; D Vengeance; R Soul of the Phoenix|Inherited + Knighthood|35 Wisdom / Health / Shield Mastery (extra rank)|1h compatible weapon + shield; heavy|
-|30|B|Hell Knight / Dark Avenger|Q Hate; W Shield Stun/Shield Slam; E Touch of Death; D Summon Dark Panther; R Vengeance|Inherited + Knighthood|35 Wisdom / Health / Magic Resistance|1h compatible weapon + shield; heavy|
-|30|B|Adventurer / Treasure Hunter|Q Lethal Blow; W Backstab; E Dash; D Bluff; R Mirage|Inherited + Assassination|35 Skill Mastery / Wisdom / Acrobatic Move|Dagger; light/heavy|
-|30|B|Sagittarius / Hawkeye|Q Power Shot; W Stunning Shot/Hamstring Shot; E Lethal Shot; D Rapid Shot (hold: Snipe if talented); R Symbol of the Sniper|Inherited + Archery|35 Skill Mastery / Wisdom / Esprit|Bow; light/heavy|
-|35|A|All third jobs|No new slot|Inherited|Choose one of the three class-specific talents above|A grade choices TBD|
-|40|S|All third jobs|No new slot specified|Inherited; no new passive specified|No new talent confirmed|S grade choices TBD|
+|1|NG|Human Fighter|Q Power Strike (Sword/Blunt/Greatsword) · Q Mortal Blow (Dagger) · Q Power Shot (Bow)|Weapon Mastery, Armor Mastery, Relax|5 — Boost Attack Speed / Boost HP / Boost Evasion|Sword/Blunt/Greatsword/Polearm/Dagger/Bow, Light/Heavy, optional shield with sword/blunt|
+|10|D|Warrior / Human Fighter|Q Power Smash (Sword/Blunt/Greatsword) · Q Wild Sweep (Polearm) · W Stun Attack (Blunt) · E War Cry · D Battle Roar|Polearm Mastery, Relax, Light Armor Mastery, Heavy Armor Mastery, Sword Blunt Mastery|15 — Boost HP / Fast HP Recovery / Accuracy|Sword/Blunt/Greatsword/Polearm, Light/Heavy, optional shield with sword/blunt|
+|10|D|Human Knight / Human Fighter|Q Aggression · W Shield Stun · E Guard Stance|Shield Mastery, Relax, Heavy Armor Mastery|15 — Shield Mastery / Focus Mind / Deflect Arrow|Sword/Blunt, Heavy, required shield|
+|10|D|Rogue / Human Fighter|Q Mortal Blow (Dagger) · W Power Shot (Bow) · E Dash|Bow Mastery, Dagger Mastery, Relax, Light Armor Mastery|15 — Boost Evasion / Critical Chance / Quick Step|Dagger/Bow, Light/Heavy|
+|20|C|Gladiator / Warrior|Q Triple Slash (0–1 charges) · Q Double Sonic Slash (2 charges) · Q Triple Sonic Slash (3+ charges) · W Sonic Blaster · E War Cry · D Sonic Focus|Dual Weapon Mastery, Relax, Light Armor Mastery, Heavy Armor Mastery, Final Frenzy|25 — Sonic Move / Vicious Stance / Lionheart|Dual, Light/Heavy|
+|20|C|Warlord / Warrior|Q Whirlwind · W Thunder Storm · E Provoke · D Battle Roar|Polearm Mastery, Relax, Light Armor Mastery, Heavy Armor Mastery, Final Frenzy|25 — Thrill Fight / Lionheart / Polearm Mastery|Polearm, Light/Heavy|
+|20|C|Paladin / Human Knight|Q Aggression · W Shield Stun · E Holy Blessing · Hold E Sacrifice · D Ultimate Defense|Shield Mastery, Relax, Heavy Armor Mastery, Final Fortress|25 — Majesty / Holy Armor / Sanctuary|Sword/Blunt, Heavy, required shield|
+|20|C|Dark Avenger / Human Knight|Q Aggression · W Shield Stun · E Drain Health · D Summon Dark Panther|Shield Mastery, Relax, Heavy Armor Mastery, Final Fortress|25 — Reflect Damage / Judgment / Lionheart|Sword/Blunt, Heavy, required shield|
+|20|C|Treasure Hunter / Rogue|Q Deadly Blow · W Backstab · E Dash · D Trick|Critical Chance, Boost Attack Speed, Quick Step, Critical Power, Boost Evasion, Dagger Mastery, Relax, Light Armor Mastery|25 — Esprit / Focus Chance / Vicious Stance|Dagger, Light/Heavy|
+|20|C|Hawkeye / Rogue|Q Power Shot · W Stunning Shot · E Double Shot · D Rapid Shot · Hold D Snipe (talent)|Long Shot, Critical Chance, Quick Step, Boost Evasion, Bow Mastery, Relax, Light Armor Mastery|25 — Snipe / Vicious Stance / Hawk Eye|Bow, Light/Heavy|
+|30|B|Duelist / Gladiator|Q Triple Slash (0–1 charges) · Q Double Sonic Slash (2 charges) · Q Triple Sonic Slash (3+ charges) · W Sonic Blaster · E Riposte Stance · D Sonic Rage · Hold D Sonic Focus · R Sonic Barrier|Dual Weapon Mastery, Relax, Light Armor Mastery, Heavy Armor Mastery, Final Frenzy, Master of Combat|35 — Skill Mastery / Wisdom / Health|Dual, Light/Heavy|
+|30|B|Dreadnought / Warlord|Q Whirlwind · W Shock Blast · E Provoke · D Battle Roar · R Earthquake|Polearm Mastery, Relax, Light Armor Mastery, Heavy Armor Mastery, Final Frenzy, Master of Combat|35 — Skill Mastery / Wisdom / Health|Polearm, Light/Heavy|
+|30|B|Phoenix Knight / Paladin|Q Aggression · W Shield Stun · Hold W Shield Slam · E Holy Blessing · Hold E Touch of Life · D Vengeance · R Soul of the Phoenix|Shield Mastery, Relax, Heavy Armor Mastery, Final Fortress, Knighthood|35 — Wisdom / Health / Shield Mastery|Sword/Blunt, Heavy, required shield|
+|30|B|Hell Knight / Dark Avenger|Q Aggression · W Shield Stun · Hold W Shield Slam · E Touch of Death · D Summon Dark Panther · R Vengeance|Shield Mastery, Relax, Heavy Armor Mastery, Final Fortress, Knighthood|35 — Wisdom / Health / Magic Resistance|Sword/Blunt, Heavy, required shield|
+|30|B|Sagittarius / Hawkeye|Q Power Shot · W Stunning Shot · Hold W Hamstring Shot · E Lethal Shot · D Rapid Shot · Hold D Snipe (talent) · R Symbol of the Sniper|Long Shot, Critical Chance, Quick Step, Boost Evasion, Bow Mastery, Relax, Light Armor Mastery, Archery|35 — Skill Mastery / Wisdom / Esprit|Bow, Light/Heavy|
+|30|B|Adventurer / Treasure Hunter|Q Lethal Blow · W Backstab · E Dash · D Bluff · R Mirage|Critical Chance, Boost Attack Speed, Quick Step, Critical Power, Boost Evasion, Dagger Mastery, Relax, Light Armor Mastery, Assassination|35 — Skill Mastery / Wisdom / Acrobatic Move|Dagger, Light/Heavy|
+|35|A|All Human Fighter third jobs|Existing kit|Inherited|Choose one of the three level-35 talents above|A-grade choices for the equipped class|
+|40|S|All Human Fighter third jobs|Existing kit|Inherited|Previous choices persist|S-grade choices for the equipped class|
+
+See the [Human Fighter rules](HUMAN-FIGHTER.md) for stance, targeting and talent effects. The [item matrix](HumanFighter/GEAR.md) lists each grade and shield option.
+
+<!-- HUMAN-FIGHTER:END -->
 
 Passive inheritance: Automatic passives of the same name evolve in rank without duplicate stacking; generic masteries are replaced by specialized masteries, and incompatible equipment masteries have no effect. Selected talent bonuses are independent permanent ranks. Relax persists throughout the tree.
 Sanctuary: Hate (and Phoenix Knight Vengeance) applies ally-only outgoing damage reduction, persisting beyond taunt; numerical parameters deferred.
@@ -94,15 +105,15 @@ Approved No Grade catalog: Falchion (one-handed sword), Flanged Mace (one-handed
 
 Approved D Grade (level 10): Elven Long Sword, Bonebreaker, Claymore, Glaive, Mithril Dagger, Light Crossbow; Brigandine heavy and Manticore Skin light only; Brigandine Shield with original conditional set bonus. Preserve original set bonuses, exclude helmets. Exact retail stats, item IDs, generic gloves/boots and assets require validation; numerical tuning deferred.
 
-C Grade level 20: owner approved five armor sets: Composite and Full Plate heavy; Plated Leather, Drake Leather and Theca Leather light. Preserve distinct original set bonuses and conditional shield bonuses where applicable, excluding helmets. Proposed weapon catalog: Samurai Longsword, Yaksa Mace, Berserker Blade, Orcish Poleaxe, Crystal Dagger, Eminence Bow, Katana x Katana dual swords; proposed shields Composite Shield and Full Plate Shield. Exact retail item identities, stats, set bonuses, component pieces and assets remain to be validated; weapon/shield selection not separately approved.
+C grade at level 20 opens the five armor sets and approved weapons and shields in the [fighter catalog](fighter-gear.tsv).
 
-B Grade level 30: owner approved eight armor sets: Blue Wolf, Doom, Zubei and Avadon, each Heavy and Light. Proposed weapons: Damascus, Deadman's Glory, Guardian Sword, Lance, Demon's Dagger, Bow of Peril, Samurai Longsword x Samurai Longsword.
+B grade at level 30 opens eight armor sets, seven weapons and the Doom, Zubei and Avadon shields.
 
-A Grade level 35: owner approved eight armor sets: Dark Crystal, Tallum, Nightmare and Majestic, each Heavy and Light. Proposed weapons: Dark Legion's Edge, Barakiel's Axe, Sword of Ipos, Tiphon's Spear, Naga Storm, Shyeed's Bow; dual swords pending correction. Proposed shields Dark Crystal Shield and Nightmare Shield.
+A grade at level 35 opens eight armor sets and seven weapons including Damascus*Damascus, plus the Dark Crystal and Nightmare shields.
 
-S Grade level 40: owner approved Forgotten Blade, Basalt Battlehammer, Heaven's Divider, Saint Spear, Angel Slayer, Draconic Bow, Tallum Blade x Dark Legion's Edge, Imperial Crusader Shield, Imperial Crusader Heavy and Draconic Leather Light. Tallum Blade x Dark Legion's Edge is S, not A. All 27 armor sets approved. Original item identities, stats, exact components, shield bonuses and assets require verification; C/B/A weapons and shields remain candidates. Numerical MOBA balance deferred.
+S Grade level 40: owner approved Forgotten Blade, Basalt Battlehammer, Heaven's Divider, Saint Spear, Angel Slayer, Draconic Bow, Tallum Blade x Dark Legion's Edge, Imperial Crusader Shield, Imperial Crusader Heavy and Draconic Leather Light. Tallum Blade x Dark Legion's Edge is S, not A. All 27 armor sets approved. Original item identities, stats, exact components, shield bonuses and assets require verification; All weapons and shields are approved under decision 114. Numerical MOBA balance deferred.
 
-Owner directive: equipment grade unlock does not force replacement or interrupt gameplay. Until a player chooses equipment, retain current equipment, stats, set bonuses and visuals. Confirmed armor selection replaces the entire visual and statistical set atomically. Players may configure progression templates before the match or choose equipment in real time. Preconfigured choices apply at the relevant milestone; manual choices remain pending without interrupting gameplay. No shop or base visit required. Owner waived further item catalog revalidation as a design-stage gate; implementation asset mapping and numeric balance remain separate. Previously approved global mechanics need not be reopened. Hybrid template/manual overrides and skipped-grade behavior remain open.
+Owner directive: equipment grade unlock does not force replacement or interrupt gameplay. Until a player chooses equipment, retain current equipment, stats, set bonuses and visuals. Confirmed armor selection replaces the entire visual and statistical set atomically. Players may configure progression templates before the match or choose equipment in real time. Preconfigured choices apply at the relevant milestone; manual choices remain pending without interrupting gameplay. No shop or base visit required. Owner waived further item catalog revalidation as a design-stage gate; implementation asset mapping and numeric balance remain separate. Previously approved global mechanics need not be reopened. Decisions 71–73 define skipped grades and editable templates.
 
 Owner approved skipping equipment grades: when a higher grade is unlocked, players may select that grade directly without completing pending intermediate grade choices. Superseded intermediate choices are discarded without penalty. Current equipment remains active until replacement is confirmed.
 

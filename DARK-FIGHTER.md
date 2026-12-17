@@ -1,6 +1,6 @@
-# Interlude of Storms · Dark Fighter
+# Interlude of the Storm · Dark Fighter
 
-This is the Dark Elf martial tree. The owner delegated the whole tree on 17 December 2026. Each choice below belongs to the game design. The linked Interlude tables establish skill availability and original roles. Match levels, slot assignments and adaptations belong to Interlude of Storms.
+This is the Dark Elf martial tree. The owner delegated the whole tree on 17 December 2026. Each choice below belongs to the game design. The linked Interlude tables establish skill availability and original roles. Match levels, slot assignments and adaptations belong to Interlude of the Storm.
 
 ## Pick a route
 
@@ -40,4 +40,4 @@ Both auras are passive adaptations of real self-buffs. Standard effect-group rul
 
 ## Data and verification
 
-[Class records](DarkFighter/classes.json) use the local Mobius CT0 identifiers. [Equipment rows](DarkFighter/gear.tsv) reference the Interlude client. [Short skill descriptions](DarkFighter/skills.tsv) describe the match version. The Unity checkout builds the catalog and summary with `python3 tools/build_dark_fighter.py` and checks them with `--check`. Class membership and animation availability are separate checks. An animation record does not imply a unique effect prefab or a working combat implementation.
+[Class records](DarkFighter/classes.json) use the local Mobius CT0 identifiers. [Equipment rows](fighter-gear.tsv) reference the Interlude client. [Short skill descriptions](DarkFighter/skills.tsv) describe the match version. The Unity checkout builds the catalog and summary with `python3 tools/build_fighters.py` and checks them with `--check`. Class membership and animation availability are separate checks. An animation record does not imply a unique effect prefab or a working combat implementation.
