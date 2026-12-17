@@ -98,3 +98,11 @@ Status: approved unless marked proposed/pending. This is a reconstructed rationa
 59. Owner approved: Master of Combat: Duelist and Dreadnought retain specialized weapon P.Atk bonuses and replace the original Max CP component with permanent Max HP. Conversion need not be proportional; values deferred. This completes the identified CP-dependent skill review.
 
 60. Owner approved: Skill Mastery: owner reaffirmed existing MOBA design: probabilistic cooldown reset or doubled eligible effect duration; hard CC may receive cooldown reset but not doubled duration; exclude R ultimates, persistent summons, resurrection and toggles. Proc rates, STR influence and remaining skill-specific eligibility deferred.
+
+61. Owner approved: Armor set selection uses original chest icon; automatically equip matching chest, legs, gloves and boots, using same-grade generic equivalents where dedicated pieces are absent. Full-body pieces cover chest and legs.
+
+62. Owner approved: Helmets are entirely excluded: no slot, visual asset, individual stats or set completion requirement. Apply original set bonuses without helmets.
+
+63. Owner approved: Shield remains part of weapon configuration; original shield-specific additional armor set bonuses activate only with the corresponding shield, independently of base set bonuses.
+
+64. Owner approved: Approved No Grade catalog: Falchion (one-handed sword), Flanged Mace (one-handed blunt), Zweihander (two-handed sword), Great Spear (polearm), Shining Knife (dagger), Composite Bow (bow), Bone Shield, Wooden light armor and Bronze heavy armor. Shield optional with compatible one-handed sword/blunt. Exact retail item names, IDs, stats, generic gloves/boots and assets require validation; no numerical tuning approved.
