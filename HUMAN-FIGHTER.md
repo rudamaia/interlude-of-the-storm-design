@@ -11,7 +11,7 @@ Knight: Hate (PvE aggro; PvP forced basic attack and approach), Shield Stun; E G
 Rogue: Q Mortal Blow (dagger), W Power Shot (bow), E Dash (both weapons), D empty. Automatic Dagger Mastery, Bow Mastery, Light Armor Mastery and Relax; equipment-specific masteries apply only when compatible. No simultaneous bow/dagger. Owner-approved active kit and passives.
 ## Level 15 — owner approved
 Choose one per first job; permanent through all descendants. Extra ranks stack with earlier talents and later automatic passives; numeric tuning deferred.
-- Warrior: Boost HP (additional maximum HP rank); Fast HP Recovery (HP regeneration including combat); Accuracy (permanent physical attack accuracy, adapted toggle).
+- Warrior: Boost HP (additional maximum HP rank); Fast HP Recovery (HP regeneration including combat); Accuracy (permanent physical basic-attack accuracy, any compatible weapon; excludes skill-specific hit formulas, adapted toggle).
 - Knight: Shield Mastery (additional shield block rank); Focus Mind (MP regeneration); Deflect Arrow (permanent bow damage reduction, adapted buff).
 - Rogue: Boost Evasion (additional evasion rank); Critical Chance (additional basic attack critical chance); Quick Step (additional movement speed rank).
 These are newly approved replacements for unrecovered historical exact choices, not a claim of historical recovery. Prefer genuine passives; exceptions above explicitly approved. Retail provenance still requires verification.

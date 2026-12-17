@@ -42,3 +42,5 @@ Status: approved unless marked proposed/pending. This is a reconstructed rationa
 31. Editorial closure audit: Human Fighter qualitative class design complete (16 classes, 48 talent options). No new gameplay decision made. Equipment catalogs, global mechanics, numerical balance, source verification and implementation edge cases remain separate workstreams. Level 40 inherits existing passives; no additional passive or talent specified.
 
 32. Owner corrected premature closure in decision 31: active kits and talent choices remain approved, but inherited-passive review and minor qualitative mechanics remain open. Complete those, equipment catalogs and global mechanics before starting Human Mystic. Numerical balance remains separate.
+
+33. Owner approved: Accuracy talent increases physical basic-attack accuracy with any compatible weapon; it does not modify skill-specific hit formulas. Persists through all Warrior descendants.

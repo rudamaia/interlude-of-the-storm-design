@@ -4,3 +4,5 @@ As of 2026-12-16 the Human Fighter active kits and talent selections are approve
 Read HUMAN-FIGHTER.md, PROGRESSION-TABLE.md, DECISION-LOG.md, DESIGN-PRINCIPLES.md, BALANCING.md and THIRD-JOB-REFERENCES.md. FIRST-JOB-RECOVERY.md is historical evidence, not an active backlog.
 
 Owner-directed order: finish inherited-passive review and remaining qualitative mechanics one decision at a time; then define NG–S equipment catalogs and armor choices; then global mechanics (CP, XP, targeting/input UX and objectives). Human Mystic is explicitly suspended until these are complete. Numerical balance, retail provenance verification and implementation remain separate workstreams. No numeric tuning or implementation authorized by this pass. Preserve approved Focus Chance placement and Rapid Shot naming. Use original distinct assets and presentation.
+
+Accuracy talent increases physical basic-attack accuracy with any compatible weapon; it does not modify skill-specific hit formulas. Persists through all Warrior descendants.
