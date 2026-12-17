@@ -37,3 +37,5 @@ Snipe (Hawkeye/Sagittarius level 25 talent): supersedes the stationary passive d
 Vicious Stance: permanent passive talent without MP upkeep for Gladiator, Treasure Hunter, Hawkeye and descendants; increases physical basic-attack critical damage, not indiscriminate skill or dagger blow damage.
 
 Focus Chance: permanent positional talent for Treasure Hunter/Adventurer; reduces frontal blow success, increases lateral success and increases rear success further. Does not modify basic attack critical chance or remove Backstab positional requirement. Exact angles and modifiers require original Interlude verification and numerical tuning.
+
+Mirage: approved MOBA adaptation introduces per-attacker temporary Target Lockout on a successful Mirage proc. Clear target and interrupt automatic attack sequence; prevent manual and automatic reacquisition of Adventurer during lockout. Attacker can target others; Adventurer remains vulnerable to area damage. No invisibility, invulnerability or stun. Proc chance, duration, lockout and internal interval deferred; exact retail triggers unverified. This supersedes immediate reacquisition proposals.
