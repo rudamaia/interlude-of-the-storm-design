@@ -106,3 +106,5 @@ Status: approved unless marked proposed/pending. This is a reconstructed rationa
 63. Owner approved: Shield remains part of weapon configuration; original shield-specific additional armor set bonuses activate only with the corresponding shield, independently of base set bonuses.
 
 64. Owner approved: Approved No Grade catalog: Falchion (one-handed sword), Flanged Mace (one-handed blunt), Zweihander (two-handed sword), Great Spear (polearm), Shining Knife (dagger), Composite Bow (bow), Bone Shield, Wooden light armor and Bronze heavy armor. Shield optional with compatible one-handed sword/blunt. Exact retail item names, IDs, stats, generic gloves/boots and assets require validation; no numerical tuning approved.
+
+65. Owner approved: Approved D Grade (level 10): Elven Long Sword, Bonebreaker, Claymore, Glaive, Mithril Dagger, Light Crossbow; Brigandine heavy and Manticore Skin light only; Brigandine Shield with original conditional set bonus. Preserve original set bonuses, exclude helmets. Exact retail stats, item IDs, generic gloves/boots and assets require validation; numerical tuning deferred.
