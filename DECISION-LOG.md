@@ -70,3 +70,7 @@ Status: approved unless marked proposed/pending. This is a reconstructed rationa
 45. Owner approved: Esprit and Acrobatic Move require actual voluntary running displacement, including in combat; blocked movement and forced displacement do not qualify. Numerical activation timing deferred.
 
 46. Owner approved: Snipe (Hawkeye/Sagittarius level 25 talent): supersedes the stationary passive design. Active bow-required skill on hold D, tap D remains Rapid Shot; independent cooldowns. Increases P.Atk, Accuracy, Critical Rate and Attack Range; mandatory immobility for full duration, no voluntary cancellation; attacks and skills permitted; dynamic range indicator. Duration, cooldown and magnitudes deferred. Original retail details still require source verification.
+
+47. Owner approved: Vicious Stance: permanent passive talent without MP upkeep for Gladiator, Treasure Hunter, Hawkeye and descendants; increases physical basic-attack critical damage, not indiscriminate skill or dagger blow damage.
+
+48. Owner approved: Focus Chance: permanent positional talent for Treasure Hunter/Adventurer; reduces frontal blow success, increases lateral success and increases rear success further. Does not modify basic attack critical chance or remove Backstab positional requirement. Exact angles and modifiers require original Interlude verification and numerical tuning.
