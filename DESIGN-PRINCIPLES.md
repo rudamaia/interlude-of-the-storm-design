@@ -103,3 +103,5 @@ Owner approved excluding Healing Fountains. Preserve natural class sustain, reco
 Owner approved excluding Regeneration Globes. Minions do not drop universal HP/MP recovery globes. Preserve class-specific sustain, support skills and strategic return to base, consistent with decisions 101–102.
 
 Owner approved HotS-style Mercenary Camps using Lineage II monsters: neutral camps grant shared team XP on eligible kills, capture after defeating camp monsters, captured monsters push the corresponding lane, periodic camp respawn and distinct camp categories. Monster selection, locations, stats, capture and respawn timing deferred to map design and balancing.
+
+Owner approved Raid Bosses as high-difficulty strategic map objectives using Lineage II identity and HotS objective structure. Boss-specific abilities, resistances, shared team XP and map-specific strategic rewards, including lane pressure or temporary team benefits. Encourage cooperative tank/healer/DPS play; preserve existing approved boss immunities including Lethal restrictions. Boss selection, encounter design, rewards and numerical values deferred to map design and balancing.
