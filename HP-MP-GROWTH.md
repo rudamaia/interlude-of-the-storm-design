@@ -1,0 +1,28 @@
+# Human Fighter HP/MP growth
+
+
+## HP/MP growth — decision 116
+Owner approved C2 mapping MOBA 1/10/20/30/40 to Interlude 1/20/40/68/80, piecewise linear effective level. Normalize intermediate growth segments to meet the next class base anchor continuously, preserving source endpoints and no artificial promotion bonus. For a segment of length N, source base B, increment A and next base C, use M=2*(C-B-A*N)/(N*(N+1)); evaluate B+A*n+M*n*(n+1)/2. Keep final segment source coefficient. Third-job kit unlock at MOBA 30 does not move the original growth boundary at effective level 76. Apply racial CON/MEN multipliers separately; preserve resource percentages. No CP. See [HP-MP-GROWTH.md](HP-MP-GROWTH.md). This is a MOBA adaptation, not verified retail data. Dark Fighter numeric validation and Unity integration remain pending.
+
+Source: https://github.com/Hl4p3x/L2JServer_C6_Interlude/tree/f3d3b329657c0f031dab107e6d4ceb5ddad0bea6 ; dist/game/data/stats/playerTemplates.xml and statBonus.xml; java/org/l2jserver/gameserver/model/skills/Formulas.java. Historical formula corroboration: https://github.com/oonym/l2InterludeServer/blob/4a89de6427a4148308aaedc24f87c5db93b35f40/L2J_Server/java/net/sf/l2j/gameserver/skills/Formulas.java . Independent coefficient corroboration unavailable. All source HP mods .37, MP mods .14; CON43=1.58, MEN25=1.28.
+
+|ID|Class|Base level|HP base|HP add|MP base|MP add|
+|---|---|---|---|---|---|---|
+|0|Human Fighter|1|80|11.83|30|5.46|
+|1|Warrior|20|327|33|144|9.9|
+|4|Knight|20|327|29.7|144|9.9|
+|7|Rogue|20|327|27.5|144|9.9|
+|2|Gladiator|40|1044|49.4|359.1|19.5|
+|3|Warlord|40|1044|54.6|359.1|19.5|
+|5|Paladin|40|972.3|46.8|359.1|19.5|
+|6|Dark Avenger|40|972.3|46.8|359.1|19.5|
+|8|Treasure Hunter|40|924.5|41.6|359.1|19.5|
+|9|Hawkeye|40|924.5|44.2|359.1|19.5|
+|88|Duelist|76|3061.8|63.08|1155.6|24.9|
+|89|Dreadnought|76|3274.2|69.72|1155.6|24.9|
+|90|Phoenix Knight|76|2883.9|59.76|1155.6|24.9|
+|91|Hell Knight|76|2883.9|59.76|1155.6|24.9|
+|93|Adventurer|76|2623.7|53.12|1155.6|24.9|
+|92|Sagittarius|76|2729.9|56.44|1155.6|24.9|
+
+All six routes checked monotonic across 40 levels. CSV values rounded to six decimal places for export; formula is authoritative. No equipment or skills included. Delayed class choice behavior not specified by this table (assumes on-time transfers).
