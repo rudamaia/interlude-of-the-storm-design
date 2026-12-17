@@ -141,3 +141,5 @@ Owner approved talent selection at levels 5/15/25/35: immediate application, per
 Owner approved HotS-style Fog of War: shared allied vision, unseen areas concealed, terrain occlusion, and bush concealment as an environmental MOBA mechanic. Do not invent class invisibility or detection skills for the Interlude kits. Mirage, Trick and Bluff remain target disruption/Target Lockout, not invisibility. Exact visibility parameters and implementation details deferred.
 
 Owner approved HotS-style collision and body blocking: allied and enemy heroes and minions have physical collision; positioning enables tactical blocking. Movement skills and summons follow their specific rules, including existing anti-exploit summon constraints. Collider dimensions and pathfinding details deferred to implementation.
+
+Owner approved no universal mounts or mount-based travel acceleration. Preserve class movement speed advantages both in and out of combat, including rotations and objective access. Movement skills, talents and buffs retain their strategic value. Map scale and travel distances should account for natural class movement speeds. Numerical map and speed tuning deferred.
