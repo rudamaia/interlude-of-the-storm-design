@@ -89,3 +89,5 @@ Owner approved removal of temporary buffs and debuffs on death, retaining equipm
 Owner approved level-up resource handling: preserve current HP and MP percentages when their maxima increase through natural level progression; no additional restoration of HP, MP or Shot Charges; no cooldown reset. Dead characters receive shared progression without resurrection. Existing skill-specific resource rules remain intact.
 
 Owner approved uninterrupted class evolution during combat at levels 10/20/30. Retained skills preserve cooldowns; direct upgrades inherit remaining cooldown time; genuinely new skills are immediately available. Passives and masteries update automatically; HP/MP percentages and existing buffs/debuffs persist. Existing explicit skill-specific transition rules remain intact.
+
+Owner approved talent selection at levels 5/15/25/35: immediate application, permanent choice for the match, manual selection may be deferred without blocking progression or class evolution, pending talents remain available at later milestones, no cooldown reset, preserve HP/MP percentages when maxima change. Talents are cumulative unlike replaceable equipment.
