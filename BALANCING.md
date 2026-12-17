@@ -101,3 +101,5 @@ Owner approved action-specific variable Shot Charges consumption, rather than we
 Owner confirmed Model A for Shot Charges: no regeneration during combat, natural regeneration exclusively out of combat, full restoration at base. Capacity, recharge rate and combat exit timing deferred to balancing.
 
 Owner approved three Shot Charges activation modes: OFF (no consumption), SKILLS ONLY (eligible skills only), ALL (eligible basic attacks and skills). One dedicated input cycles the modes outside Q/W/E/D/R. All modes use the shared pool and action-specific costs; insufficient-charge behavior and initial mode remain open.
+
+Owner approved insufficient Shot Charges behavior: execute eligible action normally without amplification when reserve is below its cost; no partial consumption; retain selected activation mode and resume amplification automatically when sufficient charges return; empty reserve indicator greyed out. Shots conceptual design complete; numerical tuning, exact eligibility verification, initial mode and minor UI details deferred.
