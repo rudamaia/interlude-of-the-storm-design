@@ -212,3 +212,6 @@ Status: approved unless marked proposed/pending. This is a reconstructed rationa
 
 
 Dark Fighter numeric baseline for decision 116 is now calculated and validated across all four on-time routes; see [HP-MP-GROWTH.md](HP-MP-GROWTH.md) and [dark-fighter-hp-mp.csv](dark-fighter-hp-mp.csv). Delayed transfers, independent coefficient corroboration and Unity integration remain pending.
+
+
+117. Owner approved delayed class transfer resource behavior: team level and natural HP/MP growth continue while the current class remains active. On transfer recalculate maxima for the selected class at current effective level and preserve current HP/MP percentages, without bonus healing, shot refill or cooldown reset. Implementation proposal (not separately owner-approved): extend the current normalized segment beyond its next growth anchor using its terminal derivative, rather than extrapolating quadratic acceleration; verify against all legal delayed-transfer routes before adoption. Shared ancestry segments have identical next base anchors in the current Fighter dataset. Decision 116 on-time tables remain unchanged. HP/MP growth design baseline complete for both Fighter races; independent coefficient corroboration and Unity implementation/tests remain outstanding. Regeneration and skill/equipment modifiers are separate balance work.
