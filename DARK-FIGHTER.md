@@ -45,3 +45,6 @@ Both auras are passive adaptations of real self-buffs. Standard effect-group rul
 
 ## HP/MP growth — decision 116
 Owner approved C2 mapping MOBA 1/10/20/30/40 to Interlude 1/20/40/68/80, piecewise linear effective level. Normalize intermediate growth segments to meet the next class base anchor continuously, preserving source endpoints and no artificial promotion bonus. For a segment of length N, source base B, increment A and next base C, use M=2*(C-B-A*N)/(N*(N+1)); evaluate B+A*n+M*n*(n+1)/2. Keep final segment source coefficient. Third-job kit unlock at MOBA 30 does not move the original growth boundary at effective level 76. Apply racial CON/MEN multipliers separately; preserve resource percentages. No CP. See [HP-MP-GROWTH.md](HP-MP-GROWTH.md). This is a MOBA adaptation, not verified retail data. Dark Fighter numeric validation and Unity integration remain pending.
+
+
+Dark Fighter numeric baseline for decision 116 is now calculated and validated across all four on-time routes; see [HP-MP-GROWTH.md](HP-MP-GROWTH.md) and [dark-fighter-hp-mp.csv](dark-fighter-hp-mp.csv). Delayed transfers, independent coefficient corroboration and Unity integration remain pending.
