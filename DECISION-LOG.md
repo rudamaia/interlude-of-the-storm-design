@@ -160,3 +160,5 @@ Status: approved unless marked proposed/pending. This is a reconstructed rationa
 90. Owner approved no artificial simultaneous buff slot cap. Compatible buffs coexist without slot overflow or eviction; original Interlude incompatibility, replacement and dispel rules remain. Divine Inspiration is unnecessary as a slot expansion mechanic. This explicitly supersedes original slot-cap/overflow preservation in decision 88.
 
 91. Owner approved no global crowd-control diminishing returns. Preserve Interlude resistance categories, effect-specific success probabilities and existing approved control mechanics. Evaluate sustained stun-lock risk through duration, cooldown and success probability balancing; exact formulas and values deferred.
+
+92. Owner approved no friendly fire: offensive basic attacks, skills, AoE and hostile debuffs cannot affect allies; beneficial healing, buffs and resurrection respect allied affiliation and skill eligibility. Summons inherit owner affiliation. No PK, Karma, PvP Flag or forced allied attacks. Neutral monsters have separate eligibility rules. Existing approved HP costs and allied damage transfer mechanics remain intact.
