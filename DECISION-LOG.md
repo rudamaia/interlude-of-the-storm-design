@@ -184,3 +184,5 @@ Status: approved unless marked proposed/pending. This is a reconstructed rationa
 102. Owner approved excluding Healing Fountains. Preserve natural class sustain, recovery passives, talents, equipment, support skills and strategic return to base. No universal lane-side healing fountains. Existing base recovery and shot recharge rules remain intact.
 
 103. Owner approved excluding Regeneration Globes. Minions do not drop universal HP/MP recovery globes. Preserve class-specific sustain, support skills and strategic return to base, consistent with decisions 101–102.
+
+104. Owner approved HotS-style Mercenary Camps using Lineage II monsters: neutral camps grant shared team XP on eligible kills, capture after defeating camp monsters, captured monsters push the corresponding lane, periodic camp respawn and distinct camp categories. Monster selection, locations, stats, capture and respawn timing deferred to map design and balancing.
