@@ -125,3 +125,5 @@ Owner approved uninterrupted class evolution during combat at levels 10/20/30. R
 Owner approved talent selection at levels 5/15/25/35: immediate application, permanent choice for the match, manual selection may be deferred without blocking progression or class evolution, pending talents remain available at later milestones, no cooldown reset, preserve HP/MP percentages when maxima change. Talents are cumulative unlike replaceable equipment.
 
 Owner approved no universal mounts or mount-based travel acceleration. Preserve class movement speed advantages both in and out of combat, including rotations and objective access. Movement skills, talents and buffs retain their strategic value. Map scale and travel distances should account for natural class movement speeds. Numerical map and speed tuning deferred.
+
+Owner approved excluding Healing Fountains. Preserve natural class sustain, recovery passives, talents, equipment, support skills and strategic return to base. No universal lane-side healing fountains. Existing base recovery and shot recharge rules remain intact.
