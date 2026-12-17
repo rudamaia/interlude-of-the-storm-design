@@ -95,3 +95,7 @@ Shield Block: preserve Interlude baseline of automatic probabilistic directional
 Guard Stance: calculate damage against the protected ally normally, then redirect the approved fraction of post-mitigation damage to Knight without a second P.Def, M.Def, evasion or Shield Block calculation. Direct attacks retain normal defenses. Redirect fraction deferred.
 
 Guard Stance overlap: multiple Knights may protect the same area; only the most effective eligible Guard Stance applies per incoming attack. Knights may protect other Knights. Redirected damage cannot be redirected again.
+
+PvP Hate/Vengeance overlap: newest valid taunt replaces previous taunt per target, without adding durations. Sanctuary and Lionheart retain independent effect timers.
+
+Tank death immediately ends its active PvP Hate/Vengeance taunts and restores target control. Sanctuary persists for its remaining independent duration. Phoenix Knight resurrection does not restore previous taunts.
