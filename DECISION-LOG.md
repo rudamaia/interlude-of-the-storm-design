@@ -391,3 +391,7 @@ Level 15 Boost HP (211) adds 100% of the natural flat HP contribution, retaining
 
 ### Decision 170 — Warrior Fast HP Recovery talent (owner approved)
 Level 15 talent adds 100% of natural Fast HP Recovery (212) flat regeneration contribution, continuous in/out of combat, respecting original ancestry and C2 rank acquisition. Warrior ranks 1/2 at effective 24/32; both Gladiator and Warlord branches ranks 3–8 at 40/46/52/58/68/74. Use verified XML rank table, not illustrative calculations; rank 8 +4 HP per tick, talent adds 4/3 HP/s (80 HP/min). Base recovery override unchanged. Structured/runtime sync pending.
+
+
+### Decision 171 — Warrior Accuracy talent (owner approved)
+Preserve original Accuracy (256) toggle +3 accCombat, auxiliary key 1, activation MP 1, recurring MpConsumePerLevel coefficient 0.2 every 5 seconds, automatic deactivation on insufficient MP. Talent unlocks toggle, no doubled effect. Decision 152 remains binding. Warrior level 15 talent review complete. Next Human Knight Shield Mastery. Structured/runtime sync pending.
