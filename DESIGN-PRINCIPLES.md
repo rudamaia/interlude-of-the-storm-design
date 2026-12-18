@@ -326,3 +326,7 @@ Hawkeye/Sagittarius selected Snipe duration 15s, cooldown 60s from activation. P
 
 ### Decision 190 — Reflect Damage active buff (owner approved)
 Dark Avenger/Hell Knight selected Reflect Damage (86) is an active buff on auxiliary key 1, duration 60s, cooldown 90s from activation, no voluntary cancellation or recurring MP. Preserve original reflection 10/15/20%, melee basic attacks only, no mitigation or recursive reflection. Source initial MP 4/5/5 plus completion MP 14/17/19; exact handler semantics pending. Preserve source rank acquisition and existing progression mapping. Supersedes permanent passive adaptation. Structured/runtime sync pending. Next review Focus Chance.
+
+
+### Decision 191 — Focus Chance active buff (owner approved)
+Treasure Hunter/Adventurer selected Focus Chance (356) is an active buff on auxiliary key 1, duration 30s, cooldown 60s from activation, no voluntary cancellation or recurring MP. Preserve 36 MP, 2s cast, dagger requirement, single rank, positional multipliers front .7/side 1.3/rear 1.6 applied to Blow success per prior approved adaptation (source XML modifies rCrit). Supersedes permanent passive adaptation. Structured/runtime sync pending. Continue operation-type audit.
