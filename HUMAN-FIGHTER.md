@@ -341,3 +341,7 @@ Verified consistency with decisions 100, 101, 102, 116 and 117: preserve current
 
 ### Decision 168 — Deferred Tattoo selection (owner approved)
 At levels 5/10/20/30 make the Tattoo selector available without opening automatically. Player may defer confirmation without blocking combat or progression. Unconfirmed opportunities do not accumulate: the latest milestone supersedes earlier windows, with current slot and potency limits. Confirm once, then lock until next milestone. Tattoo functional design approved; original icon mapping, structured synchronization and Unity implementation/tests remain engineering work. Resume individual Human Fighter talent review at level 15 under decision 158.
+
+
+### Decision 169 — Warrior Boost HP talent (owner approved)
+Level 15 Boost HP (211) adds 100% of the natural flat HP contribution, retaining actual ancestry and C2 rank progression. Warrior ranks 1/2/3 at effective levels 20/28/36 grant 60/100/150 HP; Gladiator/Duelist retain rank 3; Warlord/Dreadnought advance ranks 4–10 at 43/49/55/62/66/70/74 with 200/250/300/350/400/440/480 HP. At MOBA 40 talent adds 150 vs 480 HP respectively (2.78% vs 7.87% of baseline including natural passive, excluding gear/Tattoos/other effects). Unequal synergy is intentional to preserve class identity; no universal multiplier policy reinstated. Source pinned C6 skill 211 XML and skill_trees.sql. Structured/runtime sync pending.
