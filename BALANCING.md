@@ -656,3 +656,7 @@ Selected Warlord/Dreadnought Thrill Fight (130) is an independent manual auxilia
 
 ### Decision 182 — Warlord auxiliary controls (owner approved)
 Warlord/Dreadnought Focus Attack natural toggle uses auxiliary key 1; selected Thrill Fight uses auxiliary key 2. Both independent, no hold input. Preserve all approved effects and costs; supersedes decision 181 key assignment and prior main-bar Focus Attack binding. Class-specific allocation explicitly approved; do not grant Accuracy or Vicious Stance through this allocation. Freed main-bar slot remains unassigned pending explicit design. Structured/runtime sync pending.
+
+
+### Decision 184 — Majesty auxiliary interaction (owner approved; numeric adaptation pending)
+Selected Paladin/Phoenix Knight Majesty (82) becomes manual auxiliary toggle on key 2, Holy Armor remains key 1. Pinned C6 XML verifies original P.Def multipliers 1.07/1.11/1.15, Evasion subtraction 2/4/6 (not P.Atk), activation MP 10/18/27, active buff duration 300s and reuse 10s. Knight rank 1 effective 20, Paladin/Dark Avenger ranks 2/3 effective 40/58. Restore original evasion tradeoff, activation cost and toggle lockout proposed for owner confirmation, not yet approved. Structured/runtime sync pending.
