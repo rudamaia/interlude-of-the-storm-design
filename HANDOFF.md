@@ -557,3 +557,7 @@ Warlord/Dreadnought Focus Attack natural toggle uses auxiliary key 1; selected T
 
 ### Decision 183 — Warlord level 25 review complete
 Owner reaffirmed decision 151 Polearm Mastery unchanged. Lionheart follows decision 180 with Provoke trigger; Thrill Fight follows 181/182. No new tuning. Structured/runtime sync pending.
+
+
+### Decision 184 — Majesty auxiliary interaction (owner approved; numeric adaptation pending)
+Selected Paladin/Phoenix Knight Majesty (82) becomes manual auxiliary toggle on key 2, Holy Armor remains key 1. Pinned C6 XML verifies original P.Def multipliers 1.07/1.11/1.15, Evasion subtraction 2/4/6 (not P.Atk), activation MP 10/18/27, active buff duration 300s and reuse 10s. Knight rank 1 effective 20, Paladin/Dark Avenger ranks 2/3 effective 40/58. Restore original evasion tradeoff, activation cost and toggle lockout proposed for owner confirmation, not yet approved. Structured/runtime sync pending.
