@@ -229,3 +229,7 @@ Supersedes progressive HP scaling. Both passive effects apply their full rank-sp
 
 ### Decision 146 — Reflect Damage permanent talent (owner approved)
 Dark Avenger/Hell Knight selected Reflect Damage (C6 skill 86) is permanent passive, no MP upkeep. Preserve reflectDam ranks 10/15/20 percent; only incoming basic melee attacks qualify, excluding ranged attacks and skill damage. Reflection does not mitigate incoming damage and cannot recursively trigger reflection. Original buff duration 1200s and base reuse 6s justify passive adaptation. Source fighter-passive-talent-source.json. Rank mapping, exact damage pipeline and runtime tests remain separate.
+
+
+### Decision 147 — Aegis original behavior (owner approved)
+C6 skill 316, single-rank passive, requires equipped shield. Preserve all-direction shield block eligibility (360 degrees), normal block probability, sDef multiplier 1.2 and pDef multiplier 1.1. Source fighter-passive-talent-source.json; directional handler and runtime tests remain separate. No guaranteed block.
