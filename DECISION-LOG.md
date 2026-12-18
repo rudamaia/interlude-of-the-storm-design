@@ -221,3 +221,7 @@ Dark Fighter numeric baseline for decision 116 is now calculated and validated a
 
 
 119. Owner approved continuous HP/MP regeneration: convert the original three-second tick amount into a per-second rate by dividing by three; integrate rate over simulation elapsed time, clamp to resource maxima, and retain fractional precision. No movement modifiers (decision 118). Base rates, level modifier and base-zone acceleration still require validation.
+
+
+## Regeneration numeric baseline (decisions 118–119)
+Pinned C6 source f3d3b329657c0f031dab107e6d4ceb5ddad0bea6: datatables/xml/PlayerTemplateData.java sets baseHpReg=1.5 and baseMpReg=.9; model/actor/instance/PlayerInstance.java getLevelMod=(89+level)/100; model/skills/Formulas.java calcHpRegen/calcMpRegen. With C2 effective level L (fractional evaluation), HP/s=max(1,(1.5+(L>10?(L-1)/10:.5))*((89+L)/100)*CONbonus)/3; MP/s=max(1,(.9+.03*(L-1))*((89+L)/100)*MENbonus)/3. Human CON/MEN bonuses 1.58/1.28; Dark 1.14/1.30. Unit server rates assumed, no movement modifiers, no skills/equipment/zone modifiers. Preserve original HP formula threshold. See [fighter-regeneration.csv](fighter-regeneration.csv). This is a source-derived baseline, not final gameplay tuning. Base-zone acceleration and passive modifiers remain pending; independent retail corroboration and Unity tests not performed.
