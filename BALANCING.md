@@ -487,3 +487,7 @@ Globally exclude Acrobat (173), Boost Breath (195), Quiver of Holding (418), Luc
 
 ### Decision 156 — Holy Armor auxiliary control (owner approved)
 Paladin and Phoenix Knight use auxiliary key 1 for Holy Armor (197) when its talent is selected. Neither class has Accuracy or Vicious Stance available. Preserve stable Accuracy 1 and Vicious Stance 2 wherever eligible; class-specific toggles may occupy the first otherwise unassigned auxiliary slot without displacing generic skills or dynamically compacting bindings. Holy Armor remains a manual independent MP-consuming toggle with Dark resistance per decision 153. Exact original periodic cost handler remains to be verified. Structured records, generated tables and Unity integration/tests pending.
+
+
+### Decision 157 — Holy Armor recurring MP (owner approved)
+Holy Armor remains a manual toggle on auxiliary key 1, with Dark resistance 7%/10%, recurring MP consumption and automatic deactivation on insufficient MP. Preserve original C6 cost and cadence once verified; no speculative upkeep coefficient or interval approved. C6 L2J XML lists mpConsume 7/9 and periodic ManaDamOverTime time=5 val=0; this is insufficient to establish retail upkeep. Exact activation charge behavior also remains to be verified. Numeric source investigation and structured/runtime synchronization pending; do not treat zero upkeep as approved.
