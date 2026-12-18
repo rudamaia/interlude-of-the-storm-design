@@ -279,3 +279,7 @@ All previously delineated formulas, numerical values, rank policies, equipment, 
 
 ### Decision 132 — Sanctuary duration (owner approved)
 Sanctuary lasts exactly 15 seconds from successful application through Hate/Vengeance, not 15 seconds after taunt expiration. This preserves original C6 skill 97 duration. Independent enemy-bound timer survives taunt expiration and applying tank death; durations do not stack. Decision 131 damage scope and magnitude remain binding. Sanctuary design is defined; implementation/testing separate. This supersedes any proposed 3-second post-taunt window.
+
+
+### Decision 133 — Thrill Fight duration
+Owner approved Thrill Fight duration equal to Battle Roar duration, for Warlord and Dreadnought. Trigger on Battle Roar activation; no independent duration or reuse timer. Original attack speed rank modifiers retained. Movement speed penalty remains a separate unresolved adaptation question.
