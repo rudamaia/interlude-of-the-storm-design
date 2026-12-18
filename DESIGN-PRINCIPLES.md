@@ -147,3 +147,6 @@ Owner approved C2 mapping MOBA 1/10/20/30/40 to Interlude 1/20/40/68/80, piecewi
 
 
 127. Owner clarified every Armor Set must represent all five original armor slots (chest, legs, head, gloves, feet), regardless of original set-bonus membership. Fill missing slots with equivalent-grade and equivalent equipment-tier original pieces, preserving source set bonus requirements separately. Full-body armor covers chest and legs once. Aggregate P.Def includes all five slots, including helmet without a runtime slot or visual requirement; fighter residual innate P.Def is 4 before level scaling. Shield remains separate. Exact complementary item IDs and values require source audit; no invented set bonuses. Apply to all grades and both fighter rosters.
+
+
+128. Owner approved Bronze Set (NG Heavy, chest ID 26) granting +5% P.Def as an original Interlude of the Storm adaptation, not a retail Interlude set bonus. Apply a separate 1.05 P.Def multiplier while the Bronze Set is equipped, independent of shield selection. Preserve complete armor slot aggregate under decision 127. Exact operation priority relative to other modifiers and Unity implementation/tests remain pending.
