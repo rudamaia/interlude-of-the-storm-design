@@ -182,3 +182,7 @@ All source-verified natural combat passives are automatic, inherited by class an
 - Hell Knight: Weapon Mastery, Armor Mastery, Magic Resistance, Focus Mind, Sword Blunt Mastery, Wisdom, Health
 - Sagittarius: Weapon Mastery, Armor Mastery, Boost Attack Speed, Esprit, Critical Power, Dagger Mastery, Acrobatic Move, Wisdom, Skill Mastery
 - Adventurer: Long Shot, Weapon Mastery, Armor Mastery, Esprit, Bow Mastery, Acrobatic Move, Wisdom, Skill Mastery
+
+
+### Decision 150 — impactful passive specialization (owner approved)
+Each selected passive specialization adds 100% of the natural passive contribution, not 100% of the entire character stat. Supersedes adjacent-rank delta and half-strength single-rank proposals. Additive operations double their contribution with one matching talent; multiplicative operations double deviation from unity (1.1 -> 1.2, .8 -> .6, 2 -> 3). Multiple matching selections contribute independently; natural ranks remain highest eligible source rank, with original predicates. Early starter talents use first source rank before natural acquisition as existing proposal, then track natural rank where available; exact cross-class rank mapping remains pending. Wisdom/Health 20% -> 40% resistance; Skill Mastery stat +2 -> +4. Discrete mechanics (including polearm target count), probability caps and other incompatibilities require separate evaluation. No new slots, no free MP-consuming toggle conversions. Unity and generated tables not yet validated.
