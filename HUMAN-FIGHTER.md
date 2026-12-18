@@ -205,3 +205,7 @@ All selected Lionheart talents retain original 60-second effect duration, 900-se
 
 ### Decision 140 — Sonic Move shared internal reuse (owner approved)
 Gladiator/Duelist selected Sonic Move triggers on successful Focus/Rage charge generation, with shared internal reuse, no stacking or refresh during lockout. Preserve source values: skill 451, 15 seconds, additive run speed +40/+66 by rank. Public Interlude sources disagree on base reuse (60 vs 120 seconds); use pinned project C6 datapack to resolve, not an arbitrary override. Evidence: https://l2get.com/en/knowledge-base/interlude/skills/sonic-move and https://l2sanctum.net/wiki/interlude/skills/sonic-move . No additional MP or charge consumption introduced by the triggered talent. Exact reuse remains unverified against pinned source.
+
+
+### Decision 141 — Vicious Stance source values (owner approved)
+Selected Vicious Stance is a permanent passive for Gladiator, Treasure Hunter, Hawkeye and descendants, without MP upkeep. Preserve C6 skill 312 additive cAtkAdd operation (order 0x40), unenchanted ranks 1–20: 35, 48, 64, 84, 109, 139, 166, 196, 229, 266, 306, 349, 379, 410, 443, 475, 509, 542, 576, 609. Source: fighter-passive-talent-source.json. Apply to basic physical critical attacks only per approved adaptation, not critical chance or Blow skills; do not interpret as percent or flat final damage. MOBA milestone-to-source-rank mapping remains separate.
