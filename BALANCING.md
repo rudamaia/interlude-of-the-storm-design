@@ -176,3 +176,6 @@ Regeneration passive rank evidence: [fighter-regeneration-passives.csv](fighter-
 
 
 123. Owner approved original C6 player derived-stat multipliers using fractional C2 effective level L: F=(89+L)/100; P.Atk STRbonus*F, M.Atk INTbonus^2*F^2, P.Def F, M.Def MENbonus*F. Preserve original operation ordering; equipment replacement offsets and mastery ordering still require validation. Sources: Hl4p3x/L2JServer_C6_Interlude f3d3b329657c0f031dab107e6d4ceb5ddad0bea6 Formulas.java and oonym/l2InterludeServer 4a89de6427a4148308aaedc24f87c5db93b35f40 Formulas.java. Both L2J lineage, not independent retail proof. No Unity tests performed.
+
+
+Derived-stat source validation (stage 4.2): all 27 Fighter templates (Human IDs 0–9, 88–93; Dark Elf IDs 31–37, 106–109) share raw base P.Atk 4, M.Atk 6, P.Def 80, M.Def 41. Source: Hl4p3x/L2JServer_C6_Interlude f3d3b329657c0f031dab107e6d4ceb5ddad0bea6 dist/game/data/stats/playerTemplates.xml. These are raw template inputs, not equipped combat stats. Preserve source baseline under existing authenticity directive; equipment offsets, weapon replacement/addition and mastery ordering pending. No independent retail corroboration or Unity tests.
