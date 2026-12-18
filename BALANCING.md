@@ -672,3 +672,7 @@ Owner identified unintended active-buff-to-toggle conversions. Thrill Fight and 
 
 ### Decision 187 — Thrill Fight timed commitment (owner approved)
 Warlord/Dreadnought selected Thrill Fight is an active buff on auxiliary key 2, duration 30s, cooldown 60s from activation, no voluntary cancellation, no recurring MP. Preserve +5%/+10% attack speed, -20% movement speed, activation MP 21/25, rank 1 at MOBA25 and rank 2 at26. Focus Attack remains independent auxiliary key 1 toggle. Supersedes indefinite toggle and 3s lockout in 136/181; external dispel/death and eligible Skill Mastery follow existing rules. Structured/runtime sync pending.
+
+
+### Decision 188 — Majesty timed commitment (owner approved)
+Paladin/Phoenix Knight selected Majesty is an active buff on auxiliary key 2, duration 30s, cooldown 60s from activation, no voluntary cancellation or recurring MP. Preserve P.Def +7/11/15%, P.Atk -7/11/15%, no Evasion penalty, activation MP 10/18/27, rank 2 at MOBA25 and rank 3 at27. Holy Armor key 1 unchanged. Supersedes indefinite toggle and 3s lockout in 184/185. Structured/runtime sync pending. Next review Reflect Damage under decision 186.
