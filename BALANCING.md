@@ -696,3 +696,7 @@ Existing Hawkeye/Sagittarius level-25 Hawk Eye talent (131) is an active buff on
 
 ### Decision 193 — Deflect Arrow active buff (owner approved)
 Human Knight and descendants selected level-15 Deflect Arrow (112) is an active buff on auxiliary key 3, duration 60s, cooldown 90s from activation, no voluntary cancellation or recurring MP. Preserve bowWpnVuln .84/.76/.68/.60, MP 11/14/19/22, 1.5s source cast, approved rank mapping (MOBA15/16/22/24). Supersedes permanent passive in 174. Structured/runtime sync pending.
+
+
+### Decision 194 — Judgment critical damage suppression (owner approved)
+Dark Avenger/Hell Knight selected Judgment (401) remains incorporated into Shield Stun/Shield Slam, replacing previous incoming critical vulnerability with outgoing enemy critical damage reduction: source cAtk multipliers .75 ranks1–5, .70 ranks6–9, .65 rank10, duration 30s. No additional Judgment direct damage, MP cost or slot. Source effectPower40 and MEN resistance; exact application formula and rank acquisition mapping pending. Structured/runtime sync pending.
