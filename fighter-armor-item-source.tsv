@@ -1,0 +1,526 @@
+id	name	bodypart	grade	p_def	m_def
+21	Shirt	chest	none	36	
+22	Leather Shirt	chest	none	43	
+23	Wooden Breastplate	chest	none	47	
+24	Bone Breastplate	chest	none	50	
+25	Piece Bone Breastplate	chest	none	62	
+26	Bronze Breastplate	chest	none	68	
+27	Hard Leather Shirt	chest	none	53	
+28	Pants	legs	none	22	
+29	Leather Pants	legs	none	27	
+30	Hard Leather Pants	legs	none	29	
+31	Bone Gaiters	legs	none	32	
+32	Piece Bone Gaiters	legs	none	39	
+33	Hard Leather Gaiters	legs	none	33	
+34	Bronze Gaiters	legs	none	43	
+35	Cloth Shoes	feet	none	9	
+36	Leather Sandals	feet	none	9	
+37	Leather Shoes	feet	none	13	
+38	Low Boots	feet	none	15	
+39	Boots	feet	none	17	
+40	Leather Boots	feet	d	19	
+41	Cloth Cap	head	none	13	
+42	Leather Cap	head	none	16	
+43	Wooden Helmet	head	none	19	
+44	Leather Helmet	head	none	23	
+45	Bone Helmet	head	d	29	
+46	Bronze Helmet	head	d	33	
+47	Helmet	head	d	37	
+48	Short Gloves	gloves	none	9	
+49	Gloves	gloves	none	13	
+50	Leather Gloves	gloves	none	15	
+51	Bracer	gloves	none	17	
+52	Hemp Cloak	underwear	none	2	
+53	Cotton Cloak	underwear	none	3	
+54	Silk Cloak	underwear	none	4	
+55	Cotton Undergarment	underwear	none	4	
+56	Wool Undergarment	underwear	none	5	
+58	Mithril Breastplate	chest	d	95	
+59	Mithril Gaiters	legs	d	61	
+60	Composite Armor	fullarmor	c	224	
+61	Mithril Gloves	gloves	d	29	
+62	Mithril Boots	feet	c	32	
+63	Gauntlets	gloves	d	24	
+64	Composite Boots	feet	c	36	
+347	Ring Mail Breastplate	chest	d	77	
+348	Scale Mail	chest	d	87	
+349	Compound Scale Mail	chest	d	95	
+350	Dwarven Scale Mail	chest	d	95	
+351	Blast Plate	chest	d	97	
+352	Brigandine Tunic	chest	d	103	
+353	Half Plate Armor	chest	d	111	
+354	Chain Mail Shirt	chest	c	120	
+355	Dwarven Chain Mail Shirt	chest	c	129	
+356	Full Plate Armor	fullarmor	c	239	
+357	Zubei's Breastplate	chest	b	157	
+358	Blue Wolf Breastplate	chest	b	166	
+359	Shining Dragon Armor	fullarmor	b	301	
+360	Armor of Victory	chest	b	175	
+361	Breastplate of Valor	chest	b	185	
+362	Glorious Armor	fullarmor	b	284	
+363	Red Flame Armor	fullarmor	b	301	
+364	Elven Crystal Breastplate	chest	b	175	
+365	Dark Crystal Breastplate	chest	a	171	
+366	Implosion Armor	fullarmor	b	284	
+367	Dark Dragon Armor	fullarmor	b	301	
+368	Elven Vagian Armor	fullarmor	b	284	
+369	Dark Vagian Armor	fullarmor	b	301	
+370	Complete Set of Plate Armor	fullarmor	b	284	
+371	Hell Plate	fullarmor	b	301	
+372	Art of Plate	fullarmor	b	284	
+373	Masterpiece Armor	fullarmor	b	301	
+374	Armor of Nightmare	fullarmor	a	293	
+375	Dragon Scale Mail	chest	s	198	
+376	Iron Plate Gaiters	legs	d	48	
+377	Scale Gaiters	legs	d	54	
+378	Compound Scale Gaiters	legs	d	61	
+379	Dwarven Scale Gaiters	legs	d	61	
+380	Plate Gaiters	legs	d	70	
+381	Chain Gaiters	legs	c	75	
+382	Dwarven Chain Gaiters	legs	c	80	
+383	Zubei's Gaiters	legs	b	98	
+384	Wolf Gaiters	legs	b	109	
+385	Gaiters of Victory	legs	b	109	
+386	Gaiters of Valor	legs	b	116	
+387	Elven Crystal Gaiters	legs	b	109	
+388	Dark Crystal Gaiters	legs	a	107	
+389	Dragon Scale Gaiters	legs	s	122	
+390	Cotton Shirt	chest	none	50	
+391	Puma Skin Shirt	chest	d	58	
+392	Lion Skin Shirt	chest	d	65	
+393	Mithril Banded Mail	chest	d	73	
+394	Reinforced Leather Shirt	chest	d	73	
+395	Manticore Skin Shirt	chest	d	77	
+396	Salamander Skin Mail	fullarmor	d	136	
+397	Mithril Shirt	chest	c	90	
+398	Plated Leather	chest	c	94	
+399	Rind Leather Armor	chest	c	97	
+400	Theca Leather Armor	chest	c	106	
+401	Drake Leather Armor	fullarmor	c	179	
+402	Chain Mail of Silence	fullarmor	b	213	
+403	Gust Chain Mail	fullarmor	b	225	
+404	Prairie Leather Armor	chest	b	131	
+405	Leather Armor of The Underworld	chest	b	139	
+406	Leather Suit of Concentration	fullarmor	b	213	
+407	Ace's Leather Armor	fullarmor	b	225	
+408	Guardian's Leather Armor	chest	b	131	
+409	Marksman's Leather Armor	chest	b	139	
+410	Unicorn Leather Armor	fullarmor	a	238	
+411	Dragon Leather Armor	fullarmor	s	237	
+412	Cotton Pants	legs	none	32	
+413	Puma Skin Gaiters	legs	d	36	
+414	Lion Skin Gaiters	legs	d	41	
+415	Mithril Banded Gaiters	legs	d	46	
+416	Reinforced Leather Gaiters	legs	d	46	
+417	Manticore Skin Gaiters	legs	d	48	
+418	Plated Leather Gaiters	legs	c	59	
+419	Rind Leather Gaiters	legs	c	60	
+420	Theca Leather Gaiters	legs	c	66	
+421	Prairie Leather Gaiters	legs	b	82	
+422	Gaiters of The Underworld	legs	b	87	
+423	Guardian's Leather Gaiters	legs	b	82	
+424	Marksman's Leather Gaiters	legs	b	87	
+425	Apprentice's Tunic	chest	none	17	
+426	Tunic	chest	none	18	
+427	Cotton Robe	fullarmor	none	35	
+428	Feriotic Tunic	chest	none	21	
+429	Leather Tunic	chest	none	25	
+430	Robe of Devotion	fullarmor	none	49	
+431	Robe of Magic	fullarmor	none	56	
+432	Cursed Tunic	chest	d	39	
+433	Elven Tunic	chest	d	43	
+434	White Tunic	chest	d	43	
+435	Mystic's Tunic	chest	d	43	
+436	Tunic of Knowledge	chest	d	49	
+437	Mithril Tunic	chest	d	52	
+438	Sage's Rag	fullarmor	d	90	
+439	Karmian Tunic	chest	c	60	
+440	Robe of Seal	fullarmor	c	105	
+441	Demon's Tunic	chest	c	69	
+442	Divine Tunic	chest	c	74	
+443	Tunic of Mana	chest	b	87	
+444	Sage's Robe	fullarmor	b	150	
+445	Paradia Tunic	chest	b	87	
+446	Inferno Tunic	chest	b	92	
+447	Tunic of Solar Eclipse	chest	b	87	
+448	Robe of Black Ore	fullarmor	b	150	
+449	Tunic of Summoning	chest	b	87	
+450	Otherworldly Robe	fullarmor	b	150	
+451	Elemental Tunic	chest	b	87	
+452	Tunic of Phantom	chest	b	92	
+453	Tunic of Grace	chest	b	87	
+454	Robe of Holy Spirit	fullarmor	b	150	
+455	Phoenix Tunic	chest	b	87	
+456	Cerberus Tunic	chest	b	92	
+457	Tunic of Aid	chest	b	87	
+458	Robe of Blessing	fullarmor	b	150	
+459	Dasparion's Robe	fullarmor	a	158	
+460	The Robe	fullarmor	s	158	
+461	Apprentice's Stockings	legs	none	10	
+462	Stockings	legs	none	11	
+463	Feriotic Stockings	legs	none	13	
+464	Leather Stockings	legs	none	16	
+465	Cursed Stockings	legs	d	24	
+466	Elven Stockings	legs	d	27	
+467	Dark Stockings	legs	d	27	
+468	Mystic's Stockings	legs	d	27	
+469	Stockings of Knowledge	legs	d	30	
+470	Mithril Stockings	legs	d	32	
+471	Karmian Stockings	legs	c	37	
+472	Demon's Stockings	legs	c	43	
+473	Divine Stockings	legs	c	46	
+474	Stockings of Mana	legs	b	55	
+475	Paradia Stockings	legs	b	55	
+476	Inferno Stockings	legs	b	58	
+477	Stockings of Solar Eclipse	legs	b	55	
+478	Stockings of Summoning	legs	b	55	
+479	Elemental Stockings	legs	b	55	
+480	Stockings of Phantom	legs	b	58	
+481	Stockings of Grace	legs	b	55	
+482	Phoenix Stockings	legs	b	55	
+483	Cerberus Stockings	legs	b	58	
+484	Stockings of Aid	legs	b	55	
+485	Tattoo of Power	underwear	none	53	
+486	Tattoo of Fire	underwear	d	73	
+487	Tattoo of Resolve	underwear	d	73	
+488	Tattoo of Flame	underwear	b	139	
+489	Tattoo of Bravery	underwear	c	110	
+490	Tattoo of Blood	underwear	a	132	
+491	Tattoo of Absolute	underwear	a	146	
+492	Tattoo of Soul	underwear	d	65	
+493	Tattoo of Avadon	underwear	b	117	
+494	Tattoo of Doom	underwear	b	125	
+495	Tattoo of Pledge	underwear	b	124	
+496	Tattoo of Divine	underwear	b	131	
+497	Chain Helmet	head	c	45	
+498	Steel Plate Helmet	head	c	49	
+499	Mithril Helmet	head	c	58	
+500	Great Helmet	head	c	51	
+501	Armet	head	b	62	
+502	Close Helmet	head	a	64	
+503	Zubei's Helmet	head	b	62	
+504	Dragon Helmet	head	s	77	
+505	Wolf Helmet	head	b	66	
+506	Shining Dragon Helmet	head	b	67	
+507	Helmet of Victory	head	b	66	
+508	Helmet of Valor	head	b	67	
+509	Glorious Helmet	head	a	65	
+510	Red Flame Helmet	head	a	71	
+511	Elven Crystal Helmet	head	b	66	
+512	Dark Crystal Helmet	head	a	69	
+513	Implosion Helmet	head	b	66	
+514	Dark Dragon Helmet	head	b	67	
+515	Elven Vagian Helm	head	a	65	
+516	Dark Vagian Helm	head	a	71	
+517	Composite Helmet	head	c	54	
+518	Hell Helm	head	a	71	
+519	Art of Helmet	head	b	66	
+520	Masterpiece Helm	head	a	71	
+521	Helmet of Silence	head	b	66	
+522	Gust Helmet	head	b	67	
+523	Prairie Helmet	head	b	66	
+524	Helm of The Underworld	head	b	67	
+525	Helmet of Concentration	head	b	66	
+526	Ace's Helmet	head	b	67	
+527	Guardian's Helmet	head	b	66	
+528	Marksman Helmet	head	b	67	
+529	Cap of Mana	head	c	58	
+530	Sage's Cap	head	b	62	
+531	Paradia Hood	head	c	58	
+532	Inferno Hood	head	b	62	
+533	Hood of Solar Eclipse	head	c	58	
+534	Hood of Black Ore	head	b	62	
+535	Hood of Summoning	head	c	58	
+536	Otherworldly Hood	head	b	62	
+537	Elemental Hood	head	c	58	
+538	Hood of Phantom	head	b	62	
+539	Hood of Grace	head	c	58	
+540	Hood of Holy Spirit	head	b	62	
+541	Phoenix Hood	head	c	58	
+542	Cerberus Hood	head	b	62	
+543	Hood of Aid	head	c	58	
+544	Hood of Blessing	head	b	62	
+545	Flame Helm	head	c	58	
+546	Helm of Bravery	head	b	62	
+547	Tallum Helm	head	a	69	
+548	Absolute Helm	head	b	62	
+549	Helm of Avadon	head	c	58	
+550	Helm of Doom	head	b	62	
+551	Helmet of Pledge	head	c	58	
+552	Divine Helm	head	b	62	
+553	Iron Boots	feet	d	24	
+554	Zubei's Boots	feet	b	41	
+555	Dragon Boots	feet	a	48	
+556	Wolf Boots	feet	b	41	
+557	Shining Dragon Boots	feet	b	44	
+558	Boots of Victory	feet	b	41	
+559	Boots of Valor	feet	b	44	
+560	Glorious Boots	feet	b	41	
+561	Red Flame Boots	feet	a	45	
+562	Elven Crystal Boots	feet	b	41	
+563	Dark Crystal Boots	feet	a	45	
+564	Implosion Boots	feet	b	44	
+565	Dark Dragon Boots	feet	b	44	
+566	Elven Vagian Boots	feet	b	41	
+567	Dark Vagian Boots	feet	b	44	
+568	Composite Boots	feet	b	41	
+569	Hell Boots	feet	b	44	
+570	Art of Boots	feet	b	41	
+571	Masterpiece Boots	feet	b	44	
+572	Boots of Silence	feet	b	41	
+573	Gust Boots	feet	a	45	
+574	Prairie Boots	feet	b	41	
+575	Boots of The Underworld	feet	a	45	
+576	Boots of Concentration	feet	b	41	
+577	Ace's Boots	feet	b	44	
+578	Guardian's Boots	feet	b	41	
+579	Marksman Boots	feet	b	44	
+580	Boots of Mana	feet	b	41	
+581	Sage's Boots	feet	b	44	
+582	Paradia Boots	feet	b	44	
+583	Majestic Boots	feet	a	48	
+584	Boots of Solar Eclipse	feet	b	41	
+585	Boots of Black Ore	feet	b	44	
+586	Boots of Summoning	feet	b	41	
+587	Otherworldly Boots	feet	b	44	
+588	Elemental Boots	feet	b	44	
+589	Boots of Phantom	feet	a	48	
+590	Boots of Grace	feet	b	44	
+591	Boots of Holy Spirit	feet	b	44	
+592	Phoenix Boots	feet	a	45	
+593	Cerberus Boots	feet	a	48	
+594	Boots of Aid	feet	b	41	
+595	Boots of Blessing	feet	b	41	
+596	Flame Boots	feet	b	45	
+597	Boots of Bravery	feet	b	45	
+598	Blood Boots	feet	a	45	
+599	Absolute Boots	feet	b	45	
+600	Avadon Boots	feet	b	41	
+601	Boots of Doom	feet	b	44	
+602	Boots of Pledge	feet	b	45	
+603	Divine Boots	feet	c	39	
+604	Crafted Leather Gloves	gloves	d	19	
+605	Leather Gauntlets	gloves	d	22	
+606	Rip Gauntlets	gloves	d	27	
+607	Ogre Power Gauntlets	gloves	d	29	
+608	Mithril Gauntlets	gloves	c	36	
+609	Gauntlets of Ghost	gloves	c	39	
+610	Saint Knight's Gauntlets	gloves	b	41	
+611	Soul Leech Gauntlets	gloves	b	44	
+612	Zubei's Gauntlets	gloves	b	41	
+613	Sand Dragon Gloves	gloves	a	48	
+614	Knight's Cloak	underwear	d	7	
+615	Cobweb Cloak	underwear	d	8	
+616	Cloak of Magic	underwear	d	11	
+617	Mithril Cloak	underwear	d	11	
+618	Cloak of Self Protection	underwear	c	13	
+619	Ancient Cloak	underwear	c	15	
+620	Cloak of Protection	underwear	c	16	
+621	Cloak of Hell	underwear	b	18	
+622	Holy Spirit's Cloak	underwear	a	18	
+623	Divine Cloak	underwear	a	19	
+624	Cloak of Invisibility	underwear	none	2	
+675	Silk Yarn Undergarment Set	underwear	none	6	
+676	Pure White Undergarment Set	underwear	none	9	
+677	One-Piece Swimsuit	underwear	d	10	
+678	Bikini Set	underwear	d	11	
+679	Cursed Undergarment Set	underwear	d	12	
+680	Mithril Undergarment Set	underwear	c	16	
+681	Fascination Undergarment Set	underwear	c	17	
+682	Demon's Undergarment Set	underwear	c	19	
+683	Holy Undergarment Set	underwear	b	22	
+684	Underwear of Rule	underwear	a	24	
+685	Crystal Swimsuit Set	underwear	s	26	
+2376	Avadon Breastplate	chest	b	157	
+2377	Mithril Scale Gaiters	legs	d	64	
+2378	Brigandine Gaiters	legs	d	64	
+2379	Avadon Gaiters	legs	b	98	
+2380	Blue Wolf Gaiters	legs	b	104	
+2381	Doom Plate Armor	fullarmor	b	270	
+2382	Tallum Plate Armor	fullarmor	a	278	
+2383	Majestic Plate Armor	fullarmor	a	293	
+2384	Zubei's Leather Shirt	chest	b	117	
+2385	Dark Crystal Leather Armor	chest	a	128	
+2386	Wooden Gaiters	legs	none	29	
+2387	Tempered Mithril Gaiters	legs	c	56	
+2388	Zubei's Leather Gaiters	legs	b	73	
+2389	Dark Crystal Leggings	legs	a	80	
+2390	Avadon Leather Armor	fullarmor	b	191	
+2391	Blue Wolf Leather Armor	fullarmor	b	202	
+2392	Leather Armor of Doom	fullarmor	b	202	
+2393	Tallum Leather Armor	fullarmor	a	209	
+2394	Nightmarish Leather Armor	fullarmor	a	220	
+2395	Majestic Leather Armor	fullarmor	a	220	
+2396	Elven Mithril Tunic	chest	d	54	
+2397	Tunic of Zubei	chest	b	78	
+2398	Blue Wolf Tunic	chest	b	83	
+2399	Tunic of Doom	chest	b	83	
+2400	Tallum Tunic	chest	a	86	
+2401	Elven Mithril Stockings	legs	d	34	
+2402	Stockings of Zubei	legs	b	49	
+2403	Blue Wolf Stockings	legs	b	52	
+2404	Stockings of Doom	legs	b	52	
+2405	Tallum Stockings	legs	a	53	
+2406	Avadon Robe	fullarmor	b	127	
+2407	Dark Crystal Robe	fullarmor	a	139	
+2408	Nightmare Robe	fullarmor	a	147	
+2409	Majestic Robe	fullarmor	a	147	
+2410	Nightmarish Tattoo	underwear	a	139	
+2411	Brigandine Helmet	head	d	41	
+2412	Plate Helmet	head	d	44	
+2413	Chain Hood	head	c	47	
+2414	Full Plate Helmet	head	c	58	
+2415	Avadon Circlet	head	b	62	
+2416	Blue Wolf Helmet	head	b	66	
+2417	Doom Helmet	head	b	66	
+2418	Helm of Nightmare	head	a	73	
+2419	Majestic Circlet	head	a	73	
+2420	Dragon Headgear	head	s	77	
+2421	The Hood	head	s	77	
+2422	Reinforced Leather Boots	feet	d	24	
+2423	Boots of Knowledge	feet	d	24	
+2424	Manticore Skin Boots	feet	d	27	
+2425	Brigandine Boots	feet	d	27	
+2426	Elven Mithril Boots	feet	d	27	
+2427	Salamander Skin Boots	feet	d	29	
+2428	Plate Boots	feet	d	29	
+2429	Chain Boots	feet	c	32	
+2430	Karmian Boots	feet	c	32	
+2431	Plated Leather Boots	feet	c	32	
+2432	Dwarven Chain Boots	feet	c	32	
+2433	Boots of Seal	feet	c	32	
+2434	Rind Leather Boots	feet	c	34	
+2435	Demon's Boots	feet	c	36	
+2436	Theca Leather Boots	feet	c	37	
+2437	Drake Leather Boots	feet	c	39	
+2438	Full Plate Boots	feet	c	39	
+2439	Blue Wolf Boots	feet	b	44	
+2440	Boots of Nightmare	feet	a	48	
+2441	Dark Legion Boots	feet	a	48	
+2442	Dasparion's Boots	feet	a	48	
+2443	Dragon Leather Boots	feet	s	51	
+2444	The Boots	feet	s	51	
+2445	Dragon Scale Boots	feet	a	48	
+2446	Reinforced Leather Gloves	gloves	d	24	
+2447	Gloves of Knowledge	gloves	d	24	
+2448	Manticore Skin Gloves	gloves	d	27	
+2449	Brigandine Gauntlets	gloves	d	27	
+2450	Elven Mithril Gloves	gloves	d	27	
+2451	Sage's Worn Gloves	gloves	d	29	
+2452	Reinforced Mithril Gloves	gloves	c	32	
+2453	Chain Gloves	gloves	c	32	
+2454	Karmian Gloves	gloves	c	32	
+2455	Plated Leather Gloves	gloves	c	33	
+2456	Dwarven Chain Gloves	gloves	c	34	
+2457	Gloves of Seal	gloves	c	34	
+2458	Rind Leather Gloves	gloves	c	34	
+2459	Demon's Gloves	gloves	c	36	
+2460	Theca Leather Gloves	gloves	c	37	
+2461	Drake Leather Gloves	gloves	c	39	
+2462	Full Plate Gauntlets	gloves	c	39	
+2463	Divine Gloves	gloves	c	39	
+2464	Avadon Gloves	gloves	b	41	
+2465	Chain Gloves of Silence	gloves	b	41	
+2466	Guardian's Gloves	gloves	b	41	
+2467	Gloves of Blessing	gloves	b	41	
+2468	Blessed Gloves	gloves	c	39	
+2469	Gloves of The Underworld	gloves	a	45	
+2470	Gloves of Phantom	gloves	a	48	
+2471	Dark Legion Gloves	gloves	a	48	
+2472	Dark Crystal Gloves	gloves	a	45	
+2473	The Gloves	gloves	s	51	
+2474	Dasparion's Gloves	gloves	a	48	
+2475	Doom Gloves	gloves	b	44	
+2476	Dragon Gauntlets	gloves	s	52	
+2477	Dragon Leather Gloves	gloves	s	51	
+2478	Tallum Gloves	gloves	a	45	
+2479	Gauntlets of Nightmare	gloves	a	48	
+2480	Elemental Gloves	gloves	b	44	
+2481	Gloves of Grace	gloves	b	44	
+2482	Majestic Gauntlets	gloves	a	48	
+2483	Gust Bracer	gloves	a	45	
+2484	Cerberus Gloves	gloves	a	48	
+2485	Implosion Gauntlets	gloves	b	44	
+2486	Paradia Gloves	gloves	b	44	
+2487	Blue Wolf Gloves	gloves	b	44	
+2488	Phoenix Gloves	gloves	a	45	
+2489	Gloves of Black Ore	gloves	a	45	
+2490	Cloak of Silence	underwear	none	5	
+2491	Golden Yarn Cloak	underwear	none	5	
+2492	Shadow Cloak	underwear	c	12	
+5709	Sealed Zubei's Gauntlets	gloves	b	41	
+5710	Zubei's Gauntlets - Heavy Armor	gloves	b	41	
+5711	Zubei's Gauntlets - Light Armor	gloves	b	41	
+5712	Zubei's Gauntlets - Robe	gloves	b	41	
+5713	Sealed Avadon Gloves	gloves	b	41	
+5714	Avadon Gloves - Heavy Armor	gloves	b	41	
+5715	Avadon Gloves - Light Armor	gloves	b	41	
+5716	Avadon Gloves - Robe	gloves	b	41	
+5717	Sealed Blue Wolf Gloves	gloves	b	44	
+5718	Blue Wolf Gloves - Heavy Armor	gloves	b	44	
+5719	Blue Wolf Gloves - Light Armor	gloves	b	44	
+5720	Blue Wolf Gloves - Robe	gloves	b	44	
+5721	Sealed Doom Gloves	gloves	b	44	
+5722	Doom Gloves - Heavy Armor	gloves	b	44	
+5723	Doom Gloves - Light Armor	gloves	b	44	
+5724	Doom Gloves - Robe	gloves	b	44	
+5725	Sealed Zubei's Boots	feet	b	41	
+5726	Zubei's Boots - Heavy Armor	feet	b	41	
+5727	Zubei's Boots - Light Armor	feet	b	41	
+5728	Zubei's Boots - Robe	feet	b	41	
+5729	Sealed Avadon Boots	feet	b	41	
+5730	Avadon Boots - Heavy Armor	feet	b	41	
+5731	Avadon Boots - Light Armor	feet	b	41	
+5732	Avadon Boots - Robe	feet	b	41	
+5733	Sealed Blue Wolf Boots	feet	b	44	
+5734	Blue Wolf Boots - Heavy Armor	feet	b	44	
+5735	Blue Wolf Boots - Light Armor	feet	b	44	
+5736	Blue Wolf Boots - Robe	feet	b	44	
+5737	Sealed Boots of Doom	feet	b	44	
+5738	Doom Boots - Heavy Armor	feet	b	44	
+5739	Doom Boots - Light Armor	feet	b	44	
+5740	Doom Boots - Robe	feet	b	44	
+5765	Dark Crystal Gloves - Heavy Armor	gloves	a	46	
+5766	Dark Crystal Gloves - Light Armor	gloves	a	46	
+5767	Dark Crystal Gloves - Robe	gloves	a	46	
+5768	Tallum Gloves - Heavy Armor	gloves	a	46	
+5769	Tallum Gloves - Light Armor	gloves	a	46	
+5770	Tallum Gloves - Robe	gloves	a	46	
+5771	Gauntlets of Nightmare - Heavy Armor	gloves	a	49	
+5772	Gauntlets of Nightmare - Light Armor	gloves	a	49	
+5773	Gauntlets of Nightmare - Robe	gloves	a	49	
+5774	Majestic Gauntlets - Heavy Armor	gloves	a	49	
+5775	Majestic Gauntlets - Light Armor	gloves	a	49	
+5776	Majestic Gauntlets - Robe	gloves	a	49	
+5777	Dark Crystal Boots - Heavy Armor	feet	a	46	
+5778	Dark Crystal Boots - Light Armor	feet	a	46	
+5779	Dark Crystal Boots - Robe	feet	a	46	
+5780	Tallum Boots - Heavy Armor	feet	a	46	
+5781	Tallum Boots - Light Armor	feet	a	46	
+5782	Tallum Boots - Robe	feet	a	46	
+5783	Boots of Nightmare - Heavy Armor	feet	a	49	
+5784	Boots of Nightmare - Light Armor	feet	a	49	
+5785	Boots of Nightmare - Robe	feet	a	49	
+5786	Majestic Boots - Heavy Armor	feet	a	49	
+5787	Majestic Boots - Light Armor	feet	a	49	
+5788	Majestic Boots - Robe	feet	a	49	
+6323	Sealed Phoenix Necklace	neck	a		76
+6324	Sealed Phoenix Earring	rear,lear	a		57
+6325	Sealed Phoenix Ring	rfinger,lfinger	a		38
+6326	Sealed Majestic Necklace	neck	a		80
+6327	Sealed Majestic Earring	rear,lear	a		60
+6328	Sealed Majestic Ring	rfinger,lfinger	a		40
+6373	Imperial Crusader Breastplate	chest	s	205	
+6374	Imperial Crusader Gaiters	legs	s	128	
+6375	Imperial Crusader Gauntlets	gloves	s	55	
+6376	Imperial Crusader Boots	feet	s	55	
+6378	Imperial Crusader Helmet	head	s	83	
+6379	Draconic Leather Armor	fullarmor	s	249	
+6380	Draconic Leather Gloves	gloves	s	55	
+6381	Draconic Leather Boots	feet	s	55	
+6382	Draconic Leather Helmet	head	s	83	
+6383	Major Arcana Robe	fullarmor	s	166	
+6384	Major Arcana Gloves	gloves	s	55	
+6385	Major Arcana Boots	feet	s	55	
+6386	Major Arcana Circlet	head	s	83	
+6394	Red Party Mask	face	none		
