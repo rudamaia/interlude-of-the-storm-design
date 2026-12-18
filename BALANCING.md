@@ -576,3 +576,7 @@ symbolId	dyeId	STR	DEX	CON	INT	WIT	MEN	classes
 179	4623	0	0	0	-4	4	0	2;3;5;6;8;9;12;13;14;20;21;23;24;27;28;33;34;36;37;40;41;46;48;55;57;88;89;90;91;92;93;94;95;96;99;100;101;102;103;104;106;107;108;109;110;111;113;114;117;118
 180	4624	0	0	0	0	4	-4	12;13;14;16;17;27;28;30;40;41;43;51;52;94;95;96;97;98;103;104;105;110;111;112;115;116
 ```
+
+
+### Decision 163 — Greater Dye transition (owner approved)
+Use ordinary Dye at level 5 and Greater Dye from level 10 onward, retaining all unlocked balanced potencies and original attribute-pair eligibility. Owner additionally requires a dedicated, easy-to-understand Tattoo selection widget communicating benefits and drawbacks clearly during play. Detailed interaction design remains proposed, not approved. Structured data and Unity implementation pending.
