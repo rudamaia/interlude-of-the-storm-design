@@ -425,3 +425,7 @@ Each selected passive specialization adds 100% of the natural passive contributi
 
 ### Decision 151 — Polearm Mastery specialization (owner approved)
 Selected Polearm Mastery talent doubles both natural additive P.Atk and atkCountMax contributions under decision 150, preserving polearm equipment predicate. Source rank 1 +4.5 P.Atk/+5 targets becomes +9/+10; rank 45 +129.3/+10 becomes +258.6/+20. These are additive contributions, not final target capacity. Preserve original geometry and no artificial secondary-target damage penalty. Runtime target selection and tests pending.
+
+
+### Decision 152 — shared auxiliary skill controls
+Owner directs auxiliary 1/2/3/4 controls for generic cross-class skills, not every toggle or every MP-consuming skill. Class-defining mechanics remain Q/W/E/D/R (including Riposte Stance, Focus Attack, Thrill Fight). Stable global bindings: Accuracy 1, Vicious Stance 2, only available when selected and eligible; empty slots remain empty, no compaction. Manual independent toggles preserve original MP upkeep (Accuracy coefficient .2 every 5s, Vicious Stance .4 every 5s), auto-off on insufficient MP; no hold or additional click required. Duelist Tap D Sonic Focus (8), Hold D Sonic Rage (345), shared charge pool; Gladiator D remains Sonic Focus. Supersedes previous inverse mapping and free passive conversions. Exact runtime cost handler, auxiliary schema/generator and Unity tests pending. Slots 3/4 unassigned.
