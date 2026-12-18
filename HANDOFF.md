@@ -235,3 +235,7 @@ Stage 4.3 source evidence: C6 item XML 0000-0099 uses set order 0x08 for pAtk/mA
 
 ### Equipment numerical extraction
 All 27 armor P.Def totals are in fighter-armor-complete-source.tsv (NG/D/C filler selections are design choices under decision 127). Jewelry baseline in fighter-jewelry-baseline.csv uses two earrings, two rings and one necklace, conventional top-grade unenchanted pieces from pinned C6 item XML 0800-0899, 0900-0999 and 0100-0199. Totals NG 98, D 168, C 224, B 252, A 295, S 333. C uses Nassen's Earring and Binding ring/necklace; equivalent Blessed pieces exist. No epic jewelry or independent slots. Next audit set skill operations and inherited mastery totals; Unity implementation and tests pending.
+
+
+### Owner clarification — complete armor set invariant
+Reinforces decisions 124 and 127: every armor set is granted complete and indivisible, with all five original armor slot contributions (full-body armor counted once) and every ordinary set bonus automatically active. Individual chest, legs, head, gloves and boots requirements are source provenance only, never runtime activation conditions. The only equipment-dependent variation within an armor set is the shield, according to class eligibility and actual equipped shield; preserve original matching-shield conditional bonuses. This does not waive intrinsic weapon-specific effect predicates (e.g. Majestic archery) or grant enchant bonuses automatically. Composite adaptation remains pending.
