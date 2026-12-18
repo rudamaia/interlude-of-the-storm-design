@@ -417,3 +417,7 @@ Warlord/Dreadnought selected Thrill Fight is an active buff on auxiliary key 2, 
 
 ### Decision 188 — Majesty timed commitment (owner approved)
 Paladin/Phoenix Knight selected Majesty is an active buff on auxiliary key 2, duration 30s, cooldown 60s from activation, no voluntary cancellation or recurring MP. Preserve P.Def +7/11/15%, P.Atk -7/11/15%, no Evasion penalty, activation MP 10/18/27, rank 2 at MOBA25 and rank 3 at27. Holy Armor key 1 unchanged. Supersedes indefinite toggle and 3s lockout in 184/185. Structured/runtime sync pending. Next review Reflect Damage under decision 186.
+
+
+### Decision 189 — Snipe timing recalibration (owner approved)
+Hawkeye/Sagittarius selected Snipe duration 15s, cooldown 60s from activation. Preserve decision 143 otherwise: 2s cast, mandatory immobility, no voluntary cancellation, original bonuses, bow requirement, hold D and independent Rapid Shot cooldown. Supersedes 120s/180s timing only. Reflect Damage review remains pending. Structured/runtime sync pending.
