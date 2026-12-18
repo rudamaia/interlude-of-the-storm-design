@@ -692,3 +692,7 @@ Treasure Hunter/Adventurer selected Focus Chance (356) is an active buff on auxi
 
 ### Decision 192 — Hawk Eye timed buff (owner approved)
 Existing Hawkeye/Sagittarius level-25 Hawk Eye talent (131) is an active buff on auxiliary key 1, duration 30s, cooldown 60s from activation, no voluntary cancellation or recurring MP. Preserve original accuracy +6/8/10, P.Def -10% at all ranks, activation MP 18/22/27 and 1.5s cast. Preserve talent exclusivity and existing main kit; no new talent. Source rank acquisition mapping and structured/runtime sync pending.
+
+
+### Decision 193 — Deflect Arrow active buff (owner approved)
+Human Knight and descendants selected level-15 Deflect Arrow (112) is an active buff on auxiliary key 3, duration 60s, cooldown 90s from activation, no voluntary cancellation or recurring MP. Preserve bowWpnVuln .84/.76/.68/.60, MP 11/14/19/22, 1.5s source cast, approved rank mapping (MOBA15/16/22/24). Supersedes permanent passive in 174. Structured/runtime sync pending.
