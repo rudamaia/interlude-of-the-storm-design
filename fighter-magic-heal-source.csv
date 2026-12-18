@@ -1,0 +1,138 @@
+id,name,rank,type,is_magic,power,mp_initial,mp_consume,hp_consume,magic_level,absorb_part,absorb_abs,hit_ms,cool_ms,reuse_ms,cast_range
+69,Sacrifice,1,HEAL,true,741,,,988,50,,,1500,,8000,600
+69,Sacrifice,2,HEAL,true,762,,,1015,51,,,1500,,8000,600
+69,Sacrifice,3,HEAL,true,782,,,1042,52,,,1500,,8000,600
+69,Sacrifice,4,HEAL,true,802,,,1069,53,,,1500,,8000,600
+69,Sacrifice,5,HEAL,true,822,,,1096,54,,,1500,,8000,600
+69,Sacrifice,6,HEAL,true,843,,,1123,55,,,1500,,8000,600
+69,Sacrifice,7,HEAL,true,863,,,1150,56,,,1500,,8000,600
+69,Sacrifice,8,HEAL,true,882,,,1176,57,,,1500,,8000,600
+69,Sacrifice,9,HEAL,true,902,,,1203,58,,,1500,,8000,600
+69,Sacrifice,10,HEAL,true,922,,,1229,59,,,1500,,8000,600
+69,Sacrifice,11,HEAL,true,941,,,1254,60,,,1500,,8000,600
+69,Sacrifice,12,HEAL,true,960,,,1280,61,,,1500,,8000,600
+69,Sacrifice,13,HEAL,true,979,,,1305,62,,,1500,,8000,600
+69,Sacrifice,14,HEAL,true,997,,,1329,63,,,1500,,8000,600
+69,Sacrifice,15,HEAL,true,1015,,,1353,64,,,1500,,8000,600
+69,Sacrifice,16,HEAL,true,1033,,,1377,65,,,1500,,8000,600
+69,Sacrifice,17,HEAL,true,1050,,,1400,66,,,1500,,8000,600
+69,Sacrifice,18,HEAL,true,1067,,,1422,67,,,1500,,8000,600
+69,Sacrifice,19,HEAL,true,1083,,,1444,68,,,1500,,8000,600
+69,Sacrifice,20,HEAL,true,1099,,,1465,69,,,1500,,8000,600
+69,Sacrifice,21,HEAL,true,1115,,,1486,70,,,1500,,8000,600
+69,Sacrifice,22,HEAL,true,1129,,,1506,71,,,1500,,8000,600
+69,Sacrifice,23,HEAL,true,1144,,,1525,72,,,1500,,8000,600
+69,Sacrifice,24,HEAL,true,1157,,,1543,73,,,1500,,8000,600
+69,Sacrifice,25,HEAL,true,1170,,,1560,74,,,1500,,8000,600
+70,Drain Health,1,DRAIN,true,20,3,9,,13,0.2,0,3000,,15000,600
+70,Drain Health,2,DRAIN,true,22,3,10,,15,0.2,0,3000,,15000,600
+70,Drain Health,3,DRAIN,true,24,3,11,,18,0.2,0,3000,,15000,600
+70,Drain Health,4,DRAIN,true,26,3,12,,20,0.2,0,3000,,15000,600
+70,Drain Health,5,DRAIN,true,28,3,12,,22,0.2,0,3000,,15000,600
+70,Drain Health,6,DRAIN,true,29,4,13,,23,0.2,0,3000,,15000,600
+70,Drain Health,7,DRAIN,true,31,4,13,,24,0.2,0,3000,,15000,600
+70,Drain Health,8,DRAIN,true,33,4,14,,26,0.2,0,3000,,15000,600
+70,Drain Health,9,DRAIN,true,34,4,15,,27,0.2,0,3000,,15000,600
+70,Drain Health,10,DRAIN,true,35,4,15,,28,0.2,0,3000,,15000,600
+70,Drain Health,11,DRAIN,true,38,4,16,,30,0.2,0,3000,,15000,600
+70,Drain Health,12,DRAIN,true,39,4,16,,31,0.2,0,3000,,15000,600
+70,Drain Health,13,DRAIN,true,40,5,17,,32,0.2,0,3000,,15000,600
+70,Drain Health,14,DRAIN,true,43,5,18,,34,0.2,0,3000,,15000,600
+70,Drain Health,15,DRAIN,true,44,5,18,,35,0.2,0,3000,,15000,600
+70,Drain Health,16,DRAIN,true,46,5,19,,36,0.2,0,3000,,15000,600
+70,Drain Health,17,DRAIN,true,49,5,20,,38,0.2,0,3000,,15000,600
+70,Drain Health,18,DRAIN,true,50,6,21,,39,0.2,0,3000,,15000,600
+70,Drain Health,19,DRAIN,true,52,6,21,,40,0.2,0,3000,,15000,600
+70,Drain Health,20,DRAIN,true,53,6,22,,41,0.2,0,3000,,15000,600
+70,Drain Health,21,DRAIN,true,55,6,22,,42,0.2,0,3000,,15000,600
+70,Drain Health,22,DRAIN,true,57,6,23,,43,0.2,0,3000,,15000,600
+70,Drain Health,23,DRAIN,true,58,6,24,,44,0.2,0,3000,,15000,600
+70,Drain Health,24,DRAIN,true,60,6,24,,45,0.2,0,3000,,15000,600
+70,Drain Health,25,DRAIN,true,61,7,25,,46,0.2,0,3000,,15000,600
+70,Drain Health,26,DRAIN,true,63,7,25,,47,0.2,0,3000,,15000,600
+70,Drain Health,27,DRAIN,true,65,7,26,,48,0.2,0,3000,,15000,600
+70,Drain Health,28,DRAIN,true,66,7,27,,49,0.2,0,3000,,15000,600
+70,Drain Health,29,DRAIN,true,68,7,27,,50,0.2,0,3000,,15000,600
+70,Drain Health,30,DRAIN,true,70,7,28,,51,0.2,0,3000,,15000,600
+70,Drain Health,31,DRAIN,true,72,7,28,,52,0.2,0,3000,,15000,600
+70,Drain Health,32,DRAIN,true,73,8,29,,53,0.2,0,3000,,15000,600
+70,Drain Health,33,DRAIN,true,75,8,30,,54,0.2,0,3000,,15000,600
+70,Drain Health,34,DRAIN,true,77,8,30,,55,0.2,0,3000,,15000,600
+70,Drain Health,35,DRAIN,true,78,8,31,,56,0.2,0,3000,,15000,600
+70,Drain Health,36,DRAIN,true,80,8,32,,57,0.2,0,3000,,15000,600
+70,Drain Health,37,DRAIN,true,82,8,32,,58,0.2,0,3000,,15000,600
+70,Drain Health,38,DRAIN,true,84,9,33,,59,0.2,0,3000,,15000,600
+70,Drain Health,39,DRAIN,true,85,9,33,,60,0.2,0,3000,,15000,600
+70,Drain Health,40,DRAIN,true,87,9,34,,61,0.2,0,3000,,15000,600
+70,Drain Health,41,DRAIN,true,89,9,35,,62,0.2,0,3000,,15000,600
+70,Drain Health,42,DRAIN,true,90,9,35,,63,0.2,0,3000,,15000,600
+70,Drain Health,43,DRAIN,true,92,9,36,,64,0.2,0,3000,,15000,600
+70,Drain Health,44,DRAIN,true,94,9,36,,65,0.2,0,3000,,15000,600
+70,Drain Health,45,DRAIN,true,96,10,37,,66,0.2,0,3000,,15000,600
+70,Drain Health,46,DRAIN,true,97,10,38,,67,0.2,0,3000,,15000,600
+70,Drain Health,47,DRAIN,true,99,10,38,,68,0.2,0,3000,,15000,600
+70,Drain Health,48,DRAIN,true,100,10,39,,69,0.2,0,3000,,15000,600
+70,Drain Health,49,DRAIN,true,102,10,39,,70,0.2,0,3000,,15000,600
+70,Drain Health,50,DRAIN,true,104,10,40,,71,0.2,0,3000,,15000,600
+70,Drain Health,51,DRAIN,true,105,10,40,,72,0.2,0,3000,,15000,600
+70,Drain Health,52,DRAIN,true,107,11,41,,73,0.2,0,3000,,15000,600
+70,Drain Health,53,DRAIN,true,108,11,41,,74,0.2,0,3000,,15000,600
+262,Holy Blessing,1,HEAL,true,236,,92,,38,,,5000,,10000,600
+262,Holy Blessing,2,HEAL,true,245,,95,,39,,,5000,,10000,600
+262,Holy Blessing,3,HEAL,true,254,,97,,40,,,5000,,10000,600
+262,Holy Blessing,4,HEAL,true,262,,97,,41,,,5000,,10000,600
+262,Holy Blessing,5,HEAL,true,271,,101,,42,,,5000,,10000,600
+262,Holy Blessing,6,HEAL,true,281,,104,,43,,,5000,,10000,600
+262,Holy Blessing,7,HEAL,true,290,,107,,44,,,5000,,10000,600
+262,Holy Blessing,8,HEAL,true,299,,111,,45,,,5000,,10000,600
+262,Holy Blessing,9,HEAL,true,308,,114,,46,,,5000,,10000,600
+262,Holy Blessing,10,HEAL,true,318,,118,,47,,,5000,,10000,600
+262,Holy Blessing,11,HEAL,true,327,,121,,48,,,5000,,10000,600
+262,Holy Blessing,12,HEAL,true,337,,125,,49,,,5000,,10000,600
+262,Holy Blessing,13,HEAL,true,346,,127,,50,,,5000,,10000,600
+262,Holy Blessing,14,HEAL,true,356,,127,,51,,,5000,,10000,600
+262,Holy Blessing,15,HEAL,true,365,,131,,52,,,5000,,10000,600
+262,Holy Blessing,16,HEAL,true,375,,134,,53,,,5000,,10000,600
+262,Holy Blessing,17,HEAL,true,384,,138,,54,,,5000,,10000,600
+262,Holy Blessing,18,HEAL,true,393,,141,,55,,,5000,,10000,600
+262,Holy Blessing,19,HEAL,true,403,,144,,56,,,5000,,10000,600
+262,Holy Blessing,20,HEAL,true,412,,148,,57,,,5000,,10000,600
+262,Holy Blessing,21,HEAL,true,421,,151,,58,,,5000,,10000,600
+262,Holy Blessing,22,HEAL,true,430,,154,,59,,,5000,,10000,600
+262,Holy Blessing,23,HEAL,true,439,,156,,60,,,5000,,10000,600
+262,Holy Blessing,24,HEAL,true,448,,156,,61,,,5000,,10000,600
+262,Holy Blessing,25,HEAL,true,457,,159,,62,,,5000,,10000,600
+262,Holy Blessing,26,HEAL,true,466,,162,,63,,,5000,,10000,600
+262,Holy Blessing,27,HEAL,true,474,,165,,64,,,5000,,10000,600
+262,Holy Blessing,28,HEAL,true,482,,168,,65,,,5000,,10000,600
+262,Holy Blessing,29,HEAL,true,490,,171,,66,,,5000,,10000,600
+262,Holy Blessing,30,HEAL,true,498,,174,,67,,,5000,,10000,600
+262,Holy Blessing,31,HEAL,true,506,,177,,68,,,5000,,10000,600
+262,Holy Blessing,32,HEAL,true,513,,179,,69,,,5000,,10000,600
+262,Holy Blessing,33,HEAL,true,520,,182,,70,,,5000,,10000,600
+262,Holy Blessing,34,HEAL,true,527,,184,,71,,,5000,,10000,600
+262,Holy Blessing,35,HEAL,true,534,,186,,72,,,5000,,10000,600
+262,Holy Blessing,36,HEAL,true,540,,189,,73,,,5000,,10000,600
+262,Holy Blessing,37,HEAL,true,546,,191,,74,,,5000,,10000,600
+279,Lightning Strike,1,PARALYZE,true,82,16,64,,58,,,3000,,8000,400
+279,Lightning Strike,2,PARALYZE,true,89,18,69,,62,,,3000,,8000,400
+279,Lightning Strike,3,PARALYZE,true,96,20,73,,66,,,3000,,8000,400
+279,Lightning Strike,4,PARALYZE,true,102,20,78,,70,,,3000,,8000,400
+279,Lightning Strike,5,PARALYZE,true,108,21,82,,74,,,3000,,8000,400
+289,Life Leech,1,DRAIN,true,26,10,37,,40,0.8,,3000,,15000,600
+289,Life Leech,2,DRAIN,true,29,10,39,,43,0.8,,3000,,15000,600
+289,Life Leech,3,DRAIN,true,31,12,42,,46,0.8,,3000,,15000,600
+289,Life Leech,4,DRAIN,true,33,12,46,,49,0.8,,3000,,15000,600
+289,Life Leech,5,DRAIN,true,36,12,50,,52,0.8,,3000,,15000,600
+289,Life Leech,6,DRAIN,true,39,14,51,,55,0.8,,3000,,15000,600
+289,Life Leech,7,DRAIN,true,41,14,55,,58,0.8,,3000,,15000,600
+289,Life Leech,8,DRAIN,true,43,16,57,,60,0.8,,3000,,15000,600
+289,Life Leech,9,DRAIN,true,45,15,60,,62,0.8,,3000,,15000,600
+289,Life Leech,10,DRAIN,true,46,16,62,,64,0.8,,3000,,15000,600
+289,Life Leech,11,DRAIN,true,48,17,63,,66,0.8,,3000,,15000,600
+289,Life Leech,12,DRAIN,true,50,17,66,,68,0.8,,3000,,15000,600
+289,Life Leech,13,DRAIN,true,51,17,68,,70,0.8,,3000,,15000,600
+289,Life Leech,14,DRAIN,true,53,17,70,,72,0.8,,3000,,15000,600
+289,Life Leech,15,DRAIN,true,54,19,70,,74,0.8,,3000,,15000,600
+341,Touch of Life,1,HEAL_PERCENT,,50,,,1215,78,,,1800,,1200000,40
+342,Touch of Death,1,DEBUFF,,90,,,1004,78,,,1800,,600000,40
