@@ -182,3 +182,6 @@ Derived-stat source validation (stage 4.2): all 27 Fighter templates (Human IDs 
 
 
 Stage 4.3 source evidence: C6 item XML 0000-0099 uses set order 0x08 for pAtk/mAtk (weapon replaces template attack), enchant 0x0C. Weapon Mastery 141 uses mul 1.085 at 0x30 and add 2/3/4 at 0x40; STR*level at 0x30. Dual Weapon Mastery 144 uses weapon-conditioned add at 0x40, 37 ranks 23.7–129.3. Source pinned f3d3b329657c0f031dab107e6d4ceb5ddad0bea6. No new owner decision required for source replacement rule. Full gear and mastery rank audit remains pending; no Unity tests.
+
+
+124. Owner clarified equipment is not an inventory or individually manipulable items. Armor sets are indivisible progression selections with consolidated full-set stats, including original helmet contribution where applicable, without a separate helmet slot or visual requirement. Preserve original aggregate set bonuses. Shield remains a separate equipment contribution and conditional set-bonus input; do not conflate shield defense with ordinary P.Def. Source slot offsets are reference-only and should be folded into aggregate set values rather than runtime inventory logic. Jewelry representation remains unresolved. Numerical set audit and Unity implementation/tests pending.
