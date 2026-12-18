@@ -465,3 +465,7 @@ Phoenix Knight may select Shield Mastery (153) at both level15 and level35. Each
 
 ### Decision 200 — Magic Resistance specialization (owner approved)
 Hell Knight level35 Magic Resistance (147) adds 100% of natural flat M.Def contribution, preserving original ancestry and rank progression. Source 51 ranks +19 to +140; at rank51 total contribution +280. Exact acquisition mapping verification and structured/runtime sync pending.
+
+
+### Decision 201 — Acrobatic Move specialization (owner approved)
+Adventurer level35 Acrobatic Move (225) adds 100% of natural flat evasion contribution, preserving running predicate and additive synergy with Boost Evasion. Source ranks +4/+5/+6 become +8/+10/+12 while running. No bonus while stationary. Exact acquisition mapping and structured/runtime sync pending.
