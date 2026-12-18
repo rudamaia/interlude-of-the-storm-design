@@ -413,3 +413,7 @@ All source-verified natural combat passives are automatic, inherited by class an
 - Hell Knight: Weapon Mastery, Armor Mastery, Magic Resistance, Focus Mind, Sword Blunt Mastery, Wisdom, Health
 - Sagittarius: Weapon Mastery, Armor Mastery, Boost Attack Speed, Esprit, Critical Power, Dagger Mastery, Acrobatic Move, Wisdom, Skill Mastery
 - Adventurer: Long Shot, Weapon Mastery, Armor Mastery, Esprit, Bow Mastery, Acrobatic Move, Wisdom, Skill Mastery
+
+
+### Decision 149 audit continuation
+Classified all 177 distinct IDs in 2490 Human C6 acquisition rows against source XML: 42 passive, 120 active, 15 toggle, zero unknown. See HumanFighter/passive-talent-audit.json for all 48 talent classifications. Natural passive talent choices are incremental specialization, not gates; early/cross-class starter choices remain distinct. Do not invent extra source ranks for single-rank passives; incremental magnitude still requires design. Remaining eight passive IDs classified by applicability in audit; Vital Force, fall damage, death penalty and buff cap need explicit mechanics check. Holy Armor 197 source darkVuln .93/.9, mpConsume 7/9, ManaDamOverTime time5 val0; current general M.Def adaptation is not source-equivalent, handler costs pending. Relax 226 source mpConsume2, Relax effect time2 val2; upkeep handler pending. Accuracy and Vicious Stance free-passive conversions remain suspended. No extra slots or interface clicks. No active kit or talent replacement made in this slice; generator and Unity validation pending.
