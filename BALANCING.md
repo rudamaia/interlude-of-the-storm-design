@@ -415,3 +415,7 @@ Treasure Hunter/Adventurer selected Focus Chance (C6 skill 356) remains permanen
 
 ### Decision 145 — Final Frenzy and Final Fortress original threshold (owner approved)
 Supersedes progressive HP scaling. Both passive effects apply their full rank-specific additive bonus when HP falls below 30%, and cease above the threshold; exact equality follows C6 predicate implementation. Final Frenzy skill 290 (Gladiator/Warlord and descendants) pAtk ranks: 32.9,39.4,46.6,54.6,63.3,72.7,79.3,86.1,93.1,100.2,107.5,114.8,122.1,129.3. Final Fortress skill 291 (Paladin/Dark Avenger and descendants) pDef ranks: 116.9,129,141.6,150.4,159.3,168.4,177.7,187,196.5,206.2,215.8. Source fighter-passive-talent-source.json, add order 0x40, player hp=30. Rank mapping and runtime tests separate.
+
+
+### Decision 146 — Reflect Damage permanent talent (owner approved)
+Dark Avenger/Hell Knight selected Reflect Damage (C6 skill 86) is permanent passive, no MP upkeep. Preserve reflectDam ranks 10/15/20 percent; only incoming basic melee attacks qualify, excluding ranged attacks and skill damage. Reflection does not mitigate incoming damage and cannot recursively trigger reflection. Original buff duration 1200s and base reuse 6s justify passive adaptation. Source fighter-passive-talent-source.json. Rank mapping, exact damage pipeline and runtime tests remain separate.
