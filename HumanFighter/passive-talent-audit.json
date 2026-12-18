@@ -1,0 +1,458 @@
+{
+  "source": "Hl4p3x/L2JServer_C6_Interlude@f3d3b329657c0f031dab107e6d4ceb5ddad0bea6",
+  "sourceClassification": {
+    "distinct": 177,
+    "passive": 42,
+    "active": 120,
+    "toggle": 15,
+    "unknown": 0
+  },
+  "counts": {
+    "early_or_cross_class_specialization": 3,
+    "incremental_natural_passive": 27,
+    "resource_and_input_review": 5,
+    "preserve_approved_adaptation_review_costs": 13
+  },
+  "talents": [
+    {
+      "class": "Human Fighter",
+      "level": 5,
+      "id": 168,
+      "name": "Boost Attack Speed",
+      "type": "OP_PASSIVE",
+      "classification": "early_or_cross_class_specialization"
+    },
+    {
+      "class": "Human Fighter",
+      "level": 5,
+      "id": 211,
+      "name": "Boost HP",
+      "type": "OP_PASSIVE",
+      "classification": "early_or_cross_class_specialization"
+    },
+    {
+      "class": "Human Fighter",
+      "level": 5,
+      "id": 198,
+      "name": "Boost Evasion",
+      "type": "OP_PASSIVE",
+      "classification": "early_or_cross_class_specialization"
+    },
+    {
+      "class": "Warrior",
+      "level": 15,
+      "id": 211,
+      "name": "Boost HP",
+      "type": "OP_PASSIVE",
+      "classification": "incremental_natural_passive"
+    },
+    {
+      "class": "Warrior",
+      "level": 15,
+      "id": 212,
+      "name": "Fast HP Recovery",
+      "type": "OP_PASSIVE",
+      "classification": "incremental_natural_passive"
+    },
+    {
+      "class": "Warrior",
+      "level": 15,
+      "id": 256,
+      "name": "Accuracy",
+      "type": "OP_TOGGLE",
+      "classification": "resource_and_input_review"
+    },
+    {
+      "class": "Human Knight",
+      "level": 15,
+      "id": 153,
+      "name": "Shield Mastery",
+      "type": "OP_PASSIVE",
+      "classification": "incremental_natural_passive"
+    },
+    {
+      "class": "Human Knight",
+      "level": 15,
+      "id": 191,
+      "name": "Focus Mind",
+      "type": "OP_PASSIVE",
+      "classification": "incremental_natural_passive"
+    },
+    {
+      "class": "Human Knight",
+      "level": 15,
+      "id": 112,
+      "name": "Deflect Arrow",
+      "type": "OP_ACTIVE",
+      "classification": "preserve_approved_adaptation_review_costs"
+    },
+    {
+      "class": "Rogue",
+      "level": 15,
+      "id": 198,
+      "name": "Boost Evasion",
+      "type": "OP_PASSIVE",
+      "classification": "incremental_natural_passive"
+    },
+    {
+      "class": "Rogue",
+      "level": 15,
+      "id": 137,
+      "name": "Critical Chance",
+      "type": "OP_PASSIVE",
+      "classification": "incremental_natural_passive"
+    },
+    {
+      "class": "Rogue",
+      "level": 15,
+      "id": 169,
+      "name": "Quick Step",
+      "type": "OP_PASSIVE",
+      "classification": "incremental_natural_passive"
+    },
+    {
+      "class": "Gladiator",
+      "level": 25,
+      "id": 451,
+      "name": "Sonic Move",
+      "type": "OP_ACTIVE",
+      "classification": "preserve_approved_adaptation_review_costs"
+    },
+    {
+      "class": "Gladiator",
+      "level": 25,
+      "id": 312,
+      "name": "Vicious Stance",
+      "type": "OP_TOGGLE",
+      "classification": "resource_and_input_review"
+    },
+    {
+      "class": "Gladiator",
+      "level": 25,
+      "id": 287,
+      "name": "Lionheart",
+      "type": "OP_ACTIVE",
+      "classification": "preserve_approved_adaptation_review_costs"
+    },
+    {
+      "class": "Warlord",
+      "level": 25,
+      "id": 130,
+      "name": "Thrill Fight",
+      "type": "OP_ACTIVE",
+      "classification": "preserve_approved_adaptation_review_costs"
+    },
+    {
+      "class": "Warlord",
+      "level": 25,
+      "id": 287,
+      "name": "Lionheart",
+      "type": "OP_ACTIVE",
+      "classification": "preserve_approved_adaptation_review_costs"
+    },
+    {
+      "class": "Warlord",
+      "level": 25,
+      "id": 216,
+      "name": "Polearm Mastery",
+      "type": "OP_PASSIVE",
+      "classification": "incremental_natural_passive"
+    },
+    {
+      "class": "Paladin",
+      "level": 25,
+      "id": 82,
+      "name": "Majesty",
+      "type": "OP_ACTIVE",
+      "classification": "preserve_approved_adaptation_review_costs"
+    },
+    {
+      "class": "Paladin",
+      "level": 25,
+      "id": 197,
+      "name": "Holy Armor",
+      "type": "OP_TOGGLE",
+      "classification": "resource_and_input_review"
+    },
+    {
+      "class": "Paladin",
+      "level": 25,
+      "id": 97,
+      "name": "Sanctuary",
+      "type": "OP_ACTIVE",
+      "classification": "preserve_approved_adaptation_review_costs"
+    },
+    {
+      "class": "Dark Avenger",
+      "level": 25,
+      "id": 86,
+      "name": "Reflect Damage",
+      "type": "OP_ACTIVE",
+      "classification": "preserve_approved_adaptation_review_costs"
+    },
+    {
+      "class": "Dark Avenger",
+      "level": 25,
+      "id": 401,
+      "name": "Judgment",
+      "type": "OP_ACTIVE",
+      "classification": "preserve_approved_adaptation_review_costs"
+    },
+    {
+      "class": "Dark Avenger",
+      "level": 25,
+      "id": 287,
+      "name": "Lionheart",
+      "type": "OP_ACTIVE",
+      "classification": "preserve_approved_adaptation_review_costs"
+    },
+    {
+      "class": "Treasure Hunter",
+      "level": 25,
+      "id": 171,
+      "name": "Esprit",
+      "type": "OP_PASSIVE",
+      "classification": "incremental_natural_passive"
+    },
+    {
+      "class": "Treasure Hunter",
+      "level": 25,
+      "id": 356,
+      "name": "Focus Chance",
+      "type": "OP_ACTIVE",
+      "classification": "preserve_approved_adaptation_review_costs"
+    },
+    {
+      "class": "Treasure Hunter",
+      "level": 25,
+      "id": 312,
+      "name": "Vicious Stance",
+      "type": "OP_TOGGLE",
+      "classification": "resource_and_input_review"
+    },
+    {
+      "class": "Hawkeye",
+      "level": 25,
+      "id": 313,
+      "name": "Snipe",
+      "type": "OP_ACTIVE",
+      "classification": "preserve_approved_adaptation_review_costs"
+    },
+    {
+      "class": "Hawkeye",
+      "level": 25,
+      "id": 312,
+      "name": "Vicious Stance",
+      "type": "OP_TOGGLE",
+      "classification": "resource_and_input_review"
+    },
+    {
+      "class": "Hawkeye",
+      "level": 25,
+      "id": 131,
+      "name": "Hawk Eye",
+      "type": "OP_ACTIVE",
+      "classification": "preserve_approved_adaptation_review_costs"
+    },
+    {
+      "class": "Duelist",
+      "level": 35,
+      "id": 330,
+      "name": "Skill Mastery",
+      "type": "OP_PASSIVE",
+      "classification": "incremental_natural_passive"
+    },
+    {
+      "class": "Duelist",
+      "level": 35,
+      "id": 328,
+      "name": "Wisdom",
+      "type": "OP_PASSIVE",
+      "classification": "incremental_natural_passive"
+    },
+    {
+      "class": "Duelist",
+      "level": 35,
+      "id": 329,
+      "name": "Health",
+      "type": "OP_PASSIVE",
+      "classification": "incremental_natural_passive"
+    },
+    {
+      "class": "Dreadnought",
+      "level": 35,
+      "id": 330,
+      "name": "Skill Mastery",
+      "type": "OP_PASSIVE",
+      "classification": "incremental_natural_passive"
+    },
+    {
+      "class": "Dreadnought",
+      "level": 35,
+      "id": 328,
+      "name": "Wisdom",
+      "type": "OP_PASSIVE",
+      "classification": "incremental_natural_passive"
+    },
+    {
+      "class": "Dreadnought",
+      "level": 35,
+      "id": 329,
+      "name": "Health",
+      "type": "OP_PASSIVE",
+      "classification": "incremental_natural_passive"
+    },
+    {
+      "class": "Phoenix Knight",
+      "level": 35,
+      "id": 328,
+      "name": "Wisdom",
+      "type": "OP_PASSIVE",
+      "classification": "incremental_natural_passive"
+    },
+    {
+      "class": "Phoenix Knight",
+      "level": 35,
+      "id": 329,
+      "name": "Health",
+      "type": "OP_PASSIVE",
+      "classification": "incremental_natural_passive"
+    },
+    {
+      "class": "Phoenix Knight",
+      "level": 35,
+      "id": 153,
+      "name": "Shield Mastery",
+      "type": "OP_PASSIVE",
+      "classification": "incremental_natural_passive"
+    },
+    {
+      "class": "Hell Knight",
+      "level": 35,
+      "id": 328,
+      "name": "Wisdom",
+      "type": "OP_PASSIVE",
+      "classification": "incremental_natural_passive"
+    },
+    {
+      "class": "Hell Knight",
+      "level": 35,
+      "id": 329,
+      "name": "Health",
+      "type": "OP_PASSIVE",
+      "classification": "incremental_natural_passive"
+    },
+    {
+      "class": "Hell Knight",
+      "level": 35,
+      "id": 147,
+      "name": "Magic Resistance",
+      "type": "OP_PASSIVE",
+      "classification": "incremental_natural_passive"
+    },
+    {
+      "class": "Sagittarius",
+      "level": 35,
+      "id": 330,
+      "name": "Skill Mastery",
+      "type": "OP_PASSIVE",
+      "classification": "incremental_natural_passive"
+    },
+    {
+      "class": "Sagittarius",
+      "level": 35,
+      "id": 328,
+      "name": "Wisdom",
+      "type": "OP_PASSIVE",
+      "classification": "incremental_natural_passive"
+    },
+    {
+      "class": "Sagittarius",
+      "level": 35,
+      "id": 171,
+      "name": "Esprit",
+      "type": "OP_PASSIVE",
+      "classification": "incremental_natural_passive"
+    },
+    {
+      "class": "Adventurer",
+      "level": 35,
+      "id": 330,
+      "name": "Skill Mastery",
+      "type": "OP_PASSIVE",
+      "classification": "incremental_natural_passive"
+    },
+    {
+      "class": "Adventurer",
+      "level": 35,
+      "id": 328,
+      "name": "Wisdom",
+      "type": "OP_PASSIVE",
+      "classification": "incremental_natural_passive"
+    },
+    {
+      "class": "Adventurer",
+      "level": 35,
+      "id": 225,
+      "name": "Acrobatic Move",
+      "type": "OP_PASSIVE",
+      "classification": "incremental_natural_passive"
+    }
+  ],
+  "remainingPassives": [
+    {
+      "id": 148,
+      "status": "adaptation_pending_sitting_removed"
+    },
+    {
+      "id": 173,
+      "status": "fall_damage_applicability_pending"
+    },
+    {
+      "id": 195,
+      "status": "excluded_breath_rule"
+    },
+    {
+      "id": 418,
+      "status": "excluded_weight_rule"
+    },
+    {
+      "id": 194,
+      "status": "death_penalty_applicability_pending"
+    },
+    {
+      "id": 239,
+      "status": "represented_by_grade_progression"
+    },
+    {
+      "id": 1320,
+      "status": "crafting_out_of_scope"
+    },
+    {
+      "id": 1405,
+      "status": "buff_cap_applicability_pending"
+    }
+  ],
+  "toggleReview": [
+    {
+      "id": 256,
+      "name": "Accuracy",
+      "status": "free_passive_suspended"
+    },
+    {
+      "id": 312,
+      "name": "Vicious Stance",
+      "status": "free_passive_suspended"
+    },
+    {
+      "id": 197,
+      "name": "Holy Armor",
+      "status": "source_darkVuln_0.93_0.9_not_general_mdef; mpConsume_7_9; handler_review"
+    },
+    {
+      "id": 226,
+      "name": "Relax",
+      "status": "source_mpConsume_2_effect_Relax_2s_val2; upkeep_handler_review"
+    }
+  ]
+}
