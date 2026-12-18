@@ -371,3 +371,7 @@ Owner approved Thrill Fight duration equal to Battle Roar duration, for Warlord 
 
 ### Decision 134 — Thrill Fight movement-speed penalty (owner rationale)
 Remove Thrill Fight's original -20% Movement Speed penalty in the Interlude of the Storm adaptation for Warlord and Dreadnought. Because Thrill Fight automatically triggers with Battle Roar (Decision 133), preserving the original movement penalty would impose an unavoidable drawback on Battle Roar rather than offer the original separate risk/reward choice. Keep the original Thrill Fight Attack Speed rank bonuses, Battle Roar-linked activation and duration, and no independent cooldown. This adaptation overrides the source movement multiplier 0.8 wherever Thrill Fight is modeled; the original value may remain documented as source evidence only. Design decision; runtime implementation and tests are separate.
+
+
+### Decision 135 — Thrill Fight / Focus Attack shared input (owner approved)
+Supersedes Decisions 133–134. For Warlord and Dreadnought, tap the Focus Attack slot to toggle its existing single-target mode; hold for 300 ms to activate Thrill Fight independently without toggling Focus Attack. Release does not trigger tap after a recognized hold. Thrill Fight is a timed buff with independent cooldown, original Attack Speed rank bonuses (+5%/+10%) and restored -20% Movement Speed penalty. Both effects may coexist. Battle Roar no longer triggers Thrill Fight. Numeric buff duration and cooldown remain to be resolved; preserve selected-talent eligibility. Runtime implementation and testing separate.
