@@ -270,3 +270,7 @@ Knight level 15 talent adds 100% of natural Focus Mind (191) flat MP regeneratio
 
 ### Decision 174 — Deflect Arrow (owner approved)
 Knight level 15 talent converts original active Deflect Arrow (112) into permanent talent-gated passive, no MP cost or slot. Preserve original bowWpnVuln multipliers .84/.76/.68/.60, original ancestry and effective L2 rank acquisition 24/32/43/49 (Knight ranks 1/2, Paladin and Dark Avenger ranks 3/4; inherited by third jobs). At selection rank 1 already eligible. No doubled contribution. Knight level 15 talent review complete. Structured/runtime sync pending.
+
+
+### Decision 175 — Boost Evasion (owner approved)
+Rogue level 15 talent adds 100% of natural Boost Evasion (198) flat rEvas contribution. Original ranks +2/+3/+4 become +4/+6/+8 total when selected. Rogue acquires rank 1 at effective L2 24; Treasure Hunter ranks 2/3 at 46/58, inherited by Adventurer; Hawkeye/Sagittarius retain rank 1. Preserve original hit formula and bounds. Structured/runtime sync pending.
