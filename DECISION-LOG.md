@@ -264,3 +264,7 @@ Remove breath capacity bonuses entirely, without replacement or compensation. Ap
 
 ### Decision 129 — approved weight and breath adaptation
 Remove all weightPenalty and breath effects without compensation, except Composite (3512), whose sole ordinary bonus is replaced with +5% Max HP (multiplier 1.05). Preserve Composite matching shield skill 3546 (M.Def multiplier 1.0526). Preserve all other original effects. Affected weight skills: 3512,3521,3531,3539,3555; breath skills 3525,3527. Bronze decision 128 remains +5% P.Def. Raw source XML remains unchanged. Composite multiplier operation priority to be verified during numerical integration; Unity implementation/tests pending.
+
+
+### Decision 130 — skill rank by class stage
+Owner approved top original rank within the current class stage for skills complete in that stage, analogous to top-grade equipment. Initial Fighter Power Strike (3), Mortal Blow (16), Power Shot (56) use rank 9 from MOBA level 1, power 70/210/187 respectively. Mortal Blow and Power Shot may continue rank evolution in descendant classes with additional original ranks. Preserve meaningful continuous rank progression for skills classified as evolving within a stage; replacement skills use the corresponding new stage, exclusive third-job skills use their original class values at grant. Do not indiscriminately max every skill or use global max across descendants. Classify remaining skills against source and approved kits before applying; mastery decision 126 unchanged. Rank matrix regeneration and tests pending.
