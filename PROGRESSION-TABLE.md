@@ -367,3 +367,7 @@ Level35 Wisdom (328) talent adds 100% of natural resistance contribution, changi
 
 ### Decision 198 — Health specialization (owner approved)
 Level35 Health (329) talent adds 100% of natural resistance contribution, changing source bleedVuln and poisonVuln multipliers from .8 to .6 total. Preserve original categories and application formula; no maximum HP bonus or direct duration reduction. Duelist, Dreadnought, Phoenix Knight and Hell Knight eligible. Structured/runtime sync pending.
+
+
+### Decision 199 — Cumulative Shield Mastery (owner approved)
+Phoenix Knight may select Shield Mastery (153) at both level15 and level35. Each adds 100% of natural contribution, cumulative +200%; source multipliers 1.5/1.7/1.85/2 become 2.5/3.1/3.55/4 with both selections. Preserve shield eligibility, direction, DEX, set and bow modifiers, probability bounds and shield defense unchanged. Structured/runtime sync pending.
