@@ -178,3 +178,6 @@ Owner approved C2 mapping MOBA 1/10/20/30/40 to Interlude 1/20/40/68/80, piecewi
 
 
 122. Owner approved regeneration passive rank progression in fighter-regeneration-passives.csv, including Focus Mind rank 1 at MOBA 15 instead of C2 level 18. Subsequent ranks follow C2 thresholds; highest eligible rank replaces previous ranks, gated by actual talent selection. Relax begins at 1, Fast HP Recovery at 15, Esprit rank 5 at 25. Stage 3/13 regeneration conceptual baseline complete. Independent retail corroboration, gameplay tuning and Unity implementation/tests remain pending.
+
+
+131. Owner approved Sanctuary evolution: Paladin level-25 selected talent reduces physical damage dealt by affected enemies to allies by 23% (original C6 skill97 pAtk multiplier .77 adapted to outgoing physical damage). On promotion to Phoenix Knight at level30, the inherited selected talent automatically extends the same 23% reduction to magical damage. No additional talent selection, no reduction against applying tank. Hate/Vengeance triggers and independent post-taunt window remain as approved. Post-taunt duration not yet approved; do not assume proposed 3 seconds is binding.
