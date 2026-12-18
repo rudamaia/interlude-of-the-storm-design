@@ -220,3 +220,7 @@ Remove all weightPenalty and breath effects without compensation, except Composi
 
 ### 4.6.9 inherited equipment mastery rank baseline
 fighter-inherited-mastery-ranks.csv contains 1918 highest eligible rank rows across 10 routes x 40 MOBA levels, using on-time class promotions at 10/20/30 and C2 source thresholds. Includes IDs 141,142,144,147,153,208,209,216,217,227,231,232,233,257. Retains inherited IDs without further rank progression where descendants lack acquisition. This is an acquisition baseline only, not a runtime grant list: actual class, approved kit/talent restrictions, equipment predicates, delayed promotion and cross-ID stacking must still be checked. Next extract numerical operations per rank and validate against source calculator. Unity tests pending.
+
+
+### 4.6.10 mastery effect extraction
+Preserved 14 source skill definitions in fighter-mastery-effects-source.xml and expanded rank tables into 733 explicit operations in fighter-mastery-effects.json (skill_id, rank, operation, stat, order, value, condition_xml). Shield Mastery 153 multiplies rShld by 1.5/1.7/1.85/2 with Shield condition. Raw extraction is not final runtime behavior; verify source calculator stacking, kit restrictions and polearm target count adaptation. Next extract weapon and shield item numerical baselines. Unity tests pending.
