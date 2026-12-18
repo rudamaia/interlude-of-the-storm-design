@@ -1,0 +1,344 @@
+[
+  {
+    "id": 77,
+    "name": "Attack Aura",
+    "ranks": 2,
+    "xml": "<!-- Temporarily increases P. Atk. Effect 1. -->\n\t\t<table name=\"#mpConsume_Init\">2 3</table>\n\t\t<table name=\"#mpConsume\">5 10</table>\n\t\t<table name=\"#rate\">1.08 1.12</table>\n\t\t<table name=\"#aggro\">138 268</table>\n\t\t<set name=\"mpInitialConsume\" val=\"#mpConsume_Init\"/>\n\t\t<set name=\"mpConsume\" val=\"#mpConsume\"/>\n\t\t<set name=\"target\" val=\"TARGET_SELF\"/>\n\t\t<set name=\"reuseDelay\" val=\"6000\"/>\n\t\t<set name=\"hitTime\" val=\"4000\"/>\n\t\t<set name=\"skillType\" val=\"BUFF\"/>\n\t\t<set name=\"isMagic\" val=\"true\"/>\n\t\t<set name=\"operateType\" val=\"OP_ACTIVE\"/>\n\t\t<set name=\"castRange\" val=\"-1\"/>\n\t\t<set name=\"effectRange\" val=\"-1\"/>\n\t\t<set name=\"aggroPoints\" val=\"#aggro\"/>\n\t\t<for>\n\t\t\t<effect count=\"1\" name=\"Buff\" time=\"1200\" val=\"0\" stackOrder=\"#rate\" stackType=\"pAtk\">\n\t\t\t\t<mul order=\"0x30\" stat=\"pAtk\" val=\"#rate\"/>\n\t\t\t</effect>\n\t\t</for>"
+  },
+  {
+    "id": 82,
+    "name": "Majesty",
+    "ranks": 3,
+    "xml": "<!-- Temporarily increase P. Def while decreasing Evasion. Effect 1. -->\n\t\t<table name=\"#pDef\">1.07 1.11 1.15</table>\n\t\t<table name=\"#rEvas\">2 4 6</table>\n\t\t<table name=\"#mpConsume\">10 18 27</table>\n\t\t<table name=\"#aggro\">204 379 549</table>\n\t\t<set name=\"mpConsume\" val=\"#mpConsume\"/>\n\t\t<set name=\"target\" val=\"TARGET_SELF\"/>\n\t\t<set name=\"reuseDelay\" val=\"10000\"/>\n\t\t<set name=\"hitTime\" val=\"1500\"/>\n\t\t<set name=\"skillType\" val=\"BUFF\"/>\n\t\t<set name=\"operateType\" val=\"OP_ACTIVE\"/>\n\t\t<set name=\"aggroPoints\" val=\"#aggro\"/>\n\t\t<for>\n\t\t\t<effect name=\"Buff\" time=\"300\" count=\"1\" val=\"0\">\n\t\t\t\t<mul order=\"0x30\" stat=\"pDef\" val=\"#pDef\"/>\n\t\t\t\t<sub order=\"0x40\" stat=\"rEvas\" val=\"#rEvas\"/>\n\t\t\t</effect>\n\t\t</for>"
+  },
+  {
+    "id": 86,
+    "name": "Reflect Damage",
+    "ranks": 3,
+    "xml": "<!-- Temporarily reflects damage back upon the enemy excluding damage from skill or remote attack. Effect 1. -->\n\t\t<table name=\"#enchantMagicLvl\">76 76 76 77 77 77 78 78 78 79 79 79 80 80 80 81 81 81 82 82 82 82 83 83 83 84 84 85 85 85</table>\n\t\t<enchant1 name=\"magicLvl\" val=\"#enchantMagicLvl\"/>\n\t\t<enchant2 name=\"magicLvl\" val=\"#enchantMagicLvl\"/>\n\t\t<table name=\"#ench1time\">1240 1280 1320 1360 1400 1440 1480 1520 1560 1600 1640 1680 1720 1760 1800 1840 1880 1920 1960 2000 2040 2080 2120 2160 2200 2240 2280 2320 2360 2400</table>\n\t\t<table name=\"#ench2MpConsume\">19 19 19 18 18 18 18 17 17 17 17 16 16 16 15 15 15 14 14 14 13 13 12 12 12 11 11 11 10 10</table>\n\t\t<table name=\"#ench2MpConsume_Init\">5 5 5 5 5 5 5 5 5 5 4 4 4 4 4 4 4 4 4 4 3 3 3 3 3 3 3 3 3 3</table>\n\t\t<table name=\"#mpConsume_Init\">4 5 5</table>\n\t\t<table name=\"#mpConsume\">14 17 19</table>\n\t\t<table name=\"#power\">10 15 20</table>\n\t\t<table name=\"#aggro\">379 438 495</table>\n\t\t<set name=\"mpInitialConsume\" val=\"#mpConsume_Init\"/>\n\t\t<set name=\"mpConsume\" val=\"#mpConsume\"/>\n\t\t<set name=\"power\" val=\"#power\"/>\n\t\t<set name=\"target\" val=\"TARGET_SELF\"/>\n\t\t<set name=\"reuseDelay\" val=\"6000\"/>\n\t\t<set name=\"hitTime\" val=\"4000\"/>\n\t\t<set name=\"skillType\" val=\"REFLECT\"/>\n\t\t<set name=\"isMagic\" val=\"true\"/>\n\t\t<set name=\"operateType\" val=\"OP_ACTIVE\"/>\n\t\t<set name=\"castRange\" val=\"-1\"/>\n\t\t<set name=\"effectRange\" val=\"-1\"/>\n\t\t<set name=\"aggroPoints\" val=\"#aggro\"/>\n\t\t<enchant2 name=\"mpConsume\" val=\"#ench2MpConsume\"/>\n\t\t<enchant2 name=\"mpInitialConsume\" val=\"#ench2MpConsume_Init\"/>\n\t\t<for>\n\t\t\t<effect count=\"1\" name=\"Buff\" time=\"1200\" val=\"0\" stackOrder=\"#power\" stackType=\"DmgShield\">\n\t\t\t\t<add order=\"0x40\" stat=\"reflectDam\" val=\"#power\"/>\n\t\t\t</effect>\n\t\t</for>\n\t\t<enchant1for>\n\t\t\t<effect count=\"1\" name=\"Buff\" time=\"#ench1time\" val=\"0\" stackOrder=\"20\" stackType=\"DmgShield\">\n\t\t\t\t<add order=\"0x40\" stat=\"reflectDam\" val=\"20\"/>\n\t\t\t</effect>\n\t\t</enchant1for>"
+  },
+  {
+    "id": 91,
+    "name": "Defense Aura",
+    "ranks": 2,
+    "xml": "<!-- Temporarily increases P. Def. Effect 1. -->\n\t\t<table name=\"#mpConsume_Init\">1 2</table>\n\t\t<table name=\"#mpConsume\">4 8</table>\n\t\t<table name=\"#rate\">1.08 1.12</table>\n\t\t<table name=\"#aggro\">111 204</table>\n\t\t<set name=\"mpInitialConsume\" val=\"#mpConsume_Init\"/>\n\t\t<set name=\"mpConsume\" val=\"#mpConsume\"/>\n\t\t<set name=\"target\" val=\"TARGET_SELF\"/>\n\t\t<set name=\"reuseDelay\" val=\"6000\"/>\n\t\t<set name=\"hitTime\" val=\"4000\"/>\n\t\t<set name=\"skillType\" val=\"BUFF\"/>\n\t\t<set name=\"isMagic\" val=\"true\"/>\n\t\t<set name=\"operateType\" val=\"OP_ACTIVE\"/>\n\t\t<set name=\"aggroPoints\" val=\"#aggro\"/>\n\t\t<for>\n\t\t\t<effect count=\"1\" name=\"Buff\" time=\"1200\" val=\"0\" stackOrder=\"#rate\" stackType=\"pDef\">\n\t\t\t\t<mul order=\"0x30\" stat=\"pDef\" val=\"#rate\"/>\n\t\t\t</effect>\n\t\t</for>"
+  },
+  {
+    "id": 97,
+    "name": "Sanctuary",
+    "ranks": 11,
+    "xml": "<!-- Instantly reduces P. Atk. of surrounding undead monsters. Effect 3. -->\n\t\t<table name=\"#enchantMagicLvl\">76 76 76 77 77 77 78 78 78 79 79 79 80 80 80 81 81 81 82 82 82 82 83 83 83 84 84 85 85 85</table>\n\t\t<enchant1 name=\"magicLvl\" val=\"#enchantMagicLvl\"/>\n\t\t<enchant2 name=\"magicLvl\" val=\"#enchantMagicLvl\"/>\n\t\t<table name=\"#ench1Power\">40 40 41 41 41 42 42 42 43 43 43 44 44 44 45 45 45 46 46 46 47 47 47 48 48 48 49 49 49 50</table>\n\t\t<table name=\"#ench2MpConsume\">50 49 48 47 46 45 44 43 42 41 40 39 38 37 36 35 34 33 32 31 30 29 28 27 26 25 24 23 22 21</table>\n\t\t<table name=\"#mpConsume\">35 38 40 42 43 45 46 48 49 50 51</table>\n\t\t<table name=\"#magicLvl\">52 55 58 60 62 64 66 68 70 72 74</table>\n\t\t<set name=\"mpConsume\" val=\"#mpConsume\"/>\n\t\t<set name=\"saveVs\" val=\"STR\"/>\n\t\t<set name=\"power\" val=\"40\"/>\n\t\t<set name=\"lvlDepend\" val=\"2\"/>\n\t\t<set name=\"magicLvl\" val=\"#magicLvl\"/>\n\t\t<set name=\"target\" val=\"TARGET_AREA_UNDEAD\"/>\n\t\t<set name=\"skillRadius\" val=\"200\"/>\n\t\t<set name=\"reuseDelay\" val=\"8000\"/>\n\t\t<set name=\"hitTime\" val=\"1500\"/>\n\t\t<set name=\"skillType\" val=\"DEBUFF\"/>\n\t\t<set name=\"operateType\" val=\"OP_ACTIVE\"/>\n\t\t<set name=\"castRange\" val=\"-1\"/>\n\t\t<set name=\"effectRange\" val=\"-1\"/>\n\t\t<enchant1 name=\"power\" val=\"#ench1Power\"/>\n\t\t<enchant2 name=\"mpConsume\" val=\"#ench2MpConsume\"/>\n\t\t<for>\n\t\t\t<effect name=\"Buff\" time=\"15\" count=\"1\" val=\"0\" stackOrder=\"0.77\" stackType=\"pAtkDown\">\n\t\t\t\t<mul order=\"0x30\" stat=\"pAtk\" val=\"0.77\"/>\n\t\t\t</effect>\n\t\t</for>"
+  },
+  {
+    "id": 112,
+    "name": "Deflect Arrow",
+    "ranks": 4,
+    "xml": "<!-- Increases defense against bow attacks. Effect 1. -->\n\t\t<table name=\"#enchantMagicLvl\">76 76 76 77 77 77 78 78 78 79 79 79 80 80 80 81 81 81 82 82 82 82 83 83 83 84 84 85 85 85</table>\n\t\t<enchant1 name=\"magicLvl\" val=\"#enchantMagicLvl\"/>\n\t\t<enchant2 name=\"magicLvl\" val=\"#enchantMagicLvl\"/>\n\t\t<table name=\"#ench1time\">1240 1280 1320 1360 1400 1440 1480 1520 1560 1600 1640 1680 1720 1760 1800 1840 1880 1920 1960 2000 2040 2080 2120 2160 2200 2240 2280 2320 2360 2400</table>\n\t\t<table name=\"#bowVuln\">0.84 0.76 0.68 0.6</table>\n\t\t<table name=\"#mpConsume\">11 14 19 22</table>\n\t\t<table name=\"#ench2MpConsume\">21 21 20 20 19 19 18 18 17 17 16 16 16 15 15 14 14 14 13 13 12 12 12 11 11 10 10 10 9 9</table>\n\t\t<table name=\"#aggro\">10 20 30 40</table>\n\t\t<set name=\"mpConsume\" val=\"#mpConsume\"/>\n\t\t<set name=\"target\" val=\"TARGET_SELF\"/>\n\t\t<set name=\"reuseDelay\" val=\"10000\"/>\n\t\t<set name=\"hitTime\" val=\"1500\"/>\n\t\t<set name=\"skillType\" val=\"BUFF\"/>\n\t\t<set name=\"operateType\" val=\"OP_ACTIVE\"/>\n\t\t<set name=\"castRange\" val=\"-1\"/>\n\t\t<set name=\"effectRange\" val=\"-1\"/>\n\t\t<set name=\"aggroPoints\" val=\"#aggro\"/>\n\t\t<enchant2 name=\"mpConsume\" val=\"#ench2MpConsume\"/>\n\t\t<for>\n\t\t\t<effect count=\"1\" name=\"Buff\" time=\"1200\" val=\"0\">\n\t\t\t\t<mul order=\"0x30\" stat=\"bowWpnVuln\" val=\"#bowVuln\"/>\n\t\t\t</effect>\n\t\t</for>\n\t\t<enchant1for>\n\t\t\t<effect count=\"1\" name=\"Buff\" time=\"#ench1time\" val=\"0\">\n\t\t\t\t<mul order=\"0x30\" stat=\"bowWpnVuln\" val=\"0.6\"/>\n\t\t\t</effect>\n\t\t</enchant1for>"
+  },
+  {
+    "id": 113,
+    "name": "Long Shot",
+    "ranks": 2,
+    "xml": "<!-- Increase the range of your bow. -->\n\t\t<table name=\"#dist\">200 400</table>\n\t\t<set name=\"target\" val=\"TARGET_SELF\"/>\n\t\t<set name=\"skillType\" val=\"BUFF\"/>\n\t\t<set name=\"operateType\" val=\"OP_PASSIVE\"/>\n\t\t<for>\n\t\t\t<add order=\"0x40\" stat=\"pAtkRange\" val=\"#dist\">\n\t\t\t\t<using kind=\"Bow\"/>\n\t\t\t</add>\n\t\t</for>"
+  },
+  {
+    "id": 130,
+    "name": "Thrill Fight",
+    "ranks": 2,
+    "xml": "<!-- Temporarily decreases Speed and increases Atk. Spd. Effect 1. -->\n\t\t<table name=\"#pAtkSpd\">1.05 1.1</table>\n\t\t<table name=\"#mpConsume\">21 25</table>\n\t\t<table name=\"#ench1runSpd\">0.81 0.82 0.82 0.83 0.84 0.84 0.85 0.86 0.86 0.87 0.88 0.88 0.89 0.9 0.9 0.91 0.92 0.92 0.93 0.94 0.94 0.95 0.96 0.96 0.97 0.98 0.98 0.99 1.00 1.00</table>\n\t\t<table name=\"#aggro\">438 523</table>\n\t\t<set name=\"mpConsume\" val=\"#mpConsume\"/>\n\t\t<set name=\"target\" val=\"TARGET_SELF\"/>\n\t\t<set name=\"reuseDelay\" val=\"10000\"/>\n\t\t<set name=\"hitTime\" val=\"1500\"/>\n\t\t<set name=\"skillType\" val=\"BUFF\"/>\n\t\t<set name=\"operateType\" val=\"OP_ACTIVE\"/>\n\t\t<set name=\"castRange\" val=\"-1\"/>\n\t\t<set name=\"effectRange\" val=\"-1\"/>\n\t\t<set name=\"aggroPoints\" val=\"#aggro\"/>\n\t\t<for>\n\t\t\t<effect name=\"Buff\" time=\"300\" count=\"1\" val=\"0\">\n\t\t\t\t<mul order=\"0x30\" stat=\"runSpd\" val=\"0.8\"/>\n\t\t\t\t<mul order=\"0x30\" stat=\"pAtkSpd\" val=\"#pAtkSpd\"/>\n\t\t\t</effect>\n\t\t</for>\n\t\t<enchant1for>\n\t\t\t<effect name=\"Buff\" time=\"300\" count=\"1\" val=\"0\">\n\t\t\t\t<mul order=\"0x30\" stat=\"runSpd\" val=\"#ench1runSpd\"/>\n\t\t\t\t<mul order=\"0x30\" stat=\"pAtkSpd\" val=\"1.1\"/>\n\t\t\t</effect>\n\t\t</enchant1for>"
+  },
+  {
+    "id": 131,
+    "name": "Hawk Eye",
+    "ranks": 3,
+    "xml": "<!-- Temporarily decreases P. Def. and increases Accuracy. Effect 1. -->\n\t\t<table name=\"#ench1time\">310 320 330 340 350 360 370 380 390 400 410 420 430 440 450 460 470 480 490 500 510 520 530 540 550 560 570 580 590 600</table>\n\t\t<table name=\"#accCombat\">6 8 10</table>\n\t\t<table name=\"#pDef\">0.9 0.9 0.9</table>\n\t\t<table name=\"#mpConsume\">18 22 27</table>\n\t\t<table name=\"#aggro\">379 467 549</table>\n\t\t<set name=\"mpConsume\" val=\"#mpConsume\"/>\n\t\t<set name=\"target\" val=\"TARGET_SELF\"/>\n\t\t<set name=\"reuseDelay\" val=\"10000\"/>\n\t\t<set name=\"hitTime\" val=\"1500\"/>\n\t\t<set name=\"skillType\" val=\"BUFF\"/>\n\t\t<set name=\"operateType\" val=\"OP_ACTIVE\"/>\n\t\t<set name=\"castRange\" val=\"-1\"/>\n\t\t<set name=\"effectRange\" val=\"-1\"/>\n\t\t<set name=\"aggroPoints\" val=\"#aggro\"/>\n\t\t<for>\n\t\t\t<effect name=\"Buff\" time=\"300\" count=\"1\" val=\"0\" stackOrder=\"#accCombat\" stackType=\"HawkEye\">\n\t\t\t\t<add order=\"0x40\" stat=\"accCombat\" val=\"#accCombat\"/>\n\t\t\t\t<mul order=\"0x30\" stat=\"pDef\" val=\"#pDef\"/>\n\t\t\t</effect>\n\t\t</for>\n\t\t<enchant1for>\n\t\t\t<effect name=\"Buff\" time=\"#ench1time\" count=\"1\" val=\"0\" stackOrder=\"10\" stackType=\"HawkEye\">\n\t\t\t\t<add order=\"0x40\" stat=\"accCombat\" val=\"10\"/>\n\t\t\t\t<mul order=\"0x30\" stat=\"pDef\" val=\"0.9\"/>\n\t\t\t</effect>\n\t\t</enchant1for>"
+  },
+  {
+    "id": 137,
+    "name": "Critical Chance",
+    "ranks": 3,
+    "xml": "<!-- Critical rate increases. -->\n\t\t<table name=\"#ench1rate\">0.4 0.4 0.41 0.41 0.41 0.42 0.42 0.42 0.43 0.43 0.43 0.44 0.44 0.44 0.45 0.45 0.45 0.46 0.46 0.46 0.47 0.47 0.47 0.48 0.48 0.48 0.49 0.49 0.49 0.5</table>\n\t\t<table name=\"#rate\">0.2 0.3 0.4</table>\n\t\t<set name=\"target\" val=\"TARGET_SELF\"/>\n\t\t<set name=\"skillType\" val=\"BUFF\"/>\n\t\t<set name=\"operateType\" val=\"OP_PASSIVE\"/>\n\t\t<for>\n\t\t\t<basemul order=\"0x30\" stat=\"rCrit\" val=\"#rate\"/>\n\t\t</for>\n\t\t<enchant1for>\n\t\t\t<basemul order=\"0x30\" stat=\"rCrit\" val=\"#ench1rate\"/>\n\t\t</enchant1for>"
+  },
+  {
+    "id": 141,
+    "name": "Weapon Mastery",
+    "ranks": 3,
+    "xml": "<!-- Attack power increase. -->\n\t\t<table name=\"#pAtk\">2 3 4</table>\n\t\t<set name=\"target\" val=\"TARGET_SELF\"/>\n\t\t<set name=\"skillType\" val=\"BUFF\"/>\n\t\t<set name=\"operateType\" val=\"OP_PASSIVE\"/>\n\t\t<for>\n\t\t\t<mul order=\"0x30\" stat=\"pAtk\" val=\"1.085\"/>\n\t\t\t<add order=\"0x40\" stat=\"pAtk\" val=\"#pAtk\"/>\n\t\t</for>"
+  },
+  {
+    "id": 142,
+    "name": "Armor Mastery",
+    "ranks": 5,
+    "xml": "<!-- Defense increase. -->\n\t\t<table name=\"#pDef\">9 11 12 13 14</table>\n\t\t<table name=\"#rEvas\">0 0 0 3 3</table>\n\t\t<set name=\"target\" val=\"TARGET_SELF\"/>\n\t\t<set name=\"skillType\" val=\"BUFF\"/>\n\t\t<set name=\"operateType\" val=\"OP_PASSIVE\"/>\n\t\t<for>\n\t\t\t<add order=\"0x40\" stat=\"pDef\" val=\"#pDef\"/>\n\t\t\t<add order=\"0x40\" stat=\"rEvas\" val=\"#rEvas\">\n\t\t\t\t<and>\n\t\t\t\t\t<using kind=\"Light\"/>\n\t\t\t\t\t<not>\n\t\t\t\t\t\t<using kind=\"Heavy,Magic\"/>\n\t\t\t\t\t</not>\n\t\t\t\t</and>\n\t\t\t</add>\n\t\t</for>"
+  },
+  {
+    "id": 143,
+    "name": "Cubic Mastery",
+    "ranks": 2,
+    "xml": "<!-- Ability to summon 2 Cubics at once. -->\n\t\t<set name=\"target\" val=\"TARGET_SELF\"/>\n\t\t<set name=\"skillType\" val=\"COREDONE\"/>\n\t\t<set name=\"operateType\" val=\"OP_PASSIVE\"/>"
+  },
+  {
+    "id": 144,
+    "name": "Dual Weapon Mastery",
+    "ranks": 37,
+    "xml": "<!-- Increases attack power when using dual weapons. -->\n\t\t<table name=\"#pAtk\">23.7 25.4 27.1 29 30.9 32.9 35 37.1 39.4 41.7 44.1 46.6 49.2 51.9 54.6 57.5 60.4 63.3 66.4 69.5 72.7 76 79.3 82.7 86.1 89.6 93.1 96.6 100.2 103.8 107.5 111.1 114.8 118.4 122.1 125.7 129.3</table>\n\t\t<set name=\"weaponsAllowed\" val=\"512\"/>\n\t\t<set name=\"target\" val=\"TARGET_SELF\"/>\n\t\t<set name=\"skillType\" val=\"BUFF\"/>\n\t\t<set name=\"operateType\" val=\"OP_PASSIVE\"/>\n\t\t<for>\n\t\t\t<add order=\"0x40\" stat=\"pAtk\" val=\"#pAtk\">\n\t\t\t\t<using kind=\"Dual Sword\"/>\n\t\t\t</add>\n\t\t</for>"
+  },
+  {
+    "id": 147,
+    "name": "Magic Resistance",
+    "ranks": 51,
+    "xml": "<!-- Increases M. Def. -->\n\t\t<table name=\"#mDef\">19 20 22 23 24 26 27 28 30 31 32 35 36 37 40 42 43 44 46 47 49 51 52 54 56 57 59 61 63 64 66 68 70 72 74 76 78 80 82 84 86 88 91 93 95 97 99 102 104 106 140</table>\n\t\t<set name=\"target\" val=\"TARGET_SELF\"/>\n\t\t<set name=\"skillType\" val=\"BUFF\"/>\n\t\t<set name=\"operateType\" val=\"OP_PASSIVE\"/>\n\t\t<for>\n\t\t\t<add order=\"0x40\" stat=\"mDef\" val=\"#mDef\"/>\n\t\t</for>"
+  },
+  {
+    "id": 153,
+    "name": "Shield Mastery",
+    "ranks": 4,
+    "xml": "<!-- Shield defense increases. -->\n\t\t<table name=\"#rShld\">1.5 1.7 1.85 2</table>\n\t\t<set name=\"target\" val=\"TARGET_SELF\"/>\n\t\t<set name=\"skillType\" val=\"BUFF\"/>\n\t\t<set name=\"operateType\" val=\"OP_PASSIVE\"/>\n\t\t<for>\n\t\t\t<mul order=\"0x30\" stat=\"rShld\" val=\"#rShld\">\n\t\t\t\t<using kind=\"Shield\"/>\n\t\t\t</mul>\n\t\t</for>"
+  },
+  {
+    "id": 168,
+    "name": "Boost Attack Speed",
+    "ranks": 3,
+    "xml": "<!-- Attack speed increases. -->\n\t\t<table name=\"#rate\">1.05 1.07 1.1</table>\n\t\t<set name=\"target\" val=\"TARGET_SELF\"/>\n\t\t<set name=\"skillType\" val=\"BUFF\"/>\n\t\t<set name=\"operateType\" val=\"OP_PASSIVE\"/>\n\t\t<for>\n\t\t\t<mul order=\"0x30\" stat=\"pAtkSpd\" val=\"#rate\"/>\n\t\t</for>"
+  },
+  {
+    "id": 169,
+    "name": "Quick Step",
+    "ranks": 2,
+    "xml": "<!-- Moving speed increases. -->\n\t\t<table name=\"#spd\">7 11</table>\n\t\t<set name=\"target\" val=\"TARGET_SELF\"/>\n\t\t<set name=\"skillType\" val=\"BUFF\"/>\n\t\t<set name=\"operateType\" val=\"OP_PASSIVE\"/>\n\t\t<for>\n\t\t\t<add order=\"0x40\" stat=\"runSpd\" val=\"#spd\"/>\n\t\t</for>"
+  },
+  {
+    "id": 171,
+    "name": "Esprit",
+    "ranks": 8,
+    "xml": "<!-- Increases HP/MP regeneration while running. -->\n\t\t<table name=\"#hp\">2.5 3 3.5 4 4.5 5 5.5 6</table>\n\t\t<table name=\"#mp\">0.8 0.9 1 1.1 1.2 1.3 1.4 1.5</table>\n\t\t<set name=\"target\" val=\"TARGET_SELF\"/>\n\t\t<set name=\"condition\" val=\"1\"/>\n\t\t<set name=\"skillType\" val=\"BUFF\"/>\n\t\t<set name=\"operateType\" val=\"OP_PASSIVE\"/>\n\t\t<for>\n\t\t\t<add order=\"0x40\" stat=\"regHp\" val=\"#hp\">\n\t\t\t\t<player running=\"true\"/>\n\t\t\t</add>\n\t\t\t<add order=\"0x40\" stat=\"regMp\" val=\"#mp\">\n\t\t\t\t<player running=\"true\"/>\n\t\t\t</add>\n\t\t</for>"
+  },
+  {
+    "id": 191,
+    "name": "Focus Mind",
+    "ranks": 6,
+    "xml": "<!-- Increases MP regeneration. -->\n\t\t<table name=\"#magicLvl\">36 43 49 55 64 72</table>\n\t\t<table name=\"#regMp\">1.1 1.5 1.9 2.3 2.7 3.1</table>\n\t\t<set name=\"magicLvl\" val=\"#magicLvl\"/>\n\t\t<set name=\"target\" val=\"TARGET_SELF\"/>\n\t\t<set name=\"skillType\" val=\"BUFF\"/>\n\t\t<set name=\"operateType\" val=\"OP_PASSIVE\"/>\n\t\t<for>\n\t\t\t<add order=\"0x40\" stat=\"regMp\" val=\"#regMp\"/>\n\t\t</for>"
+  },
+  {
+    "id": 193,
+    "name": "Critical Power",
+    "ranks": 6,
+    "xml": "<!-- Increases the power of a critical attack. -->\n\t\t<table name=\"#magicLvl\">24 32 40 52 64 72</table>\n\t\t<table name=\"#crit\">32 56 93 177 295 384</table>\n\t\t<set name=\"magicLvl\" val=\"#magicLvl\"/>\n\t\t<set name=\"target\" val=\"TARGET_SELF\"/>\n\t\t<set name=\"skillType\" val=\"BUFF\"/>\n\t\t<set name=\"operateType\" val=\"OP_PASSIVE\"/>\n\t\t<for>\n\t\t\t<add order=\"0x40\" stat=\"cAtkAdd\" val=\"#crit\"/>\n\t\t</for>"
+  },
+  {
+    "id": 197,
+    "name": "Holy Armor",
+    "ranks": 2,
+    "xml": "<!-- Increases one's resistance to dark magic attacks. -->\n\t\t<table name=\"#darkVuln\">0.93 0.9</table>\n\t\t<table name=\"#mpConsume\">7 9</table>\n\t\t<set name=\"mpConsume\" val=\"#mpConsume\"/>\n\t\t<set name=\"target\" val=\"TARGET_SELF\"/>\n\t\t<set name=\"skillType\" val=\"CONT\"/>\n\t\t<set name=\"operateType\" val=\"OP_TOGGLE\"/>\n\t\t<for>\n\t\t\t<effect count=\"0x7fffffff\" name=\"ManaDamOverTime\" time=\"5\" val=\"0\">\n\t\t\t\t<mul order=\"0x30\" stat=\"darkVuln\" val=\"#darkVuln\"/>\n\t\t\t</effect>\n\t\t</for>"
+  },
+  {
+    "id": 198,
+    "name": "Boost Evasion",
+    "ranks": 3,
+    "xml": "<!-- Increase evasion. -->\n\t\t<table name=\"#rEvas\">2 3 4</table>\n\t\t<set name=\"target\" val=\"TARGET_SELF\"/>\n\t\t<set name=\"skillType\" val=\"BUFF\"/>\n\t\t<set name=\"operateType\" val=\"OP_PASSIVE\"/>\n\t\t<for>\n\t\t\t<add order=\"0x40\" stat=\"rEvas\" val=\"#rEvas\"/>\n\t\t</for>"
+  },
+  {
+    "id": 208,
+    "name": "Bow Mastery",
+    "ranks": 52,
+    "xml": "<!-- Increases P. Atk. when using a bow. -->\n\t\t<table name=\"#pAtk\">10.3 11.4 27.6 32.8 35.6 38.6 45.2 48.9 52.7 61.1 65.6 70.4 80.9 86.5 92.4 105.1 111.9 178.8 189.9 201.4 213.5 226 239.1 252.7 266.7 281.3 296.4 311.9 328 344.5 361.6 379.1 397 415.4 434.3 453.5 473.2 493.1 513.5 534.2 555.1 576.3 597.8 619.4 641.2 663.1 685 707.1 729.1 751 772.9 794.6</table>\n\t\t<set name=\"weaponsAllowed\" val=\"32\"/>\n\t\t<set name=\"target\" val=\"TARGET_SELF\"/>\n\t\t<set name=\"skillType\" val=\"BUFF\"/>\n\t\t<set name=\"operateType\" val=\"OP_PASSIVE\"/>\n\t\t<set name=\"castRange\" val=\"-1\"/>\n\t\t<set name=\"effectRange\" val=\"-1\"/>\n\t\t<for>\n\t\t\t<add order=\"0x40\" stat=\"pAtk\" val=\"#pAtk\">\n\t\t\t\t<using kind=\"Bow\"/>\n\t\t\t</add>\n\t\t</for>"
+  },
+  {
+    "id": 209,
+    "name": "Dagger Mastery",
+    "ranks": 45,
+    "xml": "<!-- Increases P. Atk. when using a dagger. -->\n\t\t<table name=\"#pAtk\">3.6 6 7.4 9 10.8 12.8 15.1 17.6 20.3 21.8 23.4 25 26.6 28.4 30.2 32.1 34.1 36.1 38.2 40.4 42.7 45 47.4 49.9 52.4 55 57.7 60.4 63.2 66.1 69 71.9 74.9 78 81.1 84.2 87.3 90.5 93.7 96.8 100 103.2 106.4 109.6 112.8</table>\n\t\t<set name=\"weaponsAllowed\" val=\"16\"/>\n\t\t<set name=\"target\" val=\"TARGET_SELF\"/>\n\t\t<set name=\"skillType\" val=\"BUFF\"/>\n\t\t<set name=\"operateType\" val=\"OP_PASSIVE\"/>\n\t\t<set name=\"castRange\" val=\"-1\"/>\n\t\t<set name=\"effectRange\" val=\"-1\"/>\n\t\t<for>\n\t\t\t<add order=\"0x40\" stat=\"pAtk\" val=\"#pAtk\">\n\t\t\t\t<using kind=\"Dagger\"/>\n\t\t\t</add>\n\t\t</for>"
+  },
+  {
+    "id": 211,
+    "name": "Boost HP",
+    "ranks": 10,
+    "xml": "<!-- Increases maximum HP. -->\n\t\t<table name=\"#enchantMagicLvl\">76 76 76 77 77 77 78 78 78 79 79 79 80 80 80 81 81 81 82 82 82 82 83 83 83 84 84 85 85 85</table>\n\t\t<enchant1 name=\"magicLvl\" val=\"#enchantMagicLvl\"/>\n\t\t<enchant2 name=\"magicLvl\" val=\"#enchantMagicLvl\"/>\n\t\t<table name=\"#hp\">60 100 150 200 250 300 350 400 440 480</table>\n\t\t<table name=\"#ench1hp\">483 486 490 493 496 500 503 506 510 513 516 520 523 526 530 533 536 540 543 546 550 553 556 560 563 566 570 573 576 580</table>\n\t\t<table name=\"#ench2cp\">10 20 30 40 50 60 70 80 90 100 110 120 130 140 150 160 170 180 190 200 210 220 230 240 250 260 270 280 290 300</table>\n\t\t<set name=\"target\" val=\"TARGET_SELF\"/>\n\t\t<set name=\"skillType\" val=\"BUFF\"/>\n\t\t<set name=\"operateType\" val=\"OP_PASSIVE\"/>\n\t\t<set name=\"castRange\" val=\"-1\"/>\n\t\t<set name=\"effectRange\" val=\"-1\"/>\n\t\t<for>\n\t\t\t<add order=\"0x40\" stat=\"maxHp\" val=\"#hp\"/>\n\t\t</for>\n\t\t<enchant1for>\n\t\t\t<add order=\"0x40\" stat=\"maxHp\" val=\"#ench1hp\"/>\n\t\t</enchant1for>\n\t\t<enchant2for>\n\t\t\t<add order=\"0x40\" stat=\"maxHp\" val=\"480\"/>\n\t\t\t<add order=\"0x40\" stat=\"maxCp\" val=\"#ench2cp\"/>\n\t\t</enchant2for>"
+  },
+  {
+    "id": 212,
+    "name": "Fast HP Recovery",
+    "ranks": 8,
+    "xml": "<!-- Increases HP regeneration. -->\n\t\t<table name=\"#hp\">1.1 1.6 1.7 2.1 2.6 2.7 3.4 4</table>\n\t\t<set name=\"target\" val=\"TARGET_SELF\"/>\n\t\t<set name=\"skillType\" val=\"BUFF\"/>\n\t\t<set name=\"operateType\" val=\"OP_PASSIVE\"/>\n\t\t<set name=\"castRange\" val=\"-1\"/>\n\t\t<set name=\"effectRange\" val=\"-1\"/>\n\t\t<for>\n\t\t\t<add order=\"0x40\" stat=\"regHp\" val=\"#hp\"/>\n\t\t</for>"
+  },
+  {
+    "id": 216,
+    "name": "Polearm Mastery",
+    "ranks": 45,
+    "xml": "<!-- Increases P. Atk. when using a Polearm. -->\n\t\t<table name=\"#pAtk\">4.5 7.3 8.9 10.7 12.8 15.1 17.7 20.5 23.7 25.4 27.1 29 30.9 32.9 35 37.1 39.4 41.7 44.1 46.6 49.2 51.9 54.6 57.5 60.4 63.3 66.4 69.5 72.7 76 79.3 82.7 86.1 89.6 93.1 96.6 100.2 103.8 107.5 111.1 114.8 118.4 122.1 125.7 129.3</table>\n\t\t<table name=\"#atkCountMax\">5 5 5 5 5 5 5 5 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10</table>\n\t\t<set name=\"weaponsAllowed\" val=\"64\"/>\n\t\t<set name=\"target\" val=\"TARGET_SELF\"/>\n\t\t<set name=\"skillType\" val=\"BUFF\"/>\n\t\t<set name=\"operateType\" val=\"OP_PASSIVE\"/>\n\t\t<set name=\"castRange\" val=\"-1\"/>\n\t\t<set name=\"effectRange\" val=\"-1\"/>\n\t\t<for>\n\t\t\t<add order=\"0x40\" stat=\"pAtk\" val=\"#pAtk\">\n\t\t\t\t<using kind=\"Pole\"/>\n\t\t\t</add>\n\t\t\t<add order=\"0x40\" stat=\"atkCountMax\" val=\"#atkCountMax\">\n\t\t\t\t<using kind=\"Pole\"/>\n\t\t\t</add>\n\t\t</for>"
+  },
+  {
+    "id": 217,
+    "name": "Sword Blunt Mastery",
+    "ranks": 45,
+    "xml": "<!-- Increases P. Atk. when using a sword or blunt weapon. -->\n\t\t<table name=\"#pAtk\">1.5 3.1 4.1 5.2 6.5 7.9 9.4 11.1 13 14 15.1 16.2 17.3 18.5 19.8 21.1 22.4 23.8 25.3 26.8 28.3 29.9 31.6 33.3 35 36.8 38.6 40.5 42.4 44.4 46.4 48.4 50.4 52.5 54.6 56.8 58.9 61.1 63.3 65.5 67.6 69.8 72 74.2 76.4</table>\n\t\t<set name=\"weaponsAllowed\" val=\"18444\"/>\n\t\t<set name=\"target\" val=\"TARGET_SELF\"/>\n\t\t<set name=\"skillType\" val=\"BUFF\"/>\n\t\t<set name=\"operateType\" val=\"OP_PASSIVE\"/>\n\t\t<set name=\"castRange\" val=\"-1\"/>\n\t\t<set name=\"effectRange\" val=\"-1\"/>\n\t\t<for>\n\t\t\t<add order=\"0x40\" stat=\"pAtk\" val=\"#pAtk\">\n\t\t\t\t<using kind=\"Sword,Big Sword,Blunt,Big Blunt\"/>\n\t\t\t</add>\n\t\t</for>"
+  },
+  {
+    "id": 225,
+    "name": "Acrobatic Move",
+    "ranks": 3,
+    "xml": "<!-- Dodging abilities increase when running. -->\n\t\t<table name=\"#gain\">4 5 6</table>\n\t\t<set name=\"target\" val=\"TARGET_SELF\"/>\n\t\t<set name=\"condition\" val=\"1\"/>\n\t\t<set name=\"skillType\" val=\"BUFF\"/>\n\t\t<set name=\"operateType\" val=\"OP_PASSIVE\"/>\n\t\t<set name=\"castRange\" val=\"-1\"/>\n\t\t<set name=\"effectRange\" val=\"-1\"/>\n\t\t<for>\n\t\t\t<add order=\"0x40\" stat=\"rEvas\" val=\"#gain\">\n\t\t\t\t<player running=\"true\"/>\n\t\t\t</add>\n\t\t</for>"
+  },
+  {
+    "id": 226,
+    "name": "Relax",
+    "ranks": 1,
+    "xml": "<!-- Recovers HP quickly when sitting. -->\n\t\t<set name=\"mpConsume\" val=\"2\"/>\n\t\t<set name=\"target\" val=\"TARGET_SELF\"/>\n\t\t<set name=\"skillType\" val=\"CONT\"/>\n\t\t<set name=\"operateType\" val=\"OP_TOGGLE\"/>\n\t\t<set name=\"castRange\" val=\"-1\"/>\n\t\t<set name=\"effectRange\" val=\"-1\"/>\n\t\t<for>\n\t\t\t<effect count=\"0x7fffffff\" name=\"Relax\" time=\"2\" val=\"2\">\n\t\t\t\t<add order=\"0x40\" stat=\"regHp\" val=\"5\"/>\n\t\t\t</effect>\n\t\t</for>"
+  },
+  {
+    "id": 227,
+    "name": "Light Armor Mastery",
+    "ranks": 50,
+    "xml": "<!-- Increases P. Def. and Evasion when wearing light armor. -->\n\t\t<table name=\"#pDef\">4.2 5.3 6.5 7.7 9 9.9 10.8 12.7 13.7 14.8 16.9 18 19.1 21.5 22.7 24 25.3 26.6 27.9 29.3 30.7 32.1 33.6 35 36.5 38.1 39.6 41.2 42.8 44.5 46.1 47.8 49.5 51.3 53 54.8 56.6 58.4 60.2 62.1 64 65.8 67.7 69.7 71.6 73.5 75.5 77.4 79.4 81.3</table>\n\t\t<table name=\"#rEvas\">3 3 5 5 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6</table>\n\t\t<set name=\"target\" val=\"TARGET_SELF\"/>\n\t\t<set name=\"skillType\" val=\"BUFF\"/>\n\t\t<set name=\"operateType\" val=\"OP_PASSIVE\"/>\n\t\t<set name=\"castRange\" val=\"-1\"/>\n\t\t<set name=\"effectRange\" val=\"-1\"/>\n\t\t<for>\n\t\t\t<add order=\"0x40\" stat=\"pDef\" val=\"#pDef\">\n\t\t\t\t<using kind=\"Light\"/>\n\t\t\t</add>\n\t\t\t<add order=\"0x40\" stat=\"rEvas\" val=\"#rEvas\">\n\t\t\t\t<using kind=\"Light\"/>\n\t\t\t</add>\n\t\t</for>"
+  },
+  {
+    "id": 231,
+    "name": "Heavy Armor Mastery",
+    "ranks": 50,
+    "xml": "<!-- Increases P. Def. when wearing heavy armor. -->\n\t\t<table name=\"#pDef\">1.9 3.3 4.8 6.4 8.1 8.9 9.8 11.7 12.7 13.7 15.8 16.9 18 20.4 21.6 22.8 24.1 25.4 26.7 28 29.4 30.8 32.2 33.7 35.2 36.7 38.2 39.8 41.4 43 44.6 46.3 48 49.7 51.4 53.2 55 56.7 58.6 60.4 62.2 64.1 66 67.8 69.7 71.6 73.6 75.5 77.4 79.3</table>\n\t\t<set name=\"target\" val=\"TARGET_SELF\"/>\n\t\t<set name=\"skillType\" val=\"BUFF\"/>\n\t\t<set name=\"operateType\" val=\"OP_PASSIVE\"/>\n\t\t<set name=\"castRange\" val=\"-1\"/>\n\t\t<set name=\"effectRange\" val=\"-1\"/>\n\t\t<for>\n\t\t\t<add order=\"0x40\" stat=\"pDef\" val=\"#pDef\">\n\t\t\t\t<using kind=\"Heavy\"/>\n\t\t\t</add>\n\t\t</for>"
+  },
+  {
+    "id": 232,
+    "name": "Heavy Armor Mastery",
+    "ranks": 52,
+    "xml": "<!-- Increases P. Def. when wearing heavy armor. -->\n\t\t<table name=\"#pDef\">17.7 19.1 20.5 23.5 25 26.7 30 31.8 33.6 37.4 39.3 41.3 45.6 47.7 50 54.6 57.1 59.5 62.1 64.6 67.3 70 72.7 75.5 78.4 81.3 84.3 87.3 90.4 93.5 96.7 99.9 103.2 106.5 109.9 113.3 116.8 120.3 123.8 127.4 131 134.7 138.4 142.1 145.8 149.6 153.4 157.2 161 164.9 168.7 172.6</table>\n\t\t<table name=\"#critVuln\">0.85 0.85 0.85 0.85 0.85 0.85 0.85 0.85 0.85 0.85 0.85 0.85 0.85 0.85 0.85 0.75 0.75 0.75 0.75 0.75 0.75 0.75 0.75 0.75 0.75 0.75 0.75 0.75 0.75 0.75 0.75 0.75 0.75 0.75 0.75 0.75 0.65 0.65 0.65 0.65 0.65 0.65 0.65 0.65 0.65 0.65 0.65 0.65 0.65 0.65 0.65 0.65</table>\n\t\t<set name=\"target\" val=\"TARGET_SELF\"/>\n\t\t<set name=\"skillType\" val=\"BUFF\"/>\n\t\t<set name=\"operateType\" val=\"OP_PASSIVE\"/>\n\t\t<set name=\"castRange\" val=\"-1\"/>\n\t\t<set name=\"effectRange\" val=\"-1\"/>\n\t\t<for>\n\t\t\t<add order=\"0x40\" stat=\"pDef\" val=\"#pDef\">\n\t\t\t\t<using kind=\"Heavy\"/>\n\t\t\t</add>\n\t\t\t<mul order=\"0x30\" stat=\"critVuln\" val=\"#critVuln\">\n\t\t\t\t<using kind=\"Heavy\"/>\n\t\t\t</mul>\n\t\t</for>"
+  },
+  {
+    "id": 233,
+    "name": "Light Armor Mastery",
+    "ranks": 47,
+    "xml": "<!-- Increases P. Def. when wearing light armor. -->\n\t\t<table name=\"#pDef\">1.3 2.2 3.2 4.2 5.3 6.8 8.4 10.1 11.9 13.7 15.7 16.7 17.8 18.8 19.9 21.1 22.2 23.4 24.5 25.8 27 28.2 29.5 30.8 32.1 33.5 34.8 36.2 37.6 39.1 40.5 42 43.5 44.9 46.5 48 49.5 51.1 52.7 54.2 55.8 57.4 59.1 60.7 62.3 63.9 65.6</table>\n\t\t<table name=\"#rEvas\">4 4 6 6 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7</table>\n\t\t<set name=\"target\" val=\"TARGET_SELF\"/>\n\t\t<set name=\"skillType\" val=\"BUFF\"/>\n\t\t<set name=\"operateType\" val=\"OP_PASSIVE\"/>\n\t\t<set name=\"castRange\" val=\"-1\"/>\n\t\t<set name=\"effectRange\" val=\"-1\"/>\n\t\t<for>\n\t\t\t<add order=\"0x40\" stat=\"pDef\" val=\"#pDef\">\n\t\t\t\t<using kind=\"Light\"/>\n\t\t\t</add>\n\t\t\t<add order=\"0x40\" stat=\"rEvas\" val=\"#rEvas\">\n\t\t\t\t<using kind=\"Light\"/>\n\t\t\t</add>\n\t\t</for>"
+  },
+  {
+    "id": 256,
+    "name": "Accuracy",
+    "ranks": 1,
+    "xml": "<!-- Increases one's Accuracy. Continuously consumes MP. -->\n\t\t<table name=\"#ench1val\">0.19 0.19 0.19 0.19 0.19 0.19 0.18 0.18 0.18 0.18 0.18 0.18 0.17 0.17 0.17 0.17 0.17 0.17 0.16 0.16 0.16 0.16 0.16 0.16 0.15 0.15 0.15 0.15 0.15 0.15</table>\n\t\t<table name=\"#enchantMagicLvl\">76 76 76 77 77 77 78 78 78 79 79 79 80 80 80 81 81 81 82 82 82 82 83 83 83 84 84 85 85 85</table>\n\t\t<enchant1 name=\"magicLvl\" val=\"#enchantMagicLvl\"/>\n\t\t<set name=\"mpConsume\" val=\"1\"/>\n\t\t<set name=\"magicLvl\" val=\"24\"/>\n\t\t<set name=\"target\" val=\"TARGET_SELF\"/>\n\t\t<set name=\"skillType\" val=\"CONT\"/>\n\t\t<set name=\"operateType\" val=\"OP_TOGGLE\"/>\n\t\t<for>\n\t\t\t<effect count=\"0x7fffffff\" name=\"MpConsumePerLevel\" time=\"5\" val=\"0.2\">\n\t\t\t\t<add order=\"0x40\" stat=\"accCombat\" val=\"3\"/>\n\t\t\t</effect>\n\t\t</for>\n\t\t<enchant1for>\n\t\t\t<effect count=\"0x7fffffff\" name=\"MpConsumePerLevel\" time=\"5\" val=\"#ench1val\">\n\t\t\t\t<add order=\"0x40\" stat=\"accCombat\" val=\"3\"/>\n\t\t\t</effect>\n\t\t</enchant1for>"
+  },
+  {
+    "id": 257,
+    "name": "Sword Blunt Mastery",
+    "ranks": 45,
+    "xml": "<!-- Increases P. Atk when using a sword or blunt weapon. -->\n\t\t<table name=\"#pAtk\">4.5 7.3 8.9 10.7 12.8 15.1 17.7 20.5 23.7 25.4 27.1 29 30.9 32.9 35 37.1 39.4 41.7 44.1 46.6 49.2 51.9 54.6 57.5 60.4 63.3 66.4 69.5 72.7 76 79.3 82.7 86.1 89.6 93.1 96.6 100.2 103.8 107.5 111.1 114.8 118.4 122.1 125.7 129.3</table>\n\t\t<set name=\"weaponsAllowed\" val=\"18444\"/>\n\t\t<set name=\"target\" val=\"TARGET_SELF\"/>\n\t\t<set name=\"skillType\" val=\"BUFF\"/>\n\t\t<set name=\"operateType\" val=\"OP_PASSIVE\"/>\n\t\t<set name=\"castRange\" val=\"-1\"/>\n\t\t<set name=\"effectRange\" val=\"-1\"/>\n\t\t<for>\n\t\t\t<add order=\"0x40\" stat=\"pAtk\" val=\"#pAtk\">\n\t\t\t\t<and>\n\t\t\t\t\t<using kind=\"Sword,Big Sword,Blunt,Big Blunt\"/>\n\t\t\t\t</and>\n\t\t\t</add>\n\t\t</for>"
+  },
+  {
+    "id": 274,
+    "name": "Dance of Fire",
+    "ranks": 1,
+    "xml": "<!-- Temporarily increases party members' critical damage. Continuous dancing consumes additional MP. An equipped Dual-Sword Weapon is required to use this skill. -->\n\t\t<table name=\"#enchantMagicLvl\">76 76 76 77 77 77 78 78 78 79 79 79 80 80 80 81 81 81 82 82 82 82 83 83 83 84 84 85 85 85</table>\n\t\t<enchant1 name=\"magicLvl\" val=\"#enchantMagicLvl\"/>\n\t\t<enchant2 name=\"magicLvl\" val=\"#enchantMagicLvl\"/>\n\t\t<table name=\"#ench1time\">125 131 136 142 147 153 158 164 169 175 180 186 191 197 202 208 213 219 224 230 235 241 246 252 257 263 268 274 279 285</table>\n\t\t<table name=\"#ench2MpConsume\">58 57 56 55 53 52 51 50 48 47 46 45 43 42 41 40 39 37 36 35 34 32 31 30 29 27 26 25 24 22</table>\n\t\t<set name=\"weaponsAllowed\" val=\"512\"/>\n\t\t<set name=\"mpConsume\" val=\"60\"/>\n\t\t<set name=\"nextDanceCost\" val=\"30\"/>\n\t\t<set name=\"target\" val=\"TARGET_PARTY\"/>\n\t\t<set name=\"skillRadius\" val=\"1000\"/>\n\t\t<set name=\"reuseDelay\" val=\"10000\"/>\n\t\t<set name=\"hitTime\" val=\"2500\"/>\n\t\t<set name=\"skillType\" val=\"BUFF\"/>\n\t\t<set name=\"isDance\" val=\"true\"/>\n\t\t<set name=\"operateType\" val=\"OP_ACTIVE\"/>\n\t\t<set name=\"castRange\" val=\"-1\"/>\n\t\t<set name=\"effectRange\" val=\"-1\"/>\n\t\t<set name=\"aggroPoints\" val=\"379\"/>\n\t\t<enchant1 name=\"aggroPoints\" val=\"655\"/>\n\t\t<enchant2 name=\"aggroPoints\" val=\"655\"/>\n\t\t<enchant2 name=\"mpConsume\" val=\"#ench2MpConsume\"/>\n\t\t<for>\n\t\t\t<effect name=\"Buff\" time=\"120\" count=\"1\" val=\"0\">\n\t\t\t\t<mul order=\"0x30\" stat=\"cAtk\" val=\"1.35\"/>\n\t\t\t</effect>\n\t\t</for>\n\t\t<enchant1for>\n\t\t\t<effect name=\"Buff\" time=\"#ench1time\" count=\"1\" val=\"0\">\n\t\t\t\t<mul order=\"0x30\" stat=\"cAtk\" val=\"1.35\"/>\n\t\t\t</effect>\n\t\t</enchant1for>"
+  },
+  {
+    "id": 287,
+    "name": "Lionheart",
+    "ranks": 3,
+    "xml": "<!-- Temporarily but significantly increases resistance to Paralysis, Hold, Sleep, Shock or buff-lifting attacks. Effect 1. -->\n\t\t<table name=\"#mpConsume\">16 22 29</table>\n\t\t<table name=\"#vuln\">0.6 0.4 0.2</table>\n\t\t<table name=\"#aggro\">341 467 582</table>\n\t\t<set name=\"mpConsume\" val=\"#mpConsume\"/>\n\t\t<set name=\"target\" val=\"TARGET_SELF\"/>\n\t\t<set name=\"reuseDelay\" val=\"900000\"/>\n\t\t<set name=\"hitTime\" val=\"1500\"/>\n\t\t<set name=\"skillType\" val=\"BUFF\"/>\n\t\t<set name=\"operateType\" val=\"OP_ACTIVE\"/>\n\t\t<set name=\"castRange\" val=\"-1\"/>\n\t\t<set name=\"effectRange\" val=\"-1\"/>\n\t\t<set name=\"aggroPoints\" val=\"#aggro\"/>\n\t\t<for>\n\t\t\t<effect count=\"1\" name=\"Buff\" time=\"60\" val=\"0\">\n\t\t\t\t<mul order=\"0x30\" stat=\"cancelVuln\" val=\"0.9\"/>\n\t\t\t\t<mul order=\"0x30\" stat=\"stunVuln\" val=\"#vuln\"/>\n\t\t\t\t<mul order=\"0x30\" stat=\"rootVuln\" val=\"#vuln\"/>\n\t\t\t\t<mul order=\"0x30\" stat=\"sleepVuln\" val=\"#vuln\"/>\n\t\t\t\t<mul order=\"0x30\" stat=\"paralyzeVuln\" val=\"#vuln\"/>\n\t\t\t</effect>\n\t\t</for>"
+  },
+  {
+    "id": 290,
+    "name": "Final Frenzy",
+    "ranks": 14,
+    "xml": "<!-- Automatically increases P. Atk when HP level falls. -->\n\t\t<table name=\"#final\">32.9 39.4 46.6 54.6 63.3 72.7 79.3 86.1 93.1 100.2 107.5 114.8 122.1 129.3</table>\n\t\t<set name=\"target\" val=\"TARGET_SELF\"/>\n\t\t<set name=\"skillType\" val=\"BUFF\"/>\n\t\t<set name=\"operateType\" val=\"OP_PASSIVE\"/>\n\t\t<set name=\"castRange\" val=\"-1\"/>\n\t\t<set name=\"effectRange\" val=\"-1\"/>\n\t\t<for>\n\t\t\t<add order=\"0x40\" stat=\"pAtk\" val=\"#final\">\n\t\t\t\t<player hp=\"30\"/>\n\t\t\t</add>\n\t\t</for>"
+  },
+  {
+    "id": 291,
+    "name": "Final Fortress",
+    "ranks": 11,
+    "xml": "<!-- Automatically increases P. Def. when HP level falls. -->\n\t\t<table name=\"#final\">116.9 129 141.6 150.4 159.3 168.4 177.7 187 196.5 206.2 215.8</table>\n\t\t<set name=\"target\" val=\"TARGET_SELF\"/>\n\t\t<set name=\"skillType\" val=\"BUFF\"/>\n\t\t<set name=\"operateType\" val=\"OP_PASSIVE\"/>\n\t\t<set name=\"castRange\" val=\"-1\"/>\n\t\t<set name=\"effectRange\" val=\"-1\"/>\n\t\t<for>\n\t\t\t<add order=\"0x40\" stat=\"pDef\" val=\"#final\">\n\t\t\t\t<player hp=\"30\"/>\n\t\t\t</add>\n\t\t</for>"
+  },
+  {
+    "id": 294,
+    "name": "Shadow Sense",
+    "ranks": 1,
+    "xml": "<!-- Increases Accuracy at night. -->\n\t\t<set name=\"target\" val=\"TARGET_SELF\"/>\n\t\t<set name=\"skillType\" val=\"BUFF\"/>\n\t\t<set name=\"operateType\" val=\"OP_PASSIVE\"/>\n\t\t<set name=\"castRange\" val=\"-1\"/>\n\t\t<set name=\"effectRange\" val=\"-1\"/>\n\t\t<for>\n\t\t\t<cond>\n\t\t\t\t<game time=\"night\"/>\n\t\t\t</cond>\n\t\t\t<add order=\"0x40\" stat=\"accCombat\" val=\"3\"/>\n\t\t</for>"
+  },
+  {
+    "id": 310,
+    "name": "Dance of Vampire",
+    "ranks": 1,
+    "xml": "<!-- Partially restores party members' HP by using damage inflicted upon the enemy. Damage inflicted by skill or remote attack is excluded. Continuous dancing consumes additional MP. An equipped Dual-Sword Weapon is required to use this skill. -->\n\t\t<table name=\"#enchantMagicLvl\">76 76 76 77 77 77 78 78 78 79 79 79 80 80 80 81 81 81 82 82 82 82 83 83 83 84 84 85 85 85</table>\n\t\t<enchant1 name=\"magicLvl\" val=\"#enchantMagicLvl\"/>\n\t\t<enchant2 name=\"magicLvl\" val=\"#enchantMagicLvl\"/>\n\t\t<table name=\"#ench1time\">125 131 136 142 147 153 158 164 169 175 180 186 191 197 202 208 213 219 224 230 235 241 246 252 257 263 268 274 279 285</table>\n\t\t<table name=\"#ench2MpConsume\">58 57 56 55 53 52 51 50 48 47 46 45 43 42 41 40 39 37 36 35 34 32 31 30 29 27 26 25 24 22</table>\n\t\t<set name=\"weaponsAllowed\" val=\"512\"/>\n\t\t<set name=\"mpConsume\" val=\"60\"/>\n\t\t<set name=\"nextDanceCost\" val=\"30\"/>\n\t\t<set name=\"target\" val=\"TARGET_PARTY\"/>\n\t\t<set name=\"skillRadius\" val=\"1000\"/>\n\t\t<set name=\"reuseDelay\" val=\"10000\"/>\n\t\t<set name=\"hitTime\" val=\"2500\"/>\n\t\t<set name=\"skillType\" val=\"BUFF\"/>\n\t\t<set name=\"isDance\" val=\"true\"/>\n\t\t<set name=\"operateType\" val=\"OP_ACTIVE\"/>\n\t\t<set name=\"castRange\" val=\"-1\"/>\n\t\t<set name=\"effectRange\" val=\"-1\"/>\n\t\t<set name=\"aggroPoints\" val=\"655\"/>\n\t\t<enchant2 name=\"mpConsume\" val=\"#ench2MpConsume\"/>\n\t\t<for>\n\t\t\t<effect name=\"Buff\" time=\"120\" count=\"1\" val=\"0\">\n\t\t\t\t<add order=\"0x40\" stat=\"absorbDam\" val=\"8\"/>\n\t\t\t</effect>\n\t\t</for>\n\t\t<enchant1for>\n\t\t\t<effect name=\"Buff\" time=\"#ench1time\" count=\"1\" val=\"0\">\n\t\t\t\t<add order=\"0x40\" stat=\"absorbDam\" val=\"8\"/>\n\t\t\t</effect>\n\t\t</enchant1for>"
+  },
+  {
+    "id": 312,
+    "name": "Vicious Stance",
+    "ranks": 20,
+    "xml": "<!-- Increases one's critical attack power. MP will be consumed continuously. -->\n\t\t<table name=\"#magicLvl\">20 24 28 32 36 40 43 46 49 52 55 58 60 62 64 66 68 70 72 74</table>\n\t\t<table name=\"#enchantMagicLvl\">76 76 76 77 77 77 78 78 78 79 79 79 80 80 80 81 81 81 82 82 82 82 83 83 83 84 84 85 85 85</table>\n\t\t<table name=\"#mpConsume_Init\">4 5 5 6 7 7 8 9 9 10 10 11 11 12 12 13 13 13 14 14</table>\n\t\t<table name=\"#crit\">35 48 64 84 109 139 166 196 229 266 306 349 379 410 443 475 509 542 576 609</table>\n\t\t<table name=\"#ench1crit\">615 620 626 631 637 642 648 653 659 664 670 675 681 686 692 697 702 708 713 719 724 730 735 741 746 752 757 763 768 774</table>\n\t\t<table name=\"#ench2MpConsume_Init\">13 13 13 12 12 12 11 11 11 10 10 10 9 9 9 8 8 8 7 7 7 6 6 6 5 5 5 4 4 4</table>\n\t\t<table name=\"#ench2val\">0.39 0.39 0.39 0.38 0.38 0.38 0.38 0.37 0.37 0.37 0.36 0.36 0.36 0.36 0.35 0.35 0.35 0.34 0.34 0.34 0.34 0.33 0.33 0.33 0.32 0.32 0.32 0.32 0.31 0.31</table>\n\t\t<enchant1 name=\"magicLvl\" val=\"#enchantMagicLvl\"/>\n\t\t<enchant2 name=\"magicLvl\" val=\"#enchantMagicLvl\"/>\n\t\t<enchant2 name=\"mpInitialConsume\" val=\"#ench2MpConsume_Init\"/>\n\t\t<set name=\"mpInitialConsume\" val=\"#mpConsume_Init\"/>\n\t\t<set name=\"target\" val=\"TARGET_SELF\"/>\n\t\t<set name=\"skillType\" val=\"CONT\"/>\n\t\t<set name=\"operateType\" val=\"OP_TOGGLE\"/>\n\t\t<set name=\"magicLvl\" val=\"#magicLvl\"/>\n\t\t<for>\n\t\t\t<effect count=\"0x7fffffff\" name=\"MpConsumePerLevel\" time=\"5\" val=\"0.4\">\n\t\t\t\t<add order=\"0x40\" stat=\"cAtkAdd\" val=\"#crit\"/>\n\t\t\t</effect>\n\t\t</for>\n\t\t<enchant1for>\n\t\t\t<effect count=\"0x7fffffff\" name=\"MpConsumePerLevel\" time=\"5\" val=\"0.4\">\n\t\t\t\t<add order=\"0x40\" stat=\"cAtkAdd\" val=\"#ench1crit\"/>\n\t\t\t</effect>\n\t\t</enchant1for>\n\t\t<enchant2for>\n\t\t\t<effect count=\"0x7fffffff\" name=\"MpConsumePerLevel\" time=\"5\" val=\"#ench2val\">\n\t\t\t\t<add order=\"0x40\" stat=\"cAtkAdd\" val=\"609\"/>\n\t\t\t</effect>\n\t\t</enchant2for>"
+  },
+  {
+    "id": 313,
+    "name": "Snipe",
+    "ranks": 8,
+    "xml": "<!-- Temporarily increases Accuracy, P. Atk., range of attack, and critical attack rate. Immobilizes while in effect. An equipped bow is required to use this skill. Effect 1. -->\n\t\t<table name=\"#enchantMagicLvl\">76 76 76 77 77 77 78 78 78 79 79 79 80 80 80 81 81 81 82 82 82 82 83 83 83 84 84 85 85 85</table>\n\t\t<enchant1 name=\"magicLvl\" val=\"#enchantMagicLvl\"/>\n\t\t<enchant2 name=\"magicLvl\" val=\"#enchantMagicLvl\"/>\n\t\t<table name=\"#mpConsume\">28 29 30 31 32 33 34 34</table>\n\t\t<table name=\"#pAtk\">124 134 145 155 166 177 188 199</table>\n\t\t<table name=\"#accCombat\">1 3 4 4 5 5 6 6</table>\n\t\t<table name=\"#ench1pAtk\">179 181 182 184 185 187 188 190 192 193 195 196 198 199 201 203 204 206 207 209 210 212 214 215 217 218 220 221 223 225</table>\n\t\t<table name=\"#ench2MpConsume\">33 33 32 32 32 31 31 30 30 29 29 28 28 28 27 27 26 26 25 25 25 24 24 23 23 22 22 21 20 20</table>\n\t\t<table name=\"#aggro\">566 582 597 611 624 635 646 655</table>\n\t\t<set name=\"weaponsAllowed\" val=\"32\"/>\n\t\t<set name=\"mpConsume\" val=\"#mpConsume\"/>\n\t\t<set name=\"target\" val=\"TARGET_SELF\"/>\n\t\t<set name=\"reuseDelay\" val=\"180000\"/>\n\t\t<set name=\"hitTime\" val=\"2000\"/>\n\t\t<set name=\"skillType\" val=\"BUFF\"/>\n\t\t<set name=\"operateType\" val=\"OP_ACTIVE\"/>\n\t\t<set name=\"castRange\" val=\"-1\"/>\n\t\t<set name=\"effectRange\" val=\"-1\"/>\n\t\t<set name=\"aggroPoints\" val=\"#aggro\"/>\n\t\t<enchant2 name=\"mpConsume\" val=\"#ench2MpConsume\"/>\n\t\t<for>\n\t\t\t<effect count=\"1\" name=\"ImobileBuff\" time=\"120\" val=\"0\">\n\t\t\t\t<add order=\"0x40\" stat=\"pAtk\" val=\"#pAtk\">\n\t\t\t\t\t<cond msg=\"An equipped bow is required to use this skill.\">\n\t\t\t\t\t\t<using kind=\"Bow\"/>\n\t\t\t\t\t</cond>\n\t\t\t\t</add>\n\t\t\t\t<add order=\"0x40\" stat=\"accCombat\" val=\"#accCombat\">\n\t\t\t\t\t<cond msg=\"An equipped bow is required to use this skill.\">\n\t\t\t\t\t\t<using kind=\"Bow\"/>\n\t\t\t\t\t</cond>\n\t\t\t\t</add>\n\t\t\t\t<basemul order=\"0x30\" stat=\"rCrit\" val=\"0.2\">\n\t\t\t\t\t<cond msg=\"An equipped bow is required to use this skill.\">\n\t\t\t\t\t\t<using kind=\"Bow\"/>\n\t\t\t\t\t</cond>\n\t\t\t\t</basemul>\n\t\t\t\t<add order=\"0x40\" stat=\"pAtkRange\" val=\"300\">\n\t\t\t\t\t<cond msg=\"An equipped bow is required to use this skill.\">\n\t\t\t\t\t\t<using kind=\"Bow\"/>\n\t\t\t\t\t</cond>\n\t\t\t\t</add>\n\t\t\t</effect>\n\t\t</for>\n\t\t<enchant1for>\n\t\t\t<cond>\n\t\t\t\t<player state=\"stand\"/>\n\t\t\t</cond>\n\t\t\t<effect count=\"1\" name=\"ImobileBuff\" time=\"120\" val=\"0\">\n\t\t\t\t<add order=\"0x40\" stat=\"pAtk\" val=\"#ench1pAtk\">\n\t\t\t\t\t<cond msg=\"An equipped bow is required to use this skill.\">\n\t\t\t\t\t\t<using kind=\"Bow\"/>\n\t\t\t\t\t</cond>\n\t\t\t\t</add>\n\t\t\t\t<add order=\"0x40\" stat=\"accCombat\" val=\"3\">\n\t\t\t\t\t<cond msg=\"An equipped bow is required to use this skill.\">\n\t\t\t\t\t\t<using kind=\"Bow\"/>\n\t\t\t\t\t</cond>\n\t\t\t\t</add>\n\t\t\t\t<mul order=\"0x30\" stat=\"rCrit\" val=\"1.3\">\n\t\t\t\t\t<cond msg=\"An equipped bow is required to use this skill.\">\n\t\t\t\t\t\t<using kind=\"Bow\"/>\n\t\t\t\t\t</cond>\n\t\t\t\t</mul>\n\t\t\t\t<add order=\"0x40\" stat=\"pAtkRange\" val=\"300\">\n\t\t\t\t\t<cond msg=\"An equipped bow is required to use this skill.\">\n\t\t\t\t\t\t<using kind=\"Bow\"/>\n\t\t\t\t\t</cond>\n\t\t\t\t</add>\n\t\t\t</effect>\n\t\t</enchant1for>"
+  },
+  {
+    "id": 316,
+    "name": "Aegis",
+    "ranks": 1,
+    "xml": "<!-- Provides defense from all directions when a shield is equipped. -->\n\t\t<set name=\"target\" val=\"TARGET_SELF\"/>\n\t\t<set name=\"skillType\" val=\"PASSIVE\"/>\n\t\t<set name=\"operateType\" val=\"OP_PASSIVE\"/>\n\t\t<for>\n\t\t\t<cond>\n\t\t\t\t<using kind=\"Shield\"/>\n\t\t\t</cond>\n\t\t\t<mul order=\"0x30\" stat=\"sDef\" val=\"1.2\"/>\n\t\t\t<mul order=\"0x30\" stat=\"pDef\" val=\"1.1\"/>\n\t\t</for>"
+  },
+  {
+    "id": 328,
+    "name": "Wisdom",
+    "ranks": 1,
+    "xml": "<!-- Increases resistance to Hold, Sleep, and Mental attacks. -->\n\t\t<set name=\"target\" val=\"TARGET_SELF\"/>\n\t\t<set name=\"skillType\" val=\"BUFF\"/>\n\t\t<set name=\"operateType\" val=\"OP_PASSIVE\"/>\n\t\t<set name=\"castRange\" val=\"-1\"/>\n\t\t<set name=\"effectRange\" val=\"-1\"/>\n\t\t<for>\n\t\t\t<mul order=\"0x30\" stat=\"rootVuln\" val=\"0.8\"/>\n\t\t\t<mul order=\"0x30\" stat=\"sleepVuln\" val=\"0.8\"/>\n\t\t\t<mul order=\"0x30\" stat=\"derangementVuln\" val=\"0.8\"/>\n\t\t</for>"
+  },
+  {
+    "id": 329,
+    "name": "Health",
+    "ranks": 1,
+    "xml": "<!-- Increases resistance to Poison and Bleed. -->\n\t\t<set name=\"target\" val=\"TARGET_SELF\"/>\n\t\t<set name=\"skillType\" val=\"BUFF\"/>\n\t\t<set name=\"operateType\" val=\"OP_PASSIVE\"/>\n\t\t<set name=\"castRange\" val=\"-1\"/>\n\t\t<set name=\"effectRange\" val=\"-1\"/>\n\t\t<for>\n\t\t\t<mul order=\"0x30\" stat=\"bleedVuln\" val=\"0.8\"/>\n\t\t\t<mul order=\"0x30\" stat=\"poisonVuln\" val=\"0.8\"/>\n\t\t</for>"
+  },
+  {
+    "id": 330,
+    "name": "Skill Mastery",
+    "ranks": 1,
+    "xml": "<!-- Masters excellence in skills. Low possibility of being able to re-use skills without delay or doubles the duration. Influenced by STR. -->\n\t\t<set name=\"target\" val=\"TARGET_SELF\"/>\n\t\t<set name=\"skillType\" val=\"BUFF\"/>\n\t\t<set name=\"operateType\" val=\"OP_PASSIVE\"/>\n\t\t<set name=\"castRange\" val=\"-1\"/>\n\t\t<set name=\"effectRange\" val=\"-1\"/>\n\t\t<for>\n\t\t\t<add order=\"0x40\" stat=\"skillMastery\" val=\"2\"/>\n\t\t</for>"
+  },
+  {
+    "id": 356,
+    "name": "Focus Chance",
+    "ranks": 1,
+    "xml": "<!-- Increases the critical rate and success rate of all Mortal Blow type skills. Effectiveness is dependent upon the direction of attack. An equipped dagger weapon is required to use this skill. -->\n\t\t<set name=\"mpConsume\" val=\"36\"/>\n\t\t<set name=\"effectPoint\" val=\"669\"/>\n\t\t<set name=\"magicLvl\" val=\"78\"/>\n\t\t<set name=\"weaponsAllowed\" val=\"16\"/>\n\t\t<set name=\"target\" val=\"TARGET_SELF\"/>\n\t\t<set name=\"reuseDelay\" val=\"120000\"/>\n\t\t<set name=\"hitTime\" val=\"2000\"/>\n\t\t<set name=\"skillType\" val=\"BUFF\"/>\n\t\t<set name=\"operateType\" val=\"OP_ACTIVE\"/>\n\t\t<set name=\"aggroPoints\" val=\"669\"/>\n\t\t<for>\n\t\t\t<effect name=\"Buff\" time=\"120\" val=\"0\" stackOrder=\"1\" stackType=\"focus\">\n\t\t\t\t<mul order=\"0x30\" stat=\"rCrit\" val=\"0.7\">\n\t\t\t\t\t<!-- Critical Chance from front -30% -->\n\t\t\t\t\t<and>\n\t\t\t\t\t\t<player front=\"true\"/>\n\t\t\t\t\t\t<using kind=\"Dagger\"/>\n\t\t\t\t\t</and>\n\t\t\t\t</mul>\n\t\t\t\t<mul order=\"0x30\" stat=\"rCrit\" val=\"1.3\">\n\t\t\t\t\t<!-- Critical Chance from side +30% -->\n\t\t\t\t\t<and>\n\t\t\t\t\t\t<player side=\"True\"/>\n\t\t\t\t\t\t<using kind=\"Dagger\"/>\n\t\t\t\t\t</and>\n\t\t\t\t</mul>\n\t\t\t\t<mul order=\"0x30\" stat=\"rCrit\" val=\"1.6\">\n\t\t\t\t\t<!-- Critical Chance from back +60% -->\n\t\t\t\t\t<and>\n\t\t\t\t\t\t<player behind=\"true\"/>\n\t\t\t\t\t\t<using kind=\"Dagger\"/>\n\t\t\t\t\t</and>\n\t\t\t\t</mul>\n\t\t\t</effect>\n\t\t</for>"
+  },
+  {
+    "id": 401,
+    "name": "Judgment",
+    "ranks": 10,
+    "xml": "<!-- Uses your collected dark energy to provoke an enemy to attack while temporarily decreasing their critical attack power. Usable when equipped with a sword / blunt weapon. Over-hit is possible. Power 733. Effect 1. -->\n\t\t<table name=\"#enchantMagicLvl\">76 76 76 77 77 77 78 78 78 79 79 79 80 80 80 81 81 81 82 82 82 82 83 83 83 84 84 85 85 85</table>\n\t\t<enchant1 name=\"magicLvl\" val=\"#enchantMagicLvl\"/>\n\t\t<enchant2 name=\"magicLvl\" val=\"#enchantMagicLvl\"/>\n\t\t<table name=\"#ench1Power\">1474 1487 1500 1513 1526 1540 1553 1566 1579 1592 1605 1619 1632 1645 1658 1671 1684 1698 1711 1724 1737 1750 1763 1777 1790 1803 1816 1829 1842 1856</table>\n\t\t<table name=\"#ench2MpConsume\">74 73 72 70 69 68 67 65 64 63 62 60 59 58 57 55 54 53 51 50 49 48 46 45 44 43 41 40 39 38</table>\n\t\t<table name=\"#mpConsume\">55 59 62 63 66 68 70 72 74 76</table>\n\t\t<table name=\"#power\">733 837 909 984 1062 1140 1220 1301 1382 1461</table>\n\t\t<table name=\"#cAtk\">0.75 0.75 0.75 0.75 0.75 0.7 0.7 0.7 0.7 0.65</table>\n\t\t<set name=\"weaponsAllowed\" val=\"18444\"/>\n\t\t<set name=\"mpConsume\" val=\"#mpConsume\"/>\n\t\t<set name=\"power\" val=\"#power\"/>\n\t\t<set name=\"nextActionAttack\" val=\"true\"/>\n\t\t<set name=\"saveVs\" val=\"MEN\"/>\n\t\t<set name=\"element\" val=\"6\"/>\n\t\t<set name=\"target\" val=\"TARGET_ONE\"/>\n\t\t<set name=\"reuseDelay\" val=\"11000\"/>\n\t\t<set name=\"hitTime\" val=\"1300\"/>\n\t\t<set name=\"skillType\" val=\"PDAM\"/>\n\t\t<set name=\"overHit\" val=\"true\"/>\n\t\t<set name=\"SSBoost\" val=\"2.0\"/>\n\t\t<set name=\"operateType\" val=\"OP_ACTIVE\"/>\n\t\t<set name=\"castRange\" val=\"40\"/>\n\t\t<set name=\"effectRange\" val=\"400\"/>\n\t\t<set name=\"isDebuff\" val=\"true\"/>\n\t\t<enchant1 name=\"power\" val=\"#ench1Power\"/>\n\t\t<enchant2 name=\"mpConsume\" val=\"#ench2MpConsume\"/>\n\t\t<for>\n\t\t\t<effect count=\"1\" name=\"Buff\" time=\"30\" val=\"0\" effectPower=\"40\" effectType=\"DEBUFF\">\n\t\t\t\t<mul order=\"0x30\" stat=\"cAtk\" val=\"#cAtk\"/>\n\t\t\t</effect>\n\t\t</for>"
+  },
+  {
+    "id": 428,
+    "name": "Inner Rhythm",
+    "ranks": 1,
+    "xml": "<!-- MP consumption for singing and dancing is decreased. -->\n\t\t<set name=\"target\" val=\"TARGET_SELF\"/>\n\t\t<set name=\"skillType\" val=\"BUFF\"/>\n\t\t<set name=\"operateType\" val=\"OP_PASSIVE\"/>\n\t\t<for>\n\t\t\t<mul order=\"0x30\" stat=\"DanceMpConsumeRate\" val=\"0.9\"/>\n\t\t</for>"
+  },
+  {
+    "id": 429,
+    "name": "Knighthood",
+    "ranks": 1,
+    "xml": "<!-- Increases P. Def. when wearing heavy armor. Shield defense is increased. -->\n\t\t<set name=\"target\" val=\"TARGET_SELF\"/>\n\t\t<set name=\"magicLvl\" val=\"78\"/>\n\t\t<set name=\"skillType\" val=\"BUFF\"/>\n\t\t<set name=\"operateType\" val=\"OP_PASSIVE\"/>\n\t\t<for>\n\t\t\t<add order=\"0x40\" stat=\"pDef\" val=\"86.9\">\n\t\t\t\t<using kind=\"Heavy\"/>\n\t\t\t</add>\n\t\t\t<mul order=\"0x30\" stat=\"sDef\" val=\"1.1\">\n\t\t\t\t<using kind=\"Heavy\"/>\n\t\t\t</mul>\n\t\t</for>"
+  },
+  {
+    "id": 430,
+    "name": "Master of Combat",
+    "ranks": 1,
+    "xml": "<!-- Increases the attack strength of a sword, blunt weapon, spear, dual-bladed or hand-to-hand combat weapon. Also increases maximum CP. -->\n\t\t<set name=\"weaponsAllowed\" val=\"20300\"/>\n\t\t<set name=\"target\" val=\"TARGET_SELF\"/>\n\t\t<set name=\"skillType\" val=\"BUFF\"/>\n\t\t<set name=\"operateType\" val=\"OP_PASSIVE\"/>\n\t\t<for>\n\t\t\t<add order=\"0x40\" stat=\"pAtk\" val=\"80\">\n\t\t\t\t<and>\n\t\t\t\t\t<using kind=\"Sword,Big Sword,Blunt,Big Blunt,Pole,Dual Sword,Fist,Dual Fist\"/>\n\t\t\t\t</and>\n\t\t\t</add>\n\t\t\t<mul order=\"0x30\" stat=\"maxCp\" val=\"1.05\">\n\t\t\t\t<and>\n\t\t\t\t\t<using kind=\"Sword,Big Sword,Blunt,Big Blunt,Pole,Dual Sword,Fist,Dual Fist\"/>\n\t\t\t\t</and>\n\t\t\t</mul>\n\t\t</for>"
+  },
+  {
+    "id": 431,
+    "name": "Archery",
+    "ranks": 1,
+    "xml": "<!-- Increases attack strength and maximum attack range while using a bow. -->\n\t\t<set name=\"target\" val=\"TARGET_SELF\"/>\n\t\t<set name=\"skillType\" val=\"BUFF\"/>\n\t\t<set name=\"operateType\" val=\"OP_PASSIVE\"/>\n\t\t<for>\n\t\t\t<add order=\"0x40\" stat=\"pAtk\" val=\"200\">\n\t\t\t\t<using kind=\"Bow\"/>\n\t\t\t</add>\n\t\t\t<add order=\"0x40\" stat=\"pAtkRange\" val=\"100\">\n\t\t\t\t<using kind=\"Bow\"/>\n\t\t\t</add>\n\t\t</for>"
+  },
+  {
+    "id": 432,
+    "name": "Assassination",
+    "ranks": 1,
+    "xml": "<!-- Increases attack strength and the rate of deadly attack while using a dagger. -->\n\t\t<set name=\"weaponsAllowed\" val=\"16\"/>\n\t\t<set name=\"target\" val=\"TARGET_SELF\"/>\n\t\t<set name=\"skillType\" val=\"BUFF\"/>\n\t\t<set name=\"operateType\" val=\"OP_PASSIVE\"/>\n\t\t<for>\n\t\t\t<add order=\"0x40\" stat=\"pAtk\" val=\"70\">\n\t\t\t\t<using kind=\"Dagger\"/>\n\t\t\t</add>\n\t\t\t<mul order=\"0x30\" stat=\"blowRate\" val=\"1.03\">\n\t\t\t\t<and>\n\t\t\t\t\t<player front=\"True\"/>\n\t\t\t\t</and>\n\t\t\t</mul>\n\t\t\t<mul order=\"0x30\" stat=\"blowRate\" val=\"1.03\">\n\t\t\t\t<and>\n\t\t\t\t\t<player front=\"False\"/>\n\t\t\t\t\t<player behind=\"False\"/>\n\t\t\t\t</and>\n\t\t\t</mul>\n\t\t\t<mul order=\"0x30\" stat=\"blowRate\" val=\"1.03\">\n\t\t\t\t<and>\n\t\t\t\t\t<player behind=\"True\"/>\n\t\t\t\t</and>\n\t\t\t</mul>\n\t\t</for>"
+  },
+  {
+    "id": 451,
+    "name": "Sonic Move",
+    "ranks": 2,
+    "xml": "<!-- A Sonic Force detonation significantly increases your speed. Level 2 Sonic Force charge required. An equipped Dual-Sword Weapon is required to use this skill. Effect 1. -->\n\t\t<table name=\"#charges\">2 3</table>\n\t\t<!-- 2 3 Charges are consumed -->\n\t\t<table name=\"#spd\">40 66</table>\n\t\t<table name=\"#mpConsume\">29 32</table>\n\t\t<set name=\"weaponsAllowed\" val=\"512\"/>\n\t\t<set name=\"hitTime\" val=\"1000\"/>\n\t\t<set name=\"reuseDelay\" val=\"60000\"/>\n\t\t<set name=\"target\" val=\"TARGET_SELF\"/>\n\t\t<set name=\"charge_skill_id\" val=\"8\"/> <!-- Sonic Focus -->\n\t\t<set name=\"num_charges\" val=\"#charges\"/>\n\t\t<set name=\"operateType\" val=\"OP_ACTIVE\"/>\n\t\t<set name=\"skillType\" val=\"CHARGE_EFFECT\"/>\n\t\t<set name=\"isMagic\" val=\"false\"/>\n\t\t<for>\n\t\t\t<effect name=\"Buff\" time=\"15\" count=\"1\" val=\"0\" stackOrder=\"#spd\" stackType=\"SpeedUpS\">\n\t\t\t\t<!-- changed to 15s duration - retail info -->\n\t\t\t\t<add order=\"0x40\" stat=\"runSpd\" val=\"#spd\"/>\n\t\t\t</effect>\n\t\t</for>"
+  }
+]
