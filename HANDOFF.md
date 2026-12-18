@@ -390,3 +390,6 @@ C6 Formulas.calcSkillMastery uses resolved skillMastery stat (talent330 adds2) t
 
 
 131. Owner approved Sanctuary evolution: Paladin level-25 selected talent reduces physical damage dealt by affected enemies to allies by 23% (original C6 skill97 pAtk multiplier .77 adapted to outgoing physical damage). On promotion to Phoenix Knight at level30, the inherited selected talent automatically extends the same 23% reduction to magical damage. No additional talent selection, no reduction against applying tank. Hate/Vengeance triggers and independent post-taunt window remain as approved. Post-taunt duration not yet approved; do not assume proposed 3 seconds is binding.
+
+
+Decision 132: Sanctuary defined, 15 seconds total from application, independent of taunt duration. Decision 131 scope and 23% magnitude unchanged. Next: triggered talent duration/reuse policy, starting with Thrill Fight; preserve original numbers unless actual MOBA incompatibility.
