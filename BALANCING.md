@@ -264,3 +264,7 @@ Pinned C6 Creature.java calculateReuseTime: integer weapon reuse multiplied by r
 
 ### 4.8.6 Bow source parameters
 fighter-bow-cadence-source.csv: all six selected bows lack atk_reuse override; pinned C6 Weapon.java constructor defaults bow atk_reuse to 1500, other types 0. MP consumption NG/D/C/B/A/S 3/6/8/9/10/11 from item XML 0200-0299, 7500-7599, 8600-8699. Nominal cycle 987500/PAtkSpd ms at reuse modifier 1, actual sum of separately truncated terms. MP costs are source evidence, not newly approved gameplay. calcCrit uses rate > Rnd.get(1000); hit positional multiplier definition and RNG implementation remain to be located. Next implement and test cadence reference, then positional conditions and damage. No new gameplay decisions.
+
+
+### 4.8.7 Cadence executable reference
+fighter_cadence.py and test_fighter_cadence.py committed 0e4b89cc2d65ad7c32e1091d4035429cda7edbc3 and 732967608f1d34a6cf6798d661dcfec280a03627. CoreWerk command 8a81cb713d2e46cc84a095b9588520af exit 0, seven unittest cases passed. Sword DEX30 speed416 cycle1129ms; bow speed322 attack1459 reuse1607 cycle3066ms; dual hit offsets329/658ms. Reference assumes supplied speed modifiers and no expertise penalty; source cap configurable, not MOBA approval. Standalone module not yet integrated with equipment calculator or Unity. Next audit hitConditionBonus and RNG, implement accuracy/evasion/crit/shield reference, then damage. No new gameplay decision.
