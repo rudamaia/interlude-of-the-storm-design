@@ -1,0 +1,48 @@
+id,name,type,static_hit,static_reuse,ssboost,base_crit_rate,hit_ms,cool_ms,reuse_ms
+1,Triple Slash,PDAM,false,false,2.0,0,1730,167,13000
+3,Power Strike,PDAM,false,false,2.0,0,1080,720,13000
+5,Double Sonic Slash,CHARGEDAM,false,false,2.0,15,1733,167,11000
+6,Sonic Blaster,CHARGEDAM,false,false,2.0,15,1900,0,10000
+7,Sonic Storm,CHARGEDAM,false,false,2.0,15,1900,0,13000
+9,Sonic Buster,CHARGEDAM,false,false,2.0,15,720,280,6000
+16,Mortal Blow,BLOW,false,false,0,0,1080,720,11000
+17,Force Burst,CHARGEDAM,false,false,2.0,15,780,217,10000
+19,Double Shot,PDAM,false,false,2.0,15,3000,1000,25000
+24,Burst Shot,PDAM,false,false,2.0,0,3200,800,25000
+29,Iron Punch,PDAM,false,false,2.0,0,1604,296,15000
+30,Backstab,BLOW,false,false,1.5,15,1080,720,11000
+35,Force Storm,CHARGEDAM,false,false,2.0,15,2000,0,20000
+36,Whirlwind,PDAM,false,false,0,0,1067,733,17000
+48,Thunder Storm,PDAM,false,false,2.5,0,1080,720,20000
+54,Force Blaster,CHARGEDAM,false,false,2.0,15,1900,0,15000
+56,Power Shot,PDAM,false,false,2.0,0,3200,800,25000
+81,Punch of Doom,PDAM,false,false,2.0,0,1360,440,120000
+84,Poison Blade Dance,PDAM,false,false,2.0,0,1833,167,60000
+98,Sword Symphony,PDAM,false,false,2.0,0,2000,0,60000
+100,Stun Attack,PDAM,false,false,2.0,0,1080,720,13000
+101,Stunning Shot,PDAM,false,false,2.0,0,3000,1000,10000
+120,Stunning Fist,PDAM,false,false,2.0,0,1604,296,13000
+190,Fatal Strike,PDAM,false,false,2.0,15,1080,720,12000
+223,Sting,PDAM,false,false,2.0,0,1080,720,11000
+245,Wild Sweep,PDAM,false,false,2.0,0,1080,720,17000
+255,Power Smash,PDAM,false,false,2.0,0,1080,720,13000
+260,Hammer Crush,PDAM,false,false,2.0,0,1080,720,13000
+261,Triple Sonic Slash,CHARGEDAM,false,false,2.0,15,1667,133,20000
+263,Deadly Blow,BLOW,false,false,0,0,1080,720,12000
+280,Burning Fist,PDAM,false,false,2.0,0,1900,0,15000
+281,Soul Breaker,PDAM,false,false,2.0,0,#hitTime,#coolTime,13000
+284,Hurricane Assault,CHARGEDAM,false,false,2.0,15,1360,440,17000
+315,Crush of Doom,PDAM,false,false,2.0,0,1620,1080,26000
+321,Blinding Blow,BLOW,false,false,0,0,1080,720,90000
+343,Lethal Shot,PDAM,false,false,2.0,0,4000,0,30000
+344,Lethal Blow,BLOW,false,false,0,15,1800,0,15000
+345,Sonic Rage,PDAM,false,false,2.0,15,1500,0,1000
+346,Raging Force,PDAM,false,false,2.0,15,1500,0,1000
+347,Earthquake,PDAM,false,false,2.65,15,1800,0,30000
+354,Hamstring Shot,PDAM,false,false,2.0,15,4000,0,60000
+361,Shock Blast,PDAM,false,false,2.0,20,4000,0,30000
+362,Armor Crush,PDAM,false,false,2.0,15,2000,100,15000
+369,Evade Shot,PDAM,false,false,2.0,0,4000,0,300000
+400,Tribunal,PDAM,false,false,2.0,0,1300,0,11000
+401,Judgment,PDAM,false,false,2.0,0,1300,0,11000
+409,Critical Blow,BLOW,false,false,0,0,1300,700,90000
