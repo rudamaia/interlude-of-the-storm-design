@@ -126,3 +126,6 @@ Owner approved C2 mapping MOBA 1/10/20/30/40 to Interlude 1/20/40/68/80, piecewi
 
 
 119. Owner approved continuous HP/MP regeneration: convert the original three-second tick amount into a per-second rate by dividing by three; integrate rate over simulation elapsed time, clamp to resource maxima, and retain fractional precision. No movement modifiers (decision 118). Base rates, level modifier and base-zone acceleration still require validation.
+
+
+120. Owner approved full HP/MP recovery in base within ten seconds. Implementation interpretation: continuous recovery of 10% of each maximum resource per second simultaneously, replacing natural regeneration while inside the designated recovery zone, clamped to maxima. No racial or class penalty. Full resources on respawn remain unchanged. Base recovery is a MOBA adaptation, not an Interlude source value. Natural regeneration baseline remains as in fighter-regeneration.csv; passive modifiers and Unity integration/testing remain pending.
