@@ -243,3 +243,7 @@ Reinforces decisions 124 and 127: every armor set is granted complete and indivi
 
 ### Owner decision — breath capacity
 Remove breath capacity bonuses entirely, without replacement or compensation. Applies to Doom Heavy (3525) and Doom Light (3527), preserving all other effects. Retain original XML as provenance. Weight capacity and Composite replacement remain separate pending decisions.
+
+
+### Decision 129 — approved weight and breath adaptation
+Remove all weightPenalty and breath effects without compensation, except Composite (3512), whose sole ordinary bonus is replaced with +5% Max HP (multiplier 1.05). Preserve Composite matching shield skill 3546 (M.Def multiplier 1.0526). Preserve all other original effects. Affected weight skills: 3512,3521,3531,3539,3555; breath skills 3525,3527. Bronze decision 128 remains +5% P.Def. Raw source XML remains unchanged. Composite multiplier operation priority to be verified during numerical integration; Unity implementation/tests pending.
