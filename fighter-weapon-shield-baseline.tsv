@@ -1,0 +1,51 @@
+grade	family	id	name	source_grade	weapon_type	bodypart	p_atk	m_atk	atk_speed	critical	accuracy_delta	random_damage	soulshots	spiritshots	shield_def	shield_rate	evasion_delta
+NG	Sword	68	Falchion	none	sword	rhand	31	21	379	8	0	10	2	2			
+NG	Blunt	155	Buzdygan	none	blunt	rhand	31	21	379	4	4	20	2	2			
+NG	Greatsword	5284	Zweihander	none	bigsword	lrhand	38	21	325	8	0	10	2	2			
+NG	Polearm	16	Long Spear	none	pole	lrhand	31	21	325	8	-3	10	2	2			
+NG	Dagger	217	Shining Knife	none	dagger	rhand	21	17	433	12	-3	5	2	2			
+NG	Bow	273	Composition Bow	none	bow	lrhand	64	21	293	12	-3	5	7	2			
+NG	Shield	625	Bone Shield	none	none	lhand									90	20	-8
+D	Sword	2499	Elven Long Sword	d	sword	rhand	92	54	379	8	0	10	3	3			
+D	Blunt	159	Bonebreaker	d	blunt	rhand	92	54	379	4	4	20	3	3			
+D	Greatsword	70	Claymore	d	bigsword	lrhand	112	54	325	8	0	10	3	3			
+D	Polearm	297	Glaive	d	pole	lrhand	92	54	325	8	-3	10	3	3			
+D	Dagger	225	Mithril Dagger	d	dagger	rhand	80	54	433	12	-3	5	3	3			
+D	Bow	280	Light Crossbow	d	bow	lrhand	191	54	293	12	-3	5	10	3			
+D	Shield	2493	Brigandine Shield	d	none	lhand									142	20	-8
+C	Sword	135	Samurai Longsword	c	sword	rhand	156	83	379	8	0	10	3	3			
+C	Blunt	2503	Yaksa Mace	c	blunt	rhand	156	83	379	4	4	20	3	3			
+C	Greatsword	5286	Berserker Blade	c	bigsword	lrhand	190	83	325	8	0	10	3	3			
+C	Polearm	299	Orcish Poleaxe	c	pole	lrhand	156	83	325	8	-3	10	3	3			
+C	Dagger	228	Crystal Dagger	c	dagger	rhand	136	83	433	12	-3	5	3	3			
+C	Bow	286	Eminence Bow	c	bow	lrhand	323	83	293	12	-3	5	10	3			
+C	Dual	2582	Katana*Katana	c	dual	lrhand	190	83	325	8	0	10	3	3			
+C	Shield	107	Composite Shield	c	none	lhand									190	20	-8
+C	Shield	2497	Full Plate Shield	c	none	lhand									203	20	-8
+B	Sword	79	Sword of Damascus	b	sword	rhand	194	99	379	8	0	10	1	1			
+B	Blunt	171	Deadman's Glory	b	blunt	rhand	194	99	379	4	4	20	1	1			
+B	Greatsword	7883	Guardian Sword	b	bigsword	lrhand	236	99	325	8	0	10	1	1			
+B	Polearm	97	Lance	b	pole	lrhand	194	99	325	8	-3	10	1	1			
+B	Dagger	234	Demon Dagger	b	dagger	rhand	170	99	433	12	-3	5	1	1			
+B	Bow	287	Bow of Peril	b	bow	lrhand	400	99	293	12	-3	5	3	1			
+B	Dual	2626	Samurai Long Sword*Samurai Long Sword	b	dual	lrhand	236	99	325	8	0	10	1	1			
+B	Shield	110	Doom Shield	b	none	lhand									230	20	-8
+B	Shield	633	Zubei's Shield	b	none	lhand									216	20	-8
+B	Shield	673	Avadon Shield	b	none	lhand									216	20	-8
+A	Sword	2500	Dark Legion's Edge	a	sword	rhand	232	114	379	8	0	10	1	1			
+A	Blunt	8680	Barakiel's Axe	a	blunt	rhand	251	121	379	4	4	20	1	1			
+A	Greatsword	8679	Sword of Ipos	a	bigsword	lrhand	305	121	325	8	0	10	1	1			
+A	Polearm	8683	Tiphon's Spear	a	pole	lrhand	251	121	325	8	-3	10	1	1			
+A	Dagger	8682	Naga Storm	a	dagger	rhand	220	121	433	12	-3	5	1	1			
+A	Bow	8684	Shyeed's Bow	a	bow	lrhand	570	133	227	12	-3	5	2	1			
+A	Dual	5706	Damascus*Damascus	a	dual	lrhand	282	114	325	8		10	1	1			
+A	Shield	641	Dark Crystal Shield	a	none	lhand									243	20	-8
+A	Shield	2498	Shield of Nightmare	a	none	lhand									256	20	-8
+S	Sword	6364	Forgotten Blade	s	sword	rhand	281	132	379	8	0	10	1	1			
+S	Blunt	6365	Basalt Battlehammer	s	blunt	rhand	281	132	379	4	4	20	1	1			
+S	Greatsword	6372	Heaven's Divider	s	bigsword	lrhand	342	132	325	8	0	10	1	1			
+S	Polearm	6370	Saint Spear	s	pole	lrhand	281	132	325	8	-3	10	1	1			
+S	Dagger	6367	Angel Slayer	s	dagger	rhand	246	132	433	12	-3	5	1	1			
+S	Bow	7575	Draconic Bow	s	bow	lrhand	581	132	293	12	-3	5	1	1			
+S	Dual	6580	Tallum Blade*Dark Legion's Edge	s	dual	lrhand	342	132	325	8	0	10	1	1			
+S	Shield	6377	Imperial Crusader Shield	s	none	lhand									290	20	-8
