@@ -200,3 +200,7 @@ Stage 4.3 source evidence: C6 item XML 0000-0099 uses set order 0x08 for pAtk/mA
 
 
 128. Owner approved Bronze Set (NG Heavy, chest ID 26) granting +5% P.Def as an original Interlude of the Storm adaptation, not a retail Interlude set bonus. Apply a separate 1.05 P.Def multiplier while the Bronze Set is equipped, independent of shield selection. Preserve complete armor slot aggregate under decision 127. Exact operation priority relative to other modifiers and Unity implementation/tests remain pending.
+
+
+### Equipment numerical extraction
+All 27 armor P.Def totals are in fighter-armor-complete-source.tsv (NG/D/C filler selections are design choices under decision 127). Jewelry baseline in fighter-jewelry-baseline.csv uses two earrings, two rings and one necklace, conventional top-grade unenchanted pieces from pinned C6 item XML 0800-0899, 0900-0999 and 0100-0199. Totals NG 98, D 168, C 224, B 252, A 295, S 333. C uses Nassen's Earring and Binding ring/necklace; equivalent Blessed pieces exist. No epic jewelry or independent slots. Next audit set skill operations and inherited mastery totals; Unity implementation and tests pending.
