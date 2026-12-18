@@ -181,3 +181,7 @@ Owner approved C2 mapping MOBA 1/10/20/30/40 to Interlude 1/20/40/68/80, piecewi
 
 
 131. Owner approved Sanctuary evolution: Paladin level-25 selected talent reduces physical damage dealt by affected enemies to allies by 23% (original C6 skill97 pAtk multiplier .77 adapted to outgoing physical damage). On promotion to Phoenix Knight at level30, the inherited selected talent automatically extends the same 23% reduction to magical damage. No additional talent selection, no reduction against applying tank. Hate/Vengeance triggers and independent post-taunt window remain as approved. Post-taunt duration not yet approved; do not assume proposed 3 seconds is binding.
+
+
+### Decision 132 — Sanctuary duration (owner approved)
+Sanctuary lasts exactly 15 seconds from successful application through Hate/Vengeance, not 15 seconds after taunt expiration. This preserves original C6 skill 97 duration. Independent enemy-bound timer survives taunt expiration and applying tank death; durations do not stack. Decision 131 damage scope and magnitude remain binding. Sanctuary design is defined; implementation/testing separate. This supersedes any proposed 3-second post-taunt window.
