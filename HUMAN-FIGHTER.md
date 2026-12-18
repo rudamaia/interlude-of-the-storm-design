@@ -197,3 +197,7 @@ See BALANCING.md Decision 135, superseding 133–134. Tap toggles Focus Attack; 
 
 ### Decision 136 — Thrill Fight toggle (owner approved)
 Supersedes the timed-buff portion of Decision 135. Hold Focus Attack for 300 ms to toggle selected Thrill Fight independently; tap remains Focus Attack toggle. Thrill Fight grants +5%/+10% Attack Speed by rank and -20% Movement Speed while enabled, indefinitely, without continuous MP consumption. A 3-second lockout after each successful state change prevents rapid switching in either direction. No Battle Roar dependency. Both toggles may coexist. Runtime implementation and gameplay validation remain separate.
+
+
+### Decision 139 — Lionheart standardized timing (owner approved)
+All selected Lionheart talents retain original 60-second effect duration, 900-second base internal reuse, and rank-specific source resistance modifiers. Triggers: Warlord/Dreadnought Provoke; Gladiator War Cry; Duelist entering Riposte Stance; Dark Avenger/Hell Knight Hate or Vengeance. One activation per cast, no stacking or refresh during lockout; inherited talent shares its internal timer across triggers. Cancel modifier remains subject to C6 source reconciliation. No premature numeric rebalance. Runtime implementation separate.
