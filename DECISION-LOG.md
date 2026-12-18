@@ -234,3 +234,6 @@ Pinned C6 source f3d3b329657c0f031dab107e6d4ceb5ddad0bea6: datatables/xml/Player
 
 
 122. Owner approved regeneration passive rank progression in fighter-regeneration-passives.csv, including Focus Mind rank 1 at MOBA 15 instead of C2 level 18. Subsequent ranks follow C2 thresholds; highest eligible rank replaces previous ranks, gated by actual talent selection. Relax begins at 1, Fast HP Recovery at 15, Esprit rank 5 at 25. Stage 3/13 regeneration conceptual baseline complete. Independent retail corroboration, gameplay tuning and Unity implementation/tests remain pending.
+
+
+123. Owner approved original C6 player derived-stat multipliers using fractional C2 effective level L: F=(89+L)/100; P.Atk STRbonus*F, M.Atk INTbonus^2*F^2, P.Def F, M.Def MENbonus*F. Preserve original operation ordering; equipment replacement offsets and mastery ordering still require validation. Sources: Hl4p3x/L2JServer_C6_Interlude f3d3b329657c0f031dab107e6d4ceb5ddad0bea6 Formulas.java and oonym/l2InterludeServer 4a89de6427a4148308aaedc24f87c5db93b35f40 Formulas.java. Both L2J lineage, not independent retail proof. No Unity tests performed.
