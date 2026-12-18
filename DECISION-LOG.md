@@ -237,3 +237,6 @@ Pinned C6 source f3d3b329657c0f031dab107e6d4ceb5ddad0bea6: datatables/xml/Player
 
 
 123. Owner approved original C6 player derived-stat multipliers using fractional C2 effective level L: F=(89+L)/100; P.Atk STRbonus*F, M.Atk INTbonus^2*F^2, P.Def F, M.Def MENbonus*F. Preserve original operation ordering; equipment replacement offsets and mastery ordering still require validation. Sources: Hl4p3x/L2JServer_C6_Interlude f3d3b329657c0f031dab107e6d4ceb5ddad0bea6 Formulas.java and oonym/l2InterludeServer 4a89de6427a4148308aaedc24f87c5db93b35f40 Formulas.java. Both L2J lineage, not independent retail proof. No Unity tests performed.
+
+
+124. Owner clarified equipment is not an inventory or individually manipulable items. Armor sets are indivisible progression selections with consolidated full-set stats, including original helmet contribution where applicable, without a separate helmet slot or visual requirement. Preserve original aggregate set bonuses. Shield remains a separate equipment contribution and conditional set-bonus input; do not conflate shield defense with ordinary P.Def. Source slot offsets are reference-only and should be folded into aggregate set values rather than runtime inventory logic. Jewelry representation remains unresolved. Numerical set audit and Unity implementation/tests pending.
