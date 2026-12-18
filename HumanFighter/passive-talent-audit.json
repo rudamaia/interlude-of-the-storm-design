@@ -1075,6 +1075,14 @@
         "sourceRanks": 3,
         "policy": "double_natural_contribution_per_selected_talent_subject_to_exceptions"
       }
-    ]
+    ],
+    "polearmMastery": {
+      "decision": 151,
+      "statMultipliers": {
+        "pAtk": 2,
+        "atkCountMax": 2
+      },
+      "appliesTo": "natural additive contributions only"
+    }
   }
 }
