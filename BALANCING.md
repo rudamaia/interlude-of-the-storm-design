@@ -208,3 +208,7 @@ All 27 armor P.Def totals are in fighter-armor-complete-source.tsv (NG/D/C fille
 
 ### Owner clarification — complete armor set invariant
 Reinforces decisions 124 and 127: every armor set is granted complete and indivisible, with all five original armor slot contributions (full-body armor counted once) and every ordinary set bonus automatically active. Individual chest, legs, head, gloves and boots requirements are source provenance only, never runtime activation conditions. The only equipment-dependent variation within an armor set is the shield, according to class eligibility and actual equipped shield; preserve original matching-shield conditional bonuses. This does not waive intrinsic weapon-specific effect predicates (e.g. Majestic archery) or grant enchant bonuses automatically. Composite adaptation remains pending.
+
+
+### Owner decision — breath capacity
+Remove breath capacity bonuses entirely, without replacement or compensation. Applies to Doom Heavy (3525) and Doom Light (3527), preserving all other effects. Retain original XML as provenance. Weight capacity and Composite replacement remain separate pending decisions.
