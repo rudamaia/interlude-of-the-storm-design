@@ -447,7 +447,7 @@
     {
       "id": 197,
       "name": "Holy Armor",
-      "status": "source_darkVuln_0.93_0.9_not_general_mdef; mpConsume_7_9; handler_review"
+      "status": "decision_153_approved_darkVuln_0.93_0.90; handler_and_binding_pending"
     },
     {
       "id": 226,
