@@ -383,3 +383,7 @@ Supersedes the timed-buff portion of Decision 135. Hold Focus Attack for 300 ms 
 
 ### Decision 137 — Lionheart activation and source duration
 Owner approved Warlord/Dreadnought Lionheart triggered by Provoke with independent effect duration. Interlude skill 287 public data confirms 60-second original duration, 900-second base reuse, 1.5-second cast (https://lineage2wiki.org/interlude/skill/287/lionheart/ and https://l2get.com/en/knowledge-base/interlude/skills/lionheart). MOBA duration and internal lockout remain unapproved; proposed 10s/30s respectively. Public sources disagree with cataloged Cancel modifier; reconcile against project C6 datapack before changing it. No runtime implementation claimed.
+
+
+### Decision 138 — Lionheart original timing
+Following the owner's existing original-values-first policy and instruction to continue, Warlord/Dreadnought Lionheart triggered by Provoke retains original 60-second duration and 900-second base internal reuse. No refresh during lockout. The proposed 10s/30s adaptation is discarded. Original rank modifiers remain; Cancel discrepancy requires C6 source reconciliation. Rebalance only when a concrete mechanical incompatibility or gameplay evidence warrants it.
