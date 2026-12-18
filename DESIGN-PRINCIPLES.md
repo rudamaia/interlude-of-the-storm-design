@@ -290,3 +290,7 @@ Gladiator level 25 selected Sonic Move (451) triggers on successful Sonic Focus/
 
 ### Decision 179 — Vicious Stance (owner approved)
 Level 25 Gladiator, Treasure Hunter and Hawkeye talent unlocks original Vicious Stance (312) toggle on auxiliary key 2, inherited by descendants. Preserve cAtkAdd ranks 35/48/64/84/109/139/166/196/229/266/306/349/379/410/443/475/509/542/576/609 and initial MP 4/5/5/6/7/7/8/9/9/10/10/11/11/12/12/13/13/13/14/14. Original effective L2 ranks 20/24/28/32/36/40/43/46/49/52/55/58/60/62/64/66/68/70/72/74. Recurring MpConsumePerLevel coefficient .4 every 5 seconds; auto-off insufficient MP. Basic physical critical attacks only, no doubled contribution. Exact upkeep handler and structured/runtime sync pending. Supersedes earlier free passive wording.
+
+
+### Decision 180 — Lionheart (owner approved)
+Preserve original skill 287 vulnerability multipliers .6/.4/.2 for stun/root/sleep/paralyze and .9 cancel at every rank; duration 60s, shared internal reuse 900s, no additional MP or slot. Gladiator/Warlord rank 2 at level 25 selection, rank 3 at MOBA 28 (effective 62); original ranks effective 36/49/62. Preserve approved triggers Gladiator War Cry, Duelist Riposte Stance entry, Warlord/Dreadnought Provoke, Dark Avenger/Hell Knight Hate or Vengeance; once per cast, no stacking/refresh during lockout. Dark Avenger adapted rank mapping remains separate. Structured/runtime sync pending.
