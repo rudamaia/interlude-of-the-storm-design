@@ -423,3 +423,7 @@ Dark Avenger/Hell Knight selected Reflect Damage (C6 skill 86) is permanent pass
 
 ### Decision 147 — Aegis original behavior (owner approved)
 C6 skill 316, single-rank passive, requires equipped shield. Preserve all-direction shield block eligibility (360 degrees), normal block probability, sDef multiplier 1.2 and pDef multiplier 1.1. Source fighter-passive-talent-source.json; directional handler and runtime tests remain separate. No guaranteed block.
+
+
+### Decision 148 — Toggle resource-cost review (owner directive)
+Do not convert continuous-MP toggles into free permanent passives merely to fit limited slots. Reopen Accuracy (256, MpConsumePerLevel coefficient 0.2 every 5s) and Vicious Stance (312, coefficient 0.4 every 5s); supersede their free-passive approval pending replacement interaction design. Preserve existing Q/W/E/D/R slot budget. Audit Holy Armor and Relax separately for source costs and conditions; Riposte already retains upkeep. No new input mapping or automatic activation approved yet.
