@@ -283,3 +283,7 @@ Knight level 15 talent converts original active Deflect Arrow (112) into permane
 
 ### Decision 175 — Boost Evasion (owner approved)
 Rogue level 15 talent adds 100% of natural Boost Evasion (198) flat rEvas contribution. Original ranks +2/+3/+4 become +4/+6/+8 total when selected. Rogue acquires rank 1 at effective L2 24; Treasure Hunter ranks 2/3 at 46/58, inherited by Adventurer; Hawkeye/Sagittarius retain rank 1. Preserve original hit formula and bounds. Structured/runtime sync pending.
+
+
+### Decision 176 — Critical Chance (owner approved)
+Rogue level 15 talent adds 100% of natural Critical Chance (137) base critical rate contribution. Original basemul rCrit .2/.3/.4 becomes .4/.6/.8 total with talent. Rogue rank 1 effective L2 28, Treasure Hunter ranks 2/3 at 40/49 inherited by Adventurer; Hawkeye/Sagittarius retain rank 1. Preserve base-relative operation and separate blow success formula. Structured/runtime sync pending.
