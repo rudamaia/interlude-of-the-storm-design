@@ -187,3 +187,7 @@ Selected Polearm Mastery talent doubles both natural additive P.Atk and atkCount
 
 ### Decision 152 — shared auxiliary skill controls
 Owner directs auxiliary 1/2/3/4 controls for generic cross-class skills, not every toggle or every MP-consuming skill. Class-defining mechanics remain Q/W/E/D/R (including Riposte Stance, Focus Attack, Thrill Fight). Stable global bindings: Accuracy 1, Vicious Stance 2, only available when selected and eligible; empty slots remain empty, no compaction. Manual independent toggles preserve original MP upkeep (Accuracy coefficient .2 every 5s, Vicious Stance .4 every 5s), auto-off on insufficient MP; no hold or additional click required. Duelist Tap D Sonic Focus (8), Hold D Sonic Rage (345), shared charge pool; Gladiator D remains Sonic Focus. Supersedes previous inverse mapping and free passive conversions. Exact runtime cost handler, auxiliary schema/generator and Unity tests pending. Slots 3/4 unassigned.
+
+
+### Decision 153 — Holy Armor elemental identity (owner approved)
+Restore Holy Armor (197) original Dark vulnerability multipliers .93/.90 (7%/10% resistance), replacing general M.Def adaptation. Preserve Paladin/Phoenix Knight talent eligibility. Source OP_TOGGLE, mpConsume 7/9, ManaDamOverTime time5 val0; actual periodic handler semantics and control mapping remain pending, no free passive conversion authorized. Class-specific skill is not automatically assigned to generic auxiliary bar. Runtime and tests pending.
