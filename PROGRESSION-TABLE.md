@@ -355,3 +355,7 @@ Dark Avenger/Hell Knight selected Judgment (401) remains incorporated into Shiel
 
 ### Decision 195 — Esprit specialization (owner approved)
 Selected Esprit (171) adds 100% of natural HP/MP regeneration contribution, preserving running predicate including combat. Source per 3s tick HP 2.5/3/3.5/4/4.5/5/5.5/6 and MP .8/.9/1/1.1/1.2/1.3/1.4/1.5; continuous rates divide by 3. Treasure Hunter/Adventurer level25 and Sagittarius level35 talent eligibility unchanged. Exact acquisition mapping and repeated-selection interaction pending; structured/runtime sync pending.
+
+
+### Decision 196 — Skill Mastery specialization (owner approved)
+Level35 Skill Mastery talent adds 100% of natural skillMastery contribution (source stat +2 becomes +4 total), preserving STR-based proc formula and all previously approved eligibility rules. Reference human baseline 3% becomes 6%; no guaranteed reset, no doubled hard CC duration, exclude ultimates, toggles, persistent summons and resurrection. Applies to Duelist, Dreadnought, Adventurer and Sagittarius. Structured/runtime sync pending.
