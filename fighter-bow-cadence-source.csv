@@ -1,0 +1,7 @@
+grade,weapon_id,attack_speed,attack_reuse,mp_consume,reuse_provenance
+NG,273,293,1500,3,Weapon.java default
+D,280,293,1500,6,Weapon.java default
+C,286,293,1500,8,Weapon.java default
+B,287,293,1500,9,Weapon.java default
+A,8684,227,1500,10,Weapon.java default
+S,7575,293,1500,11,Weapon.java default
