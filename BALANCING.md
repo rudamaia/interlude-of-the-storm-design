@@ -367,3 +367,7 @@ Sanctuary lasts exactly 15 seconds from successful application through Hate/Veng
 
 ### Decision 133 — Thrill Fight duration
 Owner approved Thrill Fight duration equal to Battle Roar duration, for Warlord and Dreadnought. Trigger on Battle Roar activation; no independent duration or reuse timer. Original attack speed rank modifiers retained. Movement speed penalty remains a separate unresolved adaptation question.
+
+
+### Decision 134 — Thrill Fight movement-speed penalty (owner rationale)
+Remove Thrill Fight's original -20% Movement Speed penalty in the Interlude of the Storm adaptation for Warlord and Dreadnought. Because Thrill Fight automatically triggers with Battle Roar (Decision 133), preserving the original movement penalty would impose an unavoidable drawback on Battle Roar rather than offer the original separate risk/reward choice. Keep the original Thrill Fight Attack Speed rank bonuses, Battle Roar-linked activation and duration, and no independent cooldown. This adaptation overrides the source movement multiplier 0.8 wherever Thrill Fight is modeled; the original value may remain documented as source evidence only. Design decision; runtime implementation and tests are separate.
