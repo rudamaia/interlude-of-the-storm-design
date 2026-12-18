@@ -456,7 +456,7 @@
     }
   ],
   "specializationProposal": {
-    "status": "proposed_not_owner_approved",
+    "status": "superseded_by_decision_150",
     "multiRank": "Use adjacent source-rank marginal delta, not entire next rank. For additive operations next-current; multiplicative operations next/current. At maximum use last-minus-penultimate or last/penultimate as separate talent modifier, never create a source rank. Before natural acquisition use first rank only for selected early talent; preserve separate talent contribution after acquisition. Recompute from natural rank, never recursively from talent-modified rank. Preserve predicates; discrete target-count changes require separate review.",
     "singleRank": "No source rank delta exists. Proposed half of original effect strength as explicit MOBA specialization: Wisdom/Health multiply relevant vulnerability by 0.9 separately; Skill Mastery add 1 to skillMastery stat. Not source values or approved tuning.",
     "entries": [
@@ -759,6 +759,321 @@
         "classification": "incremental_natural_passive",
         "sourceRanks": 3,
         "policy": "adjacent_source_rank_delta"
+      }
+    ]
+  },
+  "specializationBaseline": {
+    "decision": 150,
+    "status": "owner_approved",
+    "strength": 1,
+    "additive": "natural contribution times (1 + number of selected matching talents)",
+    "multiplicative": "scale deviation from 1, not multiply full source factor again; e.g. 0.8 becomes 0.6 with one talent",
+    "early": "first source rank before natural acquisition; subsequent contribution follows natural rank",
+    "exceptions": [
+      "discrete target counts",
+      "probability caps",
+      "other mechanical incompatibilities"
+    ],
+    "entries": [
+      {
+        "class": "Human Fighter",
+        "level": 5,
+        "id": 168,
+        "name": "Boost Attack Speed",
+        "type": "OP_PASSIVE",
+        "classification": "early_or_cross_class_specialization",
+        "sourceRanks": 3,
+        "policy": "double_natural_contribution_per_selected_talent_subject_to_exceptions"
+      },
+      {
+        "class": "Human Fighter",
+        "level": 5,
+        "id": 211,
+        "name": "Boost HP",
+        "type": "OP_PASSIVE",
+        "classification": "early_or_cross_class_specialization",
+        "sourceRanks": 10,
+        "policy": "double_natural_contribution_per_selected_talent_subject_to_exceptions"
+      },
+      {
+        "class": "Human Fighter",
+        "level": 5,
+        "id": 198,
+        "name": "Boost Evasion",
+        "type": "OP_PASSIVE",
+        "classification": "early_or_cross_class_specialization",
+        "sourceRanks": 3,
+        "policy": "double_natural_contribution_per_selected_talent_subject_to_exceptions"
+      },
+      {
+        "class": "Warrior",
+        "level": 15,
+        "id": 211,
+        "name": "Boost HP",
+        "type": "OP_PASSIVE",
+        "classification": "incremental_natural_passive",
+        "sourceRanks": 10,
+        "policy": "double_natural_contribution_per_selected_talent_subject_to_exceptions"
+      },
+      {
+        "class": "Warrior",
+        "level": 15,
+        "id": 212,
+        "name": "Fast HP Recovery",
+        "type": "OP_PASSIVE",
+        "classification": "incremental_natural_passive",
+        "sourceRanks": 8,
+        "policy": "double_natural_contribution_per_selected_talent_subject_to_exceptions"
+      },
+      {
+        "class": "Human Knight",
+        "level": 15,
+        "id": 153,
+        "name": "Shield Mastery",
+        "type": "OP_PASSIVE",
+        "classification": "incremental_natural_passive",
+        "sourceRanks": 4,
+        "policy": "double_natural_contribution_per_selected_talent_subject_to_exceptions"
+      },
+      {
+        "class": "Human Knight",
+        "level": 15,
+        "id": 191,
+        "name": "Focus Mind",
+        "type": "OP_PASSIVE",
+        "classification": "incremental_natural_passive",
+        "sourceRanks": 6,
+        "policy": "double_natural_contribution_per_selected_talent_subject_to_exceptions"
+      },
+      {
+        "class": "Rogue",
+        "level": 15,
+        "id": 198,
+        "name": "Boost Evasion",
+        "type": "OP_PASSIVE",
+        "classification": "incremental_natural_passive",
+        "sourceRanks": 3,
+        "policy": "double_natural_contribution_per_selected_talent_subject_to_exceptions"
+      },
+      {
+        "class": "Rogue",
+        "level": 15,
+        "id": 137,
+        "name": "Critical Chance",
+        "type": "OP_PASSIVE",
+        "classification": "incremental_natural_passive",
+        "sourceRanks": 3,
+        "policy": "double_natural_contribution_per_selected_talent_subject_to_exceptions"
+      },
+      {
+        "class": "Rogue",
+        "level": 15,
+        "id": 169,
+        "name": "Quick Step",
+        "type": "OP_PASSIVE",
+        "classification": "incremental_natural_passive",
+        "sourceRanks": 2,
+        "policy": "double_natural_contribution_per_selected_talent_subject_to_exceptions"
+      },
+      {
+        "class": "Warlord",
+        "level": 25,
+        "id": 216,
+        "name": "Polearm Mastery",
+        "type": "OP_PASSIVE",
+        "classification": "incremental_natural_passive",
+        "sourceRanks": 45,
+        "policy": "double_natural_contribution_per_selected_talent_subject_to_exceptions"
+      },
+      {
+        "class": "Treasure Hunter",
+        "level": 25,
+        "id": 171,
+        "name": "Esprit",
+        "type": "OP_PASSIVE",
+        "classification": "incremental_natural_passive",
+        "sourceRanks": 8,
+        "policy": "double_natural_contribution_per_selected_talent_subject_to_exceptions"
+      },
+      {
+        "class": "Duelist",
+        "level": 35,
+        "id": 330,
+        "name": "Skill Mastery",
+        "type": "OP_PASSIVE",
+        "classification": "incremental_natural_passive",
+        "sourceRanks": 1,
+        "policy": "double_natural_contribution_per_selected_talent_subject_to_exceptions"
+      },
+      {
+        "class": "Duelist",
+        "level": 35,
+        "id": 328,
+        "name": "Wisdom",
+        "type": "OP_PASSIVE",
+        "classification": "incremental_natural_passive",
+        "sourceRanks": 1,
+        "policy": "double_natural_contribution_per_selected_talent_subject_to_exceptions"
+      },
+      {
+        "class": "Duelist",
+        "level": 35,
+        "id": 329,
+        "name": "Health",
+        "type": "OP_PASSIVE",
+        "classification": "incremental_natural_passive",
+        "sourceRanks": 1,
+        "policy": "double_natural_contribution_per_selected_talent_subject_to_exceptions"
+      },
+      {
+        "class": "Dreadnought",
+        "level": 35,
+        "id": 330,
+        "name": "Skill Mastery",
+        "type": "OP_PASSIVE",
+        "classification": "incremental_natural_passive",
+        "sourceRanks": 1,
+        "policy": "double_natural_contribution_per_selected_talent_subject_to_exceptions"
+      },
+      {
+        "class": "Dreadnought",
+        "level": 35,
+        "id": 328,
+        "name": "Wisdom",
+        "type": "OP_PASSIVE",
+        "classification": "incremental_natural_passive",
+        "sourceRanks": 1,
+        "policy": "double_natural_contribution_per_selected_talent_subject_to_exceptions"
+      },
+      {
+        "class": "Dreadnought",
+        "level": 35,
+        "id": 329,
+        "name": "Health",
+        "type": "OP_PASSIVE",
+        "classification": "incremental_natural_passive",
+        "sourceRanks": 1,
+        "policy": "double_natural_contribution_per_selected_talent_subject_to_exceptions"
+      },
+      {
+        "class": "Phoenix Knight",
+        "level": 35,
+        "id": 328,
+        "name": "Wisdom",
+        "type": "OP_PASSIVE",
+        "classification": "incremental_natural_passive",
+        "sourceRanks": 1,
+        "policy": "double_natural_contribution_per_selected_talent_subject_to_exceptions"
+      },
+      {
+        "class": "Phoenix Knight",
+        "level": 35,
+        "id": 329,
+        "name": "Health",
+        "type": "OP_PASSIVE",
+        "classification": "incremental_natural_passive",
+        "sourceRanks": 1,
+        "policy": "double_natural_contribution_per_selected_talent_subject_to_exceptions"
+      },
+      {
+        "class": "Phoenix Knight",
+        "level": 35,
+        "id": 153,
+        "name": "Shield Mastery",
+        "type": "OP_PASSIVE",
+        "classification": "incremental_natural_passive",
+        "sourceRanks": 4,
+        "policy": "double_natural_contribution_per_selected_talent_subject_to_exceptions"
+      },
+      {
+        "class": "Hell Knight",
+        "level": 35,
+        "id": 328,
+        "name": "Wisdom",
+        "type": "OP_PASSIVE",
+        "classification": "incremental_natural_passive",
+        "sourceRanks": 1,
+        "policy": "double_natural_contribution_per_selected_talent_subject_to_exceptions"
+      },
+      {
+        "class": "Hell Knight",
+        "level": 35,
+        "id": 329,
+        "name": "Health",
+        "type": "OP_PASSIVE",
+        "classification": "incremental_natural_passive",
+        "sourceRanks": 1,
+        "policy": "double_natural_contribution_per_selected_talent_subject_to_exceptions"
+      },
+      {
+        "class": "Hell Knight",
+        "level": 35,
+        "id": 147,
+        "name": "Magic Resistance",
+        "type": "OP_PASSIVE",
+        "classification": "incremental_natural_passive",
+        "sourceRanks": 51,
+        "policy": "double_natural_contribution_per_selected_talent_subject_to_exceptions"
+      },
+      {
+        "class": "Sagittarius",
+        "level": 35,
+        "id": 330,
+        "name": "Skill Mastery",
+        "type": "OP_PASSIVE",
+        "classification": "incremental_natural_passive",
+        "sourceRanks": 1,
+        "policy": "double_natural_contribution_per_selected_talent_subject_to_exceptions"
+      },
+      {
+        "class": "Sagittarius",
+        "level": 35,
+        "id": 328,
+        "name": "Wisdom",
+        "type": "OP_PASSIVE",
+        "classification": "incremental_natural_passive",
+        "sourceRanks": 1,
+        "policy": "double_natural_contribution_per_selected_talent_subject_to_exceptions"
+      },
+      {
+        "class": "Sagittarius",
+        "level": 35,
+        "id": 171,
+        "name": "Esprit",
+        "type": "OP_PASSIVE",
+        "classification": "incremental_natural_passive",
+        "sourceRanks": 8,
+        "policy": "double_natural_contribution_per_selected_talent_subject_to_exceptions"
+      },
+      {
+        "class": "Adventurer",
+        "level": 35,
+        "id": 330,
+        "name": "Skill Mastery",
+        "type": "OP_PASSIVE",
+        "classification": "incremental_natural_passive",
+        "sourceRanks": 1,
+        "policy": "double_natural_contribution_per_selected_talent_subject_to_exceptions"
+      },
+      {
+        "class": "Adventurer",
+        "level": 35,
+        "id": 328,
+        "name": "Wisdom",
+        "type": "OP_PASSIVE",
+        "classification": "incremental_natural_passive",
+        "sourceRanks": 1,
+        "policy": "double_natural_contribution_per_selected_talent_subject_to_exceptions"
+      },
+      {
+        "class": "Adventurer",
+        "level": 35,
+        "id": 225,
+        "name": "Acrobatic Move",
+        "type": "OP_PASSIVE",
+        "classification": "incremental_natural_passive",
+        "sourceRanks": 3,
+        "policy": "double_natural_contribution_per_selected_talent_subject_to_exceptions"
       }
     ]
   }
