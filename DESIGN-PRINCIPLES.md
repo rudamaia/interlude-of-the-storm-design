@@ -162,3 +162,23 @@ Remove breath capacity bonuses entirely, without replacement or compensation. Ap
 
 ### Decision 129 — approved weight and breath adaptation
 Remove all weightPenalty and breath effects without compensation, except Composite (3512), whose sole ordinary bonus is replaced with +5% Max HP (multiplier 1.05). Preserve Composite matching shield skill 3546 (M.Def multiplier 1.0526). Preserve all other original effects. Affected weight skills: 3512,3521,3531,3539,3555; breath skills 3525,3527. Bronze decision 128 remains +5% P.Def. Raw source XML remains unchanged. Composite multiplier operation priority to be verified during numerical integration; Unity implementation/tests pending.
+
+
+### Decision 149 — Natural passive inheritance and build specialization (owner approved)
+All source-verified natural combat passives are automatic, inherited by class ancestry, highest eligible source rank per ID using C2 and actual promotion; preserve equipment predicates and existing mastery replacement rules. Selected talents specialize via separate incremental bonuses, never gate natural ranks. No extra input or slots. HumanFighter/classes.json restores known catalog passive IDs from all 2490 Human acquisition rows in pinned C6 skill_trees.sql (f3d3b329657c0f031dab107e6d4ceb5ddad0bea6); listed IDs are eligibility, not unconditional rank-one grants. Existing talent selections retained pending incremental magnitude audit; Accuracy/Vicious Stance free conversions remain suspended. Vital Force 148 is a sitting-only passive requiring adaptation review; Acrobat 173, Boost Breath 195, Quiver of Holding 418, Lucky 194, Expertise 239, Create Common Item 1320, Divine Inspiration 1405 are noncombat/system passives requiring applicability classification, not invented combat bonuses. Full XML classification of remaining uncatalogued IDs, generated tables, Unity integration and tests pending. Existing active kits unchanged. Audit additions:
+- Human Fighter: none
+- Warrior: Weapon Mastery, Armor Mastery, Boost HP, Fast HP Recovery
+- Human Knight: Weapon Mastery, Armor Mastery, Magic Resistance, Focus Mind, Sword Blunt Mastery
+- Rogue: Long Shot, Critical Chance, Weapon Mastery, Armor Mastery, Boost Attack Speed, Quick Step, Esprit, Critical Power, Boost Evasion, Acrobatic Move
+- Gladiator: Weapon Mastery, Armor Mastery, Boost HP, Fast HP Recovery, Polearm Mastery, Sword Blunt Mastery
+- Warlord: Weapon Mastery, Armor Mastery, Boost HP, Fast HP Recovery, Sword Blunt Mastery
+- Paladin: Weapon Mastery, Armor Mastery, Magic Resistance, Focus Mind, Sword Blunt Mastery
+- Dark Avenger: Weapon Mastery, Armor Mastery, Magic Resistance, Focus Mind, Sword Blunt Mastery
+- Treasure Hunter: Long Shot, Weapon Mastery, Armor Mastery, Esprit, Bow Mastery, Acrobatic Move
+- Hawkeye: Weapon Mastery, Armor Mastery, Boost Attack Speed, Esprit, Critical Power, Dagger Mastery, Acrobatic Move
+- Duelist: Weapon Mastery, Armor Mastery, Boost HP, Fast HP Recovery, Polearm Mastery, Sword Blunt Mastery, Wisdom, Health, Skill Mastery
+- Dreadnought: Weapon Mastery, Armor Mastery, Boost HP, Fast HP Recovery, Sword Blunt Mastery, Wisdom, Health, Skill Mastery
+- Phoenix Knight: Weapon Mastery, Armor Mastery, Magic Resistance, Focus Mind, Sword Blunt Mastery, Wisdom, Health
+- Hell Knight: Weapon Mastery, Armor Mastery, Magic Resistance, Focus Mind, Sword Blunt Mastery, Wisdom, Health
+- Sagittarius: Weapon Mastery, Armor Mastery, Boost Attack Speed, Esprit, Critical Power, Dagger Mastery, Acrobatic Move, Wisdom, Skill Mastery
+- Adventurer: Long Shot, Weapon Mastery, Armor Mastery, Esprit, Bow Mastery, Acrobatic Move, Wisdom, Skill Mastery
