@@ -16,10 +16,10 @@ def calculate(route, level, weapon_id, chest_id, shield_id=None):
     weapons=rows('fighter-weapon-shield-baseline.tsv','\t')
     w=next(r for r in weapons if int(r['id'])==weapon_id)
     armor=next(r for r in rows('fighter-armor-complete-source.tsv','\t') if int(r['component_ids'].split('+')[0])==chest_id)
-    if w['grade']!=armor['grade']: raise ValueError('reference scenario requires same grade')
+    # Weapon and armor choices progress independently (decisions 71-73).
     if shield_id:
         sh=next(r for r in weapons if int(r['id'])==shield_id)
-        if sh['family']!='Shield' or sh['grade']!=w['grade'] or w['bodypart']!='rhand': raise ValueError('incompatible shield')
+        if sh['family']!='Shield' or w['bodypart']!='rhand': raise ValueError('incompatible shield')
     kinds={armor['family'], {'Sword':'Sword','Blunt':'Blunt','Greatsword':'Big Sword','Polearm':'Pole','Dagger':'Dagger','Bow':'Bow','Dual':'Dual Sword'}[w['family']]}
     if shield_id: kinds.add('Shield')
     def pred(n):
@@ -44,8 +44,17 @@ def calculate(route, level, weapon_id, chest_id, shield_id=None):
     base=(40,30,43,21,11,25) if route<100 else (41,34,32,25,12,26)
     p={k:calc(k,v) for k,v in zip(('STR','DEX','CON','INT','WIT','MEN'),base)}
     f=(89+effective(level))/100
-    j=next(int(r['total_mdef']) for r in rows('fighter-jewelry-baseline.csv') if r['grade']==w['grade'])
-    return dict(p, p_atk=calc('pAtk',float(w['p_atk'])*bonus(1.036,34.845,p['STR'])*f), m_atk=calc('mAtk',float(w['m_atk'])*(bonus(1.02,31.375,p['INT'])*f)**2), p_def=calc('pDef',(4+int(armor['p_def_sum']))*f), m_def=calc('mDef',j*bonus(1.01,-.06,p['MEN'])*f), shield_rate_raw=calc('rShld',float(sh['shield_rate'])) if shield_id else None)
+    j=next(int(r['total_mdef']) for r in rows('fighter-jewelry-baseline.csv') if r['grade']==armor['grade'])
+    names={88:'Duelist',89:'Dreadnought',90:'Phoenix_Knight',91:'Hell_Knight',92:'Sagittarius',93:'Adventurer',106:'Shillien_Templar',107:'Spectral_Dancer',108:'Ghost_Hunter',109:'Ghost_Sentinel'}
+    growth=next(r for r in rows(('human' if route<100 else 'dark')+'-fighter-hp-mp.csv') if int(r['moba_level'])==level)
+    con=bonus(1.03,27.632,p['CON'])
+    men=bonus(1.01,-.06,p['MEN'])
+    hp=calc('maxHp',float(growth[names[route]+'_hp'])*con/(1.58 if route<100 else 1.14))
+    mp=calc('maxMp',float(growth['mp'])*men/(1.28 if route<100 else 1.30))
+    l=effective(level)
+    hp_reg=calc('regHp',max(1,(1.5+((l-1)/10 if l>10 else .5))*f*con))/3
+    mp_reg=calc('regMp',max(1,(.9+.03*(l-1))*f*men))/3
+    return dict(p, max_hp=hp, max_mp=mp, natural_hp_per_second=hp_reg, natural_mp_per_second=mp_reg, p_atk=calc('pAtk',float(w['p_atk'])*bonus(1.036,34.845,p['STR'])*f), m_atk=calc('mAtk',float(w['m_atk'])*(bonus(1.02,31.375,p['INT'])*f)**2), p_def=calc('pDef',(4+int(armor['p_def_sum']))*f), m_def=calc('mDef',j*bonus(1.01,-.06,p['MEN'])*f), shield_rate_raw=calc('rShld',float(sh['shield_rate'])) if shield_id else None)
 if __name__=='__main__':
     import argparse
     p=argparse.ArgumentParser(description=__doc__)
