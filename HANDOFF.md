@@ -275,3 +275,7 @@ fighter-s-grade-reference-scenarios.csv contains ten level-40 on-time promotion 
 
 ### 4.7.7 CoreWerk regression evidence
 Pinned revision cceb1bf5b45a396136beac409d1b0bcf6b238b8f: ten exact Git blobs reconstructed and SHA-1 verified on core-01 in /tmp/fighter-cceb1bf-k09f2yas. python3 -m unittest -v test_fighter_reference_calculator: six tests passed, including 400 route-level pairs with fixed NG equipment, 12.960 seconds, exit 0, MCP command 2bbf84d8798f4e49bc187b475a5e2556. Private HTTPS clone lacked credentials; authorized connector and bounded MCP file transfer used instead. Tests do not establish legal loadout coverage or combat formula accuracy. Next grade-progressing reference matrix and regeneration passives; Unity pending.
+
+
+### 4.7.8 Grade-progressing reference matrix
+Generator generate_fighter_reference_matrix.py committed f32ea6f5c68e98c3a42f0cb234901b63e89e40bf; CoreWerk execution exit 0, command 58b4bfa841a4427d9e73c4a3cc34f63f, 400 unique route-level rows, positive finite HP/MP/PAtk/PDef/MDef. CSV /tmp/fighter-cceb1bf-k09f2yas/fighter-reference-matrix.csv SHA256 b93ef64a76ea20636a5a8738f860d53abac75f821c292468ddceec902ecf9c9d. Reproduce with python3 generate_fighter_reference_matrix.py > fighter-reference-matrix.csv. Illustrative equipment choices only, not legal loadout policy; no talents, active effects or class-specific regen passives. Next integrate selected regeneration passives and validate equipment eligibility, then attack cadence and combat formulas. Unity pending.
