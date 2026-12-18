@@ -636,3 +636,7 @@ Rogue level 15 talent adds 100% of natural Critical Chance (137) base critical r
 
 ### Decision 177 — Quick Step (owner approved)
 Rogue level 15 talent adds 100% of natural Quick Step (169) flat runSpd contribution: original +7/+11 becomes +14/+22 total. Rogue rank 1 effective L2 28; both Treasure Hunter and Hawkeye rank 2 at 43, inherited by third jobs. Preserve flat operation, not whole-speed multiplier. Human Fighter level 15 talent review complete. Structured/runtime sync pending.
+
+
+### Decision 178 — Sonic Move (owner approved)
+Gladiator level 25 selected Sonic Move (451) triggers on successful Sonic Focus/Rage charge generation, shared 60-second internal reuse from activation, 15-second duration, no additional MP or charge consumption, no stacking or refresh during lockout. Rank 1 +40 runSpd immediately at talent selection; rank 2 +66 at effective L2 68 (MOBA 30, subject to actual eligible ancestry). Original acquisition 62/68, pinned C6 XML confirms reuseDelay 60000. Structured/runtime sync pending.
