@@ -1,0 +1,544 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<list>
+<skill id="3500" levels="1" name="Wooden Set">
+		<!-- Increases P. Def. and Max HP. -->
+		<set name="target" val="TARGET_SELF"/>
+		<set name="skillType" val="BUFF"/>
+		<set name="operateType" val="OP_PASSIVE"/>
+		<set name="castRange" val="-1"/>
+		<set name="effectRange" val="-1"/>
+		<for>
+			<mul order="0x30" stat="pDef" val="1.02"/>
+			<!-- P. Def. +2% -->
+			<add order="0x40" stat="maxHp" val="41"/>
+			<!-- HP +41 -->
+		</for>
+	</skill>
+<skill id="3505" levels="1" name="Manticore Set">
+		<!-- Increases Maximum MP. -->
+		<set name="target" val="TARGET_SELF"/>
+		<set name="skillType" val="BUFF"/>
+		<set name="operateType" val="OP_PASSIVE"/>
+		<set name="castRange" val="-1"/>
+		<set name="effectRange" val="-1"/>
+		<for>
+			<add order="0x40" stat="maxMp" val="92"/>
+			<!-- MP +92 -->
+		</for>
+	</skill>
+<skill id="3506" levels="1" name="Brigandine Set">
+		<!-- Increases P. Def. and Max HP. -->
+		<set name="target" val="TARGET_SELF"/>
+		<set name="skillType" val="BUFF"/>
+		<set name="operateType" val="OP_PASSIVE"/>
+		<set name="castRange" val="-1"/>
+		<set name="effectRange" val="-1"/>
+		<for>
+			<mul order="0x30" stat="pDef" val="1.05"/>
+			<!-- P. Def. +5% -->
+			<add order="0x40" stat="maxHp" val="153"/>
+			<!-- HP +153 -->
+		</for>
+	</skill>
+<skill id="3511" levels="1" name="Plated Leather Set">
+		<!-- STR+4, CON-1 -->
+		<set name="target" val="TARGET_SELF"/>
+		<set name="skillType" val="BUFF"/>
+		<set name="operateType" val="OP_PASSIVE"/>
+		<set name="castRange" val="-1"/>
+		<set name="effectRange" val="-1"/>
+		<for>
+			<add order="0x40" stat="STR" val="4"/>
+			<!-- STR +4 -->
+			<sub order="0x40" stat="CON" val="1"/>
+			<!-- CON -1 -->
+		</for>
+	</skill>
+<skill id="3512" levels="1" name="Composite Heavy Armor Set">
+		<!-- Increases your weight capacity. -->
+		<set name="target" val="TARGET_SELF"/>
+		<set name="skillType" val="BUFF"/>
+		<set name="operateType" val="OP_PASSIVE"/>
+		<set name="castRange" val="-1"/>
+		<set name="effectRange" val="-1"/>
+		<for>
+			<add order="0x40" stat="weightPenalty" val="5795"/>
+			<!-- Point at which a weight penalty is applied +5795 -->
+		</for>
+	</skill>
+<skill id="3514" levels="1" name="Theca Leather Light Armor Set">
+		<!-- Increases P. Def. -->
+		<set name="target" val="TARGET_SELF"/>
+		<set name="skillType" val="BUFF"/>
+		<set name="operateType" val="OP_PASSIVE"/>
+		<set name="castRange" val="-1"/>
+		<set name="effectRange" val="-1"/>
+		<for>
+			<mul order="0x30" stat="pDef" val="1.0524"/>
+			<!-- P. Def. +5.24% -->
+		</for>
+	</skill>
+<skill id="3515" levels="1" name="Drake Leather Set">
+		<!-- Increases M. Def. -->
+		<set name="target" val="TARGET_SELF"/>
+		<set name="skillType" val="BUFF"/>
+		<set name="operateType" val="OP_PASSIVE"/>
+		<set name="castRange" val="-1"/>
+		<set name="effectRange" val="-1"/>
+		<for>
+			<mul order="0x30" stat="mDef" val="1.0524"/>
+			<!-- M. Def. +5.24% -->
+		</for>
+	</skill>
+<skill id="3516" levels="1" name="Full Plate Set">
+		<!-- Increases maximum HP. -->
+		<set name="target" val="TARGET_SELF"/>
+		<set name="skillType" val="BUFF"/>
+		<set name="operateType" val="OP_PASSIVE"/>
+		<set name="castRange" val="-1"/>
+		<set name="effectRange" val="-1"/>
+		<for>
+			<add order="0x40" stat="maxHp" val="270"/>
+			<!-- HP +270 -->
+		</for>
+	</skill>
+<skill id="3518" levels="1" name="Zubei's Heavy Armor Set">
+		<!-- Increases P. Def. and Max HP. -->
+		<set name="target" val="TARGET_SELF"/>
+		<set name="skillType" val="BUFF"/>
+		<set name="operateType" val="OP_PASSIVE"/>
+		<set name="castRange" val="-1"/>
+		<set name="effectRange" val="-1"/>
+		<for>
+			<mul order="0x30" stat="pDef" val="1.0524"/>
+			<!-- P. Def. +5.24% -->
+			<add order="0x40" stat="maxHp" val="294"/>
+			<!-- HP +294 -->
+		</for>
+	</skill>
+<skill id="3519" levels="1" name="Avadon Breastplate Heavy Armor Set">
+		<!-- Increases maximum HP. -->
+		<set name="target" val="TARGET_SELF"/>
+		<set name="skillType" val="BUFF"/>
+		<set name="operateType" val="OP_PASSIVE"/>
+		<set name="castRange" val="-1"/>
+		<set name="effectRange" val="-1"/>
+		<for>
+			<add order="0x40" stat="maxHp" val="294"/>
+			<!-- HP +294 -->
+		</for>
+	</skill>
+<skill id="3520" levels="1" name="Zubei's Leather Shirt Light Armor Set">
+		<!-- Increases Evasion. -->
+		<set name="target" val="TARGET_SELF"/>
+		<set name="skillType" val="BUFF"/>
+		<set name="operateType" val="OP_PASSIVE"/>
+		<set name="castRange" val="-1"/>
+		<set name="effectRange" val="-1"/>
+		<for>
+			<add order="0x40" stat="rEvas" val="4"/>
+			<!-- Evasion +4 -->
+		</for>
+	</skill>
+<skill id="3521" levels="1" name="Avadon Light Armor Set">
+		<!-- Increases M. Def. and maximum weight limit. -->
+		<set name="target" val="TARGET_SELF"/>
+		<set name="skillType" val="BUFF"/>
+		<set name="operateType" val="OP_PASSIVE"/>
+		<set name="castRange" val="-1"/>
+		<set name="effectRange" val="-1"/>
+		<for>
+			<mul order="0x30" stat="mDef" val="1.0525"/>
+			<!-- M. Def. +5.25% -->
+			<add order="0x40" stat="weightPenalty" val="5795"/>
+			<!-- Point at which a weight penalty is applied +5795 -->
+		</for>
+	</skill>
+<skill id="3524" levels="1" name="Blue Wolf Heavy Armor Set">
+		<!-- Increases Speed and HP recovery rate. STR+3, CON-1, DEX-2 -->
+		<set name="target" val="TARGET_SELF"/>
+		<set name="skillType" val="BUFF"/>
+		<set name="operateType" val="OP_PASSIVE"/>
+		<set name="castRange" val="-1"/>
+		<set name="effectRange" val="-1"/>
+		<for>
+			<add order="0x40" stat="runSpd" val="7"/>
+			<!-- Speed +7 -->
+			<mul order="0x30" stat="regHp" val="1.0524"/>
+			<!-- HP Regeneration +5.24% -->
+			<add order="0x40" stat="STR" val="3"/>
+			<!-- STR +3 -->
+			<sub order="0x40" stat="CON" val="1"/>
+			<!-- CON -1 -->
+			<sub order="0x40" stat="DEX" val="2"/>
+			<!-- DEX -2 -->
+		</for>
+	</skill>
+<skill id="3525" levels="1" name="Doom Heavy Armor Set">
+		<!-- Increases Max HP and lung capacity. STR-3, CON+3 -->
+		<set name="target" val="TARGET_SELF"/>
+		<set name="skillType" val="BUFF"/>
+		<set name="operateType" val="OP_PASSIVE"/>
+		<set name="castRange" val="-1"/>
+		<set name="effectRange" val="-1"/>
+		<for>
+			<add order="0x40" stat="maxHp" val="320"/>
+			<!-- HP +320 -->
+			<add order="0x40" stat="breath" val="200"/>
+			<!-- Breath Gauge increased +200 -->
+			<sub order="0x40" stat="STR" val="3"/>
+			<!-- STR -3 -->
+			<add order="0x40" stat="CON" val="3"/>
+			<!-- CON +3 -->
+		</for>
+	</skill>
+<skill id="3526" levels="1" name="Blue Wolf Light Armor Set">
+		<!-- Increases P. Def. and Casting Spd. INT-2, MEN+3, WIT-1 -->
+		<set name="target" val="TARGET_SELF"/>
+		<set name="skillType" val="BUFF"/>
+		<set name="operateType" val="OP_PASSIVE"/>
+		<set name="castRange" val="-1"/>
+		<set name="effectRange" val="-1"/>
+		<for>
+			<mul order="0x30" stat="pDef" val="1.0524"/>
+			<!-- P. Def. +5.24% -->
+			<mul order="0x30" stat="mAtkSpd" val="1.15"/>
+			<!-- Casting Spd. +15% -->
+			<sub order="0x40" stat="INT" val="2"/>
+			<!-- INT -2 -->
+			<add order="0x40" stat="MEN" val="3"/>
+			<!-- MEN +3 -->
+			<sub order="0x40" stat="WIT" val="1"/>
+			<!-- WIT -1 -->
+		</for>
+	</skill>
+<skill id="3527" levels="1" name="Doom Light Armor Set">
+		<!-- Increases lung capacity, P. Atk., MP recovery rate and resistance to poison attacks. STR-1, CON-2, DEX+3 -->
+		<set name="target" val="TARGET_SELF"/>
+		<set name="skillType" val="BUFF"/>
+		<set name="operateType" val="OP_PASSIVE"/>
+		<set name="castRange" val="-1"/>
+		<set name="effectRange" val="-1"/>
+		<for>
+			<add order="0x40" stat="breath" val="200"/>
+			<!-- Breath Gauge increased +200 -->
+			<mul order="0x30" stat="pAtk" val="1.027"/>
+			<!-- P. Atk. +2.7% -->
+			<mul order="0x30" stat="regMp" val="1.025"/>
+			<!-- MP Regeneration +2.5% -->
+			<sub order="0x40" stat="STR" val="1"/>
+			<!-- STR -1 -->
+			<sub order="0x40" stat="CON" val="2"/>
+			<!-- CON -2 -->
+			<add order="0x40" stat="DEX" val="3"/>
+			<!-- DEX +3 -->
+			<mul order="0x30" stat="poisonVuln" val="0.8"/>
+			<!-- Poision Resistance +20% -->
+		</for>
+	</skill>
+<skill id="3530" levels="1" name="Dark Crystal Breastplate Heavy Armor Set">
+		<!-- Increases resistance to paralysis attacks and improves effectiveness of HP recovery magic. STR-2, CON+2 -->
+		<set name="target" val="TARGET_SELF"/>
+		<set name="skillType" val="BUFF"/>
+		<set name="operateType" val="OP_PASSIVE"/>
+		<set name="castRange" val="-1"/>
+		<set name="effectRange" val="-1"/>
+		<for>
+			<mul order="0x30" stat="gainHp" val="1.04"/>
+			<!-- Heal +4% -->
+			<mul order="0x30" stat="paralyzeVuln" val="0.5"/>
+			<!-- Paralysis Resistance +50% -->
+			<sub order="0x40" stat="STR" val="2"/>
+			<!-- STR -2 -->
+			<add order="0x40" stat="CON" val="2"/>
+			<!-- CON +2 -->
+		</for>
+	</skill>
+<skill id="3531" levels="1" name="Tallum Heavy Armor Set">
+		<!-- Increases resistance to poison/bleeding attacks. Atk. Spd. and maximum weight limit are also increased. STR+2, CON-2 -->
+		<set name="target" val="TARGET_SELF"/>
+		<set name="skillType" val="BUFF"/>
+		<set name="operateType" val="OP_PASSIVE"/>
+		<set name="castRange" val="-1"/>
+		<set name="effectRange" val="-1"/>
+		<for>
+			<mul order="0x30" stat="pAtkSpd" val="1.08"/>
+			<!-- Atk. Spd. +8% -->
+			<add order="0x40" stat="weightPenalty" val="5759"/>
+			<!-- Weight increased plus the point at which a weight penalty is applied +5759 -->
+			<mul order="0x30" stat="poisonVuln" val="0.2"/>
+			<!-- Poison Resistance +80% -->
+			<mul order="0x30" stat="bleedVuln" val="0.2"/>
+			<!-- Bleed Resistance +80% -->
+			<add order="0x40" stat="STR" val="2"/>
+			<!-- STR +2 -->
+			<sub order="0x40" stat="CON" val="2"/>
+			<!-- CON -2 -->
+		</for>
+	</skill>
+<skill id="3532" levels="1" name="Dark Crystal Light Armor Set">
+		<!-- Increases resistance to paralysis attacks. Atk. Spd. and P. Atk. are also increased. STR+1, CON-1 -->
+		<set name="target" val="TARGET_SELF"/>
+		<set name="skillType" val="BUFF"/>
+		<set name="operateType" val="OP_PASSIVE"/>
+		<set name="castRange" val="-1"/>
+		<set name="effectRange" val="-1"/>
+		<for>
+			<mul order="0x30" stat="pAtkSpd" val="1.04"/>
+			<!-- Atk. Spd. +4% -->
+			<mul order="0x30" stat="pAtk" val="1.04"/>
+			<!-- P. Atk. +4% -->
+			<mul order="0x30" stat="paralyzeVuln" val="0.5"/>
+			<!-- Paralysis Resistance +50% -->
+			<add order="0x40" stat="STR" val="1"/>
+			<!-- STR +1 -->
+			<sub order="0x40" stat="CON" val="1"/>
+			<!-- CON -1 -->
+		</for>
+	</skill>
+<skill id="3533" levels="1" name="Tallum Light Armor Set">
+		<!-- Increases resistance to poison/bleeding attacks. MP recovery rate and Max MP are also increased. MEN+2, WIT-2 -->
+		<set name="target" val="TARGET_SELF"/>
+		<set name="skillType" val="BUFF"/>
+		<set name="operateType" val="OP_PASSIVE"/>
+		<set name="castRange" val="-1"/>
+		<set name="effectRange" val="-1"/>
+		<for>
+			<mul order="0x30" stat="regMp" val="1.08"/>
+			<!-- MP Regeneration +8% -->
+			<add order="0x40" stat="maxMp" val="222"/>
+			<!-- MP +222 -->
+			<mul order="0x30" stat="poisonVuln" val="0.2"/>
+			<!-- Poison Resistance +80% -->
+			<mul order="0x30" stat="bleedVuln" val="0.2"/>
+			<!-- Bleed Resistance +80% -->
+			<add order="0x40" stat="MEN" val="2"/>
+			<!-- MEN +2 -->
+			<sub order="0x40" stat="WIT" val="2"/>
+			<!-- WIT -2 -->
+		</for>
+	</skill>
+<skill id="3536" levels="1" name="Nightmare Heavy Armor Set">
+		<!-- Increases P. Atk. and resistance to Sleep/Hold attack.. CON+2, DEX-2 -->
+		<set name="target" val="TARGET_SELF"/>
+		<set name="skillType" val="BUFF"/>
+		<set name="operateType" val="OP_PASSIVE"/>
+		<set name="castRange" val="-1"/>
+		<set name="effectRange" val="-1"/>
+		<for>
+			<mul order="0x30" stat="pAtk" val="1.04"/>
+			<!-- P. Atk. +4% -->
+			<mul order="0x40" stat="sleepVuln" val="0.3"/>
+			<!-- Sleep Resistance +70% -->
+			<mul order="0x40" stat="rootVuln" val="0.3"/>
+			<!-- Hold Resistance +70% -->
+			<add order="0x40" stat="CON" val="2"/>
+			<!-- CON +2 -->
+			<sub order="0x40" stat="DEX" val="2"/>
+			<!-- DEX -2 -->
+		</for>
+	</skill>
+<skill id="3537" levels="1" name="Majestic Heavy Armor Set">
+		<!-- Increases resistance to shock attacks. P. Atk. and Accuracy are also increased. STR+2. CON-2 -->
+		<set name="target" val="TARGET_SELF"/>
+		<set name="skillType" val="BUFF"/>
+		<set name="operateType" val="OP_PASSIVE"/>
+		<set name="castRange" val="-1"/>
+		<set name="effectRange" val="-1"/>
+		<for>
+			<mul order="0x30" stat="pAtk" val="1.04"/>
+			<!-- P. Atk. +4% -->
+			<add order="0x40" stat="accCombat" val="3"/>
+			<!-- Accuracy +3 -->
+			<mul order="0x30" stat="stunVuln" val="0.5"/>
+			<!-- Stun Resistance +50% -->
+			<add order="0x40" stat="STR" val="2"/>
+			<!-- STR +2 -->
+			<sub order="0x40" stat="CON" val="2"/>
+			<!-- CON -2 -->
+		</for>
+	</skill>
+<skill id="3538" levels="1" name="Nightmarish Leather Light Armor Set">
+		<!-- Increases resistance to Sleep/Hold attack and M. Def. Restores HP by using part of the damage inflicted upon the enemy, excluding damage caused by skill or remote attack. DEX+1, CON-1 -->
+		<set name="target" val="TARGET_SELF"/>
+		<set name="skillType" val="BUFF"/>
+		<set name="operateType" val="OP_PASSIVE"/>
+		<set name="castRange" val="-1"/>
+		<set name="effectRange" val="-1"/>
+		<for>
+			<mul order="0x30" stat="mDef" val="1.04"/>
+			<!-- M. Def. +4% -->
+			<mul order="0x30" stat="sleepVuln" val="0.3"/>
+			<!-- Sleep Resistance +70% -->
+			<mul order="0x30" stat="rootVuln" val="0.3"/>
+			<!-- Hold Resistance +70% -->
+			<add order="0x40" stat="absorbDam" val="3"/>
+			<!-- Restores 3% of melee damage inflicted on the enemy to oneself -->
+			<add order="0x40" stat="DEX" val="1"/>
+			<!-- DEX +1 -->
+			<sub order="0x40" stat="CON" val="1"/>
+			<!-- CON -1 -->
+		</for>
+	</skill>
+<skill id="3539" levels="1" name="Majestic Light Armor Set">
+		<!-- Increases resistance to shock attacks. P. Atk., Max MP and maximum weight limit are also increased. DEX+1, CON-1 -->
+		<set name="target" val="TARGET_SELF"/>
+		<set name="skillType" val="BUFF"/>
+		<set name="operateType" val="OP_PASSIVE"/>
+		<set name="castRange" val="-1"/>
+		<set name="effectRange" val="-1"/>
+		<for>
+			<mul order="0x30" stat="pAtk" val="1.08">
+				<!-- Archery P. Atk. +8% -->
+				<and>
+					<using kind="Bow,Crossbow"/>
+				</and>
+			</mul>
+			<add order="0x40" stat="maxMp" val="240"/>
+			<!-- MP +240 -->
+			<add order="0x40" stat="weightPenalty" val="5759"/>
+			<!-- Weight increased plus the point at which a weight penalty is applied +5759 -->
+			<mul order="0x30" stat="stunVuln" val="0.5"/>
+			<!-- Stun Resistance +50% -->
+			<add order="0x40" stat="DEX" val="1"/>
+			<!-- DEX +1 -->
+			<sub order="0x40" stat="CON" val="1"/>
+			<!-- CON -1 -->
+		</for>
+	</skill>
+<skill id="3544" levels="1" name="Equipped with Shield">
+		<!-- Increases maximum HP. -->
+		<set name="target" val="TARGET_SELF"/>
+		<set name="skillType" val="BUFF"/>
+		<set name="operateType" val="OP_PASSIVE"/>
+		<set name="castRange" val="-1"/>
+		<set name="effectRange" val="-1"/>
+		<for>
+			<add order="0x40" stat="maxHp" val="20"/>
+		</for>
+	</skill>
+<skill id="3546" levels="1" name="Equipped with Shield">
+		<!-- Increases M. Def. -->
+		<set name="target" val="TARGET_SELF"/>
+		<set name="skillType" val="BUFF"/>
+		<set name="operateType" val="OP_PASSIVE"/>
+		<set name="castRange" val="-1"/>
+		<set name="effectRange" val="-1"/>
+		<for>
+			<mul order="0x30" stat="mDef" val="1.0526"/>
+		</for>
+	</skill>
+<skill id="3547" levels="1" name="Equipped with Shield">
+		<!-- Increases shield defense rate. -->
+		<set name="target" val="TARGET_SELF"/>
+		<set name="skillType" val="BUFF"/>
+		<set name="operateType" val="OP_PASSIVE"/>
+		<set name="castRange" val="-1"/>
+		<set name="effectRange" val="-1"/>
+		<for>
+			<mul order="0x30" val="1.0525" stat="rShld"/>
+		</for>
+	</skill>
+<skill id="3548" levels="1" name="Equipped with Shield">
+		<!-- Increases shield defense rate. -->
+		<set name="target" val="TARGET_SELF"/>
+		<set name="skillType" val="BUFF"/>
+		<set name="operateType" val="OP_PASSIVE"/>
+		<set name="castRange" val="-1"/>
+		<set name="effectRange" val="-1"/>
+		<for>
+			<mul order="0x30" stat="rShld" val="1.24"/>
+		</for>
+	</skill>
+<skill id="3549" levels="1" name="Equipped with Shield">
+		<!-- Increases shield defense rate. -->
+		<set name="target" val="TARGET_SELF"/>
+		<set name="skillType" val="BUFF"/>
+		<set name="operateType" val="OP_PASSIVE"/>
+		<set name="castRange" val="-1"/>
+		<set name="effectRange" val="-1"/>
+		<for>
+			<mul order="0x30" stat="rShld" val="1.24"/>
+		</for>
+	</skill>
+<skill id="3550" levels="1" name="Equipped with Shield">
+		<!-- Increases shield defense rate. -->
+		<set name="target" val="TARGET_SELF"/>
+		<set name="skillType" val="BUFF"/>
+		<set name="operateType" val="OP_PASSIVE"/>
+		<set name="castRange" val="-1"/>
+		<set name="effectRange" val="-1"/>
+		<for>
+			<mul order="0x30" stat="rShld" val="1.18"/>
+		</for>
+	</skill>
+<skill id="3551" levels="1" name="Equipped with Shield">
+		<!-- Returns damage inflicted by enemy back upon him. Not applied to damage inflicted by a skill or remote attack. -->
+		<set name="target" val="TARGET_SELF"/>
+		<set name="skillType" val="BUFF"/>
+		<set name="operateType" val="OP_PASSIVE"/>
+		<set name="castRange" val="-1"/>
+		<set name="effectRange" val="-1"/>
+		<for>
+			<add order="0x40" stat="reflectDam" val="5"/>
+		</for>
+	</skill>
+<skill id="3553" levels="1" name="Imperial Crusader Heavy Armor Set">
+		<!-- Increases Max HP, P. Def and resistance to sleep/hold attacks. STR+2, DEX-2 -->
+		<set name="target" val="TARGET_SELF"/>
+		<set name="skillType" val="BUFF"/>
+		<set name="operateType" val="OP_PASSIVE"/>
+		<set name="castRange" val="-1"/>
+		<set name="effectRange" val="-1"/>
+		<for>
+			<mul order="0x30" stat="pDef" val="1.08"/>
+			<!-- P Def. +8% -->
+			<add order="0x40" stat="maxHp" val="445"/>
+			<!-- Maximum HP +445 -->
+			<mul order="0x30" stat="sleepVuln" val="0.3"/>
+			<!-- Sleep Probability -70% -->
+			<mul order="0x30" stat="rootVuln" val="0.3"/>
+			<!-- Hold Probability -70% -->
+			<sub order="0x40" stat="DEX" val="2"/>
+			<!-- DEX -2 -->
+			<add order="0x40" stat="STR" val="2"/>
+			<!-- STR +2 -->
+		</for>
+	</skill>
+<skill id="3554" levels="1" name="Equipped with Shield">
+		<!-- Additional resistance to Poison/Bleed. -->
+		<set name="target" val="TARGET_SELF"/>
+		<set name="skillType" val="BUFF"/>
+		<set name="operateType" val="OP_PASSIVE"/>
+		<set name="castRange" val="-1"/>
+		<set name="effectRange" val="-1"/>
+		<for>
+			<mul order="0x30" stat="poisonVuln" val="0.2"/>
+			<mul order="0x30" stat="bleedVuln" val="0.2"/>
+		</for>
+	</skill>
+<skill id="3555" levels="1" name="Draconic Light Armor Set">
+		<!-- Increases Max MP, Atk. Spd, P. Atk, and maximum weight limit. DEX+1, STR+1, CON-2 -->
+		<set name="target" val="TARGET_SELF"/>
+		<set name="skillType" val="BUFF"/>
+		<set name="operateType" val="OP_PASSIVE"/>
+		<set name="castRange" val="-1"/>
+		<set name="effectRange" val="-1"/>
+		<for>
+			<mul order="0x30" stat="pAtkSpd" val="1.04"/>
+			<!-- Attack Speed +4% -->
+			<mul order="0x30" stat="pAtk" val="1.04"/>
+			<!-- P. Atk +4% -->
+			<add order="0x40" stat="maxMp" val="289"/>
+			<!-- Maximum MP +289 -->
+			<add order="0x40" stat="weightPenalty" val="5759"/>
+			<!-- Weight Limit +5759 -->
+			<add order="0x40" stat="DEX" val="1"/>
+			<!-- DEX +1 -->
+			<add order="0x40" stat="STR" val="1"/>
+			<!-- STR +1 -->
+			<sub order="0x40" stat="CON" val="2"/>
+			<!-- CON -2 -->
+		</for>
+	</skill>
+</list>
