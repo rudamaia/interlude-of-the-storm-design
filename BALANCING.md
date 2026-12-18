@@ -248,3 +248,7 @@ Pinned revision cceb1bf5b45a396136beac409d1b0bcf6b238b8f: ten exact Git blobs re
 
 ### 4.7.8 Grade-progressing reference matrix
 Generator generate_fighter_reference_matrix.py committed f32ea6f5c68e98c3a42f0cb234901b63e89e40bf; CoreWerk execution exit 0, command 58b4bfa841a4427d9e73c4a3cc34f63f, 400 unique route-level rows, positive finite HP/MP/PAtk/PDef/MDef. CSV /tmp/fighter-cceb1bf-k09f2yas/fighter-reference-matrix.csv SHA256 b93ef64a76ea20636a5a8738f860d53abac75f821c292468ddceec902ecf9c9d. Reproduce with python3 generate_fighter_reference_matrix.py > fighter-reference-matrix.csv. Illustrative equipment choices only, not legal loadout policy; no talents, active effects or class-specific regen passives. Next integrate selected regeneration passives and validate equipment eligibility, then attack cadence and combat formulas. Unity pending.
+
+
+### 4.7.9 Conditional regeneration reference
+fighter_regeneration.py commit 8c504130f1852050e04dafc50d1286de0b769314 implements decisions 118-122: Human Relax out of combat, selected Warrior Fast HP Recovery, Knight Focus Mind, TH Esprit while running, highest eligible rank, base replaces natural rates with max/10. CoreWerk command 85f8758b30b0416f898db232e27daa49 exit 0, 13 assertions passed (inline tests, not yet committed as regression suite). Input rank CSV Git blob verified. Separate reference function, not runtime integration; assumes on-time class progression, selected talents supplied by caller. Next persist tests and audit attack speed/cadence source before damage formulas. Unity pending.
