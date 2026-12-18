@@ -271,3 +271,7 @@ Preserve original Accuracy (256) toggle +3 accCombat, auxiliary key 1, activatio
 
 ### Decision 172 — Shield Mastery talent (owner approved)
 Level 15 Knight talent adds 100% of natural Shield Mastery (153) contribution to shield block rate, replacing rank multipliers 1.5/1.7/1.85/2 with 2/2.4/2.7/3 when selected. Preserve shield predicate, DEX, matching set modifiers, bow multiplier, directional eligibility and probability bounds. Does not double shield defense or guarantee damage immunity. Apply same individual specialization rule to repeated eligible Shield Mastery selection, with independent additive deviations from natural multiplier; repeated selection interaction remains to be reviewed at its milestone. Structured/runtime sync pending.
+
+
+### Decision 173 — Focus Mind (owner approved)
+Knight level 15 talent adds 100% of natural Focus Mind (191) flat MP regeneration contribution, with rank 1 talent bonus immediately at selection even before natural acquisition at MOBA 18. Natural acquisition remains unchanged; thereafter talent tracks highest eligible natural rank. Original per-3-second rank values 1.1/1.5/1.9/2.3/2.7/3.1; effective L2 acquisition 36/43/49/55/64/72, identical Paladin and Dark Avenger branches. Continuous combat/out-of-combat regen; base recovery override unchanged. Structured/runtime sync pending.
