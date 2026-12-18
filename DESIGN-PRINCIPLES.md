@@ -354,3 +354,7 @@ Level35 Skill Mastery talent adds 100% of natural skillMastery contribution (sou
 
 ### Decision 197 — Wisdom specialization (owner approved)
 Level35 Wisdom (328) talent adds 100% of natural resistance contribution, changing source rootVuln, sleepVuln and derangementVuln multipliers from .8 to .6 total. Preserve original categories and application formula; no direct duration reduction. All six Human Fighter third classes eligible. Structured/runtime sync pending.
+
+
+### Decision 198 — Health specialization (owner approved)
+Level35 Health (329) talent adds 100% of natural resistance contribution, changing source bleedVuln and poisonVuln multipliers from .8 to .6 total. Preserve original categories and application formula; no maximum HP bonus or direct duration reduction. Duelist, Dreadnought, Phoenix Knight and Hell Knight eligible. Structured/runtime sync pending.
