@@ -379,3 +379,7 @@ Supersedes Decisions 133–134. For Warlord and Dreadnought, tap the Focus Attac
 
 ### Decision 136 — Thrill Fight toggle (owner approved)
 Supersedes the timed-buff portion of Decision 135. Hold Focus Attack for 300 ms to toggle selected Thrill Fight independently; tap remains Focus Attack toggle. Thrill Fight grants +5%/+10% Attack Speed by rank and -20% Movement Speed while enabled, indefinitely, without continuous MP consumption. A 3-second lockout after each successful state change prevents rapid switching in either direction. No Battle Roar dependency. Both toggles may coexist. Runtime implementation and gameplay validation remain separate.
+
+
+### Decision 137 — Lionheart activation and source duration
+Owner approved Warlord/Dreadnought Lionheart triggered by Provoke with independent effect duration. Interlude skill 287 public data confirms 60-second original duration, 900-second base reuse, 1.5-second cast (https://lineage2wiki.org/interlude/skill/287/lionheart/ and https://l2get.com/en/knowledge-base/interlude/skills/lionheart). MOBA duration and internal lockout remain unapproved; proposed 10s/30s respectively. Public sources disagree with cataloged Cancel modifier; reconcile against project C6 datapack before changing it. No runtime implementation claimed.
