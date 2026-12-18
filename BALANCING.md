@@ -387,3 +387,7 @@ Owner approved Warlord/Dreadnought Lionheart triggered by Provoke with independe
 
 ### Decision 138 — Lionheart original timing
 Following the owner's existing original-values-first policy and instruction to continue, Warlord/Dreadnought Lionheart triggered by Provoke retains original 60-second duration and 900-second base internal reuse. No refresh during lockout. The proposed 10s/30s adaptation is discarded. Original rank modifiers remain; Cancel discrepancy requires C6 source reconciliation. Rebalance only when a concrete mechanical incompatibility or gameplay evidence warrants it.
+
+
+### Decision 139 — Lionheart standardized timing (owner approved)
+All selected Lionheart talents retain original 60-second effect duration, 900-second base internal reuse, and rank-specific source resistance modifiers. Triggers: Warlord/Dreadnought Provoke; Gladiator War Cry; Duelist entering Riposte Stance; Dark Avenger/Hell Knight Hate or Vengeance. One activation per cast, no stacking or refresh during lockout; inherited talent shares its internal timer across triggers. Cancel modifier remains subject to C6 source reconciliation. No premature numeric rebalance. Runtime implementation separate.
