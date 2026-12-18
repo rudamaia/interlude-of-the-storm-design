@@ -454,5 +454,312 @@
       "name": "Relax",
       "status": "source_mpConsume_2_effect_Relax_2s_val2; upkeep_handler_review"
     }
-  ]
+  ],
+  "specializationProposal": {
+    "status": "proposed_not_owner_approved",
+    "multiRank": "Use adjacent source-rank marginal delta, not entire next rank. For additive operations next-current; multiplicative operations next/current. At maximum use last-minus-penultimate or last/penultimate as separate talent modifier, never create a source rank. Before natural acquisition use first rank only for selected early talent; preserve separate talent contribution after acquisition. Recompute from natural rank, never recursively from talent-modified rank. Preserve predicates; discrete target-count changes require separate review.",
+    "singleRank": "No source rank delta exists. Proposed half of original effect strength as explicit MOBA specialization: Wisdom/Health multiply relevant vulnerability by 0.9 separately; Skill Mastery add 1 to skillMastery stat. Not source values or approved tuning.",
+    "entries": [
+      {
+        "class": "Human Fighter",
+        "level": 5,
+        "id": 168,
+        "name": "Boost Attack Speed",
+        "type": "OP_PASSIVE",
+        "classification": "early_or_cross_class_specialization",
+        "sourceRanks": 3,
+        "policy": "adjacent_source_rank_delta"
+      },
+      {
+        "class": "Human Fighter",
+        "level": 5,
+        "id": 211,
+        "name": "Boost HP",
+        "type": "OP_PASSIVE",
+        "classification": "early_or_cross_class_specialization",
+        "sourceRanks": 10,
+        "policy": "adjacent_source_rank_delta"
+      },
+      {
+        "class": "Human Fighter",
+        "level": 5,
+        "id": 198,
+        "name": "Boost Evasion",
+        "type": "OP_PASSIVE",
+        "classification": "early_or_cross_class_specialization",
+        "sourceRanks": 3,
+        "policy": "adjacent_source_rank_delta"
+      },
+      {
+        "class": "Warrior",
+        "level": 15,
+        "id": 211,
+        "name": "Boost HP",
+        "type": "OP_PASSIVE",
+        "classification": "incremental_natural_passive",
+        "sourceRanks": 10,
+        "policy": "adjacent_source_rank_delta"
+      },
+      {
+        "class": "Warrior",
+        "level": 15,
+        "id": 212,
+        "name": "Fast HP Recovery",
+        "type": "OP_PASSIVE",
+        "classification": "incremental_natural_passive",
+        "sourceRanks": 8,
+        "policy": "adjacent_source_rank_delta"
+      },
+      {
+        "class": "Human Knight",
+        "level": 15,
+        "id": 153,
+        "name": "Shield Mastery",
+        "type": "OP_PASSIVE",
+        "classification": "incremental_natural_passive",
+        "sourceRanks": 4,
+        "policy": "adjacent_source_rank_delta"
+      },
+      {
+        "class": "Human Knight",
+        "level": 15,
+        "id": 191,
+        "name": "Focus Mind",
+        "type": "OP_PASSIVE",
+        "classification": "incremental_natural_passive",
+        "sourceRanks": 6,
+        "policy": "adjacent_source_rank_delta"
+      },
+      {
+        "class": "Rogue",
+        "level": 15,
+        "id": 198,
+        "name": "Boost Evasion",
+        "type": "OP_PASSIVE",
+        "classification": "incremental_natural_passive",
+        "sourceRanks": 3,
+        "policy": "adjacent_source_rank_delta"
+      },
+      {
+        "class": "Rogue",
+        "level": 15,
+        "id": 137,
+        "name": "Critical Chance",
+        "type": "OP_PASSIVE",
+        "classification": "incremental_natural_passive",
+        "sourceRanks": 3,
+        "policy": "adjacent_source_rank_delta"
+      },
+      {
+        "class": "Rogue",
+        "level": 15,
+        "id": 169,
+        "name": "Quick Step",
+        "type": "OP_PASSIVE",
+        "classification": "incremental_natural_passive",
+        "sourceRanks": 2,
+        "policy": "adjacent_source_rank_delta"
+      },
+      {
+        "class": "Warlord",
+        "level": 25,
+        "id": 216,
+        "name": "Polearm Mastery",
+        "type": "OP_PASSIVE",
+        "classification": "incremental_natural_passive",
+        "sourceRanks": 45,
+        "policy": "adjacent_source_rank_delta"
+      },
+      {
+        "class": "Treasure Hunter",
+        "level": 25,
+        "id": 171,
+        "name": "Esprit",
+        "type": "OP_PASSIVE",
+        "classification": "incremental_natural_passive",
+        "sourceRanks": 8,
+        "policy": "adjacent_source_rank_delta"
+      },
+      {
+        "class": "Duelist",
+        "level": 35,
+        "id": 330,
+        "name": "Skill Mastery",
+        "type": "OP_PASSIVE",
+        "classification": "incremental_natural_passive",
+        "sourceRanks": 1,
+        "policy": "single_rank_proposed_half_effect"
+      },
+      {
+        "class": "Duelist",
+        "level": 35,
+        "id": 328,
+        "name": "Wisdom",
+        "type": "OP_PASSIVE",
+        "classification": "incremental_natural_passive",
+        "sourceRanks": 1,
+        "policy": "single_rank_proposed_half_effect"
+      },
+      {
+        "class": "Duelist",
+        "level": 35,
+        "id": 329,
+        "name": "Health",
+        "type": "OP_PASSIVE",
+        "classification": "incremental_natural_passive",
+        "sourceRanks": 1,
+        "policy": "single_rank_proposed_half_effect"
+      },
+      {
+        "class": "Dreadnought",
+        "level": 35,
+        "id": 330,
+        "name": "Skill Mastery",
+        "type": "OP_PASSIVE",
+        "classification": "incremental_natural_passive",
+        "sourceRanks": 1,
+        "policy": "single_rank_proposed_half_effect"
+      },
+      {
+        "class": "Dreadnought",
+        "level": 35,
+        "id": 328,
+        "name": "Wisdom",
+        "type": "OP_PASSIVE",
+        "classification": "incremental_natural_passive",
+        "sourceRanks": 1,
+        "policy": "single_rank_proposed_half_effect"
+      },
+      {
+        "class": "Dreadnought",
+        "level": 35,
+        "id": 329,
+        "name": "Health",
+        "type": "OP_PASSIVE",
+        "classification": "incremental_natural_passive",
+        "sourceRanks": 1,
+        "policy": "single_rank_proposed_half_effect"
+      },
+      {
+        "class": "Phoenix Knight",
+        "level": 35,
+        "id": 328,
+        "name": "Wisdom",
+        "type": "OP_PASSIVE",
+        "classification": "incremental_natural_passive",
+        "sourceRanks": 1,
+        "policy": "single_rank_proposed_half_effect"
+      },
+      {
+        "class": "Phoenix Knight",
+        "level": 35,
+        "id": 329,
+        "name": "Health",
+        "type": "OP_PASSIVE",
+        "classification": "incremental_natural_passive",
+        "sourceRanks": 1,
+        "policy": "single_rank_proposed_half_effect"
+      },
+      {
+        "class": "Phoenix Knight",
+        "level": 35,
+        "id": 153,
+        "name": "Shield Mastery",
+        "type": "OP_PASSIVE",
+        "classification": "incremental_natural_passive",
+        "sourceRanks": 4,
+        "policy": "adjacent_source_rank_delta"
+      },
+      {
+        "class": "Hell Knight",
+        "level": 35,
+        "id": 328,
+        "name": "Wisdom",
+        "type": "OP_PASSIVE",
+        "classification": "incremental_natural_passive",
+        "sourceRanks": 1,
+        "policy": "single_rank_proposed_half_effect"
+      },
+      {
+        "class": "Hell Knight",
+        "level": 35,
+        "id": 329,
+        "name": "Health",
+        "type": "OP_PASSIVE",
+        "classification": "incremental_natural_passive",
+        "sourceRanks": 1,
+        "policy": "single_rank_proposed_half_effect"
+      },
+      {
+        "class": "Hell Knight",
+        "level": 35,
+        "id": 147,
+        "name": "Magic Resistance",
+        "type": "OP_PASSIVE",
+        "classification": "incremental_natural_passive",
+        "sourceRanks": 51,
+        "policy": "adjacent_source_rank_delta"
+      },
+      {
+        "class": "Sagittarius",
+        "level": 35,
+        "id": 330,
+        "name": "Skill Mastery",
+        "type": "OP_PASSIVE",
+        "classification": "incremental_natural_passive",
+        "sourceRanks": 1,
+        "policy": "single_rank_proposed_half_effect"
+      },
+      {
+        "class": "Sagittarius",
+        "level": 35,
+        "id": 328,
+        "name": "Wisdom",
+        "type": "OP_PASSIVE",
+        "classification": "incremental_natural_passive",
+        "sourceRanks": 1,
+        "policy": "single_rank_proposed_half_effect"
+      },
+      {
+        "class": "Sagittarius",
+        "level": 35,
+        "id": 171,
+        "name": "Esprit",
+        "type": "OP_PASSIVE",
+        "classification": "incremental_natural_passive",
+        "sourceRanks": 8,
+        "policy": "adjacent_source_rank_delta"
+      },
+      {
+        "class": "Adventurer",
+        "level": 35,
+        "id": 330,
+        "name": "Skill Mastery",
+        "type": "OP_PASSIVE",
+        "classification": "incremental_natural_passive",
+        "sourceRanks": 1,
+        "policy": "single_rank_proposed_half_effect"
+      },
+      {
+        "class": "Adventurer",
+        "level": 35,
+        "id": 328,
+        "name": "Wisdom",
+        "type": "OP_PASSIVE",
+        "classification": "incremental_natural_passive",
+        "sourceRanks": 1,
+        "policy": "single_rank_proposed_half_effect"
+      },
+      {
+        "class": "Adventurer",
+        "level": 35,
+        "id": 225,
+        "name": "Acrobatic Move",
+        "type": "OP_PASSIVE",
+        "classification": "incremental_natural_passive",
+        "sourceRanks": 3,
+        "policy": "adjacent_source_rank_delta"
+      }
+    ]
+  }
 }
