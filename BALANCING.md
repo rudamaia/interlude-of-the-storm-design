@@ -411,3 +411,7 @@ Hawkeye/Sagittarius selected Snipe (C6 skill 313) activates via hold D; tap D re
 
 ### Decision 144 — Focus Chance positional modifiers (owner approved)
 Treasure Hunter/Adventurer selected Focus Chance (C6 skill 356) remains permanent passive, dagger required, no MP cost. Preserve source positional multipliers front 0.7, side 1.3, rear 1.6, mutually exclusive. Apply to Blow success only, not basic critical chance; this is the approved MOBA adaptation of source rCrit operations. Backstab positional eligibility unchanged. Exact positional angles and runtime validation remain pending. Source: fighter-passive-talent-source.json.
+
+
+### Decision 145 — Final Frenzy and Final Fortress original threshold (owner approved)
+Supersedes progressive HP scaling. Both passive effects apply their full rank-specific additive bonus when HP falls below 30%, and cease above the threshold; exact equality follows C6 predicate implementation. Final Frenzy skill 290 (Gladiator/Warlord and descendants) pAtk ranks: 32.9,39.4,46.6,54.6,63.3,72.7,79.3,86.1,93.1,100.2,107.5,114.8,122.1,129.3. Final Fortress skill 291 (Paladin/Dark Avenger and descendants) pDef ranks: 116.9,129,141.6,150.4,159.3,168.4,177.7,187,196.5,206.2,215.8. Source fighter-passive-talent-source.json, add order 0x40, player hp=30. Rank mapping and runtime tests separate.
