@@ -209,3 +209,7 @@ Gladiator/Duelist selected Sonic Move triggers on successful Focus/Rage charge g
 
 ### Decision 141 — Vicious Stance source values (owner approved)
 Selected Vicious Stance is a permanent passive for Gladiator, Treasure Hunter, Hawkeye and descendants, without MP upkeep. Preserve C6 skill 312 additive cAtkAdd operation (order 0x40), unenchanted ranks 1–20: 35, 48, 64, 84, 109, 139, 166, 196, 229, 266, 306, 349, 379, 410, 443, 475, 509, 542, 576, 609. Source: fighter-passive-talent-source.json. Apply to basic physical critical attacks only per approved adaptation, not critical chance or Blow skills; do not interpret as percent or flat final damage. MOBA milestone-to-source-rank mapping remains separate.
+
+
+### Decision 142 — Resolve source discrepancies
+Project C6 extract fighter-passive-talent-source.json confirms skill 451 Sonic Move reuseDelay=60000 ms and effect time=15 s; use 60-second shared internal base reuse under Decision 140. Skill 287 Lionheart confirms cancelVuln multiplier 0.9, i.e. 10% relative vulnerability reduction, and 60s duration/900s reuse. These resolve the pending source discrepancies under the already approved original-values-first policy.
