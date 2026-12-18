@@ -213,3 +213,7 @@ Selected Vicious Stance is a permanent passive for Gladiator, Treasure Hunter, H
 
 ### Decision 142 — Resolve source discrepancies
 Project C6 extract fighter-passive-talent-source.json confirms skill 451 Sonic Move reuseDelay=60000 ms and effect time=15 s; use 60-second shared internal base reuse under Decision 140. Skill 287 Lionheart confirms cancelVuln multiplier 0.9, i.e. 10% relative vulnerability reduction, and 60s duration/900s reuse. These resolve the pending source discrepancies under the already approved original-values-first policy.
+
+
+### Decision 143 — Snipe original values and mandatory immobility (owner approved)
+Hawkeye/Sagittarius selected Snipe (C6 skill 313) activates via hold D; tap D remains Rapid Shot. Independent cooldowns. Preserve 120s duration, 180s base reuse, 2s source cast time, bow requirement, additive P.Atk ranks 124/134/145/155/166/177/188/199, Accuracy 1/3/4/4/5/5/6/6, base critical rate +20%, range +300. Mandatory immobility for full effect; no voluntary cancellation. Attacks and skills remain permitted; dynamic range indicator. Owner rationale: positional commitment is essential counterplay to the exceptional range and offensive bonuses. Source fighter-passive-talent-source.json; rank mapping and runtime validation separate.
