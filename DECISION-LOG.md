@@ -431,3 +431,7 @@ Level 25 Gladiator, Treasure Hunter and Hawkeye talent unlocks original Vicious 
 
 ### Decision 180 — Lionheart (owner approved)
 Preserve original skill 287 vulnerability multipliers .6/.4/.2 for stun/root/sleep/paralyze and .9 cancel at every rank; duration 60s, shared internal reuse 900s, no additional MP or slot. Gladiator/Warlord rank 2 at level 25 selection, rank 3 at MOBA 28 (effective 62); original ranks effective 36/49/62. Preserve approved triggers Gladiator War Cry, Duelist Riposte Stance entry, Warlord/Dreadnought Provoke, Dark Avenger/Hell Knight Hate or Vengeance; once per cast, no stacking/refresh during lockout. Dark Avenger adapted rank mapping remains separate. Structured/runtime sync pending.
+
+
+### Decision 181 — Thrill Fight (owner revision)
+Selected Warlord/Dreadnought Thrill Fight (130) is an independent manual auxiliary toggle, no longer on Focus Attack hold. Use auxiliary key 1 when free, preserving stable generic Accuracy key 1 and Vicious Stance key 2 bindings; never displace them. Activation costs original 21/25 MP by rank, deactivation free, no recurring MP. Preserve indefinite duration, 3s state-change lockout, +5%/+10% pAtkSpd and -20% runSpd. Rank 1 at talent selection MOBA 25, rank 2 at MOBA 26 (effective L2 55). Focus Attack remains tap toggle; both can coexist. Supersedes hold input in decisions 135/136 and class-defining input exception in 152 for Thrill Fight. Structured/runtime sync pending.
