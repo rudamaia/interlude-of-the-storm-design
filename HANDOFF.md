@@ -201,3 +201,6 @@ Pinned C6 source f3d3b329657c0f031dab107e6d4ceb5ddad0bea6: datatables/xml/Player
 
 
 Regeneration passive rank evidence: [fighter-regeneration-passives.csv](fighter-regeneration-passives.csv), source pinned C6 dist/db_installer/sql/install/skill_trees.sql. Proposed mapping: first integer MOBA level whose effective C2 level reaches original acquisition, gated by actual selected talent (Fast HP Recovery/Focus Mind 15, Esprit 25); Relax starts at 1 per approved kit. Highest eligible rank replaces earlier rank, not cumulative; ranks may be skipped at talent selection. Mapping is proposed, not yet explicitly owner-approved. Source coefficients verified; no Unity tests or independent retail corroboration.
+
+
+122. Owner approved regeneration passive rank progression in fighter-regeneration-passives.csv, including Focus Mind rank 1 at MOBA 15 instead of C2 level 18. Subsequent ranks follow C2 thresholds; highest eligible rank replaces previous ranks, gated by actual talent selection. Relax begins at 1, Fast HP Recovery at 15, Esprit rank 5 at 25. Stage 3/13 regeneration conceptual baseline complete. Independent retail corroboration, gameplay tuning and Unity implementation/tests remain pending.
