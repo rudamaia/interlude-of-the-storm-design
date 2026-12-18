@@ -210,3 +210,6 @@ Regeneration passive rank evidence: [fighter-regeneration-passives.csv](fighter-
 
 
 Derived-stat source validation (stage 4.2): all 27 Fighter templates (Human IDs 0–9, 88–93; Dark Elf IDs 31–37, 106–109) share raw base P.Atk 4, M.Atk 6, P.Def 80, M.Def 41. Source: Hl4p3x/L2JServer_C6_Interlude f3d3b329657c0f031dab107e6d4ceb5ddad0bea6 dist/game/data/stats/playerTemplates.xml. These are raw template inputs, not equipped combat stats. Preserve source baseline under existing authenticity directive; equipment offsets, weapon replacement/addition and mastery ordering pending. No independent retail corroboration or Unity tests.
+
+
+Stage 4.3 source evidence: C6 item XML 0000-0099 uses set order 0x08 for pAtk/mAtk (weapon replaces template attack), enchant 0x0C. Weapon Mastery 141 uses mul 1.085 at 0x30 and add 2/3/4 at 0x40; STR*level at 0x30. Dual Weapon Mastery 144 uses weapon-conditioned add at 0x40, 37 ranks 23.7–129.3. Source pinned f3d3b329657c0f031dab107e6d4ceb5ddad0bea6. No new owner decision required for source replacement rule. Full gear and mastery rank audit remains pending; no Unity tests.
