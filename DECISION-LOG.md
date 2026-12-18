@@ -439,3 +439,7 @@ Selected Warlord/Dreadnought Thrill Fight (130) is an independent manual auxilia
 
 ### Decision 182 — Warlord auxiliary controls (owner approved)
 Warlord/Dreadnought Focus Attack natural toggle uses auxiliary key 1; selected Thrill Fight uses auxiliary key 2. Both independent, no hold input. Preserve all approved effects and costs; supersedes decision 181 key assignment and prior main-bar Focus Attack binding. Class-specific allocation explicitly approved; do not grant Accuracy or Vicious Stance through this allocation. Freed main-bar slot remains unassigned pending explicit design. Structured/runtime sync pending.
+
+
+### Decision 183 — Warlord level 25 review complete
+Owner reaffirmed decision 151 Polearm Mastery unchanged. Lionheart follows decision 180 with Provoke trigger; Thrill Fight follows 181/182. No new tuning. Structured/runtime sync pending.
