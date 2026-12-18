@@ -247,3 +247,7 @@ Remove breath capacity bonuses entirely, without replacement or compensation. Ap
 
 ### Decision 129 — approved weight and breath adaptation
 Remove all weightPenalty and breath effects without compensation, except Composite (3512), whose sole ordinary bonus is replaced with +5% Max HP (multiplier 1.05). Preserve Composite matching shield skill 3546 (M.Def multiplier 1.0526). Preserve all other original effects. Affected weight skills: 3512,3521,3531,3539,3555; breath skills 3525,3527. Bronze decision 128 remains +5% P.Def. Raw source XML remains unchanged. Composite multiplier operation priority to be verified during numerical integration; Unity implementation/tests pending.
+
+
+### 4.6.9 inherited equipment mastery rank baseline
+fighter-inherited-mastery-ranks.csv contains 1918 highest eligible rank rows across 10 routes x 40 MOBA levels, using on-time class promotions at 10/20/30 and C2 source thresholds. Includes IDs 141,142,144,147,153,208,209,216,217,227,231,232,233,257. Retains inherited IDs without further rank progression where descendants lack acquisition. This is an acquisition baseline only, not a runtime grant list: actual class, approved kit/talent restrictions, equipment predicates, delayed promotion and cross-ID stacking must still be checked. Next extract numerical operations per rank and validate against source calculator. Unity tests pending.
