@@ -201,3 +201,7 @@ Supersedes the timed-buff portion of Decision 135. Hold Focus Attack for 300 ms 
 
 ### Decision 139 — Lionheart standardized timing (owner approved)
 All selected Lionheart talents retain original 60-second effect duration, 900-second base internal reuse, and rank-specific source resistance modifiers. Triggers: Warlord/Dreadnought Provoke; Gladiator War Cry; Duelist entering Riposte Stance; Dark Avenger/Hell Knight Hate or Vengeance. One activation per cast, no stacking or refresh during lockout; inherited talent shares its internal timer across triggers. Cancel modifier remains subject to C6 source reconciliation. No premature numeric rebalance. Runtime implementation separate.
+
+
+### Decision 140 — Sonic Move shared internal reuse (owner approved)
+Gladiator/Duelist selected Sonic Move triggers on successful Focus/Rage charge generation, with shared internal reuse, no stacking or refresh during lockout. Preserve source values: skill 451, 15 seconds, additive run speed +40/+66 by rank. Public Interlude sources disagree on base reuse (60 vs 120 seconds); use pinned project C6 datapack to resolve, not an arbitrary override. Evidence: https://l2get.com/en/knowledge-base/interlude/skills/sonic-move and https://l2sanctum.net/wiki/interlude/skills/sonic-move . No additional MP or charge consumption introduced by the triggered talent. Exact reuse remains unverified against pinned source.
