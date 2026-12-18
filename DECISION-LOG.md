@@ -252,3 +252,7 @@ Pinned C6 source f3d3b329657c0f031dab107e6d4ceb5ddad0bea6: datatables/xml/Player
 
 
 128. Owner approved Bronze Set (NG Heavy, chest ID 26) granting +5% P.Def as an original Interlude of the Storm adaptation, not a retail Interlude set bonus. Apply a separate 1.05 P.Def multiplier while the Bronze Set is equipped, independent of shield selection. Preserve complete armor slot aggregate under decision 127. Exact operation priority relative to other modifiers and Unity implementation/tests remain pending.
+
+
+### Owner clarification — complete armor set invariant
+Reinforces decisions 124 and 127: every armor set is granted complete and indivisible, with all five original armor slot contributions (full-body armor counted once) and every ordinary set bonus automatically active. Individual chest, legs, head, gloves and boots requirements are source provenance only, never runtime activation conditions. The only equipment-dependent variation within an armor set is the shield, according to class eligibility and actual equipped shield; preserve original matching-shield conditional bonuses. This does not waive intrinsic weapon-specific effect predicates (e.g. Majestic archery) or grant enchant bonuses automatically. Composite adaptation remains pending.
