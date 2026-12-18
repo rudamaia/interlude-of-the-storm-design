@@ -175,3 +175,6 @@ Owner approved C2 mapping MOBA 1/10/20/30/40 to Interlude 1/20/40/68/80, piecewi
 
 
 121. Owner approved preserving Esprit's original running condition as a skill-specific exception to movement-independent natural regeneration. Applies in and out of combat; stopping removes only Esprit's additive bonus. C6 skill 171 ranks HP/tick 2.5,3,3.5,4,4.5,5,5.5,6; MP/tick .8,.9,1,1.1,1.2,1.3,1.4,1.5. Divide by three for continuous rates. Other verified C6 additive modifiers: Relax 226 +5 HP/tick (adapted out-of-combat passive, no sitting); Fast HP Recovery 212 HP/tick 1.1,1.6,1.7,2.1,2.6,2.7,3.4,4; Focus Mind 191 MP/tick 1.1,1.5,1.9,2.3,2.7,3.1. Source pinned f3d3b329657c0f031dab107e6d4ceb5ddad0bea6, dist/game/data/stats/skills/0100-0199.xml and 0200-0299.xml. Rank acquisition and MOBA talent rank mapping remain pending; no Unity tests performed.
+
+
+122. Owner approved regeneration passive rank progression in fighter-regeneration-passives.csv, including Focus Mind rank 1 at MOBA 15 instead of C2 level 18. Subsequent ranks follow C2 thresholds; highest eligible rank replaces previous ranks, gated by actual talent selection. Relax begins at 1, Fast HP Recovery at 15, Esprit rank 5 at 25. Stage 3/13 regeneration conceptual baseline complete. Independent retail corroboration, gameplay tuning and Unity implementation/tests remain pending.
