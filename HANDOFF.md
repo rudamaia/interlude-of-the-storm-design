@@ -453,3 +453,7 @@ Paladin and Phoenix Knight use auxiliary key 1 for Holy Armor (197) when its tal
 
 ### Decision 157 — Holy Armor recurring MP (owner approved)
 Holy Armor remains a manual toggle on auxiliary key 1, with Dark resistance 7%/10%, recurring MP consumption and automatic deactivation on insufficient MP. Preserve original C6 cost and cadence once verified; no speculative upkeep coefficient or interval approved. C6 L2J XML lists mpConsume 7/9 and periodic ManaDamOverTime time=5 val=0; this is insufficient to establish retail upkeep. Exact activation charge behavior also remains to be verified. Numeric source investigation and structured/runtime synchronization pending; do not treat zero upkeep as approved.
+
+
+### Decision 158 — Talent specialization revision (owner approved)
+Supersede decision 150's universal +100% contribution rule: meaningful specialization is the goal, not a universal multiplier. Evaluate each talent individually against original C6 values, combat formulas and actual build impact. Passive talents must belong to the character's natural class progression tree; no cross-tree passive grants. Review all Human Fighter talents individually in progression order, then Dark Fighter; preserve approved individual values unless they conflict with these principles or magnitude review identifies a problem. Earlier acquisition within an eligible lineage requires explicit review; no invented rank policy. Do not advance Mystics. Structured records, generated tables and Unity synchronization pending.
