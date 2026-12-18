@@ -255,3 +255,7 @@ fighter-inherited-mastery-ranks.csv contains 1918 highest eligible rank rows acr
 
 ### 4.6.10 mastery effect extraction
 Preserved 14 source skill definitions in fighter-mastery-effects-source.xml and expanded rank tables into 733 explicit operations in fighter-mastery-effects.json (skill_id, rank, operation, stat, order, value, condition_xml). Shield Mastery 153 multiplies rShld by 1.5/1.7/1.85/2 with Shield condition. Raw extraction is not final runtime behavior; verify source calculator stacking, kit restrictions and polearm target count adaptation. Next extract weapon and shield item numerical baselines. Unity tests pending.
+
+
+### 4.6.11 weapon and shield baseline
+All 50 selected equipment IDs (40 weapons, 10 shields) found in pinned C6 item XML. Raw definitions in fighter-weapon-shield-source.xml and tabulated metadata in fighter-weapon-shield-baseline.tsv. No enchant or SA applied. Shyeed's Bow has 227 attack speed vs 293 Draconic; A grade weapon families have mixed original tiers. Damascus*Damascus has no explicit accuracy operation (blank, not missing item). All selected shields have base rShld 20 and evasion -8. Preserve raw shot counts as provenance, not a new gameplay decision. Next validate calculator operation stacking and consolidate runtime effects; Unity tests pending.
