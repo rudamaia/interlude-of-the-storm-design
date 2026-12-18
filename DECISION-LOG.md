@@ -218,3 +218,6 @@ Dark Fighter numeric baseline for decision 116 is now calculated and validated a
 
 
 118. Owner approved movement-independent natural HP/MP regeneration. Remove sitting, standing and running regeneration multipliers; combat movement does not alter natural regeneration. Preserve CON/MEN influence and level scaling. Relax remains a passive regeneration modifier without sitting. Source C6 Formulas.java calcHpRegen/calcMpRegen and getRegeneratePeriod: original movement factors 1.5 sitting, 1.1 stationary, 1 walking, .7 running; original tick 3 seconds. MOBA tick cadence, base rates, level modifier and base-zone acceleration remain to be validated/decided. Source: https://github.com/Hl4p3x/L2JServer_C6_Interlude/blob/f3d3b329657c0f031dab107e6d4ceb5ddad0bea6/java/org/l2jserver/gameserver/model/skills/Formulas.java
+
+
+119. Owner approved continuous HP/MP regeneration: convert the original three-second tick amount into a per-second rate by dividing by three; integrate rate over simulation elapsed time, clamp to resource maxima, and retain fractional precision. No movement modifiers (decision 118). Base rates, level modifier and base-zone acceleration still require validation.
