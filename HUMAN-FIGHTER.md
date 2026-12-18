@@ -217,3 +217,7 @@ Project C6 extract fighter-passive-talent-source.json confirms skill 451 Sonic M
 
 ### Decision 143 — Snipe original values and mandatory immobility (owner approved)
 Hawkeye/Sagittarius selected Snipe (C6 skill 313) activates via hold D; tap D remains Rapid Shot. Independent cooldowns. Preserve 120s duration, 180s base reuse, 2s source cast time, bow requirement, additive P.Atk ranks 124/134/145/155/166/177/188/199, Accuracy 1/3/4/4/5/5/6/6, base critical rate +20%, range +300. Mandatory immobility for full effect; no voluntary cancellation. Attacks and skills remain permitted; dynamic range indicator. Owner rationale: positional commitment is essential counterplay to the exceptional range and offensive bonuses. Source fighter-passive-talent-source.json; rank mapping and runtime validation separate.
+
+
+### Decision 144 — Focus Chance positional modifiers (owner approved)
+Treasure Hunter/Adventurer selected Focus Chance (C6 skill 356) remains permanent passive, dagger required, no MP cost. Preserve source positional multipliers front 0.7, side 1.3, rear 1.6, mutually exclusive. Apply to Blow success only, not basic critical chance; this is the approved MOBA adaptation of source rCrit operations. Backstab positional eligibility unchanged. Exact positional angles and runtime validation remain pending. Source: fighter-passive-talent-source.json.
