@@ -643,3 +643,7 @@ Supersede decision 228's group amplification direction and resolve the open deci
 
 ### Decision 232 — Wisdom and Health talent eligibility (owner approved, option B)
 Remove Wisdom (328) and Health from selectable talents globally, superseding prior specialization approvals, including decisions 197 and 198. Preserve their natural passive acquisition, original effects and eligible ranks. Replace vacated talent choices with class-specific alternatives after review; retain Bladedancer Inner Rhythm unchanged. No replacement effects or values approved yet. Audit all affected classes, including previously approved Human Fighter trees. Class pages, structured data, progression, handoff, balance backlog and runtime synchronization pending.
+
+
+### Decision 233 — Bladedancer level-35 replacement direction (owner approved, option C)
+Keep Inner Rhythm; seek two replacement talents among original Dark Elf passives rather than introducing Battle Tempo or Blade Momentum. Verify class eligibility and avoid redundant choices. No replacement selected yet. Structured synchronization pending.
