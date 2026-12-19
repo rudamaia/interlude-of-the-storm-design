@@ -703,3 +703,7 @@ Shillien Knight and Shillien Templar: tap R Arrest (402), hold R Lightning Strik
 
 ### Decision 247 — Guard Stance (owner approved, option B)
 Retain Defense Aura on auxiliary 4 and Guard Stance (288) as an independent toggle with continuous MP consumption, personal P.Def and shield block chance. Separate auxiliary binding to be resolved; preserve original acquisition (C6 43). Stacking and tuning pending. Structured synchronization pending.
+
+
+### Decision 249 — Restore original Guard Stance (owner directed)
+Restore Guard Stance (288) as a personal manual auxiliary toggle in Human Knight and Shillien Knight lineages, replacing the invented collective damage-redirection mechanic. Preserve Human Knight MOBA10 adaptation and inherit through Paladin/Dark Avenger and descendants; Shillien Knight natural acquisition C6 43. Use auxiliary 4 for Human Knight lineage (3 already reserved for Deflect Arrow), auxiliary 3 for Shillien Knight lineage (4 Defense Aura, 2 Attack Aura). No displacement or compaction. Tap on/off, continuous MP upkeep, auto-off on insufficient MP; source C6 P.Def +121.8/161.1/212.1/256.5, shield block chance x1.5, upkeep every 5s; exact MP handler and adapted rank progression pending. Human Knight E becomes vacant until branch-specific acquisition. Remove collective radius, ally outlines, redirection and overlap mechanics. Defense Aura remains independent. Shield Fortress decision 248 remains pending. Structured/runtime synchronization and generator checks pending.
