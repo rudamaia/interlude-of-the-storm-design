@@ -695,3 +695,7 @@ W tap Hex (122), hold Poison (129), independent effects, costs and ranks with sh
 
 ### Decision 245 — Judgment and Sting fusion (owner approved, option D)
 Upon Judgment (401) acquisition, replace Sting (223) in tap E with Judgment, a single melee physical attack incorporating Sting bleed and Judgment's critical damage reduction debuff. One direct damage event, MP cost and cooldown; do not automatically sum original direct damage. Hold E reserved for future Shield Bash. C6 Judgment XML verified cast range 40, sword/blunt, cAtk multiplier 0.75–0.65. Final tuning and blunt bleed eligibility deferred. Structured synchronization pending.
+
+
+### Decision 246 — Arrest and Lightning Strike (owner approved, option C)
+Shillien Knight and Shillien Templar: tap R Arrest (402), hold R Lightning Strike (279), independently acquired at original mapped progression (C6 55 and 58), independent effects and costs with shared slot cooldown. Arrest remains the primary root; Lightning Strike is the alternate paralysis. Preserve acquisition gating. R availability before third class is an explicit exception to the usual ultimate slot timing. Detailed tuning pending. Structured synchronization pending.
