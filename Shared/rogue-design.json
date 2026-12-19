@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 1,
+  "schemaVersion": 2,
   "scope": "Shared Rogue source intersection; design status is not runtime eligibility",
   "source": "Shared/rogue-source-matrix.json",
   "globalRules": {
@@ -539,7 +539,140 @@
     "Shared active slot layout",
     "Rogue and Assassin talent replacements",
     "Elf design approval",
-    "Resolve source inheritance",
     "Verify source XML and runtime formulas"
-  ]
+  ],
+  "inheritedSource": "Shared/resolved-source-trees.json",
+  "reviewedOverrides": {
+    "human": {
+      "classId": 7,
+      "retain": {
+        "E": "Dash"
+      },
+      "requiredAdditions": [
+        96,
+        101,
+        256,
+        312
+      ]
+    },
+    "darkElf": {
+      "classId": 35,
+      "requiredAdditions": [
+        101,
+        256,
+        312
+      ],
+      "excluded": [
+        129
+      ],
+      "requiredPair": {
+        "slot": "D",
+        "tap": 105,
+        "hold": 70
+      },
+      "slotConflict": "Rapid Shot placement and inherited Attack Aura auxiliary 2 conflict with Vicious Stance; resolve before publishing playable layout"
+    },
+    "elf": {
+      "classId": 22,
+      "status": "source eligibility only; design not approved"
+    }
+  },
+  "talentConflicts": [
+    {
+      "classes": [
+        8,
+        9
+      ],
+      "tier": 25,
+      "skillId": 312,
+      "reason": "Previously talent-gated toggle now directed as natural acquisition",
+      "replacement": null
+    },
+    {
+      "classes": [
+        35,
+        36
+      ],
+      "tiers": [
+        15,
+        25
+      ],
+      "skillId": 193,
+      "reason": "Proposed tier 15 Critical Power conflicts with approved tier 25 specialization; tier 15 not approved",
+      "replacement": null
+    }
+  ],
+  "proposedSharedBindings": {
+    "status": "not approved",
+    "Q": {
+      "tap": 16,
+      "hold": 96
+    },
+    "W": {
+      "tap": 56,
+      "hold": 101
+    },
+    "aux1": 256,
+    "aux2": 312
+  },
+  "toggleEffects": {
+    "256": {
+      "accuracy": 3,
+      "initialMp": 1,
+      "recurringMp": 0.2,
+      "intervalSeconds": 5,
+      "autoOff": true
+    },
+    "312": {
+      "criticalDamageFlat": [
+        35,
+        48,
+        64,
+        84,
+        109,
+        139,
+        166,
+        196,
+        229,
+        266,
+        306,
+        349,
+        379,
+        410,
+        443,
+        475,
+        509,
+        542,
+        576,
+        609
+      ],
+      "initialMp": [
+        4,
+        5,
+        5,
+        6,
+        7,
+        7,
+        8,
+        9,
+        9,
+        10,
+        10,
+        11,
+        11,
+        12,
+        12,
+        13,
+        13,
+        13,
+        14,
+        14
+      ],
+      "recurringMpPerLevel": 0.4,
+      "intervalSeconds": 5,
+      "autoOff": true,
+      "scope": "physical basic critical hits",
+      "sourceHandlerVerificationPending": true
+    }
+  }
 }
