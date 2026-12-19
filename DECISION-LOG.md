@@ -534,3 +534,7 @@ Shadow Sense grants +3 Accuracy while in Stealth and for 3 seconds after exiting
 
 ### Decision 206 — Palus Knight Magic Resistance specialization (owner approved)
 Level15 Magic Resistance (147) talent adds 100% of the natural flat M.Def contribution, preserving original eligible ancestry and rank progression. Reference rank8 at MOBA15 +28 becomes +56 total; source maximum rank51 +140 becomes +280 total where naturally eligible. No multiplier to whole-character M.Def. Structured/runtime and class-page sync pending.
+
+
+### Decision 207 — Palus Knight Focus Mind specialization (owner approved)
+Level15 Focus Mind (191) talent adds 100% of natural flat MP regeneration contribution, granting rank1 talent contribution immediately at selection before natural acquisition at MOBA18. Thereafter tracks highest eligible natural rank, preserving original lineage and acquisition. Source per 3s values 1.1/1.5/1.9/2.3/2.7/3.1 MP; continuous in/out of combat, base recovery unchanged. No change to MP costs or cooldowns. Structured/runtime and class-page sync pending.
