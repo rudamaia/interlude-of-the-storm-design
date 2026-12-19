@@ -1,0 +1,1028 @@
+{
+  "status": "source-only; no playable grants",
+  "source": "Shared/resolved-source-trees.json",
+  "classes": [
+    {
+      "id": 53,
+      "name": "DWARVEN_FIGHTER"
+    },
+    {
+      "id": 54,
+      "name": "SCAVENGER"
+    },
+    {
+      "id": 55,
+      "name": "BOUNTY_HUNTER"
+    },
+    {
+      "id": 56,
+      "name": "ARTISAN"
+    },
+    {
+      "id": 57,
+      "name": "WARSMITH"
+    },
+    {
+      "id": 117,
+      "name": "FORTUNE_SEEKER"
+    },
+    {
+      "id": 118,
+      "name": "MAESTRO"
+    }
+  ],
+  "skills": [
+    {
+      "id": 13,
+      "name": "Summon Siege Golem",
+      "eligible": [
+        57,
+        118
+      ],
+      "direct": [
+        {
+          "classId": 57,
+          "firstLevel": 49
+        }
+      ]
+    },
+    {
+      "id": 25,
+      "name": "Summon Mechanic Golem",
+      "eligible": [
+        56,
+        57,
+        118
+      ],
+      "direct": [
+        {
+          "classId": 56,
+          "firstLevel": 28
+        },
+        {
+          "classId": 57,
+          "firstLevel": 43
+        }
+      ]
+    },
+    {
+      "id": 34,
+      "name": "Bandage",
+      "eligible": [
+        54,
+        55,
+        56,
+        57,
+        117,
+        118
+      ],
+      "direct": [
+        {
+          "classId": 54,
+          "firstLevel": 20
+        },
+        {
+          "classId": 55,
+          "firstLevel": 46
+        },
+        {
+          "classId": 56,
+          "firstLevel": 20
+        },
+        {
+          "classId": 57,
+          "firstLevel": 46
+        }
+      ]
+    },
+    {
+      "id": 36,
+      "name": "Whirlwind",
+      "eligible": [
+        55,
+        57,
+        117,
+        118
+      ],
+      "direct": [
+        {
+          "classId": 55,
+          "firstLevel": 40
+        },
+        {
+          "classId": 57,
+          "firstLevel": 40
+        }
+      ]
+    },
+    {
+      "id": 42,
+      "name": "Sweeper",
+      "eligible": [
+        53,
+        54,
+        55,
+        56,
+        57,
+        117,
+        118
+      ],
+      "direct": [
+        {
+          "classId": 53,
+          "firstLevel": 10
+        }
+      ]
+    },
+    {
+      "id": 60,
+      "name": "Fake Death",
+      "eligible": [
+        55,
+        117
+      ],
+      "direct": [
+        {
+          "classId": 55,
+          "firstLevel": 40
+        }
+      ]
+    },
+    {
+      "id": 100,
+      "name": "Stun Attack",
+      "eligible": [
+        54,
+        55,
+        56,
+        57,
+        117,
+        118
+      ],
+      "direct": [
+        {
+          "classId": 54,
+          "firstLevel": 20
+        },
+        {
+          "classId": 56,
+          "firstLevel": 20
+        }
+      ]
+    },
+    {
+      "id": 141,
+      "name": "Weapon Mastery",
+      "eligible": [
+        53,
+        54,
+        55,
+        56,
+        57,
+        117,
+        118
+      ],
+      "direct": [
+        {
+          "classId": 53,
+          "firstLevel": 5
+        }
+      ]
+    },
+    {
+      "id": 142,
+      "name": "Armor Mastery",
+      "eligible": [
+        53,
+        54,
+        55,
+        56,
+        57,
+        117,
+        118
+      ],
+      "direct": [
+        {
+          "classId": 53,
+          "firstLevel": 5
+        }
+      ]
+    },
+    {
+      "id": 148,
+      "name": "Vital Force",
+      "eligible": [
+        54,
+        55,
+        56,
+        57,
+        117,
+        118
+      ],
+      "direct": [
+        {
+          "classId": 54,
+          "firstLevel": 24
+        },
+        {
+          "classId": 55,
+          "firstLevel": 40
+        },
+        {
+          "classId": 56,
+          "firstLevel": 24
+        },
+        {
+          "classId": 57,
+          "firstLevel": 40
+        }
+      ]
+    },
+    {
+      "id": 150,
+      "name": "Weight Limit",
+      "eligible": [
+        53,
+        54,
+        55,
+        56,
+        57,
+        117,
+        118
+      ],
+      "direct": [
+        {
+          "classId": 53,
+          "firstLevel": 10
+        },
+        {
+          "classId": 54,
+          "firstLevel": 24
+        },
+        {
+          "classId": 55,
+          "firstLevel": 46
+        },
+        {
+          "classId": 56,
+          "firstLevel": 24
+        },
+        {
+          "classId": 57,
+          "firstLevel": 46
+        }
+      ]
+    },
+    {
+      "id": 172,
+      "name": "Create Item",
+      "eligible": [
+        53,
+        54,
+        55,
+        56,
+        57,
+        117,
+        118
+      ],
+      "direct": [
+        {
+          "classId": 53,
+          "firstLevel": 5
+        },
+        {
+          "classId": 56,
+          "firstLevel": 20
+        },
+        {
+          "classId": 57,
+          "firstLevel": 43
+        }
+      ]
+    },
+    {
+      "id": 194,
+      "name": "Lucky",
+      "eligible": [
+        53,
+        54,
+        55,
+        56,
+        57,
+        117,
+        118
+      ],
+      "direct": [
+        {
+          "classId": 53,
+          "firstLevel": 1
+        }
+      ]
+    },
+    {
+      "id": 205,
+      "name": "Blunt Mastery",
+      "eligible": [
+        54,
+        55,
+        56,
+        57,
+        117,
+        118
+      ],
+      "direct": [
+        {
+          "classId": 54,
+          "firstLevel": 20
+        },
+        {
+          "classId": 55,
+          "firstLevel": 40
+        },
+        {
+          "classId": 56,
+          "firstLevel": 20
+        },
+        {
+          "classId": 57,
+          "firstLevel": 40
+        }
+      ]
+    },
+    {
+      "id": 211,
+      "name": "Boost HP",
+      "eligible": [
+        54,
+        55,
+        56,
+        57,
+        117,
+        118
+      ],
+      "direct": [
+        {
+          "classId": 54,
+          "firstLevel": 20
+        },
+        {
+          "classId": 55,
+          "firstLevel": 43
+        },
+        {
+          "classId": 56,
+          "firstLevel": 20
+        },
+        {
+          "classId": 57,
+          "firstLevel": 43
+        }
+      ]
+    },
+    {
+      "id": 212,
+      "name": "Fast HP Recovery",
+      "eligible": [
+        54,
+        55,
+        56,
+        57,
+        117,
+        118
+      ],
+      "direct": [
+        {
+          "classId": 54,
+          "firstLevel": 24
+        },
+        {
+          "classId": 55,
+          "firstLevel": 40
+        },
+        {
+          "classId": 56,
+          "firstLevel": 24
+        },
+        {
+          "classId": 57,
+          "firstLevel": 40
+        }
+      ]
+    },
+    {
+      "id": 216,
+      "name": "Polearm Mastery",
+      "eligible": [
+        54,
+        55,
+        56,
+        57,
+        117,
+        118
+      ],
+      "direct": [
+        {
+          "classId": 54,
+          "firstLevel": 20
+        },
+        {
+          "classId": 55,
+          "firstLevel": 40
+        },
+        {
+          "classId": 56,
+          "firstLevel": 20
+        },
+        {
+          "classId": 57,
+          "firstLevel": 40
+        }
+      ]
+    },
+    {
+      "id": 227,
+      "name": "Light Armor Mastery",
+      "eligible": [
+        54,
+        55,
+        56,
+        57,
+        117,
+        118
+      ],
+      "direct": [
+        {
+          "classId": 54,
+          "firstLevel": 20
+        },
+        {
+          "classId": 55,
+          "firstLevel": 40
+        },
+        {
+          "classId": 56,
+          "firstLevel": 20
+        },
+        {
+          "classId": 57,
+          "firstLevel": 40
+        }
+      ]
+    },
+    {
+      "id": 231,
+      "name": "Heavy Armor Mastery",
+      "eligible": [
+        54,
+        55,
+        56,
+        57,
+        117,
+        118
+      ],
+      "direct": [
+        {
+          "classId": 54,
+          "firstLevel": 20
+        },
+        {
+          "classId": 55,
+          "firstLevel": 40
+        },
+        {
+          "classId": 56,
+          "firstLevel": 20
+        },
+        {
+          "classId": 57,
+          "firstLevel": 40
+        }
+      ]
+    },
+    {
+      "id": 239,
+      "name": "Expertise D",
+      "eligible": [
+        53,
+        54,
+        55,
+        56,
+        57,
+        117,
+        118
+      ],
+      "direct": [
+        {
+          "classId": 53,
+          "firstLevel": 20
+        }
+      ]
+    },
+    {
+      "id": 245,
+      "name": "Wild Sweep",
+      "eligible": [
+        54,
+        55,
+        56,
+        57,
+        117,
+        118
+      ],
+      "direct": [
+        {
+          "classId": 54,
+          "firstLevel": 20
+        },
+        {
+          "classId": 56,
+          "firstLevel": 20
+        }
+      ]
+    },
+    {
+      "id": 248,
+      "name": "Crystallize",
+      "eligible": [
+        56,
+        57,
+        118
+      ],
+      "direct": [
+        {
+          "classId": 56,
+          "firstLevel": 20
+        },
+        {
+          "classId": 57,
+          "firstLevel": 40
+        }
+      ]
+    },
+    {
+      "id": 254,
+      "name": "Spoil",
+      "eligible": [
+        53,
+        54,
+        55,
+        56,
+        57,
+        117,
+        118
+      ],
+      "direct": [
+        {
+          "classId": 53,
+          "firstLevel": 10
+        },
+        {
+          "classId": 54,
+          "firstLevel": 20
+        },
+        {
+          "classId": 55,
+          "firstLevel": 43
+        }
+      ]
+    },
+    {
+      "id": 260,
+      "name": "Hammer Crush",
+      "eligible": [
+        55,
+        57,
+        117,
+        118
+      ],
+      "direct": [
+        {
+          "classId": 55,
+          "firstLevel": 40
+        },
+        {
+          "classId": 57,
+          "firstLevel": 40
+        }
+      ]
+    },
+    {
+      "id": 299,
+      "name": "Summon Wild Hog Cannon",
+      "eligible": [
+        57,
+        118
+      ],
+      "direct": [
+        {
+          "classId": 57,
+          "firstLevel": 58
+        }
+      ]
+    },
+    {
+      "id": 301,
+      "name": "Summon Big Boom",
+      "eligible": [
+        57,
+        118
+      ],
+      "direct": [
+        {
+          "classId": 57,
+          "firstLevel": 58
+        }
+      ]
+    },
+    {
+      "id": 302,
+      "name": "Spoil Festival",
+      "eligible": [
+        54,
+        55,
+        117
+      ],
+      "direct": [
+        {
+          "classId": 54,
+          "firstLevel": 28
+        },
+        {
+          "classId": 55,
+          "firstLevel": 43
+        }
+      ]
+    },
+    {
+      "id": 320,
+      "name": "Wrath",
+      "eligible": [
+        55,
+        57,
+        117,
+        118
+      ],
+      "direct": [
+        {
+          "classId": 55,
+          "firstLevel": 66
+        },
+        {
+          "classId": 57,
+          "firstLevel": 66
+        }
+      ]
+    },
+    {
+      "id": 328,
+      "name": "Wisdom",
+      "eligible": [
+        117,
+        118
+      ],
+      "direct": [
+        {
+          "classId": 117,
+          "firstLevel": 76
+        },
+        {
+          "classId": 118,
+          "firstLevel": 76
+        }
+      ]
+    },
+    {
+      "id": 329,
+      "name": "Health",
+      "eligible": [
+        117,
+        118
+      ],
+      "direct": [
+        {
+          "classId": 117,
+          "firstLevel": 76
+        },
+        {
+          "classId": 118,
+          "firstLevel": 76
+        }
+      ]
+    },
+    {
+      "id": 330,
+      "name": "Skill Mastery",
+      "eligible": [
+        117,
+        118
+      ],
+      "direct": [
+        {
+          "classId": 117,
+          "firstLevel": 77
+        },
+        {
+          "classId": 118,
+          "firstLevel": 77
+        }
+      ]
+    },
+    {
+      "id": 339,
+      "name": "Parry Stance",
+      "eligible": [
+        117,
+        118
+      ],
+      "direct": [
+        {
+          "classId": 117,
+          "firstLevel": 78
+        },
+        {
+          "classId": 118,
+          "firstLevel": 78
+        }
+      ]
+    },
+    {
+      "id": 340,
+      "name": "Riposte Stance",
+      "eligible": [
+        117,
+        118
+      ],
+      "direct": [
+        {
+          "classId": 117,
+          "firstLevel": 77
+        },
+        {
+          "classId": 118,
+          "firstLevel": 77
+        }
+      ]
+    },
+    {
+      "id": 347,
+      "name": "Earthquake",
+      "eligible": [
+        117,
+        118
+      ],
+      "direct": [
+        {
+          "classId": 117,
+          "firstLevel": 78
+        },
+        {
+          "classId": 118,
+          "firstLevel": 78
+        }
+      ]
+    },
+    {
+      "id": 348,
+      "name": "Spoil Crush",
+      "eligible": [
+        117
+      ],
+      "direct": [
+        {
+          "classId": 117,
+          "firstLevel": 76
+        }
+      ]
+    },
+    {
+      "id": 362,
+      "name": "Armor Crush",
+      "eligible": [
+        117,
+        118
+      ],
+      "direct": [
+        {
+          "classId": 117,
+          "firstLevel": 77
+        },
+        {
+          "classId": 118,
+          "firstLevel": 77
+        }
+      ]
+    },
+    {
+      "id": 422,
+      "name": "Polearm Accuracy",
+      "eligible": [
+        55,
+        57,
+        117,
+        118
+      ],
+      "direct": [
+        {
+          "classId": 55,
+          "firstLevel": 58
+        },
+        {
+          "classId": 57,
+          "firstLevel": 58
+        }
+      ]
+    },
+    {
+      "id": 424,
+      "name": "War Frenzy",
+      "eligible": [
+        55,
+        57,
+        117,
+        118
+      ],
+      "direct": [
+        {
+          "classId": 55,
+          "firstLevel": 58
+        },
+        {
+          "classId": 57,
+          "firstLevel": 58
+        }
+      ]
+    },
+    {
+      "id": 426,
+      "name": "Battle Force",
+      "eligible": [
+        117,
+        118
+      ],
+      "direct": [
+        {
+          "classId": 117,
+          "firstLevel": 77
+        },
+        {
+          "classId": 118,
+          "firstLevel": 77
+        }
+      ]
+    },
+    {
+      "id": 430,
+      "name": "Master of Combat",
+      "eligible": [
+        117,
+        118
+      ],
+      "direct": [
+        {
+          "classId": 117,
+          "firstLevel": 78
+        },
+        {
+          "classId": 118,
+          "firstLevel": 78
+        }
+      ]
+    },
+    {
+      "id": 440,
+      "name": "Braveheart",
+      "eligible": [
+        117,
+        118
+      ],
+      "direct": [
+        {
+          "classId": 117,
+          "firstLevel": 78
+        },
+        {
+          "classId": 118,
+          "firstLevel": 78
+        }
+      ]
+    },
+    {
+      "id": 448,
+      "name": "Summon Swoop Cannon",
+      "eligible": [
+        57,
+        118
+      ],
+      "direct": [
+        {
+          "classId": 57,
+          "firstLevel": 68
+        }
+      ]
+    },
+    {
+      "id": 456,
+      "name": "Symbol of Resistance",
+      "eligible": [
+        117
+      ],
+      "direct": [
+        {
+          "classId": 117,
+          "firstLevel": 80
+        }
+      ]
+    },
+    {
+      "id": 457,
+      "name": "Symbol of Honor",
+      "eligible": [
+        118
+      ],
+      "direct": [
+        {
+          "classId": 118,
+          "firstLevel": 80
+        }
+      ]
+    },
+    {
+      "id": 1320,
+      "name": "Create Common Item",
+      "eligible": [
+        53,
+        54,
+        55,
+        56,
+        57,
+        117,
+        118
+      ],
+      "direct": [
+        {
+          "classId": 53,
+          "firstLevel": 1
+        }
+      ]
+    },
+    {
+      "id": 1322,
+      "name": "Common Craft",
+      "eligible": [
+        53,
+        54,
+        55,
+        56,
+        57,
+        117,
+        118
+      ],
+      "direct": [
+        {
+          "classId": 53,
+          "firstLevel": 1
+        }
+      ]
+    },
+    {
+      "id": 1405,
+      "name": "Divine Inspiration",
+      "eligible": [
+        55,
+        57,
+        117,
+        118
+      ],
+      "direct": [
+        {
+          "classId": 55,
+          "firstLevel": 52
+        },
+        {
+          "classId": 57,
+          "firstLevel": 52
+        },
+        {
+          "classId": 117,
+          "firstLevel": 76
+        },
+        {
+          "classId": 118,
+          "firstLevel": 76
+        }
+      ]
+    }
+  ],
+  "constraints": {
+    "canonicalIdentity": 256,
+    "independentTapHold": 254,
+    "talentUniqueness": 234,
+    "naturalOnlyWisdomHealth": 232
+  },
+  "pending": [
+    "Review Spoil and Sweep against MOBA economy",
+    "Review crafting and siege summons without assuming retail inventory or siege systems",
+    "Reuse compatible weapon and armor mechanics",
+    "Approve layouts and talents"
+  ]
+}
