@@ -1,0 +1,2207 @@
+{
+  "status": "source-only; no playable grants",
+  "source": "Shared/resolved-source-trees.json",
+  "classes": [
+    {
+      "id": 17,
+      "name": "PROPHET"
+    },
+    {
+      "id": 50,
+      "name": "ORC_SHAMAN"
+    },
+    {
+      "id": 51,
+      "name": "OVERLORD"
+    },
+    {
+      "id": 52,
+      "name": "WARCRYER"
+    },
+    {
+      "id": 98,
+      "name": "HIEROPHANT"
+    },
+    {
+      "id": 115,
+      "name": "DOMINATOR"
+    },
+    {
+      "id": 116,
+      "name": "DOOMCRYER"
+    }
+  ],
+  "skills": [
+    {
+      "id": 100,
+      "name": "Stun Attack",
+      "eligible": [
+        50,
+        51,
+        52,
+        115,
+        116
+      ],
+      "direct": [
+        {
+          "classId": 50,
+          "firstLevel": 20
+        }
+      ]
+    },
+    {
+      "id": 134,
+      "name": "Toughness",
+      "eligible": [
+        50,
+        51,
+        52,
+        115,
+        116
+      ],
+      "direct": []
+    },
+    {
+      "id": 146,
+      "name": "Anti Magic",
+      "eligible": [
+        17,
+        50,
+        51,
+        52,
+        98,
+        115,
+        116
+      ],
+      "direct": [
+        {
+          "classId": 17,
+          "firstLevel": 40
+        },
+        {
+          "classId": 50,
+          "firstLevel": 20
+        },
+        {
+          "classId": 51,
+          "firstLevel": 40
+        },
+        {
+          "classId": 52,
+          "firstLevel": 40
+        }
+      ]
+    },
+    {
+      "id": 163,
+      "name": "Spellcraft",
+      "eligible": [
+        17,
+        50,
+        51,
+        52,
+        98,
+        115,
+        116
+      ],
+      "direct": []
+    },
+    {
+      "id": 164,
+      "name": "Quick Recovery",
+      "eligible": [
+        17,
+        50,
+        51,
+        52,
+        98,
+        115,
+        116
+      ],
+      "direct": [
+        {
+          "classId": 17,
+          "firstLevel": 48
+        },
+        {
+          "classId": 50,
+          "firstLevel": 20
+        },
+        {
+          "classId": 51,
+          "firstLevel": 48
+        },
+        {
+          "classId": 52,
+          "firstLevel": 48
+        }
+      ]
+    },
+    {
+      "id": 194,
+      "name": "Lucky",
+      "eligible": [
+        17,
+        50,
+        51,
+        52,
+        98,
+        115,
+        116
+      ],
+      "direct": []
+    },
+    {
+      "id": 211,
+      "name": "Boost HP",
+      "eligible": [
+        17,
+        51,
+        52,
+        98,
+        115,
+        116
+      ],
+      "direct": [
+        {
+          "classId": 17,
+          "firstLevel": 40
+        },
+        {
+          "classId": 51,
+          "firstLevel": 40
+        },
+        {
+          "classId": 52,
+          "firstLevel": 40
+        }
+      ]
+    },
+    {
+      "id": 212,
+      "name": "Fast HP Recovery",
+      "eligible": [
+        17,
+        50,
+        51,
+        52,
+        98,
+        115,
+        116
+      ],
+      "direct": [
+        {
+          "classId": 17,
+          "firstLevel": 44
+        },
+        {
+          "classId": 50,
+          "firstLevel": 35
+        },
+        {
+          "classId": 51,
+          "firstLevel": 44
+        },
+        {
+          "classId": 52,
+          "firstLevel": 44
+        }
+      ]
+    },
+    {
+      "id": 213,
+      "name": "Boost Mana",
+      "eligible": [
+        17,
+        50,
+        51,
+        52,
+        98,
+        115,
+        116
+      ],
+      "direct": [
+        {
+          "classId": 17,
+          "firstLevel": 40
+        },
+        {
+          "classId": 50,
+          "firstLevel": 20
+        },
+        {
+          "classId": 51,
+          "firstLevel": 40
+        },
+        {
+          "classId": 52,
+          "firstLevel": 40
+        }
+      ]
+    },
+    {
+      "id": 214,
+      "name": "Mana Recovery",
+      "eligible": [
+        17,
+        50,
+        51,
+        52,
+        98,
+        115,
+        116
+      ],
+      "direct": []
+    },
+    {
+      "id": 228,
+      "name": "Fast Spell Casting",
+      "eligible": [
+        17,
+        50,
+        51,
+        52,
+        98,
+        115,
+        116
+      ],
+      "direct": [
+        {
+          "classId": 17,
+          "firstLevel": 40
+        },
+        {
+          "classId": 50,
+          "firstLevel": 25
+        },
+        {
+          "classId": 51,
+          "firstLevel": 40
+        },
+        {
+          "classId": 52,
+          "firstLevel": 40
+        }
+      ]
+    },
+    {
+      "id": 229,
+      "name": "Fast Mana Recovery",
+      "eligible": [
+        17,
+        50,
+        51,
+        52,
+        98,
+        115,
+        116
+      ],
+      "direct": [
+        {
+          "classId": 17,
+          "firstLevel": 44
+        },
+        {
+          "classId": 50,
+          "firstLevel": 25
+        },
+        {
+          "classId": 51,
+          "firstLevel": 44
+        },
+        {
+          "classId": 52,
+          "firstLevel": 44
+        }
+      ]
+    },
+    {
+      "id": 235,
+      "name": "Robe Mastery",
+      "eligible": [
+        17,
+        98
+      ],
+      "direct": [
+        {
+          "classId": 17,
+          "firstLevel": 40
+        }
+      ]
+    },
+    {
+      "id": 236,
+      "name": "Light Armor Mastery",
+      "eligible": [
+        17,
+        98
+      ],
+      "direct": [
+        {
+          "classId": 17,
+          "firstLevel": 40
+        }
+      ]
+    },
+    {
+      "id": 239,
+      "name": "Expertise D",
+      "eligible": [
+        17,
+        50,
+        51,
+        52,
+        98,
+        115,
+        116
+      ],
+      "direct": []
+    },
+    {
+      "id": 244,
+      "name": "Armor Mastery",
+      "eligible": [
+        17,
+        98
+      ],
+      "direct": []
+    },
+    {
+      "id": 249,
+      "name": "Weapon Mastery",
+      "eligible": [
+        17,
+        98
+      ],
+      "direct": [
+        {
+          "classId": 17,
+          "firstLevel": 40
+        }
+      ]
+    },
+    {
+      "id": 250,
+      "name": "Weapon Mastery",
+      "eligible": [
+        50,
+        51,
+        52,
+        115,
+        116
+      ],
+      "direct": [
+        {
+          "classId": 50,
+          "firstLevel": 20
+        },
+        {
+          "classId": 51,
+          "firstLevel": 40
+        },
+        {
+          "classId": 52,
+          "firstLevel": 40
+        }
+      ]
+    },
+    {
+      "id": 251,
+      "name": "Robe Mastery",
+      "eligible": [
+        50,
+        51,
+        52,
+        115,
+        116
+      ],
+      "direct": [
+        {
+          "classId": 50,
+          "firstLevel": 20
+        },
+        {
+          "classId": 51,
+          "firstLevel": 40
+        },
+        {
+          "classId": 52,
+          "firstLevel": 40
+        }
+      ]
+    },
+    {
+      "id": 252,
+      "name": "Light Armor Mastery",
+      "eligible": [
+        50,
+        51,
+        52,
+        115,
+        116
+      ],
+      "direct": [
+        {
+          "classId": 50,
+          "firstLevel": 20
+        },
+        {
+          "classId": 51,
+          "firstLevel": 40
+        },
+        {
+          "classId": 52,
+          "firstLevel": 40
+        }
+      ]
+    },
+    {
+      "id": 253,
+      "name": "Heavy Armor Mastery",
+      "eligible": [
+        50,
+        51,
+        52,
+        115,
+        116
+      ],
+      "direct": [
+        {
+          "classId": 50,
+          "firstLevel": 20
+        },
+        {
+          "classId": 51,
+          "firstLevel": 40
+        },
+        {
+          "classId": 52,
+          "firstLevel": 40
+        }
+      ]
+    },
+    {
+      "id": 259,
+      "name": "Heavy Armor Mastery",
+      "eligible": [
+        17,
+        98
+      ],
+      "direct": [
+        {
+          "classId": 17,
+          "firstLevel": 40
+        }
+      ]
+    },
+    {
+      "id": 260,
+      "name": "Hammer Crush",
+      "eligible": [
+        51,
+        52,
+        115,
+        116
+      ],
+      "direct": [
+        {
+          "classId": 51,
+          "firstLevel": 40
+        },
+        {
+          "classId": 52,
+          "firstLevel": 40
+        }
+      ]
+    },
+    {
+      "id": 328,
+      "name": "Wisdom",
+      "eligible": [
+        98,
+        115,
+        116
+      ],
+      "direct": [
+        {
+          "classId": 98,
+          "firstLevel": 76
+        },
+        {
+          "classId": 115,
+          "firstLevel": 76
+        },
+        {
+          "classId": 116,
+          "firstLevel": 76
+        }
+      ]
+    },
+    {
+      "id": 329,
+      "name": "Health",
+      "eligible": [
+        98,
+        115,
+        116
+      ],
+      "direct": [
+        {
+          "classId": 98,
+          "firstLevel": 76
+        },
+        {
+          "classId": 115,
+          "firstLevel": 76
+        },
+        {
+          "classId": 116,
+          "firstLevel": 76
+        }
+      ]
+    },
+    {
+      "id": 331,
+      "name": "Skill Mastery",
+      "eligible": [
+        98,
+        115,
+        116
+      ],
+      "direct": [
+        {
+          "classId": 98,
+          "firstLevel": 77
+        },
+        {
+          "classId": 115,
+          "firstLevel": 77
+        },
+        {
+          "classId": 116,
+          "firstLevel": 77
+        }
+      ]
+    },
+    {
+      "id": 336,
+      "name": "Arcane Wisdom",
+      "eligible": [
+        98,
+        116
+      ],
+      "direct": [
+        {
+          "classId": 98,
+          "firstLevel": 78
+        },
+        {
+          "classId": 116,
+          "firstLevel": 78
+        }
+      ]
+    },
+    {
+      "id": 337,
+      "name": "Arcane Power",
+      "eligible": [
+        115
+      ],
+      "direct": [
+        {
+          "classId": 115,
+          "firstLevel": 78
+        }
+      ]
+    },
+    {
+      "id": 427,
+      "name": "Spell Force",
+      "eligible": [
+        98,
+        115,
+        116
+      ],
+      "direct": [
+        {
+          "classId": 98,
+          "firstLevel": 77
+        },
+        {
+          "classId": 115,
+          "firstLevel": 77
+        },
+        {
+          "classId": 116,
+          "firstLevel": 77
+        }
+      ]
+    },
+    {
+      "id": 436,
+      "name": "Divine Lore",
+      "eligible": [
+        98,
+        115,
+        116
+      ],
+      "direct": [
+        {
+          "classId": 98,
+          "firstLevel": 78
+        },
+        {
+          "classId": 115,
+          "firstLevel": 78
+        },
+        {
+          "classId": 116,
+          "firstLevel": 78
+        }
+      ]
+    },
+    {
+      "id": 1001,
+      "name": "Soul Cry",
+      "eligible": [
+        50,
+        51,
+        52,
+        115,
+        116
+      ],
+      "direct": [
+        {
+          "classId": 50,
+          "firstLevel": 25
+        },
+        {
+          "classId": 51,
+          "firstLevel": 40
+        },
+        {
+          "classId": 52,
+          "firstLevel": 40
+        }
+      ]
+    },
+    {
+      "id": 1002,
+      "name": "Flame Chant",
+      "eligible": [
+        50,
+        51,
+        52,
+        115,
+        116
+      ],
+      "direct": [
+        {
+          "classId": 50,
+          "firstLevel": 30
+        },
+        {
+          "classId": 52,
+          "firstLevel": 44
+        }
+      ]
+    },
+    {
+      "id": 1006,
+      "name": "Chant of Fire",
+      "eligible": [
+        50,
+        51,
+        52,
+        115,
+        116
+      ],
+      "direct": [
+        {
+          "classId": 50,
+          "firstLevel": 20
+        },
+        {
+          "classId": 52,
+          "firstLevel": 40
+        }
+      ]
+    },
+    {
+      "id": 1007,
+      "name": "Chant of Battle",
+      "eligible": [
+        50,
+        51,
+        52,
+        115,
+        116
+      ],
+      "direct": [
+        {
+          "classId": 50,
+          "firstLevel": 25
+        },
+        {
+          "classId": 52,
+          "firstLevel": 44
+        }
+      ]
+    },
+    {
+      "id": 1009,
+      "name": "Chant of Shielding",
+      "eligible": [
+        50,
+        51,
+        52,
+        115,
+        116
+      ],
+      "direct": [
+        {
+          "classId": 50,
+          "firstLevel": 20
+        },
+        {
+          "classId": 52,
+          "firstLevel": 40
+        }
+      ]
+    },
+    {
+      "id": 1010,
+      "name": "Soul Shield",
+      "eligible": [
+        50,
+        51,
+        52,
+        115,
+        116
+      ],
+      "direct": [
+        {
+          "classId": 50,
+          "firstLevel": 25
+        }
+      ]
+    },
+    {
+      "id": 1011,
+      "name": "Heal",
+      "eligible": [
+        17,
+        98
+      ],
+      "direct": []
+    },
+    {
+      "id": 1012,
+      "name": "Cure Poison",
+      "eligible": [
+        17,
+        98
+      ],
+      "direct": []
+    },
+    {
+      "id": 1015,
+      "name": "Battle Heal",
+      "eligible": [
+        17,
+        98
+      ],
+      "direct": []
+    },
+    {
+      "id": 1016,
+      "name": "Resurrection",
+      "eligible": [
+        17,
+        98
+      ],
+      "direct": []
+    },
+    {
+      "id": 1027,
+      "name": "Group Heal",
+      "eligible": [
+        17,
+        98
+      ],
+      "direct": []
+    },
+    {
+      "id": 1031,
+      "name": "Disrupt Undead",
+      "eligible": [
+        17,
+        98
+      ],
+      "direct": []
+    },
+    {
+      "id": 1032,
+      "name": "Invigor",
+      "eligible": [
+        17,
+        98
+      ],
+      "direct": [
+        {
+          "classId": 17,
+          "firstLevel": 40
+        }
+      ]
+    },
+    {
+      "id": 1033,
+      "name": "Resist Poison",
+      "eligible": [
+        17,
+        98
+      ],
+      "direct": [
+        {
+          "classId": 17,
+          "firstLevel": 60
+        }
+      ]
+    },
+    {
+      "id": 1035,
+      "name": "Mental Shield",
+      "eligible": [
+        17,
+        98
+      ],
+      "direct": [
+        {
+          "classId": 17,
+          "firstLevel": 40
+        }
+      ]
+    },
+    {
+      "id": 1036,
+      "name": "Magic Barrier",
+      "eligible": [
+        17,
+        98
+      ],
+      "direct": [
+        {
+          "classId": 17,
+          "firstLevel": 44
+        }
+      ]
+    },
+    {
+      "id": 1040,
+      "name": "Shield",
+      "eligible": [
+        17,
+        98
+      ],
+      "direct": [
+        {
+          "classId": 17,
+          "firstLevel": 44
+        }
+      ]
+    },
+    {
+      "id": 1043,
+      "name": "Holy Weapon",
+      "eligible": [
+        17,
+        98
+      ],
+      "direct": []
+    },
+    {
+      "id": 1044,
+      "name": "Regeneration",
+      "eligible": [
+        17,
+        98
+      ],
+      "direct": [
+        {
+          "classId": 17,
+          "firstLevel": 48
+        }
+      ]
+    },
+    {
+      "id": 1045,
+      "name": "Bless the Body",
+      "eligible": [
+        17,
+        98
+      ],
+      "direct": [
+        {
+          "classId": 17,
+          "firstLevel": 44
+        }
+      ]
+    },
+    {
+      "id": 1048,
+      "name": "Bless the Soul",
+      "eligible": [
+        17,
+        98
+      ],
+      "direct": [
+        {
+          "classId": 17,
+          "firstLevel": 44
+        }
+      ]
+    },
+    {
+      "id": 1050,
+      "name": "Return",
+      "eligible": [
+        17,
+        98
+      ],
+      "direct": [
+        {
+          "classId": 17,
+          "firstLevel": 40
+        }
+      ]
+    },
+    {
+      "id": 1062,
+      "name": "Berserker Spirit",
+      "eligible": [
+        17,
+        98
+      ],
+      "direct": [
+        {
+          "classId": 17,
+          "firstLevel": 52
+        }
+      ]
+    },
+    {
+      "id": 1068,
+      "name": "Might",
+      "eligible": [
+        17,
+        98
+      ],
+      "direct": [
+        {
+          "classId": 17,
+          "firstLevel": 40
+        }
+      ]
+    },
+    {
+      "id": 1069,
+      "name": "Sleep",
+      "eligible": [
+        17,
+        98
+      ],
+      "direct": []
+    },
+    {
+      "id": 1073,
+      "name": "Kiss of Eva",
+      "eligible": [
+        17,
+        98
+      ],
+      "direct": [
+        {
+          "classId": 17,
+          "firstLevel": 52
+        }
+      ]
+    },
+    {
+      "id": 1075,
+      "name": "Peace",
+      "eligible": [
+        17,
+        98
+      ],
+      "direct": []
+    },
+    {
+      "id": 1077,
+      "name": "Focus",
+      "eligible": [
+        17,
+        98
+      ],
+      "direct": [
+        {
+          "classId": 17,
+          "firstLevel": 44
+        }
+      ]
+    },
+    {
+      "id": 1078,
+      "name": "Concentration",
+      "eligible": [
+        17,
+        98
+      ],
+      "direct": [
+        {
+          "classId": 17,
+          "firstLevel": 44
+        }
+      ]
+    },
+    {
+      "id": 1085,
+      "name": "Acumen",
+      "eligible": [
+        17,
+        98
+      ],
+      "direct": [
+        {
+          "classId": 17,
+          "firstLevel": 48
+        }
+      ]
+    },
+    {
+      "id": 1086,
+      "name": "Haste",
+      "eligible": [
+        17,
+        98
+      ],
+      "direct": [
+        {
+          "classId": 17,
+          "firstLevel": 44
+        }
+      ]
+    },
+    {
+      "id": 1090,
+      "name": "Life Drain",
+      "eligible": [
+        50,
+        51,
+        52,
+        115,
+        116
+      ],
+      "direct": [
+        {
+          "classId": 50,
+          "firstLevel": 20
+        }
+      ]
+    },
+    {
+      "id": 1092,
+      "name": "Fear",
+      "eligible": [
+        50,
+        51,
+        52,
+        115,
+        116
+      ],
+      "direct": [
+        {
+          "classId": 50,
+          "firstLevel": 20
+        },
+        {
+          "classId": 51,
+          "firstLevel": 40
+        },
+        {
+          "classId": 52,
+          "firstLevel": 40
+        }
+      ]
+    },
+    {
+      "id": 1095,
+      "name": "Venom",
+      "eligible": [
+        50,
+        51,
+        52,
+        115,
+        116
+      ],
+      "direct": [
+        {
+          "classId": 50,
+          "firstLevel": 20
+        },
+        {
+          "classId": 52,
+          "firstLevel": 40
+        }
+      ]
+    },
+    {
+      "id": 1096,
+      "name": "Seal of Chaos",
+      "eligible": [
+        50,
+        51,
+        52,
+        115,
+        116
+      ],
+      "direct": [
+        {
+          "classId": 50,
+          "firstLevel": 30
+        },
+        {
+          "classId": 51,
+          "firstLevel": 40
+        }
+      ]
+    },
+    {
+      "id": 1097,
+      "name": "Dreaming Spirit",
+      "eligible": [
+        50,
+        51,
+        52,
+        115,
+        116
+      ],
+      "direct": [
+        {
+          "classId": 50,
+          "firstLevel": 20
+        },
+        {
+          "classId": 51,
+          "firstLevel": 40
+        },
+        {
+          "classId": 52,
+          "firstLevel": 40
+        }
+      ]
+    },
+    {
+      "id": 1099,
+      "name": "Seal of Slow",
+      "eligible": [
+        50,
+        51,
+        52,
+        115,
+        116
+      ],
+      "direct": [
+        {
+          "classId": 50,
+          "firstLevel": 35
+        },
+        {
+          "classId": 51,
+          "firstLevel": 40
+        }
+      ]
+    },
+    {
+      "id": 1100,
+      "name": "Chill Flame",
+      "eligible": [
+        50,
+        51,
+        52,
+        115,
+        116
+      ],
+      "direct": []
+    },
+    {
+      "id": 1101,
+      "name": "Blaze Quake",
+      "eligible": [
+        50,
+        51,
+        52,
+        115,
+        116
+      ],
+      "direct": [
+        {
+          "classId": 50,
+          "firstLevel": 25
+        }
+      ]
+    },
+    {
+      "id": 1102,
+      "name": "Aura Sink",
+      "eligible": [
+        50,
+        51,
+        52,
+        115,
+        116
+      ],
+      "direct": [
+        {
+          "classId": 50,
+          "firstLevel": 25
+        },
+        {
+          "classId": 52,
+          "firstLevel": 44
+        }
+      ]
+    },
+    {
+      "id": 1104,
+      "name": "Seal of Winter",
+      "eligible": [
+        51,
+        115
+      ],
+      "direct": [
+        {
+          "classId": 51,
+          "firstLevel": 40
+        }
+      ]
+    },
+    {
+      "id": 1105,
+      "name": "Madness",
+      "eligible": [
+        50,
+        51,
+        52,
+        115,
+        116
+      ],
+      "direct": [
+        {
+          "classId": 50,
+          "firstLevel": 20
+        },
+        {
+          "classId": 51,
+          "firstLevel": 40
+        },
+        {
+          "classId": 52,
+          "firstLevel": 40
+        }
+      ]
+    },
+    {
+      "id": 1107,
+      "name": "Frost Flame",
+      "eligible": [
+        50,
+        51,
+        52,
+        115,
+        116
+      ],
+      "direct": [
+        {
+          "classId": 50,
+          "firstLevel": 20
+        }
+      ]
+    },
+    {
+      "id": 1108,
+      "name": "Seal of Flame",
+      "eligible": [
+        51,
+        115
+      ],
+      "direct": [
+        {
+          "classId": 51,
+          "firstLevel": 48
+        }
+      ]
+    },
+    {
+      "id": 1147,
+      "name": "Vampiric Touch",
+      "eligible": [
+        17,
+        98
+      ],
+      "direct": []
+    },
+    {
+      "id": 1164,
+      "name": "Curse: Weakness",
+      "eligible": [
+        17,
+        98
+      ],
+      "direct": []
+    },
+    {
+      "id": 1168,
+      "name": "Curse: Poison",
+      "eligible": [
+        17,
+        98
+      ],
+      "direct": []
+    },
+    {
+      "id": 1177,
+      "name": "Wind Strike",
+      "eligible": [
+        17,
+        98
+      ],
+      "direct": []
+    },
+    {
+      "id": 1182,
+      "name": "Resist Aqua",
+      "eligible": [
+        17,
+        98
+      ],
+      "direct": [
+        {
+          "classId": 17,
+          "firstLevel": 58
+        }
+      ]
+    },
+    {
+      "id": 1184,
+      "name": "Ice Bolt",
+      "eligible": [
+        17,
+        98
+      ],
+      "direct": []
+    },
+    {
+      "id": 1189,
+      "name": "Resist Wind",
+      "eligible": [
+        17,
+        98
+      ],
+      "direct": [
+        {
+          "classId": 17,
+          "firstLevel": 58
+        }
+      ]
+    },
+    {
+      "id": 1191,
+      "name": "Resist Fire",
+      "eligible": [
+        17,
+        98
+      ],
+      "direct": [
+        {
+          "classId": 17,
+          "firstLevel": 40
+        }
+      ]
+    },
+    {
+      "id": 1201,
+      "name": "Dryad Root",
+      "eligible": [
+        17,
+        98
+      ],
+      "direct": [
+        {
+          "classId": 17,
+          "firstLevel": 40
+        }
+      ]
+    },
+    {
+      "id": 1204,
+      "name": "Wind Walk",
+      "eligible": [
+        17,
+        98
+      ],
+      "direct": []
+    },
+    {
+      "id": 1208,
+      "name": "Seal of Binding",
+      "eligible": [
+        50,
+        51,
+        52,
+        115,
+        116
+      ],
+      "direct": [
+        {
+          "classId": 50,
+          "firstLevel": 25
+        },
+        {
+          "classId": 51,
+          "firstLevel": 40
+        }
+      ]
+    },
+    {
+      "id": 1209,
+      "name": "Seal of Poison",
+      "eligible": [
+        50,
+        51,
+        52,
+        115,
+        116
+      ],
+      "direct": [
+        {
+          "classId": 50,
+          "firstLevel": 20
+        },
+        {
+          "classId": 51,
+          "firstLevel": 40
+        }
+      ]
+    },
+    {
+      "id": 1210,
+      "name": "Seal of Gloom",
+      "eligible": [
+        51,
+        115
+      ],
+      "direct": [
+        {
+          "classId": 51,
+          "firstLevel": 44
+        }
+      ]
+    },
+    {
+      "id": 1213,
+      "name": "Seal of Mirage",
+      "eligible": [
+        51,
+        115
+      ],
+      "direct": [
+        {
+          "classId": 51,
+          "firstLevel": 44
+        }
+      ]
+    },
+    {
+      "id": 1216,
+      "name": "Self Heal",
+      "eligible": [
+        17,
+        98
+      ],
+      "direct": []
+    },
+    {
+      "id": 1229,
+      "name": "Chant of Life",
+      "eligible": [
+        50,
+        51,
+        52,
+        115,
+        116
+      ],
+      "direct": [
+        {
+          "classId": 50,
+          "firstLevel": 20
+        },
+        {
+          "classId": 52,
+          "firstLevel": 40
+        }
+      ]
+    },
+    {
+      "id": 1240,
+      "name": "Guidance",
+      "eligible": [
+        17,
+        98
+      ],
+      "direct": [
+        {
+          "classId": 17,
+          "firstLevel": 40
+        }
+      ]
+    },
+    {
+      "id": 1242,
+      "name": "Death Whisper",
+      "eligible": [
+        17,
+        98
+      ],
+      "direct": [
+        {
+          "classId": 17,
+          "firstLevel": 40
+        }
+      ]
+    },
+    {
+      "id": 1243,
+      "name": "Bless Shield",
+      "eligible": [
+        17,
+        98
+      ],
+      "direct": [
+        {
+          "classId": 17,
+          "firstLevel": 40
+        }
+      ]
+    },
+    {
+      "id": 1244,
+      "name": "Freezing Flame",
+      "eligible": [
+        52,
+        116
+      ],
+      "direct": [
+        {
+          "classId": 52,
+          "firstLevel": 40
+        }
+      ]
+    },
+    {
+      "id": 1245,
+      "name": "Steal Essence",
+      "eligible": [
+        51,
+        52,
+        115,
+        116
+      ],
+      "direct": [
+        {
+          "classId": 51,
+          "firstLevel": 40
+        },
+        {
+          "classId": 52,
+          "firstLevel": 40
+        }
+      ]
+    },
+    {
+      "id": 1246,
+      "name": "Seal of Silence",
+      "eligible": [
+        51,
+        115
+      ],
+      "direct": [
+        {
+          "classId": 51,
+          "firstLevel": 48
+        }
+      ]
+    },
+    {
+      "id": 1247,
+      "name": "Seal of Scourge",
+      "eligible": [
+        51,
+        115
+      ],
+      "direct": [
+        {
+          "classId": 51,
+          "firstLevel": 40
+        }
+      ]
+    },
+    {
+      "id": 1248,
+      "name": "Seal of Suspension",
+      "eligible": [
+        51,
+        115
+      ],
+      "direct": [
+        {
+          "classId": 51,
+          "firstLevel": 48
+        }
+      ]
+    },
+    {
+      "id": 1251,
+      "name": "Chant of Fury",
+      "eligible": [
+        52,
+        116
+      ],
+      "direct": [
+        {
+          "classId": 52,
+          "firstLevel": 48
+        }
+      ]
+    },
+    {
+      "id": 1252,
+      "name": "Chant of Evasion",
+      "eligible": [
+        52,
+        116
+      ],
+      "direct": [
+        {
+          "classId": 52,
+          "firstLevel": 40
+        }
+      ]
+    },
+    {
+      "id": 1253,
+      "name": "Chant of Rage",
+      "eligible": [
+        52,
+        116
+      ],
+      "direct": [
+        {
+          "classId": 52,
+          "firstLevel": 44
+        }
+      ]
+    },
+    {
+      "id": 1272,
+      "name": "Word of Fear",
+      "eligible": [
+        17,
+        98
+      ],
+      "direct": [
+        {
+          "classId": 17,
+          "firstLevel": 44
+        }
+      ]
+    },
+    {
+      "id": 1283,
+      "name": "Soul Guard",
+      "eligible": [
+        51,
+        115
+      ],
+      "direct": [
+        {
+          "classId": 51,
+          "firstLevel": 44
+        }
+      ]
+    },
+    {
+      "id": 1284,
+      "name": "Chant of Revenge",
+      "eligible": [
+        52,
+        116
+      ],
+      "direct": [
+        {
+          "classId": 52,
+          "firstLevel": 62
+        }
+      ]
+    },
+    {
+      "id": 1306,
+      "name": "Ritual of Life",
+      "eligible": [
+        51,
+        115
+      ],
+      "direct": [
+        {
+          "classId": 51,
+          "firstLevel": 64
+        }
+      ]
+    },
+    {
+      "id": 1308,
+      "name": "Chant of Predator",
+      "eligible": [
+        52,
+        116
+      ],
+      "direct": [
+        {
+          "classId": 52,
+          "firstLevel": 48
+        }
+      ]
+    },
+    {
+      "id": 1309,
+      "name": "Chant of Eagle",
+      "eligible": [
+        52,
+        116
+      ],
+      "direct": [
+        {
+          "classId": 52,
+          "firstLevel": 48
+        }
+      ]
+    },
+    {
+      "id": 1310,
+      "name": "Chant of Vampire",
+      "eligible": [
+        52,
+        116
+      ],
+      "direct": [
+        {
+          "classId": 52,
+          "firstLevel": 44
+        }
+      ]
+    },
+    {
+      "id": 1320,
+      "name": "Create Common Item",
+      "eligible": [
+        17,
+        50,
+        51,
+        52,
+        98,
+        115,
+        116
+      ],
+      "direct": []
+    },
+    {
+      "id": 1322,
+      "name": "Common Craft",
+      "eligible": [
+        17,
+        50,
+        51,
+        52,
+        98,
+        115,
+        116
+      ],
+      "direct": []
+    },
+    {
+      "id": 1352,
+      "name": "Elemental Protection",
+      "eligible": [
+        98
+      ],
+      "direct": [
+        {
+          "classId": 98,
+          "firstLevel": 76
+        }
+      ]
+    },
+    {
+      "id": 1356,
+      "name": "Prophecy of Fire",
+      "eligible": [
+        98
+      ],
+      "direct": [
+        {
+          "classId": 98,
+          "firstLevel": 78
+        }
+      ]
+    },
+    {
+      "id": 1358,
+      "name": "Block Shield",
+      "eligible": [
+        98
+      ],
+      "direct": [
+        {
+          "classId": 98,
+          "firstLevel": 77
+        }
+      ]
+    },
+    {
+      "id": 1359,
+      "name": "Block Wind Walk",
+      "eligible": [
+        98
+      ],
+      "direct": [
+        {
+          "classId": 98,
+          "firstLevel": 77
+        }
+      ]
+    },
+    {
+      "id": 1362,
+      "name": "Chant of Spirit",
+      "eligible": [
+        116
+      ],
+      "direct": [
+        {
+          "classId": 116,
+          "firstLevel": 77
+        }
+      ]
+    },
+    {
+      "id": 1363,
+      "name": "Chant of Victory",
+      "eligible": [
+        116
+      ],
+      "direct": [
+        {
+          "classId": 116,
+          "firstLevel": 78
+        }
+      ]
+    },
+    {
+      "id": 1366,
+      "name": "Seal of Despair",
+      "eligible": [
+        115
+      ],
+      "direct": [
+        {
+          "classId": 115,
+          "firstLevel": 78
+        }
+      ]
+    },
+    {
+      "id": 1367,
+      "name": "Seal of Disease",
+      "eligible": [
+        115
+      ],
+      "direct": [
+        {
+          "classId": 115,
+          "firstLevel": 76
+        }
+      ]
+    },
+    {
+      "id": 1388,
+      "name": "Greater Might",
+      "eligible": [
+        17,
+        98
+      ],
+      "direct": [
+        {
+          "classId": 17,
+          "firstLevel": 58
+        }
+      ]
+    },
+    {
+      "id": 1389,
+      "name": "Greater Shield",
+      "eligible": [
+        17,
+        98
+      ],
+      "direct": [
+        {
+          "classId": 17,
+          "firstLevel": 58
+        }
+      ]
+    },
+    {
+      "id": 1390,
+      "name": "War Chant",
+      "eligible": [
+        52,
+        116
+      ],
+      "direct": [
+        {
+          "classId": 52,
+          "firstLevel": 58
+        }
+      ]
+    },
+    {
+      "id": 1391,
+      "name": "Earth Chant",
+      "eligible": [
+        52,
+        116
+      ],
+      "direct": [
+        {
+          "classId": 52,
+          "firstLevel": 58
+        }
+      ]
+    },
+    {
+      "id": 1392,
+      "name": "Holy Resistance",
+      "eligible": [
+        17,
+        98
+      ],
+      "direct": [
+        {
+          "classId": 17,
+          "firstLevel": 58
+        }
+      ]
+    },
+    {
+      "id": 1393,
+      "name": "Unholy Resistance",
+      "eligible": [
+        17,
+        98
+      ],
+      "direct": [
+        {
+          "classId": 17,
+          "firstLevel": 58
+        }
+      ]
+    },
+    {
+      "id": 1395,
+      "name": "Erase",
+      "eligible": [
+        17,
+        98
+      ],
+      "direct": [
+        {
+          "classId": 17,
+          "firstLevel": 56
+        }
+      ]
+    },
+    {
+      "id": 1398,
+      "name": "Mana Burn",
+      "eligible": [
+        17,
+        98
+      ],
+      "direct": [
+        {
+          "classId": 17,
+          "firstLevel": 56
+        }
+      ]
+    },
+    {
+      "id": 1405,
+      "name": "Divine Inspiration",
+      "eligible": [
+        17,
+        51,
+        52,
+        98,
+        115,
+        116
+      ],
+      "direct": [
+        {
+          "classId": 17,
+          "firstLevel": 52
+        },
+        {
+          "classId": 51,
+          "firstLevel": 52
+        },
+        {
+          "classId": 52,
+          "firstLevel": 52
+        },
+        {
+          "classId": 98,
+          "firstLevel": 76
+        },
+        {
+          "classId": 115,
+          "firstLevel": 76
+        },
+        {
+          "classId": 116,
+          "firstLevel": 76
+        }
+      ]
+    },
+    {
+      "id": 1411,
+      "name": "Mystic Immunity",
+      "eligible": [
+        98
+      ],
+      "direct": [
+        {
+          "classId": 98,
+          "firstLevel": 79
+        }
+      ]
+    },
+    {
+      "id": 1412,
+      "name": "Spell Turning",
+      "eligible": [
+        98
+      ],
+      "direct": [
+        {
+          "classId": 98,
+          "firstLevel": 79
+        }
+      ]
+    },
+    {
+      "id": 1427,
+      "name": "Flames of Invincibility",
+      "eligible": [
+        115
+      ],
+      "direct": [
+        {
+          "classId": 115,
+          "firstLevel": 80
+        }
+      ]
+    },
+    {
+      "id": 1429,
+      "name": "Gate Chant",
+      "eligible": [
+        116
+      ],
+      "direct": [
+        {
+          "classId": 116,
+          "firstLevel": 78
+        }
+      ]
+    }
+  ],
+  "reviewCandidates": [
+    1002,
+    1006,
+    1007,
+    1009,
+    1010,
+    1035,
+    1040,
+    1062,
+    1068,
+    1077,
+    1085,
+    1086,
+    1096,
+    1099,
+    1104,
+    1108,
+    1204,
+    1208,
+    1209,
+    1210,
+    1213,
+    1229,
+    1242,
+    1243,
+    1246,
+    1247,
+    1248,
+    1251,
+    1252,
+    1253,
+    1284,
+    1308,
+    1309,
+    1310,
+    1356,
+    1358,
+    1359,
+    1362,
+    1363,
+    1366,
+    1367,
+    1388,
+    1389,
+    1390,
+    1391,
+    1429
+  ],
+  "constraints": {
+    "canonicalIdentity": 256,
+    "independentTapHold": 254,
+    "talentUniqueness": 234,
+    "naturalOnlyWisdomHealth": 232
+  },
+  "pending": [
+    "Review buff effect families across different skill IDs without merging distinct source identities",
+    "Define ally targeting and party versus clan adaptations",
+    "Review stacking, refresh, dispel, costs and duration",
+    "Approve layouts and talents; runtime integration"
+  ]
+}
