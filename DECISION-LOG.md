@@ -723,3 +723,7 @@ Exclude Power Break (115) throughout Palus Knight, Shillien Knight and Shillien 
 
 ### Decision 252 — Shillien Templar Shield Bash (owner approved, option A)
 Tap E Judgment, hold E Shield Bash (352), independent effects and costs with shared slot cooldown. Shield required; reuse approved Human tank Shield Bash interrupt and caster-specific target lockout semantics; launched projectiles unaffected. Vengeance excluded under global Ultimate Defense family rule. Source acquisition and numeric verification pending. Structured/class-page/runtime synchronization pending.
+
+
+### Decision 254 — Independent Tap/Hold cooldowns (global owner correction)
+Tap and Hold share only a physical input slot, never a cooldown. Each distinct skill retains independent cooldown, MP cost, availability and execution checks. Default UI displays the primary (Tap) skill icon and its own radial opacity cooldown overlay. Holding switches display to the secondary skill icon and its own cooldown overlay; execute only if that skill is available, otherwise display its cooldown without execution. On release restore primary icon; both timers continue independently regardless of display. Supersedes all previous shared-slot cooldown statements globally, including Human and Dark Fighter lineages, without changing explicitly fused single skills or shared resource pools. Recalculate Life Leech talent balance without Freezing Strike cooldown contention. Structured/runtime synchronization and UI/input tests pending.
