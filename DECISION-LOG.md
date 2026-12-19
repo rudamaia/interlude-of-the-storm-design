@@ -635,3 +635,7 @@ Retain Dual Weapon Mastery specialization and redesign the two former Fire/Vampi
 
 ### Decision 230 — Ultimate defensive skill family (owner approved, option B)
 Exclude Ultimate Defense and Ultimate Evasion globally from the MOBA to preserve combat pacing. Review advanced family variants, including Vengeance and Ultimate Escape, for exclusion on the same rationale; audit source identities and mechanics before finalizing variant-specific dispositions. Remove dependencies in combined skills and talents and review vacated slots individually across all affected classes, including previously approved Human Fighter trees. Do not introduce equivalent extreme defensive windows as automatic replacements. Class pages, structured records, progression, handoff, balance backlog and runtime synchronization remain pending.
+
+
+### Decision 231 — Bladedancer level-25 individual builds (owner approved, options B and C)
+Supersede decision 228's group amplification direction and resolve the open decision 229. Retain Dual Weapon Mastery (+100% natural P.Atk contribution). Martial Discipline increases personal P.Def and M.Def passively. Arcane Ritual increases personal maximum MP and MP regeneration. No talent directly amplifies dance buffs on allies or the caster. Numerical values for the two new talents remain pending balance, including overlap with armor mastery and Inner Rhythm. Structured/class-page/runtime synchronization pending.
