@@ -1,0 +1,66 @@
+{
+  "schemaVersion": 1,
+  "status": "approved rule migration; not wired to runtime",
+  "rules": {
+    "defensiveExclusions": {
+      "decision": 230,
+      "excluded": [
+        "Ultimate Defense",
+        "Ultimate Evasion"
+      ],
+      "variantReview": [
+        "Ultimate Escape"
+      ],
+      "explicitClassExclusions": [
+        {
+          "skill": "Vengeance",
+          "classes": [
+            106
+          ],
+          "decision": 252
+        }
+      ],
+      "replacement": "no equivalent extreme defensive window"
+    },
+    "naturalOnlyTalents": {
+      "decision": 232,
+      "skills": [
+        "Wisdom",
+        "Health"
+      ],
+      "preserveNatural": true
+    },
+    "talentUniqueness": {
+      "decision": 234,
+      "scope": "playable ancestry",
+      "key": "effect family",
+      "naturalRanksExempt": true,
+      "replacementsRequireReview": true
+    },
+    "tapHold": {
+      "decision": 254,
+      "sharedPhysicalInput": true,
+      "sharedCooldown": false,
+      "sharedMpCost": false,
+      "independentAvailability": true,
+      "defaultIcon": "tap",
+      "holdIcon": "hold",
+      "unavailableHold": "show cooldown without execution",
+      "releaseIcon": "tap",
+      "timersContinue": true,
+      "fusedSkillsExempt": true
+    },
+    "architecture": {
+      "decision": 256,
+      "canonicalSkillKey": "source skill ID",
+      "eligibilitySeparate": true,
+      "inheritance": true,
+      "explicitOverrides": true
+    }
+  },
+  "pending": [
+    "Resolve advanced defensive variants globally",
+    "Audit class talent conflicts",
+    "Wire generators and runtime"
+  ]
+}
