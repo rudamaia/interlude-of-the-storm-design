@@ -715,3 +715,7 @@ At natural Shield Fortress (322) acquisition, evolve Guard Stance (288) into Shi
 
 ### Decision 250 — Situational Shillien Knight skills (owner approved, option A)
 Exclude Corpse Plague (103), Banish Seraph (450), and Confusion (2) from Shillien Knight and Shillien Templar playable kits; Confusion remains excluded from Palus Knight. No replacement effects or talents. Structured/class-page/runtime synchronization pending.
+
+
+### Decision 251 — Power Break (owner approved, option A)
+Exclude Power Break (115) throughout Palus Knight, Shillien Knight and Shillien Templar. Preserve independent Hex and Phantom Cubic effects; no fusion or replacement talent. Structured/class-page/runtime synchronization pending.
