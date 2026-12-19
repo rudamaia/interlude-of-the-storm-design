@@ -595,3 +595,7 @@ Camouflaged heroes are concealed from enemies at distance but detectable by enem
 
 ### Decision 220 — Dance of Shadows collective break (owner approved, option B)
 All recipients of the same Dance of Shadows cast share its break condition: attacking, using a skill or receiving damage by any affected member terminates camouflage for all remaining recipients of that cast. Movement preserves the effect; proximity detection is temporary revelation, not a break. Independent casts are separate cohorts. Death handling and overlapping casts require explicit validation. Numeric balance and structured/class-page/runtime synchronization pending.
+
+
+### Decision 221 — Dance of Shadows formation (owner approved, option C)
+Dance of Shadows requires continuous formation around the casting Spectral Dancer. If any recipient leaves the permitted radius, camouflage ends for the entire cohort. This is a skill-specific exception to the general timed dance buff rule, not a persistent aura that grants effects to new arrivals. Decision 220 collective break and decision 219 detection remain binding. Radius, death and overlapping-cast handling, numerical balance and structured/class-page/runtime synchronization pending.
