@@ -583,3 +583,7 @@ Exclude Dance of Light (277) from the MOBA Bladedancer/Spectral Dancer kit and a
 
 ### Decision 217 — Dance of Shadows (owner approved, option C)
 Adapt Dance of Shadows into temporary collective camouflage for nearby allies, retaining its movement speed penalty. This is an intentional MOBA departure from original PvE avoidance. Binding, detection, break conditions, duration, cost and acquisition mapping remain open; no numeric values or additional effects approved. Structured/class-page/runtime synchronization pending.
+
+
+### Decision 218 — Dance of Shadows binding (owner approved, option A)
+Spectral Dancer Tap R remains Dance of Medusa; Hold R independently casts Dance of Shadows once naturally acquired. Shadows is not part of any auxiliary dance group. Existing shared-slot cooldown rule applies. Exact acquisition, camouflage detection/break conditions, duration, MP and reuse values remain pending. Structured/class-page/runtime synchronization pending.
