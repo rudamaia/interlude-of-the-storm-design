@@ -651,3 +651,7 @@ Keep Inner Rhythm; seek two replacement talents among original Dark Elf passives
 
 ### Decision 234 — Original passive alternatives and global talent uniqueness (owner approved, option B with amendment)
 Investigate original Dark Elf racial/class passives for Spectral Dancer level-35 alternatives to Wisdom and Health, retaining Inner Rhythm. Globally prohibit offering the same talent/effect-family specialization at multiple talent tiers along a playable class progression. Audit previously approved trees and replace repeated choices; natural passive ranks continue normally and are not talent repetitions. Do not silently choose replacements. Structured/class-page/runtime synchronization pending.
+
+
+### Decision 235 — Spectral Dancer talent identity (owner approved, option C)
+Retain Inner Rhythm and review the two remaining level-35 talent choices individually. Reject borrowing Quick Step from the Rogue branch for Bladedancer; preserve class identity rather than racial eligibility alone. Blade Discipline and Ritual Mastery remain unapproved proposals. No new numerical modifiers approved. Structured synchronization pending.
