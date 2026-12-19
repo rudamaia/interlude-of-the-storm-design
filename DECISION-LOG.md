@@ -571,3 +571,7 @@ Each dance is learned independently at its mapped Interlude acquisition level. A
 
 ### Decision 213 — Segmented dance casting (owner approved)
 Supersedes decision 212 simultaneous completion and aggregate end-of-cast MP payment. One continuous animation with a segmented cast bar; each learned dance has its own cast duration. At each segment completion, charge its individual MP cost including progressive surcharge and Inner Rhythm, and apply its buff to eligible allies in range at that instant. Forced interruption (including stun) or voluntary cancellation stops remaining segments without undoing completed buffs or refunding their MP. Uncompleted segments do not consume MP or apply buffs. Group order, insufficient-MP handling, exact progression and structured/runtime synchronization remain pending.
+
+
+### Decision 215 — Stable auxiliary aura bindings (owner approved, option C)
+Attack Aura occupies auxiliary key 2 and Defense Aura key 4 from their respective natural acquisitions in the Dark Fighter/Palus Knight/Bladedancer lineage. Fighter Core and Mage Core unlock on keys 1 and 3 independently. Attack Aura is replaced when Vampire unlocks key 2; Defense Aura is replaced when the first defensive dance unlocks key 4. No shifting or compaction. Supersedes decision 212 aura bindings/replacement rule only. Exact acquisition levels and other Dark Fighter branches' bindings remain subject to review; structured/class-page/runtime synchronization pending.
