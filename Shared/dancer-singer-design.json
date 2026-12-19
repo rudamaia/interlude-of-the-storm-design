@@ -1,0 +1,762 @@
+{
+  "status": "partial migration; Elf source only",
+  "source": "Shared/resolved-source-trees.json",
+  "classes": [
+    {
+      "id": 21,
+      "name": "SWORDSINGER"
+    },
+    {
+      "id": 34,
+      "name": "BLADEDANCER"
+    },
+    {
+      "id": 100,
+      "name": "SWORD_MUSE"
+    },
+    {
+      "id": 107,
+      "name": "SPECTRAL_DANCER"
+    }
+  ],
+  "skills": [
+    {
+      "id": 2,
+      "name": "Confusion",
+      "eligible": [
+        34,
+        107
+      ]
+    },
+    {
+      "id": 3,
+      "name": "Power Strike",
+      "eligible": [
+        21,
+        34,
+        100,
+        107
+      ]
+    },
+    {
+      "id": 15,
+      "name": "Charm",
+      "eligible": [
+        21,
+        100
+      ]
+    },
+    {
+      "id": 16,
+      "name": "Mortal Blow",
+      "eligible": [
+        21,
+        34,
+        100,
+        107
+      ]
+    },
+    {
+      "id": 21,
+      "name": "Poison Recovery",
+      "eligible": [
+        21,
+        100
+      ]
+    },
+    {
+      "id": 28,
+      "name": "Aggression",
+      "eligible": [
+        21,
+        34,
+        100,
+        107
+      ]
+    },
+    {
+      "id": 56,
+      "name": "Power Shot",
+      "eligible": [
+        21,
+        34,
+        100,
+        107
+      ]
+    },
+    {
+      "id": 58,
+      "name": "Elemental Heal",
+      "eligible": [
+        21,
+        100
+      ]
+    },
+    {
+      "id": 61,
+      "name": "Cure Bleeding",
+      "eligible": [
+        21,
+        100
+      ]
+    },
+    {
+      "id": 70,
+      "name": "Drain Health",
+      "eligible": [
+        34,
+        107
+      ]
+    },
+    {
+      "id": 77,
+      "name": "Attack Aura",
+      "eligible": [
+        21,
+        34,
+        100,
+        107
+      ]
+    },
+    {
+      "id": 84,
+      "name": "Poison Blade Dance",
+      "eligible": [
+        34,
+        107
+      ]
+    },
+    {
+      "id": 91,
+      "name": "Defense Aura",
+      "eligible": [
+        21,
+        34,
+        100,
+        107
+      ]
+    },
+    {
+      "id": 98,
+      "name": "Sword Symphony",
+      "eligible": [
+        21,
+        100
+      ]
+    },
+    {
+      "id": 102,
+      "name": "Entangle",
+      "eligible": [
+        21,
+        100
+      ]
+    },
+    {
+      "id": 105,
+      "name": "Freezing Strike",
+      "eligible": [
+        34,
+        107
+      ]
+    },
+    {
+      "id": 110,
+      "name": "Ultimate Defense",
+      "eligible": [
+        21,
+        34,
+        100,
+        107
+      ]
+    },
+    {
+      "id": 112,
+      "name": "Deflect Arrow",
+      "eligible": [
+        21,
+        34,
+        100,
+        107
+      ]
+    },
+    {
+      "id": 115,
+      "name": "Power Break",
+      "eligible": [
+        34,
+        107
+      ]
+    },
+    {
+      "id": 122,
+      "name": "Hex",
+      "eligible": [
+        34,
+        107
+      ]
+    },
+    {
+      "id": 123,
+      "name": "Spirit Barrier",
+      "eligible": [
+        21,
+        100
+      ]
+    },
+    {
+      "id": 129,
+      "name": "Poison",
+      "eligible": [
+        34,
+        107
+      ]
+    },
+    {
+      "id": 141,
+      "name": "Weapon Mastery",
+      "eligible": [
+        21,
+        34,
+        100,
+        107
+      ]
+    },
+    {
+      "id": 142,
+      "name": "Armor Mastery",
+      "eligible": [
+        21,
+        34,
+        100,
+        107
+      ]
+    },
+    {
+      "id": 144,
+      "name": "Dual Weapon Mastery",
+      "eligible": [
+        34,
+        107
+      ]
+    },
+    {
+      "id": 147,
+      "name": "Magic Resistance",
+      "eligible": [
+        21,
+        34,
+        100,
+        107
+      ]
+    },
+    {
+      "id": 153,
+      "name": "Shield Mastery",
+      "eligible": [
+        21,
+        34,
+        100,
+        107
+      ]
+    },
+    {
+      "id": 191,
+      "name": "Focus Mind",
+      "eligible": [
+        21,
+        34,
+        100,
+        107
+      ]
+    },
+    {
+      "id": 194,
+      "name": "Lucky",
+      "eligible": [
+        21,
+        34,
+        100,
+        107
+      ]
+    },
+    {
+      "id": 196,
+      "name": "Holy Blade",
+      "eligible": [
+        21,
+        100
+      ]
+    },
+    {
+      "id": 217,
+      "name": "Sword Blunt Mastery",
+      "eligible": [
+        21,
+        34,
+        100,
+        107
+      ]
+    },
+    {
+      "id": 223,
+      "name": "Sting",
+      "eligible": [
+        34,
+        107
+      ]
+    },
+    {
+      "id": 230,
+      "name": "Sprint",
+      "eligible": [
+        21,
+        100
+      ]
+    },
+    {
+      "id": 232,
+      "name": "Heavy Armor Mastery",
+      "eligible": [
+        21,
+        34,
+        100,
+        107
+      ]
+    },
+    {
+      "id": 239,
+      "name": "Expertise D",
+      "eligible": [
+        21,
+        34,
+        100,
+        107
+      ]
+    },
+    {
+      "id": 264,
+      "name": "Song of Earth",
+      "eligible": [
+        21,
+        100
+      ]
+    },
+    {
+      "id": 265,
+      "name": "Song of Life",
+      "eligible": [
+        21,
+        100
+      ]
+    },
+    {
+      "id": 266,
+      "name": "Song of Water",
+      "eligible": [
+        21,
+        100
+      ]
+    },
+    {
+      "id": 267,
+      "name": "Song of Warding",
+      "eligible": [
+        21,
+        100
+      ]
+    },
+    {
+      "id": 268,
+      "name": "Song of Wind",
+      "eligible": [
+        21,
+        100
+      ]
+    },
+    {
+      "id": 269,
+      "name": "Song of Hunter",
+      "eligible": [
+        21,
+        100
+      ]
+    },
+    {
+      "id": 270,
+      "name": "Song of Invocation",
+      "eligible": [
+        21,
+        100
+      ]
+    },
+    {
+      "id": 271,
+      "name": "Dance of Warrior",
+      "eligible": [
+        34,
+        107
+      ]
+    },
+    {
+      "id": 272,
+      "name": "Dance of Inspiration",
+      "eligible": [
+        34,
+        107
+      ]
+    },
+    {
+      "id": 273,
+      "name": "Dance of Mystic",
+      "eligible": [
+        34,
+        107
+      ]
+    },
+    {
+      "id": 274,
+      "name": "Dance of Fire",
+      "eligible": [
+        34,
+        107
+      ]
+    },
+    {
+      "id": 275,
+      "name": "Dance of Fury",
+      "eligible": [
+        34,
+        107
+      ]
+    },
+    {
+      "id": 276,
+      "name": "Dance of Concentration",
+      "eligible": [
+        34,
+        107
+      ]
+    },
+    {
+      "id": 277,
+      "name": "Dance of Light",
+      "eligible": [
+        34,
+        107
+      ]
+    },
+    {
+      "id": 294,
+      "name": "Shadow Sense",
+      "eligible": [
+        34,
+        107
+      ]
+    },
+    {
+      "id": 304,
+      "name": "Song of Vitality",
+      "eligible": [
+        21,
+        100
+      ]
+    },
+    {
+      "id": 305,
+      "name": "Song of Vengeance",
+      "eligible": [
+        21,
+        100
+      ]
+    },
+    {
+      "id": 306,
+      "name": "Song of Flame Guard",
+      "eligible": [
+        21,
+        100
+      ]
+    },
+    {
+      "id": 307,
+      "name": "Dance of Aqua Guard",
+      "eligible": [
+        34,
+        107
+      ]
+    },
+    {
+      "id": 308,
+      "name": "Song of Storm Guard",
+      "eligible": [
+        21,
+        100
+      ]
+    },
+    {
+      "id": 309,
+      "name": "Dance of Earth Guard",
+      "eligible": [
+        34,
+        107
+      ]
+    },
+    {
+      "id": 310,
+      "name": "Dance of Vampire",
+      "eligible": [
+        34,
+        107
+      ]
+    },
+    {
+      "id": 311,
+      "name": "Dance of Protection",
+      "eligible": [
+        34,
+        107
+      ]
+    },
+    {
+      "id": 328,
+      "name": "Wisdom",
+      "eligible": [
+        100,
+        107
+      ]
+    },
+    {
+      "id": 329,
+      "name": "Health",
+      "eligible": [
+        100,
+        107
+      ]
+    },
+    {
+      "id": 349,
+      "name": "Song of Renewal",
+      "eligible": [
+        100
+      ]
+    },
+    {
+      "id": 363,
+      "name": "Song of Meditation",
+      "eligible": [
+        100
+      ]
+    },
+    {
+      "id": 364,
+      "name": "Song of Champion",
+      "eligible": [
+        100
+      ]
+    },
+    {
+      "id": 365,
+      "name": "Dance of Siren",
+      "eligible": [
+        107
+      ]
+    },
+    {
+      "id": 366,
+      "name": "Dance of Shadow",
+      "eligible": [
+        107
+      ]
+    },
+    {
+      "id": 367,
+      "name": "Dance of Medusa",
+      "eligible": [
+        107
+      ]
+    },
+    {
+      "id": 402,
+      "name": "Arrest",
+      "eligible": [
+        21,
+        34,
+        100,
+        107
+      ]
+    },
+    {
+      "id": 407,
+      "name": "Psycho Symphony",
+      "eligible": [
+        21,
+        100
+      ]
+    },
+    {
+      "id": 408,
+      "name": "Demonic Blade Dance",
+      "eligible": [
+        34,
+        107
+      ]
+    },
+    {
+      "id": 426,
+      "name": "Battle Force",
+      "eligible": [
+        100,
+        107
+      ]
+    },
+    {
+      "id": 428,
+      "name": "Inner Rhythm",
+      "eligible": [
+        100,
+        107
+      ]
+    },
+    {
+      "id": 437,
+      "name": "Song of Silence",
+      "eligible": [
+        100
+      ]
+    },
+    {
+      "id": 455,
+      "name": "Symbol of Noise",
+      "eligible": [
+        100,
+        107
+      ]
+    },
+    {
+      "id": 1320,
+      "name": "Create Common Item",
+      "eligible": [
+        21,
+        34,
+        100,
+        107
+      ]
+    },
+    {
+      "id": 1322,
+      "name": "Common Craft",
+      "eligible": [
+        21,
+        34,
+        100,
+        107
+      ]
+    },
+    {
+      "id": 1405,
+      "name": "Divine Inspiration",
+      "eligible": [
+        21,
+        34,
+        100,
+        107
+      ]
+    }
+  ],
+  "approvedDarkElf": {
+    "sequence": {
+      "decision": 213,
+      "continuousSegmentedCast": true,
+      "applyAndChargeAtSegmentCompletion": true,
+      "cancelPreservesCompletedSegments": true,
+      "proximityPerSegment": true,
+      "innerRhythmPerDance": true
+    },
+    "groups": {
+      "fighter": [
+        "Dance of Fury",
+        "Dance of Fire",
+        "Dance of Warrior",
+        "Dance of Inspiration"
+      ],
+      "sustain": [
+        "Dance of Vampire"
+      ],
+      "mage": [
+        "Dance of Concentration",
+        "Dance of Mystic",
+        "Dance of Siren"
+      ],
+      "defense": [
+        "Dance of Protection",
+        "Dance of Earth Guard",
+        "Dance of Aqua Guard"
+      ]
+    },
+    "excluded": [
+      277
+    ],
+    "auraEvolution": {
+      "decision": 215,
+      "attackAura": "Vampire",
+      "defenseAura": "first defensive dance"
+    },
+    "layout": {
+      "Q": "Arrest",
+      "W": "Hex",
+      "E": {
+        "tap": "Sting",
+        "hold": "Demonic Blade Dance + Poison"
+      },
+      "D": {
+        "tap": "Freezing Strike",
+        "hold": "Drain Health"
+      },
+      "R": {
+        "tap": "Dance of Medusa",
+        "hold": "Dance of Shadows"
+      }
+    },
+    "talents": {
+      "15": [
+        "Magic Resistance",
+        "Focus Mind",
+        "Heavy Armor Mastery"
+      ],
+      "25": [
+        "Dual Weapon Mastery",
+        "Martial Discipline",
+        "Arcane Ritual"
+      ],
+      "35": [
+        "Inner Rhythm",
+        "Blade Discipline",
+        "Vampiric Blade"
+      ]
+    },
+    "talentEffects": {
+      "bladeDiscipline": {
+        "decision": 237,
+        "dualSwordAttackSpeedPercent": 10
+      },
+      "vampiricBlade": {
+        "decision": 238,
+        "meleeBasicLifestealPercent": 5,
+        "stacksWithDanceOfVampire": true,
+        "personalOnly": true
+      },
+      "innerRhythm": {
+        "costReductionPercent": 20
+      },
+      "noCastTimeTalent": true
+    },
+    "tapHoldIndependent": 254
+  },
+  "pending": [
+    "Verify full Shadows contract and source effects before runtime",
+    "Song grouping and shared sequence applicability not approved",
+    "Audit source acquisition timing and group bindings",
+    "Runtime integration"
+  ]
+}
