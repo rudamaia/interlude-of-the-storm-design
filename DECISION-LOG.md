@@ -687,3 +687,7 @@ Life Leech (289) replaces Drain Health (70) upon acquisition in Shillien Knight.
 
 ### Decision 243 — Automatic Cubics (owner approved, option D)
 Shillien Knight and Shillien Templar automatically maintain learned Phantom (33), Vampiric (22), and Viper (278) Cubics while alive, subject to natural Cubic Mastery capacity and acquisition progression (C6 levels 40, 43, 49 respectively). No active binding, summoning MP cost or manual refresh. Despawn on death and automatically return on revival/respawn. Independent proc clocks and effects; no autonomous enemy acquisition outside owner combat. Preserve existing valid target, vision and range restrictions. Potency, proc frequency and detailed target selection deferred to balance. Poison remains independently available pending kit review. Supersedes manual timed summoning rules. Structured synchronization pending.
+
+
+### Decision 244 — Shillien Knight Hex and Poison (owner approved, option A)
+W tap Hex (122), hold Poison (129), independent effects, costs and ranks with shared slot cooldown. Preserve Poison before Hex acquisition. Automatic Viper Cubic remains independent; no change to its proc behavior. Structured synchronization pending.
