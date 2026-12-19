@@ -1133,7 +1133,46 @@
         "Lionheart",
         "Polearm Mastery"
       ],
-      "auxiliary": "Focus Attack tap; Thrill Fight hold if selected"
+      "auxiliary": {
+        "decisions": [
+          182,
+          187
+        ],
+        "1": {
+          "skill": "Focus Attack",
+          "id": 317,
+          "type": "natural toggle"
+        },
+        "2": {
+          "skill": "Thrill Fight",
+          "id": 130,
+          "type": "selected timed active buff",
+          "durationSeconds": 30,
+          "cooldownSeconds": 60,
+          "cooldownStarts": "activation",
+          "voluntaryCancel": false,
+          "recurringMp": false,
+          "attackSpeedPercent": [
+            5,
+            10
+          ],
+          "movementSpeedPercent": -20,
+          "activationMp": [
+            21,
+            25
+          ],
+          "mobaRankAcquisitionLevels": [
+            25,
+            26
+          ]
+        },
+        "sharedHold": false,
+        "freedMainBarSlot": "unassigned pending review",
+        "doesNotGrant": [
+          "Accuracy",
+          "Vicious Stance"
+        ]
+      }
     },
     "duelist": {
       "id": 88,

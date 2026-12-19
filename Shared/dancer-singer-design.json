@@ -671,7 +671,16 @@
       "applyAndChargeAtSegmentCompletion": true,
       "cancelPreservesCompletedSegments": true,
       "proximityPerSegment": true,
-      "innerRhythmPerDance": true
+      "innerRhythmPerDance": true,
+      "decisions": [
+        212,
+        213
+      ],
+      "pending": [
+        "segment order",
+        "insufficient MP handling",
+        "exact progression"
+      ]
     },
     "groups": {
       "fighter": [
@@ -700,7 +709,13 @@
     "auraEvolution": {
       "decision": 215,
       "attackAura": "Vampire",
-      "defenseAura": "first defensive dance"
+      "defenseAura": "first defensive dance",
+      "auxiliary": {
+        "1": "Fighter Core",
+        "2": "Attack Aura until Vampire",
+        "3": "Mage Core",
+        "4": "Defense Aura until first defensive dance"
+      }
     },
     "layout": {
       "Q": "Arrest",
@@ -747,14 +762,77 @@
         "personalOnly": true
       },
       "innerRhythm": {
-        "costReductionPercent": 20
+        "costReductionPercent": 20,
+        "totalCostMultiplier": 0.8
       },
-      "noCastTimeTalent": true
+      "noCastTimeTalent": true,
+      "martialDiscipline": {
+        "decision": 231,
+        "personal": [
+          "P.Def",
+          "M.Def"
+        ],
+        "values": "pending"
+      },
+      "arcaneRitual": {
+        "decision": 231,
+        "personal": [
+          "max MP",
+          "MP regeneration"
+        ],
+        "values": "pending"
+      }
     },
-    "tapHoldIndependent": 254
+    "tapHoldIndependent": 254,
+    "shadows": {
+      "sourceId": 366,
+      "scope": [
+        107
+      ],
+      "decisions": [
+        217,
+        218,
+        219,
+        220,
+        221,
+        222,
+        223,
+        224,
+        225,
+        254
+      ],
+      "binding": {
+        "tapR": "Dance of Medusa",
+        "holdR": "Dance of Shadows",
+        "independentCooldown": true
+      },
+      "group": "one cohort per successful cast, no later arrivals",
+      "effect": "collective camouflage with movement penalty",
+      "permanentCollectiveBreak": [
+        "any affected member attacks",
+        "any affected member casts a skill",
+        "any affected member receives damage",
+        "any affected member is detected by enemy proximity, tower or explicit reveal",
+        "any affected member leaves permitted formation radius"
+      ],
+      "reconceal": false,
+      "formation": "follow caster at caster speed; stop when caster stops; individual movement command overrides at own speed and destination without itself breaking camouflage; resume from new offset on arrival if still camouflaged and in radius; each member navigates legally; no wall traversal or teleportation",
+      "followEndsWithCamouflage": true,
+      "pending": [
+        "duration",
+        "formation and detection radii",
+        "movement penalty",
+        "MP cost",
+        "reuse",
+        "acquisition mapping",
+        "death handling",
+        "overlapping casts",
+        "numeric validation"
+      ]
+    }
   },
   "pending": [
-    "Verify full Shadows contract and source effects before runtime",
+    "Verify Shadows numerical parameters and unresolved behavior before runtime",
     "Song grouping and shared sequence applicability not approved",
     "Audit source acquisition timing and group bindings",
     "Runtime integration"

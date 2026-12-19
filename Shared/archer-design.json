@@ -419,6 +419,16 @@
     "tapHold": {
       "decision": 254,
       "independentCooldown": true
+    },
+    "lethal": {
+      "rule": "global-design-rules.json#rules.lethal",
+      "decisions": [
+        54,
+        55,
+        56,
+        57
+      ],
+      "legacyLowHealthPayoff": "superseded"
     }
   },
   "reviewedLayouts": {
@@ -492,7 +502,7 @@
   "pending": [
     "Elf design approval",
     "Reconcile Q/W layouts and inherited Rogue skills",
-    "Lethal Shot conflicting lethal mechanics",
+    "Verify Lethal Shot proc eligibility, rates and damage ordering under global decisions 54–57",
     "Replace talent-gated Vicious Stance and audit repeated talents",
     "Runtime integration"
   ]

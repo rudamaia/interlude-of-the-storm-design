@@ -56,6 +56,29 @@
       "eligibilitySeparate": true,
       "inheritance": true,
       "explicitOverrides": true
+    },
+    "lethal": {
+      "decisions": [
+        54,
+        55,
+        56,
+        57
+      ],
+      "supersedes": "legacy low-health payoff",
+      "combatPoints": false,
+      "activation": "probabilistic; no target HP threshold",
+      "halfLethal": "remove half current HP in PvP and PvE",
+      "fullLethal": {
+        "pvp": "set target HP to 1",
+        "pve": "kill eligible non-boss monster",
+        "bossImmune": true
+      },
+      "pending": [
+        "skill-specific eligibility",
+        "proc rates",
+        "damage ordering",
+        "balance verification"
+      ]
     }
   },
   "pending": [

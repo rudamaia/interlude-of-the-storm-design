@@ -467,6 +467,17 @@
     "tapHold": {
       "decision": 254,
       "independentCooldown": true
+    },
+    "lethal": {
+      "rule": "global-design-rules.json#rules.lethal",
+      "decisions": [
+        54,
+        55,
+        56,
+        57
+      ],
+      "legacyLowHealthPayoff": "superseded",
+      "status": "approved conceptual rule; individual proc eligibility and numerical validation pending"
     }
   },
   "reviewedOverrides": {
@@ -529,11 +540,6 @@
     }
   },
   "conflicts": [
-    {
-      "topic": "Lethal",
-      "human": "low-health payoff, no random automatic kill",
-      "darkElf": "legacy Half/Full Lethal; reconcile before canonical effect publication"
-    },
     {
       "topic": "Inherited Rogue active bindings",
       "status": "pending shared layout and evolution review"

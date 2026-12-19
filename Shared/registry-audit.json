@@ -1,0 +1,424 @@
+{
+  "counts": {
+    "directSourceRows": 13798,
+    "findingsByKind": {
+      "legacy_policy_conflict": 19,
+      "outside_source_ancestry_review": 6,
+      "repeated_legacy_talent_id": 3
+    },
+    "legacyClassesAudited": 27,
+    "resolvedClassSkillRanks": 35664,
+    "sameNameDistinctIdGroups": 7,
+    "skillsWithPolicyReferences": 11,
+    "sourceClasses": 89,
+    "sourceSkillIds": 602
+  },
+  "findings": [
+    {
+      "classId": 0,
+      "kind": "outside_source_ancestry_review",
+      "names": [
+        "Boost Attack Speed"
+      ],
+      "role": "talent",
+      "roster": "HumanFighter/classes.json",
+      "skillId": 168
+    },
+    {
+      "classId": 0,
+      "kind": "outside_source_ancestry_review",
+      "names": [
+        "Boost Evasion"
+      ],
+      "role": "talent",
+      "roster": "HumanFighter/classes.json",
+      "skillId": 198
+    },
+    {
+      "classId": 0,
+      "kind": "outside_source_ancestry_review",
+      "names": [
+        "Boost HP"
+      ],
+      "role": "talent",
+      "roster": "HumanFighter/classes.json",
+      "skillId": 211
+    },
+    {
+      "classId": 1,
+      "decision": 234,
+      "earlierClassId": 0,
+      "kind": "repeated_legacy_talent_id",
+      "names": [
+        "Boost HP"
+      ],
+      "roster": "HumanFighter/classes.json",
+      "skillId": 211
+    },
+    {
+      "classId": 4,
+      "kind": "outside_source_ancestry_review",
+      "names": [
+        "Guard Stance"
+      ],
+      "role": "active",
+      "roster": "HumanFighter/classes.json",
+      "skillId": 288
+    },
+    {
+      "classId": 7,
+      "decision": 234,
+      "earlierClassId": 0,
+      "kind": "repeated_legacy_talent_id",
+      "names": [
+        "Boost Evasion"
+      ],
+      "roster": "HumanFighter/classes.json",
+      "skillId": 198
+    },
+    {
+      "classId": 5,
+      "decisions": [
+        230
+      ],
+      "kind": "legacy_policy_conflict",
+      "names": [
+        "Ultimate Defense"
+      ],
+      "role": "active",
+      "roster": "HumanFighter/classes.json",
+      "skillId": 110
+    },
+    {
+      "classId": 6,
+      "kind": "outside_source_ancestry_review",
+      "names": [
+        "Lionheart"
+      ],
+      "role": "talent",
+      "roster": "HumanFighter/classes.json",
+      "skillId": 287
+    },
+    {
+      "classId": 8,
+      "kind": "outside_source_ancestry_review",
+      "names": [
+        "Focus Chance"
+      ],
+      "role": "talent",
+      "roster": "HumanFighter/classes.json",
+      "skillId": 356
+    },
+    {
+      "classId": 88,
+      "decisions": [
+        232
+      ],
+      "kind": "legacy_policy_conflict",
+      "names": [
+        "Wisdom"
+      ],
+      "role": "talent",
+      "roster": "HumanFighter/classes.json",
+      "skillId": 328
+    },
+    {
+      "classId": 88,
+      "decisions": [
+        232
+      ],
+      "kind": "legacy_policy_conflict",
+      "names": [
+        "Health"
+      ],
+      "role": "talent",
+      "roster": "HumanFighter/classes.json",
+      "skillId": 329
+    },
+    {
+      "classId": 89,
+      "decisions": [
+        232
+      ],
+      "kind": "legacy_policy_conflict",
+      "names": [
+        "Wisdom"
+      ],
+      "role": "talent",
+      "roster": "HumanFighter/classes.json",
+      "skillId": 328
+    },
+    {
+      "classId": 89,
+      "decisions": [
+        232
+      ],
+      "kind": "legacy_policy_conflict",
+      "names": [
+        "Health"
+      ],
+      "role": "talent",
+      "roster": "HumanFighter/classes.json",
+      "skillId": 329
+    },
+    {
+      "classId": 90,
+      "decisions": [
+        232
+      ],
+      "kind": "legacy_policy_conflict",
+      "names": [
+        "Wisdom"
+      ],
+      "role": "talent",
+      "roster": "HumanFighter/classes.json",
+      "skillId": 328
+    },
+    {
+      "classId": 90,
+      "decisions": [
+        232
+      ],
+      "kind": "legacy_policy_conflict",
+      "names": [
+        "Health"
+      ],
+      "role": "talent",
+      "roster": "HumanFighter/classes.json",
+      "skillId": 329
+    },
+    {
+      "classId": 90,
+      "decision": 234,
+      "earlierClassId": 4,
+      "kind": "repeated_legacy_talent_id",
+      "names": [
+        "Shield Mastery"
+      ],
+      "roster": "HumanFighter/classes.json",
+      "skillId": 153
+    },
+    {
+      "classId": 91,
+      "decisions": [
+        232
+      ],
+      "kind": "legacy_policy_conflict",
+      "names": [
+        "Wisdom"
+      ],
+      "role": "talent",
+      "roster": "HumanFighter/classes.json",
+      "skillId": 328
+    },
+    {
+      "classId": 91,
+      "decisions": [
+        232
+      ],
+      "kind": "legacy_policy_conflict",
+      "names": [
+        "Health"
+      ],
+      "role": "talent",
+      "roster": "HumanFighter/classes.json",
+      "skillId": 329
+    },
+    {
+      "classId": 92,
+      "decisions": [
+        232
+      ],
+      "kind": "legacy_policy_conflict",
+      "names": [
+        "Wisdom"
+      ],
+      "role": "talent",
+      "roster": "HumanFighter/classes.json",
+      "skillId": 328
+    },
+    {
+      "classId": 93,
+      "decisions": [
+        232
+      ],
+      "kind": "legacy_policy_conflict",
+      "names": [
+        "Wisdom"
+      ],
+      "role": "talent",
+      "roster": "HumanFighter/classes.json",
+      "skillId": 328
+    },
+    {
+      "classId": 32,
+      "decisions": [
+        230
+      ],
+      "kind": "legacy_policy_conflict",
+      "names": [
+        "Ultimate Defense"
+      ],
+      "role": "active",
+      "roster": "DarkFighter/classes.json",
+      "skillId": 110
+    },
+    {
+      "classId": 106,
+      "decisions": [
+        252
+      ],
+      "kind": "legacy_policy_conflict",
+      "names": [
+        "Vengeance"
+      ],
+      "role": "active",
+      "roster": "DarkFighter/classes.json",
+      "skillId": 368
+    },
+    {
+      "classId": 106,
+      "decisions": [
+        232
+      ],
+      "kind": "legacy_policy_conflict",
+      "names": [
+        "Wisdom"
+      ],
+      "role": "talent",
+      "roster": "DarkFighter/classes.json",
+      "skillId": 328
+    },
+    {
+      "classId": 106,
+      "decisions": [
+        232
+      ],
+      "kind": "legacy_policy_conflict",
+      "names": [
+        "Health"
+      ],
+      "role": "talent",
+      "roster": "DarkFighter/classes.json",
+      "skillId": 329
+    },
+    {
+      "classId": 107,
+      "decisions": [
+        232
+      ],
+      "kind": "legacy_policy_conflict",
+      "names": [
+        "Wisdom"
+      ],
+      "role": "talent",
+      "roster": "DarkFighter/classes.json",
+      "skillId": 328
+    },
+    {
+      "classId": 107,
+      "decisions": [
+        232
+      ],
+      "kind": "legacy_policy_conflict",
+      "names": [
+        "Health"
+      ],
+      "role": "talent",
+      "roster": "DarkFighter/classes.json",
+      "skillId": 329
+    },
+    {
+      "classId": 108,
+      "decisions": [
+        232
+      ],
+      "kind": "legacy_policy_conflict",
+      "names": [
+        "Wisdom"
+      ],
+      "role": "talent",
+      "roster": "DarkFighter/classes.json",
+      "skillId": 328
+    },
+    {
+      "classId": 109,
+      "decisions": [
+        232
+      ],
+      "kind": "legacy_policy_conflict",
+      "names": [
+        "Wisdom"
+      ],
+      "role": "talent",
+      "roster": "DarkFighter/classes.json",
+      "skillId": 328
+    }
+  ],
+  "limitations": [
+    "Legacy rows are not approved final grants. Outside-source records may be intentional adaptations.",
+    "Repeated identical IDs flag candidates; different IDs may still share an effect family (decision 234).",
+    "The policy index is partial; no inference about unspecified skills, overrides or numeric balance.",
+    "No runtime or asset generation. Class-level decisions must be reviewed before playable export."
+  ],
+  "sameNameDistinctIdGroups": [
+    {
+      "ids": [
+        142,
+        244
+      ],
+      "nameKey": "armor mastery"
+    },
+    {
+      "ids": [
+        231,
+        232,
+        253,
+        259
+      ],
+      "nameKey": "heavy armor mastery"
+    },
+    {
+      "ids": [
+        227,
+        233,
+        236,
+        252,
+        258
+      ],
+      "nameKey": "light armor mastery"
+    },
+    {
+      "ids": [
+        234,
+        235,
+        251
+      ],
+      "nameKey": "robe mastery"
+    },
+    {
+      "ids": [
+        330,
+        331
+      ],
+      "nameKey": "skill mastery"
+    },
+    {
+      "ids": [
+        217,
+        257
+      ],
+      "nameKey": "sword blunt mastery"
+    },
+    {
+      "ids": [
+        141,
+        249,
+        250
+      ],
+      "nameKey": "weapon mastery"
+    }
+  ],
+  "schemaVersion": 1,
+  "status": "legacy migration audit, not playable authority or automatic corrections"
+}

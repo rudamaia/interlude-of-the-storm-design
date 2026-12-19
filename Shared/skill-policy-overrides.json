@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "status": "partial approved policy references; never playable grants",
+  "overrides": {
+    "110": [{"scope": "global", "state": "excluded", "decisions": [230], "ref": "global-design-rules.json#rules.defensiveExclusions"}],
+    "111": [{"scope": "global", "state": "excluded", "decisions": [230], "ref": "global-design-rules.json#rules.defensiveExclusions"}],
+    "130": [{"scope": [3, 89], "state": "approved_policy_reference", "decisions": [182, 187], "ref": "warrior-design.json#human.warlord.auxiliary"}],
+    "277": [{"scope": [34, 107], "state": "excluded", "decisions": [216], "ref": "dancer-singer-design.json#approvedDarkElf.excluded"}],
+    "317": [{"scope": [3, 89], "state": "approved_policy_reference", "decisions": [182, 187], "ref": "warrior-design.json#human.warlord.auxiliary"}],
+    "328": [{"scope": "global", "state": "natural_only", "decisions": [232], "ref": "global-design-rules.json#rules.naturalOnlyTalents"}],
+    "329": [{"scope": "global", "state": "natural_only", "decisions": [232], "ref": "global-design-rules.json#rules.naturalOnlyTalents"}],
+    "343": [{"scope": "global", "state": "approved_policy_reference", "decisions": [54, 55, 56, 57], "ref": "global-design-rules.json#rules.lethal"}],
+    "344": [{"scope": "global", "state": "approved_policy_reference", "decisions": [54, 55, 56, 57], "ref": "global-design-rules.json#rules.lethal"}],
+    "366": [{"scope": [107], "state": "approved_policy_reference", "decisions": [217, 218, 219, 220, 221, 222, 223, 224, 225, 254], "ref": "dancer-singer-design.json#approvedDarkElf.shadows"}],
+    "368": [{"scope": [106], "state": "excluded", "decisions": [252], "ref": "global-design-rules.json#rules.defensiveExclusions"}]
+  }
+}
