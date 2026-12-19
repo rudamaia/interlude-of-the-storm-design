@@ -575,3 +575,7 @@ Supersedes decision 212 simultaneous completion and aggregate end-of-cast MP pay
 
 ### Decision 215 — Stable auxiliary aura bindings (owner approved, option C)
 Attack Aura occupies auxiliary key 2 and Defense Aura key 4 from their respective natural acquisitions in the Dark Fighter/Palus Knight/Bladedancer lineage. Fighter Core and Mage Core unlock on keys 1 and 3 independently. Attack Aura is replaced when Vampire unlocks key 2; Defense Aura is replaced when the first defensive dance unlocks key 4. No shifting or compaction. Supersedes decision 212 aura bindings/replacement rule only. Exact acquisition levels and other Dark Fighter branches' bindings remain subject to review; structured/class-page/runtime synchronization pending.
+
+
+### Decision 216 — Dance of Light (owner approved, option C)
+Exclude Dance of Light (277) from the MOBA Bladedancer/Spectral Dancer kit and all auxiliary dance groups. Its situational holy-attack effect does not warrant inclusion. No replacement effect or talent is authorized. Structured/class-page/runtime synchronization pending.
