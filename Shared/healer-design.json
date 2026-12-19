@@ -1,0 +1,1910 @@
+{
+  "status": "source-only; no playable grants",
+  "source": "Shared/resolved-source-trees.json",
+  "classes": [
+    {
+      "id": 16,
+      "name": "BISHOP"
+    },
+    {
+      "id": 30,
+      "name": "ELDER"
+    },
+    {
+      "id": 43,
+      "name": "SHILLIEN_ELDER"
+    },
+    {
+      "id": 97,
+      "name": "CARDINAL"
+    },
+    {
+      "id": 105,
+      "name": "EVA_SAINT"
+    },
+    {
+      "id": 112,
+      "name": "SHILLIEN_SAINT"
+    }
+  ],
+  "skills": [
+    {
+      "id": 146,
+      "name": "Anti Magic",
+      "eligible": [
+        16,
+        30,
+        43,
+        97,
+        105,
+        112
+      ],
+      "direct": [
+        {
+          "classId": 16,
+          "firstLevel": 40
+        },
+        {
+          "classId": 30,
+          "firstLevel": 40
+        },
+        {
+          "classId": 43,
+          "firstLevel": 40
+        }
+      ]
+    },
+    {
+      "id": 163,
+      "name": "Spellcraft",
+      "eligible": [
+        16,
+        30,
+        43,
+        97,
+        105,
+        112
+      ],
+      "direct": []
+    },
+    {
+      "id": 164,
+      "name": "Quick Recovery",
+      "eligible": [
+        16,
+        30,
+        43,
+        97,
+        105,
+        112
+      ],
+      "direct": [
+        {
+          "classId": 16,
+          "firstLevel": 48
+        },
+        {
+          "classId": 30,
+          "firstLevel": 48
+        },
+        {
+          "classId": 43,
+          "firstLevel": 48
+        }
+      ]
+    },
+    {
+      "id": 194,
+      "name": "Lucky",
+      "eligible": [
+        16,
+        30,
+        43,
+        97,
+        105,
+        112
+      ],
+      "direct": []
+    },
+    {
+      "id": 212,
+      "name": "Fast HP Recovery",
+      "eligible": [
+        16,
+        30,
+        43,
+        97,
+        105,
+        112
+      ],
+      "direct": [
+        {
+          "classId": 16,
+          "firstLevel": 44
+        },
+        {
+          "classId": 30,
+          "firstLevel": 44
+        },
+        {
+          "classId": 43,
+          "firstLevel": 44
+        }
+      ]
+    },
+    {
+      "id": 213,
+      "name": "Boost Mana",
+      "eligible": [
+        16,
+        30,
+        43,
+        97,
+        105,
+        112
+      ],
+      "direct": [
+        {
+          "classId": 16,
+          "firstLevel": 40
+        },
+        {
+          "classId": 30,
+          "firstLevel": 40
+        },
+        {
+          "classId": 43,
+          "firstLevel": 40
+        }
+      ]
+    },
+    {
+      "id": 214,
+      "name": "Mana Recovery",
+      "eligible": [
+        16,
+        30,
+        43,
+        97,
+        105,
+        112
+      ],
+      "direct": []
+    },
+    {
+      "id": 228,
+      "name": "Fast Spell Casting",
+      "eligible": [
+        16,
+        30,
+        43,
+        97,
+        105,
+        112
+      ],
+      "direct": [
+        {
+          "classId": 16,
+          "firstLevel": 40
+        },
+        {
+          "classId": 30,
+          "firstLevel": 40
+        },
+        {
+          "classId": 43,
+          "firstLevel": 40
+        }
+      ]
+    },
+    {
+      "id": 229,
+      "name": "Fast Mana Recovery",
+      "eligible": [
+        16,
+        30,
+        43,
+        97,
+        105,
+        112
+      ],
+      "direct": [
+        {
+          "classId": 16,
+          "firstLevel": 44
+        },
+        {
+          "classId": 30,
+          "firstLevel": 44
+        },
+        {
+          "classId": 43,
+          "firstLevel": 44
+        }
+      ]
+    },
+    {
+      "id": 235,
+      "name": "Robe Mastery",
+      "eligible": [
+        16,
+        30,
+        43,
+        97,
+        105,
+        112
+      ],
+      "direct": [
+        {
+          "classId": 16,
+          "firstLevel": 40
+        },
+        {
+          "classId": 30,
+          "firstLevel": 40
+        },
+        {
+          "classId": 43,
+          "firstLevel": 40
+        }
+      ]
+    },
+    {
+      "id": 236,
+      "name": "Light Armor Mastery",
+      "eligible": [
+        16,
+        30,
+        43,
+        97,
+        105,
+        112
+      ],
+      "direct": [
+        {
+          "classId": 16,
+          "firstLevel": 40
+        },
+        {
+          "classId": 30,
+          "firstLevel": 40
+        },
+        {
+          "classId": 43,
+          "firstLevel": 40
+        }
+      ]
+    },
+    {
+      "id": 239,
+      "name": "Expertise D",
+      "eligible": [
+        16,
+        30,
+        43,
+        97,
+        105,
+        112
+      ],
+      "direct": []
+    },
+    {
+      "id": 244,
+      "name": "Armor Mastery",
+      "eligible": [
+        16,
+        30,
+        43,
+        97,
+        105,
+        112
+      ],
+      "direct": []
+    },
+    {
+      "id": 249,
+      "name": "Weapon Mastery",
+      "eligible": [
+        16,
+        30,
+        43,
+        97,
+        105,
+        112
+      ],
+      "direct": [
+        {
+          "classId": 16,
+          "firstLevel": 40
+        },
+        {
+          "classId": 30,
+          "firstLevel": 40
+        },
+        {
+          "classId": 43,
+          "firstLevel": 40
+        }
+      ]
+    },
+    {
+      "id": 328,
+      "name": "Wisdom",
+      "eligible": [
+        97,
+        105,
+        112
+      ],
+      "direct": [
+        {
+          "classId": 97,
+          "firstLevel": 76
+        },
+        {
+          "classId": 105,
+          "firstLevel": 76
+        },
+        {
+          "classId": 112,
+          "firstLevel": 76
+        }
+      ]
+    },
+    {
+      "id": 329,
+      "name": "Health",
+      "eligible": [
+        97,
+        105,
+        112
+      ],
+      "direct": [
+        {
+          "classId": 97,
+          "firstLevel": 76
+        },
+        {
+          "classId": 105,
+          "firstLevel": 76
+        },
+        {
+          "classId": 112,
+          "firstLevel": 76
+        }
+      ]
+    },
+    {
+      "id": 331,
+      "name": "Skill Mastery",
+      "eligible": [
+        97,
+        105,
+        112
+      ],
+      "direct": [
+        {
+          "classId": 97,
+          "firstLevel": 77
+        },
+        {
+          "classId": 105,
+          "firstLevel": 77
+        },
+        {
+          "classId": 112,
+          "firstLevel": 77
+        }
+      ]
+    },
+    {
+      "id": 336,
+      "name": "Arcane Wisdom",
+      "eligible": [
+        97,
+        105,
+        112
+      ],
+      "direct": [
+        {
+          "classId": 97,
+          "firstLevel": 78
+        },
+        {
+          "classId": 105,
+          "firstLevel": 78
+        },
+        {
+          "classId": 112,
+          "firstLevel": 78
+        }
+      ]
+    },
+    {
+      "id": 427,
+      "name": "Spell Force",
+      "eligible": [
+        97,
+        105,
+        112
+      ],
+      "direct": [
+        {
+          "classId": 97,
+          "firstLevel": 77
+        },
+        {
+          "classId": 105,
+          "firstLevel": 77
+        },
+        {
+          "classId": 112,
+          "firstLevel": 77
+        }
+      ]
+    },
+    {
+      "id": 436,
+      "name": "Divine Lore",
+      "eligible": [
+        97,
+        105,
+        112
+      ],
+      "direct": [
+        {
+          "classId": 97,
+          "firstLevel": 78
+        },
+        {
+          "classId": 105,
+          "firstLevel": 78
+        },
+        {
+          "classId": 112,
+          "firstLevel": 78
+        }
+      ]
+    },
+    {
+      "id": 1011,
+      "name": "Heal",
+      "eligible": [
+        16,
+        30,
+        43,
+        97,
+        105,
+        112
+      ],
+      "direct": []
+    },
+    {
+      "id": 1012,
+      "name": "Cure Poison",
+      "eligible": [
+        16,
+        30,
+        43,
+        97,
+        105,
+        112
+      ],
+      "direct": [
+        {
+          "classId": 16,
+          "firstLevel": 58
+        },
+        {
+          "classId": 30,
+          "firstLevel": 58
+        },
+        {
+          "classId": 43,
+          "firstLevel": 58
+        }
+      ]
+    },
+    {
+      "id": 1013,
+      "name": "Recharge",
+      "eligible": [
+        30,
+        43,
+        105,
+        112
+      ],
+      "direct": [
+        {
+          "classId": 30,
+          "firstLevel": 40
+        },
+        {
+          "classId": 43,
+          "firstLevel": 40
+        }
+      ]
+    },
+    {
+      "id": 1015,
+      "name": "Battle Heal",
+      "eligible": [
+        16,
+        30,
+        43,
+        97,
+        105,
+        112
+      ],
+      "direct": []
+    },
+    {
+      "id": 1016,
+      "name": "Resurrection",
+      "eligible": [
+        16,
+        30,
+        43,
+        97,
+        105,
+        112
+      ],
+      "direct": [
+        {
+          "classId": 16,
+          "firstLevel": 40
+        },
+        {
+          "classId": 30,
+          "firstLevel": 40
+        }
+      ]
+    },
+    {
+      "id": 1018,
+      "name": "Purify",
+      "eligible": [
+        16,
+        43,
+        97,
+        112
+      ],
+      "direct": [
+        {
+          "classId": 16,
+          "firstLevel": 44
+        },
+        {
+          "classId": 43,
+          "firstLevel": 44
+        }
+      ]
+    },
+    {
+      "id": 1020,
+      "name": "Vitalize",
+      "eligible": [
+        16,
+        30,
+        97,
+        105
+      ],
+      "direct": [
+        {
+          "classId": 16,
+          "firstLevel": 48
+        },
+        {
+          "classId": 30,
+          "firstLevel": 48
+        }
+      ]
+    },
+    {
+      "id": 1027,
+      "name": "Group Heal",
+      "eligible": [
+        16,
+        30,
+        43,
+        97,
+        105,
+        112
+      ],
+      "direct": []
+    },
+    {
+      "id": 1028,
+      "name": "Might of Heaven",
+      "eligible": [
+        16,
+        30,
+        97,
+        105
+      ],
+      "direct": [
+        {
+          "classId": 16,
+          "firstLevel": 40
+        },
+        {
+          "classId": 30,
+          "firstLevel": 40
+        }
+      ]
+    },
+    {
+      "id": 1031,
+      "name": "Disrupt Undead",
+      "eligible": [
+        16,
+        30,
+        43,
+        97,
+        105,
+        112
+      ],
+      "direct": []
+    },
+    {
+      "id": 1033,
+      "name": "Resist Poison",
+      "eligible": [
+        30,
+        105
+      ],
+      "direct": [
+        {
+          "classId": 30,
+          "firstLevel": 40
+        }
+      ]
+    },
+    {
+      "id": 1034,
+      "name": "Repose",
+      "eligible": [
+        16,
+        97
+      ],
+      "direct": [
+        {
+          "classId": 16,
+          "firstLevel": 44
+        }
+      ]
+    },
+    {
+      "id": 1035,
+      "name": "Mental Shield",
+      "eligible": [
+        16,
+        30,
+        43,
+        97,
+        105,
+        112
+      ],
+      "direct": [
+        {
+          "classId": 30,
+          "firstLevel": 40
+        },
+        {
+          "classId": 43,
+          "firstLevel": 40
+        }
+      ]
+    },
+    {
+      "id": 1040,
+      "name": "Shield",
+      "eligible": [
+        16,
+        30,
+        43,
+        97,
+        105,
+        112
+      ],
+      "direct": [
+        {
+          "classId": 30,
+          "firstLevel": 44
+        },
+        {
+          "classId": 43,
+          "firstLevel": 44
+        }
+      ]
+    },
+    {
+      "id": 1042,
+      "name": "Hold Undead",
+      "eligible": [
+        16,
+        97
+      ],
+      "direct": [
+        {
+          "classId": 16,
+          "firstLevel": 48
+        }
+      ]
+    },
+    {
+      "id": 1043,
+      "name": "Holy Weapon",
+      "eligible": [
+        16,
+        30,
+        97,
+        105
+      ],
+      "direct": []
+    },
+    {
+      "id": 1044,
+      "name": "Regeneration",
+      "eligible": [
+        16,
+        30,
+        97,
+        105
+      ],
+      "direct": [
+        {
+          "classId": 30,
+          "firstLevel": 48
+        }
+      ]
+    },
+    {
+      "id": 1049,
+      "name": "Requiem",
+      "eligible": [
+        16,
+        97
+      ],
+      "direct": [
+        {
+          "classId": 16,
+          "firstLevel": 40
+        }
+      ]
+    },
+    {
+      "id": 1050,
+      "name": "Return",
+      "eligible": [
+        30,
+        105
+      ],
+      "direct": [
+        {
+          "classId": 30,
+          "firstLevel": 44
+        }
+      ]
+    },
+    {
+      "id": 1059,
+      "name": "Empower",
+      "eligible": [
+        43,
+        112
+      ],
+      "direct": [
+        {
+          "classId": 43,
+          "firstLevel": 44
+        }
+      ]
+    },
+    {
+      "id": 1062,
+      "name": "Berserker Spirit",
+      "eligible": [
+        16,
+        97
+      ],
+      "direct": []
+    },
+    {
+      "id": 1068,
+      "name": "Might",
+      "eligible": [
+        16,
+        30,
+        43,
+        97,
+        105,
+        112
+      ],
+      "direct": [
+        {
+          "classId": 30,
+          "firstLevel": 40
+        },
+        {
+          "classId": 43,
+          "firstLevel": 40
+        }
+      ]
+    },
+    {
+      "id": 1069,
+      "name": "Sleep",
+      "eligible": [
+        16,
+        30,
+        43,
+        97,
+        105,
+        112
+      ],
+      "direct": [
+        {
+          "classId": 16,
+          "firstLevel": 40
+        },
+        {
+          "classId": 30,
+          "firstLevel": 40
+        }
+      ]
+    },
+    {
+      "id": 1073,
+      "name": "Kiss of Eva",
+      "eligible": [
+        16,
+        30,
+        43,
+        97,
+        105,
+        112
+      ],
+      "direct": [
+        {
+          "classId": 30,
+          "firstLevel": 52
+        },
+        {
+          "classId": 43,
+          "firstLevel": 52
+        }
+      ]
+    },
+    {
+      "id": 1075,
+      "name": "Peace",
+      "eligible": [
+        16,
+        97
+      ],
+      "direct": [
+        {
+          "classId": 16,
+          "firstLevel": 40
+        }
+      ]
+    },
+    {
+      "id": 1077,
+      "name": "Focus",
+      "eligible": [
+        16,
+        43,
+        97,
+        112
+      ],
+      "direct": [
+        {
+          "classId": 43,
+          "firstLevel": 44
+        }
+      ]
+    },
+    {
+      "id": 1078,
+      "name": "Concentration",
+      "eligible": [
+        16,
+        30,
+        43,
+        97,
+        105,
+        112
+      ],
+      "direct": [
+        {
+          "classId": 30,
+          "firstLevel": 44
+        },
+        {
+          "classId": 43,
+          "firstLevel": 44
+        }
+      ]
+    },
+    {
+      "id": 1085,
+      "name": "Acumen",
+      "eligible": [
+        16,
+        97
+      ],
+      "direct": []
+    },
+    {
+      "id": 1087,
+      "name": "Agility",
+      "eligible": [
+        30,
+        105
+      ],
+      "direct": [
+        {
+          "classId": 30,
+          "firstLevel": 44
+        }
+      ]
+    },
+    {
+      "id": 1147,
+      "name": "Vampiric Touch",
+      "eligible": [
+        16,
+        43,
+        97,
+        112
+      ],
+      "direct": []
+    },
+    {
+      "id": 1164,
+      "name": "Curse: Weakness",
+      "eligible": [
+        16,
+        30,
+        97,
+        105
+      ],
+      "direct": []
+    },
+    {
+      "id": 1168,
+      "name": "Curse: Poison",
+      "eligible": [
+        16,
+        43,
+        97,
+        112
+      ],
+      "direct": []
+    },
+    {
+      "id": 1177,
+      "name": "Wind Strike",
+      "eligible": [
+        16,
+        30,
+        43,
+        97,
+        105,
+        112
+      ],
+      "direct": []
+    },
+    {
+      "id": 1184,
+      "name": "Ice Bolt",
+      "eligible": [
+        16,
+        30,
+        43,
+        97,
+        105,
+        112
+      ],
+      "direct": []
+    },
+    {
+      "id": 1189,
+      "name": "Resist Wind",
+      "eligible": [
+        43,
+        112
+      ],
+      "direct": [
+        {
+          "classId": 43,
+          "firstLevel": 40
+        }
+      ]
+    },
+    {
+      "id": 1191,
+      "name": "Resist Fire",
+      "eligible": [
+        16,
+        97
+      ],
+      "direct": []
+    },
+    {
+      "id": 1201,
+      "name": "Dryad Root",
+      "eligible": [
+        16,
+        30,
+        43,
+        97,
+        105,
+        112
+      ],
+      "direct": [
+        {
+          "classId": 43,
+          "firstLevel": 40
+        }
+      ]
+    },
+    {
+      "id": 1204,
+      "name": "Wind Walk",
+      "eligible": [
+        16,
+        30,
+        43,
+        97,
+        105,
+        112
+      ],
+      "direct": []
+    },
+    {
+      "id": 1206,
+      "name": "Wind Shackle",
+      "eligible": [
+        30,
+        43,
+        105,
+        112
+      ],
+      "direct": [
+        {
+          "classId": 30,
+          "firstLevel": 40
+        },
+        {
+          "classId": 43,
+          "firstLevel": 40
+        }
+      ]
+    },
+    {
+      "id": 1216,
+      "name": "Self Heal",
+      "eligible": [
+        16,
+        30,
+        43,
+        97,
+        105,
+        112
+      ],
+      "direct": []
+    },
+    {
+      "id": 1217,
+      "name": "Greater Heal",
+      "eligible": [
+        16,
+        30,
+        43,
+        97,
+        105,
+        112
+      ],
+      "direct": [
+        {
+          "classId": 16,
+          "firstLevel": 40
+        },
+        {
+          "classId": 30,
+          "firstLevel": 48
+        },
+        {
+          "classId": 43,
+          "firstLevel": 48
+        }
+      ]
+    },
+    {
+      "id": 1218,
+      "name": "Greater Battle Heal",
+      "eligible": [
+        16,
+        97
+      ],
+      "direct": [
+        {
+          "classId": 16,
+          "firstLevel": 40
+        }
+      ]
+    },
+    {
+      "id": 1219,
+      "name": "Greater Group Heal",
+      "eligible": [
+        16,
+        43,
+        97,
+        112
+      ],
+      "direct": [
+        {
+          "classId": 16,
+          "firstLevel": 40
+        },
+        {
+          "classId": 43,
+          "firstLevel": 48
+        }
+      ]
+    },
+    {
+      "id": 1240,
+      "name": "Guidance",
+      "eligible": [
+        43,
+        112
+      ],
+      "direct": [
+        {
+          "classId": 43,
+          "firstLevel": 40
+        }
+      ]
+    },
+    {
+      "id": 1242,
+      "name": "Death Whisper",
+      "eligible": [
+        43,
+        112
+      ],
+      "direct": [
+        {
+          "classId": 43,
+          "firstLevel": 40
+        }
+      ]
+    },
+    {
+      "id": 1243,
+      "name": "Bless Shield",
+      "eligible": [
+        30,
+        105
+      ],
+      "direct": [
+        {
+          "classId": 30,
+          "firstLevel": 40
+        }
+      ]
+    },
+    {
+      "id": 1254,
+      "name": "Mass Resurrection",
+      "eligible": [
+        16,
+        97
+      ],
+      "direct": [
+        {
+          "classId": 16,
+          "firstLevel": 40
+        }
+      ]
+    },
+    {
+      "id": 1255,
+      "name": "Party Recall",
+      "eligible": [
+        30,
+        105
+      ],
+      "direct": [
+        {
+          "classId": 30,
+          "firstLevel": 48
+        }
+      ]
+    },
+    {
+      "id": 1257,
+      "name": "Decrease Weight",
+      "eligible": [
+        30,
+        105
+      ],
+      "direct": [
+        {
+          "classId": 30,
+          "firstLevel": 44
+        }
+      ]
+    },
+    {
+      "id": 1258,
+      "name": "Restore Life",
+      "eligible": [
+        16,
+        97
+      ],
+      "direct": [
+        {
+          "classId": 16,
+          "firstLevel": 44
+        }
+      ]
+    },
+    {
+      "id": 1259,
+      "name": "Resist Shock",
+      "eligible": [
+        30,
+        105
+      ],
+      "direct": [
+        {
+          "classId": 30,
+          "firstLevel": 40
+        }
+      ]
+    },
+    {
+      "id": 1268,
+      "name": "Vampiric Rage",
+      "eligible": [
+        43,
+        112
+      ],
+      "direct": [
+        {
+          "classId": 43,
+          "firstLevel": 44
+        }
+      ]
+    },
+    {
+      "id": 1271,
+      "name": "Benediction",
+      "eligible": [
+        16,
+        97
+      ],
+      "direct": [
+        {
+          "classId": 16,
+          "firstLevel": 66
+        }
+      ]
+    },
+    {
+      "id": 1273,
+      "name": "Serenade of Eva",
+      "eligible": [
+        30,
+        105
+      ],
+      "direct": [
+        {
+          "classId": 30,
+          "firstLevel": 44
+        }
+      ]
+    },
+    {
+      "id": 1303,
+      "name": "Wild Magic",
+      "eligible": [
+        30,
+        43,
+        105,
+        112
+      ],
+      "direct": [
+        {
+          "classId": 30,
+          "firstLevel": 62
+        },
+        {
+          "classId": 43,
+          "firstLevel": 62
+        }
+      ]
+    },
+    {
+      "id": 1304,
+      "name": "Advanced Block",
+      "eligible": [
+        30,
+        105
+      ],
+      "direct": [
+        {
+          "classId": 30,
+          "firstLevel": 58
+        }
+      ]
+    },
+    {
+      "id": 1307,
+      "name": "Prayer",
+      "eligible": [
+        16,
+        97
+      ],
+      "direct": [
+        {
+          "classId": 16,
+          "firstLevel": 66
+        }
+      ]
+    },
+    {
+      "id": 1311,
+      "name": "Body of Avatar",
+      "eligible": [
+        16,
+        97
+      ],
+      "direct": [
+        {
+          "classId": 16,
+          "firstLevel": 48
+        }
+      ]
+    },
+    {
+      "id": 1320,
+      "name": "Create Common Item",
+      "eligible": [
+        16,
+        30,
+        43,
+        97,
+        105,
+        112
+      ],
+      "direct": []
+    },
+    {
+      "id": 1322,
+      "name": "Common Craft",
+      "eligible": [
+        16,
+        30,
+        43,
+        97,
+        105,
+        112
+      ],
+      "direct": []
+    },
+    {
+      "id": 1335,
+      "name": "Balance Life",
+      "eligible": [
+        97
+      ],
+      "direct": [
+        {
+          "classId": 97,
+          "firstLevel": 76
+        }
+      ]
+    },
+    {
+      "id": 1353,
+      "name": "Divine Protection",
+      "eligible": [
+        97,
+        105
+      ],
+      "direct": [
+        {
+          "classId": 97,
+          "firstLevel": 77
+        },
+        {
+          "classId": 105,
+          "firstLevel": 77
+        }
+      ]
+    },
+    {
+      "id": 1354,
+      "name": "Arcane Protection",
+      "eligible": [
+        105,
+        112
+      ],
+      "direct": [
+        {
+          "classId": 105,
+          "firstLevel": 76
+        },
+        {
+          "classId": 112,
+          "firstLevel": 76
+        }
+      ]
+    },
+    {
+      "id": 1355,
+      "name": "Prophecy of Water",
+      "eligible": [
+        105
+      ],
+      "direct": [
+        {
+          "classId": 105,
+          "firstLevel": 78
+        }
+      ]
+    },
+    {
+      "id": 1357,
+      "name": "Prophecy of Wind",
+      "eligible": [
+        112
+      ],
+      "direct": [
+        {
+          "classId": 112,
+          "firstLevel": 78
+        }
+      ]
+    },
+    {
+      "id": 1358,
+      "name": "Block Shield",
+      "eligible": [
+        112
+      ],
+      "direct": [
+        {
+          "classId": 112,
+          "firstLevel": 77
+        }
+      ]
+    },
+    {
+      "id": 1359,
+      "name": "Block Wind Walk",
+      "eligible": [
+        105
+      ],
+      "direct": [
+        {
+          "classId": 105,
+          "firstLevel": 77
+        }
+      ]
+    },
+    {
+      "id": 1360,
+      "name": "Mass Block Shield",
+      "eligible": [
+        97
+      ],
+      "direct": [
+        {
+          "classId": 97,
+          "firstLevel": 77
+        }
+      ]
+    },
+    {
+      "id": 1361,
+      "name": "Mass Block Wind Walk",
+      "eligible": [
+        97
+      ],
+      "direct": [
+        {
+          "classId": 97,
+          "firstLevel": 78
+        }
+      ]
+    },
+    {
+      "id": 1392,
+      "name": "Holy Resistance",
+      "eligible": [
+        43,
+        112
+      ],
+      "direct": [
+        {
+          "classId": 43,
+          "firstLevel": 58
+        }
+      ]
+    },
+    {
+      "id": 1393,
+      "name": "Unholy Resistance",
+      "eligible": [
+        30,
+        105
+      ],
+      "direct": [
+        {
+          "classId": 30,
+          "firstLevel": 58
+        }
+      ]
+    },
+    {
+      "id": 1394,
+      "name": "Trance",
+      "eligible": [
+        16,
+        30,
+        97,
+        105
+      ],
+      "direct": [
+        {
+          "classId": 16,
+          "firstLevel": 56
+        },
+        {
+          "classId": 30,
+          "firstLevel": 56
+        }
+      ]
+    },
+    {
+      "id": 1395,
+      "name": "Erase",
+      "eligible": [
+        16,
+        30,
+        43,
+        97,
+        105,
+        112
+      ],
+      "direct": [
+        {
+          "classId": 16,
+          "firstLevel": 56
+        },
+        {
+          "classId": 30,
+          "firstLevel": 56
+        },
+        {
+          "classId": 43,
+          "firstLevel": 56
+        }
+      ]
+    },
+    {
+      "id": 1396,
+      "name": "Magical Backfire",
+      "eligible": [
+        16,
+        97
+      ],
+      "direct": [
+        {
+          "classId": 16,
+          "firstLevel": 56
+        }
+      ]
+    },
+    {
+      "id": 1397,
+      "name": "Clarity",
+      "eligible": [
+        30,
+        105
+      ],
+      "direct": [
+        {
+          "classId": 30,
+          "firstLevel": 58
+        }
+      ]
+    },
+    {
+      "id": 1398,
+      "name": "Mana Burn",
+      "eligible": [
+        16,
+        30,
+        43,
+        97,
+        105,
+        112
+      ],
+      "direct": [
+        {
+          "classId": 16,
+          "firstLevel": 56
+        },
+        {
+          "classId": 30,
+          "firstLevel": 56
+        },
+        {
+          "classId": 43,
+          "firstLevel": 56
+        }
+      ]
+    },
+    {
+      "id": 1399,
+      "name": "Mana Storm",
+      "eligible": [
+        16,
+        97
+      ],
+      "direct": [
+        {
+          "classId": 16,
+          "firstLevel": 58
+        }
+      ]
+    },
+    {
+      "id": 1400,
+      "name": "Turn Undead",
+      "eligible": [
+        16,
+        30,
+        97,
+        105
+      ],
+      "direct": [
+        {
+          "classId": 16,
+          "firstLevel": 56
+        },
+        {
+          "classId": 30,
+          "firstLevel": 56
+        }
+      ]
+    },
+    {
+      "id": 1401,
+      "name": "Major Heal",
+      "eligible": [
+        16,
+        30,
+        97,
+        105
+      ],
+      "direct": [
+        {
+          "classId": 16,
+          "firstLevel": 56
+        },
+        {
+          "classId": 30,
+          "firstLevel": 56
+        }
+      ]
+    },
+    {
+      "id": 1402,
+      "name": "Major Group Heal",
+      "eligible": [
+        16,
+        97
+      ],
+      "direct": [
+        {
+          "classId": 16,
+          "firstLevel": 58
+        }
+      ]
+    },
+    {
+      "id": 1405,
+      "name": "Divine Inspiration",
+      "eligible": [
+        16,
+        30,
+        43,
+        97,
+        105,
+        112
+      ],
+      "direct": [
+        {
+          "classId": 16,
+          "firstLevel": 52
+        },
+        {
+          "classId": 30,
+          "firstLevel": 52
+        },
+        {
+          "classId": 43,
+          "firstLevel": 52
+        },
+        {
+          "classId": 97,
+          "firstLevel": 76
+        },
+        {
+          "classId": 105,
+          "firstLevel": 76
+        },
+        {
+          "classId": 112,
+          "firstLevel": 76
+        }
+      ]
+    },
+    {
+      "id": 1409,
+      "name": "Cleanse",
+      "eligible": [
+        97
+      ],
+      "direct": [
+        {
+          "classId": 97,
+          "firstLevel": 78
+        }
+      ]
+    },
+    {
+      "id": 1410,
+      "name": "Salvation",
+      "eligible": [
+        97
+      ],
+      "direct": [
+        {
+          "classId": 97,
+          "firstLevel": 79
+        }
+      ]
+    },
+    {
+      "id": 1418,
+      "name": "Celestial Shield",
+      "eligible": [
+        16,
+        97
+      ],
+      "direct": [
+        {
+          "classId": 16,
+          "firstLevel": 64
+        }
+      ]
+    },
+    {
+      "id": 1425,
+      "name": "Purification Field",
+      "eligible": [
+        97
+      ],
+      "direct": [
+        {
+          "classId": 97,
+          "firstLevel": 80
+        }
+      ]
+    },
+    {
+      "id": 1426,
+      "name": "Miracle",
+      "eligible": [
+        97
+      ],
+      "direct": [
+        {
+          "classId": 97,
+          "firstLevel": 80
+        }
+      ]
+    },
+    {
+      "id": 1428,
+      "name": "Mass Recharge",
+      "eligible": [
+        105,
+        112
+      ],
+      "direct": [
+        {
+          "classId": 105,
+          "firstLevel": 80
+        },
+        {
+          "classId": 112,
+          "firstLevel": 80
+        }
+      ]
+    },
+    {
+      "id": 1430,
+      "name": "Invocation",
+      "eligible": [
+        16,
+        30,
+        43,
+        97,
+        105,
+        112
+      ],
+      "direct": [
+        {
+          "classId": 16,
+          "firstLevel": 56
+        },
+        {
+          "classId": 30,
+          "firstLevel": 56
+        },
+        {
+          "classId": 43,
+          "firstLevel": 56
+        }
+      ]
+    }
+  ],
+  "reviewCandidates": [
+    329,
+    1011,
+    1012,
+    1013,
+    1015,
+    1016,
+    1018,
+    1027,
+    1216,
+    1217,
+    1218,
+    1219,
+    1254,
+    1258,
+    1335,
+    1355,
+    1357,
+    1397,
+    1401,
+    1402,
+    1409,
+    1410,
+    1428
+  ],
+  "constraints": {
+    "canonicalIdentity": 256,
+    "independentTapHold": 254,
+    "talentUniqueness": 234,
+    "naturalOnlyWisdomHealth": 232
+  },
+  "pending": [
+    "Define shared healing targeting and scaling",
+    "Review resurrection and death rules separately from Phoenix self-revival",
+    "Review MP recovery and dispel eligibility",
+    "Approve layouts and talents; runtime integration"
+  ]
+}
