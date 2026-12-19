@@ -522,3 +522,7 @@ Restore Attack Aura (77) as a naturally acquired active buff rather than a level
 
 ### Decision 203 — Defense Aura natural active buff (owner approved in principle)
 Restore Defense Aura (91) as a naturally acquired active buff rather than a level-5 talent, on the auxiliary bar, with duration adapted to 120s and other original Interlude values and stacking rules preserved. Exact modifiers, MP, cast/reuse, acquisition ranks and coexistence with Attack Aura require pinned C6 verification before implementation. Structured/runtime and class-page sync pending. Next review Shadow Sense after aura verification; obsolete level-5 choices must be reconciled with decisions 159–168.
+
+
+### Decision 204 — Shadow Sense stealth adaptation (owner approved)
+Shadow Sense (294) grants +3 Accuracy during stealth, adapting the original nighttime predicate to the MOBA stealth/bush mechanics. No nighttime bonus. Restore as a natural passive rather than a level-5 talent. Exact acquisition mapping and stealth predicate integration (including attack reveal ordering) remain to be verified; no new stealth capability granted. Structured/runtime and class-page sync pending.
