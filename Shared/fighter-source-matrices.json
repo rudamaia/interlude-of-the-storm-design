@@ -1,0 +1,3696 @@
+{
+  "status": "candidate grouping; class IDs and ancestry require verification; direct acquisition only, not design grants",
+  "groups": {
+    "fighter": {
+      "classIds": [
+        0,
+        18,
+        31,
+        44,
+        53
+      ],
+      "missing": [],
+      "skills": [
+        {
+          "id": 3,
+          "name": "Power Strike",
+          "eligible": [
+            0,
+            18,
+            31,
+            44
+          ],
+          "firstLevel": {
+            "0": 5,
+            "18": 5,
+            "31": 5,
+            "44": 5
+          }
+        },
+        {
+          "id": 16,
+          "name": "Mortal Blow",
+          "eligible": [
+            0,
+            18,
+            31
+          ],
+          "firstLevel": {
+            "0": 5,
+            "18": 5,
+            "31": 5
+          }
+        },
+        {
+          "id": 56,
+          "name": "Power Shot",
+          "eligible": [
+            0,
+            18,
+            31
+          ],
+          "firstLevel": {
+            "0": 5,
+            "18": 5,
+            "31": 5
+          }
+        },
+        {
+          "id": 141,
+          "name": "Weapon Mastery",
+          "eligible": [
+            0,
+            18,
+            31,
+            44,
+            53
+          ],
+          "firstLevel": {
+            "0": 5,
+            "18": 5,
+            "31": 5,
+            "44": 5,
+            "53": 5
+          }
+        },
+        {
+          "id": 142,
+          "name": "Armor Mastery",
+          "eligible": [
+            0,
+            18,
+            31,
+            44,
+            53
+          ],
+          "firstLevel": {
+            "0": 5,
+            "18": 5,
+            "31": 5,
+            "44": 5,
+            "53": 5
+          }
+        },
+        {
+          "id": 226,
+          "name": "Relax",
+          "eligible": [
+            0,
+            44
+          ],
+          "firstLevel": {
+            "0": 5,
+            "44": 5
+          }
+        },
+        {
+          "id": 194,
+          "name": "Lucky",
+          "eligible": [
+            0,
+            18,
+            31,
+            44,
+            53
+          ],
+          "firstLevel": {
+            "0": 1,
+            "18": 1,
+            "31": 1,
+            "44": 1,
+            "53": 1
+          }
+        },
+        {
+          "id": 239,
+          "name": "Expertise D",
+          "eligible": [
+            0,
+            18,
+            31,
+            44,
+            53
+          ],
+          "firstLevel": {
+            "0": 20,
+            "18": 20,
+            "31": 20,
+            "44": 20,
+            "53": 20
+          }
+        },
+        {
+          "id": 1320,
+          "name": "Create Common Item",
+          "eligible": [
+            0,
+            18,
+            31,
+            44,
+            53
+          ],
+          "firstLevel": {
+            "0": 1,
+            "18": 1,
+            "31": 1,
+            "44": 1,
+            "53": 1
+          }
+        },
+        {
+          "id": 1322,
+          "name": "Common Craft",
+          "eligible": [
+            0,
+            18,
+            31,
+            44,
+            53
+          ],
+          "firstLevel": {
+            "0": 1,
+            "18": 1,
+            "31": 1,
+            "44": 1,
+            "53": 1
+          }
+        },
+        {
+          "id": 58,
+          "name": "Elemental Heal",
+          "eligible": [
+            18
+          ],
+          "firstLevel": {
+            "18": 15
+          }
+        },
+        {
+          "id": 77,
+          "name": "Attack Aura",
+          "eligible": [
+            18,
+            31
+          ],
+          "firstLevel": {
+            "18": 10,
+            "31": 10
+          }
+        },
+        {
+          "id": 91,
+          "name": "Defense Aura",
+          "eligible": [
+            18,
+            31
+          ],
+          "firstLevel": {
+            "18": 5,
+            "31": 5
+          }
+        },
+        {
+          "id": 70,
+          "name": "Drain Health",
+          "eligible": [
+            31
+          ],
+          "firstLevel": {
+            "31": 15
+          }
+        },
+        {
+          "id": 294,
+          "name": "Shadow Sense",
+          "eligible": [
+            31
+          ],
+          "firstLevel": {
+            "31": 15
+          }
+        },
+        {
+          "id": 29,
+          "name": "Iron Punch",
+          "eligible": [
+            44
+          ],
+          "firstLevel": {
+            "44": 5
+          }
+        },
+        {
+          "id": 134,
+          "name": "Toughness",
+          "eligible": [
+            44
+          ],
+          "firstLevel": {
+            "44": 1
+          }
+        },
+        {
+          "id": 295,
+          "name": "Iron Body",
+          "eligible": [
+            44
+          ],
+          "firstLevel": {
+            "44": 15
+          }
+        },
+        {
+          "id": 42,
+          "name": "Sweeper",
+          "eligible": [
+            53
+          ],
+          "firstLevel": {
+            "53": 10
+          }
+        },
+        {
+          "id": 150,
+          "name": "Weight Limit",
+          "eligible": [
+            53
+          ],
+          "firstLevel": {
+            "53": 10
+          }
+        },
+        {
+          "id": 254,
+          "name": "Spoil",
+          "eligible": [
+            53
+          ],
+          "firstLevel": {
+            "53": 10
+          }
+        },
+        {
+          "id": 172,
+          "name": "Create Item",
+          "eligible": [
+            53
+          ],
+          "firstLevel": {
+            "53": 5
+          }
+        }
+      ]
+    },
+    "knight": {
+      "classIds": [
+        4,
+        19,
+        32
+      ],
+      "missing": [],
+      "skills": [
+        {
+          "id": 28,
+          "name": "Aggression",
+          "eligible": [
+            4,
+            19,
+            32
+          ],
+          "firstLevel": {
+            "4": 24,
+            "19": 24,
+            "32": 24
+          }
+        },
+        {
+          "id": 45,
+          "name": "Divine Heal",
+          "eligible": [
+            4
+          ],
+          "firstLevel": {
+            "4": 28
+          }
+        },
+        {
+          "id": 70,
+          "name": "Drain Health",
+          "eligible": [
+            4,
+            32
+          ],
+          "firstLevel": {
+            "4": 20,
+            "32": 20
+          }
+        },
+        {
+          "id": 82,
+          "name": "Majesty",
+          "eligible": [
+            4
+          ],
+          "firstLevel": {
+            "4": 20
+          }
+        },
+        {
+          "id": 92,
+          "name": "Shield Stun",
+          "eligible": [
+            4
+          ],
+          "firstLevel": {
+            "4": 20
+          }
+        },
+        {
+          "id": 110,
+          "name": "Ultimate Defense",
+          "eligible": [
+            4,
+            19,
+            32
+          ],
+          "firstLevel": {
+            "4": 20,
+            "19": 20,
+            "32": 20
+          }
+        },
+        {
+          "id": 112,
+          "name": "Deflect Arrow",
+          "eligible": [
+            4,
+            19,
+            32
+          ],
+          "firstLevel": {
+            "4": 24,
+            "19": 24,
+            "32": 24
+          }
+        },
+        {
+          "id": 147,
+          "name": "Magic Resistance",
+          "eligible": [
+            4,
+            19,
+            32
+          ],
+          "firstLevel": {
+            "4": 20,
+            "19": 20,
+            "32": 20
+          }
+        },
+        {
+          "id": 153,
+          "name": "Shield Mastery",
+          "eligible": [
+            4,
+            19,
+            32
+          ],
+          "firstLevel": {
+            "4": 20,
+            "19": 20,
+            "32": 20
+          }
+        },
+        {
+          "id": 191,
+          "name": "Focus Mind",
+          "eligible": [
+            4,
+            19,
+            32
+          ],
+          "firstLevel": {
+            "4": 36,
+            "19": 36,
+            "32": 36
+          }
+        },
+        {
+          "id": 217,
+          "name": "Sword Blunt Mastery",
+          "eligible": [
+            4,
+            19,
+            32
+          ],
+          "firstLevel": {
+            "4": 20,
+            "19": 20,
+            "32": 20
+          }
+        },
+        {
+          "id": 232,
+          "name": "Heavy Armor Mastery",
+          "eligible": [
+            4,
+            19,
+            32
+          ],
+          "firstLevel": {
+            "4": 20,
+            "19": 20,
+            "32": 20
+          }
+        },
+        {
+          "id": 15,
+          "name": "Charm",
+          "eligible": [
+            19
+          ],
+          "firstLevel": {
+            "19": 20
+          }
+        },
+        {
+          "id": 21,
+          "name": "Poison Recovery",
+          "eligible": [
+            19
+          ],
+          "firstLevel": {
+            "19": 20
+          }
+        },
+        {
+          "id": 58,
+          "name": "Elemental Heal",
+          "eligible": [
+            19
+          ],
+          "firstLevel": {
+            "19": 20
+          }
+        },
+        {
+          "id": 61,
+          "name": "Cure Bleeding",
+          "eligible": [
+            19
+          ],
+          "firstLevel": {
+            "19": 24
+          }
+        },
+        {
+          "id": 77,
+          "name": "Attack Aura",
+          "eligible": [
+            19,
+            32
+          ],
+          "firstLevel": {
+            "19": 28,
+            "32": 28
+          }
+        },
+        {
+          "id": 91,
+          "name": "Defense Aura",
+          "eligible": [
+            19,
+            32
+          ],
+          "firstLevel": {
+            "19": 20,
+            "32": 20
+          }
+        },
+        {
+          "id": 102,
+          "name": "Entangle",
+          "eligible": [
+            19
+          ],
+          "firstLevel": {
+            "19": 36
+          }
+        },
+        {
+          "id": 230,
+          "name": "Sprint",
+          "eligible": [
+            19
+          ],
+          "firstLevel": {
+            "19": 32
+          }
+        },
+        {
+          "id": 2,
+          "name": "Confusion",
+          "eligible": [
+            32
+          ],
+          "firstLevel": {
+            "32": 24
+          }
+        },
+        {
+          "id": 105,
+          "name": "Freezing Strike",
+          "eligible": [
+            32
+          ],
+          "firstLevel": {
+            "32": 36
+          }
+        },
+        {
+          "id": 115,
+          "name": "Power Break",
+          "eligible": [
+            32
+          ],
+          "firstLevel": {
+            "32": 32
+          }
+        },
+        {
+          "id": 129,
+          "name": "Poison",
+          "eligible": [
+            32
+          ],
+          "firstLevel": {
+            "32": 20
+          }
+        },
+        {
+          "id": 223,
+          "name": "Sting",
+          "eligible": [
+            32
+          ],
+          "firstLevel": {
+            "32": 24
+          }
+        }
+      ]
+    },
+    "tank": {
+      "classIds": [
+        5,
+        6,
+        20,
+        33
+      ],
+      "missing": [],
+      "skills": [
+        {
+          "id": 18,
+          "name": "Aura of Hate",
+          "eligible": [
+            5,
+            6,
+            20,
+            33
+          ],
+          "firstLevel": {
+            "5": 40,
+            "6": 40,
+            "20": 40,
+            "33": 40
+          }
+        },
+        {
+          "id": 28,
+          "name": "Aggression",
+          "eligible": [
+            5,
+            6,
+            20,
+            33
+          ],
+          "firstLevel": {
+            "5": 40,
+            "6": 40,
+            "20": 40,
+            "33": 40
+          }
+        },
+        {
+          "id": 44,
+          "name": "Remedy",
+          "eligible": [
+            5
+          ],
+          "firstLevel": {
+            "5": 40
+          }
+        },
+        {
+          "id": 49,
+          "name": "Holy Strike",
+          "eligible": [
+            5
+          ],
+          "firstLevel": {
+            "5": 46
+          }
+        },
+        {
+          "id": 69,
+          "name": "Sacrifice",
+          "eligible": [
+            5
+          ],
+          "firstLevel": {
+            "5": 52
+          }
+        },
+        {
+          "id": 72,
+          "name": "Iron Will",
+          "eligible": [
+            5,
+            6
+          ],
+          "firstLevel": {
+            "5": 43,
+            "6": 43
+          }
+        },
+        {
+          "id": 82,
+          "name": "Majesty",
+          "eligible": [
+            5,
+            6
+          ],
+          "firstLevel": {
+            "5": 40,
+            "6": 40
+          }
+        },
+        {
+          "id": 92,
+          "name": "Shield Stun",
+          "eligible": [
+            5,
+            6
+          ],
+          "firstLevel": {
+            "5": 40,
+            "6": 40
+          }
+        },
+        {
+          "id": 97,
+          "name": "Sanctuary",
+          "eligible": [
+            5
+          ],
+          "firstLevel": {
+            "5": 52
+          }
+        },
+        {
+          "id": 110,
+          "name": "Ultimate Defense",
+          "eligible": [
+            5,
+            6,
+            20,
+            33
+          ],
+          "firstLevel": {
+            "5": 46,
+            "6": 46,
+            "20": 46,
+            "33": 46
+          }
+        },
+        {
+          "id": 112,
+          "name": "Deflect Arrow",
+          "eligible": [
+            5,
+            6,
+            20,
+            33
+          ],
+          "firstLevel": {
+            "5": 43,
+            "6": 43,
+            "20": 43,
+            "33": 43
+          }
+        },
+        {
+          "id": 147,
+          "name": "Magic Resistance",
+          "eligible": [
+            5,
+            6,
+            20,
+            33
+          ],
+          "firstLevel": {
+            "5": 40,
+            "6": 40,
+            "20": 40,
+            "33": 40
+          }
+        },
+        {
+          "id": 153,
+          "name": "Shield Mastery",
+          "eligible": [
+            5,
+            6,
+            20,
+            33
+          ],
+          "firstLevel": {
+            "5": 40,
+            "6": 40,
+            "20": 40,
+            "33": 40
+          }
+        },
+        {
+          "id": 191,
+          "name": "Focus Mind",
+          "eligible": [
+            5,
+            6,
+            20,
+            33
+          ],
+          "firstLevel": {
+            "5": 43,
+            "6": 43,
+            "20": 43,
+            "33": 43
+          }
+        },
+        {
+          "id": 196,
+          "name": "Holy Blade",
+          "eligible": [
+            5
+          ],
+          "firstLevel": {
+            "5": 43
+          }
+        },
+        {
+          "id": 197,
+          "name": "Holy Armor",
+          "eligible": [
+            5,
+            20
+          ],
+          "firstLevel": {
+            "5": 40,
+            "20": 40
+          }
+        },
+        {
+          "id": 217,
+          "name": "Sword Blunt Mastery",
+          "eligible": [
+            5,
+            6,
+            20,
+            33
+          ],
+          "firstLevel": {
+            "5": 40,
+            "6": 40,
+            "20": 40,
+            "33": 40
+          }
+        },
+        {
+          "id": 232,
+          "name": "Heavy Armor Mastery",
+          "eligible": [
+            5,
+            6,
+            20,
+            33
+          ],
+          "firstLevel": {
+            "5": 40,
+            "6": 40,
+            "20": 40,
+            "33": 40
+          }
+        },
+        {
+          "id": 262,
+          "name": "Holy Blessing",
+          "eligible": [
+            5
+          ],
+          "firstLevel": {
+            "5": 40
+          }
+        },
+        {
+          "id": 291,
+          "name": "Final Fortress",
+          "eligible": [
+            5,
+            6,
+            20,
+            33
+          ],
+          "firstLevel": {
+            "5": 52,
+            "6": 52,
+            "20": 52,
+            "33": 52
+          }
+        },
+        {
+          "id": 318,
+          "name": "Aegis Stance",
+          "eligible": [
+            5
+          ],
+          "firstLevel": {
+            "5": 46
+          }
+        },
+        {
+          "id": 322,
+          "name": "Shield Fortress",
+          "eligible": [
+            5,
+            6,
+            20,
+            33
+          ],
+          "firstLevel": {
+            "5": 64,
+            "6": 64,
+            "20": 64,
+            "33": 64
+          }
+        },
+        {
+          "id": 400,
+          "name": "Tribunal",
+          "eligible": [
+            5,
+            20
+          ],
+          "firstLevel": {
+            "5": 55,
+            "20": 55
+          }
+        },
+        {
+          "id": 403,
+          "name": "Shackle",
+          "eligible": [
+            5,
+            6
+          ],
+          "firstLevel": {
+            "5": 55,
+            "6": 55
+          }
+        },
+        {
+          "id": 404,
+          "name": "Mass Shackling",
+          "eligible": [
+            5
+          ],
+          "firstLevel": {
+            "5": 58
+          }
+        },
+        {
+          "id": 405,
+          "name": "Banish Undead",
+          "eligible": [
+            5
+          ],
+          "firstLevel": {
+            "5": 55
+          }
+        },
+        {
+          "id": 406,
+          "name": "Angelic Icon",
+          "eligible": [
+            5
+          ],
+          "firstLevel": {
+            "5": 58
+          }
+        },
+        {
+          "id": 1405,
+          "name": "Divine Inspiration",
+          "eligible": [
+            5,
+            6,
+            20,
+            33
+          ],
+          "firstLevel": {
+            "5": 52,
+            "6": 52,
+            "20": 52,
+            "33": 52
+          }
+        },
+        {
+          "id": 46,
+          "name": "Life Scavenge",
+          "eligible": [
+            6
+          ],
+          "firstLevel": {
+            "6": 40
+          }
+        },
+        {
+          "id": 65,
+          "name": "Horror",
+          "eligible": [
+            6
+          ],
+          "firstLevel": {
+            "6": 46
+          }
+        },
+        {
+          "id": 70,
+          "name": "Drain Health",
+          "eligible": [
+            6,
+            33
+          ],
+          "firstLevel": {
+            "6": 40,
+            "33": 40
+          }
+        },
+        {
+          "id": 86,
+          "name": "Reflect Damage",
+          "eligible": [
+            6
+          ],
+          "firstLevel": {
+            "6": 40
+          }
+        },
+        {
+          "id": 103,
+          "name": "Corpse Plague",
+          "eligible": [
+            6,
+            33
+          ],
+          "firstLevel": {
+            "6": 46,
+            "33": 46
+          }
+        },
+        {
+          "id": 127,
+          "name": "Hamstring",
+          "eligible": [
+            6
+          ],
+          "firstLevel": {
+            "6": 43
+          }
+        },
+        {
+          "id": 283,
+          "name": "Summon Dark Panther",
+          "eligible": [
+            6
+          ],
+          "firstLevel": {
+            "6": 40
+          }
+        },
+        {
+          "id": 401,
+          "name": "Judgment",
+          "eligible": [
+            6,
+            33
+          ],
+          "firstLevel": {
+            "6": 55,
+            "33": 55
+          }
+        },
+        {
+          "id": 450,
+          "name": "Banish Seraph",
+          "eligible": [
+            6,
+            33
+          ],
+          "firstLevel": {
+            "6": 55,
+            "33": 55
+          }
+        },
+        {
+          "id": 10,
+          "name": "Summon Storm Cubic",
+          "eligible": [
+            20
+          ],
+          "firstLevel": {
+            "20": 40
+          }
+        },
+        {
+          "id": 15,
+          "name": "Charm",
+          "eligible": [
+            20
+          ],
+          "firstLevel": {
+            "20": 40
+          }
+        },
+        {
+          "id": 21,
+          "name": "Poison Recovery",
+          "eligible": [
+            20
+          ],
+          "firstLevel": {
+            "20": 40
+          }
+        },
+        {
+          "id": 58,
+          "name": "Elemental Heal",
+          "eligible": [
+            20
+          ],
+          "firstLevel": {
+            "20": 40
+          }
+        },
+        {
+          "id": 61,
+          "name": "Cure Bleeding",
+          "eligible": [
+            20
+          ],
+          "firstLevel": {
+            "20": 46
+          }
+        },
+        {
+          "id": 67,
+          "name": "Summon Life Cubic",
+          "eligible": [
+            20
+          ],
+          "firstLevel": {
+            "20": 43
+          }
+        },
+        {
+          "id": 102,
+          "name": "Entangle",
+          "eligible": [
+            20
+          ],
+          "firstLevel": {
+            "20": 40
+          }
+        },
+        {
+          "id": 107,
+          "name": "Holy Aura",
+          "eligible": [
+            20
+          ],
+          "firstLevel": {
+            "20": 58
+          }
+        },
+        {
+          "id": 123,
+          "name": "Spirit Barrier",
+          "eligible": [
+            20
+          ],
+          "firstLevel": {
+            "20": 40
+          }
+        },
+        {
+          "id": 143,
+          "name": "Cubic Mastery",
+          "eligible": [
+            20,
+            33
+          ],
+          "firstLevel": {
+            "20": 43,
+            "33": 43
+          }
+        },
+        {
+          "id": 230,
+          "name": "Sprint",
+          "eligible": [
+            20
+          ],
+          "firstLevel": {
+            "20": 52
+          }
+        },
+        {
+          "id": 288,
+          "name": "Guard Stance",
+          "eligible": [
+            20,
+            33
+          ],
+          "firstLevel": {
+            "20": 43,
+            "33": 43
+          }
+        },
+        {
+          "id": 316,
+          "name": "Aegis",
+          "eligible": [
+            20,
+            33
+          ],
+          "firstLevel": {
+            "20": 60,
+            "33": 60
+          }
+        },
+        {
+          "id": 402,
+          "name": "Arrest",
+          "eligible": [
+            20,
+            33
+          ],
+          "firstLevel": {
+            "20": 55,
+            "33": 55
+          }
+        },
+        {
+          "id": 449,
+          "name": "Summon Attractive Cubic",
+          "eligible": [
+            20
+          ],
+          "firstLevel": {
+            "20": 62
+          }
+        },
+        {
+          "id": 2,
+          "name": "Confusion",
+          "eligible": [
+            33
+          ],
+          "firstLevel": {
+            "33": 40
+          }
+        },
+        {
+          "id": 22,
+          "name": "Summon Vampiric Cubic",
+          "eligible": [
+            33
+          ],
+          "firstLevel": {
+            "33": 43
+          }
+        },
+        {
+          "id": 33,
+          "name": "Summon Phantom Cubic",
+          "eligible": [
+            33
+          ],
+          "firstLevel": {
+            "33": 40
+          }
+        },
+        {
+          "id": 105,
+          "name": "Freezing Strike",
+          "eligible": [
+            33
+          ],
+          "firstLevel": {
+            "33": 40
+          }
+        },
+        {
+          "id": 115,
+          "name": "Power Break",
+          "eligible": [
+            33
+          ],
+          "firstLevel": {
+            "33": 40
+          }
+        },
+        {
+          "id": 122,
+          "name": "Hex",
+          "eligible": [
+            33
+          ],
+          "firstLevel": {
+            "33": 40
+          }
+        },
+        {
+          "id": 129,
+          "name": "Poison",
+          "eligible": [
+            33
+          ],
+          "firstLevel": {
+            "33": 49
+          }
+        },
+        {
+          "id": 223,
+          "name": "Sting",
+          "eligible": [
+            33
+          ],
+          "firstLevel": {
+            "33": 40
+          }
+        },
+        {
+          "id": 278,
+          "name": "Summon Viper Cubic",
+          "eligible": [
+            33
+          ],
+          "firstLevel": {
+            "33": 49
+          }
+        },
+        {
+          "id": 279,
+          "name": "Lightning Strike",
+          "eligible": [
+            33
+          ],
+          "firstLevel": {
+            "33": 58
+          }
+        },
+        {
+          "id": 289,
+          "name": "Life Leech",
+          "eligible": [
+            33
+          ],
+          "firstLevel": {
+            "33": 40
+          }
+        }
+      ]
+    },
+    "rogue": {
+      "classIds": [
+        7,
+        22,
+        35
+      ],
+      "missing": [],
+      "skills": [
+        {
+          "id": 4,
+          "name": "Dash",
+          "eligible": [
+            7
+          ],
+          "firstLevel": {
+            "7": 20
+          }
+        },
+        {
+          "id": 16,
+          "name": "Mortal Blow",
+          "eligible": [
+            7,
+            22,
+            35
+          ],
+          "firstLevel": {
+            "7": 20,
+            "22": 20,
+            "35": 20
+          }
+        },
+        {
+          "id": 27,
+          "name": "Unlock",
+          "eligible": [
+            7,
+            22,
+            35
+          ],
+          "firstLevel": {
+            "7": 20,
+            "22": 20,
+            "35": 20
+          }
+        },
+        {
+          "id": 56,
+          "name": "Power Shot",
+          "eligible": [
+            7,
+            22,
+            35
+          ],
+          "firstLevel": {
+            "7": 20,
+            "22": 20,
+            "35": 20
+          }
+        },
+        {
+          "id": 96,
+          "name": "Bleed",
+          "eligible": [
+            7,
+            22,
+            35
+          ],
+          "firstLevel": {
+            "7": 24,
+            "22": 24,
+            "35": 24
+          }
+        },
+        {
+          "id": 99,
+          "name": "Rapid Shot",
+          "eligible": [
+            7,
+            22,
+            35
+          ],
+          "firstLevel": {
+            "7": 32,
+            "22": 32,
+            "35": 32
+          }
+        },
+        {
+          "id": 101,
+          "name": "Stun Shot",
+          "eligible": [
+            7,
+            22,
+            35
+          ],
+          "firstLevel": {
+            "7": 36,
+            "22": 36,
+            "35": 36
+          }
+        },
+        {
+          "id": 111,
+          "name": "Ultimate Evasion",
+          "eligible": [
+            7,
+            22,
+            35
+          ],
+          "firstLevel": {
+            "7": 28,
+            "22": 28,
+            "35": 28
+          }
+        },
+        {
+          "id": 113,
+          "name": "Long Shot",
+          "eligible": [
+            7,
+            22,
+            35
+          ],
+          "firstLevel": {
+            "7": 20,
+            "22": 20,
+            "35": 20
+          }
+        },
+        {
+          "id": 137,
+          "name": "Critical Chance",
+          "eligible": [
+            7,
+            22
+          ],
+          "firstLevel": {
+            "7": 28,
+            "22": 32
+          }
+        },
+        {
+          "id": 148,
+          "name": "Vital Force",
+          "eligible": [
+            7
+          ],
+          "firstLevel": {
+            "7": 24
+          }
+        },
+        {
+          "id": 168,
+          "name": "Boost Attack Speed",
+          "eligible": [
+            7
+          ],
+          "firstLevel": {
+            "7": 36
+          }
+        },
+        {
+          "id": 169,
+          "name": "Quick Step",
+          "eligible": [
+            7,
+            22,
+            35
+          ],
+          "firstLevel": {
+            "7": 28,
+            "22": 28,
+            "35": 28
+          }
+        },
+        {
+          "id": 171,
+          "name": "Esprit",
+          "eligible": [
+            7,
+            22,
+            35
+          ],
+          "firstLevel": {
+            "7": 36,
+            "22": 36,
+            "35": 36
+          }
+        },
+        {
+          "id": 173,
+          "name": "Acrobatics",
+          "eligible": [
+            7,
+            22,
+            35
+          ],
+          "firstLevel": {
+            "7": 20,
+            "22": 20,
+            "35": 20
+          }
+        },
+        {
+          "id": 193,
+          "name": "Critical Power",
+          "eligible": [
+            7,
+            35
+          ],
+          "firstLevel": {
+            "7": 24,
+            "35": 24
+          }
+        },
+        {
+          "id": 195,
+          "name": "Breath Boost",
+          "eligible": [
+            7,
+            22,
+            35
+          ],
+          "firstLevel": {
+            "7": 20,
+            "22": 20,
+            "35": 20
+          }
+        },
+        {
+          "id": 198,
+          "name": "Boost Evasion",
+          "eligible": [
+            7,
+            22,
+            35
+          ],
+          "firstLevel": {
+            "7": 24,
+            "22": 24,
+            "35": 24
+          }
+        },
+        {
+          "id": 208,
+          "name": "Bow Mastery",
+          "eligible": [
+            7,
+            22,
+            35
+          ],
+          "firstLevel": {
+            "7": 20,
+            "22": 20,
+            "35": 20
+          }
+        },
+        {
+          "id": 209,
+          "name": "Dagger Mastery",
+          "eligible": [
+            7,
+            22,
+            35
+          ],
+          "firstLevel": {
+            "7": 20,
+            "22": 20,
+            "35": 20
+          }
+        },
+        {
+          "id": 225,
+          "name": "Acrobatic Move",
+          "eligible": [
+            7,
+            22,
+            35
+          ],
+          "firstLevel": {
+            "7": 28,
+            "22": 28,
+            "35": 28
+          }
+        },
+        {
+          "id": 233,
+          "name": "Light Armor Mastery",
+          "eligible": [
+            7,
+            22,
+            35
+          ],
+          "firstLevel": {
+            "7": 20,
+            "22": 20,
+            "35": 20
+          }
+        },
+        {
+          "id": 256,
+          "name": "Accuracy",
+          "eligible": [
+            7,
+            22,
+            35
+          ],
+          "firstLevel": {
+            "7": 24,
+            "22": 24,
+            "35": 24
+          }
+        },
+        {
+          "id": 312,
+          "name": "Vicious Stance",
+          "eligible": [
+            7,
+            22,
+            35
+          ],
+          "firstLevel": {
+            "7": 20,
+            "22": 20,
+            "35": 20
+          }
+        },
+        {
+          "id": 15,
+          "name": "Charm",
+          "eligible": [
+            22
+          ],
+          "firstLevel": {
+            "22": 20
+          }
+        },
+        {
+          "id": 21,
+          "name": "Poison Recovery",
+          "eligible": [
+            22
+          ],
+          "firstLevel": {
+            "22": 24
+          }
+        },
+        {
+          "id": 58,
+          "name": "Elemental Heal",
+          "eligible": [
+            22
+          ],
+          "firstLevel": {
+            "22": 20
+          }
+        },
+        {
+          "id": 61,
+          "name": "Cure Bleeding",
+          "eligible": [
+            22
+          ],
+          "firstLevel": {
+            "22": 24
+          }
+        },
+        {
+          "id": 77,
+          "name": "Attack Aura",
+          "eligible": [
+            22,
+            35
+          ],
+          "firstLevel": {
+            "22": 28,
+            "35": 28
+          }
+        },
+        {
+          "id": 91,
+          "name": "Defense Aura",
+          "eligible": [
+            22,
+            35
+          ],
+          "firstLevel": {
+            "22": 20,
+            "35": 20
+          }
+        },
+        {
+          "id": 102,
+          "name": "Entangle",
+          "eligible": [
+            22
+          ],
+          "firstLevel": {
+            "22": 36
+          }
+        },
+        {
+          "id": 230,
+          "name": "Sprint",
+          "eligible": [
+            22
+          ],
+          "firstLevel": {
+            "22": 32
+          }
+        },
+        {
+          "id": 2,
+          "name": "Confusion",
+          "eligible": [
+            35
+          ],
+          "firstLevel": {
+            "35": 24
+          }
+        },
+        {
+          "id": 70,
+          "name": "Drain Health",
+          "eligible": [
+            35
+          ],
+          "firstLevel": {
+            "35": 20
+          }
+        },
+        {
+          "id": 105,
+          "name": "Freezing Strike",
+          "eligible": [
+            35
+          ],
+          "firstLevel": {
+            "35": 36
+          }
+        },
+        {
+          "id": 115,
+          "name": "Power Break",
+          "eligible": [
+            35
+          ],
+          "firstLevel": {
+            "35": 32
+          }
+        },
+        {
+          "id": 129,
+          "name": "Poison",
+          "eligible": [
+            35
+          ],
+          "firstLevel": {
+            "35": 20
+          }
+        },
+        {
+          "id": 223,
+          "name": "Sting",
+          "eligible": [
+            35
+          ],
+          "firstLevel": {
+            "35": 24
+          }
+        }
+      ]
+    },
+    "dagger": {
+      "classIds": [
+        8,
+        23,
+        36
+      ],
+      "missing": [],
+      "skills": [
+        {
+          "id": 4,
+          "name": "Dash",
+          "eligible": [
+            8
+          ],
+          "firstLevel": {
+            "8": 46
+          }
+        },
+        {
+          "id": 11,
+          "name": "Trick",
+          "eligible": [
+            8,
+            36
+          ],
+          "firstLevel": {
+            "8": 49,
+            "36": 49
+          }
+        },
+        {
+          "id": 12,
+          "name": "Switch",
+          "eligible": [
+            8,
+            23
+          ],
+          "firstLevel": {
+            "8": 43,
+            "23": 43
+          }
+        },
+        {
+          "id": 27,
+          "name": "Unlock",
+          "eligible": [
+            8,
+            23,
+            36
+          ],
+          "firstLevel": {
+            "8": 40,
+            "23": 40,
+            "36": 40
+          }
+        },
+        {
+          "id": 30,
+          "name": "Backstab",
+          "eligible": [
+            8,
+            23,
+            36
+          ],
+          "firstLevel": {
+            "8": 40,
+            "23": 40,
+            "36": 40
+          }
+        },
+        {
+          "id": 51,
+          "name": "Lure",
+          "eligible": [
+            8,
+            23
+          ],
+          "firstLevel": {
+            "8": 52,
+            "23": 52
+          }
+        },
+        {
+          "id": 60,
+          "name": "Fake Death",
+          "eligible": [
+            8,
+            23
+          ],
+          "firstLevel": {
+            "8": 40,
+            "23": 40
+          }
+        },
+        {
+          "id": 96,
+          "name": "Bleed",
+          "eligible": [
+            8,
+            23,
+            36
+          ],
+          "firstLevel": {
+            "8": 49,
+            "23": 49,
+            "36": 49
+          }
+        },
+        {
+          "id": 106,
+          "name": "Veil",
+          "eligible": [
+            8,
+            36
+          ],
+          "firstLevel": {
+            "8": 43,
+            "36": 43
+          }
+        },
+        {
+          "id": 111,
+          "name": "Ultimate Evasion",
+          "eligible": [
+            8,
+            23,
+            36
+          ],
+          "firstLevel": {
+            "8": 55,
+            "23": 55,
+            "36": 55
+          }
+        },
+        {
+          "id": 137,
+          "name": "Critical Chance",
+          "eligible": [
+            8,
+            23
+          ],
+          "firstLevel": {
+            "8": 40,
+            "23": 40
+          }
+        },
+        {
+          "id": 148,
+          "name": "Vital Force",
+          "eligible": [
+            8
+          ],
+          "firstLevel": {
+            "8": 40
+          }
+        },
+        {
+          "id": 168,
+          "name": "Boost Attack Speed",
+          "eligible": [
+            8
+          ],
+          "firstLevel": {
+            "8": 46
+          }
+        },
+        {
+          "id": 169,
+          "name": "Quick Step",
+          "eligible": [
+            8,
+            23,
+            36
+          ],
+          "firstLevel": {
+            "8": 43,
+            "23": 43,
+            "36": 43
+          }
+        },
+        {
+          "id": 171,
+          "name": "Esprit",
+          "eligible": [
+            8,
+            23,
+            36
+          ],
+          "firstLevel": {
+            "8": 43,
+            "23": 43,
+            "36": 43
+          }
+        },
+        {
+          "id": 173,
+          "name": "Acrobatics",
+          "eligible": [
+            8,
+            23,
+            36
+          ],
+          "firstLevel": {
+            "8": 55,
+            "23": 55,
+            "36": 55
+          }
+        },
+        {
+          "id": 193,
+          "name": "Critical Power",
+          "eligible": [
+            8,
+            36
+          ],
+          "firstLevel": {
+            "8": 40,
+            "36": 40
+          }
+        },
+        {
+          "id": 195,
+          "name": "Breath Boost",
+          "eligible": [
+            8,
+            23,
+            36
+          ],
+          "firstLevel": {
+            "8": 55,
+            "23": 55,
+            "36": 55
+          }
+        },
+        {
+          "id": 198,
+          "name": "Boost Evasion",
+          "eligible": [
+            8,
+            23,
+            36
+          ],
+          "firstLevel": {
+            "8": 46,
+            "23": 46,
+            "36": 46
+          }
+        },
+        {
+          "id": 209,
+          "name": "Dagger Mastery",
+          "eligible": [
+            8,
+            23,
+            36
+          ],
+          "firstLevel": {
+            "8": 40,
+            "23": 40,
+            "36": 40
+          }
+        },
+        {
+          "id": 221,
+          "name": "Silent Move",
+          "eligible": [
+            8,
+            23,
+            36
+          ],
+          "firstLevel": {
+            "8": 40,
+            "23": 40,
+            "36": 40
+          }
+        },
+        {
+          "id": 225,
+          "name": "Acrobatic Move",
+          "eligible": [
+            8,
+            23,
+            36
+          ],
+          "firstLevel": {
+            "8": 43,
+            "23": 43,
+            "36": 43
+          }
+        },
+        {
+          "id": 233,
+          "name": "Light Armor Mastery",
+          "eligible": [
+            8,
+            23,
+            36
+          ],
+          "firstLevel": {
+            "8": 40,
+            "23": 40,
+            "36": 40
+          }
+        },
+        {
+          "id": 263,
+          "name": "Deadly Blow",
+          "eligible": [
+            8,
+            23,
+            36
+          ],
+          "firstLevel": {
+            "8": 40,
+            "23": 40,
+            "36": 40
+          }
+        },
+        {
+          "id": 312,
+          "name": "Vicious Stance",
+          "eligible": [
+            8,
+            23,
+            36
+          ],
+          "firstLevel": {
+            "8": 40,
+            "23": 40,
+            "36": 40
+          }
+        },
+        {
+          "id": 409,
+          "name": "Critical Blow",
+          "eligible": [
+            8
+          ],
+          "firstLevel": {
+            "8": 55
+          }
+        },
+        {
+          "id": 411,
+          "name": "Stealth",
+          "eligible": [
+            8
+          ],
+          "firstLevel": {
+            "8": 58
+          }
+        },
+        {
+          "id": 412,
+          "name": "Sand Bomb",
+          "eligible": [
+            8,
+            23,
+            36
+          ],
+          "firstLevel": {
+            "8": 55,
+            "23": 55,
+            "36": 55
+          }
+        },
+        {
+          "id": 419,
+          "name": "Summon Treasure Key",
+          "eligible": [
+            8,
+            23,
+            36
+          ],
+          "firstLevel": {
+            "8": 46,
+            "23": 46,
+            "36": 46
+          }
+        },
+        {
+          "id": 453,
+          "name": "Escape Shackle",
+          "eligible": [
+            8,
+            23,
+            36
+          ],
+          "firstLevel": {
+            "8": 60,
+            "23": 60,
+            "36": 60
+          }
+        },
+        {
+          "id": 1405,
+          "name": "Divine Inspiration",
+          "eligible": [
+            8,
+            23,
+            36
+          ],
+          "firstLevel": {
+            "8": 52,
+            "23": 52,
+            "36": 52
+          }
+        },
+        {
+          "id": 15,
+          "name": "Charm",
+          "eligible": [
+            23
+          ],
+          "firstLevel": {
+            "23": 40
+          }
+        },
+        {
+          "id": 21,
+          "name": "Poison Recovery",
+          "eligible": [
+            23
+          ],
+          "firstLevel": {
+            "23": 40
+          }
+        },
+        {
+          "id": 58,
+          "name": "Elemental Heal",
+          "eligible": [
+            23
+          ],
+          "firstLevel": {
+            "23": 40
+          }
+        },
+        {
+          "id": 61,
+          "name": "Cure Bleeding",
+          "eligible": [
+            23
+          ],
+          "firstLevel": {
+            "23": 46
+          }
+        },
+        {
+          "id": 102,
+          "name": "Entangle",
+          "eligible": [
+            23
+          ],
+          "firstLevel": {
+            "23": 40
+          }
+        },
+        {
+          "id": 123,
+          "name": "Spirit Barrier",
+          "eligible": [
+            23
+          ],
+          "firstLevel": {
+            "23": 40
+          }
+        },
+        {
+          "id": 230,
+          "name": "Sprint",
+          "eligible": [
+            23
+          ],
+          "firstLevel": {
+            "23": 52
+          }
+        },
+        {
+          "id": 296,
+          "name": "Rest of Chameleon",
+          "eligible": [
+            23
+          ],
+          "firstLevel": {
+            "23": 46
+          }
+        },
+        {
+          "id": 321,
+          "name": "Blinding Blow",
+          "eligible": [
+            23,
+            36
+          ],
+          "firstLevel": {
+            "23": 66,
+            "36": 66
+          }
+        },
+        {
+          "id": 410,
+          "name": "Mortal Strike",
+          "eligible": [
+            23,
+            36
+          ],
+          "firstLevel": {
+            "23": 58,
+            "36": 58
+          }
+        },
+        {
+          "id": 2,
+          "name": "Confusion",
+          "eligible": [
+            36
+          ],
+          "firstLevel": {
+            "36": 40
+          }
+        },
+        {
+          "id": 70,
+          "name": "Drain Health",
+          "eligible": [
+            36
+          ],
+          "firstLevel": {
+            "36": 40
+          }
+        },
+        {
+          "id": 105,
+          "name": "Freezing Strike",
+          "eligible": [
+            36
+          ],
+          "firstLevel": {
+            "36": 40
+          }
+        },
+        {
+          "id": 115,
+          "name": "Power Break",
+          "eligible": [
+            36
+          ],
+          "firstLevel": {
+            "36": 40
+          }
+        },
+        {
+          "id": 122,
+          "name": "Hex",
+          "eligible": [
+            36
+          ],
+          "firstLevel": {
+            "36": 40
+          }
+        },
+        {
+          "id": 129,
+          "name": "Poison",
+          "eligible": [
+            36
+          ],
+          "firstLevel": {
+            "36": 49
+          }
+        },
+        {
+          "id": 223,
+          "name": "Sting",
+          "eligible": [
+            36
+          ],
+          "firstLevel": {
+            "36": 40
+          }
+        }
+      ]
+    },
+    "archer": {
+      "classIds": [
+        9,
+        24,
+        37
+      ],
+      "missing": [],
+      "skills": [
+        {
+          "id": 19,
+          "name": "Double Shot",
+          "eligible": [
+            9,
+            24,
+            37
+          ],
+          "firstLevel": {
+            "9": 40,
+            "24": 40,
+            "37": 40
+          }
+        },
+        {
+          "id": 24,
+          "name": "Burst Shot",
+          "eligible": [
+            9,
+            24
+          ],
+          "firstLevel": {
+            "9": 46,
+            "24": 46
+          }
+        },
+        {
+          "id": 99,
+          "name": "Rapid Shot",
+          "eligible": [
+            9,
+            24,
+            37
+          ],
+          "firstLevel": {
+            "9": 55,
+            "24": 55,
+            "37": 55
+          }
+        },
+        {
+          "id": 101,
+          "name": "Stun Shot",
+          "eligible": [
+            9,
+            24,
+            37
+          ],
+          "firstLevel": {
+            "9": 40,
+            "24": 40,
+            "37": 40
+          }
+        },
+        {
+          "id": 113,
+          "name": "Long Shot",
+          "eligible": [
+            9,
+            24,
+            37
+          ],
+          "firstLevel": {
+            "9": 40,
+            "24": 40,
+            "37": 40
+          }
+        },
+        {
+          "id": 131,
+          "name": "Hawk Eye",
+          "eligible": [
+            9
+          ],
+          "firstLevel": {
+            "9": 40
+          }
+        },
+        {
+          "id": 148,
+          "name": "Vital Force",
+          "eligible": [
+            9
+          ],
+          "firstLevel": {
+            "9": 40
+          }
+        },
+        {
+          "id": 169,
+          "name": "Quick Step",
+          "eligible": [
+            9,
+            24,
+            37
+          ],
+          "firstLevel": {
+            "9": 43,
+            "24": 43,
+            "37": 43
+          }
+        },
+        {
+          "id": 171,
+          "name": "Esprit",
+          "eligible": [
+            9,
+            24,
+            37
+          ],
+          "firstLevel": {
+            "9": 43,
+            "24": 43,
+            "37": 43
+          }
+        },
+        {
+          "id": 208,
+          "name": "Bow Mastery",
+          "eligible": [
+            9,
+            24,
+            37
+          ],
+          "firstLevel": {
+            "9": 40,
+            "24": 40,
+            "37": 40
+          }
+        },
+        {
+          "id": 225,
+          "name": "Acrobatic Move",
+          "eligible": [
+            9,
+            24,
+            37
+          ],
+          "firstLevel": {
+            "9": 43,
+            "24": 43,
+            "37": 43
+          }
+        },
+        {
+          "id": 233,
+          "name": "Light Armor Mastery",
+          "eligible": [
+            9,
+            24,
+            37
+          ],
+          "firstLevel": {
+            "9": 40,
+            "24": 40,
+            "37": 40
+          }
+        },
+        {
+          "id": 303,
+          "name": "Soul of Sagittarius",
+          "eligible": [
+            9,
+            24,
+            37
+          ],
+          "firstLevel": {
+            "9": 46,
+            "24": 46,
+            "37": 46
+          }
+        },
+        {
+          "id": 312,
+          "name": "Vicious Stance",
+          "eligible": [
+            9,
+            24,
+            37
+          ],
+          "firstLevel": {
+            "9": 40,
+            "24": 40,
+            "37": 40
+          }
+        },
+        {
+          "id": 313,
+          "name": "Snipe",
+          "eligible": [
+            9
+          ],
+          "firstLevel": {
+            "9": 60
+          }
+        },
+        {
+          "id": 323,
+          "name": "Quiver of Arrow: Grade A",
+          "eligible": [
+            9,
+            24,
+            37
+          ],
+          "firstLevel": {
+            "9": 66,
+            "24": 66,
+            "37": 66
+          }
+        },
+        {
+          "id": 324,
+          "name": "Quiver of Arrow: Grade S",
+          "eligible": [
+            9,
+            24,
+            37
+          ],
+          "firstLevel": {
+            "9": 72,
+            "24": 72,
+            "37": 72
+          }
+        },
+        {
+          "id": 415,
+          "name": "Spirit of Sagittarius",
+          "eligible": [
+            9,
+            24,
+            37
+          ],
+          "firstLevel": {
+            "9": 58,
+            "24": 58,
+            "37": 58
+          }
+        },
+        {
+          "id": 416,
+          "name": "Blessing of Sagittarius",
+          "eligible": [
+            9,
+            24
+          ],
+          "firstLevel": {
+            "9": 58,
+            "24": 58
+          }
+        },
+        {
+          "id": 417,
+          "name": "Pain of Sagittarius",
+          "eligible": [
+            9,
+            37
+          ],
+          "firstLevel": {
+            "9": 58,
+            "37": 58
+          }
+        },
+        {
+          "id": 418,
+          "name": "Quiver of Holding",
+          "eligible": [
+            9
+          ],
+          "firstLevel": {
+            "9": 58
+          }
+        },
+        {
+          "id": 1405,
+          "name": "Divine Inspiration",
+          "eligible": [
+            9,
+            24,
+            37
+          ],
+          "firstLevel": {
+            "9": 52,
+            "24": 52,
+            "37": 52
+          }
+        },
+        {
+          "id": 15,
+          "name": "Charm",
+          "eligible": [
+            24
+          ],
+          "firstLevel": {
+            "24": 40
+          }
+        },
+        {
+          "id": 21,
+          "name": "Poison Recovery",
+          "eligible": [
+            24
+          ],
+          "firstLevel": {
+            "24": 40
+          }
+        },
+        {
+          "id": 58,
+          "name": "Elemental Heal",
+          "eligible": [
+            24
+          ],
+          "firstLevel": {
+            "24": 40
+          }
+        },
+        {
+          "id": 61,
+          "name": "Cure Bleeding",
+          "eligible": [
+            24
+          ],
+          "firstLevel": {
+            "24": 46
+          }
+        },
+        {
+          "id": 102,
+          "name": "Entangle",
+          "eligible": [
+            24
+          ],
+          "firstLevel": {
+            "24": 40
+          }
+        },
+        {
+          "id": 123,
+          "name": "Spirit Barrier",
+          "eligible": [
+            24
+          ],
+          "firstLevel": {
+            "24": 40
+          }
+        },
+        {
+          "id": 230,
+          "name": "Sprint",
+          "eligible": [
+            24
+          ],
+          "firstLevel": {
+            "24": 52
+          }
+        },
+        {
+          "id": 413,
+          "name": "Rapid Fire",
+          "eligible": [
+            24
+          ],
+          "firstLevel": {
+            "24": 60
+          }
+        },
+        {
+          "id": 2,
+          "name": "Confusion",
+          "eligible": [
+            37
+          ],
+          "firstLevel": {
+            "37": 40
+          }
+        },
+        {
+          "id": 70,
+          "name": "Drain Health",
+          "eligible": [
+            37
+          ],
+          "firstLevel": {
+            "37": 40
+          }
+        },
+        {
+          "id": 105,
+          "name": "Freezing Strike",
+          "eligible": [
+            37
+          ],
+          "firstLevel": {
+            "37": 40
+          }
+        },
+        {
+          "id": 115,
+          "name": "Power Break",
+          "eligible": [
+            37
+          ],
+          "firstLevel": {
+            "37": 40
+          }
+        },
+        {
+          "id": 122,
+          "name": "Hex",
+          "eligible": [
+            37
+          ],
+          "firstLevel": {
+            "37": 40
+          }
+        },
+        {
+          "id": 129,
+          "name": "Poison",
+          "eligible": [
+            37
+          ],
+          "firstLevel": {
+            "37": 49
+          }
+        },
+        {
+          "id": 223,
+          "name": "Sting",
+          "eligible": [
+            37
+          ],
+          "firstLevel": {
+            "37": 40
+          }
+        },
+        {
+          "id": 314,
+          "name": "Fatal Counter",
+          "eligible": [
+            37
+          ],
+          "firstLevel": {
+            "37": 60
+          }
+        },
+        {
+          "id": 414,
+          "name": "Dead Eye",
+          "eligible": [
+            37
+          ],
+          "firstLevel": {
+            "37": 60
+          }
+        }
+      ]
+    },
+    "warrior": {
+      "classIds": [
+        1,
+        45
+      ],
+      "missing": [],
+      "skills": [
+        {
+          "id": 75,
+          "name": "Detect Insect Weakness",
+          "eligible": [
+            1
+          ],
+          "firstLevel": {
+            "1": 32
+          }
+        },
+        {
+          "id": 78,
+          "name": "War Cry",
+          "eligible": [
+            1
+          ],
+          "firstLevel": {
+            "1": 20
+          }
+        },
+        {
+          "id": 100,
+          "name": "Stun Attack",
+          "eligible": [
+            1,
+            45
+          ],
+          "firstLevel": {
+            "1": 20,
+            "45": 20
+          }
+        },
+        {
+          "id": 121,
+          "name": "Battle Roar",
+          "eligible": [
+            1,
+            45
+          ],
+          "firstLevel": {
+            "1": 28,
+            "45": 28
+          }
+        },
+        {
+          "id": 148,
+          "name": "Vital Force",
+          "eligible": [
+            1,
+            45
+          ],
+          "firstLevel": {
+            "1": 24,
+            "45": 24
+          }
+        },
+        {
+          "id": 211,
+          "name": "Boost HP",
+          "eligible": [
+            1,
+            45
+          ],
+          "firstLevel": {
+            "1": 20,
+            "45": 20
+          }
+        },
+        {
+          "id": 212,
+          "name": "Fast HP Recovery",
+          "eligible": [
+            1,
+            45
+          ],
+          "firstLevel": {
+            "1": 24,
+            "45": 24
+          }
+        },
+        {
+          "id": 216,
+          "name": "Polearm Mastery",
+          "eligible": [
+            1,
+            45
+          ],
+          "firstLevel": {
+            "1": 20,
+            "45": 20
+          }
+        },
+        {
+          "id": 227,
+          "name": "Light Armor Mastery",
+          "eligible": [
+            1,
+            45
+          ],
+          "firstLevel": {
+            "1": 20,
+            "45": 20
+          }
+        },
+        {
+          "id": 231,
+          "name": "Heavy Armor Mastery",
+          "eligible": [
+            1,
+            45
+          ],
+          "firstLevel": {
+            "1": 20,
+            "45": 20
+          }
+        },
+        {
+          "id": 245,
+          "name": "Wild Sweep",
+          "eligible": [
+            1,
+            45
+          ],
+          "firstLevel": {
+            "1": 20,
+            "45": 20
+          }
+        },
+        {
+          "id": 255,
+          "name": "Power Smash",
+          "eligible": [
+            1,
+            45
+          ],
+          "firstLevel": {
+            "1": 20,
+            "45": 20
+          }
+        },
+        {
+          "id": 256,
+          "name": "Accuracy",
+          "eligible": [
+            1,
+            45
+          ],
+          "firstLevel": {
+            "1": 24,
+            "45": 24
+          }
+        },
+        {
+          "id": 257,
+          "name": "Sword Blunt Mastery",
+          "eligible": [
+            1,
+            45
+          ],
+          "firstLevel": {
+            "1": 20,
+            "45": 20
+          }
+        },
+        {
+          "id": 287,
+          "name": "Lionheart",
+          "eligible": [
+            1,
+            45
+          ],
+          "firstLevel": {
+            "1": 36,
+            "45": 36
+          }
+        },
+        {
+          "id": 312,
+          "name": "Vicious Stance",
+          "eligible": [
+            1,
+            45
+          ],
+          "firstLevel": {
+            "1": 20,
+            "45": 20
+          }
+        },
+        {
+          "id": 34,
+          "name": "Bandage",
+          "eligible": [
+            45
+          ],
+          "firstLevel": {
+            "45": 20
+          }
+        },
+        {
+          "id": 94,
+          "name": "Rage",
+          "eligible": [
+            45
+          ],
+          "firstLevel": {
+            "45": 24
+          }
+        },
+        {
+          "id": 139,
+          "name": "Guts",
+          "eligible": [
+            45
+          ],
+          "firstLevel": {
+            "45": 36
+          }
+        },
+        {
+          "id": 176,
+          "name": "Frenzy",
+          "eligible": [
+            45
+          ],
+          "firstLevel": {
+            "45": 32
+          }
+        },
+        {
+          "id": 293,
+          "name": "Two-handed Weapon Mastery",
+          "eligible": [
+            45
+          ],
+          "firstLevel": {
+            "45": 20
+          }
+        }
+      ]
+    },
+    "thirdTank": {
+      "classIds": [
+        90,
+        91,
+        99,
+        106
+      ],
+      "missing": [],
+      "skills": [
+        {
+          "id": 328,
+          "name": "Wisdom",
+          "eligible": [
+            90,
+            91,
+            99,
+            106
+          ],
+          "firstLevel": {
+            "90": 76,
+            "91": 76,
+            "99": 76,
+            "106": 76
+          }
+        },
+        {
+          "id": 329,
+          "name": "Health",
+          "eligible": [
+            90,
+            91,
+            99,
+            106
+          ],
+          "firstLevel": {
+            "90": 76,
+            "91": 76,
+            "99": 76,
+            "106": 76
+          }
+        },
+        {
+          "id": 335,
+          "name": "Fortitude",
+          "eligible": [
+            90,
+            91,
+            99,
+            106
+          ],
+          "firstLevel": {
+            "90": 76,
+            "91": 76,
+            "99": 76,
+            "106": 76
+          }
+        },
+        {
+          "id": 341,
+          "name": "Touch of Life",
+          "eligible": [
+            90,
+            99
+          ],
+          "firstLevel": {
+            "90": 78,
+            "99": 78
+          }
+        },
+        {
+          "id": 350,
+          "name": "Physical Mirror",
+          "eligible": [
+            90,
+            91
+          ],
+          "firstLevel": {
+            "90": 78,
+            "91": 78
+          }
+        },
+        {
+          "id": 353,
+          "name": "Shield Slam",
+          "eligible": [
+            90,
+            91
+          ],
+          "firstLevel": {
+            "90": 77,
+            "91": 77
+          }
+        },
+        {
+          "id": 368,
+          "name": "Vengeance",
+          "eligible": [
+            90,
+            91,
+            99,
+            106
+          ],
+          "firstLevel": {
+            "90": 77,
+            "91": 77,
+            "99": 77,
+            "106": 77
+          }
+        },
+        {
+          "id": 429,
+          "name": "Knighthood",
+          "eligible": [
+            90,
+            91,
+            99,
+            106
+          ],
+          "firstLevel": {
+            "90": 78,
+            "91": 78,
+            "99": 78,
+            "106": 78
+          }
+        },
+        {
+          "id": 438,
+          "name": "Soul of the Phoenix",
+          "eligible": [
+            90
+          ],
+          "firstLevel": {
+            "90": 79
+          }
+        },
+        {
+          "id": 454,
+          "name": "Symbol of Defense",
+          "eligible": [
+            90,
+            91,
+            99,
+            106
+          ],
+          "firstLevel": {
+            "90": 80,
+            "91": 80,
+            "99": 80,
+            "106": 80
+          }
+        },
+        {
+          "id": 426,
+          "name": "Battle Force",
+          "eligible": [
+            90,
+            91,
+            99,
+            106
+          ],
+          "firstLevel": {
+            "90": 77,
+            "91": 77,
+            "99": 77,
+            "106": 77
+          }
+        },
+        {
+          "id": 1405,
+          "name": "Divine Inspiration",
+          "eligible": [
+            90,
+            91,
+            99,
+            106
+          ],
+          "firstLevel": {
+            "90": 76,
+            "91": 76,
+            "99": 76,
+            "106": 76
+          }
+        },
+        {
+          "id": 342,
+          "name": "Touch of Death",
+          "eligible": [
+            91,
+            106
+          ],
+          "firstLevel": {
+            "91": 78,
+            "106": 78
+          }
+        },
+        {
+          "id": 439,
+          "name": "Shield of Revenge",
+          "eligible": [
+            91
+          ],
+          "firstLevel": {
+            "91": 79
+          }
+        },
+        {
+          "id": 351,
+          "name": "Magical Mirror",
+          "eligible": [
+            99,
+            106
+          ],
+          "firstLevel": {
+            "99": 78,
+            "106": 78
+          }
+        },
+        {
+          "id": 352,
+          "name": "Shield Bash",
+          "eligible": [
+            99,
+            106
+          ],
+          "firstLevel": {
+            "99": 77,
+            "106": 77
+          }
+        }
+      ]
+    },
+    "thirdDagger": {
+      "classIds": [
+        93,
+        101,
+        108
+      ],
+      "missing": [],
+      "skills": [
+        {
+          "id": 328,
+          "name": "Wisdom",
+          "eligible": [
+            93,
+            101,
+            108
+          ],
+          "firstLevel": {
+            "93": 76,
+            "101": 76,
+            "108": 76
+          }
+        },
+        {
+          "id": 334,
+          "name": "Focus Skill Mastery",
+          "eligible": [
+            93,
+            101,
+            108
+          ],
+          "firstLevel": {
+            "93": 78,
+            "101": 78,
+            "108": 78
+          }
+        },
+        {
+          "id": 344,
+          "name": "Lethal Blow",
+          "eligible": [
+            93,
+            101,
+            108
+          ],
+          "firstLevel": {
+            "93": 76,
+            "101": 76,
+            "108": 76
+          }
+        },
+        {
+          "id": 356,
+          "name": "Focus Chance",
+          "eligible": [
+            93,
+            101
+          ],
+          "firstLevel": {
+            "93": 78,
+            "101": 78
+          }
+        },
+        {
+          "id": 357,
+          "name": "Focus Power",
+          "eligible": [
+            93,
+            108
+          ],
+          "firstLevel": {
+            "93": 78,
+            "108": 78
+          }
+        },
+        {
+          "id": 358,
+          "name": "Bluff",
+          "eligible": [
+            93,
+            101,
+            108
+          ],
+          "firstLevel": {
+            "93": 77,
+            "101": 77,
+            "108": 77
+          }
+        },
+        {
+          "id": 330,
+          "name": "Skill Mastery",
+          "eligible": [
+            93,
+            101,
+            108
+          ],
+          "firstLevel": {
+            "93": 77,
+            "101": 77,
+            "108": 77
+          }
+        },
+        {
+          "id": 432,
+          "name": "Assassination",
+          "eligible": [
+            93,
+            101,
+            108
+          ],
+          "firstLevel": {
+            "93": 78,
+            "101": 78,
+            "108": 78
+          }
+        },
+        {
+          "id": 445,
+          "name": "Mirage",
+          "eligible": [
+            93
+          ],
+          "firstLevel": {
+            "93": 79
+          }
+        },
+        {
+          "id": 460,
+          "name": "Symbol of the Assassin",
+          "eligible": [
+            93,
+            101,
+            108
+          ],
+          "firstLevel": {
+            "93": 80,
+            "101": 80,
+            "108": 80
+          }
+        },
+        {
+          "id": 426,
+          "name": "Battle Force",
+          "eligible": [
+            93,
+            101,
+            108
+          ],
+          "firstLevel": {
+            "93": 77,
+            "101": 77,
+            "108": 77
+          }
+        },
+        {
+          "id": 1405,
+          "name": "Divine Inspiration",
+          "eligible": [
+            93,
+            101,
+            108
+          ],
+          "firstLevel": {
+            "93": 76,
+            "101": 76,
+            "108": 76
+          }
+        },
+        {
+          "id": 355,
+          "name": "Focus Death",
+          "eligible": [
+            101,
+            108
+          ],
+          "firstLevel": {
+            "101": 78,
+            "108": 78
+          }
+        },
+        {
+          "id": 446,
+          "name": "Dodge",
+          "eligible": [
+            101
+          ],
+          "firstLevel": {
+            "101": 79
+          }
+        },
+        {
+          "id": 447,
+          "name": "Counterattack",
+          "eligible": [
+            108
+          ],
+          "firstLevel": {
+            "108": 79
+          }
+        }
+      ]
+    },
+    "thirdArcher": {
+      "classIds": [
+        92,
+        102,
+        109
+      ],
+      "missing": [],
+      "skills": [
+        {
+          "id": 328,
+          "name": "Wisdom",
+          "eligible": [
+            92,
+            102,
+            109
+          ],
+          "firstLevel": {
+            "92": 76,
+            "102": 76,
+            "109": 76
+          }
+        },
+        {
+          "id": 334,
+          "name": "Focus Skill Mastery",
+          "eligible": [
+            92,
+            102,
+            109
+          ],
+          "firstLevel": {
+            "92": 78,
+            "102": 78,
+            "109": 78
+          }
+        },
+        {
+          "id": 343,
+          "name": "Lethal Shot",
+          "eligible": [
+            92,
+            102,
+            109
+          ],
+          "firstLevel": {
+            "92": 76,
+            "102": 76,
+            "109": 76
+          }
+        },
+        {
+          "id": 354,
+          "name": "Hamstring Shot",
+          "eligible": [
+            92,
+            102,
+            109
+          ],
+          "firstLevel": {
+            "92": 77,
+            "102": 77,
+            "109": 77
+          }
+        },
+        {
+          "id": 330,
+          "name": "Skill Mastery",
+          "eligible": [
+            92,
+            102,
+            109
+          ],
+          "firstLevel": {
+            "92": 77,
+            "102": 77,
+            "109": 77
+          }
+        },
+        {
+          "id": 431,
+          "name": "Archery",
+          "eligible": [
+            92,
+            102,
+            109
+          ],
+          "firstLevel": {
+            "92": 78,
+            "102": 78,
+            "109": 78
+          }
+        },
+        {
+          "id": 459,
+          "name": "Symbol of the Sniper",
+          "eligible": [
+            92,
+            102,
+            109
+          ],
+          "firstLevel": {
+            "92": 80,
+            "102": 80,
+            "109": 80
+          }
+        },
+        {
+          "id": 426,
+          "name": "Battle Force",
+          "eligible": [
+            92,
+            102,
+            109
+          ],
+          "firstLevel": {
+            "92": 77,
+            "102": 77,
+            "109": 77
+          }
+        },
+        {
+          "id": 1405,
+          "name": "Divine Inspiration",
+          "eligible": [
+            92,
+            102,
+            109
+          ],
+          "firstLevel": {
+            "92": 76,
+            "102": 76,
+            "109": 76
+          }
+        },
+        {
+          "id": 369,
+          "name": "Evade Shot",
+          "eligible": [
+            102,
+            109
+          ],
+          "firstLevel": {
+            "102": 78,
+            "109": 78
+          }
+        }
+      ]
+    }
+  }
+}
