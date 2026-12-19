@@ -1,0 +1,1164 @@
+{
+  "status": "partial migration; Orc branches source only",
+  "source": "Shared/resolved-source-trees.json",
+  "classes": [
+    {
+      "id": 2,
+      "name": "GLADIATOR"
+    },
+    {
+      "id": 3,
+      "name": "WARLORD"
+    },
+    {
+      "id": 46,
+      "name": "DESTROYER"
+    },
+    {
+      "id": 48,
+      "name": "TYRANT"
+    },
+    {
+      "id": 88,
+      "name": "DUELIST"
+    },
+    {
+      "id": 89,
+      "name": "DREADNOUGHT"
+    },
+    {
+      "id": 113,
+      "name": "TITAN"
+    },
+    {
+      "id": 114,
+      "name": "GRAND_KHAVATARI"
+    }
+  ],
+  "sourceSkills": [
+    {
+      "id": 1,
+      "name": "Triple Slash",
+      "eligible": [
+        2,
+        88
+      ]
+    },
+    {
+      "id": 3,
+      "name": "Power Strike",
+      "eligible": [
+        2,
+        3,
+        46,
+        48,
+        88,
+        89,
+        113,
+        114
+      ]
+    },
+    {
+      "id": 5,
+      "name": "Double Sonic Slash",
+      "eligible": [
+        2,
+        88
+      ]
+    },
+    {
+      "id": 6,
+      "name": "Sonic Blaster",
+      "eligible": [
+        2,
+        88
+      ]
+    },
+    {
+      "id": 7,
+      "name": "Sonic Storm",
+      "eligible": [
+        2,
+        88
+      ]
+    },
+    {
+      "id": 8,
+      "name": "Sonic Focus",
+      "eligible": [
+        2,
+        88
+      ]
+    },
+    {
+      "id": 9,
+      "name": "Sonic Buster",
+      "eligible": [
+        2,
+        88
+      ]
+    },
+    {
+      "id": 16,
+      "name": "Mortal Blow",
+      "eligible": [
+        2,
+        3,
+        88,
+        89
+      ]
+    },
+    {
+      "id": 17,
+      "name": "Force Buster",
+      "eligible": [
+        48,
+        114
+      ]
+    },
+    {
+      "id": 29,
+      "name": "Iron Punch",
+      "eligible": [
+        46,
+        48,
+        113,
+        114
+      ]
+    },
+    {
+      "id": 34,
+      "name": "Bandage",
+      "eligible": [
+        46,
+        113
+      ]
+    },
+    {
+      "id": 35,
+      "name": "Force Storm",
+      "eligible": [
+        48,
+        114
+      ]
+    },
+    {
+      "id": 36,
+      "name": "Whirlwind",
+      "eligible": [
+        3,
+        46,
+        89,
+        113
+      ]
+    },
+    {
+      "id": 48,
+      "name": "Thunder Storm",
+      "eligible": [
+        3,
+        89
+      ]
+    },
+    {
+      "id": 50,
+      "name": "Focused Force",
+      "eligible": [
+        48,
+        114
+      ]
+    },
+    {
+      "id": 54,
+      "name": "Force Blaster",
+      "eligible": [
+        48,
+        114
+      ]
+    },
+    {
+      "id": 56,
+      "name": "Power Shot",
+      "eligible": [
+        2,
+        3,
+        88,
+        89
+      ]
+    },
+    {
+      "id": 75,
+      "name": "Detect Insect Weakness",
+      "eligible": [
+        2,
+        3,
+        88,
+        89
+      ]
+    },
+    {
+      "id": 76,
+      "name": "Bear Spirit Totem",
+      "eligible": [
+        48,
+        114
+      ]
+    },
+    {
+      "id": 78,
+      "name": "War Cry",
+      "eligible": [
+        2,
+        3,
+        88,
+        89
+      ]
+    },
+    {
+      "id": 80,
+      "name": "Detect Monster Weakness",
+      "eligible": [
+        2,
+        3,
+        88,
+        89
+      ]
+    },
+    {
+      "id": 81,
+      "name": "Punch of Doom",
+      "eligible": [
+        48,
+        114
+      ]
+    },
+    {
+      "id": 83,
+      "name": "Wolf Spirit Totem",
+      "eligible": [
+        48,
+        114
+      ]
+    },
+    {
+      "id": 87,
+      "name": "Detect Animal Weakness",
+      "eligible": [
+        2,
+        3,
+        88,
+        89
+      ]
+    },
+    {
+      "id": 88,
+      "name": "Detect  Dragon Weakness",
+      "eligible": [
+        2,
+        3,
+        88,
+        89
+      ]
+    },
+    {
+      "id": 94,
+      "name": "Rage",
+      "eligible": [
+        46,
+        113
+      ]
+    },
+    {
+      "id": 95,
+      "name": "Cripple",
+      "eligible": [
+        48,
+        114
+      ]
+    },
+    {
+      "id": 100,
+      "name": "Stun Attack",
+      "eligible": [
+        2,
+        3,
+        46,
+        88,
+        89,
+        113
+      ]
+    },
+    {
+      "id": 104,
+      "name": "Detect Plant Weakness",
+      "eligible": [
+        2,
+        3,
+        88,
+        89
+      ]
+    },
+    {
+      "id": 109,
+      "name": "Ogre Spirit Totem",
+      "eligible": [
+        48,
+        114
+      ]
+    },
+    {
+      "id": 116,
+      "name": "Howl",
+      "eligible": [
+        3,
+        89
+      ]
+    },
+    {
+      "id": 120,
+      "name": "Stunning Fist",
+      "eligible": [
+        48,
+        114
+      ]
+    },
+    {
+      "id": 121,
+      "name": "Battle Roar",
+      "eligible": [
+        2,
+        3,
+        46,
+        88,
+        89,
+        113
+      ]
+    },
+    {
+      "id": 130,
+      "name": "Thrill Fight",
+      "eligible": [
+        3,
+        89
+      ]
+    },
+    {
+      "id": 134,
+      "name": "Toughness",
+      "eligible": [
+        46,
+        48,
+        113,
+        114
+      ]
+    },
+    {
+      "id": 139,
+      "name": "Guts",
+      "eligible": [
+        46,
+        113
+      ]
+    },
+    {
+      "id": 141,
+      "name": "Weapon Mastery",
+      "eligible": [
+        2,
+        3,
+        46,
+        48,
+        88,
+        89,
+        113,
+        114
+      ]
+    },
+    {
+      "id": 142,
+      "name": "Armor Mastery",
+      "eligible": [
+        2,
+        3,
+        46,
+        48,
+        88,
+        89,
+        113,
+        114
+      ]
+    },
+    {
+      "id": 144,
+      "name": "Dual Weapon Mastery",
+      "eligible": [
+        2,
+        88
+      ]
+    },
+    {
+      "id": 148,
+      "name": "Vital Force",
+      "eligible": [
+        2,
+        3,
+        46,
+        88,
+        89,
+        113
+      ]
+    },
+    {
+      "id": 168,
+      "name": "Boost Attack Speed",
+      "eligible": [
+        48,
+        114
+      ]
+    },
+    {
+      "id": 176,
+      "name": "Frenzy",
+      "eligible": [
+        46,
+        113
+      ]
+    },
+    {
+      "id": 181,
+      "name": "Revival",
+      "eligible": [
+        3,
+        89
+      ]
+    },
+    {
+      "id": 190,
+      "name": "Fatal Strike",
+      "eligible": [
+        2,
+        46,
+        88,
+        113
+      ]
+    },
+    {
+      "id": 194,
+      "name": "Lucky",
+      "eligible": [
+        2,
+        3,
+        46,
+        48,
+        88,
+        89,
+        113,
+        114
+      ]
+    },
+    {
+      "id": 210,
+      "name": "Fist Mastery",
+      "eligible": [
+        48,
+        114
+      ]
+    },
+    {
+      "id": 211,
+      "name": "Boost HP",
+      "eligible": [
+        2,
+        3,
+        46,
+        88,
+        89,
+        113
+      ]
+    },
+    {
+      "id": 212,
+      "name": "Fast HP Recovery",
+      "eligible": [
+        2,
+        3,
+        46,
+        88,
+        89,
+        113
+      ]
+    },
+    {
+      "id": 216,
+      "name": "Polearm Mastery",
+      "eligible": [
+        2,
+        3,
+        46,
+        88,
+        89,
+        113
+      ]
+    },
+    {
+      "id": 222,
+      "name": "Fist Fury",
+      "eligible": [
+        48,
+        114
+      ]
+    },
+    {
+      "id": 226,
+      "name": "Relax",
+      "eligible": [
+        2,
+        3,
+        46,
+        48,
+        88,
+        89,
+        113,
+        114
+      ]
+    },
+    {
+      "id": 227,
+      "name": "Light Armor Mastery",
+      "eligible": [
+        2,
+        3,
+        46,
+        88,
+        89,
+        113
+      ]
+    },
+    {
+      "id": 231,
+      "name": "Heavy Armor Mastery",
+      "eligible": [
+        2,
+        3,
+        46,
+        88,
+        89,
+        113
+      ]
+    },
+    {
+      "id": 233,
+      "name": "Light Armor Mastery",
+      "eligible": [
+        48,
+        114
+      ]
+    },
+    {
+      "id": 239,
+      "name": "Expertise D",
+      "eligible": [
+        2,
+        3,
+        46,
+        48,
+        88,
+        89,
+        113,
+        114
+      ]
+    },
+    {
+      "id": 245,
+      "name": "Wild Sweep",
+      "eligible": [
+        2,
+        3,
+        46,
+        88,
+        89,
+        113
+      ]
+    },
+    {
+      "id": 255,
+      "name": "Power Smash",
+      "eligible": [
+        2,
+        3,
+        46,
+        88,
+        89,
+        113
+      ]
+    },
+    {
+      "id": 256,
+      "name": "Accuracy",
+      "eligible": [
+        2,
+        3,
+        46,
+        88,
+        89,
+        113
+      ]
+    },
+    {
+      "id": 257,
+      "name": "Sword Blunt Mastery",
+      "eligible": [
+        2,
+        3,
+        46,
+        88,
+        89,
+        113
+      ]
+    },
+    {
+      "id": 260,
+      "name": "Hammer Crush",
+      "eligible": [
+        2,
+        46,
+        88,
+        113
+      ]
+    },
+    {
+      "id": 261,
+      "name": "Triple Sonic Slash",
+      "eligible": [
+        2,
+        88
+      ]
+    },
+    {
+      "id": 280,
+      "name": "Burning Fist",
+      "eligible": [
+        48,
+        114
+      ]
+    },
+    {
+      "id": 281,
+      "name": "Soul Breaker",
+      "eligible": [
+        48,
+        114
+      ]
+    },
+    {
+      "id": 282,
+      "name": "Puma Spirit Totem",
+      "eligible": [
+        48,
+        114
+      ]
+    },
+    {
+      "id": 284,
+      "name": "Hurricane Assault",
+      "eligible": [
+        48,
+        114
+      ]
+    },
+    {
+      "id": 286,
+      "name": "Provoke",
+      "eligible": [
+        3,
+        89
+      ]
+    },
+    {
+      "id": 287,
+      "name": "Lionheart",
+      "eligible": [
+        2,
+        3,
+        46,
+        88,
+        89,
+        113
+      ]
+    },
+    {
+      "id": 290,
+      "name": "Final Frenzy",
+      "eligible": [
+        2,
+        3,
+        88,
+        89
+      ]
+    },
+    {
+      "id": 292,
+      "name": "Bison Spirit Totem",
+      "eligible": [
+        48,
+        114
+      ]
+    },
+    {
+      "id": 293,
+      "name": "Two-handed Weapon Mastery",
+      "eligible": [
+        46,
+        113
+      ]
+    },
+    {
+      "id": 295,
+      "name": "Iron Body",
+      "eligible": [
+        46,
+        48,
+        113,
+        114
+      ]
+    },
+    {
+      "id": 297,
+      "name": "Duelist Spirit",
+      "eligible": [
+        2,
+        88
+      ]
+    },
+    {
+      "id": 298,
+      "name": "Rabbit Spirit Totem",
+      "eligible": [
+        48,
+        114
+      ]
+    },
+    {
+      "id": 312,
+      "name": "Vicious Stance",
+      "eligible": [
+        2,
+        3,
+        46,
+        88,
+        89,
+        113
+      ]
+    },
+    {
+      "id": 315,
+      "name": "Crush of Doom",
+      "eligible": [
+        46,
+        113
+      ]
+    },
+    {
+      "id": 317,
+      "name": "Focus Attack",
+      "eligible": [
+        3,
+        89
+      ]
+    },
+    {
+      "id": 319,
+      "name": "Agile Movement",
+      "eligible": [
+        48,
+        114
+      ]
+    },
+    {
+      "id": 320,
+      "name": "Wrath",
+      "eligible": [
+        3,
+        46,
+        89,
+        113
+      ]
+    },
+    {
+      "id": 328,
+      "name": "Wisdom",
+      "eligible": [
+        88,
+        89,
+        113,
+        114
+      ]
+    },
+    {
+      "id": 329,
+      "name": "Health",
+      "eligible": [
+        88,
+        89,
+        113,
+        114
+      ]
+    },
+    {
+      "id": 330,
+      "name": "Skill Mastery",
+      "eligible": [
+        88,
+        89,
+        113,
+        114
+      ]
+    },
+    {
+      "id": 335,
+      "name": "Fortitude",
+      "eligible": [
+        113,
+        114
+      ]
+    },
+    {
+      "id": 339,
+      "name": "Parry Stance",
+      "eligible": [
+        89,
+        113
+      ]
+    },
+    {
+      "id": 340,
+      "name": "Riposte Stance",
+      "eligible": [
+        88,
+        114
+      ]
+    },
+    {
+      "id": 345,
+      "name": "Sonic Rage",
+      "eligible": [
+        88
+      ]
+    },
+    {
+      "id": 346,
+      "name": "Raging Force",
+      "eligible": [
+        114
+      ]
+    },
+    {
+      "id": 347,
+      "name": "Earthquake",
+      "eligible": [
+        89,
+        113
+      ]
+    },
+    {
+      "id": 359,
+      "name": "Eye of Hunter",
+      "eligible": [
+        88,
+        89
+      ]
+    },
+    {
+      "id": 360,
+      "name": "Eye of Slayer",
+      "eligible": [
+        88,
+        89
+      ]
+    },
+    {
+      "id": 361,
+      "name": "Shock Blast",
+      "eligible": [
+        89
+      ]
+    },
+    {
+      "id": 362,
+      "name": "Armor Crush",
+      "eligible": [
+        113
+      ]
+    },
+    {
+      "id": 420,
+      "name": "Zealot",
+      "eligible": [
+        46,
+        48,
+        113,
+        114
+      ]
+    },
+    {
+      "id": 421,
+      "name": "Fell Swoop",
+      "eligible": [
+        3,
+        89
+      ]
+    },
+    {
+      "id": 422,
+      "name": "Polearm Accuracy",
+      "eligible": [
+        3,
+        46,
+        89,
+        113
+      ]
+    },
+    {
+      "id": 423,
+      "name": "Infernal Form",
+      "eligible": [
+        46,
+        48,
+        113,
+        114
+      ]
+    },
+    {
+      "id": 424,
+      "name": "War Frenzy",
+      "eligible": [
+        2,
+        3,
+        46,
+        48,
+        88,
+        89,
+        113,
+        114
+      ]
+    },
+    {
+      "id": 425,
+      "name": "Hawk Spirit Totem",
+      "eligible": [
+        48,
+        114
+      ]
+    },
+    {
+      "id": 426,
+      "name": "Battle Force",
+      "eligible": [
+        88,
+        89,
+        113,
+        114
+      ]
+    },
+    {
+      "id": 430,
+      "name": "Master of Combat",
+      "eligible": [
+        88,
+        89,
+        113,
+        114
+      ]
+    },
+    {
+      "id": 440,
+      "name": "Braveheart",
+      "eligible": [
+        88,
+        89,
+        113
+      ]
+    },
+    {
+      "id": 441,
+      "name": "Force Meditation",
+      "eligible": [
+        114
+      ]
+    },
+    {
+      "id": 442,
+      "name": "Sonic Barrier",
+      "eligible": [
+        88
+      ]
+    },
+    {
+      "id": 443,
+      "name": "Force Barrier",
+      "eligible": [
+        114
+      ]
+    },
+    {
+      "id": 451,
+      "name": "Sonic Move",
+      "eligible": [
+        2,
+        88
+      ]
+    },
+    {
+      "id": 452,
+      "name": "Shock Stomp",
+      "eligible": [
+        3,
+        89
+      ]
+    },
+    {
+      "id": 456,
+      "name": "Symbol of Resistance",
+      "eligible": [
+        113
+      ]
+    },
+    {
+      "id": 457,
+      "name": "Symbol of Honor",
+      "eligible": [
+        89
+      ]
+    },
+    {
+      "id": 458,
+      "name": "Symbol of Energy",
+      "eligible": [
+        88,
+        114
+      ]
+    },
+    {
+      "id": 461,
+      "name": "Break Duress",
+      "eligible": [
+        48,
+        114
+      ]
+    },
+    {
+      "id": 1320,
+      "name": "Create Common Item",
+      "eligible": [
+        2,
+        3,
+        46,
+        48,
+        88,
+        89,
+        113,
+        114
+      ]
+    },
+    {
+      "id": 1322,
+      "name": "Common Craft",
+      "eligible": [
+        2,
+        3,
+        46,
+        48,
+        88,
+        89,
+        113,
+        114
+      ]
+    },
+    {
+      "id": 1405,
+      "name": "Divine Inspiration",
+      "eligible": [
+        2,
+        3,
+        46,
+        48,
+        88,
+        89,
+        113,
+        114
+      ]
+    }
+  ],
+  "sharedRules": {
+    "weaponSpecificMasteries": true,
+    "masteryRankEvolution": "no duplicate stacking",
+    "tapHoldIndependent": true,
+    "decision254": true
+  },
+  "human": {
+    "warrior": {
+      "id": 1,
+      "Q": "Power Smash / Wild Sweep contextual",
+      "W": "Stun Attack",
+      "E": "War Cry",
+      "D": "Battle Roar",
+      "talents15": [
+        "Boost HP",
+        "Fast HP Recovery",
+        "Accuracy"
+      ]
+    },
+    "gladiator": {
+      "id": 2,
+      "Q": "Triple Slash / Double Sonic Slash / Triple Sonic Slash by charges",
+      "W": "Sonic Blaster",
+      "E": "War Cry",
+      "D": "Sonic Focus",
+      "weapon": "dual swords",
+      "talents25": [
+        "Sonic Move",
+        "Vicious Stance",
+        "Lionheart"
+      ]
+    },
+    "warlord": {
+      "id": 3,
+      "Q": "Whirlwind",
+      "W": "Thunder Storm",
+      "E": "Provoke",
+      "D": "Battle Roar",
+      "weapon": "polearm",
+      "talents25": [
+        "Thrill Fight",
+        "Lionheart",
+        "Polearm Mastery"
+      ],
+      "auxiliary": "Focus Attack tap; Thrill Fight hold if selected"
+    },
+    "duelist": {
+      "id": 88,
+      "E": "Riposte Stance",
+      "D": {
+        "tap": "Sonic Rage",
+        "hold": "Sonic Focus"
+      },
+      "R": "Sonic Barrier",
+      "talents35": "Skill Mastery retained; Wisdom and Health replacements pending"
+    },
+    "dreadnought": {
+      "id": 89,
+      "Q": "Whirlwind",
+      "W": "Shock Blast",
+      "E": "Provoke",
+      "D": "Battle Roar",
+      "R": "Earthquake",
+      "talents35": "Skill Mastery retained; Wisdom and Health replacements pending"
+    }
+  },
+  "pending": [
+    "Orc design review",
+    "Audit Sonic Barrier against global defensive exclusion without assuming removal",
+    "Resolve talent uniqueness across ancestry",
+    "Runtime integration"
+  ]
+}
