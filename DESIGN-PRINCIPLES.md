@@ -370,3 +370,7 @@ Hell Knight level35 Magic Resistance (147) adds 100% of natural flat M.Def contr
 
 ### Decision 201 — Acrobatic Move specialization (owner approved)
 Adventurer level35 Acrobatic Move (225) adds 100% of natural flat evasion contribution, preserving running predicate and additive synergy with Boost Evasion. Source ranks +4/+5/+6 become +8/+10/+12 while running. No bonus while stationary. Exact acquisition mapping and structured/runtime sync pending.
+
+
+### Decision 254 — Independent Tap/Hold cooldowns (global owner correction)
+Tap and Hold share only a physical input slot, never a cooldown. Each distinct skill retains independent cooldown, MP cost, availability and execution checks. Default UI displays the primary (Tap) skill icon and its own radial opacity cooldown overlay. Holding switches display to the secondary skill icon and its own cooldown overlay; execute only if that skill is available, otherwise display its cooldown without execution. On release restore primary icon; both timers continue independently regardless of display. Supersedes all previous shared-slot cooldown statements globally, including Human and Dark Fighter lineages, without changing explicitly fused single skills or shared resource pools. Recalculate Life Leech talent balance without Freezing Strike cooldown contention. Structured/runtime synchronization and UI/input tests pending.
