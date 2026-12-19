@@ -619,3 +619,7 @@ After reaching an individually commanded destination, a still-camouflaged ally w
 
 ### Decision 225 — Dance of Shadows formation navigation (owner approved, option A)
 Each following hero uses its own legal navigation path around obstacles while following the Spectral Dancer. Formation adapts to terrain; no wall traversal or teleportation. If any recipient leaves the permitted radius, collective camouflage ends under decision 221. No automatic collective stop or immediate break merely for encountering an obstacle. Numerical balance and structured/class-page/runtime synchronization pending.
+
+
+### Decision 226 — Bladedancer inherited active skills (owner approved, option D)
+Bladedancer and Spectral Dancer retain Freezing Strike (105) on Tap D and Drain Health (70) on Hold D, sharing the slot cooldown under existing rules. Support dances move to auxiliary groups under decisions 212–215. Preserve eligible natural inherited ranks; exact rank acquisition audit pending. Structured/class-page/runtime synchronization pending.
