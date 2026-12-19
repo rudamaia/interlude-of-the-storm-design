@@ -675,3 +675,7 @@ Replicate Human Fighter weapon-specific Power Strike (3), Mortal Blow (16), Powe
 
 ### Decision 240 — Palus Knight active kit (owner approved, option A)
 Q Aggression; W Poison; E Sting; D tap Freezing Strike / hold Drain Health, independent effects and costs, shared slot cooldown as decision 226. Preserve Drain Health availability before Freezing Strike acquisition. R and other hold slots empty. Auxiliary 2 Attack Aura, 4 Defense Aura. Exclude Confusion and Power Break; Ultimate Defense excluded by 230. Reserve Hold Q for Aura of Hate. Deflect Arrow remains a passive talent candidate following Human Knight precedent, not an active slot. Source C6 class 32 verified. Structured synchronization pending.
+
+
+### Decision 241 — Palus Knight level 15 talents (owner approved, option B)
+Retain Magic Resistance (147), Focus Mind (191), Heavy Armor Mastery (232), all verified natural Palus Knight passives. Talent choices enhance the corresponding natural passive using previously approved mechanics. Preserve Shield Mastery as a distinct later candidate. Human Fighter is the reference, not a mandate to override stronger class identity. Structured synchronization pending.
