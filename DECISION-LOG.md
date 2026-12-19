@@ -667,3 +667,7 @@ Spectral Dancer level-35 talent Blade Discipline grants +10% personal attack spe
 
 ### Decision 238 — Vampiric Blade (owner approved, option A renamed)
 Spectral Dancer level-35 talent Vampiric Blade grants 5% personal life steal from eligible landed melee basic attacks, stacking with Dance of the Vampire. No direct allied buff amplification. Retain Inner Rhythm and Blade Discipline as the other two choices. Balance and stacking formula validation and structured synchronization pending.
+
+
+### Decision 239 — Dark Fighter starter reconstruction (owner approved, option A)
+Replicate Human Fighter weapon-specific Power Strike (3), Mortal Blow (16), Power Shot (56), Weapon Mastery (141), Armor Mastery (142); remove invented Weapon Strike and omit Relax. Add natural Drain Health (70), Attack Aura (77, auxiliary 2), Defense Aura (91, auxiliary 4), Shadow Sense (294). Proposed Q/W/E/D respectively for the three physical attacks and Drain Health, subject to exact Human binding reconciliation. C6 class 31 SQL verified; Poison absent at starter. Preserve approved aura rules and source-rank mapping. Structured synchronization pending.
