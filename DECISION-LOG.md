@@ -515,3 +515,10 @@ Hell Knight level35 Magic Resistance (147) adds 100% of natural flat M.Def contr
 
 ### Decision 201 — Acrobatic Move specialization (owner approved)
 Adventurer level35 Acrobatic Move (225) adds 100% of natural flat evasion contribution, preserving running predicate and additive synergy with Boost Evasion. Source ranks +4/+5/+6 become +8/+10/+12 while running. No bonus while stationary. Exact acquisition mapping and structured/runtime sync pending.
+
+
+### Decision 202 — Attack Aura natural active buff (owner approved)
+Restore Attack Aura (77) as a naturally acquired active buff rather than a level-5 talent, on the auxiliary bar, with duration adapted to 120s and all other original Interlude values preserved. No recurring MP. Previously discussed numeric values and acquisition mapping are provisional until pinned C6 XML and skill-tree verification; do not treat them as validated. Structured/runtime and class-page sync pending.
+
+### Decision 203 — Defense Aura natural active buff (owner approved in principle)
+Restore Defense Aura (91) as a naturally acquired active buff rather than a level-5 talent, on the auxiliary bar, with duration adapted to 120s and other original Interlude values and stacking rules preserved. Exact modifiers, MP, cast/reuse, acquisition ranks and coexistence with Attack Aura require pinned C6 verification before implementation. Structured/runtime and class-page sync pending. Next review Shadow Sense after aura verification; obsolete level-5 choices must be reconciled with decisions 159–168.
