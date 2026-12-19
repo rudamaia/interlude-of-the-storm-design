@@ -663,3 +663,7 @@ Reject Ritual Mastery. Preserve dance execution times across talent builds, incl
 
 ### Decision 237 — Blade Discipline (owner approved, option A)
 Spectral Dancer level-35 talent Blade Discipline grants +10% personal attack speed while wielding dual swords, subject to balance validation. No dance execution speed, cooldown or direct allied buff modification. Retain Inner Rhythm as another choice; third choice remains open. Structured synchronization pending.
+
+
+### Decision 238 — Vampiric Blade (owner approved, option A renamed)
+Spectral Dancer level-35 talent Vampiric Blade grants 5% personal life steal from eligible landed melee basic attacks, stacking with Dance of the Vampire. No direct allied buff amplification. Retain Inner Rhythm and Blade Discipline as the other two choices. Balance and stacking formula validation and structured synchronization pending.
