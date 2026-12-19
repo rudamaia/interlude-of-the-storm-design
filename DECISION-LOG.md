@@ -599,3 +599,7 @@ All recipients of the same Dance of Shadows cast share its break condition: atta
 
 ### Decision 221 — Dance of Shadows formation (owner approved, option C)
 Dance of Shadows requires continuous formation around the casting Spectral Dancer. If any recipient leaves the permitted radius, camouflage ends for the entire cohort. This is a skill-specific exception to the general timed dance buff rule, not a persistent aura that grants effects to new arrivals. Decision 220 collective break and decision 219 detection remain binding. Radius, death and overlapping-cast handling, numerical balance and structured/class-page/runtime synchronization pending.
+
+
+### Decision 222 — Dance of Shadows collective revelation (owner approved, option B)
+Detection of any cohort member temporarily reveals the entire cohort to the detecting enemy team. Concealment resumes when no member is detected, provided duration, formation and collective break conditions remain valid. Proximity, towers and explicit reveal mechanics follow decision 219. Decisions 220–221 remain binding. Numeric balance and structured/class-page/runtime synchronization pending.
