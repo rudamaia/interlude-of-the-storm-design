@@ -560,3 +560,6 @@ Owner confirms preserving Long Shot and the characteristic long attack distance 
 
 ### Decision 210 — Bow Mastery specialization (owner approved)
 Phantom Ranger level25 Bow Mastery (208), retained by Ghost Sentinel, adds 100% of the natural flat bow P.Atk contribution. Source rank52 +794.6 becomes +1589.2 total where naturally eligible. Preserve weapon predicate, source ancestry, rank progression, attack cadence and Archery synergy. No multiplier to total character P.Atk. DPS validation, structured/runtime and class-page sync pending.
+
+### Decision 211 — Critical Power specialization (owner approved)
+Abyss Walker level25 Critical Power (193), retained by Ghost Hunter, adds 100% of the natural flat cAtkAdd contribution. Natural ranks 32/56/93/177/295/384 become 64/112/186/354/590/768 total where naturally eligible. Preserve source ancestry, rank eligibility and predicates. No change to critical chance, Blow success or Lethal probability. Combat formula validation, structured/runtime and class-page synchronization pending.
