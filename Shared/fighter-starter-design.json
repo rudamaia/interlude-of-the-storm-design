@@ -1,0 +1,159 @@
+{
+  "status": "reviewed starter design migration; other races source-only",
+  "decisions": [
+    239,
+    256
+  ],
+  "skills": [
+    {
+      "id": 3,
+      "name": "Power Strike",
+      "sourceStarterEligibility": [
+        0,
+        18,
+        31,
+        44
+      ],
+      "approvedClasses": [
+        0,
+        31
+      ],
+      "rule": "Sword/blunt compatible attack"
+    },
+    {
+      "id": 16,
+      "name": "Mortal Blow",
+      "sourceStarterEligibility": [
+        0,
+        18,
+        31
+      ],
+      "approvedClasses": [
+        0,
+        31
+      ],
+      "rule": "Dagger attack"
+    },
+    {
+      "id": 56,
+      "name": "Power Shot",
+      "sourceStarterEligibility": [
+        0,
+        18,
+        31
+      ],
+      "approvedClasses": [
+        0,
+        31
+      ],
+      "rule": "Bow attack"
+    },
+    {
+      "id": 141,
+      "name": "Weapon Mastery",
+      "sourceStarterEligibility": [
+        0,
+        18,
+        31,
+        44,
+        53
+      ],
+      "approvedClasses": [
+        0,
+        31
+      ],
+      "rule": "Automatic generic weapon mastery; replaced by specialized mastery"
+    },
+    {
+      "id": 142,
+      "name": "Armor Mastery",
+      "sourceStarterEligibility": [
+        0,
+        18,
+        31,
+        44,
+        53
+      ],
+      "approvedClasses": [
+        0,
+        31
+      ],
+      "rule": "Automatic generic armor mastery; replaced by specialized mastery"
+    },
+    {
+      "id": 226,
+      "name": "Relax",
+      "sourceStarterEligibility": [
+        0,
+        44
+      ],
+      "approvedClasses": [
+        0
+      ],
+      "rule": "Out-of-combat HP recovery; inherited Human only in reviewed scope"
+    },
+    {
+      "id": 70,
+      "name": "Drain Health",
+      "sourceStarterEligibility": [
+        31
+      ],
+      "approvedClasses": [
+        31
+      ],
+      "rule": "Natural Drain Health; exact binding reconciliation pending"
+    },
+    {
+      "id": 77,
+      "name": "Attack Aura",
+      "sourceStarterEligibility": [
+        18,
+        31
+      ],
+      "approvedClasses": [
+        31
+      ],
+      "rule": "Auxiliary 2"
+    },
+    {
+      "id": 91,
+      "name": "Defense Aura",
+      "sourceStarterEligibility": [
+        18,
+        31
+      ],
+      "approvedClasses": [
+        31
+      ],
+      "rule": "Auxiliary 4"
+    },
+    {
+      "id": 294,
+      "name": "Shadow Sense",
+      "sourceStarterEligibility": [
+        31
+      ],
+      "approvedClasses": [
+        31
+      ],
+      "rule": "Natural Shadow Sense"
+    }
+  ],
+  "sharedRules": {
+    "weaponCompatibility": true,
+    "polearmBasicAoE": true,
+    "simultaneousWeapons": false,
+    "masteryRankEvolution": "no duplicate stacking"
+  },
+  "humanLevel5Talents": [
+    "Boost Attack Speed",
+    "Boost HP",
+    "Boost Evasion"
+  ],
+  "pending": [
+    "Exact Dark Fighter physical bindings",
+    "Other race design eligibility",
+    "Dark Fighter level 5 talent reconciliation",
+    "Runtime integration"
+  ]
+}
