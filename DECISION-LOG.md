@@ -711,3 +711,7 @@ Restore Guard Stance (288) as a personal manual auxiliary toggle in Human Knight
 
 ### Decision 248 — Shield Fortress fusion (owner approved, amended option A)
 At natural Shield Fortress (322) acquisition, evolve Guard Stance (288) into Shield Fortress on the existing auxiliary binding. One manual toggle retains personal P.Def, shield block chance and shield defense bonuses. Sum both original skills' activation MP costs and recurring MP costs at their applicable ranks, preserving the 5-second upkeep cadence; no free defensive bonus or discounted upkeep. Auto-off on insufficient MP. Defense Aura remains independent. Apply the same evolution to Human lineages naturally eligible for Shield Fortress, without granting it to ineligible classes. Exact cost-handler semantics and balance validation pending. Structured/runtime synchronization pending.
+
+
+### Decision 250 — Situational Shillien Knight skills (owner approved, option A)
+Exclude Corpse Plague (103), Banish Seraph (450), and Confusion (2) from Shillien Knight and Shillien Templar playable kits; Confusion remains excluded from Palus Knight. No replacement effects or talents. Structured/class-page/runtime synchronization pending.
