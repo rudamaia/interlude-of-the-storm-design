@@ -731,3 +731,7 @@ Tap and Hold share only a physical input slot, never a cooldown. Each distinct s
 
 ### Decision 253 — Shillien Templar level 35 talents (owner approved, option A)
 Choose one: Knighthood doubles natural contribution (+86.9 to +173.8 P.Def, +10% to +20% shield defense with heavy armor); Cubic Mastery reduces each cubic attempt interval by 20%, preserving natural capacity and independent proc clocks; Life Leech Mastery increases healing by 25% relative (80% to 100% damage absorption baseline) and reduces cooldown by 25% (15s to 11.25s source baseline), unchanged damage and MP per cast. Tap/Hold cooldowns independent per decision 254. Initial values subject to playtest, including overlap with earlier defensive talents. Wisdom and Health not selectable. Structured/class-page/runtime synchronization pending.
+
+
+### Decision 256 — Shared/Unique racial tree architecture (owner direction)
+Revisit Human Rogue before advancing racial trees. Establish shared canonical definitions for equivalent class archetypes and common skills, with racial unique additions, exclusions and overrides; preserve source eligibility and acquisition levels. Include natural Bleed (96) in Human Rogue. Audit Accuracy, Vicious Stance and Stunning Shot in Rogue and Assassin; owner previously directed Assassin Poison exclusion and inclusion of these skills. Exact bindings, talent replacements, shared schema and migration pending review. No runtime changes.
