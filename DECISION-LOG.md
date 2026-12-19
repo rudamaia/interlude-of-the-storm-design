@@ -615,3 +615,7 @@ On successful Dance of Shadows, affected allies automatically follow the casting
 
 ### Decision 224 — Dance of Shadows follow resumption (owner approved, option A)
 After reaching an individually commanded destination, a still-camouflaged ally within the permitted formation radius automatically resumes following the Spectral Dancer, using its new relative position as the formation offset. Collective break rules remain binding. Navigation, collision handling, numeric balance and structured/class-page/runtime synchronization pending.
+
+
+### Decision 225 — Dance of Shadows formation navigation (owner approved, option A)
+Each following hero uses its own legal navigation path around obstacles while following the Spectral Dancer. Formation adapts to terrain; no wall traversal or teleportation. If any recipient leaves the permitted radius, collective camouflage ends under decision 221. No automatic collective stop or immediate break merely for encountering an obstacle. Numerical balance and structured/class-page/runtime synchronization pending.
