@@ -526,3 +526,7 @@ Restore Defense Aura (91) as a naturally acquired active buff rather than a leve
 
 ### Decision 204 — Shadow Sense stealth adaptation (owner approved)
 Shadow Sense (294) grants +3 Accuracy during stealth, adapting the original nighttime predicate to the MOBA stealth/bush mechanics. No nighttime bonus. Restore as a natural passive rather than a level-5 talent. Exact acquisition mapping and stealth predicate integration (including attack reveal ordering) remain to be verified; no new stealth capability granted. Structured/runtime and class-page sync pending.
+
+
+### Decision 205 — Shadow Sense ambush window (owner approved)
+Shadow Sense grants +3 Accuracy while in Stealth and for 3 seconds after exiting Stealth, including the attack that breaks Stealth. This extends decision 204; no nighttime bonus or independent Stealth grant. Exact acquisition mapping and runtime integration remain pending. Structured/runtime and class-page sync pending.
