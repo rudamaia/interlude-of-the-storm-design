@@ -1,0 +1,2232 @@
+{
+  "status": "source-only candidate design; no new gameplay grants",
+  "source": "Shared/resolved-source-trees.json",
+  "groups": {
+    "starter": {
+      "classes": [
+        {
+          "id": 10,
+          "name": "MAGE"
+        },
+        {
+          "id": 25,
+          "name": "ELVEN_MAGE"
+        },
+        {
+          "id": 38,
+          "name": "DARK_MAGE"
+        },
+        {
+          "id": 49,
+          "name": "ORC_MAGE"
+        }
+      ],
+      "skills": [
+        {
+          "id": 134,
+          "name": "Toughness",
+          "eligible": [
+            49
+          ]
+        },
+        {
+          "id": 146,
+          "name": "Anti Magic",
+          "eligible": [
+            10,
+            25,
+            38,
+            49
+          ]
+        },
+        {
+          "id": 163,
+          "name": "Spellcraft",
+          "eligible": [
+            10,
+            25,
+            38,
+            49
+          ]
+        },
+        {
+          "id": 194,
+          "name": "Lucky",
+          "eligible": [
+            10,
+            25,
+            38,
+            49
+          ]
+        },
+        {
+          "id": 214,
+          "name": "Mana Recovery",
+          "eligible": [
+            10,
+            25,
+            38,
+            49
+          ]
+        },
+        {
+          "id": 239,
+          "name": "Expertise D",
+          "eligible": [
+            10,
+            25,
+            38,
+            49
+          ]
+        },
+        {
+          "id": 244,
+          "name": "Armor Mastery",
+          "eligible": [
+            10,
+            25,
+            38
+          ]
+        },
+        {
+          "id": 249,
+          "name": "Weapon Mastery",
+          "eligible": [
+            10,
+            25,
+            38
+          ]
+        },
+        {
+          "id": 250,
+          "name": "Weapon Mastery",
+          "eligible": [
+            49
+          ]
+        },
+        {
+          "id": 251,
+          "name": "Robe Mastery",
+          "eligible": [
+            49
+          ]
+        },
+        {
+          "id": 252,
+          "name": "Light Armor Mastery",
+          "eligible": [
+            49
+          ]
+        },
+        {
+          "id": 253,
+          "name": "Heavy Armor Mastery",
+          "eligible": [
+            49
+          ]
+        },
+        {
+          "id": 1001,
+          "name": "Soul Cry",
+          "eligible": [
+            49
+          ]
+        },
+        {
+          "id": 1007,
+          "name": "Chant of Battle",
+          "eligible": [
+            49
+          ]
+        },
+        {
+          "id": 1010,
+          "name": "Soul Shield",
+          "eligible": [
+            49
+          ]
+        },
+        {
+          "id": 1011,
+          "name": "Heal",
+          "eligible": [
+            10,
+            25,
+            38
+          ]
+        },
+        {
+          "id": 1012,
+          "name": "Cure Poison",
+          "eligible": [
+            10,
+            25,
+            38
+          ]
+        },
+        {
+          "id": 1015,
+          "name": "Battle Heal",
+          "eligible": [
+            10,
+            25,
+            38
+          ]
+        },
+        {
+          "id": 1027,
+          "name": "Group Heal",
+          "eligible": [
+            10,
+            25,
+            38
+          ]
+        },
+        {
+          "id": 1040,
+          "name": "Shield",
+          "eligible": [
+            10,
+            25,
+            38
+          ]
+        },
+        {
+          "id": 1068,
+          "name": "Might",
+          "eligible": [
+            10,
+            25,
+            38
+          ]
+        },
+        {
+          "id": 1090,
+          "name": "Life Drain",
+          "eligible": [
+            49
+          ]
+        },
+        {
+          "id": 1092,
+          "name": "Fear",
+          "eligible": [
+            49
+          ]
+        },
+        {
+          "id": 1095,
+          "name": "Venom",
+          "eligible": [
+            49
+          ]
+        },
+        {
+          "id": 1097,
+          "name": "Dreaming Spirit",
+          "eligible": [
+            49
+          ]
+        },
+        {
+          "id": 1100,
+          "name": "Chill Flame",
+          "eligible": [
+            49
+          ]
+        },
+        {
+          "id": 1147,
+          "name": "Vampiric Touch",
+          "eligible": [
+            10,
+            38
+          ]
+        },
+        {
+          "id": 1164,
+          "name": "Curse: Weakness",
+          "eligible": [
+            10,
+            25
+          ]
+        },
+        {
+          "id": 1168,
+          "name": "Curse: Poison",
+          "eligible": [
+            10,
+            38
+          ]
+        },
+        {
+          "id": 1177,
+          "name": "Wind Strike",
+          "eligible": [
+            10,
+            25,
+            38
+          ]
+        },
+        {
+          "id": 1184,
+          "name": "Ice Bolt",
+          "eligible": [
+            10,
+            25,
+            38
+          ]
+        },
+        {
+          "id": 1206,
+          "name": "Wind Shackle",
+          "eligible": [
+            25,
+            38
+          ]
+        },
+        {
+          "id": 1216,
+          "name": "Self Heal",
+          "eligible": [
+            10,
+            25,
+            38
+          ]
+        },
+        {
+          "id": 1320,
+          "name": "Create Common Item",
+          "eligible": [
+            10,
+            25,
+            38,
+            49
+          ]
+        },
+        {
+          "id": 1322,
+          "name": "Common Craft",
+          "eligible": [
+            10,
+            25,
+            38,
+            49
+          ]
+        }
+      ]
+    },
+    "wizard": {
+      "classes": [
+        {
+          "id": 11,
+          "name": "WIZARD"
+        },
+        {
+          "id": 26,
+          "name": "ELVEN_WIZARD"
+        },
+        {
+          "id": 39,
+          "name": "DARK_WIZARD"
+        }
+      ],
+      "skills": [
+        {
+          "id": 146,
+          "name": "Anti Magic",
+          "eligible": [
+            11,
+            26,
+            39
+          ]
+        },
+        {
+          "id": 163,
+          "name": "Spellcraft",
+          "eligible": [
+            11,
+            26,
+            39
+          ]
+        },
+        {
+          "id": 164,
+          "name": "Quick Recovery",
+          "eligible": [
+            11,
+            26,
+            39
+          ]
+        },
+        {
+          "id": 194,
+          "name": "Lucky",
+          "eligible": [
+            11,
+            26,
+            39
+          ]
+        },
+        {
+          "id": 212,
+          "name": "Fast HP Recovery",
+          "eligible": [
+            11,
+            26,
+            39
+          ]
+        },
+        {
+          "id": 213,
+          "name": "Boost Mana",
+          "eligible": [
+            11,
+            26,
+            39
+          ]
+        },
+        {
+          "id": 214,
+          "name": "Mana Recovery",
+          "eligible": [
+            11,
+            26,
+            39
+          ]
+        },
+        {
+          "id": 228,
+          "name": "Fast Spell Casting",
+          "eligible": [
+            11,
+            26,
+            39
+          ]
+        },
+        {
+          "id": 229,
+          "name": "Fast Mana Recovery",
+          "eligible": [
+            11,
+            26,
+            39
+          ]
+        },
+        {
+          "id": 234,
+          "name": "Robe Mastery",
+          "eligible": [
+            11,
+            26,
+            39
+          ]
+        },
+        {
+          "id": 239,
+          "name": "Expertise D",
+          "eligible": [
+            11,
+            26,
+            39
+          ]
+        },
+        {
+          "id": 244,
+          "name": "Armor Mastery",
+          "eligible": [
+            11,
+            26,
+            39
+          ]
+        },
+        {
+          "id": 249,
+          "name": "Weapon Mastery",
+          "eligible": [
+            11,
+            26,
+            39
+          ]
+        },
+        {
+          "id": 285,
+          "name": "Higher Mana Gain",
+          "eligible": [
+            11,
+            26,
+            39
+          ]
+        },
+        {
+          "id": 1011,
+          "name": "Heal",
+          "eligible": [
+            11,
+            26,
+            39
+          ]
+        },
+        {
+          "id": 1012,
+          "name": "Cure Poison",
+          "eligible": [
+            11,
+            26,
+            39
+          ]
+        },
+        {
+          "id": 1015,
+          "name": "Battle Heal",
+          "eligible": [
+            11,
+            26,
+            39
+          ]
+        },
+        {
+          "id": 1027,
+          "name": "Group Heal",
+          "eligible": [
+            11,
+            26,
+            39
+          ]
+        },
+        {
+          "id": 1040,
+          "name": "Shield",
+          "eligible": [
+            11,
+            26,
+            39
+          ]
+        },
+        {
+          "id": 1068,
+          "name": "Might",
+          "eligible": [
+            11,
+            26,
+            39
+          ]
+        },
+        {
+          "id": 1069,
+          "name": "Sleep",
+          "eligible": [
+            11,
+            26,
+            39
+          ]
+        },
+        {
+          "id": 1078,
+          "name": "Concentration",
+          "eligible": [
+            11,
+            26,
+            39
+          ]
+        },
+        {
+          "id": 1083,
+          "name": "Surrender To Fire",
+          "eligible": [
+            11
+          ]
+        },
+        {
+          "id": 1111,
+          "name": "Summon Kat the Cat",
+          "eligible": [
+            11
+          ]
+        },
+        {
+          "id": 1126,
+          "name": "Servitor Recharge",
+          "eligible": [
+            11,
+            26,
+            39
+          ]
+        },
+        {
+          "id": 1127,
+          "name": "Servitor Heal",
+          "eligible": [
+            11,
+            26,
+            39
+          ]
+        },
+        {
+          "id": 1128,
+          "name": "Summon Shadow",
+          "eligible": [
+            39
+          ]
+        },
+        {
+          "id": 1144,
+          "name": "Servitor Wind Walk",
+          "eligible": [
+            11
+          ]
+        },
+        {
+          "id": 1145,
+          "name": "Bright Servitor",
+          "eligible": [
+            26
+          ]
+        },
+        {
+          "id": 1146,
+          "name": "Mighty Servitor",
+          "eligible": [
+            39
+          ]
+        },
+        {
+          "id": 1147,
+          "name": "Vampiric Touch",
+          "eligible": [
+            11,
+            39
+          ]
+        },
+        {
+          "id": 1151,
+          "name": "Corpse Life Drain",
+          "eligible": [
+            11,
+            39
+          ]
+        },
+        {
+          "id": 1157,
+          "name": "Body To Mind",
+          "eligible": [
+            11,
+            39
+          ]
+        },
+        {
+          "id": 1160,
+          "name": "Slow",
+          "eligible": [
+            11,
+            39
+          ]
+        },
+        {
+          "id": 1164,
+          "name": "Curse: Weakness",
+          "eligible": [
+            11,
+            26
+          ]
+        },
+        {
+          "id": 1167,
+          "name": "Poisonous Cloud",
+          "eligible": [
+            11,
+            39
+          ]
+        },
+        {
+          "id": 1168,
+          "name": "Curse: Poison",
+          "eligible": [
+            11,
+            39
+          ]
+        },
+        {
+          "id": 1172,
+          "name": "Aura Burn",
+          "eligible": [
+            11,
+            26,
+            39
+          ]
+        },
+        {
+          "id": 1175,
+          "name": "Aqua Swirl",
+          "eligible": [
+            26
+          ]
+        },
+        {
+          "id": 1177,
+          "name": "Wind Strike",
+          "eligible": [
+            11,
+            26,
+            39
+          ]
+        },
+        {
+          "id": 1178,
+          "name": "Twister",
+          "eligible": [
+            39
+          ]
+        },
+        {
+          "id": 1181,
+          "name": "Flame Strike",
+          "eligible": [
+            11,
+            26,
+            39
+          ]
+        },
+        {
+          "id": 1182,
+          "name": "Resist Aqua",
+          "eligible": [
+            26
+          ]
+        },
+        {
+          "id": 1184,
+          "name": "Ice Bolt",
+          "eligible": [
+            11,
+            26,
+            39
+          ]
+        },
+        {
+          "id": 1206,
+          "name": "Wind Shackle",
+          "eligible": [
+            26,
+            39
+          ]
+        },
+        {
+          "id": 1216,
+          "name": "Self Heal",
+          "eligible": [
+            11,
+            26,
+            39
+          ]
+        },
+        {
+          "id": 1220,
+          "name": "Blaze",
+          "eligible": [
+            11
+          ]
+        },
+        {
+          "id": 1222,
+          "name": "Curse Chaos",
+          "eligible": [
+            11,
+            39
+          ]
+        },
+        {
+          "id": 1223,
+          "name": "Surrender To Earth",
+          "eligible": [
+            26
+          ]
+        },
+        {
+          "id": 1224,
+          "name": "Surrender To Poison",
+          "eligible": [
+            39
+          ]
+        },
+        {
+          "id": 1225,
+          "name": "Summon Mew the Cat",
+          "eligible": [
+            11
+          ]
+        },
+        {
+          "id": 1226,
+          "name": "Summon Unicorn Boxer",
+          "eligible": [
+            26
+          ]
+        },
+        {
+          "id": 1227,
+          "name": "Summon Unicorn Mirage",
+          "eligible": [
+            26
+          ]
+        },
+        {
+          "id": 1228,
+          "name": "Summon Silhouette",
+          "eligible": [
+            39
+          ]
+        },
+        {
+          "id": 1264,
+          "name": "Solar Spark",
+          "eligible": [
+            26
+          ]
+        },
+        {
+          "id": 1266,
+          "name": "Shadow Spark",
+          "eligible": [
+            39
+          ]
+        },
+        {
+          "id": 1274,
+          "name": "Energy Bolt",
+          "eligible": [
+            11,
+            26
+          ]
+        },
+        {
+          "id": 1320,
+          "name": "Create Common Item",
+          "eligible": [
+            11,
+            26,
+            39
+          ]
+        },
+        {
+          "id": 1322,
+          "name": "Common Craft",
+          "eligible": [
+            11,
+            26,
+            39
+          ]
+        }
+      ]
+    },
+    "nuker": {
+      "classes": [
+        {
+          "id": 12,
+          "name": "SORCERER"
+        },
+        {
+          "id": 13,
+          "name": "NECROMANCER"
+        },
+        {
+          "id": 27,
+          "name": "SPELLSINGER"
+        },
+        {
+          "id": 40,
+          "name": "SPELLHOWLER"
+        },
+        {
+          "id": 94,
+          "name": "ARCHMAGE"
+        },
+        {
+          "id": 95,
+          "name": "SOULTAKER"
+        },
+        {
+          "id": 103,
+          "name": "MYSTIC_MUSE"
+        },
+        {
+          "id": 110,
+          "name": "STORM_SCREAMER"
+        }
+      ],
+      "skills": [
+        {
+          "id": 146,
+          "name": "Anti Magic",
+          "eligible": [
+            12,
+            13,
+            27,
+            40,
+            94,
+            95,
+            103,
+            110
+          ]
+        },
+        {
+          "id": 163,
+          "name": "Spellcraft",
+          "eligible": [
+            12,
+            13,
+            27,
+            40,
+            94,
+            95,
+            103,
+            110
+          ]
+        },
+        {
+          "id": 164,
+          "name": "Quick Recovery",
+          "eligible": [
+            12,
+            13,
+            27,
+            40,
+            94,
+            95,
+            103,
+            110
+          ]
+        },
+        {
+          "id": 194,
+          "name": "Lucky",
+          "eligible": [
+            12,
+            13,
+            27,
+            40,
+            94,
+            95,
+            103,
+            110
+          ]
+        },
+        {
+          "id": 212,
+          "name": "Fast HP Recovery",
+          "eligible": [
+            12,
+            13,
+            27,
+            40,
+            94,
+            95,
+            103,
+            110
+          ]
+        },
+        {
+          "id": 213,
+          "name": "Boost Mana",
+          "eligible": [
+            12,
+            13,
+            27,
+            40,
+            94,
+            95,
+            103,
+            110
+          ]
+        },
+        {
+          "id": 214,
+          "name": "Mana Recovery",
+          "eligible": [
+            12,
+            13,
+            27,
+            40,
+            94,
+            95,
+            103,
+            110
+          ]
+        },
+        {
+          "id": 228,
+          "name": "Fast Spell Casting",
+          "eligible": [
+            12,
+            13,
+            27,
+            40,
+            94,
+            95,
+            103,
+            110
+          ]
+        },
+        {
+          "id": 229,
+          "name": "Fast Mana Recovery",
+          "eligible": [
+            12,
+            13,
+            27,
+            40,
+            94,
+            95,
+            103,
+            110
+          ]
+        },
+        {
+          "id": 234,
+          "name": "Robe Mastery",
+          "eligible": [
+            12,
+            13,
+            27,
+            40,
+            94,
+            95,
+            103,
+            110
+          ]
+        },
+        {
+          "id": 239,
+          "name": "Expertise D",
+          "eligible": [
+            12,
+            13,
+            27,
+            40,
+            94,
+            95,
+            103,
+            110
+          ]
+        },
+        {
+          "id": 244,
+          "name": "Armor Mastery",
+          "eligible": [
+            12,
+            13,
+            27,
+            40,
+            94,
+            95,
+            103,
+            110
+          ]
+        },
+        {
+          "id": 249,
+          "name": "Weapon Mastery",
+          "eligible": [
+            12,
+            13,
+            27,
+            40,
+            94,
+            95,
+            103,
+            110
+          ]
+        },
+        {
+          "id": 285,
+          "name": "Higher Mana Gain",
+          "eligible": [
+            12,
+            13,
+            27,
+            40,
+            94,
+            95,
+            103,
+            110
+          ]
+        },
+        {
+          "id": 328,
+          "name": "Wisdom",
+          "eligible": [
+            94,
+            95,
+            103,
+            110
+          ]
+        },
+        {
+          "id": 329,
+          "name": "Health",
+          "eligible": [
+            95,
+            110
+          ]
+        },
+        {
+          "id": 331,
+          "name": "Skill Mastery",
+          "eligible": [
+            94,
+            95,
+            103,
+            110
+          ]
+        },
+        {
+          "id": 337,
+          "name": "Arcane Power",
+          "eligible": [
+            94,
+            95,
+            103,
+            110
+          ]
+        },
+        {
+          "id": 427,
+          "name": "Spell Force",
+          "eligible": [
+            94,
+            95,
+            103,
+            110
+          ]
+        },
+        {
+          "id": 433,
+          "name": "Arcane Roar",
+          "eligible": [
+            94,
+            103,
+            110
+          ]
+        },
+        {
+          "id": 434,
+          "name": "Necromancy",
+          "eligible": [
+            95
+          ]
+        },
+        {
+          "id": 1011,
+          "name": "Heal",
+          "eligible": [
+            12,
+            13,
+            27,
+            40,
+            94,
+            95,
+            103,
+            110
+          ]
+        },
+        {
+          "id": 1012,
+          "name": "Cure Poison",
+          "eligible": [
+            12,
+            13,
+            27,
+            40,
+            94,
+            95,
+            103,
+            110
+          ]
+        },
+        {
+          "id": 1015,
+          "name": "Battle Heal",
+          "eligible": [
+            12,
+            13,
+            27,
+            40,
+            94,
+            95,
+            103,
+            110
+          ]
+        },
+        {
+          "id": 1027,
+          "name": "Group Heal",
+          "eligible": [
+            12,
+            13,
+            27,
+            40,
+            94,
+            95,
+            103,
+            110
+          ]
+        },
+        {
+          "id": 1040,
+          "name": "Shield",
+          "eligible": [
+            12,
+            13,
+            27,
+            40,
+            94,
+            95,
+            103,
+            110
+          ]
+        },
+        {
+          "id": 1047,
+          "name": "Mana Regeneration",
+          "eligible": [
+            27,
+            103
+          ]
+        },
+        {
+          "id": 1056,
+          "name": "Cancellation",
+          "eligible": [
+            12,
+            27,
+            94,
+            103
+          ]
+        },
+        {
+          "id": 1064,
+          "name": "Silence",
+          "eligible": [
+            13,
+            40,
+            95,
+            110
+          ]
+        },
+        {
+          "id": 1068,
+          "name": "Might",
+          "eligible": [
+            12,
+            13,
+            27,
+            40,
+            94,
+            95,
+            103,
+            110
+          ]
+        },
+        {
+          "id": 1069,
+          "name": "Sleep",
+          "eligible": [
+            12,
+            13,
+            27,
+            40,
+            94,
+            95,
+            103,
+            110
+          ]
+        },
+        {
+          "id": 1071,
+          "name": "Surrender To Water",
+          "eligible": [
+            27,
+            103
+          ]
+        },
+        {
+          "id": 1072,
+          "name": "Sleeping Cloud",
+          "eligible": [
+            12,
+            27,
+            94,
+            103
+          ]
+        },
+        {
+          "id": 1074,
+          "name": "Surrender To Wind",
+          "eligible": [
+            12,
+            40,
+            94,
+            110
+          ]
+        },
+        {
+          "id": 1078,
+          "name": "Concentration",
+          "eligible": [
+            12,
+            13,
+            27,
+            40,
+            94,
+            95,
+            103,
+            110
+          ]
+        },
+        {
+          "id": 1083,
+          "name": "Surrender To Fire",
+          "eligible": [
+            12,
+            13,
+            94,
+            95
+          ]
+        },
+        {
+          "id": 1111,
+          "name": "Summon Kat the Cat",
+          "eligible": [
+            12,
+            13,
+            94,
+            95
+          ]
+        },
+        {
+          "id": 1126,
+          "name": "Servitor Recharge",
+          "eligible": [
+            12,
+            13,
+            27,
+            40,
+            94,
+            95,
+            103,
+            110
+          ]
+        },
+        {
+          "id": 1127,
+          "name": "Servitor Heal",
+          "eligible": [
+            12,
+            13,
+            27,
+            40,
+            94,
+            95,
+            103,
+            110
+          ]
+        },
+        {
+          "id": 1128,
+          "name": "Summon Shadow",
+          "eligible": [
+            40,
+            110
+          ]
+        },
+        {
+          "id": 1129,
+          "name": "Summon Reanimated Man",
+          "eligible": [
+            13,
+            95
+          ]
+        },
+        {
+          "id": 1144,
+          "name": "Servitor Wind Walk",
+          "eligible": [
+            12,
+            13,
+            94,
+            95
+          ]
+        },
+        {
+          "id": 1145,
+          "name": "Bright Servitor",
+          "eligible": [
+            27,
+            103
+          ]
+        },
+        {
+          "id": 1146,
+          "name": "Mighty Servitor",
+          "eligible": [
+            40,
+            110
+          ]
+        },
+        {
+          "id": 1147,
+          "name": "Vampiric Touch",
+          "eligible": [
+            12,
+            13,
+            40,
+            94,
+            95,
+            110
+          ]
+        },
+        {
+          "id": 1148,
+          "name": "Death Spike",
+          "eligible": [
+            13,
+            40,
+            95,
+            110
+          ]
+        },
+        {
+          "id": 1151,
+          "name": "Corpse Life Drain",
+          "eligible": [
+            12,
+            13,
+            40,
+            94,
+            95,
+            110
+          ]
+        },
+        {
+          "id": 1154,
+          "name": "Summon Corrupted Man",
+          "eligible": [
+            13,
+            95
+          ]
+        },
+        {
+          "id": 1155,
+          "name": "Corpse Burst",
+          "eligible": [
+            13,
+            95
+          ]
+        },
+        {
+          "id": 1156,
+          "name": "Forget",
+          "eligible": [
+            13,
+            95
+          ]
+        },
+        {
+          "id": 1157,
+          "name": "Body To Mind",
+          "eligible": [
+            12,
+            13,
+            40,
+            94,
+            95,
+            110
+          ]
+        },
+        {
+          "id": 1159,
+          "name": "Curse Death Link",
+          "eligible": [
+            13,
+            40,
+            95,
+            110
+          ]
+        },
+        {
+          "id": 1160,
+          "name": "Slow",
+          "eligible": [
+            12,
+            13,
+            40,
+            94,
+            95,
+            110
+          ]
+        },
+        {
+          "id": 1163,
+          "name": "Curse Discord",
+          "eligible": [
+            13,
+            95
+          ]
+        },
+        {
+          "id": 1164,
+          "name": "Curse: Weakness",
+          "eligible": [
+            12,
+            13,
+            27,
+            94,
+            95,
+            103
+          ]
+        },
+        {
+          "id": 1167,
+          "name": "Poisonous Cloud",
+          "eligible": [
+            12,
+            13,
+            40,
+            94,
+            95,
+            110
+          ]
+        },
+        {
+          "id": 1168,
+          "name": "Curse: Poison",
+          "eligible": [
+            12,
+            13,
+            40,
+            94,
+            95,
+            110
+          ]
+        },
+        {
+          "id": 1169,
+          "name": "Curse Fear",
+          "eligible": [
+            12,
+            13,
+            27,
+            40,
+            94,
+            95,
+            103,
+            110
+          ]
+        },
+        {
+          "id": 1170,
+          "name": "Anchor",
+          "eligible": [
+            13,
+            95
+          ]
+        },
+        {
+          "id": 1171,
+          "name": "Blazing Circle",
+          "eligible": [
+            12,
+            94
+          ]
+        },
+        {
+          "id": 1172,
+          "name": "Aura Burn",
+          "eligible": [
+            12,
+            13,
+            27,
+            40,
+            94,
+            95,
+            103,
+            110
+          ]
+        },
+        {
+          "id": 1174,
+          "name": "Frost Wall",
+          "eligible": [
+            27,
+            103
+          ]
+        },
+        {
+          "id": 1175,
+          "name": "Aqua Swirl",
+          "eligible": [
+            27,
+            103
+          ]
+        },
+        {
+          "id": 1176,
+          "name": "Tempest",
+          "eligible": [
+            40,
+            110
+          ]
+        },
+        {
+          "id": 1177,
+          "name": "Wind Strike",
+          "eligible": [
+            12,
+            13,
+            27,
+            40,
+            94,
+            95,
+            103,
+            110
+          ]
+        },
+        {
+          "id": 1178,
+          "name": "Twister",
+          "eligible": [
+            40,
+            110
+          ]
+        },
+        {
+          "id": 1181,
+          "name": "Flame Strike",
+          "eligible": [
+            12,
+            13,
+            27,
+            40,
+            94,
+            95,
+            103,
+            110
+          ]
+        },
+        {
+          "id": 1182,
+          "name": "Resist Aqua",
+          "eligible": [
+            27,
+            103
+          ]
+        },
+        {
+          "id": 1183,
+          "name": "Freezing Shackle",
+          "eligible": [
+            27,
+            103
+          ]
+        },
+        {
+          "id": 1184,
+          "name": "Ice Bolt",
+          "eligible": [
+            12,
+            13,
+            27,
+            40,
+            94,
+            95,
+            103,
+            110
+          ]
+        },
+        {
+          "id": 1206,
+          "name": "Wind Shackle",
+          "eligible": [
+            27,
+            40,
+            103,
+            110
+          ]
+        },
+        {
+          "id": 1216,
+          "name": "Self Heal",
+          "eligible": [
+            12,
+            13,
+            27,
+            40,
+            94,
+            95,
+            103,
+            110
+          ]
+        },
+        {
+          "id": 1220,
+          "name": "Blaze",
+          "eligible": [
+            12,
+            13,
+            94,
+            95
+          ]
+        },
+        {
+          "id": 1222,
+          "name": "Curse Chaos",
+          "eligible": [
+            12,
+            13,
+            40,
+            94,
+            95,
+            110
+          ]
+        },
+        {
+          "id": 1223,
+          "name": "Surrender To Earth",
+          "eligible": [
+            27,
+            103
+          ]
+        },
+        {
+          "id": 1224,
+          "name": "Surrender To Poison",
+          "eligible": [
+            40,
+            110
+          ]
+        },
+        {
+          "id": 1225,
+          "name": "Summon Mew the Cat",
+          "eligible": [
+            12,
+            13,
+            94,
+            95
+          ]
+        },
+        {
+          "id": 1226,
+          "name": "Summon Unicorn Boxer",
+          "eligible": [
+            27,
+            103
+          ]
+        },
+        {
+          "id": 1227,
+          "name": "Summon Unicorn Mirage",
+          "eligible": [
+            27,
+            103
+          ]
+        },
+        {
+          "id": 1228,
+          "name": "Summon Silhouette",
+          "eligible": [
+            40,
+            110
+          ]
+        },
+        {
+          "id": 1230,
+          "name": "Prominence",
+          "eligible": [
+            12,
+            94
+          ]
+        },
+        {
+          "id": 1231,
+          "name": "Aura Flare",
+          "eligible": [
+            12,
+            27,
+            94,
+            103
+          ]
+        },
+        {
+          "id": 1232,
+          "name": "Blazing Skin",
+          "eligible": [
+            12,
+            94
+          ]
+        },
+        {
+          "id": 1233,
+          "name": "Decay",
+          "eligible": [
+            12,
+            94
+          ]
+        },
+        {
+          "id": 1234,
+          "name": "Vampiric Claw",
+          "eligible": [
+            13,
+            40,
+            95,
+            110
+          ]
+        },
+        {
+          "id": 1235,
+          "name": "Hydro Blast",
+          "eligible": [
+            27,
+            103
+          ]
+        },
+        {
+          "id": 1236,
+          "name": "Frost Bolt",
+          "eligible": [
+            27,
+            103
+          ]
+        },
+        {
+          "id": 1237,
+          "name": "Ice Dagger",
+          "eligible": [
+            27,
+            103
+          ]
+        },
+        {
+          "id": 1238,
+          "name": "Freezing Skin",
+          "eligible": [
+            27,
+            103
+          ]
+        },
+        {
+          "id": 1239,
+          "name": "Hurricane",
+          "eligible": [
+            40,
+            110
+          ]
+        },
+        {
+          "id": 1262,
+          "name": "Transfer Pain",
+          "eligible": [
+            13,
+            95
+          ]
+        },
+        {
+          "id": 1263,
+          "name": "Curse Gloom",
+          "eligible": [
+            13,
+            95
+          ]
+        },
+        {
+          "id": 1264,
+          "name": "Solar Spark",
+          "eligible": [
+            27,
+            103
+          ]
+        },
+        {
+          "id": 1265,
+          "name": "Solar Flare",
+          "eligible": [
+            27,
+            103
+          ]
+        },
+        {
+          "id": 1266,
+          "name": "Shadow Spark",
+          "eligible": [
+            40,
+            110
+          ]
+        },
+        {
+          "id": 1267,
+          "name": "Shadow Flare",
+          "eligible": [
+            40,
+            110
+          ]
+        },
+        {
+          "id": 1269,
+          "name": "Curse Disease",
+          "eligible": [
+            13,
+            95
+          ]
+        },
+        {
+          "id": 1274,
+          "name": "Energy Bolt",
+          "eligible": [
+            12,
+            13,
+            27,
+            94,
+            95,
+            103
+          ]
+        },
+        {
+          "id": 1275,
+          "name": "Aura Bolt",
+          "eligible": [
+            12,
+            27,
+            94,
+            103
+          ]
+        },
+        {
+          "id": 1285,
+          "name": "Seed of Fire",
+          "eligible": [
+            12,
+            94
+          ]
+        },
+        {
+          "id": 1286,
+          "name": "Seed of Water",
+          "eligible": [
+            27,
+            103
+          ]
+        },
+        {
+          "id": 1287,
+          "name": "Seed of Wind",
+          "eligible": [
+            40,
+            110
+          ]
+        },
+        {
+          "id": 1288,
+          "name": "Aura Symphony",
+          "eligible": [
+            12,
+            27,
+            40,
+            94,
+            103,
+            110
+          ]
+        },
+        {
+          "id": 1289,
+          "name": "Inferno",
+          "eligible": [
+            12,
+            94
+          ]
+        },
+        {
+          "id": 1290,
+          "name": "Blizzard",
+          "eligible": [
+            27,
+            103
+          ]
+        },
+        {
+          "id": 1291,
+          "name": "Demon Wind",
+          "eligible": [
+            40,
+            110
+          ]
+        },
+        {
+          "id": 1292,
+          "name": "Elemental Assault",
+          "eligible": [
+            12,
+            94
+          ]
+        },
+        {
+          "id": 1293,
+          "name": "Elemental Symphony",
+          "eligible": [
+            27,
+            103
+          ]
+        },
+        {
+          "id": 1294,
+          "name": "Elemental Storm",
+          "eligible": [
+            40,
+            110
+          ]
+        },
+        {
+          "id": 1295,
+          "name": "Aqua Splash",
+          "eligible": [
+            27,
+            103
+          ]
+        },
+        {
+          "id": 1296,
+          "name": "Rain of Fire",
+          "eligible": [
+            12,
+            94
+          ]
+        },
+        {
+          "id": 1297,
+          "name": "Clear Mind",
+          "eligible": [
+            12,
+            27,
+            40,
+            94,
+            103,
+            110
+          ]
+        },
+        {
+          "id": 1298,
+          "name": "Mass Slow",
+          "eligible": [
+            13,
+            95
+          ]
+        },
+        {
+          "id": 1320,
+          "name": "Create Common Item",
+          "eligible": [
+            12,
+            13,
+            27,
+            40,
+            94,
+            95,
+            103,
+            110
+          ]
+        },
+        {
+          "id": 1322,
+          "name": "Common Craft",
+          "eligible": [
+            12,
+            13,
+            27,
+            40,
+            94,
+            95,
+            103,
+            110
+          ]
+        },
+        {
+          "id": 1334,
+          "name": "Summon Cursed Man",
+          "eligible": [
+            13,
+            95
+          ]
+        },
+        {
+          "id": 1336,
+          "name": "Curse of Doom",
+          "eligible": [
+            95
+          ]
+        },
+        {
+          "id": 1337,
+          "name": "Curse of Abyss",
+          "eligible": [
+            95
+          ]
+        },
+        {
+          "id": 1338,
+          "name": "Arcane Chaos",
+          "eligible": [
+            94,
+            103,
+            110
+          ]
+        },
+        {
+          "id": 1339,
+          "name": "Fire Vortex",
+          "eligible": [
+            94
+          ]
+        },
+        {
+          "id": 1340,
+          "name": "Ice Vortex",
+          "eligible": [
+            103
+          ]
+        },
+        {
+          "id": 1341,
+          "name": "Wind Vortex",
+          "eligible": [
+            110
+          ]
+        },
+        {
+          "id": 1342,
+          "name": "Light Vortex",
+          "eligible": [
+            103
+          ]
+        },
+        {
+          "id": 1343,
+          "name": "Dark Vortex",
+          "eligible": [
+            95,
+            110
+          ]
+        },
+        {
+          "id": 1344,
+          "name": "Mass Warrior Bane",
+          "eligible": [
+            95
+          ]
+        },
+        {
+          "id": 1345,
+          "name": "Mass Mage Bane",
+          "eligible": [
+            95
+          ]
+        },
+        {
+          "id": 1381,
+          "name": "Mass Fear",
+          "eligible": [
+            13,
+            95
+          ]
+        },
+        {
+          "id": 1382,
+          "name": "Mass Gloom",
+          "eligible": [
+            13,
+            95
+          ]
+        },
+        {
+          "id": 1387,
+          "name": "Summon Cursed Bones",
+          "eligible": [
+            13,
+            95
+          ]
+        },
+        {
+          "id": 1405,
+          "name": "Divine Inspiration",
+          "eligible": [
+            12,
+            13,
+            27,
+            40,
+            94,
+            95,
+            103,
+            110
+          ]
+        },
+        {
+          "id": 1417,
+          "name": "Aura Flash",
+          "eligible": [
+            12,
+            27,
+            40,
+            94,
+            103,
+            110
+          ]
+        },
+        {
+          "id": 1419,
+          "name": "Volcano",
+          "eligible": [
+            94
+          ]
+        },
+        {
+          "id": 1420,
+          "name": "Cyclone",
+          "eligible": [
+            110
+          ]
+        },
+        {
+          "id": 1421,
+          "name": "Raging Waves",
+          "eligible": [
+            103
+          ]
+        },
+        {
+          "id": 1422,
+          "name": "Day of Doom",
+          "eligible": [
+            95
+          ]
+        },
+        {
+          "id": 1423,
+          "name": "Gehenna",
+          "eligible": [
+            95
+          ]
+        }
+      ]
+    }
+  },
+  "globalRules": {
+    "talentUniqueness": 234,
+    "naturalOnlyWisdomHealth": 232,
+    "independentTapHold": 254,
+    "canonicalSkillIdentity": 256
+  },
+  "pending": [
+    "Review Orc Shaman under support rather than wizard progression",
+    "Review magic range and cast mechanics; no numeric range approved here",
+    "Approve active layouts and talents"
+  ]
+}
