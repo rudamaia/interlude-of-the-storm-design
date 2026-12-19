@@ -1,0 +1,550 @@
+{
+  "status": "partial approved design migration; not runtime authority",
+  "sourceSkills": [
+    {
+      "id": 28,
+      "name": "Aggression",
+      "directAcquisitions": [
+        {
+          "classId": 4,
+          "firstLevel": 24
+        },
+        {
+          "classId": 19,
+          "firstLevel": 24
+        },
+        {
+          "classId": 32,
+          "firstLevel": 24
+        },
+        {
+          "classId": 5,
+          "firstLevel": 40
+        },
+        {
+          "classId": 6,
+          "firstLevel": 40
+        },
+        {
+          "classId": 20,
+          "firstLevel": 40
+        },
+        {
+          "classId": 33,
+          "firstLevel": 40
+        }
+      ]
+    },
+    {
+      "id": 288,
+      "name": "Guard Stance",
+      "directAcquisitions": [
+        {
+          "classId": 20,
+          "firstLevel": 43
+        },
+        {
+          "classId": 33,
+          "firstLevel": 43
+        }
+      ]
+    },
+    {
+      "id": 322,
+      "name": "Shield Fortress",
+      "directAcquisitions": [
+        {
+          "classId": 5,
+          "firstLevel": 64
+        },
+        {
+          "classId": 6,
+          "firstLevel": 64
+        },
+        {
+          "classId": 20,
+          "firstLevel": 64
+        },
+        {
+          "classId": 33,
+          "firstLevel": 64
+        }
+      ]
+    },
+    {
+      "id": 232,
+      "name": "Heavy Armor Mastery",
+      "directAcquisitions": [
+        {
+          "classId": 4,
+          "firstLevel": 20
+        },
+        {
+          "classId": 19,
+          "firstLevel": 20
+        },
+        {
+          "classId": 32,
+          "firstLevel": 20
+        },
+        {
+          "classId": 5,
+          "firstLevel": 40
+        },
+        {
+          "classId": 6,
+          "firstLevel": 40
+        },
+        {
+          "classId": 20,
+          "firstLevel": 40
+        },
+        {
+          "classId": 33,
+          "firstLevel": 40
+        }
+      ]
+    },
+    {
+      "id": 153,
+      "name": "Shield Mastery",
+      "directAcquisitions": [
+        {
+          "classId": 4,
+          "firstLevel": 20
+        },
+        {
+          "classId": 19,
+          "firstLevel": 20
+        },
+        {
+          "classId": 32,
+          "firstLevel": 20
+        },
+        {
+          "classId": 5,
+          "firstLevel": 40
+        },
+        {
+          "classId": 6,
+          "firstLevel": 40
+        },
+        {
+          "classId": 20,
+          "firstLevel": 40
+        },
+        {
+          "classId": 33,
+          "firstLevel": 40
+        }
+      ]
+    },
+    {
+      "id": 191,
+      "name": "Focus Mind",
+      "directAcquisitions": [
+        {
+          "classId": 4,
+          "firstLevel": 36
+        },
+        {
+          "classId": 19,
+          "firstLevel": 36
+        },
+        {
+          "classId": 32,
+          "firstLevel": 36
+        },
+        {
+          "classId": 5,
+          "firstLevel": 43
+        },
+        {
+          "classId": 6,
+          "firstLevel": 43
+        },
+        {
+          "classId": 20,
+          "firstLevel": 43
+        },
+        {
+          "classId": 33,
+          "firstLevel": 43
+        }
+      ]
+    },
+    {
+      "id": 147,
+      "name": "Magic Resistance",
+      "directAcquisitions": [
+        {
+          "classId": 4,
+          "firstLevel": 20
+        },
+        {
+          "classId": 19,
+          "firstLevel": 20
+        },
+        {
+          "classId": 32,
+          "firstLevel": 20
+        },
+        {
+          "classId": 5,
+          "firstLevel": 40
+        },
+        {
+          "classId": 6,
+          "firstLevel": 40
+        },
+        {
+          "classId": 20,
+          "firstLevel": 40
+        },
+        {
+          "classId": 33,
+          "firstLevel": 40
+        }
+      ]
+    },
+    {
+      "id": 352,
+      "name": "Shield Bash",
+      "directAcquisitions": [
+        {
+          "classId": 99,
+          "firstLevel": 77
+        },
+        {
+          "classId": 106,
+          "firstLevel": 77
+        }
+      ]
+    },
+    {
+      "id": 91,
+      "name": "Defense Aura",
+      "directAcquisitions": [
+        {
+          "classId": 19,
+          "firstLevel": 20
+        },
+        {
+          "classId": 32,
+          "firstLevel": 20
+        }
+      ]
+    },
+    {
+      "id": 77,
+      "name": "Attack Aura",
+      "directAcquisitions": [
+        {
+          "classId": 19,
+          "firstLevel": 28
+        },
+        {
+          "classId": 32,
+          "firstLevel": 28
+        }
+      ]
+    },
+    {
+      "id": 105,
+      "name": "Freezing Strike",
+      "directAcquisitions": [
+        {
+          "classId": 32,
+          "firstLevel": 36
+        },
+        {
+          "classId": 33,
+          "firstLevel": 40
+        }
+      ]
+    },
+    {
+      "id": 70,
+      "name": "Drain Health",
+      "directAcquisitions": [
+        {
+          "classId": 4,
+          "firstLevel": 20
+        },
+        {
+          "classId": 32,
+          "firstLevel": 20
+        },
+        {
+          "classId": 6,
+          "firstLevel": 40
+        },
+        {
+          "classId": 33,
+          "firstLevel": 40
+        }
+      ]
+    },
+    {
+      "id": 289,
+      "name": "Life Leech",
+      "directAcquisitions": [
+        {
+          "classId": 33,
+          "firstLevel": 40
+        }
+      ]
+    },
+    {
+      "id": 122,
+      "name": "Hex",
+      "directAcquisitions": [
+        {
+          "classId": 33,
+          "firstLevel": 40
+        }
+      ]
+    },
+    {
+      "id": 129,
+      "name": "Poison",
+      "directAcquisitions": [
+        {
+          "classId": 32,
+          "firstLevel": 20
+        },
+        {
+          "classId": 33,
+          "firstLevel": 49
+        }
+      ]
+    },
+    {
+      "id": 223,
+      "name": "Sting",
+      "directAcquisitions": [
+        {
+          "classId": 32,
+          "firstLevel": 24
+        },
+        {
+          "classId": 33,
+          "firstLevel": 40
+        }
+      ]
+    },
+    {
+      "id": 401,
+      "name": "Judgment",
+      "directAcquisitions": [
+        {
+          "classId": 6,
+          "firstLevel": 55
+        },
+        {
+          "classId": 33,
+          "firstLevel": 55
+        }
+      ]
+    },
+    {
+      "id": 402,
+      "name": "Arrest",
+      "directAcquisitions": [
+        {
+          "classId": 20,
+          "firstLevel": 55
+        },
+        {
+          "classId": 33,
+          "firstLevel": 55
+        }
+      ]
+    },
+    {
+      "id": 279,
+      "name": "Lightning Strike",
+      "directAcquisitions": [
+        {
+          "classId": 33,
+          "firstLevel": 58
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "name": "Confusion",
+      "directAcquisitions": [
+        {
+          "classId": 32,
+          "firstLevel": 24
+        },
+        {
+          "classId": 33,
+          "firstLevel": 40
+        }
+      ]
+    },
+    {
+      "id": 115,
+      "name": "Power Break",
+      "directAcquisitions": [
+        {
+          "classId": 32,
+          "firstLevel": 32
+        },
+        {
+          "classId": 33,
+          "firstLevel": 40
+        }
+      ]
+    },
+    {
+      "id": 103,
+      "name": "Corpse Plague",
+      "directAcquisitions": [
+        {
+          "classId": 6,
+          "firstLevel": 46
+        },
+        {
+          "classId": 33,
+          "firstLevel": 46
+        }
+      ]
+    },
+    {
+      "id": 450,
+      "name": "Banish Seraph",
+      "directAcquisitions": [
+        {
+          "classId": 6,
+          "firstLevel": 55
+        },
+        {
+          "classId": 33,
+          "firstLevel": 55
+        }
+      ]
+    }
+  ],
+  "shared": {
+    "aggression": {
+      "id": 28,
+      "rule": "PvE aggro; PvP forced basic attack and approach",
+      "binding": "Q",
+      "approvedRoots": [
+        4,
+        32
+      ]
+    },
+    "guardStance": {
+      "id": 288,
+      "decision": 249,
+      "personalToggle": true,
+      "upkeepSeconds": 5,
+      "autoOffInsufficientMp": true,
+      "shieldBlockMultiplier": 1.5,
+      "pDefRanks": [
+        121.8,
+        161.1,
+        212.1,
+        256.5
+      ],
+      "bindings": [
+        {
+          "root": 4,
+          "aux": 4,
+          "mobaLevel": 10
+        },
+        {
+          "root": 33,
+          "aux": 3,
+          "sourceLevel": 43
+        }
+      ]
+    },
+    "shieldFortress": {
+      "id": 322,
+      "decision": 248,
+      "replaces": 288,
+      "retainBothEffects": true,
+      "sumActivationMp": true,
+      "sumRecurringMp": true,
+      "eligibility": "natural acquisition only",
+      "retainBinding": true
+    },
+    "tapHold": {
+      "decision": 254,
+      "independentCooldown": true
+    }
+  },
+  "darkOverrides": {
+    "palus": {
+      "classId": 32,
+      "decision": 240,
+      "bindings": {
+        "Q": "Aggression",
+        "W": "Poison",
+        "E": "Sting",
+        "D": {
+          "tap": "Freezing Strike",
+          "hold": "Drain Health"
+        },
+        "aux2": "Attack Aura",
+        "aux4": "Defense Aura"
+      },
+      "talents15": [
+        "Magic Resistance",
+        "Focus Mind",
+        "Heavy Armor Mastery"
+      ]
+    },
+    "shillien": {
+      "classId": 33,
+      "decisions": [
+        242,
+        244,
+        245,
+        246,
+        250,
+        251
+      ],
+      "bindings": {
+        "W": {
+          "tap": "Hex",
+          "hold": "Poison"
+        },
+        "E": "Judgment evolves Sting",
+        "D": {
+          "tap": "Freezing Strike",
+          "hold": "Life Leech"
+        },
+        "R": {
+          "tap": "Arrest",
+          "hold": "Lightning Strike"
+        }
+      },
+      "exclusions": [
+        2,
+        115,
+        103,
+        450
+      ]
+    },
+    "templar": {
+      "classId": 106,
+      "decision": 252,
+      "E": {
+        "tap": "Judgment",
+        "hold": "Shield Bash"
+      }
+    }
+  },
+  "pending": [
+    "Elf design not approved",
+    "Human advanced defensive variant audit",
+    "Exact source effect verification and runtime integration",
+    "Talent replacement audit"
+  ]
+}
