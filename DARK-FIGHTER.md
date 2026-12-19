@@ -21,20 +21,16 @@ Every setup has **W Drain Health (70)**, a targeted dark spell that restores HP 
 
 **Weapon Mastery (141)** and **Armor Mastery (142)** are automatic and give way to specialized masteries at transfer. Natural recovery applies to everyone. Relax is specific to the Human scaffold. Dark Fighter draws its early sustain from Drain Health. The three familiar weapon attacks and the extra spell are compressed from the [Dark Fighter Interlude tree](https://l2interlude.com/en/class/dark-fighter/) into the first match stage. No Assassin or Palus Knight action arrives before its transfer.
 
-## Level 5 · One permanent talent
+## Level 5 · Tattoo configuration
 
-| Reference | Effect in a match | Decision |
-|---|---|---|
-| Attack Aura (77) | Increase the user's P.Atk. | A permanent personal rank. It cannot be cast on allies. |
-| Defense Aura (91) | Increase the user's P.Def. | The defensive counterpart. It grants neither magical resistance nor shield block. |
-| Shadow Sense (294) | Increase physical basic-attack accuracy on the first attack initiated from concealed brush. | The original condition is night. A match has no guaranteed night cycle, so use existing brush visibility. Snapshot concealment against the target before the attack reveals the attacker. No bonus for merely standing in visible grass, for blows or for spells. |
+Decision 159 supersedes the former racial talent milestone. The player unlocks one ordinary Tattoo slot at level 5, with balanced +1/-1 potency and the eight eligible attribute-pair combinations under decisions 160–162. See decisions 163–168 for grade, selection, modification windows, templates and resource preservation.
 
-Both auras are passive adaptations of real self-buffs. Standard effect-group rules govern overlapping buffs. Shadow Sense does not grant stealth, sight or bonus damage. Attack release and hit resolution still follow global rules. These choices remain useful in any branch, including a future shift from sword to bow.
+Attack Aura (77), Defense Aura (91) and Shadow Sense (294) are no longer selectable talents or inherited selected bonuses. Retain their original source records: the two auras are timed active self-buffs, not natural passives; Shadow Sense is a natural conditional passive acquired at effective L2 level 15 in the Dark Fighter tree. Its prior brush adaptation must be reviewed separately as a natural passive, not implicitly granted as a replacement talent. No new effect or magnitude approved here.
 
 ## Progression contract
 
 - At team levels 10, 20 and 30, select a direct child of the active class. Even after an XP jump, resolve ancestry in order. A class choice and any mandatory gear replacement take effect together. Until then, the previous kit remains usable. Never grant a later class ability on the strength of a build template alone.
-- At 5, 15, 25 and 35, choose one of three talents belonging to the class at that stage. An unspent choice survives later transfers and stays attached to its original choices. A selected extra rank is independent of an automatic rank. Equipment-specific bonuses apply only with matching gear. The job records list the effective automatic passives after replacement.
+- At 15, 25 and 35, choose one of three talents belonging to the class at that stage. Level 5 is the independent Tattoo milestone; it grants no class talent. An unspent choice survives later transfers and stays attached to its original choices. A selected extra rank is independent of an automatic rank. Equipment-specific bonuses apply only with matching gear. The job records list the effective automatic passives after replacement.
 - Only the third job gets R. Holds use the named key and are resolved once per press. A hold never fires its tap first. Keep target eligibility, immunity groups, taunt replacement, target lockout, the shared shot pool and CP-free lethal rules from [the global decisions](DECISION-LOG.md). Team level governs unlocks, while each player chooses their own class, gear and talents.
 - A grade unlock never strips existing equipment. Level 35 brings A grade and the last talent. Level 40 brings S grade without another talent or skill slot. No shop, helmet, CP resource or invented class skill is required.
 
