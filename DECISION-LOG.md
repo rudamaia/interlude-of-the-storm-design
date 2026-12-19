@@ -691,3 +691,7 @@ Shillien Knight and Shillien Templar automatically maintain learned Phantom (33)
 
 ### Decision 244 — Shillien Knight Hex and Poison (owner approved, option A)
 W tap Hex (122), hold Poison (129), independent effects, costs and ranks with shared slot cooldown. Preserve Poison before Hex acquisition. Automatic Viper Cubic remains independent; no change to its proc behavior. Structured synchronization pending.
+
+
+### Decision 245 — Judgment and Sting fusion (owner approved, option D)
+Upon Judgment (401) acquisition, replace Sting (223) in tap E with Judgment, a single melee physical attack incorporating Sting bleed and Judgment's critical damage reduction debuff. One direct damage event, MP cost and cooldown; do not automatically sum original direct damage. Hold E reserved for future Shield Bash. C6 Judgment XML verified cast range 40, sword/blunt, cAtk multiplier 0.75–0.65. Final tuning and blunt bleed eligibility deferred. Structured synchronization pending.
