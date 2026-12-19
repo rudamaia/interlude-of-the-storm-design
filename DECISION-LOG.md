@@ -671,3 +671,7 @@ Spectral Dancer level-35 talent Vampiric Blade grants 5% personal life steal fro
 
 ### Decision 239 — Dark Fighter starter reconstruction (owner approved, option A)
 Replicate Human Fighter weapon-specific Power Strike (3), Mortal Blow (16), Power Shot (56), Weapon Mastery (141), Armor Mastery (142); remove invented Weapon Strike and omit Relax. Add natural Drain Health (70), Attack Aura (77, auxiliary 2), Defense Aura (91, auxiliary 4), Shadow Sense (294). Proposed Q/W/E/D respectively for the three physical attacks and Drain Health, subject to exact Human binding reconciliation. C6 class 31 SQL verified; Poison absent at starter. Preserve approved aura rules and source-rank mapping. Structured synchronization pending.
+
+
+### Decision 240 — Palus Knight active kit (owner approved, option A)
+Q Aggression; W Poison; E Sting; D tap Freezing Strike / hold Drain Health, independent effects and costs, shared slot cooldown as decision 226. Preserve Drain Health availability before Freezing Strike acquisition. R and other hold slots empty. Auxiliary 2 Attack Aura, 4 Defense Aura. Exclude Confusion and Power Break; Ultimate Defense excluded by 230. Reserve Hold Q for Aura of Hate. Deflect Arrow remains a passive talent candidate following Human Knight precedent, not an active slot. Source C6 class 32 verified. Structured synchronization pending.
