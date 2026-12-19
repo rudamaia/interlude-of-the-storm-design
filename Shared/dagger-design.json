@@ -1,0 +1,546 @@
+{
+  "status": "partial design migration; source eligibility does not grant playable skills",
+  "source": "Shared/resolved-source-trees.json",
+  "classes": [
+    {
+      "id": 8,
+      "name": "TREASURE_HUNTER"
+    },
+    {
+      "id": 23,
+      "name": "PLAINS_WALKER"
+    },
+    {
+      "id": 36,
+      "name": "ABYSS_WALKER"
+    },
+    {
+      "id": 93,
+      "name": "ADVENTURER"
+    },
+    {
+      "id": 101,
+      "name": "WIND_RIDER"
+    },
+    {
+      "id": 108,
+      "name": "GHOST_HUNTER"
+    }
+  ],
+  "sourceSkills": [
+    {
+      "id": 263,
+      "name": "Deadly Blow",
+      "eligible": [
+        8,
+        23,
+        36,
+        93,
+        101,
+        108
+      ],
+      "direct": [
+        {
+          "classId": 8,
+          "firstLevel": 40
+        },
+        {
+          "classId": 23,
+          "firstLevel": 40
+        },
+        {
+          "classId": 36,
+          "firstLevel": 40
+        }
+      ]
+    },
+    {
+      "id": 30,
+      "name": "Backstab",
+      "eligible": [
+        8,
+        23,
+        36,
+        93,
+        101,
+        108
+      ],
+      "direct": [
+        {
+          "classId": 8,
+          "firstLevel": 40
+        },
+        {
+          "classId": 23,
+          "firstLevel": 40
+        },
+        {
+          "classId": 36,
+          "firstLevel": 40
+        }
+      ]
+    },
+    {
+      "id": 344,
+      "name": "Lethal Blow",
+      "eligible": [
+        93,
+        101,
+        108
+      ],
+      "direct": [
+        {
+          "classId": 93,
+          "firstLevel": 76
+        },
+        {
+          "classId": 101,
+          "firstLevel": 76
+        },
+        {
+          "classId": 108,
+          "firstLevel": 76
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "name": "Trick",
+      "eligible": [
+        8,
+        36,
+        93,
+        108
+      ],
+      "direct": [
+        {
+          "classId": 8,
+          "firstLevel": 49
+        },
+        {
+          "classId": 36,
+          "firstLevel": 49
+        }
+      ]
+    },
+    {
+      "id": 358,
+      "name": "Bluff",
+      "eligible": [
+        93,
+        101,
+        108
+      ],
+      "direct": [
+        {
+          "classId": 93,
+          "firstLevel": 77
+        },
+        {
+          "classId": 101,
+          "firstLevel": 77
+        },
+        {
+          "classId": 108,
+          "firstLevel": 77
+        }
+      ]
+    },
+    {
+      "id": 321,
+      "name": "Blinding Blow",
+      "eligible": [
+        23,
+        36,
+        101,
+        108
+      ],
+      "direct": [
+        {
+          "classId": 23,
+          "firstLevel": 66
+        },
+        {
+          "classId": 36,
+          "firstLevel": 66
+        }
+      ]
+    },
+    {
+      "id": 122,
+      "name": "Hex",
+      "eligible": [
+        36,
+        108
+      ],
+      "direct": [
+        {
+          "classId": 36,
+          "firstLevel": 40
+        }
+      ]
+    },
+    {
+      "id": 447,
+      "name": "Counterattack",
+      "eligible": [
+        108
+      ],
+      "direct": [
+        {
+          "classId": 108,
+          "firstLevel": 79
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "name": "Dash",
+      "eligible": [
+        8,
+        93
+      ],
+      "direct": [
+        {
+          "classId": 8,
+          "firstLevel": 46
+        }
+      ]
+    },
+    {
+      "id": 209,
+      "name": "Dagger Mastery",
+      "eligible": [
+        8,
+        23,
+        36,
+        93,
+        101,
+        108
+      ],
+      "direct": [
+        {
+          "classId": 8,
+          "firstLevel": 40
+        },
+        {
+          "classId": 23,
+          "firstLevel": 40
+        },
+        {
+          "classId": 36,
+          "firstLevel": 40
+        }
+      ]
+    },
+    {
+      "id": 233,
+      "name": "Light Armor Mastery",
+      "eligible": [
+        8,
+        23,
+        36,
+        93,
+        101,
+        108
+      ],
+      "direct": [
+        {
+          "classId": 8,
+          "firstLevel": 40
+        },
+        {
+          "classId": 23,
+          "firstLevel": 40
+        },
+        {
+          "classId": 36,
+          "firstLevel": 40
+        }
+      ]
+    },
+    {
+      "id": 198,
+      "name": "Boost Evasion",
+      "eligible": [
+        8,
+        23,
+        36,
+        93,
+        101,
+        108
+      ],
+      "direct": [
+        {
+          "classId": 8,
+          "firstLevel": 46
+        },
+        {
+          "classId": 23,
+          "firstLevel": 46
+        },
+        {
+          "classId": 36,
+          "firstLevel": 46
+        }
+      ]
+    },
+    {
+      "id": 169,
+      "name": "Quick Step",
+      "eligible": [
+        8,
+        23,
+        36,
+        93,
+        101,
+        108
+      ],
+      "direct": [
+        {
+          "classId": 8,
+          "firstLevel": 43
+        },
+        {
+          "classId": 23,
+          "firstLevel": 43
+        },
+        {
+          "classId": 36,
+          "firstLevel": 43
+        }
+      ]
+    },
+    {
+      "id": 193,
+      "name": "Critical Power",
+      "eligible": [
+        8,
+        36,
+        93,
+        108
+      ],
+      "direct": [
+        {
+          "classId": 8,
+          "firstLevel": 40
+        },
+        {
+          "classId": 36,
+          "firstLevel": 40
+        }
+      ]
+    },
+    {
+      "id": 137,
+      "name": "Critical Chance",
+      "eligible": [
+        8,
+        23,
+        93,
+        101
+      ],
+      "direct": [
+        {
+          "classId": 8,
+          "firstLevel": 40
+        },
+        {
+          "classId": 23,
+          "firstLevel": 40
+        }
+      ]
+    },
+    {
+      "id": 171,
+      "name": "Esprit",
+      "eligible": [
+        8,
+        23,
+        36,
+        93,
+        101,
+        108
+      ],
+      "direct": [
+        {
+          "classId": 8,
+          "firstLevel": 43
+        },
+        {
+          "classId": 23,
+          "firstLevel": 43
+        },
+        {
+          "classId": 36,
+          "firstLevel": 43
+        }
+      ]
+    },
+    {
+      "id": 225,
+      "name": "Acrobatic Move",
+      "eligible": [
+        8,
+        23,
+        36,
+        93,
+        101,
+        108
+      ],
+      "direct": [
+        {
+          "classId": 8,
+          "firstLevel": 43
+        },
+        {
+          "classId": 23,
+          "firstLevel": 43
+        },
+        {
+          "classId": 36,
+          "firstLevel": 43
+        }
+      ]
+    },
+    {
+      "id": 312,
+      "name": "Vicious Stance",
+      "eligible": [
+        8,
+        23,
+        36,
+        93,
+        101,
+        108
+      ],
+      "direct": [
+        {
+          "classId": 8,
+          "firstLevel": 40
+        },
+        {
+          "classId": 23,
+          "firstLevel": 40
+        },
+        {
+          "classId": 36,
+          "firstLevel": 40
+        }
+      ]
+    },
+    {
+      "id": 256,
+      "name": "Accuracy",
+      "eligible": [
+        8,
+        23,
+        36,
+        93,
+        101,
+        108
+      ],
+      "direct": []
+    }
+  ],
+  "shared": {
+    "weapon": "dagger required after specialization",
+    "backstab": {
+      "id": 30,
+      "requiresRearAtCastAndImpact": true
+    },
+    "masteries": {
+      "ids": [
+        209,
+        233
+      ],
+      "specialization": "double natural contribution where approved; light armor P.Def only"
+    },
+    "targetLockout": {
+      "skills": [
+        11,
+        358
+      ],
+      "casterSpecific": true,
+      "launchedProjectilesUnaffected": true
+    },
+    "tapHold": {
+      "decision": 254,
+      "independentCooldown": true
+    }
+  },
+  "reviewedOverrides": {
+    "human": {
+      "8": {
+        "Q": "Deadly Blow",
+        "W": "Backstab",
+        "E": "Dash",
+        "D": "Trick",
+        "talents25": [
+          "Esprit",
+          "Focus Chance",
+          "Vicious Stance (replacement pending)"
+        ]
+      },
+      "93": {
+        "Q": "Lethal Blow",
+        "W": "Backstab",
+        "E": "Dash",
+        "D": "Bluff",
+        "R": "Mirage"
+      }
+    },
+    "darkElf": {
+      "36": {
+        "Q": "Deadly Blow",
+        "W": "Backstab",
+        "E": "Blinding Blow",
+        "D": {
+          "tap": "Hex",
+          "hold": "Trick"
+        }
+      },
+      "108": {
+        "Q": "Lethal Blow",
+        "W": "Backstab",
+        "E": "Blinding Blow",
+        "D": {
+          "tap": "Hex",
+          "hold": "Bluff"
+        },
+        "R": "Counterattack"
+      },
+      "criticalPowerTalent": {
+        "decision": 211,
+        "tier": 25,
+        "flatRanks": [
+          64,
+          112,
+          186,
+          354,
+          590,
+          768
+        ],
+        "noBlowProbabilityBonus": true
+      }
+    },
+    "elf": {
+      "status": "source only"
+    }
+  },
+  "conflicts": [
+    {
+      "topic": "Lethal",
+      "human": "low-health payoff, no random automatic kill",
+      "darkElf": "legacy Half/Full Lethal; reconcile before canonical effect publication"
+    },
+    {
+      "topic": "Inherited Rogue active bindings",
+      "status": "pending shared layout and evolution review"
+    },
+    {
+      "topic": "Talents",
+      "status": "Wisdom/Health removal and Vicious Stance replacement pending"
+    }
+  ]
+}
