@@ -719,3 +719,7 @@ Exclude Corpse Plague (103), Banish Seraph (450), and Confusion (2) from Shillie
 
 ### Decision 251 — Power Break (owner approved, option A)
 Exclude Power Break (115) throughout Palus Knight, Shillien Knight and Shillien Templar. Preserve independent Hex and Phantom Cubic effects; no fusion or replacement talent. Structured/class-page/runtime synchronization pending.
+
+
+### Decision 252 — Shillien Templar Shield Bash (owner approved, option A)
+Tap E Judgment, hold E Shield Bash (352), independent effects and costs with shared slot cooldown. Shield required; reuse approved Human tank Shield Bash interrupt and caster-specific target lockout semantics; launched projectiles unaffected. Vengeance excluded under global Ultimate Defense family rule. Source acquisition and numeric verification pending. Structured/class-page/runtime synchronization pending.
