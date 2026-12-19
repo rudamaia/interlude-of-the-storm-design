@@ -1,0 +1,499 @@
+{
+  "status": "partial design migration; source eligibility is not playable approval",
+  "source": "Shared/resolved-source-trees.json",
+  "sourceSkills": [
+    {
+      "id": 56,
+      "name": "Power Shot",
+      "eligible": [
+        9,
+        24,
+        37,
+        92,
+        102,
+        109
+      ],
+      "direct": []
+    },
+    {
+      "id": 101,
+      "name": "Stun Shot",
+      "eligible": [
+        9,
+        24,
+        37,
+        92,
+        102,
+        109
+      ],
+      "direct": [
+        {
+          "classId": 9,
+          "firstLevel": 40
+        },
+        {
+          "classId": 24,
+          "firstLevel": 40
+        },
+        {
+          "classId": 37,
+          "firstLevel": 40
+        }
+      ]
+    },
+    {
+      "id": 19,
+      "name": "Double Shot",
+      "eligible": [
+        9,
+        24,
+        37,
+        92,
+        102,
+        109
+      ],
+      "direct": [
+        {
+          "classId": 9,
+          "firstLevel": 40
+        },
+        {
+          "classId": 24,
+          "firstLevel": 40
+        },
+        {
+          "classId": 37,
+          "firstLevel": 40
+        }
+      ]
+    },
+    {
+      "id": 99,
+      "name": "Rapid Shot",
+      "eligible": [
+        9,
+        24,
+        37,
+        92,
+        102,
+        109
+      ],
+      "direct": [
+        {
+          "classId": 9,
+          "firstLevel": 55
+        },
+        {
+          "classId": 24,
+          "firstLevel": 55
+        },
+        {
+          "classId": 37,
+          "firstLevel": 55
+        }
+      ]
+    },
+    {
+      "id": 113,
+      "name": "Long Shot",
+      "eligible": [
+        9,
+        24,
+        37,
+        92,
+        102,
+        109
+      ],
+      "direct": [
+        {
+          "classId": 9,
+          "firstLevel": 40
+        },
+        {
+          "classId": 24,
+          "firstLevel": 40
+        },
+        {
+          "classId": 37,
+          "firstLevel": 40
+        }
+      ]
+    },
+    {
+      "id": 208,
+      "name": "Bow Mastery",
+      "eligible": [
+        9,
+        24,
+        37,
+        92,
+        102,
+        109
+      ],
+      "direct": [
+        {
+          "classId": 9,
+          "firstLevel": 40
+        },
+        {
+          "classId": 24,
+          "firstLevel": 40
+        },
+        {
+          "classId": 37,
+          "firstLevel": 40
+        }
+      ]
+    },
+    {
+      "id": 233,
+      "name": "Light Armor Mastery",
+      "eligible": [
+        9,
+        24,
+        37,
+        92,
+        102,
+        109
+      ],
+      "direct": [
+        {
+          "classId": 9,
+          "firstLevel": 40
+        },
+        {
+          "classId": 24,
+          "firstLevel": 40
+        },
+        {
+          "classId": 37,
+          "firstLevel": 40
+        }
+      ]
+    },
+    {
+      "id": 169,
+      "name": "Quick Step",
+      "eligible": [
+        9,
+        24,
+        37,
+        92,
+        102,
+        109
+      ],
+      "direct": [
+        {
+          "classId": 9,
+          "firstLevel": 43
+        },
+        {
+          "classId": 24,
+          "firstLevel": 43
+        },
+        {
+          "classId": 37,
+          "firstLevel": 43
+        }
+      ]
+    },
+    {
+      "id": 198,
+      "name": "Boost Evasion",
+      "eligible": [
+        9,
+        24,
+        37,
+        92,
+        102,
+        109
+      ],
+      "direct": []
+    },
+    {
+      "id": 137,
+      "name": "Critical Chance",
+      "eligible": [
+        9,
+        24,
+        92,
+        102
+      ],
+      "direct": []
+    },
+    {
+      "id": 193,
+      "name": "Critical Power",
+      "eligible": [
+        9,
+        37,
+        92,
+        109
+      ],
+      "direct": []
+    },
+    {
+      "id": 312,
+      "name": "Vicious Stance",
+      "eligible": [
+        9,
+        24,
+        37,
+        92,
+        102,
+        109
+      ],
+      "direct": [
+        {
+          "classId": 9,
+          "firstLevel": 40
+        },
+        {
+          "classId": 24,
+          "firstLevel": 40
+        },
+        {
+          "classId": 37,
+          "firstLevel": 40
+        }
+      ]
+    },
+    {
+      "id": 256,
+      "name": "Accuracy",
+      "eligible": [
+        9,
+        24,
+        37,
+        92,
+        102,
+        109
+      ],
+      "direct": []
+    },
+    {
+      "id": 314,
+      "name": "Fatal Counter",
+      "eligible": [
+        37,
+        109
+      ],
+      "direct": [
+        {
+          "classId": 37,
+          "firstLevel": 60
+        }
+      ]
+    },
+    {
+      "id": 414,
+      "name": "Dead Eye",
+      "eligible": [
+        37,
+        109
+      ],
+      "direct": [
+        {
+          "classId": 37,
+          "firstLevel": 60
+        }
+      ]
+    },
+    {
+      "id": 343,
+      "name": "Lethal Shot",
+      "eligible": [
+        92,
+        102,
+        109
+      ],
+      "direct": [
+        {
+          "classId": 92,
+          "firstLevel": 76
+        },
+        {
+          "classId": 102,
+          "firstLevel": 76
+        },
+        {
+          "classId": 109,
+          "firstLevel": 76
+        }
+      ]
+    },
+    {
+      "id": 354,
+      "name": "Hamstring Shot",
+      "eligible": [
+        92,
+        102,
+        109
+      ],
+      "direct": [
+        {
+          "classId": 92,
+          "firstLevel": 77
+        },
+        {
+          "classId": 102,
+          "firstLevel": 77
+        },
+        {
+          "classId": 109,
+          "firstLevel": 77
+        }
+      ]
+    },
+    {
+      "id": 369,
+      "name": "Evade Shot",
+      "eligible": [
+        102,
+        109
+      ],
+      "direct": [
+        {
+          "classId": 102,
+          "firstLevel": 78
+        },
+        {
+          "classId": 109,
+          "firstLevel": 78
+        }
+      ]
+    },
+    {
+      "id": 122,
+      "name": "Hex",
+      "eligible": [
+        37,
+        109
+      ],
+      "direct": [
+        {
+          "classId": 37,
+          "firstLevel": 40
+        }
+      ]
+    },
+    {
+      "id": 105,
+      "name": "Freezing Strike",
+      "eligible": [
+        37,
+        109
+      ],
+      "direct": [
+        {
+          "classId": 37,
+          "firstLevel": 40
+        }
+      ]
+    }
+  ],
+  "shared": {
+    "weapon": "bow required",
+    "longShot": {
+      "id": 113,
+      "decision": 209,
+      "natural": true,
+      "rangeBonus": [
+        200,
+        400
+      ],
+      "phantomRangerTalent": {
+        "tier": 25,
+        "rangeBonus": [
+          400,
+          800
+        ]
+      }
+    },
+    "bowMastery": {
+      "id": 208,
+      "decision": 210,
+      "talentMultiplier": 2,
+      "scope": "natural P.Atk contribution"
+    },
+    "tapHold": {
+      "decision": 254,
+      "independentCooldown": true
+    }
+  },
+  "reviewedLayouts": {
+    "9": {
+      "Q": "Power Shot",
+      "W": "Stunning Shot",
+      "E": "Double Shot",
+      "D": "Rapid Shot",
+      "talents25": [
+        "Snipe",
+        "Vicious Stance (replacement pending)",
+        "Hawk Eye"
+      ]
+    },
+    "37": {
+      "Q": "Stunning Shot",
+      "W": {
+        "tap": "Double Shot",
+        "hold": "Fatal Counter"
+      },
+      "E": "Freezing Strike",
+      "D": {
+        "tap": "Hex",
+        "hold": "Dead Eye"
+      }
+    },
+    "92": {
+      "Q": "Power Shot",
+      "W": {
+        "tap": "Stunning Shot",
+        "hold": "Hamstring Shot"
+      },
+      "E": "Lethal Shot",
+      "D": "Rapid Shot",
+      "R": "Symbol of the Sniper"
+    },
+    "109": {
+      "Q": "Stunning Shot",
+      "W": {
+        "tap": "Lethal Shot",
+        "hold": "Fatal Counter"
+      },
+      "E": "Hamstring Shot",
+      "D": {
+        "tap": "Hex",
+        "hold": "Dead Eye"
+      },
+      "R": "Evade Shot"
+    }
+  },
+  "uniqueEffects": {
+    "fatalCounter": {
+      "id": 314,
+      "usesCasterHpAtRelease": true,
+      "hpCost": false,
+      "availableAtAnyHp": true
+    },
+    "deadEye": {
+      "id": 414,
+      "increases": [
+        "bow P.Atk",
+        "Accuracy",
+        "physical critical damage"
+      ],
+      "decreases": [
+        "bow attack speed"
+      ],
+      "movementAllowed": true
+    }
+  },
+  "pending": [
+    "Elf design approval",
+    "Reconcile Q/W layouts and inherited Rogue skills",
+    "Lethal Shot conflicting lethal mechanics",
+    "Replace talent-gated Vicious Stance and audit repeated talents",
+    "Runtime integration"
+  ]
+}
