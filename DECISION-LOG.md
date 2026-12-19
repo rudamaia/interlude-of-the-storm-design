@@ -591,3 +591,7 @@ Spectral Dancer Tap R remains Dance of Medusa; Hold R independently casts Dance 
 
 ### Decision 219 — Dance of Shadows detection (owner approved, option A)
 Camouflaged heroes are concealed from enemies at distance but detectable by enemy proximity, towers and explicit reveal mechanics. This is camouflage, not unconditional invisibility. Detection radius, duration, movement penalty, break conditions and numeric balance remain pending. Structured/class-page/runtime synchronization pending.
+
+
+### Decision 220 — Dance of Shadows collective break (owner approved, option B)
+All recipients of the same Dance of Shadows cast share its break condition: attacking, using a skill or receiving damage by any affected member terminates camouflage for all remaining recipients of that cast. Movement preserves the effect; proximity detection is temporary revelation, not a break. Independent casts are separate cohorts. Death handling and overlapping casts require explicit validation. Numeric balance and structured/class-page/runtime synchronization pending.
