@@ -1,0 +1,474 @@
+{
+  "classes": {
+    "7": "Rogue",
+    "22": "Elven Scout",
+    "35": "Assassin"
+  },
+  "status": "source audit only; no new design approval",
+  "skills": [
+    {
+      "skillId": 4,
+      "name": "Dash",
+      "eligible": [
+        7
+      ],
+      "firstLevel": {
+        "7": 20
+      }
+    },
+    {
+      "skillId": 16,
+      "name": "Mortal Blow",
+      "eligible": [
+        7,
+        22,
+        35
+      ],
+      "firstLevel": {
+        "7": 20,
+        "22": 20,
+        "35": 20
+      }
+    },
+    {
+      "skillId": 27,
+      "name": "Unlock",
+      "eligible": [
+        7,
+        22,
+        35
+      ],
+      "firstLevel": {
+        "7": 20,
+        "22": 20,
+        "35": 20
+      }
+    },
+    {
+      "skillId": 56,
+      "name": "Power Shot",
+      "eligible": [
+        7,
+        22,
+        35
+      ],
+      "firstLevel": {
+        "7": 20,
+        "22": 20,
+        "35": 20
+      }
+    },
+    {
+      "skillId": 96,
+      "name": "Bleed",
+      "eligible": [
+        7,
+        22,
+        35
+      ],
+      "firstLevel": {
+        "7": 24,
+        "22": 24,
+        "35": 24
+      }
+    },
+    {
+      "skillId": 99,
+      "name": "Rapid Shot",
+      "eligible": [
+        7,
+        22,
+        35
+      ],
+      "firstLevel": {
+        "7": 32,
+        "22": 32,
+        "35": 32
+      }
+    },
+    {
+      "skillId": 101,
+      "name": "Stun Shot",
+      "eligible": [
+        7,
+        22,
+        35
+      ],
+      "firstLevel": {
+        "7": 36,
+        "22": 36,
+        "35": 36
+      }
+    },
+    {
+      "skillId": 111,
+      "name": "Ultimate Evasion",
+      "eligible": [
+        7,
+        22,
+        35
+      ],
+      "firstLevel": {
+        "7": 28,
+        "22": 28,
+        "35": 28
+      }
+    },
+    {
+      "skillId": 113,
+      "name": "Long Shot",
+      "eligible": [
+        7,
+        22,
+        35
+      ],
+      "firstLevel": {
+        "7": 20,
+        "22": 20,
+        "35": 20
+      }
+    },
+    {
+      "skillId": 137,
+      "name": "Critical Chance",
+      "eligible": [
+        7,
+        22
+      ],
+      "firstLevel": {
+        "7": 28,
+        "22": 32
+      }
+    },
+    {
+      "skillId": 148,
+      "name": "Vital Force",
+      "eligible": [
+        7
+      ],
+      "firstLevel": {
+        "7": 24
+      }
+    },
+    {
+      "skillId": 168,
+      "name": "Boost Attack Speed",
+      "eligible": [
+        7
+      ],
+      "firstLevel": {
+        "7": 36
+      }
+    },
+    {
+      "skillId": 169,
+      "name": "Quick Step",
+      "eligible": [
+        7,
+        22,
+        35
+      ],
+      "firstLevel": {
+        "7": 28,
+        "22": 28,
+        "35": 28
+      }
+    },
+    {
+      "skillId": 171,
+      "name": "Esprit",
+      "eligible": [
+        7,
+        22,
+        35
+      ],
+      "firstLevel": {
+        "7": 36,
+        "22": 36,
+        "35": 36
+      }
+    },
+    {
+      "skillId": 173,
+      "name": "Acrobatics",
+      "eligible": [
+        7,
+        22,
+        35
+      ],
+      "firstLevel": {
+        "7": 20,
+        "22": 20,
+        "35": 20
+      }
+    },
+    {
+      "skillId": 193,
+      "name": "Critical Power",
+      "eligible": [
+        7,
+        35
+      ],
+      "firstLevel": {
+        "7": 24,
+        "35": 24
+      }
+    },
+    {
+      "skillId": 195,
+      "name": "Breath Boost",
+      "eligible": [
+        7,
+        22,
+        35
+      ],
+      "firstLevel": {
+        "7": 20,
+        "22": 20,
+        "35": 20
+      }
+    },
+    {
+      "skillId": 198,
+      "name": "Boost Evasion",
+      "eligible": [
+        7,
+        22,
+        35
+      ],
+      "firstLevel": {
+        "7": 24,
+        "22": 24,
+        "35": 24
+      }
+    },
+    {
+      "skillId": 208,
+      "name": "Bow Mastery",
+      "eligible": [
+        7,
+        22,
+        35
+      ],
+      "firstLevel": {
+        "7": 20,
+        "22": 20,
+        "35": 20
+      }
+    },
+    {
+      "skillId": 209,
+      "name": "Dagger Mastery",
+      "eligible": [
+        7,
+        22,
+        35
+      ],
+      "firstLevel": {
+        "7": 20,
+        "22": 20,
+        "35": 20
+      }
+    },
+    {
+      "skillId": 225,
+      "name": "Acrobatic Move",
+      "eligible": [
+        7,
+        22,
+        35
+      ],
+      "firstLevel": {
+        "7": 28,
+        "22": 28,
+        "35": 28
+      }
+    },
+    {
+      "skillId": 233,
+      "name": "Light Armor Mastery",
+      "eligible": [
+        7,
+        22,
+        35
+      ],
+      "firstLevel": {
+        "7": 20,
+        "22": 20,
+        "35": 20
+      }
+    },
+    {
+      "skillId": 256,
+      "name": "Accuracy",
+      "eligible": [
+        7,
+        22,
+        35
+      ],
+      "firstLevel": {
+        "7": 24,
+        "22": 24,
+        "35": 24
+      }
+    },
+    {
+      "skillId": 312,
+      "name": "Vicious Stance",
+      "eligible": [
+        7,
+        22,
+        35
+      ],
+      "firstLevel": {
+        "7": 20,
+        "22": 20,
+        "35": 20
+      }
+    },
+    {
+      "skillId": 15,
+      "name": "Charm",
+      "eligible": [
+        22
+      ],
+      "firstLevel": {
+        "22": 20
+      }
+    },
+    {
+      "skillId": 21,
+      "name": "Poison Recovery",
+      "eligible": [
+        22
+      ],
+      "firstLevel": {
+        "22": 24
+      }
+    },
+    {
+      "skillId": 58,
+      "name": "Elemental Heal",
+      "eligible": [
+        22
+      ],
+      "firstLevel": {
+        "22": 20
+      }
+    },
+    {
+      "skillId": 61,
+      "name": "Cure Bleeding",
+      "eligible": [
+        22
+      ],
+      "firstLevel": {
+        "22": 24
+      }
+    },
+    {
+      "skillId": 77,
+      "name": "Attack Aura",
+      "eligible": [
+        22,
+        35
+      ],
+      "firstLevel": {
+        "22": 28,
+        "35": 28
+      }
+    },
+    {
+      "skillId": 91,
+      "name": "Defense Aura",
+      "eligible": [
+        22,
+        35
+      ],
+      "firstLevel": {
+        "22": 20,
+        "35": 20
+      }
+    },
+    {
+      "skillId": 102,
+      "name": "Entangle",
+      "eligible": [
+        22
+      ],
+      "firstLevel": {
+        "22": 36
+      }
+    },
+    {
+      "skillId": 230,
+      "name": "Sprint",
+      "eligible": [
+        22
+      ],
+      "firstLevel": {
+        "22": 32
+      }
+    },
+    {
+      "skillId": 2,
+      "name": "Confusion",
+      "eligible": [
+        35
+      ],
+      "firstLevel": {
+        "35": 24
+      }
+    },
+    {
+      "skillId": 70,
+      "name": "Drain Health",
+      "eligible": [
+        35
+      ],
+      "firstLevel": {
+        "35": 20
+      }
+    },
+    {
+      "skillId": 105,
+      "name": "Freezing Strike",
+      "eligible": [
+        35
+      ],
+      "firstLevel": {
+        "35": 36
+      }
+    },
+    {
+      "skillId": 115,
+      "name": "Power Break",
+      "eligible": [
+        35
+      ],
+      "firstLevel": {
+        "35": 32
+      }
+    },
+    {
+      "skillId": 129,
+      "name": "Poison",
+      "eligible": [
+        35
+      ],
+      "firstLevel": {
+        "35": 20
+      }
+    },
+    {
+      "skillId": 223,
+      "name": "Sting",
+      "eligible": [
+        35
+      ],
+      "firstLevel": {
+        "35": 24
+      }
+    }
+  ]
+}
