@@ -1,0 +1,717 @@
+{
+  "source": "Hl4p3x/L2JServer_C6_Interlude@f3d3b329657c0f031dab107e6d4ceb5ddad0bea6:java/org/l2jserver/gameserver/model/base/ClassId.java",
+  "classes": {
+    "0": {
+      "name": "FIGHTER",
+      "id": 0,
+      "mage": false,
+      "summoner": false,
+      "race": "HUMAN",
+      "parent": null
+    },
+    "1": {
+      "name": "WARRIOR",
+      "id": 1,
+      "mage": false,
+      "summoner": false,
+      "race": "HUMAN",
+      "parent": 0
+    },
+    "2": {
+      "name": "GLADIATOR",
+      "id": 2,
+      "mage": false,
+      "summoner": false,
+      "race": "HUMAN",
+      "parent": 1
+    },
+    "3": {
+      "name": "WARLORD",
+      "id": 3,
+      "mage": false,
+      "summoner": false,
+      "race": "HUMAN",
+      "parent": 1
+    },
+    "4": {
+      "name": "KNIGHT",
+      "id": 4,
+      "mage": false,
+      "summoner": false,
+      "race": "HUMAN",
+      "parent": 0
+    },
+    "5": {
+      "name": "PALADIN",
+      "id": 5,
+      "mage": false,
+      "summoner": false,
+      "race": "HUMAN",
+      "parent": 4
+    },
+    "6": {
+      "name": "DARK_AVENGER",
+      "id": 6,
+      "mage": false,
+      "summoner": false,
+      "race": "HUMAN",
+      "parent": 4
+    },
+    "7": {
+      "name": "ROGUE",
+      "id": 7,
+      "mage": false,
+      "summoner": false,
+      "race": "HUMAN",
+      "parent": 0
+    },
+    "8": {
+      "name": "TREASURE_HUNTER",
+      "id": 8,
+      "mage": false,
+      "summoner": false,
+      "race": "HUMAN",
+      "parent": 7
+    },
+    "9": {
+      "name": "HAWKEYE",
+      "id": 9,
+      "mage": false,
+      "summoner": false,
+      "race": "HUMAN",
+      "parent": 7
+    },
+    "10": {
+      "name": "MAGE",
+      "id": 10,
+      "mage": true,
+      "summoner": false,
+      "race": "HUMAN",
+      "parent": null
+    },
+    "11": {
+      "name": "WIZARD",
+      "id": 11,
+      "mage": true,
+      "summoner": false,
+      "race": "HUMAN",
+      "parent": 10
+    },
+    "12": {
+      "name": "SORCERER",
+      "id": 12,
+      "mage": true,
+      "summoner": false,
+      "race": "HUMAN",
+      "parent": 11
+    },
+    "13": {
+      "name": "NECROMANCER",
+      "id": 13,
+      "mage": true,
+      "summoner": false,
+      "race": "HUMAN",
+      "parent": 11
+    },
+    "14": {
+      "name": "WARLOCK",
+      "id": 14,
+      "mage": true,
+      "summoner": true,
+      "race": "HUMAN",
+      "parent": 11
+    },
+    "15": {
+      "name": "CLERIC",
+      "id": 15,
+      "mage": true,
+      "summoner": false,
+      "race": "HUMAN",
+      "parent": 10
+    },
+    "16": {
+      "name": "BISHOP",
+      "id": 16,
+      "mage": true,
+      "summoner": false,
+      "race": "HUMAN",
+      "parent": 15
+    },
+    "17": {
+      "name": "PROPHET",
+      "id": 17,
+      "mage": true,
+      "summoner": false,
+      "race": "HUMAN",
+      "parent": 15
+    },
+    "18": {
+      "name": "ELVEN_FIGHTER",
+      "id": 18,
+      "mage": false,
+      "summoner": false,
+      "race": "ELF",
+      "parent": null
+    },
+    "19": {
+      "name": "ELVEN_KNIGHT",
+      "id": 19,
+      "mage": false,
+      "summoner": false,
+      "race": "ELF",
+      "parent": 18
+    },
+    "20": {
+      "name": "TEMPLE_KNIGHT",
+      "id": 20,
+      "mage": false,
+      "summoner": false,
+      "race": "ELF",
+      "parent": 19
+    },
+    "21": {
+      "name": "SWORDSINGER",
+      "id": 21,
+      "mage": false,
+      "summoner": false,
+      "race": "ELF",
+      "parent": 19
+    },
+    "22": {
+      "name": "ELVEN_SCOUT",
+      "id": 22,
+      "mage": false,
+      "summoner": false,
+      "race": "ELF",
+      "parent": 18
+    },
+    "23": {
+      "name": "PLAINS_WALKER",
+      "id": 23,
+      "mage": false,
+      "summoner": false,
+      "race": "ELF",
+      "parent": 22
+    },
+    "24": {
+      "name": "SILVER_RANGER",
+      "id": 24,
+      "mage": false,
+      "summoner": false,
+      "race": "ELF",
+      "parent": 22
+    },
+    "25": {
+      "name": "ELVEN_MAGE",
+      "id": 25,
+      "mage": true,
+      "summoner": false,
+      "race": "ELF",
+      "parent": null
+    },
+    "26": {
+      "name": "ELVEN_WIZARD",
+      "id": 26,
+      "mage": true,
+      "summoner": false,
+      "race": "ELF",
+      "parent": 25
+    },
+    "27": {
+      "name": "SPELLSINGER",
+      "id": 27,
+      "mage": true,
+      "summoner": false,
+      "race": "ELF",
+      "parent": 26
+    },
+    "28": {
+      "name": "ELEMENTAL_SUMMONER",
+      "id": 28,
+      "mage": true,
+      "summoner": true,
+      "race": "ELF",
+      "parent": 26
+    },
+    "29": {
+      "name": "ORACLE",
+      "id": 29,
+      "mage": true,
+      "summoner": false,
+      "race": "ELF",
+      "parent": 25
+    },
+    "30": {
+      "name": "ELDER",
+      "id": 30,
+      "mage": true,
+      "summoner": false,
+      "race": "ELF",
+      "parent": 29
+    },
+    "31": {
+      "name": "DARK_FIGHTER",
+      "id": 31,
+      "mage": false,
+      "summoner": false,
+      "race": "DARK_ELF",
+      "parent": null
+    },
+    "32": {
+      "name": "PALUS_KNIGHT",
+      "id": 32,
+      "mage": false,
+      "summoner": false,
+      "race": "DARK_ELF",
+      "parent": 31
+    },
+    "33": {
+      "name": "SHILLIEN_KNIGHT",
+      "id": 33,
+      "mage": false,
+      "summoner": false,
+      "race": "DARK_ELF",
+      "parent": 32
+    },
+    "34": {
+      "name": "BLADEDANCER",
+      "id": 34,
+      "mage": false,
+      "summoner": false,
+      "race": "DARK_ELF",
+      "parent": 32
+    },
+    "35": {
+      "name": "ASSASSIN",
+      "id": 35,
+      "mage": false,
+      "summoner": false,
+      "race": "DARK_ELF",
+      "parent": 31
+    },
+    "36": {
+      "name": "ABYSS_WALKER",
+      "id": 36,
+      "mage": false,
+      "summoner": false,
+      "race": "DARK_ELF",
+      "parent": 35
+    },
+    "37": {
+      "name": "PHANTOM_RANGER",
+      "id": 37,
+      "mage": false,
+      "summoner": false,
+      "race": "DARK_ELF",
+      "parent": 35
+    },
+    "38": {
+      "name": "DARK_MAGE",
+      "id": 38,
+      "mage": true,
+      "summoner": false,
+      "race": "DARK_ELF",
+      "parent": null
+    },
+    "39": {
+      "name": "DARK_WIZARD",
+      "id": 39,
+      "mage": true,
+      "summoner": false,
+      "race": "DARK_ELF",
+      "parent": 38
+    },
+    "40": {
+      "name": "SPELLHOWLER",
+      "id": 40,
+      "mage": true,
+      "summoner": false,
+      "race": "DARK_ELF",
+      "parent": 39
+    },
+    "41": {
+      "name": "PHANTOM_SUMMONER",
+      "id": 41,
+      "mage": true,
+      "summoner": true,
+      "race": "DARK_ELF",
+      "parent": 39
+    },
+    "42": {
+      "name": "SHILLIEN_ORACLE",
+      "id": 42,
+      "mage": true,
+      "summoner": false,
+      "race": "DARK_ELF",
+      "parent": 38
+    },
+    "43": {
+      "name": "SHILLIEN_ELDER",
+      "id": 43,
+      "mage": true,
+      "summoner": false,
+      "race": "DARK_ELF",
+      "parent": 42
+    },
+    "44": {
+      "name": "ORC_FIGHTER",
+      "id": 44,
+      "mage": false,
+      "summoner": false,
+      "race": "ORC",
+      "parent": null
+    },
+    "45": {
+      "name": "ORC_RAIDER",
+      "id": 45,
+      "mage": false,
+      "summoner": false,
+      "race": "ORC",
+      "parent": 44
+    },
+    "46": {
+      "name": "DESTROYER",
+      "id": 46,
+      "mage": false,
+      "summoner": false,
+      "race": "ORC",
+      "parent": 45
+    },
+    "47": {
+      "name": "ORC_MONK",
+      "id": 47,
+      "mage": false,
+      "summoner": false,
+      "race": "ORC",
+      "parent": 44
+    },
+    "48": {
+      "name": "TYRANT",
+      "id": 48,
+      "mage": false,
+      "summoner": false,
+      "race": "ORC",
+      "parent": 47
+    },
+    "49": {
+      "name": "ORC_MAGE",
+      "id": 49,
+      "mage": true,
+      "summoner": false,
+      "race": "ORC",
+      "parent": null
+    },
+    "50": {
+      "name": "ORC_SHAMAN",
+      "id": 50,
+      "mage": true,
+      "summoner": false,
+      "race": "ORC",
+      "parent": 49
+    },
+    "51": {
+      "name": "OVERLORD",
+      "id": 51,
+      "mage": true,
+      "summoner": false,
+      "race": "ORC",
+      "parent": 50
+    },
+    "52": {
+      "name": "WARCRYER",
+      "id": 52,
+      "mage": true,
+      "summoner": false,
+      "race": "ORC",
+      "parent": 50
+    },
+    "53": {
+      "name": "DWARVEN_FIGHTER",
+      "id": 53,
+      "mage": false,
+      "summoner": false,
+      "race": "DWARF",
+      "parent": null
+    },
+    "54": {
+      "name": "SCAVENGER",
+      "id": 54,
+      "mage": false,
+      "summoner": false,
+      "race": "DWARF",
+      "parent": 53
+    },
+    "55": {
+      "name": "BOUNTY_HUNTER",
+      "id": 55,
+      "mage": false,
+      "summoner": false,
+      "race": "DWARF",
+      "parent": 54
+    },
+    "56": {
+      "name": "ARTISAN",
+      "id": 56,
+      "mage": false,
+      "summoner": false,
+      "race": "DWARF",
+      "parent": 53
+    },
+    "57": {
+      "name": "WARSMITH",
+      "id": 57,
+      "mage": false,
+      "summoner": false,
+      "race": "DWARF",
+      "parent": 56
+    },
+    "88": {
+      "name": "DUELIST",
+      "id": 88,
+      "mage": false,
+      "summoner": false,
+      "race": "HUMAN",
+      "parent": 2
+    },
+    "89": {
+      "name": "DREADNOUGHT",
+      "id": 89,
+      "mage": false,
+      "summoner": false,
+      "race": "HUMAN",
+      "parent": 3
+    },
+    "90": {
+      "name": "PHOENIX_KNIGHT",
+      "id": 90,
+      "mage": false,
+      "summoner": false,
+      "race": "HUMAN",
+      "parent": 5
+    },
+    "91": {
+      "name": "HELL_KNIGHT",
+      "id": 91,
+      "mage": false,
+      "summoner": false,
+      "race": "HUMAN",
+      "parent": 6
+    },
+    "92": {
+      "name": "SAGITTARIUS",
+      "id": 92,
+      "mage": false,
+      "summoner": false,
+      "race": "HUMAN",
+      "parent": 9
+    },
+    "93": {
+      "name": "ADVENTURER",
+      "id": 93,
+      "mage": false,
+      "summoner": false,
+      "race": "HUMAN",
+      "parent": 8
+    },
+    "94": {
+      "name": "ARCHMAGE",
+      "id": 94,
+      "mage": true,
+      "summoner": false,
+      "race": "HUMAN",
+      "parent": 12
+    },
+    "95": {
+      "name": "SOULTAKER",
+      "id": 95,
+      "mage": true,
+      "summoner": false,
+      "race": "HUMAN",
+      "parent": 13
+    },
+    "96": {
+      "name": "ARCANA_LORD",
+      "id": 96,
+      "mage": true,
+      "summoner": true,
+      "race": "HUMAN",
+      "parent": 14
+    },
+    "97": {
+      "name": "CARDINAL",
+      "id": 97,
+      "mage": true,
+      "summoner": false,
+      "race": "HUMAN",
+      "parent": 16
+    },
+    "98": {
+      "name": "HIEROPHANT",
+      "id": 98,
+      "mage": true,
+      "summoner": false,
+      "race": "HUMAN",
+      "parent": 17
+    },
+    "99": {
+      "name": "EVA_TEMPLAR",
+      "id": 99,
+      "mage": false,
+      "summoner": false,
+      "race": "ELF",
+      "parent": 20
+    },
+    "100": {
+      "name": "SWORD_MUSE",
+      "id": 100,
+      "mage": false,
+      "summoner": false,
+      "race": "ELF",
+      "parent": 21
+    },
+    "101": {
+      "name": "WIND_RIDER",
+      "id": 101,
+      "mage": false,
+      "summoner": false,
+      "race": "ELF",
+      "parent": 23
+    },
+    "102": {
+      "name": "MOONLIGHT_SENTINEL",
+      "id": 102,
+      "mage": false,
+      "summoner": false,
+      "race": "ELF",
+      "parent": 24
+    },
+    "103": {
+      "name": "MYSTIC_MUSE",
+      "id": 103,
+      "mage": true,
+      "summoner": false,
+      "race": "ELF",
+      "parent": 27
+    },
+    "104": {
+      "name": "ELEMENTAL_MASTER",
+      "id": 104,
+      "mage": true,
+      "summoner": true,
+      "race": "ELF",
+      "parent": 28
+    },
+    "105": {
+      "name": "EVA_SAINT",
+      "id": 105,
+      "mage": true,
+      "summoner": false,
+      "race": "ELF",
+      "parent": 30
+    },
+    "106": {
+      "name": "SHILLIEN_TEMPLAR",
+      "id": 106,
+      "mage": false,
+      "summoner": false,
+      "race": "DARK_ELF",
+      "parent": 33
+    },
+    "107": {
+      "name": "SPECTRAL_DANCER",
+      "id": 107,
+      "mage": false,
+      "summoner": false,
+      "race": "DARK_ELF",
+      "parent": 34
+    },
+    "108": {
+      "name": "GHOST_HUNTER",
+      "id": 108,
+      "mage": false,
+      "summoner": false,
+      "race": "DARK_ELF",
+      "parent": 36
+    },
+    "109": {
+      "name": "GHOST_SENTINEL",
+      "id": 109,
+      "mage": false,
+      "summoner": false,
+      "race": "DARK_ELF",
+      "parent": 37
+    },
+    "110": {
+      "name": "STORM_SCREAMER",
+      "id": 110,
+      "mage": true,
+      "summoner": false,
+      "race": "DARK_ELF",
+      "parent": 40
+    },
+    "111": {
+      "name": "SPECTRAL_MASTER",
+      "id": 111,
+      "mage": true,
+      "summoner": true,
+      "race": "DARK_ELF",
+      "parent": 41
+    },
+    "112": {
+      "name": "SHILLIEN_SAINT",
+      "id": 112,
+      "mage": true,
+      "summoner": false,
+      "race": "DARK_ELF",
+      "parent": 43
+    },
+    "113": {
+      "name": "TITAN",
+      "id": 113,
+      "mage": false,
+      "summoner": false,
+      "race": "ORC",
+      "parent": 46
+    },
+    "114": {
+      "name": "GRAND_KHAVATARI",
+      "id": 114,
+      "mage": false,
+      "summoner": false,
+      "race": "ORC",
+      "parent": 48
+    },
+    "115": {
+      "name": "DOMINATOR",
+      "id": 115,
+      "mage": true,
+      "summoner": false,
+      "race": "ORC",
+      "parent": 51
+    },
+    "116": {
+      "name": "DOOMCRYER",
+      "id": 116,
+      "mage": true,
+      "summoner": false,
+      "race": "ORC",
+      "parent": 52
+    },
+    "117": {
+      "name": "FORTUNE_SEEKER",
+      "id": 117,
+      "mage": false,
+      "summoner": false,
+      "race": "DWARF",
+      "parent": 55
+    },
+    "118": {
+      "name": "MAESTRO",
+      "id": 118,
+      "mage": false,
+      "summoner": false,
+      "race": "DWARF",
+      "parent": 57
+    }
+  }
+}
