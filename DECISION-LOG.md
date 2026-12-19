@@ -679,3 +679,7 @@ Q Aggression; W Poison; E Sting; D tap Freezing Strike / hold Drain Health, inde
 
 ### Decision 241 — Palus Knight level 15 talents (owner approved, option B)
 Retain Magic Resistance (147), Focus Mind (191), Heavy Armor Mastery (232), all verified natural Palus Knight passives. Talent choices enhance the corresponding natural passive using previously approved mechanics. Preserve Shield Mastery as a distinct later candidate. Human Fighter is the reference, not a mandate to override stronger class identity. Structured synchronization pending.
+
+
+### Decision 242 — Shillien Knight Life Leech (owner approved, option A)
+Life Leech (289) replaces Drain Health (70) upon acquisition in Shillien Knight. D tap Freezing Strike / hold Life Leech; independent effects and costs, shared slot cooldown. Preserve eligible ranks and original weapon/target requirements. C6 class 33 acquisition verified. Structured synchronization pending.
