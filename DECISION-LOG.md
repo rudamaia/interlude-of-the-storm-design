@@ -627,3 +627,7 @@ Bladedancer and Spectral Dancer retain Freezing Strike (105) on Tap D and Drain 
 
 ### Decision 227 — Demonic Blade Dance and Poison (owner approved, option D)
 Demonic Blade Dance on Hold E incorporates Poison as an additional periodic damage effect on affected enemies, respecting individual resistance. Preserve existing area physical damage and P.Atk/M.Atk reduction. One cast and cooldown; baseline MP cost equals Demonic Blade Dance plus Poison costs at eligible ranks. Poison has no independent binding and may coexist with Sting bleeding. Exact source ranks, application probability, area balance and structured/class-page/runtime synchronization pending.
+
+
+### Decision 228 — Bladedancer level-25 talent redesign (owner approved, option C)
+Retain Dual Weapon Mastery specialization and redesign the two former Fire/Vampire talent choices around dance groups rather than individual dances. Fire and Vampire remain natural acquisitions. Exact group specializations, effects and values require further owner approval; no new numerical modifiers approved. Structured/class-page/runtime synchronization pending.
