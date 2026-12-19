@@ -623,3 +623,7 @@ Each following hero uses its own legal navigation path around obstacles while fo
 
 ### Decision 226 — Bladedancer inherited active skills (owner approved, option D)
 Bladedancer and Spectral Dancer retain Freezing Strike (105) on Tap D and Drain Health (70) on Hold D, sharing the slot cooldown under existing rules. Support dances move to auxiliary groups under decisions 212–215. Preserve eligible natural inherited ranks; exact rank acquisition audit pending. Structured/class-page/runtime synchronization pending.
+
+
+### Decision 227 — Demonic Blade Dance and Poison (owner approved, option D)
+Demonic Blade Dance on Hold E incorporates Poison as an additional periodic damage effect on affected enemies, respecting individual resistance. Preserve existing area physical damage and P.Atk/M.Atk reduction. One cast and cooldown; baseline MP cost equals Demonic Blade Dance plus Poison costs at eligible ranks. Poison has no independent binding and may coexist with Sting bleeding. Exact source ranks, application probability, area balance and structured/class-page/runtime synchronization pending.
