@@ -699,3 +699,7 @@ Upon Judgment (401) acquisition, replace Sting (223) in tap E with Judgment, a s
 
 ### Decision 246 — Arrest and Lightning Strike (owner approved, option C)
 Shillien Knight and Shillien Templar: tap R Arrest (402), hold R Lightning Strike (279), independently acquired at original mapped progression (C6 55 and 58), independent effects and costs with shared slot cooldown. Arrest remains the primary root; Lightning Strike is the alternate paralysis. Preserve acquisition gating. R availability before third class is an explicit exception to the usual ultimate slot timing. Detailed tuning pending. Structured synchronization pending.
+
+
+### Decision 247 — Guard Stance (owner approved, option B)
+Retain Defense Aura on auxiliary 4 and Guard Stance (288) as an independent toggle with continuous MP consumption, personal P.Def and shield block chance. Separate auxiliary binding to be resolved; preserve original acquisition (C6 43). Stacking and tuning pending. Structured synchronization pending.
