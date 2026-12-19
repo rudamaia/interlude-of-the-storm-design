@@ -639,3 +639,7 @@ Exclude Ultimate Defense and Ultimate Evasion globally from the MOBA to preserve
 
 ### Decision 231 — Bladedancer level-25 individual builds (owner approved, options B and C)
 Supersede decision 228's group amplification direction and resolve the open decision 229. Retain Dual Weapon Mastery (+100% natural P.Atk contribution). Martial Discipline increases personal P.Def and M.Def passively. Arcane Ritual increases personal maximum MP and MP regeneration. No talent directly amplifies dance buffs on allies or the caster. Numerical values for the two new talents remain pending balance, including overlap with armor mastery and Inner Rhythm. Structured/class-page/runtime synchronization pending.
+
+
+### Decision 232 — Wisdom and Health talent eligibility (owner approved, option B)
+Remove Wisdom (328) and Health from selectable talents globally, superseding prior specialization approvals, including decisions 197 and 198. Preserve their natural passive acquisition, original effects and eligible ranks. Replace vacated talent choices with class-specific alternatives after review; retain Bladedancer Inner Rhythm unchanged. No replacement effects or values approved yet. Audit all affected classes, including previously approved Human Fighter trees. Class pages, structured data, progression, handoff, balance backlog and runtime synchronization pending.
