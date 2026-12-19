@@ -655,3 +655,7 @@ Investigate original Dark Elf racial/class passives for Spectral Dancer level-35
 
 ### Decision 235 — Spectral Dancer talent identity (owner approved, option C)
 Retain Inner Rhythm and review the two remaining level-35 talent choices individually. Reject borrowing Quick Step from the Rogue branch for Bladedancer; preserve class identity rather than racial eligibility alone. Blade Discipline and Ritual Mastery remain unapproved proposals. No new numerical modifiers approved. Structured synchronization pending.
+
+
+### Decision 236 — Ritual Mastery (owner approved, option C)
+Reject Ritual Mastery. Preserve dance execution times across talent builds, including support dances, Medusa and Shadows. No talent-based cast-time reduction for these dances. Inner Rhythm remains approved; two level-35 alternatives remain open. Structured synchronization pending.
