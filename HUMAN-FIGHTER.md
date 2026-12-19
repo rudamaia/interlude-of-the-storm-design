@@ -9,7 +9,7 @@ Final Frenzy (Gladiator/Warlord and descendants) progressively increases P.Atk b
 Known attacks Power Strike (compatible sword/blunt), Mortal Blow (dagger), Power Shot (bow). Only equipped weapon's compatible skills available. Polearm AoE basic attack, no invented active. Weapon Mastery and Armor Mastery automatic (verify exact original names); Relax adapted to extra out-of-combat HP regen, inherited throughout tree. Six weapon families: one-handed sword, one-handed blunt, two-handed sword, polearm, dagger, bow. Shield compatible offhand. Wooden light set HP bonus vs Bronze heavy defense. One weapon and armor until next grade. Level 5 choose Boost Attack Speed, Boost HP or Boost Evasion.
 ## Level 10
 Warrior: Power Smash replaces Power Strike, Wild Sweep for polearm (same primary slot), Stun Attack blunt-only; sword/blunt and polearm masteries, light/heavy masteries. Mortal Blow and Power Shot removed. Q Power Smash/Wild Sweep contextual; W Stun Attack; E War Cry temporary P.Atk increase; D Battle Roar temporary max HP increase and HP recovery. Gladiator retains War Cry and replaces Battle Roar with Sonic Focus; Warlord retains Battle Roar and replaces War Cry with Provoke. Active kit owner-approved.
-Knight: Hate (PvE aggro; PvP forced basic attack and approach), Shield Stun; E Guard Stance: activated collective protection aura, shield required; redirects a portion of damage received by allied heroes within radius to Knight. Blue radius circle follows Knight; matching blue outline identifies actually protected allies. Entering/leaving radius applies/removes protection automatically. Replaced at level 20 by branch-specific skills. Radius, cost, duration and redirect fraction deferred. D empty. Heavy and shield masteries. 
+Knight: Hate (PvE aggro; PvP forced basic attack and approach), Shield Stun; E and D empty. Guard Stance is a personal auxiliary 4 toggle (decision 249), inherited by descendants. Heavy and shield masteries. 
 Rogue: Q Mortal Blow (dagger), W Power Shot (bow), E Dash (both weapons), D empty. Automatic Dagger Mastery, Bow Mastery, Light Armor Mastery and Relax; equipment-specific masteries apply only when compatible. No simultaneous bow/dagger. Owner-approved active kit and passives.
 ## Level 15 — owner approved
 Choose one per first job; permanent through all descendants. Extra ranks stack with earlier talents and later automatic passives; numeric tuning deferred.
@@ -94,9 +94,9 @@ Owner directive: Interlude mechanics are the default; adapt only for a demonstra
 
 Shield Block: preserve Interlude baseline of automatic probabilistic directional frontal blocking, normal shield defense contribution and Perfect Block (near-zero damage). Shield Mastery and shield attributes follow original mechanics. Verify exact angle, probabilities, skill exceptions and modifiers against retail-era evidence; numerical tuning deferred.
 
-Guard Stance: calculate damage against the protected ally normally, then redirect the approved fraction of post-mitigation damage to Knight without a second P.Def, M.Def, evasion or Shield Block calculation. Direct attacks retain normal defenses. Redirect fraction deferred.
+Guard Stance: personal P.Def and shield block chance toggle; no damage redirection (decision 249).
 
-Guard Stance overlap: multiple Knights may protect the same area; only the most effective eligible Guard Stance applies per incoming attack. Knights may protect other Knights. Redirected damage cannot be redirected again.
+Guard Stance has no collective overlap mechanic (decision 249).
 
 PvP Hate/Vengeance overlap: newest valid taunt replaces previous taunt per target, without adding durations. Sanctuary and Lionheart retain independent effect timers.
 
@@ -469,3 +469,7 @@ Hell Knight level35 Magic Resistance (147) adds 100% of natural flat M.Def contr
 
 ### Decision 201 — Acrobatic Move specialization (owner approved)
 Adventurer level35 Acrobatic Move (225) adds 100% of natural flat evasion contribution, preserving running predicate and additive synergy with Boost Evasion. Source ranks +4/+5/+6 become +8/+10/+12 while running. No bonus while stationary. Exact acquisition mapping and structured/runtime sync pending.
+
+
+### Decision 249 — Restore original Guard Stance (owner directed)
+Restore Guard Stance (288) as a personal manual auxiliary toggle in Human Knight and Shillien Knight lineages, replacing the invented collective damage-redirection mechanic. Preserve Human Knight MOBA10 adaptation and inherit through Paladin/Dark Avenger and descendants; Shillien Knight natural acquisition C6 43. Use auxiliary 4 for Human Knight lineage (3 already reserved for Deflect Arrow), auxiliary 3 for Shillien Knight lineage (4 Defense Aura, 2 Attack Aura). No displacement or compaction. Tap on/off, continuous MP upkeep, auto-off on insufficient MP; source C6 P.Def +121.8/161.1/212.1/256.5, shield block chance x1.5, upkeep every 5s; exact MP handler and adapted rank progression pending. Human Knight E becomes vacant until branch-specific acquisition. Remove collective radius, ally outlines, redirection and overlap mechanics. Defense Aura remains independent. Shield Fortress decision 248 remains pending. Structured/runtime synchronization and generator checks pending.
