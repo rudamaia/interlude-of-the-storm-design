@@ -647,3 +647,7 @@ Remove Wisdom (328) and Health from selectable talents globally, superseding pri
 
 ### Decision 233 — Bladedancer level-35 replacement direction (owner approved, option C)
 Keep Inner Rhythm; seek two replacement talents among original Dark Elf passives rather than introducing Battle Tempo or Blade Momentum. Verify class eligibility and avoid redundant choices. No replacement selected yet. Structured synchronization pending.
+
+
+### Decision 234 — Original passive alternatives and global talent uniqueness (owner approved, option B with amendment)
+Investigate original Dark Elf racial/class passives for Spectral Dancer level-35 alternatives to Wisdom and Health, retaining Inner Rhythm. Globally prohibit offering the same talent/effect-family specialization at multiple talent tiers along a playable class progression. Audit previously approved trees and replace repeated choices; natural passive ranks continue normally and are not talent repetitions. Do not silently choose replacements. Structured/class-page/runtime synchronization pending.
