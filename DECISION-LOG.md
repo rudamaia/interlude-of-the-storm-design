@@ -611,3 +611,7 @@ Detection of any camouflaged cohort member by enemy proximity, towers or explici
 
 ### Decision 223 — Dance of Shadows collective movement (owner approved, option D)
 On successful Dance of Shadows, affected allies automatically follow the casting Spectral Dancer, moving at the caster's movement speed and stopping when the caster stops. An individual movement command overrides automatic following and restores that hero's own movement speed and destination; the command alone does not break camouflage. Decisions 220–222 collective break, formation radius and detection remain binding. All automatic following ends when camouflage ends. Follow resumption, relative formation offsets, navigation/collision handling and numerical movement penalty remain pending. Structured/class-page/runtime synchronization pending.
+
+
+### Decision 224 — Dance of Shadows follow resumption (owner approved, option A)
+After reaching an individually commanded destination, a still-camouflaged ally within the permitted formation radius automatically resumes following the Spectral Dancer, using its new relative position as the formation offset. Collective break rules remain binding. Navigation, collision handling, numeric balance and structured/class-page/runtime synchronization pending.
