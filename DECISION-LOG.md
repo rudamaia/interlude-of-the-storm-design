@@ -579,3 +579,7 @@ Attack Aura occupies auxiliary key 2 and Defense Aura key 4 from their respectiv
 
 ### Decision 216 — Dance of Light (owner approved, option C)
 Exclude Dance of Light (277) from the MOBA Bladedancer/Spectral Dancer kit and all auxiliary dance groups. Its situational holy-attack effect does not warrant inclusion. No replacement effect or talent is authorized. Structured/class-page/runtime synchronization pending.
+
+
+### Decision 217 — Dance of Shadows (owner approved, option C)
+Adapt Dance of Shadows into temporary collective camouflage for nearby allies, retaining its movement speed penalty. This is an intentional MOBA departure from original PvE avoidance. Binding, detection, break conditions, duration, cost and acquisition mapping remain open; no numeric values or additional effects approved. Structured/class-page/runtime synchronization pending.
