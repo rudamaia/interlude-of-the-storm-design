@@ -1,0 +1,1828 @@
+{
+  "status": "source-only; no playable grants",
+  "source": "Shared/resolved-source-trees.json",
+  "classes": [
+    {
+      "id": 14,
+      "name": "WARLOCK"
+    },
+    {
+      "id": 28,
+      "name": "ELEMENTAL_SUMMONER"
+    },
+    {
+      "id": 41,
+      "name": "PHANTOM_SUMMONER"
+    },
+    {
+      "id": 96,
+      "name": "ARCANA_LORD"
+    },
+    {
+      "id": 104,
+      "name": "ELEMENTAL_MASTER"
+    },
+    {
+      "id": 111,
+      "name": "SPECTRAL_MASTER"
+    }
+  ],
+  "skills": [
+    {
+      "id": 10,
+      "name": "Summon Storm Cubic",
+      "eligible": [
+        14,
+        96
+      ],
+      "direct": [
+        {
+          "classId": 14,
+          "firstLevel": 40
+        }
+      ]
+    },
+    {
+      "id": 33,
+      "name": "Summon Phantom Cubic",
+      "eligible": [
+        41,
+        111
+      ],
+      "direct": [
+        {
+          "classId": 41,
+          "firstLevel": 40
+        }
+      ]
+    },
+    {
+      "id": 67,
+      "name": "Summon Life Cubic",
+      "eligible": [
+        28,
+        104
+      ],
+      "direct": [
+        {
+          "classId": 28,
+          "firstLevel": 40
+        }
+      ]
+    },
+    {
+      "id": 143,
+      "name": "Cubic Mastery",
+      "eligible": [
+        14,
+        28,
+        41,
+        96,
+        104,
+        111
+      ],
+      "direct": [
+        {
+          "classId": 14,
+          "firstLevel": 44
+        },
+        {
+          "classId": 28,
+          "firstLevel": 44
+        },
+        {
+          "classId": 41,
+          "firstLevel": 44
+        }
+      ]
+    },
+    {
+      "id": 146,
+      "name": "Anti Magic",
+      "eligible": [
+        14,
+        28,
+        41,
+        96,
+        104,
+        111
+      ],
+      "direct": [
+        {
+          "classId": 14,
+          "firstLevel": 40
+        },
+        {
+          "classId": 28,
+          "firstLevel": 40
+        },
+        {
+          "classId": 41,
+          "firstLevel": 40
+        }
+      ]
+    },
+    {
+      "id": 163,
+      "name": "Spellcraft",
+      "eligible": [
+        14,
+        28,
+        41,
+        96,
+        104,
+        111
+      ],
+      "direct": []
+    },
+    {
+      "id": 164,
+      "name": "Quick Recovery",
+      "eligible": [
+        14,
+        28,
+        41,
+        96,
+        104,
+        111
+      ],
+      "direct": [
+        {
+          "classId": 14,
+          "firstLevel": 48
+        },
+        {
+          "classId": 28,
+          "firstLevel": 48
+        },
+        {
+          "classId": 41,
+          "firstLevel": 48
+        }
+      ]
+    },
+    {
+      "id": 194,
+      "name": "Lucky",
+      "eligible": [
+        14,
+        28,
+        41,
+        96,
+        104,
+        111
+      ],
+      "direct": []
+    },
+    {
+      "id": 212,
+      "name": "Fast HP Recovery",
+      "eligible": [
+        14,
+        28,
+        41,
+        96,
+        104,
+        111
+      ],
+      "direct": [
+        {
+          "classId": 14,
+          "firstLevel": 44
+        },
+        {
+          "classId": 28,
+          "firstLevel": 44
+        },
+        {
+          "classId": 41,
+          "firstLevel": 44
+        }
+      ]
+    },
+    {
+      "id": 213,
+      "name": "Boost Mana",
+      "eligible": [
+        14,
+        28,
+        41,
+        96,
+        104,
+        111
+      ],
+      "direct": [
+        {
+          "classId": 14,
+          "firstLevel": 40
+        },
+        {
+          "classId": 28,
+          "firstLevel": 40
+        },
+        {
+          "classId": 41,
+          "firstLevel": 40
+        }
+      ]
+    },
+    {
+      "id": 214,
+      "name": "Mana Recovery",
+      "eligible": [
+        14,
+        28,
+        41,
+        96,
+        104,
+        111
+      ],
+      "direct": []
+    },
+    {
+      "id": 228,
+      "name": "Fast Spell Casting",
+      "eligible": [
+        14,
+        28,
+        41,
+        96,
+        104,
+        111
+      ],
+      "direct": [
+        {
+          "classId": 14,
+          "firstLevel": 40
+        },
+        {
+          "classId": 28,
+          "firstLevel": 40
+        },
+        {
+          "classId": 41,
+          "firstLevel": 40
+        }
+      ]
+    },
+    {
+      "id": 229,
+      "name": "Fast Mana Recovery",
+      "eligible": [
+        14,
+        28,
+        41,
+        96,
+        104,
+        111
+      ],
+      "direct": [
+        {
+          "classId": 14,
+          "firstLevel": 44
+        },
+        {
+          "classId": 28,
+          "firstLevel": 44
+        },
+        {
+          "classId": 41,
+          "firstLevel": 44
+        }
+      ]
+    },
+    {
+      "id": 234,
+      "name": "Robe Mastery",
+      "eligible": [
+        14,
+        28,
+        41,
+        96,
+        104,
+        111
+      ],
+      "direct": [
+        {
+          "classId": 14,
+          "firstLevel": 40
+        },
+        {
+          "classId": 28,
+          "firstLevel": 40
+        },
+        {
+          "classId": 41,
+          "firstLevel": 40
+        }
+      ]
+    },
+    {
+      "id": 239,
+      "name": "Expertise D",
+      "eligible": [
+        14,
+        28,
+        41,
+        96,
+        104,
+        111
+      ],
+      "direct": []
+    },
+    {
+      "id": 244,
+      "name": "Armor Mastery",
+      "eligible": [
+        14,
+        28,
+        41,
+        96,
+        104,
+        111
+      ],
+      "direct": []
+    },
+    {
+      "id": 249,
+      "name": "Weapon Mastery",
+      "eligible": [
+        14,
+        28,
+        41,
+        96,
+        104,
+        111
+      ],
+      "direct": [
+        {
+          "classId": 14,
+          "firstLevel": 40
+        },
+        {
+          "classId": 28,
+          "firstLevel": 40
+        },
+        {
+          "classId": 41,
+          "firstLevel": 40
+        }
+      ]
+    },
+    {
+      "id": 258,
+      "name": "Light Armor Mastery",
+      "eligible": [
+        14,
+        28,
+        41,
+        96,
+        104,
+        111
+      ],
+      "direct": [
+        {
+          "classId": 14,
+          "firstLevel": 40
+        },
+        {
+          "classId": 28,
+          "firstLevel": 40
+        },
+        {
+          "classId": 41,
+          "firstLevel": 40
+        }
+      ]
+    },
+    {
+      "id": 285,
+      "name": "Higher Mana Gain",
+      "eligible": [
+        14,
+        28,
+        41,
+        96,
+        104,
+        111
+      ],
+      "direct": []
+    },
+    {
+      "id": 328,
+      "name": "Wisdom",
+      "eligible": [
+        96,
+        104,
+        111
+      ],
+      "direct": [
+        {
+          "classId": 96,
+          "firstLevel": 76
+        },
+        {
+          "classId": 104,
+          "firstLevel": 76
+        },
+        {
+          "classId": 111,
+          "firstLevel": 76
+        }
+      ]
+    },
+    {
+      "id": 329,
+      "name": "Health",
+      "eligible": [
+        111
+      ],
+      "direct": [
+        {
+          "classId": 111,
+          "firstLevel": 76
+        }
+      ]
+    },
+    {
+      "id": 331,
+      "name": "Skill Mastery",
+      "eligible": [
+        96,
+        104,
+        111
+      ],
+      "direct": [
+        {
+          "classId": 96,
+          "firstLevel": 77
+        },
+        {
+          "classId": 104,
+          "firstLevel": 77
+        },
+        {
+          "classId": 111,
+          "firstLevel": 77
+        }
+      ]
+    },
+    {
+      "id": 338,
+      "name": "Arcane Agility",
+      "eligible": [
+        96,
+        104,
+        111
+      ],
+      "direct": [
+        {
+          "classId": 96,
+          "firstLevel": 78
+        },
+        {
+          "classId": 104,
+          "firstLevel": 78
+        },
+        {
+          "classId": 111,
+          "firstLevel": 78
+        }
+      ]
+    },
+    {
+      "id": 427,
+      "name": "Spell Force",
+      "eligible": [
+        96,
+        104,
+        111
+      ],
+      "direct": [
+        {
+          "classId": 96,
+          "firstLevel": 77
+        },
+        {
+          "classId": 104,
+          "firstLevel": 77
+        },
+        {
+          "classId": 111,
+          "firstLevel": 77
+        }
+      ]
+    },
+    {
+      "id": 435,
+      "name": "Summon Lore",
+      "eligible": [
+        96,
+        104,
+        111
+      ],
+      "direct": [
+        {
+          "classId": 96,
+          "firstLevel": 78
+        },
+        {
+          "classId": 104,
+          "firstLevel": 78
+        },
+        {
+          "classId": 111,
+          "firstLevel": 78
+        }
+      ]
+    },
+    {
+      "id": 1011,
+      "name": "Heal",
+      "eligible": [
+        14,
+        28,
+        41,
+        96,
+        104,
+        111
+      ],
+      "direct": []
+    },
+    {
+      "id": 1012,
+      "name": "Cure Poison",
+      "eligible": [
+        14,
+        28,
+        41,
+        96,
+        104,
+        111
+      ],
+      "direct": []
+    },
+    {
+      "id": 1015,
+      "name": "Battle Heal",
+      "eligible": [
+        14,
+        28,
+        41,
+        96,
+        104,
+        111
+      ],
+      "direct": []
+    },
+    {
+      "id": 1027,
+      "name": "Group Heal",
+      "eligible": [
+        14,
+        28,
+        41,
+        96,
+        104,
+        111
+      ],
+      "direct": []
+    },
+    {
+      "id": 1040,
+      "name": "Shield",
+      "eligible": [
+        14,
+        28,
+        41,
+        96,
+        104,
+        111
+      ],
+      "direct": []
+    },
+    {
+      "id": 1068,
+      "name": "Might",
+      "eligible": [
+        14,
+        28,
+        41,
+        96,
+        104,
+        111
+      ],
+      "direct": []
+    },
+    {
+      "id": 1069,
+      "name": "Sleep",
+      "eligible": [
+        14,
+        28,
+        41,
+        96,
+        104,
+        111
+      ],
+      "direct": []
+    },
+    {
+      "id": 1078,
+      "name": "Concentration",
+      "eligible": [
+        14,
+        28,
+        41,
+        96,
+        104,
+        111
+      ],
+      "direct": []
+    },
+    {
+      "id": 1083,
+      "name": "Surrender To Fire",
+      "eligible": [
+        14,
+        96
+      ],
+      "direct": []
+    },
+    {
+      "id": 1111,
+      "name": "Summon Kat the Cat",
+      "eligible": [
+        14,
+        96
+      ],
+      "direct": [
+        {
+          "classId": 14,
+          "firstLevel": 40
+        }
+      ]
+    },
+    {
+      "id": 1126,
+      "name": "Servitor Recharge",
+      "eligible": [
+        14,
+        28,
+        41,
+        96,
+        104,
+        111
+      ],
+      "direct": [
+        {
+          "classId": 14,
+          "firstLevel": 40
+        },
+        {
+          "classId": 28,
+          "firstLevel": 40
+        },
+        {
+          "classId": 41,
+          "firstLevel": 40
+        }
+      ]
+    },
+    {
+      "id": 1127,
+      "name": "Servitor Heal",
+      "eligible": [
+        14,
+        28,
+        41,
+        96,
+        104,
+        111
+      ],
+      "direct": [
+        {
+          "classId": 14,
+          "firstLevel": 40
+        },
+        {
+          "classId": 28,
+          "firstLevel": 40
+        },
+        {
+          "classId": 41,
+          "firstLevel": 40
+        }
+      ]
+    },
+    {
+      "id": 1128,
+      "name": "Summon Shadow",
+      "eligible": [
+        41,
+        111
+      ],
+      "direct": [
+        {
+          "classId": 41,
+          "firstLevel": 40
+        }
+      ]
+    },
+    {
+      "id": 1139,
+      "name": "Servitor Magic Shield",
+      "eligible": [
+        14,
+        28,
+        41,
+        96,
+        104,
+        111
+      ],
+      "direct": [
+        {
+          "classId": 14,
+          "firstLevel": 44
+        },
+        {
+          "classId": 28,
+          "firstLevel": 44
+        },
+        {
+          "classId": 41,
+          "firstLevel": 44
+        }
+      ]
+    },
+    {
+      "id": 1140,
+      "name": "Servitor Physical Shield",
+      "eligible": [
+        14,
+        28,
+        41,
+        96,
+        104,
+        111
+      ],
+      "direct": [
+        {
+          "classId": 14,
+          "firstLevel": 40
+        },
+        {
+          "classId": 28,
+          "firstLevel": 40
+        },
+        {
+          "classId": 41,
+          "firstLevel": 40
+        }
+      ]
+    },
+    {
+      "id": 1141,
+      "name": "Servitor Haste",
+      "eligible": [
+        14,
+        28,
+        41,
+        96,
+        104,
+        111
+      ],
+      "direct": [
+        {
+          "classId": 14,
+          "firstLevel": 44
+        },
+        {
+          "classId": 28,
+          "firstLevel": 44
+        },
+        {
+          "classId": 41,
+          "firstLevel": 44
+        }
+      ]
+    },
+    {
+      "id": 1144,
+      "name": "Servitor Wind Walk",
+      "eligible": [
+        14,
+        96
+      ],
+      "direct": [
+        {
+          "classId": 14,
+          "firstLevel": 48
+        }
+      ]
+    },
+    {
+      "id": 1145,
+      "name": "Bright Servitor",
+      "eligible": [
+        28,
+        104
+      ],
+      "direct": [
+        {
+          "classId": 28,
+          "firstLevel": 48
+        }
+      ]
+    },
+    {
+      "id": 1146,
+      "name": "Mighty Servitor",
+      "eligible": [
+        41,
+        111
+      ],
+      "direct": [
+        {
+          "classId": 41,
+          "firstLevel": 48
+        }
+      ]
+    },
+    {
+      "id": 1147,
+      "name": "Vampiric Touch",
+      "eligible": [
+        14,
+        41,
+        96,
+        111
+      ],
+      "direct": []
+    },
+    {
+      "id": 1151,
+      "name": "Corpse Life Drain",
+      "eligible": [
+        14,
+        41,
+        96,
+        111
+      ],
+      "direct": []
+    },
+    {
+      "id": 1157,
+      "name": "Body To Mind",
+      "eligible": [
+        14,
+        41,
+        96,
+        111
+      ],
+      "direct": []
+    },
+    {
+      "id": 1160,
+      "name": "Slow",
+      "eligible": [
+        14,
+        41,
+        96,
+        111
+      ],
+      "direct": []
+    },
+    {
+      "id": 1164,
+      "name": "Curse: Weakness",
+      "eligible": [
+        14,
+        28,
+        96,
+        104
+      ],
+      "direct": []
+    },
+    {
+      "id": 1167,
+      "name": "Poisonous Cloud",
+      "eligible": [
+        14,
+        41,
+        96,
+        111
+      ],
+      "direct": []
+    },
+    {
+      "id": 1168,
+      "name": "Curse: Poison",
+      "eligible": [
+        14,
+        41,
+        96,
+        111
+      ],
+      "direct": []
+    },
+    {
+      "id": 1172,
+      "name": "Aura Burn",
+      "eligible": [
+        14,
+        28,
+        41,
+        96,
+        104,
+        111
+      ],
+      "direct": []
+    },
+    {
+      "id": 1175,
+      "name": "Aqua Swirl",
+      "eligible": [
+        28,
+        104
+      ],
+      "direct": []
+    },
+    {
+      "id": 1177,
+      "name": "Wind Strike",
+      "eligible": [
+        14,
+        28,
+        41,
+        96,
+        104,
+        111
+      ],
+      "direct": []
+    },
+    {
+      "id": 1178,
+      "name": "Twister",
+      "eligible": [
+        41,
+        111
+      ],
+      "direct": []
+    },
+    {
+      "id": 1181,
+      "name": "Flame Strike",
+      "eligible": [
+        14,
+        28,
+        41,
+        96,
+        104,
+        111
+      ],
+      "direct": []
+    },
+    {
+      "id": 1182,
+      "name": "Resist Aqua",
+      "eligible": [
+        28,
+        104
+      ],
+      "direct": []
+    },
+    {
+      "id": 1184,
+      "name": "Ice Bolt",
+      "eligible": [
+        14,
+        28,
+        41,
+        96,
+        104,
+        111
+      ],
+      "direct": []
+    },
+    {
+      "id": 1206,
+      "name": "Wind Shackle",
+      "eligible": [
+        28,
+        41,
+        104,
+        111
+      ],
+      "direct": [
+        {
+          "classId": 28,
+          "firstLevel": 40
+        },
+        {
+          "classId": 41,
+          "firstLevel": 40
+        }
+      ]
+    },
+    {
+      "id": 1216,
+      "name": "Self Heal",
+      "eligible": [
+        14,
+        28,
+        41,
+        96,
+        104,
+        111
+      ],
+      "direct": []
+    },
+    {
+      "id": 1220,
+      "name": "Blaze",
+      "eligible": [
+        14,
+        96
+      ],
+      "direct": []
+    },
+    {
+      "id": 1222,
+      "name": "Curse Chaos",
+      "eligible": [
+        14,
+        41,
+        96,
+        111
+      ],
+      "direct": []
+    },
+    {
+      "id": 1223,
+      "name": "Surrender To Earth",
+      "eligible": [
+        28,
+        104
+      ],
+      "direct": []
+    },
+    {
+      "id": 1224,
+      "name": "Surrender To Poison",
+      "eligible": [
+        41,
+        111
+      ],
+      "direct": []
+    },
+    {
+      "id": 1225,
+      "name": "Summon Mew the Cat",
+      "eligible": [
+        14,
+        96
+      ],
+      "direct": [
+        {
+          "classId": 14,
+          "firstLevel": 40
+        }
+      ]
+    },
+    {
+      "id": 1226,
+      "name": "Summon Unicorn Boxer",
+      "eligible": [
+        28,
+        104
+      ],
+      "direct": [
+        {
+          "classId": 28,
+          "firstLevel": 40
+        }
+      ]
+    },
+    {
+      "id": 1227,
+      "name": "Summon Unicorn Mirage",
+      "eligible": [
+        28,
+        104
+      ],
+      "direct": [
+        {
+          "classId": 28,
+          "firstLevel": 40
+        }
+      ]
+    },
+    {
+      "id": 1228,
+      "name": "Summon Silhouette",
+      "eligible": [
+        41,
+        111
+      ],
+      "direct": [
+        {
+          "classId": 41,
+          "firstLevel": 40
+        }
+      ]
+    },
+    {
+      "id": 1262,
+      "name": "Transfer Pain",
+      "eligible": [
+        14,
+        28,
+        41,
+        96,
+        104,
+        111
+      ],
+      "direct": [
+        {
+          "classId": 14,
+          "firstLevel": 40
+        },
+        {
+          "classId": 28,
+          "firstLevel": 40
+        },
+        {
+          "classId": 41,
+          "firstLevel": 40
+        }
+      ]
+    },
+    {
+      "id": 1264,
+      "name": "Solar Spark",
+      "eligible": [
+        28,
+        104
+      ],
+      "direct": []
+    },
+    {
+      "id": 1266,
+      "name": "Shadow Spark",
+      "eligible": [
+        41,
+        111
+      ],
+      "direct": []
+    },
+    {
+      "id": 1274,
+      "name": "Energy Bolt",
+      "eligible": [
+        14,
+        28,
+        96,
+        104
+      ],
+      "direct": []
+    },
+    {
+      "id": 1276,
+      "name": "Summon Kai the Cat",
+      "eligible": [
+        14,
+        96
+      ],
+      "direct": [
+        {
+          "classId": 14,
+          "firstLevel": 40
+        }
+      ]
+    },
+    {
+      "id": 1277,
+      "name": "Summon Unicorn Merrow",
+      "eligible": [
+        28,
+        104
+      ],
+      "direct": [
+        {
+          "classId": 28,
+          "firstLevel": 40
+        }
+      ]
+    },
+    {
+      "id": 1278,
+      "name": "Summon Soulless",
+      "eligible": [
+        41,
+        111
+      ],
+      "direct": [
+        {
+          "classId": 41,
+          "firstLevel": 40
+        }
+      ]
+    },
+    {
+      "id": 1279,
+      "name": "Summon Binding Cubic",
+      "eligible": [
+        14,
+        96
+      ],
+      "direct": [
+        {
+          "classId": 14,
+          "firstLevel": 40
+        }
+      ]
+    },
+    {
+      "id": 1280,
+      "name": "Summon Aqua Cubic",
+      "eligible": [
+        28,
+        104
+      ],
+      "direct": [
+        {
+          "classId": 28,
+          "firstLevel": 40
+        }
+      ]
+    },
+    {
+      "id": 1281,
+      "name": "Summon Spark Cubic",
+      "eligible": [
+        41,
+        111
+      ],
+      "direct": [
+        {
+          "classId": 41,
+          "firstLevel": 40
+        }
+      ]
+    },
+    {
+      "id": 1299,
+      "name": "Servitor Empowerment",
+      "eligible": [
+        14,
+        28,
+        41,
+        96,
+        104,
+        111
+      ],
+      "direct": [
+        {
+          "classId": 14,
+          "firstLevel": 52
+        },
+        {
+          "classId": 28,
+          "firstLevel": 52
+        },
+        {
+          "classId": 41,
+          "firstLevel": 52
+        }
+      ]
+    },
+    {
+      "id": 1300,
+      "name": "Servitor Cure",
+      "eligible": [
+        14,
+        28,
+        41,
+        96,
+        104,
+        111
+      ],
+      "direct": [
+        {
+          "classId": 14,
+          "firstLevel": 40
+        },
+        {
+          "classId": 28,
+          "firstLevel": 40
+        },
+        {
+          "classId": 41,
+          "firstLevel": 40
+        }
+      ]
+    },
+    {
+      "id": 1301,
+      "name": "Servitor Blessing",
+      "eligible": [
+        14,
+        28,
+        41,
+        96,
+        104,
+        111
+      ],
+      "direct": [
+        {
+          "classId": 14,
+          "firstLevel": 62
+        },
+        {
+          "classId": 28,
+          "firstLevel": 62
+        },
+        {
+          "classId": 41,
+          "firstLevel": 62
+        }
+      ]
+    },
+    {
+      "id": 1320,
+      "name": "Create Common Item",
+      "eligible": [
+        14,
+        28,
+        41,
+        96,
+        104,
+        111
+      ],
+      "direct": []
+    },
+    {
+      "id": 1322,
+      "name": "Common Craft",
+      "eligible": [
+        14,
+        28,
+        41,
+        96,
+        104,
+        111
+      ],
+      "direct": []
+    },
+    {
+      "id": 1328,
+      "name": "Mass Summon Storm Cubic",
+      "eligible": [
+        14,
+        96
+      ],
+      "direct": [
+        {
+          "classId": 14,
+          "firstLevel": 40
+        }
+      ]
+    },
+    {
+      "id": 1329,
+      "name": "Mass Summon Aqua Cubic",
+      "eligible": [
+        28,
+        104
+      ],
+      "direct": [
+        {
+          "classId": 28,
+          "firstLevel": 40
+        }
+      ]
+    },
+    {
+      "id": 1330,
+      "name": "Mass Summon Phantom Cubic",
+      "eligible": [
+        41,
+        111
+      ],
+      "direct": [
+        {
+          "classId": 41,
+          "firstLevel": 40
+        }
+      ]
+    },
+    {
+      "id": 1331,
+      "name": "Summon Queen of Cat",
+      "eligible": [
+        14,
+        96
+      ],
+      "direct": [
+        {
+          "classId": 14,
+          "firstLevel": 56
+        }
+      ]
+    },
+    {
+      "id": 1332,
+      "name": "Summon Unicorn Seraphim",
+      "eligible": [
+        28,
+        104
+      ],
+      "direct": [
+        {
+          "classId": 28,
+          "firstLevel": 56
+        }
+      ]
+    },
+    {
+      "id": 1333,
+      "name": "Summon Nightshade",
+      "eligible": [
+        41,
+        111
+      ],
+      "direct": [
+        {
+          "classId": 41,
+          "firstLevel": 56
+        }
+      ]
+    },
+    {
+      "id": 1346,
+      "name": "Warrior Servitor",
+      "eligible": [
+        96
+      ],
+      "direct": [
+        {
+          "classId": 96,
+          "firstLevel": 77
+        }
+      ]
+    },
+    {
+      "id": 1347,
+      "name": "Wizard Servitor",
+      "eligible": [
+        104
+      ],
+      "direct": [
+        {
+          "classId": 104,
+          "firstLevel": 77
+        }
+      ]
+    },
+    {
+      "id": 1348,
+      "name": "Assassin Servitor",
+      "eligible": [
+        111
+      ],
+      "direct": [
+        {
+          "classId": 111,
+          "firstLevel": 77
+        }
+      ]
+    },
+    {
+      "id": 1349,
+      "name": "Final Servitor",
+      "eligible": [
+        96,
+        104,
+        111
+      ],
+      "direct": [
+        {
+          "classId": 96,
+          "firstLevel": 78
+        },
+        {
+          "classId": 104,
+          "firstLevel": 78
+        },
+        {
+          "classId": 111,
+          "firstLevel": 78
+        }
+      ]
+    },
+    {
+      "id": 1350,
+      "name": "Warrior Bane",
+      "eligible": [
+        96,
+        104
+      ],
+      "direct": [
+        {
+          "classId": 96,
+          "firstLevel": 76
+        },
+        {
+          "classId": 104,
+          "firstLevel": 76
+        }
+      ]
+    },
+    {
+      "id": 1351,
+      "name": "Mage Bane",
+      "eligible": [
+        96,
+        111
+      ],
+      "direct": [
+        {
+          "classId": 96,
+          "firstLevel": 77
+        },
+        {
+          "classId": 111,
+          "firstLevel": 77
+        }
+      ]
+    },
+    {
+      "id": 1380,
+      "name": "Betray",
+      "eligible": [
+        14,
+        28,
+        41,
+        96,
+        104,
+        111
+      ],
+      "direct": [
+        {
+          "classId": 14,
+          "firstLevel": 56
+        },
+        {
+          "classId": 28,
+          "firstLevel": 56
+        },
+        {
+          "classId": 41,
+          "firstLevel": 56
+        }
+      ]
+    },
+    {
+      "id": 1383,
+      "name": "Mass Surrender to Fire",
+      "eligible": [
+        14,
+        96
+      ],
+      "direct": [
+        {
+          "classId": 14,
+          "firstLevel": 58
+        }
+      ]
+    },
+    {
+      "id": 1384,
+      "name": "Mass Surrender to Water",
+      "eligible": [
+        28,
+        104
+      ],
+      "direct": [
+        {
+          "classId": 28,
+          "firstLevel": 58
+        }
+      ]
+    },
+    {
+      "id": 1385,
+      "name": "Mass Surrender to Wind",
+      "eligible": [
+        41,
+        111
+      ],
+      "direct": [
+        {
+          "classId": 41,
+          "firstLevel": 58
+        }
+      ]
+    },
+    {
+      "id": 1386,
+      "name": "Arcane Disruption",
+      "eligible": [
+        14,
+        96
+      ],
+      "direct": [
+        {
+          "classId": 14,
+          "firstLevel": 56
+        }
+      ]
+    },
+    {
+      "id": 1403,
+      "name": "Summon Friend",
+      "eligible": [
+        14,
+        28,
+        41,
+        96,
+        104,
+        111
+      ],
+      "direct": [
+        {
+          "classId": 14,
+          "firstLevel": 56
+        },
+        {
+          "classId": 28,
+          "firstLevel": 56
+        },
+        {
+          "classId": 41,
+          "firstLevel": 56
+        }
+      ]
+    },
+    {
+      "id": 1405,
+      "name": "Divine Inspiration",
+      "eligible": [
+        14,
+        28,
+        41,
+        96,
+        104,
+        111
+      ],
+      "direct": [
+        {
+          "classId": 14,
+          "firstLevel": 52
+        },
+        {
+          "classId": 28,
+          "firstLevel": 52
+        },
+        {
+          "classId": 41,
+          "firstLevel": 52
+        },
+        {
+          "classId": 96,
+          "firstLevel": 76
+        },
+        {
+          "classId": 104,
+          "firstLevel": 76
+        },
+        {
+          "classId": 111,
+          "firstLevel": 76
+        }
+      ]
+    },
+    {
+      "id": 1406,
+      "name": "Summon Feline King",
+      "eligible": [
+        96
+      ],
+      "direct": [
+        {
+          "classId": 96,
+          "firstLevel": 79
+        }
+      ]
+    },
+    {
+      "id": 1407,
+      "name": "Summon Magnus the Unicorn",
+      "eligible": [
+        104
+      ],
+      "direct": [
+        {
+          "classId": 104,
+          "firstLevel": 79
+        }
+      ]
+    },
+    {
+      "id": 1408,
+      "name": "Summon Spectral Lord",
+      "eligible": [
+        111
+      ],
+      "direct": [
+        {
+          "classId": 111,
+          "firstLevel": 79
+        }
+      ]
+    },
+    {
+      "id": 1424,
+      "name": "Anti-Summoning Field",
+      "eligible": [
+        96,
+        104,
+        111
+      ],
+      "direct": [
+        {
+          "classId": 96,
+          "firstLevel": 80
+        },
+        {
+          "classId": 104,
+          "firstLevel": 80
+        },
+        {
+          "classId": 111,
+          "firstLevel": 80
+        }
+      ]
+    }
+  ],
+  "reviewCandidates": [
+    10,
+    33,
+    67,
+    143,
+    435,
+    1111,
+    1126,
+    1127,
+    1128,
+    1139,
+    1140,
+    1141,
+    1144,
+    1145,
+    1146,
+    1225,
+    1226,
+    1227,
+    1228,
+    1262,
+    1276,
+    1277,
+    1278,
+    1279,
+    1280,
+    1281,
+    1299,
+    1300,
+    1301,
+    1328,
+    1329,
+    1330,
+    1331,
+    1332,
+    1333,
+    1346,
+    1347,
+    1348,
+    1349,
+    1380,
+    1403,
+    1406,
+    1407,
+    1408,
+    1424
+  ],
+  "constraints": {
+    "canonicalIdentity": 256,
+    "independentTapHold": 254,
+    "talentUniqueness": 234,
+    "naturalOnlyWisdomHealth": 232
+  },
+  "pending": [
+    "Define common servitor lifecycle and command rules; do not automatically inherit Panther or cubic contracts",
+    "Review summon replacement, capacity, resource costs and death behavior",
+    "Review racial summon effects and active layouts",
+    "Approve talents and runtime integration"
+  ]
+}
