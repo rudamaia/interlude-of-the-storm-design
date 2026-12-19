@@ -631,3 +631,7 @@ Demonic Blade Dance on Hold E incorporates Poison as an additional periodic dama
 
 ### Decision 228 — Bladedancer level-25 talent redesign (owner approved, option C)
 Retain Dual Weapon Mastery specialization and redesign the two former Fire/Vampire talent choices around dance groups rather than individual dances. Fire and Vampire remain natural acquisitions. Exact group specializations, effects and values require further owner approval; no new numerical modifiers approved. Structured/class-page/runtime synchronization pending.
+
+
+### Decision 230 — Ultimate defensive skill family (owner approved, option B)
+Exclude Ultimate Defense and Ultimate Evasion globally from the MOBA to preserve combat pacing. Review advanced family variants, including Vengeance and Ultimate Escape, for exclusion on the same rationale; audit source identities and mechanics before finalizing variant-specific dispositions. Remove dependencies in combined skills and talents and review vacated slots individually across all affected classes, including previously approved Human Fighter trees. Do not introduce equivalent extreme defensive windows as automatic replacements. Class pages, structured records, progression, handoff, balance backlog and runtime synchronization remain pending.
