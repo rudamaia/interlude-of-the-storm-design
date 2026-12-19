@@ -530,3 +530,7 @@ Shadow Sense (294) grants +3 Accuracy during stealth, adapting the original nigh
 
 ### Decision 205 — Shadow Sense ambush window (owner approved)
 Shadow Sense grants +3 Accuracy while in Stealth and for 3 seconds after exiting Stealth, including the attack that breaks Stealth. This extends decision 204; no nighttime bonus or independent Stealth grant. Exact acquisition mapping and runtime integration remain pending. Structured/runtime and class-page sync pending.
+
+
+### Decision 206 — Palus Knight Magic Resistance specialization (owner approved)
+Level15 Magic Resistance (147) talent adds 100% of the natural flat M.Def contribution, preserving original eligible ancestry and rank progression. Reference rank8 at MOBA15 +28 becomes +56 total; source maximum rank51 +140 becomes +280 total where naturally eligible. No multiplier to whole-character M.Def. Structured/runtime and class-page sync pending.
