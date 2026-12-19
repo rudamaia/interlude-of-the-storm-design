@@ -603,3 +603,7 @@ Dance of Shadows requires continuous formation around the casting Spectral Dance
 
 ### Decision 222 — Dance of Shadows collective revelation (owner approved, option B)
 Detection of any cohort member temporarily reveals the entire cohort to the detecting enemy team. Concealment resumes when no member is detected, provided duration, formation and collective break conditions remain valid. Proximity, towers and explicit reveal mechanics follow decision 219. Decisions 220–221 remain binding. Numeric balance and structured/class-page/runtime synchronization pending.
+
+
+### Decision 222 — Dance of Shadows detection break (owner approved, option C)
+Detection of any camouflaged cohort member by enemy proximity, towers or explicit reveal mechanics permanently ends camouflage for the entire cohort. No automatic re-concealment. Supersedes temporary revelation in decisions 219–220; formation rule 221 remains binding. Owner's latest selection C supersedes preceding selection B. Numerical balance and structured/class-page/runtime synchronization pending.
