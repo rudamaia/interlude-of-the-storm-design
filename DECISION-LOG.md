@@ -607,3 +607,7 @@ Detection of any cohort member temporarily reveals the entire cohort to the dete
 
 ### Decision 222 — Dance of Shadows detection break (owner approved, option C)
 Detection of any camouflaged cohort member by enemy proximity, towers or explicit reveal mechanics permanently ends camouflage for the entire cohort. No automatic re-concealment. Supersedes temporary revelation in decisions 219–220; formation rule 221 remains binding. Owner's latest selection C supersedes preceding selection B. Numerical balance and structured/class-page/runtime synchronization pending.
+
+
+### Decision 223 — Dance of Shadows collective movement (owner approved, option D)
+On successful Dance of Shadows, affected allies automatically follow the casting Spectral Dancer, moving at the caster's movement speed and stopping when the caster stops. An individual movement command overrides automatic following and restores that hero's own movement speed and destination; the command alone does not break camouflage. Decisions 220–222 collective break, formation radius and detection remain binding. All automatic following ends when camouflage ends. Follow resumption, relative formation offsets, navigation/collision handling and numerical movement penalty remain pending. Structured/class-page/runtime synchronization pending.
