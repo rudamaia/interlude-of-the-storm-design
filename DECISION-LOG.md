@@ -587,3 +587,7 @@ Adapt Dance of Shadows into temporary collective camouflage for nearby allies, r
 
 ### Decision 218 — Dance of Shadows binding (owner approved, option A)
 Spectral Dancer Tap R remains Dance of Medusa; Hold R independently casts Dance of Shadows once naturally acquired. Shadows is not part of any auxiliary dance group. Existing shared-slot cooldown rule applies. Exact acquisition, camouflage detection/break conditions, duration, MP and reuse values remain pending. Structured/class-page/runtime synchronization pending.
+
+
+### Decision 219 — Dance of Shadows detection (owner approved, option A)
+Camouflaged heroes are concealed from enemies at distance but detectable by enemy proximity, towers and explicit reveal mechanics. This is camouflage, not unconditional invisibility. Detection radius, duration, movement penalty, break conditions and numeric balance remain pending. Structured/class-page/runtime synchronization pending.
