@@ -75,3 +75,7 @@ The local skill matrix supplies IDs, ranks, class enrollment and presentation re
 ### Performance motions
 
 The dance family uses a dual-sword combat motion in the workshop. Decision 115 excludes the social emote. Demonic Blade Dance #408 keeps its separate magic cast and release sequence.
+
+
+### Decision 249 — Restore original Guard Stance (owner directed)
+Restore Guard Stance (288) as a personal manual auxiliary toggle in Human Knight and Shillien Knight lineages, replacing the invented collective damage-redirection mechanic. Preserve Human Knight MOBA10 adaptation and inherit through Paladin/Dark Avenger and descendants; Shillien Knight natural acquisition C6 43. Use auxiliary 4 for Human Knight lineage (3 already reserved for Deflect Arrow), auxiliary 3 for Shillien Knight lineage (4 Defense Aura, 2 Attack Aura). No displacement or compaction. Tap on/off, continuous MP upkeep, auto-off on insufficient MP; source C6 P.Def +121.8/161.1/212.1/256.5, shield block chance x1.5, upkeep every 5s; exact MP handler and adapted rank progression pending. Human Knight E becomes vacant until branch-specific acquisition. Remove collective radius, ally outlines, redirection and overlap mechanics. Defense Aura remains independent. Shield Fortress decision 248 remains pending. Structured/runtime synchronization and generator checks pending.
