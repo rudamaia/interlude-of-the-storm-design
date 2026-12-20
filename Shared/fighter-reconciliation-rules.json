@@ -433,15 +433,39 @@
         268,
         271
       ],
-      "question": "Use an authored Fatal Counter Mastery as the final level-35 Ghost Sentinel talent?",
-      "recommended": "reduce Fatal Counter MP cost by 20% only; preserve the natural damage/HP curve, bow predicate, cooldown and range",
-      "alternative": "review a different specialization",
-      "rationale": "Shadow Sense rejected by owner. Archery repeats Bow Mastery P.Atk and cannot amplify range. Resource efficiency of a class-specific existing active is a distinct alternative to earlier passive specializations and general Skill Mastery.",
+      "question": "How should Fatal Counter Mastery increase damage for Ghost Sentinel's final level-35 talent?",
+      "recommended": "A: add 50% to the existing missing-HP damage bonus only; preserve base damage",
+      "alternative": "B: add 25% to that bonus only; C: increase total Fatal Counter skill damage by 20% regardless of caster HP",
+      "rationale": "Owner requested damage rather than MP efficiency. Specialize the existing active's distinctive risk/reward scaling without repeating Bow Mastery or Critical Power and without amplifying range. Values are proposals for balance validation.",
       "activeSpecializationReview": true,
       "proposedDesignKey": "talent:fatal-counter-mastery",
       "linkedActiveBinding": "Hold W",
-      "proposedMpCostMultiplier": 0.8,
-      "replacement": null
+      "replacement": null,
+      "revision": 2,
+      "supersededProposal": "MP cost reduction rejected by owner; no MP change",
+      "damageProposalOptions": {
+        "A": {
+          "missingHpDamageBonusMultiplier": 1.5,
+          "baseDamageMultiplier": 1
+        },
+        "B": {
+          "missingHpDamageBonusMultiplier": 1.25,
+          "baseDamageMultiplier": 1
+        },
+        "C": {
+          "totalSkillDamageMultiplier": 1.2
+        }
+      },
+      "preserve": {
+        "mpCost": true,
+        "hpCost": true,
+        "cooldown": true,
+        "range": true,
+        "bowPredicate": true,
+        "hpAtRelease": true,
+        "otherSkills": true,
+        "lethalProbability": true
+      }
     }
   },
   "rejectedTalentProposals": [

@@ -105,7 +105,14 @@ def compile_review(root):
             not any(p["state"] in ("excluded", "natural_only") for p in shared.active_policies(registry, sid, cid)) and
             proposal["tier"] == row["level"] + 5 and
             proposal["proposedDesignKey"].startswith("talent:") and
-            0 < proposal["proposedMpCostMultiplier"] < 1,
+            proposal["preserve"] == {"mpCost": True, "hpCost": True, "cooldown": True,
+                                      "range": True, "bowPredicate": True, "hpAtRelease": True,
+                                      "otherSkills": True, "lethalProbability": True} and
+            "proposedMpCostMultiplier" not in proposal and
+            proposal["damageProposalOptions"] == {
+                "A": {"missingHpDamageBonusMultiplier": 1.5, "baseDamageMultiplier": 1},
+                "B": {"missingHpDamageBonusMultiplier": 1.25, "baseDamageMultiplier": 1},
+                "C": {"totalSkillDamageMultiplier": 1.2}},
             "active specialization proposal lacks eligible reviewed binding or valid scope")
     else:
         shared.require(recon.choice_source_ids(proposal).issubset(

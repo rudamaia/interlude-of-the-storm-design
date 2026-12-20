@@ -42,7 +42,14 @@ class FighterReviewTests(unittest.TestCase):
         self.assertTrue(proposed["activeSpecializationReview"])
         self.assertEqual(proposed["proposedDecision"], 272)
         self.assertEqual(proposed["linkedActiveBinding"], "Hold W")
-        self.assertEqual(proposed["proposedMpCostMultiplier"], 0.8)
+        self.assertEqual(proposed["revision"], 2)
+        self.assertNotIn("proposedMpCostMultiplier", proposed)
+        self.assertEqual(proposed["damageProposalOptions"]["A"],
+                         {"missingHpDamageBonusMultiplier": 1.5, "baseDamageMultiplier": 1})
+        self.assertEqual(proposed["damageProposalOptions"]["B"],
+                         {"missingHpDamageBonusMultiplier": 1.25, "baseDamageMultiplier": 1})
+        self.assertEqual(proposed["damageProposalOptions"]["C"], {"totalSkillDamageMultiplier": 1.2})
+        self.assertTrue(all(proposed["preserve"].values()))
         archer = shared.read(shared.ROOT, "Shared/archer-design.json")
         ghost = archer["darkOverrides"]["ghostSentinel"]
         self.assertEqual(ghost["talents35Review"]["choices"], [330, 225, None])

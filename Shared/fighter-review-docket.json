@@ -59,9 +59,32 @@
   ],
   "nextDecisionProposal": {
     "activeSpecializationReview": true,
-    "alternative": "review a different specialization",
+    "alternative": "B: add 25% to that bonus only; C: increase total Fatal Counter skill damage by 20% regardless of caster HP",
     "classId": 109,
+    "damageProposalOptions": {
+      "A": {
+        "baseDamageMultiplier": 1,
+        "missingHpDamageBonusMultiplier": 1.5
+      },
+      "B": {
+        "baseDamageMultiplier": 1,
+        "missingHpDamageBonusMultiplier": 1.25
+      },
+      "C": {
+        "totalSkillDamageMultiplier": 1.2
+      }
+    },
     "linkedActiveBinding": "Hold W",
+    "preserve": {
+      "bowPredicate": true,
+      "cooldown": true,
+      "hpAtRelease": true,
+      "hpCost": true,
+      "lethalProbability": true,
+      "mpCost": true,
+      "otherSkills": true,
+      "range": true
+    },
     "priorDecisions": [
       234,
       267,
@@ -70,13 +93,14 @@
     ],
     "proposedDecision": 272,
     "proposedDesignKey": "talent:fatal-counter-mastery",
-    "proposedMpCostMultiplier": 0.8,
-    "question": "Use an authored Fatal Counter Mastery as the final level-35 Ghost Sentinel talent?",
-    "rationale": "Shadow Sense rejected by owner. Archery repeats Bow Mastery P.Atk and cannot amplify range. Resource efficiency of a class-specific existing active is a distinct alternative to earlier passive specializations and general Skill Mastery.",
-    "recommended": "reduce Fatal Counter MP cost by 20% only; preserve the natural damage/HP curve, bow predicate, cooldown and range",
+    "question": "How should Fatal Counter Mastery increase damage for Ghost Sentinel's final level-35 talent?",
+    "rationale": "Owner requested damage rather than MP efficiency. Specialize the existing active's distinctive risk/reward scaling without repeating Bow Mastery or Critical Power and without amplifying range. Values are proposals for balance validation.",
+    "recommended": "A: add 50% to the existing missing-HP damage bonus only; preserve base damage",
     "replacement": null,
+    "revision": 2,
     "sourceId": 314,
     "status": "not approved",
+    "supersededProposal": "MP cost reduction rejected by owner; no MP change",
     "tier": 35
   },
   "rogueInputConflicts": [
