@@ -40,8 +40,54 @@ const sourceRankLevel=(c,id)=>{
  return rows.length?Math.min(...rows.map(r=>r[2])):null;
 };
 function slotIdentity(s){return JSON.stringify([s.key,s.id??s.label,s.weapons??[],s.minCharges,s.maxCharges,s.talent])}
-function timelineCard(kind,title,meta,id,level){
- return '<article class="timeline-card '+kind+'"><div class="timeline-copy"><div class="event-meta"><span class="event-type">'+({active:'Ativa',passive:'Passiva',talent:'Talento',gate:'Marco'}[kind])+'</span>'+ (level?' <span>Lv '+level+'</span>':'')+'</div><strong>'+(id?'<a href="#skill/'+encodeURIComponent(id)+'">'+e(title)+'</a>':e(title))+'</strong>'+(meta?'<small>'+e(meta)+'</small>':'')+'</div>'+(id?icon(id):'')+'</article>';
+const numberFormat=n=>Number(n).toLocaleString('pt-BR',{maximumFractionDigits:3});
+function approvedEffect(id,rank){
+ const v=D.passiveConversions.approvedMagnitudes[String(id)];
+ const f=P.fallbacks[String(id)];
+ const range=values=>rank&&values[rank-1]!=null?numberFormat(values[rank-1]):values.map(numberFormat).join(' / ');
+ if(v){
+  if(v.accuracy!=null)return '+'+v.accuracy+' Accuracy · 0 MP';
+  if(v.criticalDamageFlat)return '+'+range(v.criticalDamageFlat)+' dano crítico básico · 0 MP';
+  if(v.darkResistancePercent)return '+'+range(v.darkResistancePercent)+'% Resistência Dark · 0 MP';
+  if(v.flatPDefRanks)return '+'+range(v.flatPDefRanks)+' P.Def · ×'+numberFormat(v.shieldBlockChanceMultiplier)+' chance de bloqueio';
+  if(v.additionalShieldDefenseEndpoints)return '+'+v.additionalShieldDefenseEndpoints.map(numberFormat).join('–')+' defesa de escudo adicional · evolui Guard Stance';
+ }
+ if(f&&f.designScope==='approved_reviewed'){
+  const m=f.magnitude;
+  if(m.ranks)return range(m.ranks)+' '+m.unit+' · 0 MP';
+  return magnitude(f)+' · 0 MP';
+ }
+ return null;
+}
+function sourceMetrics(id,rank,kind){
+ const rows=D.sourceStats?.[String(id)]??{};
+ const selected=rank?rows[String(rank)]:null;
+ const all=rank?(selected?[selected]:[]):Object.values(rows);
+ const value=(field,scale=1)=>{
+  const values=all.map(r=>r[field]).filter(v=>v!=null&&v>=0).map(v=>v/scale);
+  if(!values.length)return null;
+  const min=Math.min(...values),max=Math.max(...values);
+  return min===max?numberFormat(min):numberFormat(min)+'–'+numberFormat(max);
+ };
+ if(kind==='active'){
+  const parts=[value('power')!==null?'Potência '+value('power'):null,value('mp')!==null?'MP '+value('mp'):null,all.some(r=>r.mpInitial>0)?'MP inicial '+value('mpInitial'):null,all.some(r=>r.hp>0)?'HP '+value('hp'):null,value('reuseMs',1000)!==null?'CD '+value('reuseMs',1000)+'s':null];
+  return parts.filter(Boolean).join(' · ');
+ }
+ const ops=(selected?.effects??all[0]?.effects??[]).slice(0,2).map(o=>{
+  const symbol=o.operation==='mul'?'×':o.operation==='sub'?'−':o.operation==='add'?'+':'';
+  return symbol+numberFormat(o.value)+' '+o.stat+(o.condition_xml?' (cond.)':'');
+ });
+ return ops.join(' · ')+(ops.length&&!rank?' (primeiro rank documentado)':'');
+}
+function cardMetrics(id,kind,rank){
+ if(!id)return '';
+ const approved=approvedEffect(id,rank);
+ if(approved)return '<small class="metric approved"><b>Design aprovado</b> '+e(approved)+'</small>';
+ const ref=sourceMetrics(id,rank,kind);
+ return ref?'<small class="metric reference"><b>Fonte</b> '+e(ref)+'</small>':'';
+}
+function timelineCard(kind,title,meta,id,level,rank){
+ return '<article class="timeline-card '+kind+'"><div class="timeline-copy"><div class="event-meta"><span class="event-type">'+({active:'Ativa',passive:'Passiva',talent:'Talento',gate:'Marco'}[kind])+'</span>'+ (level?' <span>Lv '+level+'</span>':'')+'</div><strong>'+(id?'<a href="#skill/'+encodeURIComponent(id)+'">'+e(title)+'</a>':e(title))+'</strong>'+(meta?'<small>'+e(meta)+'</small>':'')+cardMetrics(id,kind,rank)+'</div>'+(id?icon(id):'')+'</article>';
 }
 const endLevel=c=>c.level===1?9:c.level===10?19:c.level===20?29:40;
 const effectiveLevel=level=>level<=10?1+(level-1)*19/9:level<=20?20+(level-10)*2:level<=30?40+(level-20)*2.8:68+(level-30)*1.2;
@@ -91,7 +137,7 @@ function timelineStage(c){
   start.passive.push(timelineCard('passive',name(id),(P.fallbacks[id]?'Fallback · 0 MP · sem tecla':'Natural · sem tecla')+(sourceRankLevel(c,id)!=null?' · Fonte Lv '+sourceRankLevel(c,id):''),id,c.level));
  }
  for(const row of rankEvents(c)){
-  event(row.lv)[row.kind].push(timelineCard(row.kind,name(row.id)+' · rank '+row.rank,'C2 ref. · Fonte Lv '+row.source,row.id,row.lv));
+  event(row.lv)[row.kind].push(timelineCard(row.kind,name(row.id)+' · rank '+row.rank,'C2 ref. · Fonte Lv '+row.source,row.id,row.lv,row.rank));
  }
  const tier=event(c.tier);
  tier.gate.push(timelineCard('gate',c.level===1?'Tattoo — primeira escolha':'Escolha de talento',c.level===1?'Ajuste de atributo, sem talento de classe':'Escolher uma das três alternativas',null,c.tier));
@@ -189,8 +235,14 @@ function skillPage(id){
  const actions=sorted.filter(c=>c.reviewed&&c.slots.some(s=>String(s.id)===id));
  const natural=sorted.filter(c=>c.reviewed&&c.natural.includes(id));
  let html=hero(s.name,'Identidade '+id+' · definição compartilhada entre classes.',suggestion('Skill: '+s.name,'Habilidade '+id+' — '+s.name+'\nMudança sugerida:\nRacional:'),'Habilidade');
- if(f)html+='<div class="panel"><span class="tag ok">'+e(scopes[f.designScope])+'</span><h2>'+e(magnitude(f))+'</h2><p>'+e(f.reason)+'</p><p>Gate: '+e(f.gate)+' · 0 MP · sem ação.</p><a href="#buffs">Família e providers</a></div>';
+ if(f)html+='<div class="panel"><span class="tag '+(f.designScope==='source_policy_only'?'warn':'ok')+'">'+e(scopes[f.designScope])+'</span><h2>'+e(magnitude(f))+'</h2><p>'+e(f.reason)+'</p><p>Gate: '+e(f.gate)+(f.designScope==='source_policy_only'?' · sem concessão aprovada':' · 0 MP · sem ação')+'.</p><a href="#buffs">Família e providers</a></div>';
  else if(inv)html+='<div class="note">'+e(inv.reason)+'</div>';
+ const approved=approvedEffect(id);
+ if(approved&&!f)html+='<div class="panel"><span class="tag ok">Design aprovado</span><p>'+e(approved)+'</p></div>';
+ const ranks=D.sourceStats?.[id]??{};
+ if(Object.keys(ranks).length){
+  html+='<h2>Valores originais por rank</h2><p>Referência C6; potência não é dano final. Não substitui conversões, ajustes aprovados ou o balanceamento de partida.</p><div class="table-scroll"><table><thead><tr><th>Rank</th><th>Potência / MP / cooldown</th><th>Operações de atributo</th></tr></thead><tbody>'+Object.keys(ranks).map(rank=>'<tr><td>'+e(rank)+'</td><td>'+e(sourceMetrics(id,rank,'active')||'—')+'</td><td>'+e(sourceMetrics(id,rank,'passive')||'—')+'</td></tr>').join('')+'</tbody></table></div>';
+ }
  if(s.design)html+='<div class="panel"><h3>Especialização de design</h3><p>'+e(s.design.canonicalRef||s.design.kind||'Talento compartilhado registrado nas reconciliações.')+'</p></div>';
  for(const [k,desc] of Object.entries(s.description||{}))html+='<h2>'+e(k)+' · descrição de referência</h2><p>'+e(desc)+'</p>';
  function links(title,arr){return '<h2>'+title+'</h2>'+(arr.length?'<div class="pills">'+arr.map(c=>'<a class="pill" href="#class/'+c.id+'">'+e(c.name)+'</a>').join('')+'</div>':'<p>Nenhum registro nesta categoria.</p>')}
@@ -220,6 +272,14 @@ function render(){
  if(section==='skills'){renderSkillList();document.querySelector('#skillSearch').addEventListener('input',renderSkillList)}
  showTree();window.scrollTo(0,0);
 }
+let navigationOpen=true;
+const navToggle=document.querySelector('#toggleClasses');
+function setNavigation(open){
+ navigationOpen=open;
+ document.body.classList.toggle('navigation-hidden',!open);
+ navToggle.setAttribute('aria-expanded',String(open));
+}
+navToggle.addEventListener('click',()=>setNavigation(!navigationOpen));
 search.addEventListener('input',showTree);
 for(const b of document.querySelectorAll('[data-filter]'))b.addEventListener('click',()=>{filter=b.dataset.filter;for(const a of document.querySelectorAll('[data-filter]'))a.setAttribute('aria-pressed',String(a===b));showTree()});
 window.addEventListener('hashchange',render);render();

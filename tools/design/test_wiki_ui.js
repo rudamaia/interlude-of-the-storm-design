@@ -28,3 +28,20 @@ for(const id of evalJS('Object.keys(C).filter(id=>C[id].reviewed)')){
  assert.deepStrictEqual(Array.from(levels),Array.from(levels).sort((a,b)=>a-b));
 }
 console.log('Wiki UI: 27 stages, 25 gates, icons, chronology, 20 weapon previews, class detail passed');
+assert(html.includes('Design aprovado')&&html.includes('Fonte</b>'));
+assert(evalJS('approvedEffect(256)')==='+2 Accuracy · 0 MP');
+assert(evalJS('approvedEffect(77,2)').includes('6 percent P.Atk'));
+assert(evalJS('sourceMetrics(1,1,"active")').includes('Potência 431'));
+assert(evalJS('sourceMetrics(1,1,"active")').includes('CD 13s'));
+assert(evalJS('skillPage("1")').includes('Valores originais por rank'));
+const version=fs.readFileSync(path.join(dir,'_site/version.txt'),'utf8').trim();
+assert(/^[a-f0-9]{12}$/.test(version));
+const shell=fs.readFileSync(path.join(dir,'_site/index.html'),'utf8');
+for(const asset of ['data.js','app.js','styles.css'])assert(shell.includes(asset+'?v='+version));
+assert(shell.includes('versão '+version));
+console.log('Numeric evidence, approved precedence and cache version passed');
+assert(shell.includes('id="classNavigation"'));
+assert(shell.includes('id="toggleClasses"')&&shell.includes('aria-expanded="true"'));
+assert(!fs.readFileSync(path.join(dir,'wiki/styles.css'),'utf8').includes('.atlas-view aside{display:none}'));
+assert(evalJS('navigationOpen')===true);
+console.log('Class navigation visible by default');

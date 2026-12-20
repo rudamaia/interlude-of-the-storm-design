@@ -32,3 +32,17 @@ python3 -m http.server 8000 --directory _site
 
 GitHub Pages builds and validates the site from main. Suggestions open a prefilled
 GitHub issue for the user to review and submit (if Issues are enabled).
+
+## Publication and numeric evidence
+
+The build fingerprints HTML, CSS, JavaScript and the generated data, adds the
+same content-version query to every script/style URL, shows the fingerprint in
+the footer, and publishes version.txt. This avoids mixing assets from different
+releases. A hard reload or a fresh URL query bypasses an older cached HTML page.
+
+Timeline cards and skill pages use the rank tables and stat operations already
+in Reference/fighter. They never treat raw source power as final damage or raw
+cooldown as an approved MOBA value. Approved passive-conversion and fallback
+magnitudes override original data in the timeline. Source-only eligibility does
+not turn into an approved grant. Numeric tuning and gameplay validation remain
+separate.

@@ -90,3 +90,12 @@ class WikiTests(unittest.TestCase):
                 if sid.isdigit(): self.assertIn(sid,assets['skills'])
             self.assertNotIn('226',c['natural'])
             self.assertNotIn('148',c['natural'])
+
+    def test_numeric_reference_is_not_approval(self):
+        stats=self.d['sourceStats']
+        self.assertEqual(stats['1']['1']['power'],431)
+        self.assertEqual(stats['1']['1']['mp'],47)
+        self.assertEqual(stats['1']['1']['reuseMs'],13000)
+        self.assertEqual(stats['4']['2']['mp'],21)
+        self.assertEqual(self.d['passiveConversions']['approvedMagnitudes']['256']['accuracy'],2)
+        self.assertIn('effects',stats['141']['1'])

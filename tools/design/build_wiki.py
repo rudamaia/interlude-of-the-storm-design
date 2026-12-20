@@ -22,6 +22,45 @@ def group_slots(slots):
 def read(path):
     return json.loads((ROOT / path).read_text())
 
+def source_skill_stats():
+    """Expose original numeric evidence, not approved MOBA damage or cooldowns."""
+    base=ROOT/'Reference/fighter'
+    stats={}
+    def row(sid,rank):
+        return stats.setdefault(str(sid),{}).setdefault(str(rank),{})
+    def number(v):
+        if v is None or v=='': return None
+        try:
+            n=float(v)
+            return int(n) if n.is_integer() else n
+        except (ValueError,TypeError): return None
+    def fields(target, raw, mapping):
+        for src,dst in mapping.items():
+            v=number(raw.get(src))
+            if v is not None: target.setdefault(dst,v)
+    physical={'power':'power','mpConsume':'mp','reuseDelay':'reuseMs','hitTime':'hitMs','castRange':'range'}
+    magic={'power':'power','mp_initial':'mpInitial','mp_consume':'mp','hp_consume':'hp','reuse_ms':'reuseMs','hit_ms':'hitMs','cast_range':'range'}
+    for file,mapping in [('fighter-physical-skill-source.csv',physical),('fighter-magic-heal-source.csv',magic)]:
+        with (base/file).open() as f:
+            for r in csv.DictReader(f):
+                fields(row(r['id'],r['rank']),r,mapping)
+    for skill in json.loads((base/'fighter-active-effects-source.json').read_text()):
+        for rank in range(1,skill['ranks']+1):
+            raw={}
+            for key,value in skill['sets'].items():
+                if value.startswith('#'):
+                    values=skill['tables'].get(value,[])
+                    value=values[rank-1] if len(values)>=rank else None
+                raw[key]=value
+            fields(row(skill['id'],rank),raw,{**physical,'mpInitialConsume':'mpInitial','hpConsume':'hp'})
+    for file in ('fighter-passive-talent-operations.json','fighter-mastery-effects.json'):
+        for r in json.loads((base/file).read_text()):
+            target=row(r.get('id',r.get('skill_id')),r['rank'])
+            op={k:r[k] for k in ('operation','stat','value','condition_xml')}
+            effects=target.setdefault('effects',[])
+            if op not in effects: effects.append(op)
+    return {sid:{rank:r for rank,r in ranks.items() if r} for sid,ranks in stats.items()}
+
 def build_data():
     hierarchy = read('Shared/class-hierarchy.json')['classes']
     source = read('Shared/source-acquisitions.json')
@@ -162,7 +201,7 @@ def build_data():
         nodes[cid]=c
     with (ROOT/'fighter-gear.tsv').open() as f:
         gear=list(csv.DictReader(f,delimiter='\t'))
-    return {'gear':gear,'classes':nodes,'skills':skills,'policy':policy,'passiveConversions':globals_['passiveConversions'],'counts':{'classes':len(nodes),'reviewed':len(roster),'sourceSkills':len(source['skills'])},'decision':292}
+    return {'sourceStats':source_skill_stats(),'gear':gear,'classes':nodes,'skills':skills,'policy':policy,'passiveConversions':globals_['passiveConversions'],'counts':{'classes':len(nodes),'reviewed':len(roster),'sourceSkills':len(source['skills'])},'decision':292}
 
 def load_icon_assets():
     assets=ROOT/'wiki/assets'
@@ -183,7 +222,7 @@ def load_icon_assets():
 def main():
     p=argparse.ArgumentParser();p.add_argument('--output',type=Path,default=ROOT/'_site');a=p.parse_args()
     a.output.mkdir(parents=True,exist_ok=True)
-    for name in ('index.html','styles.css','app.js'):
+    for name in ('styles.css','app.js'):
         shutil.copyfile(ROOT/'wiki'/name,a.output/name)
     data=build_data()
     data['icons']={}
@@ -192,7 +231,21 @@ def main():
         dest.mkdir(parents=True,exist_ok=True)
         data['icons'][kind]=list(images)
         for sid,png in images.items(): (dest/(sid+'.png')).write_bytes(png)
+    # Content-addressed URL for all scripts/styles, even when a deployed HTML
+    # document is revisited from an older browser cache.
+    payload=json.dumps(data,ensure_ascii=False,separators=(',',':'))
+    digest=hashlib.sha256(payload.encode())
+    for name in ('app.js','styles.css','index.html'):
+        digest.update((ROOT/'wiki'/name).read_bytes())
+    version=digest.hexdigest()[:12]
+    data['buildVersion']=version
     (a.output/'data.js').write_text('window.DESIGN = '+json.dumps(data,ensure_ascii=False,separators=(',',':'))+';\n')
+    html=(ROOT/'wiki/index.html').read_text()
+    for name in ('styles.css','data.js','app.js'):
+        html=html.replace('"'+name+'"','"'+name+'?v='+version+'"')
+    html=html.replace('<!-- BUILD_VERSION -->',' · versão '+version)
+    (a.output/'index.html').write_text(html)
+    (a.output/'version.txt').write_text(version+'\n')
     (a.output/'.nojekyll').touch()
     print('Built design wiki:',a.output)
 
