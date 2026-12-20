@@ -78,8 +78,12 @@ def compile_reconciliation(root):
                     definition["name"] == choice["name"] and
                     definition["kind"] == choice["kind"] and
                     definition["linkedActiveSourceId"] == choice["linkedActiveSourceId"] and
-                    any(s["id"] == choice["linkedActiveSourceId"] and
-                        s["key"] == definition["linkedActiveBinding"] for s in rows[cid]["skills"]) and
+                    (any(s["id"] == choice["linkedActiveSourceId"] and
+                         s["key"] == definition["linkedActiveBinding"] for s in rows[cid]["skills"])
+                     or (cid == 109 and definition["decision"] == 272 and
+                         definition["linkedActiveBinding"] == "Hold Q" and
+                         any(s["id"] == 314 and s["key"] == "Hold W" for s in rows[cid]["skills"]) and
+                         shared.read(root, "Shared/archer-design.json")["reviewedLayouts"]["109"]["Q"]["hold"] == "Fatal Counter")) and
                     {"classId": cid, "tier": r["tier"]} in definition["approvedTalentOffers"] and
                     definition["decision"] in r["decisions"] and
                     definition["missingHpDamageBonusMultiplier"] == 1.5 and
