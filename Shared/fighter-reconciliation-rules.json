@@ -430,20 +430,7 @@
   ],
   "reviewProgress": {
     "lastApprovedDecision": {
-      "decision": 274,
-      "classIds": [
-        90,
-        91
-      ],
-      "sourceId": 368,
-      "option": "C",
-      "revision": 2,
-      "disposition": "defer to dedicated all-class ultimate review; preserve existing Human Vengeance provisionally"
-    },
-    "nextDecisionProposal": {
-      "status": "not approved",
-      "proposedDecision": 275,
-      "reviewKind": "rogue_auxiliary_review",
+      "decision": 275,
       "classIds": [
         8,
         93,
@@ -455,38 +442,52 @@
         356,
         131
       ],
-      "priorDecisions": [
-        171,
-        191,
-        192,
-        256
+      "option": "A",
+      "bindings": {
+        "256": 1,
+        "356": 3,
+        "131": 3
+      }
+    },
+    "nextDecisionProposal": {
+      "status": "not approved",
+      "proposedDecision": 276,
+      "reviewKind": "rogue_auxiliary_review",
+      "classIds": [
+        35,
+        36,
+        37,
+        108,
+        109
       ],
-      "question": "Resolve auxiliary 1 conflicts for Accuracy and the Human Rogue descendants' selected timed buffs?",
-      "recommended": "A: reserve auxiliary 1 for Accuracy when eligible; move selected Focus Chance (Treasure Hunter/Adventurer) and Hawk Eye (Hawkeye/Sagittarius) to auxiliary 3",
-      "alternative": "B: preserve Focus Chance/Hawk Eye on auxiliary 1 and move Accuracy to auxiliary 3 in those descendants only",
-      "rationale": "Keep shared Accuracy input consistent across class trees; auxiliary 3 is unassigned in the reviewed Human Rogue paths, and the two selected buffs occur in separate branches. This decision concerns input only, not availability, effects, stacking, talent exclusivity or MP cost.",
+      "skillIds": [
+        77,
+        312
+      ],
+      "priorDecisions": [
+        179,
+        239,
+        256,
+        275
+      ],
+      "question": "Resolve the Assassin lineage auxiliary 2 collision between Attack Aura and Vicious Stance?",
+      "recommended": "A: preserve standard Vicious Stance auxiliary 2 when eligible; move inherited Attack Aura to auxiliary 3 only on promotion to Assassin and its descendants. Keep Accuracy 1 and Defense Aura 4.",
+      "alternative": "B: retain Attack Aura auxiliary 2 through Assassin ancestry; put Vicious Stance on auxiliary 3 as an explicit Assassin-only exception.",
+      "rationale": "The two existing assignments collide. Auxiliary 3 is unassigned in the reviewed Assassin paths; both choices preserve effects and availability. A keeps the shared Vicious Stance control consistent, but explicitly moves Attack Aura at promotion. No changes to other Dark Fighter paths.",
       "conflictGroups": [
         {
           "classes": [
-            8,
-            93
+            35,
+            36,
+            37,
+            108,
+            109
           ],
           "skillIds": [
-            256,
-            356
+            77,
+            312
           ],
-          "slot": "auxiliary 1"
-        },
-        {
-          "classes": [
-            9,
-            92
-          ],
-          "skillIds": [
-            256,
-            131
-          ],
-          "slot": "auxiliary 1"
+          "slot": "auxiliary 2"
         }
       ],
       "replacement": null

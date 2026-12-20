@@ -479,6 +479,17 @@
       "preservePriorOffensiveEffects": true,
       "sourceRangeEvidencePreserved": true,
       "balanceValidationPending": true
+    },
+    "humanAuxiliaryReview": {
+      "decision": 275,
+      "classIds": [
+        9,
+        92
+      ],
+      "accuracyAuxiliary": 1,
+      "hawkEyeAuxiliary": 3,
+      "canonicalRef": "rogue-design.json#approvedAuxiliaryBindings",
+      "preserveTalentGate": true
     }
   },
   "reviewedLayouts": {

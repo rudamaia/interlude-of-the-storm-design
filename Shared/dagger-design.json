@@ -503,6 +503,17 @@
       "rangeBonus": false,
       "preserveNaturalRanksAndPredicates": true,
       "balanceValidationPending": true
+    },
+    "humanAuxiliaryReview": {
+      "decision": 275,
+      "classIds": [
+        8,
+        93
+      ],
+      "accuracyAuxiliary": 1,
+      "focusChanceAuxiliary": 3,
+      "canonicalRef": "rogue-design.json#approvedAuxiliaryBindings",
+      "preserveTalentGate": true
     }
   },
   "reviewedOverrides": {

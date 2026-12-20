@@ -9,7 +9,7 @@
       "256": 1,
       "312": 2
     },
-    "auxiliaryBindingsStatus": "Reference bindings from 171 and 179, not final Rogue allocation"
+    "auxiliaryBindingsStatus": "Accuracy auxiliary 1 approved by 275 when eligible; Vicious Stance auxiliary 2 reference, Assassin collision pending"
   },
   "shared": [
     {
@@ -605,7 +605,7 @@
     }
   ],
   "proposedSharedBindings": {
-    "status": "not approved",
+    "status": "partial: aux1 approved by 275; other proposed bindings pending",
     "Q": {
       "tap": 16,
       "hold": 96
@@ -679,40 +679,6 @@
     }
   },
   "controlConflicts": [
-    {
-      "classes": [
-        8,
-        93
-      ],
-      "skillIds": [
-        256,
-        356
-      ],
-      "slot": "auxiliary 1",
-      "decisions": [
-        171,
-        191,
-        256
-      ],
-      "status": "unresolved; Focus Chance explicitly approved on auxiliary 1; Rogue Accuracy allocation proposed"
-    },
-    {
-      "classes": [
-        9,
-        92
-      ],
-      "skillIds": [
-        256,
-        131
-      ],
-      "slot": "auxiliary 1",
-      "decisions": [
-        171,
-        192,
-        256
-      ],
-      "status": "unresolved; Hawk Eye explicitly approved on auxiliary 1; Rogue Accuracy allocation proposed"
-    },
     {
       "classes": [
         35,
@@ -808,5 +774,82 @@
       "preserveNaturalRanks": true,
       "balanceValidationPending": true
     }
+  },
+  "resolvedControlConflicts": [
+    {
+      "classes": [
+        8,
+        93
+      ],
+      "skillIds": [
+        256,
+        356
+      ],
+      "slot": "auxiliary 1",
+      "decisions": [
+        171,
+        191,
+        256
+      ],
+      "status": "resolved",
+      "resolutionDecision": 275,
+      "resolution": {
+        "256": 1,
+        "356": 3
+      }
+    },
+    {
+      "classes": [
+        9,
+        92
+      ],
+      "skillIds": [
+        256,
+        131
+      ],
+      "slot": "auxiliary 1",
+      "decisions": [
+        171,
+        192,
+        256
+      ],
+      "status": "resolved",
+      "resolutionDecision": 275,
+      "resolution": {
+        "256": 1,
+        "131": 3
+      }
+    }
+  ],
+  "approvedAuxiliaryBindings": {
+    "decision": 275,
+    "accuracy": {
+      "sourceId": 256,
+      "auxiliary": 1,
+      "whenEligible": true
+    },
+    "classSpecificBuffs": [
+      {
+        "sourceId": 356,
+        "classIds": [
+          8,
+          93
+        ],
+        "auxiliary": 3,
+        "requiresSelectedTalent": true
+      },
+      {
+        "sourceId": 131,
+        "classIds": [
+          9,
+          92
+        ],
+        "auxiliary": 3,
+        "requiresSelectedTalent": true
+      }
+    ],
+    "preserveEffectsCostsAndEligibility": true,
+    "availabilityReviewPending": true,
+    "noDynamicCompaction": true
   }
 }

@@ -114,11 +114,21 @@ def compile_review(root):
     rogue = shared.read(root, "Shared/rogue-design.json")
     if proposal.get("reviewKind") == "rogue_auxiliary_review":
         conflicts = [{k: x[k] for k in ("classes", "skillIds", "slot")} for x in rogue["controlConflicts"]]
-        shared.require(not pending and proposal["classIds"] == [8,93,9,92] and
-                       proposal["skillIds"] == [256,356,131] and
+        approved_aux = rogue["approvedAuxiliaryBindings"]
+        shared.require(approved_aux["decision"] == 275 and approved_aux["accuracy"] ==
+                       {"sourceId": 256, "auxiliary": 1, "whenEligible": True} and
+                       approved_aux["classSpecificBuffs"] == [
+                           {"sourceId": 356, "classIds": [8,93], "auxiliary": 3, "requiresSelectedTalent": True},
+                           {"sourceId": 131, "classIds": [9,92], "auxiliary": 3, "requiresSelectedTalent": True}] and
+                       approved_aux["preserveEffectsCostsAndEligibility"] and
+                       len(rogue["resolvedControlConflicts"]) == 2 and
+                       all(x["resolutionDecision"] == 275 for x in rogue["resolvedControlConflicts"]),
+                       "approved Human Rogue bindings not preserved")
+        shared.require(not pending and proposal["classIds"] == [35,36,37,108,109] and
+                       proposal["skillIds"] == [77,312] and
                        all(x in conflicts for x in proposal["conflictGroups"]) and
-                       len(proposal["conflictGroups"]) == 2 and
-                       rogue["proposedSharedBindings"]["aux1"] == 256 and
+                       len(proposal["conflictGroups"]) == 1 and
+                       rogue["proposedSharedBindings"]["aux2"] == 312 and
                        all(str(x) in source for x in proposal["skillIds"]),
                        "Rogue input proposal no longer matches unresolved auxiliary conflicts")
     else:
@@ -194,6 +204,7 @@ def compile_review(root):
         "resolvedRangeReviews": [snipe],
         "rejectedTalentProposals": list(rejected.values()),
         "rogueInputConflicts": rogue["controlConflicts"],
+        "resolvedRogueInputConflicts": rogue["resolvedControlConflicts"],
         "advancedDefensiveVariantReviews": defense,
         "deferredUltimateReview": ultimate_review,
         "lastApprovedDecision": progress["lastApprovedDecision"],
