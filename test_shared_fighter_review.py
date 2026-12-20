@@ -12,7 +12,7 @@ class FighterReviewTests(unittest.TestCase):
 
     def test_all_pending_issues_are_reviewed_not_chosen(self):
         self.assertEqual(self.report["counts"]["classesWithPendingTalents"], 8)
-        self.assertEqual(self.report["counts"]["pendingTalentIssues"], 13)
+        self.assertEqual(self.report["counts"]["pendingTalentIssues"], 12)
         self.assertTrue(all(r["selectedReplacement"] is None for r in self.classes.values()))
 
     def test_excluded_and_specialized_ids_not_proposed(self):
@@ -22,13 +22,15 @@ class FighterReviewTests(unittest.TestCase):
                 self.assertFalse(forbidden & {s["sourceId"] for s in row[key]})
         self.assertNotIn(153, {s["sourceId"] for s in self.classes[90]["eligibleLegacyPassiveCandidates"]})
 
-    def test_257_approved_258_not_selected(self):
+    def test_258_approved_259_not_selected(self):
         approved = self.report["lastApprovedDecision"]
-        self.assertEqual((approved["decision"], approved["retainedTier"], approved["retiredTier"]), (257, 15, 35))
+        self.assertEqual((approved["decision"], approved["sourceId"], approved["tier"]), (258, 429, 35))
         proposed = self.report["nextDecisionProposal"]
-        self.assertEqual(proposed["sourceId"], 429)
+        self.assertEqual(proposed["sourceId"], 147)
         self.assertEqual(proposed["status"], "not approved")
         self.assertIsNone(proposed["replacement"])
+        self.assertEqual([x["sourceId"] for x in self.classes[90]["approvedIndividualChoices"]], [429])
+        self.assertNotIn(429, {x["sourceId"] for x in self.classes[90]["eligibleLegacyPassiveCandidates"]})
 
     def test_weapon_constraints(self):
         for cid, forbidden in ((88, 216), (92, 209), (93, 208)):

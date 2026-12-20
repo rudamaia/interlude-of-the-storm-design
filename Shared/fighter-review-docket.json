@@ -39,15 +39,14 @@
   "counts": {
     "advancedDefensiveVariantReviews": 3,
     "classesWithPendingTalents": 8,
-    "pendingTalentIssues": 13,
+    "pendingTalentIssues": 12,
     "rogueInputConflictGroups": 4
   },
   "lastApprovedDecision": {
     "classId": 90,
-    "decision": 257,
-    "retainedTier": 15,
-    "retiredTier": 35,
-    "sourceId": 153
+    "decision": 258,
+    "sourceId": 429,
+    "tier": 35
   },
   "limitations": [
     "Candidate screening uses known passive type, source ancestry and reviewed weapon compatibility; source-only entries are separated from legacy passives. It is not exhaustive or approval.",
@@ -56,18 +55,19 @@
     "No automatic choice or playable export; preserve existing decisions until individual replacements are approved."
   ],
   "nextDecisionProposal": {
-    "alternative": "review distinct eligible alternatives before selecting",
+    "alternative": "review another distinct eligible alternative before selecting",
     "classId": 90,
     "priorDecisions": [
-      253,
-      257
+      200,
+      206,
+      258
     ],
-    "proposedDecision": 258,
-    "question": "Use Knighthood as one level-35 Phoenix Knight talent?",
-    "rationale": "Knighthood specialists improve armor and shield defense, not Shield Mastery block chance",
-    "recommended": "reuse approved Shillien Templar Knighthood specialization where naturally eligible",
+    "proposedDecision": 259,
+    "question": "Use Magic Resistance as a level-35 Phoenix Knight talent?",
+    "rationale": "Magic Resistance supports magical defense, distinct from Knighthood physical/shield defense and Shield Mastery block chance",
+    "recommended": "reuse approved natural M.Def specialization from Hell Knight and Palus Knight where naturally eligible",
     "replacement": null,
-    "sourceId": 429,
+    "sourceId": 147,
     "status": "not approved"
   },
   "rogueInputConflicts": [
@@ -149,6 +149,7 @@
   "status": "review docket; no new gameplay decisions or grants",
   "talentReviews": [
     {
+      "approvedIndividualChoices": [],
       "classId": 88,
       "className": "Duelist",
       "eligibleLegacyPassiveCandidates": [
@@ -223,6 +224,7 @@
       "sourceOnlyCandidatesRequireEligibilityReview": []
     },
     {
+      "approvedIndividualChoices": [],
       "classId": 89,
       "className": "Dreadnought",
       "eligibleLegacyPassiveCandidates": [
@@ -283,6 +285,12 @@
       "sourceOnlyCandidatesRequireEligibilityReview": []
     },
     {
+      "approvedIndividualChoices": [
+        {
+          "name": "Knighthood",
+          "sourceId": 429
+        }
+      ],
       "classId": 90,
       "className": "Phoenix Knight",
       "eligibleLegacyPassiveCandidates": [
@@ -313,13 +321,6 @@
           ],
           "sourceId": 291,
           "state": "candidate_only"
-        },
-        {
-          "names": [
-            "Knighthood"
-          ],
-          "sourceId": 429,
-          "state": "candidate_only"
         }
       ],
       "incompatibleWeaponCandidatesExcludedFromScreening": [],
@@ -335,14 +336,6 @@
           "decision": 232,
           "reason": "natural-only talent",
           "retiredSkillId": 329
-        },
-        {
-          "classId": 90,
-          "decision": 257,
-          "reason": "approved retirement of duplicate; distinct replacement pending",
-          "replacementTier": 35,
-          "retainedTier": 15,
-          "retiredSkillId": 153
         }
       ],
       "sameNameAsExistingTalentReview": [],
@@ -350,6 +343,7 @@
       "sourceOnlyCandidatesRequireEligibilityReview": []
     },
     {
+      "approvedIndividualChoices": [],
       "classId": 91,
       "className": "Hell Knight",
       "eligibleLegacyPassiveCandidates": [
@@ -402,6 +396,7 @@
       "sourceOnlyCandidatesRequireEligibilityReview": []
     },
     {
+      "approvedIndividualChoices": [],
       "classId": 92,
       "className": "Sagittarius",
       "eligibleLegacyPassiveCandidates": [
@@ -477,6 +472,7 @@
       "sourceOnlyCandidatesRequireEligibilityReview": []
     },
     {
+      "approvedIndividualChoices": [],
       "classId": 93,
       "className": "Adventurer",
       "eligibleLegacyPassiveCandidates": [
@@ -545,6 +541,7 @@
       "sourceOnlyCandidatesRequireEligibilityReview": []
     },
     {
+      "approvedIndividualChoices": [],
       "classId": 108,
       "className": "Ghost Hunter",
       "eligibleLegacyPassiveCandidates": [
@@ -593,6 +590,7 @@
       ]
     },
     {
+      "approvedIndividualChoices": [],
       "classId": 109,
       "className": "Ghost Sentinel",
       "eligibleLegacyPassiveCandidates": [

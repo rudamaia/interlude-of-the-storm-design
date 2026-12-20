@@ -201,6 +201,20 @@
         ],
         "ref": "global-design-rules.json#rules.defensiveExclusions"
       }
+    ],
+    "429": [
+      {
+        "scope": [
+          90,
+          106
+        ],
+        "state": "approved_policy_reference",
+        "decisions": [
+          253,
+          258
+        ],
+        "ref": "knight-design.json#shared.knighthoodSpecialization"
+      }
     ]
   }
 }

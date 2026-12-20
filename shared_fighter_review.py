@@ -40,6 +40,8 @@ def compile_review(root):
         eligible = {int(k.split(":")[0]) for k in resolved[str(cid)]["skills"]}
         already_offered = {sid for x in chain if x in rows and rows[x]["level"] > 1
                            for sid in rows[x]["talents"]}
+        approved_choices = [r for r in ledger["approvedIndividualTalentReplacements"] if r["classId"] in chain]
+        already_offered.update(r["choice"]["sourceId"] for r in approved_choices)
         offered_names = set().union(*(name_keys(sid) for sid in already_offered if str(sid) in source))
         candidates = []
         name_collision_review = []
@@ -69,12 +71,13 @@ def compile_review(root):
             "sameNameAsExistingTalentReview": name_collision_review,
             "sourceOnlyCandidatesRequireEligibilityReview": source_only,
             "incompatibleWeaponCandidatesExcludedFromScreening": incompatible,
+            "approvedIndividualChoices": [r["choice"] for r in approved_choices if r["classId"] == cid],
             "selectedReplacement": None,
         })
 
     phoenix = next(x for x in talent_reviews if x["classId"] == 90)
-    shared.require(any(c["sourceId"] == 429 for c in phoenix["eligibleLegacyPassiveCandidates"]),
-                   "Knighthood proposal no longer matches reviewed candidates")
+    shared.require(any(c["sourceId"] == 147 for c in phoenix["eligibleLegacyPassiveCandidates"]),
+                   "Magic Resistance proposal no longer matches reviewed candidates")
     rogue = shared.read(root, "Shared/rogue-design.json")
     active_source = {x["id"]: x for x in shared.read(root, "fighter-active-effects-source.json")}
     vengeance = active_source[368]
@@ -105,14 +108,14 @@ def compile_review(root):
         "talentReviews": talent_reviews,
         "rogueInputConflicts": rogue["controlConflicts"],
         "advancedDefensiveVariantReviews": defense,
-        "lastApprovedDecision": {"decision": 257, "classId": 90, "sourceId": 153,
-                                 "retainedTier": 15, "retiredTier": 35},
+        "lastApprovedDecision": {"decision": 258, "classId": 90, "sourceId": 429,
+                                 "tier": 35},
         "nextDecisionProposal": {
-            "status": "not approved", "proposedDecision": 258, "classId": 90, "sourceId": 429,
-            "priorDecisions": [253, 257], "question": "Use Knighthood as one level-35 Phoenix Knight talent?",
-            "recommended": "reuse approved Shillien Templar Knighthood specialization where naturally eligible",
-            "alternative": "review distinct eligible alternatives before selecting",
-            "rationale": "Knighthood specialists improve armor and shield defense, not Shield Mastery block chance",
+            "status": "not approved", "proposedDecision": 259, "classId": 90, "sourceId": 147,
+            "priorDecisions": [200, 206, 258], "question": "Use Magic Resistance as a level-35 Phoenix Knight talent?",
+            "recommended": "reuse approved natural M.Def specialization from Hell Knight and Palus Knight where naturally eligible",
+            "alternative": "review another distinct eligible alternative before selecting",
+            "rationale": "Magic Resistance supports magical defense, distinct from Knighthood physical/shield defense and Shield Mastery block chance",
             "replacement": None,
         },
         "limitations": [

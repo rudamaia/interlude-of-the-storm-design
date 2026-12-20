@@ -494,7 +494,31 @@
       "supersedes": [
         199
       ],
-      "replacement35": null
+      "replacement35": {
+        "sourceId": 429,
+        "decision": 258,
+        "note": "One approved tier-35 choice; no positional ordering"
+      }
+    },
+    "knighthoodSpecialization": {
+      "sourceId": 429,
+      "approvedTalentClasses": [
+        90,
+        106
+      ],
+      "tier": 35,
+      "decisions": [
+        253,
+        258
+      ],
+      "naturalContributionMultiplier": 2,
+      "effects": [
+        "personal P.Def",
+        "shield defense"
+      ],
+      "preserveHeavyArmorAndShieldPredicates": true,
+      "doesNotModifyShieldBlockRate": true,
+      "balanceValidationPending": true
     }
   },
   "darkOverrides": {

@@ -214,5 +214,22 @@
       "replacement": null,
       "preserveNaturalRanks": true
     }
+  ],
+  "approvedIndividualTalentReplacements": [
+    {
+      "classId": 90,
+      "tier": 35,
+      "legacyVacancyId": 153,
+      "choice": {
+        "sourceId": 429,
+        "name": "Knighthood"
+      },
+      "decisions": [
+        253,
+        257,
+        258
+      ],
+      "note": "Audit linkage to a vacated choice; talent choices are unordered."
+    }
   ]
 }

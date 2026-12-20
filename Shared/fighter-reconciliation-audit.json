@@ -1,4 +1,21 @@
 {
+  "approvedIndividualTalentReplacements": [
+    {
+      "choice": {
+        "name": "Knighthood",
+        "sourceId": 429
+      },
+      "classId": 90,
+      "decisions": [
+        253,
+        257,
+        258
+      ],
+      "legacyVacancyId": 153,
+      "note": "Audit linkage to a vacated choice; talent choices are unordered.",
+      "tier": 35
+    }
+  ],
   "approvedTalentSets": {
     "106": {
       "choices": [
@@ -103,19 +120,20 @@
   ],
   "counts": {
     "approvedFullTalentSets": 3,
+    "approvedIndividualTalentReplacements": 1,
     "byDisposition": {
-      "approved_tier_allocation_replacement_pending": 1,
       "document_approved_adaptation": 3,
       "exclude_resting_recovery": 16,
       "remove_excluded_active": 3,
       "remove_from_talents_preserve_natural": 12,
+      "replace_with_approved_individual_talent": 1,
       "replace_with_approved_talent_set": 4,
       "retire_starter_talent": 6,
       "superseded_starter_tier": 2
     },
     "legacyAuditFindingsReconciled": 47,
     "legacyStarterTalentsRetired": 6,
-    "pendingTalentReviews": 13
+    "pendingTalentReviews": 12
   },
   "findings": [
     {
@@ -594,17 +612,22 @@
     {
       "classId": 90,
       "decision": 234,
-      "disposition": "approved_tier_allocation_replacement_pending",
+      "disposition": "replace_with_approved_individual_talent",
       "earlierClassId": 4,
       "kind": "repeated_legacy_talent_id",
       "names": [
         "Shield Mastery"
       ],
-      "replacement": null,
+      "replacement": {
+        "name": "Knighthood",
+        "sourceId": 429
+      },
       "resolutionDecisions": [
         172,
         234,
-        257
+        253,
+        257,
+        258
       ],
       "roster": "HumanFighter/classes.json",
       "skillId": 153
@@ -952,7 +975,7 @@
     "The remaining effect-family uniqueness review is not reducible to identical names or source IDs."
   ],
   "nextReview": [
-    "Resolve remaining tier-35 replacement slots, including the retired Phoenix Knight duplicate, without guessing.",
+    "Resolve remaining tier-35 replacement slots without guessing.",
     "Audit inherited Rogue Accuracy/Vicious Stance and auxiliary conflicts, preserving explicit owner direction.",
     "Audit advanced defensive variants on Human third jobs; do not extrapolate the explicit Shillien Templar exclusion.",
     "Reconcile all legacy class and binding rows; only then integrate playable generator and runtime."
@@ -993,14 +1016,6 @@
       "decision": 232,
       "reason": "natural-only talent",
       "retiredSkillId": 329
-    },
-    {
-      "classId": 90,
-      "decision": 257,
-      "reason": "approved retirement of duplicate; distinct replacement pending",
-      "replacementTier": 35,
-      "retainedTier": 15,
-      "retiredSkillId": 153
     },
     {
       "classId": 91,

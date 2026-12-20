@@ -10,7 +10,7 @@ OUTPUT = Path("Shared/fighter-reconciliation-audit.json")
 
 
 def compile_reconciliation(root):
-    _, audit = shared.compile_design(root)
+    registry, audit = shared.compile_design(root)
     rules = shared.read(root, "Shared/fighter-reconciliation-rules.json")
     rows = {r["id"]: r for path in shared.ROSTERS for r in shared.read(root, path)}
     starter = rules["starter"]
@@ -29,6 +29,27 @@ def compile_reconciliation(root):
     exceptions = {(r["classId"], r["skillId"], r["role"]): r
                   for r in rules["approvedSourceAncestryExceptions"]}
     source = shared.read(root, "Shared/source-acquisitions.json")["skills"]
+    resolved = shared.read(root, "Shared/resolved-source-trees.json")["classes"]
+    replacements_list = rules.get("approvedIndividualTalentReplacements", [])
+    replacements = {(r["classId"], r["legacyVacancyId"]): r for r in replacements_list}
+    shared.require(len(replacements) == len(replacements_list), "duplicate replacement vacancy")
+    seen = set()
+    for (cid, old), r in replacements.items():
+        sid = r["choice"]["sourceId"]
+        shared.require(old in rows[cid]["talents"] and r["tier"] == rows[cid]["level"] + 5,
+                       f"stale individual replacement: {cid}/{old}")
+        shared.require(str(sid) in source and any(k.startswith(f"{sid}:") for k in resolved[str(cid)]["skills"]),
+                       f"replacement lacks source ancestry: {cid}/{sid}")
+        shared.require(r["choice"]["name"] in source[str(sid)]["names"], "replacement name mismatch")
+        chain = resolved[str(cid)]["chain"]
+        earlier_offers = {x for ancestor in chain[:-1] if ancestor in rows and rows[ancestor]["level"] > 1
+                          for x in rows[ancestor]["talents"]}
+        shared.require(sid not in earlier_offers and sid not in rows[cid]["talents"] and (cid, sid) not in seen,
+                       f"replacement duplicates existing talent: {cid}/{sid}")
+        shared.require(not any(p["state"] in ("excluded", "natural_only") for p in shared.active_policies(registry, sid, cid)),
+                       f"replacement conflicts with policy: {cid}/{sid}")
+        seen.add((cid, sid))
+    applied = set()
     # Fail if the legacy baseline changes under a manual migration record.
     for key, rule in approved.items():
         row = rows[int(key)]
@@ -69,6 +90,11 @@ def compile_reconciliation(root):
             if str(cid) in approved and sid in approved[str(cid)]["retireLegacyIds"]:
                 result.update(disposition="replace_with_approved_talent_set",
                               resolutionDecisions=approved[str(cid)]["decisions"])
+            elif (cid, sid) in replacements:
+                replacement = replacements[cid, sid]
+                result.update(disposition="replace_with_approved_individual_talent",
+                              resolutionDecisions=replacement["decisions"], replacement=replacement["choice"])
+                applied.add((cid, sid))
             else:
                 result.update(disposition="remove_from_talents_preserve_natural",
                               resolutionDecisions=[232], replacement=None)
@@ -82,19 +108,28 @@ def compile_reconciliation(root):
             if allocation:
                 shared.require(finding["earlierClassId"] == allocation["retainedClassId"],
                                f"tier allocation ancestry mismatch: {cid}/{sid}")
-                result.update(disposition="approved_tier_allocation_replacement_pending",
-                              resolutionDecisions=allocation["decisions"], replacement=None)
-                pending.append({"classId": cid, "retiredSkillId": sid,
-                                "retainedTier": allocation["retainedTier"],
-                                "replacementTier": allocation["retiredTier"],
-                                "reason": "approved retirement of duplicate; distinct replacement pending",
-                                "decision": 257})
+                replacement = replacements.get((cid, sid))
+                if replacement:
+                    result.update(disposition="replace_with_approved_individual_talent",
+                                  resolutionDecisions=sorted(set(allocation["decisions"] + replacement["decisions"])),
+                                  replacement=replacement["choice"])
+                    applied.add((cid, sid))
+                else:
+                    result.update(disposition="approved_tier_allocation_replacement_pending",
+                                  resolutionDecisions=allocation["decisions"], replacement=None)
+                    pending.append({"classId": cid, "retiredSkillId": sid,
+                                    "retainedTier": allocation["retainedTier"],
+                                    "replacementTier": allocation["retiredTier"],
+                                    "reason": "approved retirement of duplicate; distinct replacement pending",
+                                    "decision": 257})
             else:
                 result.update(disposition="needs_replacement_review", resolutionDecisions=[234], replacement=None)
                 pending.append({"classId": cid, "conflictingSkillId": sid, "earlierClassId": finding["earlierClassId"], "reason": "repeated talent; choose which tier retains it before replacement", "decision": 234})
         else:
             result.update(disposition="unclassified_review_required")
         reviewed.append(result)
+
+    shared.require(applied == set(replacements), "individual replacement has no reconciled vacancy")
 
     # Starter rows contain six stale options; some are covered by multiple audit findings.
     retired_starter = [
@@ -110,15 +145,17 @@ def compile_reconciliation(root):
             "byDisposition": dict(counts),
             "legacyStarterTalentsRetired": len(retired_starter),
             "approvedFullTalentSets": len(approved),
+            "approvedIndividualTalentReplacements": len(replacements),
             "pendingTalentReviews": len(pending),
         },
         "findings": reviewed,
         "retiredStarterTalents": retired_starter,
         "approvedTalentSets": approved,
         "approvedTierAllocations": list(tier_allocations.values()),
+        "approvedIndividualTalentReplacements": replacements_list,
         "pendingTalentReviews": pending,
         "nextReview": [
-            "Resolve remaining tier-35 replacement slots, including the retired Phoenix Knight duplicate, without guessing.",
+            "Resolve remaining tier-35 replacement slots without guessing.",
             "Audit inherited Rogue Accuracy/Vicious Stance and auxiliary conflicts, preserving explicit owner direction.",
             "Audit advanced defensive variants on Human third jobs; do not extrapolate the explicit Shillien Templar exclusion.",
             "Reconcile all legacy class and binding rows; only then integrate playable generator and runtime."
