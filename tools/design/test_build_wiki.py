@@ -103,7 +103,7 @@ class WikiTests(unittest.TestCase):
             self.assertEqual(self.c[cid]['bar'][6]['tap'][0]['talent'],130)
         for cid in ('9','92'):
             d=self.c[cid]['bar'][3]
-            self.assertEqual(d['tap'][0]['id'],417)
+            if cid == '92': self.assertEqual(d['tap'][0]['id'],417)
             self.assertEqual(d['hold'][0]['talent'],313)
         t=self.c['106']['bar']
         self.assertEqual([(g['tap'][0]['id'],g['hold'][0]['id']) for g in t[:5]],
@@ -111,12 +111,21 @@ class WikiTests(unittest.TestCase):
 
     def test_human_archer_progression_and_global_symbol_exclusion(self):
         self.assertEqual(self.c['7']['bar'][1]['tap'][0]['id'], 56)
-        for cid in ('9','92'):
+        for cid in ('9','24','37','92','102','109'):
             c = self.c[cid]
-            self.assertEqual([c['bar'][i]['tap'][0]['id'] for i in range(4)], [19,101,24,417])
-            self.assertNotIn(56, {slot['id'] for slot in c['slots']})
-        self.assertEqual(self.c['92']['bar'][1]['hold'][0]['id'], 354)
-        self.assertEqual(self.c['92']['bar'][4]['tap'][0]['id'], 343)
+            q,w,e = c['bar'][:3]
+            third = cid in ('92','102','109')
+            self.assertEqual([slot['id'] for slot in q['tap']], [19])
+            self.assertEqual([slot['id'] for slot in w['tap']], [101])
+            self.assertEqual([slot['id'] for slot in w['hold']], [343] if third else [])
+            self.assertEqual([slot['id'] for slot in e['hold']], [354] if third else [])
+            ids = {slot.get('id') for slot in c['slots']}
+            self.assertFalse({56,24} & ids)
+            if cid in ('37','109'):
+                self.assertNotIn(105, ids)
+                self.assertEqual([slot['id'] for slot in q['hold']], [314])
+            if cid in ('102','109'):
+                self.assertEqual([slot['id'] for slot in c['bar'][4]['tap']], [369])
         self.assertIn(459, {row[0] for row in self.c['92']['sourceRows']})
         symbols = set(range(454, 461))
         for c in self.c.values():
