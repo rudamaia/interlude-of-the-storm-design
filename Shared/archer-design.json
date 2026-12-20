@@ -514,7 +514,7 @@
   "pending": [
     "Elf design approval",
     "Reconcile Q/W layouts and inherited Rogue skills",
-    "Verify Lethal Shot proc eligibility, rates and damage ordering under global decisions 54–57",
+    "Verify Lethal Shot proc eligibility, rates and damage ordering under global decisions 54\u201357",
     "Replace talent-gated Vicious Stance and audit repeated talents",
     "Runtime integration",
     "Review existing Snipe intrinsic temporary range effect under global decision 267; no automatic change"
@@ -559,6 +559,26 @@
         "naturalEligibility": "verified Assassin ancestry; legacy missing passive reference must migrate, no early/free grant"
       },
       "longShot": "natural only, range unchanged"
+    },
+    "ghostSentinel": {
+      "classId": 109,
+      "talents35Review": {
+        "choices": [
+          330,
+          225,
+          null
+        ],
+        "decisions": [
+          232,
+          271
+        ],
+        "status": "one vacancy pending; Shadow Sense talent rejected; natural passive unchanged"
+      },
+      "rejectedTalent": {
+        "sourceId": 294,
+        "decision": 271,
+        "naturalEffectUnchanged": true
+      }
     }
   }
 }

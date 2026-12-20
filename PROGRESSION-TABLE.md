@@ -475,3 +475,9 @@ Effective Adventurer level-35 talent set: Skill Mastery / Acrobatic Move / Dagge
 Add Assassination (432) as level-35 Ghost Hunter (108) talent. Specialize only its natural Blow success contribution by adding 100% of that contribution, preserving applicable skill/weapon predicates, probability bounds and natural rank eligibility. Do not double the whole probability, grant guaranteed Blow success, amplify Lethal probability, change range or increase its natural dagger P.Atk contribution. Dagger Mastery and Critical Power remain distinct tier-25 choices. Ghost Hunter level-35 choices are Skill Mastery, Acrobatic Move and Assassination. Natural Wisdom unchanged; exact formula and balance validation, legacy generator and runtime sync pending.
 
 Effective Ghost Hunter level-35 talent set: Skill Mastery / Acrobatic Move / Assassination (Blow success only). Legacy generated row remains historical until generator sync.
+
+
+### Decision 271 — Ghost Sentinel Shadow Sense talent rejected (owner approved option B)
+Do not select Shadow Sense (294) for Ghost Sentinel (109) at level 35. Preserve the natural Shadow Sense passive approved in 204/205 (+3 Accuracy during stealth and for three seconds after exit); no additional stealth capability or change to natural effect. Keep Skill Mastery and Acrobatic Move as the two approved level-35 choices, leaving the third vacancy open. Investigate another distinct specialization under 234 and the global prohibition on talent range amplification in 267. No playable grant or balance tuning authorized.
+
+Effective Ghost Sentinel level-35 talent set: Skill Mastery / Acrobatic Move / unresolved vacancy. Legacy Wisdom talent excluded, natural Wisdom and Shadow Sense unchanged. No generator sync yet.

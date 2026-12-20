@@ -33,6 +33,9 @@ def compile_review(root):
                          209: {"Dagger"}, 216: {"Polearm"},
                          217: {"Sword", "Blunt"}, 257: {"Sword", "Blunt", "Greatsword"},
                          431: {"Bow"}, 432: {"Dagger"}}
+    rules = shared.read(root, "Shared/fighter-reconciliation-rules.json")
+    rejected = {(r["classId"], r["sourceId"]): r for r in rules.get("rejectedTalentProposals", [])}
+    shared.require(len(rejected) == len(rules.get("rejectedTalentProposals", [])), "duplicate rejected talent proposal")
     talent_reviews = []
     for cid, items in pending.items():
         row = rows[cid]
@@ -51,7 +54,7 @@ def compile_review(root):
         incompatible = []
         # Keep source-only evidence separate, never promote it to a playable grant.
         for sid in sorted(eligible & known_passives):
-            if sid in already_offered or sid in (141, 142):
+            if sid in already_offered or sid in (141, 142) or (cid, sid) in rejected:
                 continue
             policies = shared.active_policies(registry, sid, cid)
             if any(x["state"] in ("excluded", "natural_only") for x in policies):
@@ -73,17 +76,41 @@ def compile_review(root):
             "sourceOnlyCandidatesRequireEligibilityReview": source_only,
             "incompatibleWeaponCandidatesExcludedFromScreening": incompatible,
             "approvedIndividualChoices": [r["choice"] for r in approved_choices if r["classId"] == cid],
+            "rejectedCandidates": [r for (class_id, _), r in rejected.items() if class_id == cid],
             "selectedReplacement": None,
         })
 
-    progress = shared.read(root, "Shared/fighter-reconciliation-rules.json")["reviewProgress"]
+    progress = rules["reviewProgress"]
     proposal = progress["nextDecisionProposal"]
     target = next((x for x in talent_reviews if x["classId"] == proposal["classId"]), None)
     proposal_key = ("sourceOnlyCandidatesRequireEligibilityReview" if proposal.get("sourceOnlyReview")
                     else "eligibleLegacyPassiveCandidates")
-    shared.require(target is not None and recon.choice_source_ids(proposal).issubset(
-                    {c["sourceId"] for c in target[proposal_key]}),
-                   "next proposal no longer matches reviewed candidates")
+    shared.require(target is not None, "next proposal target is not pending")
+    if proposal.get("activeSpecializationReview"):
+        cid, sid = proposal["classId"], proposal["sourceId"]
+        row = rows[cid]
+        chain = resolved[str(cid)]["chain"]
+        prior_talents = {x for ancestor in chain if ancestor in rows
+                         for x in rows[ancestor]["talents"]}
+        for approved_choice in ledger["approvedIndividualTalentReplacements"]:
+            if approved_choice["classId"] in chain:
+                prior_talents.update(recon.choice_source_ids(approved_choice["choice"]))
+        archer = shared.read(root, "Shared/archer-design.json")
+        shared.require(
+            sid not in known_passives and sid not in prior_talents and (cid, sid) not in rejected and
+            any(k.startswith(f"{sid}:") for k in resolved[str(cid)]["skills"]) and
+            any(x["id"] == sid and x["key"] == proposal["linkedActiveBinding"] for x in row["skills"]) and
+            any(x["id"] == sid and cid in x["eligible"] for x in archer["sourceSkills"]) and
+            any(x["id"] == sid for x in archer["uniqueEffects"].values()) and
+            not any(p["state"] in ("excluded", "natural_only") for p in shared.active_policies(registry, sid, cid)) and
+            proposal["tier"] == row["level"] + 5 and
+            proposal["proposedDesignKey"].startswith("talent:") and
+            0 < proposal["proposedMpCostMultiplier"] < 1,
+            "active specialization proposal lacks eligible reviewed binding or valid scope")
+    else:
+        shared.require(recon.choice_source_ids(proposal).issubset(
+                       {c["sourceId"] for c in target[proposal_key]}),
+                       "next proposal no longer matches reviewed candidates")
     if "alternativeSourceId" in proposal:
         shared.require(any(c["sourceId"] == proposal["alternativeSourceId"]
                            for c in target["eligibleLegacyPassiveCandidates"]),
@@ -126,6 +153,7 @@ def compile_review(root):
             "Candidate screening uses known passive type, source ancestry and reviewed weapon compatibility; source-only entries are separated from legacy passives. It is not exhaustive or approval.",
             "Names are a collision signal, not effect-family equivalence. Verify semantic overlap and class/weapon predicates individually.",
             "Generic replaced starter masteries are excluded from this screening only; no gameplay decision is changed.",
+            "Explicitly rejected talent proposals are excluded only for the reviewed class; natural effects are not changed. Authored active specialization proposals require verified class binding and ancestry; proposals do not grant or tune skills.",
             "No automatic choice or playable export; preserve existing decisions until individual replacements are approved.",
         ],
     }

@@ -22,11 +22,11 @@ class FighterReviewTests(unittest.TestCase):
                 self.assertFalse(forbidden & {s["sourceId"] for s in row[key]})
         self.assertNotIn(90, self.classes)
 
-    def test_270_approved_271_not_selected(self):
+    def test_271_rejected_272_not_selected(self):
         approved = self.report["lastApprovedDecision"]
-        self.assertEqual((approved["decision"], approved["classId"], approved["sourceId"]), (270, 108, 432))
+        self.assertEqual((approved["decision"], approved["classId"], approved["sourceId"]), (271, 109, 294))
         proposed = self.report["nextDecisionProposal"]
-        self.assertEqual((proposed["classId"], proposed["sourceId"]), (109, 294))
+        self.assertEqual((proposed["classId"], proposed["sourceId"]), (109, 314))
         self.assertEqual(proposed["status"], "not approved")
         self.assertIsNone(proposed["replacement"])
         self.assertNotIn(108, self.classes)
@@ -36,7 +36,23 @@ class FighterReviewTests(unittest.TestCase):
         self.assertEqual(specialty["naturalDaggerPAtkContributionMultiplier"], 1)
         self.assertEqual(specialty["naturalBlowSuccessContributionMultiplier"], 2)
         self.assertFalse(specialty["lethalProbabilityBonus"])
-        self.assertIn(294, {x["sourceId"] for x in self.classes[109]["sourceOnlyCandidatesRequireEligibilityReview"]})
+        self.assertEqual(approved["option"], "B")
+        self.assertNotIn(294, {x["sourceId"] for x in self.classes[109]["sourceOnlyCandidatesRequireEligibilityReview"]})
+        self.assertEqual(self.classes[109]["rejectedCandidates"][0]["sourceId"], 294)
+        self.assertTrue(proposed["activeSpecializationReview"])
+        self.assertEqual(proposed["proposedDecision"], 272)
+        self.assertEqual(proposed["linkedActiveBinding"], "Hold W")
+        self.assertEqual(proposed["proposedMpCostMultiplier"], 0.8)
+        archer = shared.read(shared.ROOT, "Shared/archer-design.json")
+        ghost = archer["darkOverrides"]["ghostSentinel"]
+        self.assertEqual(ghost["talents35Review"]["choices"], [330, 225, None])
+        self.assertTrue(ghost["rejectedTalent"]["naturalEffectUnchanged"])
+        self.assertEqual(archer["uniqueEffects"]["fatalCounter"], {
+            "id": 314, "usesCasterHpAtRelease": True, "hpCost": False, "availableAtAnyHp": True})
+        rules = shared.read(shared.ROOT, "Shared/fighter-reconciliation-rules.json")
+        self.assertTrue(any(x["skillId"] == 294 and x["role"] == "natural passive"
+                            for x in rules["starter"]["naturalDarkFighter"]))
+        self.assertFalse(any(x["classId"] == 109 for x in rules["approvedIndividualTalentReplacements"]))
 
     def test_weapon_constraints(self):
         for cid, forbidden in ((109, 209),):

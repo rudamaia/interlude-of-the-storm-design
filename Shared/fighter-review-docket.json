@@ -43,35 +43,41 @@
     "rogueInputConflictGroups": 4
   },
   "lastApprovedDecision": {
-    "classId": 108,
-    "decision": 270,
-    "sourceId": 432,
+    "classId": 109,
+    "decision": 271,
+    "disposition": "reject talent proposal; investigate another; preserve natural passive",
+    "option": "B",
+    "sourceId": 294,
     "tier": 35
   },
   "limitations": [
     "Candidate screening uses known passive type, source ancestry and reviewed weapon compatibility; source-only entries are separated from legacy passives. It is not exhaustive or approval.",
     "Names are a collision signal, not effect-family equivalence. Verify semantic overlap and class/weapon predicates individually.",
     "Generic replaced starter masteries are excluded from this screening only; no gameplay decision is changed.",
+    "Explicitly rejected talent proposals are excluded only for the reviewed class; natural effects are not changed. Authored active specialization proposals require verified class binding and ancestry; proposals do not grant or tune skills.",
     "No automatic choice or playable export; preserve existing decisions until individual replacements are approved."
   ],
   "nextDecisionProposal": {
-    "alternative": "review a different eligible specialization",
+    "activeSpecializationReview": true,
+    "alternative": "review a different specialization",
     "classId": 109,
+    "linkedActiveBinding": "Hold W",
     "priorDecisions": [
-      204,
-      205,
       234,
       267,
-      268
+      268,
+      271
     ],
-    "proposedDecision": 271,
-    "question": "Use Shadow Sense as final level-35 Ghost Sentinel talent?",
-    "rationale": "Archery P.Atk would overlap the existing Bow Mastery specialization and range amplification is prohibited. Shadow Sense is natural in the Dark Fighter ancestry, distinct from earlier talent effects, but omitted from the legacy class passive list; no new stealth capability or range",
-    "recommended": "double only the approved natural stealth/ambush Accuracy contribution from +3 to +6, preserving stealth trigger and 3-second exit window",
+    "proposedDecision": 272,
+    "proposedDesignKey": "talent:fatal-counter-mastery",
+    "proposedMpCostMultiplier": 0.8,
+    "question": "Use an authored Fatal Counter Mastery as the final level-35 Ghost Sentinel talent?",
+    "rationale": "Shadow Sense rejected by owner. Archery repeats Bow Mastery P.Atk and cannot amplify range. Resource efficiency of a class-specific existing active is a distinct alternative to earlier passive specializations and general Skill Mastery.",
+    "recommended": "reduce Fatal Counter MP cost by 20% only; preserve the natural damage/HP curve, bow predicate, cooldown and range",
     "replacement": null,
-    "sourceId": 294,
-    "sourceOnlyReview": true,
-    "status": "not approved"
+    "sourceId": 314,
+    "status": "not approved",
+    "tier": 35
   },
   "rogueInputConflicts": [
     {
@@ -181,17 +187,19 @@
           "retiredSkillId": 328
         }
       ],
+      "rejectedCandidates": [
+        {
+          "classId": 109,
+          "decision": 271,
+          "disposition": "rejected as selectable talent; natural Shadow Sense unchanged under decisions 204/205",
+          "option": "B",
+          "sourceId": 294,
+          "tier": 35
+        }
+      ],
       "sameNameAsExistingTalentReview": [],
       "selectedReplacement": null,
-      "sourceOnlyCandidatesRequireEligibilityReview": [
-        {
-          "names": [
-            "Shadow Sense"
-          ],
-          "sourceId": 294,
-          "state": "candidate_only"
-        }
-      ]
+      "sourceOnlyCandidatesRequireEligibilityReview": []
     }
   ]
 }
