@@ -504,12 +504,14 @@
       "sourceId": 429,
       "approvedTalentClasses": [
         90,
+        91,
         106
       ],
       "tier": 35,
       "decisions": [
         253,
-        258
+        258,
+        261
       ],
       "naturalContributionMultiplier": 2,
       "effects": [
@@ -654,6 +656,21 @@
           258,
           259,
           260
+        ]
+      }
+    },
+    "hellKnight": {
+      "classId": 91,
+      "talents35": {
+        "status": "two choices approved; one pending",
+        "choices": [
+          147,
+          429,
+          null
+        ],
+        "decisions": [
+          200,
+          261
         ]
       }
     }

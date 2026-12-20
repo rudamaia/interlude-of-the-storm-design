@@ -236,12 +236,14 @@
       {
         "scope": [
           90,
+          91,
           106
         ],
         "state": "approved_policy_reference",
         "decisions": [
           253,
-          258
+          258,
+          261
         ],
         "ref": "knight-design.json#shared.knighthoodSpecialization"
       }

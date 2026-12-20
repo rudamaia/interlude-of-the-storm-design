@@ -39,13 +39,13 @@
   "counts": {
     "advancedDefensiveVariantReviews": 3,
     "classesWithPendingTalents": 7,
-    "pendingTalentIssues": 10,
+    "pendingTalentIssues": 9,
     "rogueInputConflictGroups": 4
   },
   "lastApprovedDecision": {
-    "classId": 90,
-    "decision": 260,
-    "sourceId": 217,
+    "classId": 91,
+    "decision": 261,
+    "sourceId": 429,
     "tier": 35
   },
   "limitations": [
@@ -58,16 +58,16 @@
     "alternative": "review a distinct eligible alternative before selecting",
     "classId": 91,
     "priorDecisions": [
-      253,
-      258,
-      260
+      208,
+      260,
+      261
     ],
-    "proposedDecision": 261,
-    "question": "Use Knighthood as a level-35 Hell Knight talent?",
-    "rationale": "shared knight passive, distinct from existing Magic Resistance and earlier Shield Mastery",
-    "recommended": "reuse approved Knighthood natural P.Def and shield-defense specialization for eligible Hell Knight",
+    "proposedDecision": 262,
+    "question": "Use Sword Blunt Mastery as final level-35 Hell Knight talent?",
+    "rationale": "offensive build matches Hell Knight combat identity and differs from physical/shield and magical defense",
+    "recommended": "reuse existing natural P.Atk contribution specialization for eligible Hell Knight",
     "replacement": null,
-    "sourceId": 429,
+    "sourceId": 217,
     "status": "not approved"
   },
   "rogueInputConflicts": [
@@ -285,7 +285,12 @@
       "sourceOnlyCandidatesRequireEligibilityReview": []
     },
     {
-      "approvedIndividualChoices": [],
+      "approvedIndividualChoices": [
+        {
+          "name": "Knighthood",
+          "sourceId": 429
+        }
+      ],
       "classId": 91,
       "className": "Hell Knight",
       "eligibleLegacyPassiveCandidates": [
@@ -309,23 +314,10 @@
           ],
           "sourceId": 291,
           "state": "candidate_only"
-        },
-        {
-          "names": [
-            "Knighthood"
-          ],
-          "sourceId": 429,
-          "state": "candidate_only"
         }
       ],
       "incompatibleWeaponCandidatesExcludedFromScreening": [],
       "issues": [
-        {
-          "classId": 91,
-          "decision": 232,
-          "reason": "natural-only talent",
-          "retiredSkillId": 328
-        },
         {
           "classId": 91,
           "decision": 232,

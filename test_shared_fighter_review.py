@@ -12,7 +12,7 @@ class FighterReviewTests(unittest.TestCase):
 
     def test_all_pending_issues_are_reviewed_not_chosen(self):
         self.assertEqual(self.report["counts"]["classesWithPendingTalents"], 7)
-        self.assertEqual(self.report["counts"]["pendingTalentIssues"], 10)
+        self.assertEqual(self.report["counts"]["pendingTalentIssues"], 9)
         self.assertTrue(all(r["selectedReplacement"] is None for r in self.classes.values()))
 
     def test_excluded_and_specialized_ids_not_proposed(self):
@@ -22,15 +22,17 @@ class FighterReviewTests(unittest.TestCase):
                 self.assertFalse(forbidden & {s["sourceId"] for s in row[key]})
         self.assertNotIn(90, self.classes)
 
-    def test_260_approved_261_not_selected(self):
+    def test_261_approved_262_not_selected(self):
         approved = self.report["lastApprovedDecision"]
-        self.assertEqual((approved["decision"], approved["sourceId"], approved["tier"]), (260, 217, 35))
+        self.assertEqual((approved["decision"], approved["sourceId"], approved["tier"]), (261, 429, 35))
         proposed = self.report["nextDecisionProposal"]
-        self.assertEqual((proposed["classId"], proposed["sourceId"]), (91, 429))
+        self.assertEqual((proposed["classId"], proposed["sourceId"]), (91, 217))
         self.assertEqual(proposed["status"], "not approved")
         self.assertIsNone(proposed["replacement"])
         self.assertNotIn(90, self.classes)
-        self.assertIn(429, {x["sourceId"] for x in self.classes[91]["eligibleLegacyPassiveCandidates"]})
+        self.assertIn(217, {x["sourceId"] for x in self.classes[91]["eligibleLegacyPassiveCandidates"]})
+        self.assertEqual([x["sourceId"] for x in self.classes[91]["approvedIndividualChoices"]], [429])
+        self.assertNotIn(429, {x["sourceId"] for x in self.classes[91]["eligibleLegacyPassiveCandidates"]})
         knight = shared.read(shared.ROOT, "Shared/knight-design.json")
         self.assertEqual(knight["humanOverrides"]["phoenixKnight"]["talents35"]["choices"], [429,147,217])
 
