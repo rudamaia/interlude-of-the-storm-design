@@ -46,3 +46,15 @@ cooldown as an approved MOBA value. Approved passive-conversion and fallback
 magnitudes override original data in the timeline. Source-only eligibility does
 not turn into an approved grant. Numeric tuning and gameplay validation remain
 separate.
+
+## Comparing builds
+
+The class sidebar remains available. Each reviewed family can show all first-job
+branches or isolate one branch with its descendants, while preserving the base
+class. The rank visibility switch hides only projected source rank events, not
+designed kits, natural passives, talent options, gear gates or skills' numeric
+reference labels. Talent alternatives are grouped as one mutually exclusive
+choice per milestone. Transition cards distinguish changed/removed actions from
+unchanged actions, and expandable inheritance lists use the existing shared
+skill identifiers. Absence from a subsequent stage is reported as a record
+difference, not an invented replacement or revocation rule.

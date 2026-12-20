@@ -49,3 +49,28 @@ assert.equal((html.match(/class="stage-kit"/g)||[]).length,27);
 assert(detail.indexOf('id="classBar"')<detail.indexOf('id="class-timeline"'));
 for(const id of ['class-kit','class-talents','class-gear','class-passives','class-timeline'])assert(detail.includes('id="'+id+'"'));
 console.log('Integrated class bar, talents, equipment, passives and timeline passed');
+// Comparison and lineage inheritance are presentation-only, not new grants.
+assert(html.includes('data-family-branch="0"')&&html.includes('data-family-branch="31"'));
+assert(html.includes('id="rankVisibility"')&&detail.includes('id="rankVisibility"'));
+assert(html.includes('reference-ranks')&&html.includes('reference-only-row'));
+assert.equal((html.match(/class="talent-choice"/g)||[]).length,25);
+assert(!evalJS('timelineStage(C[0])').includes('Escolha 1 de'));
+assert(evalJS('timelineStage(C[1])').includes('Escolha 1 de 3'));
+for(const id of evalJS('Object.keys(C).filter(id=>C[id].reviewed)')){
+ assert(evalJS('stageChanges(C['+id+']).added.length+stageChanges(C['+id+']).inherited.length===C['+id+'].slots.length'));
+ assert(evalJS('stageChanges(C['+id+']).newPassives.length+stageChanges(C['+id+']).inheritedPassives.length===new Set(C['+id+'].natural).size'));
+}
+assert(evalJS('classPage(C[1])').includes('Dependem da seleção de talento'));
+assert(evalJS('classPage(C[1])').includes('Fallbacks compartilhados'));
+assert(evalJS('transition(C[1])').includes('Saem ou mudam'));
+const nodes=[{dataset:{branchClass:'1'}},{dataset:{branchClass:'4'}},{dataset:{branchClass:'7'}}];
+let focused=false;
+const group={children:nodes,classList:{toggle(_key,val){focused=val}}};
+const select={dataset:{familyBranch:'0'},value:'4',closest(){return {querySelector(){return group}}}};
+sandbox.testSelect=select;
+evalJS('applyBranchSelection(testSelect)');
+assert(focused&&nodes[0].hidden&&!nodes[1].hidden&&nodes[2].hidden);
+assert(evalJS('overview()').includes('value="4" selected'));
+select.value='';evalJS('applyBranchSelection(testSelect)');
+assert(!focused&&nodes.every(x=>!x.hidden));
+console.log('Branch focus, rank visibility, exclusive talent cards and inheritance deltas passed');
