@@ -781,6 +781,15 @@
           "MP regeneration"
         ],
         "values": "pending"
+      },
+      "dualWeaponMastery": {
+        "sourceId": 144,
+        "ref": "warrior-design.json#sharedRules.dualWeaponMasterySpecialization",
+        "decisions": [
+          208,
+          231,
+          263
+        ]
       }
     },
     "tapHoldIndependent": 254,

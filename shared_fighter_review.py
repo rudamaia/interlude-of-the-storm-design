@@ -81,6 +81,10 @@ def compile_review(root):
     shared.require(target is not None and any(c["sourceId"] == proposal["sourceId"]
                     for c in target["eligibleLegacyPassiveCandidates"]),
                    "next proposal no longer matches reviewed candidates")
+    if "alternativeSourceId" in proposal:
+        shared.require(any(c["sourceId"] == proposal["alternativeSourceId"]
+                           for c in target["eligibleLegacyPassiveCandidates"]),
+                       "alternative proposal no longer matches reviewed candidates")
     shared.require(proposal["status"] == "not approved" and proposal["replacement"] is None,
                    "proposal must not select an unapproved talent")
     rogue = shared.read(root, "Shared/rogue-design.json")

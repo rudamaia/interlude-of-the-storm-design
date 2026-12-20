@@ -427,3 +427,9 @@ Effective Hell Knight level-35 talent choices: Magic Resistance / Knighthood / p
 Add Sword Blunt Mastery (217) as the final level-35 Hell Knight (91) talent, reusing the specialization approved in 208/260: add 100% of natural flat P.Atk contribution, preserving sword/blunt predicate and natural rank progression without doubling total P.Atk. Hell Knight level-35 mutually exclusive choices are Magic Resistance (147), Knighthood (429) and Sword Blunt Mastery (217). Preserve earlier Shield Mastery and natural Wisdom/Health. All three choices approved; control review, balance and playable generator/runtime sync remain pending.
 
 Effective Hell Knight level-35 choices: Magic Resistance / Knighthood / Sword Blunt Mastery. Legacy generated row remains historical until playable generator synchronization.
+
+
+### Decision 263 — Duelist Dual Weapon Mastery (owner approved, option A)
+Add Dual Weapon Mastery (144) as a level-35 Duelist (88) talent, reusing the specialization in 208/231 approved for Bladedancer: add 100% of the natural flat P.Atk contribution, retaining dual-sword equipment predicate and actual natural rank progression. No whole-stat multiplier. Preserve Skill Mastery, natural Wisdom and Health; one tier-35 alternative remains pending. The shared rule is referenced by both archetype records. Balance, playable generator and runtime synchronization pending.
+
+Effective Duelist level-35 talent set: Skill Mastery / Dual Weapon Mastery / pending. Legacy generated row remains historical until playable generator synchronization.

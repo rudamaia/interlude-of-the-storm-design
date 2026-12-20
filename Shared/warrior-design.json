@@ -1093,7 +1093,32 @@
     "weaponSpecificMasteries": true,
     "masteryRankEvolution": "no duplicate stacking",
     "tapHoldIndependent": true,
-    "decision254": true
+    "decision254": true,
+    "dualWeaponMasterySpecialization": {
+      "sourceId": 144,
+      "decisions": [
+        208,
+        231,
+        263
+      ],
+      "approvedTalentOffers": [
+        {
+          "classId": 34,
+          "tier": 25
+        },
+        {
+          "classId": 88,
+          "tier": 35
+        }
+      ],
+      "naturalContributionMultiplier": 2,
+      "stat": "personal flat P.Atk",
+      "weapons": [
+        "Dual"
+      ],
+      "preserveNaturalRanks": true,
+      "balanceValidationPending": true
+    }
   },
   "human": {
     "warrior": {
@@ -1182,7 +1207,19 @@
         "hold": "Sonic Focus"
       },
       "R": "Sonic Barrier",
-      "talents35": "Skill Mastery retained; Wisdom and Health replacements pending"
+      "talents35": "Skill Mastery retained; Wisdom and Health replacements pending",
+      "talents35Review": {
+        "choices": [
+          330,
+          144,
+          null
+        ],
+        "decisions": [
+          196,
+          263
+        ],
+        "status": "two approved choices; one pending"
+      }
     },
     "dreadnought": {
       "id": 89,

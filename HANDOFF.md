@@ -693,3 +693,9 @@ Next proposed decision (not approved): Hell Knight level-35 Sword Blunt Mastery 
 Add Sword Blunt Mastery (217) as the final level-35 Hell Knight (91) talent, reusing the specialization approved in 208/260: add 100% of natural flat P.Atk contribution, preserving sword/blunt predicate and natural rank progression without doubling total P.Atk. Hell Knight level-35 mutually exclusive choices are Magic Resistance (147), Knighthood (429) and Sword Blunt Mastery (217). Preserve earlier Shield Mastery and natural Wisdom/Health. All three choices approved; control review, balance and playable generator/runtime sync remain pending.
 
 Next proposal (not approved): Duelist level-35 Dual Weapon Mastery (144), reusing the Bladedancer natural dual-sword P.Atk specialization from 208/231. Source ancestry and reviewed weapon predicate support eligibility. Eight replacement issues remain across six classes; all three deterministic checks and 24 tests pass. No Unity change.
+
+
+### Decision 263 — Duelist Dual Weapon Mastery (owner approved, option A)
+Add Dual Weapon Mastery (144) as a level-35 Duelist (88) talent, reusing the specialization in 208/231 approved for Bladedancer: add 100% of the natural flat P.Atk contribution, retaining dual-sword equipment predicate and actual natural rank progression. No whole-stat multiplier. Preserve Skill Mastery, natural Wisdom and Health; one tier-35 alternative remains pending. The shared rule is referenced by both archetype records. Balance, playable generator and runtime synchronization pending.
+
+Next proposal (not approved): Duelist's final level-35 choice, Heavy Armor Mastery (231) versus Light Armor Mastery (227). Each proposal specializes the natural flat P.Def only, preserving its armor predicate and natural evasion if applicable. Distinct source IDs remain separate from the previously reviewed Dark Elf mastery IDs. Seven talent issues remain. All three deterministic checks and 24 tests pass. No Unity change.

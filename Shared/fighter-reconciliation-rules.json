@@ -289,28 +289,44 @@
         262
       ],
       "note": "Audit linkage only; unordered choices; natural Health remains."
+    },
+    {
+      "classId": 88,
+      "tier": 35,
+      "legacyVacancyId": 328,
+      "choice": {
+        "sourceId": 144,
+        "name": "Dual Weapon Mastery"
+      },
+      "decisions": [
+        208,
+        231,
+        263
+      ],
+      "note": "Audit linkage only; unordered choices; natural Wisdom remains."
     }
   ],
   "reviewProgress": {
     "lastApprovedDecision": {
-      "decision": 262,
-      "classId": 91,
-      "sourceId": 217,
+      "decision": 263,
+      "classId": 88,
+      "sourceId": 144,
       "tier": 35
     },
     "nextDecisionProposal": {
       "status": "not approved",
-      "proposedDecision": 263,
+      "proposedDecision": 264,
       "classId": 88,
-      "sourceId": 144,
+      "sourceId": 231,
+      "alternativeSourceId": 227,
       "priorDecisions": [
         208,
-        231
+        263
       ],
-      "question": "Use Dual Weapon Mastery as a level-35 Duelist talent?",
-      "recommended": "reuse the already approved Bladedancer specialization of natural dual-sword P.Atk contribution",
-      "alternative": "review another eligible candidate",
-      "rationale": "natural eligible blade specialization, weapon-matched and distinct from retained Skill Mastery",
+      "question": "Which armor specialization should be the final level-35 Duelist talent?",
+      "recommended": "Heavy Armor Mastery 231: specialize natural flat P.Def with heavy armor; distinct identity from 232",
+      "alternative": "Light Armor Mastery 227: specialize natural flat P.Def with light armor; preserve natural evasion without additional scaling",
+      "rationale": "defensive build alternative to skill mastery and dual-sword attack; preserve the actual armor predicate and distinct source IDs",
       "replacement": null
     }
   }

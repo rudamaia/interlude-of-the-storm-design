@@ -39,13 +39,13 @@
   "counts": {
     "advancedDefensiveVariantReviews": 3,
     "classesWithPendingTalents": 6,
-    "pendingTalentIssues": 8,
+    "pendingTalentIssues": 7,
     "rogueInputConflictGroups": 4
   },
   "lastApprovedDecision": {
-    "classId": 91,
-    "decision": 262,
-    "sourceId": 217,
+    "classId": 88,
+    "decision": 263,
+    "sourceId": 144,
     "tier": 35
   },
   "limitations": [
@@ -55,18 +55,19 @@
     "No automatic choice or playable export; preserve existing decisions until individual replacements are approved."
   ],
   "nextDecisionProposal": {
-    "alternative": "review another eligible candidate",
+    "alternative": "Light Armor Mastery 227: specialize natural flat P.Def with light armor; preserve natural evasion without additional scaling",
+    "alternativeSourceId": 227,
     "classId": 88,
     "priorDecisions": [
       208,
-      231
+      263
     ],
-    "proposedDecision": 263,
-    "question": "Use Dual Weapon Mastery as a level-35 Duelist talent?",
-    "rationale": "natural eligible blade specialization, weapon-matched and distinct from retained Skill Mastery",
-    "recommended": "reuse the already approved Bladedancer specialization of natural dual-sword P.Atk contribution",
+    "proposedDecision": 264,
+    "question": "Which armor specialization should be the final level-35 Duelist talent?",
+    "rationale": "defensive build alternative to skill mastery and dual-sword attack; preserve the actual armor predicate and distinct source IDs",
+    "recommended": "Heavy Armor Mastery 231: specialize natural flat P.Def with heavy armor; distinct identity from 232",
     "replacement": null,
-    "sourceId": 144,
+    "sourceId": 231,
     "status": "not approved"
   },
   "rogueInputConflicts": [
@@ -148,17 +149,15 @@
   "status": "review docket; no new gameplay decisions or grants",
   "talentReviews": [
     {
-      "approvedIndividualChoices": [],
+      "approvedIndividualChoices": [
+        {
+          "name": "Dual Weapon Mastery",
+          "sourceId": 144
+        }
+      ],
       "classId": 88,
       "className": "Duelist",
       "eligibleLegacyPassiveCandidates": [
-        {
-          "names": [
-            "Dual Weapon Mastery"
-          ],
-          "sourceId": 144,
-          "state": "candidate_only"
-        },
         {
           "names": [
             "Light Armor Mastery"
@@ -205,12 +204,6 @@
         }
       ],
       "issues": [
-        {
-          "classId": 88,
-          "decision": 232,
-          "reason": "natural-only talent",
-          "retiredSkillId": 328
-        },
         {
           "classId": 88,
           "decision": 232,
