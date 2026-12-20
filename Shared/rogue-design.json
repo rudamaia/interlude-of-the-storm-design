@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 2,
+  "schemaVersion": 3,
   "scope": "Shared Rogue source intersection; design status is not runtime eligibility",
   "source": "Shared/rogue-source-matrix.json",
   "globalRules": {
@@ -8,7 +8,8 @@
     "auxiliaryBindings": {
       "256": 1,
       "312": 2
-    }
+    },
+    "auxiliaryBindingsStatus": "Reference bindings from 171 and 179, not final Rogue allocation"
   },
   "shared": [
     {
@@ -315,7 +316,7 @@
       },
       "kind": "toggle",
       "designStatus": "owner-directed",
-      "rule": "Aux 1; original upkeep; natural Rogue/Assassin availability directed, talent migration pending"
+      "rule": "Inclusion directed under 256; decision 171 establishes operation and Warrior auxiliary 1; Rogue/Assassin binding and unlock migration pending"
     },
     {
       "skillId": 312,
@@ -332,7 +333,7 @@
       },
       "kind": "toggle",
       "designStatus": "owner-directed",
-      "rule": "Aux 2; original upkeep; natural Rogue/Assassin availability directed, talent migration pending"
+      "rule": "Inclusion directed under 256; decision 179 establishes talent toggle and auxiliary 2; natural unlock and replacement migration pending; Gladiator talent remains unchanged"
     }
   ],
   "partialAndUnique": [
@@ -565,12 +566,13 @@
       "excluded": [
         129
       ],
-      "requiredPair": {
+      "slotConflict": "Inherited Attack Aura auxiliary 2 versus proposed Vicious Stance; Rapid Shot placement and later input evolution pending",
+      "proposalOnlyPair": {
         "slot": "D",
         "tap": 105,
-        "hold": 70
-      },
-      "slotConflict": "Rapid Shot placement and inherited Attack Aura auxiliary 2 conflict with Vicious Stance; resolve before publishing playable layout"
+        "hold": 70,
+        "status": "not approved for Assassin; 226 pertains only to Bladedancer/Spectral Dancer; 240 pertains to Palus Knight"
+      }
     },
     "elf": {
       "classId": 22,
@@ -585,7 +587,7 @@
       ],
       "tier": 25,
       "skillId": 312,
-      "reason": "Previously talent-gated toggle now directed as natural acquisition",
+      "reason": "Owner-directed inclusion under 256 requires reconciling existing selected toggle (179); natural unlock and replacement need explicit resolution",
       "replacement": null
     },
     {
@@ -619,9 +621,10 @@
     "256": {
       "accuracy": 3,
       "initialMp": 1,
-      "recurringMp": 0.2,
       "intervalSeconds": 5,
-      "autoOff": true
+      "autoOff": true,
+      "recurringMpPerLevel": 0.2,
+      "sourceHandlerVerificationPending": true
     },
     "312": {
       "criticalDamageFlat": [
@@ -674,5 +677,85 @@
       "scope": "physical basic critical hits",
       "sourceHandlerVerificationPending": true
     }
-  }
+  },
+  "controlConflicts": [
+    {
+      "classes": [
+        8,
+        93
+      ],
+      "skillIds": [
+        256,
+        356
+      ],
+      "slot": "auxiliary 1",
+      "decisions": [
+        171,
+        191,
+        256
+      ],
+      "status": "unresolved; Focus Chance explicitly approved on auxiliary 1; Rogue Accuracy allocation proposed"
+    },
+    {
+      "classes": [
+        9,
+        92
+      ],
+      "skillIds": [
+        256,
+        131
+      ],
+      "slot": "auxiliary 1",
+      "decisions": [
+        171,
+        192,
+        256
+      ],
+      "status": "unresolved; Hawk Eye explicitly approved on auxiliary 1; Rogue Accuracy allocation proposed"
+    },
+    {
+      "classes": [
+        35,
+        36,
+        37,
+        108,
+        109
+      ],
+      "skillIds": [
+        77,
+        312
+      ],
+      "slot": "auxiliary 2",
+      "decisions": [
+        179,
+        239,
+        256
+      ],
+      "status": "unresolved; inherited Attack Aura has approved auxiliary 2; Vicious Stance group allocation proposed"
+    },
+    {
+      "classes": [
+        7,
+        35
+      ],
+      "skillIds": [
+        16,
+        56,
+        96,
+        101,
+        99
+      ],
+      "slot": "main bar",
+      "decisions": [
+        25,
+        256
+      ],
+      "status": "unresolved; owner directed inclusion of shared abilities, not a new final Q/W layout; Bleed inclusion explicit for Human only"
+    }
+  ],
+  "precedenceNotes": [
+    "Decision 254 supersedes shared cooldown wording in class pages; no extra shared cooldown.",
+    "Decision 226 does not approve a Dark Assassin D pair. Do not extend a racial lineage-specific binding by analogy.",
+    "Decision 256 requires inclusion/audit and architecture; final control layout, unlock and talent replacements remain pending."
+  ]
 }

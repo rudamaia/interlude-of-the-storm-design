@@ -1,0 +1,135 @@
+"""Screen legacy talent review candidates and control conflicts; do not select replacements."""
+import argparse
+import re
+from collections import defaultdict
+from pathlib import Path
+
+import shared_registry as shared
+import shared_fighter_reconciliation as recon
+
+ROOT = shared.ROOT
+OUTPUT = Path("Shared/fighter-review-docket.json")
+
+
+def compile_review(root):
+    ledger = recon.compile_reconciliation(root)
+    registry, _ = shared.compile_design(root)
+    source = shared.read(root, "Shared/source-acquisitions.json")["skills"]
+    resolved = shared.read(root, "Shared/resolved-source-trees.json")["classes"]
+    rows = {r["id"]: r for path in shared.ROSTERS for r in shared.read(root, path)}
+    type_evidence = shared.read(root, "fighter-passive-talent-source.json")
+    known_passives = {r["id"] for r in type_evidence
+                      if re.search(r'name="operateType"\s+val="OP_PASSIVE"', r["xml"])}
+    pending = defaultdict(list)
+    for item in ledger["pendingTalentReviews"]:
+        pending[item["classId"]].append(item)
+
+    def name_keys(sid):
+        return {n.casefold() for n in source[str(sid)]["names"]}
+
+    # Predicates established in the existing reviewed design, not generic
+    # permission to use an inherited skill with another weapon.
+    weapon_predicates = {113: {"Bow"}, 144: {"Dual"}, 208: {"Bow"},
+                         209: {"Dagger"}, 216: {"Polearm"},
+                         217: {"Sword", "Blunt"}, 257: {"Sword", "Blunt", "Greatsword"},
+                         431: {"Bow"}, 432: {"Dagger"}}
+    talent_reviews = []
+    for cid, items in pending.items():
+        row = rows[cid]
+        chain = resolved[str(cid)]["chain"]
+        eligible = {int(k.split(":")[0]) for k in resolved[str(cid)]["skills"]}
+        already_offered = {sid for x in chain if x in rows and rows[x]["level"] > 1
+                           for sid in rows[x]["talents"]}
+        offered_names = set().union(*(name_keys(sid) for sid in already_offered if str(sid) in source))
+        candidates = []
+        name_collision_review = []
+        legacy_ids = set(row["passives"])
+        source_only = []
+        incompatible = []
+        # Keep source-only evidence separate, never promote it to a playable grant.
+        for sid in sorted(eligible & known_passives):
+            if sid in already_offered or sid in (141, 142):
+                continue
+            policies = shared.active_policies(registry, sid, cid)
+            if any(x["state"] in ("excluded", "natural_only") for x in policies):
+                continue
+            record = {"sourceId": sid, "names": source[str(sid)]["names"],
+                      "state": "candidate_only"}
+            if sid in weapon_predicates and not (weapon_predicates[sid] & set(row["weapons"])):
+                incompatible.append(record)
+            elif name_keys(sid) & offered_names:
+                name_collision_review.append(record)
+            elif sid in legacy_ids:
+                candidates.append(record)
+            else:
+                source_only.append(record)
+        talent_reviews.append({
+            "classId": cid, "className": row["name"], "issues": items,
+            "eligibleLegacyPassiveCandidates": candidates,
+            "sameNameAsExistingTalentReview": name_collision_review,
+            "sourceOnlyCandidatesRequireEligibilityReview": source_only,
+            "incompatibleWeaponCandidatesExcludedFromScreening": incompatible,
+            "selectedReplacement": None,
+        })
+
+    rogue = shared.read(root, "Shared/rogue-design.json")
+    active_source = {x["id"]: x for x in shared.read(root, "fighter-active-effects-source.json")}
+    vengeance = active_source[368]
+    ultimate = active_source[110]
+    shared.require(any("pDefSpec" in e["attributes"] for e in vengeance["effects"]) and
+                   any("pDefSpec" in e["attributes"] for e in ultimate["effects"]),
+                   "defensive family evidence changed; review again")
+    shared.require(any("Invincible" in e["attributes"] for e in active_source[442]["effects"]),
+                   "Sonic Barrier evidence changed; review again")
+    defense = [
+        {"sourceId": 368, "state": "review_required", "classIds": [90, 91],
+         "classExcluded": 106, "decisions": [230, 252],
+         "evidence": "same defensive effect family as excluded Ultimate Defense in existing source evidence; distinct taunt also present",
+         "recommendation": "consider consistent exclusion; no approved replacement"},
+        {"sourceId": 442, "state": "review_required", "classIds": [88], "decisions": [230],
+         "evidence": "temporary invincibility in existing effect evidence; not the same source identity as Ultimate Defense",
+         "recommendation": "review separately against combat-pacing rationale; do not remove automatically"},
+        {"name": "Ultimate Escape", "state": "source_identity_unverified",
+         "decisions": [230], "evidence": "not present by this name in pinned acquisition registry; do not infer identity"},
+    ]
+    return {
+        "schemaVersion": 1,
+        "status": "review docket; no new gameplay decisions or grants",
+        "counts": {"classesWithPendingTalents": len(talent_reviews),
+                   "pendingTalentIssues": sum(len(x["issues"]) for x in talent_reviews),
+                   "rogueInputConflictGroups": len(rogue["controlConflicts"]),
+                   "advancedDefensiveVariantReviews": len(defense)},
+        "talentReviews": talent_reviews,
+        "rogueInputConflicts": rogue["controlConflicts"],
+        "advancedDefensiveVariantReviews": defense,
+        "firstDecisionProposal": {
+            "status": "not approved", "classId": 90, "sourceId": 153,
+            "decisions": [172, 199, 234], "question": "Which tier retains Shield Mastery?",
+            "recommended": "keep level 15 shared Knight talent; replace level 35 duplicate",
+            "alternative": "retain level 35 Phoenix Knight version; revise shared level 15 eligibility",
+            "replacement": None,
+        },
+        "limitations": [
+            "Candidate screening uses known passive type, source ancestry and reviewed weapon compatibility; source-only entries are separated from legacy passives. It is not exhaustive or approval.",
+            "Names are a collision signal, not effect-family equivalence. Verify semantic overlap and class/weapon predicates individually.",
+            "Generic replaced starter masteries are excluded from this screening only; no gameplay decision is changed.",
+            "No automatic choice or playable export; preserve existing decisions until individual replacements are approved.",
+        ],
+    }
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--check", action="store_true")
+    args = parser.parse_args()
+    report = compile_review(ROOT)
+    data = shared.dump(report)
+    if args.check:
+        shared.require((ROOT / OUTPUT).read_text() == data, "review docket stale")
+    else:
+        (ROOT / OUTPUT).write_text(data)
+    print(shared.dump(report["counts"]), end="")
+
+
+if __name__ == "__main__":
+    main()

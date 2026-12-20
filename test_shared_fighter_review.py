@@ -1,0 +1,48 @@
+import unittest
+
+import shared_fighter_review as review
+import shared_registry as shared
+
+
+class FighterReviewTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.report = review.compile_review(shared.ROOT)
+        cls.classes = {r["classId"]: r for r in cls.report["talentReviews"]}
+
+    def test_all_pending_issues_are_reviewed_not_chosen(self):
+        self.assertEqual(self.report["counts"]["classesWithPendingTalents"], 8)
+        self.assertEqual(self.report["counts"]["pendingTalentIssues"], 13)
+        self.assertTrue(all(r["selectedReplacement"] is None for r in self.classes.values()))
+
+    def test_excluded_and_specialized_ids_not_proposed(self):
+        forbidden = {148, 226, 328, 329, 141, 142}
+        for row in self.classes.values():
+            for key in ("eligibleLegacyPassiveCandidates", "sourceOnlyCandidatesRequireEligibilityReview"):
+                self.assertFalse(forbidden & {s["sourceId"] for s in row[key]})
+        self.assertNotIn(153, {s["sourceId"] for s in self.classes[90]["eligibleLegacyPassiveCandidates"]})
+
+    def test_weapon_constraints(self):
+        for cid, forbidden in ((88, 216), (92, 209), (93, 208)):
+            self.assertNotIn(forbidden, {s["sourceId"] for s in self.classes[cid]["eligibleLegacyPassiveCandidates"]})
+            self.assertIn(forbidden, {s["sourceId"] for s in self.classes[cid]["incompatibleWeaponCandidatesExcludedFromScreening"]})
+
+    def test_rogue_binding_precedence_not_invented(self):
+        rogue = shared.read(shared.ROOT, "Shared/rogue-design.json")
+        self.assertNotIn("requiredPair", rogue["reviewedOverrides"]["darkElf"])
+        self.assertIn("not approved", rogue["reviewedOverrides"]["darkElf"]["proposalOnlyPair"]["status"])
+        self.assertEqual(rogue["toggleEffects"]["256"]["recurringMpPerLevel"], .2)
+        self.assertEqual(len(self.report["rogueInputConflicts"]), 4)
+
+    def test_defensive_variant_review_is_not_global_exclusion(self):
+        rows = self.report["advancedDefensiveVariantReviews"]
+        self.assertEqual(rows[0]["state"], "review_required")
+        self.assertEqual(rows[0]["classExcluded"], 106)
+        self.assertEqual(rows[2]["state"], "source_identity_unverified")
+
+    def test_docket_current(self):
+        self.assertEqual((shared.ROOT / review.OUTPUT).read_text(), shared.dump(self.report))
+
+
+if __name__ == "__main__":
+    unittest.main()

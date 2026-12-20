@@ -1,0 +1,635 @@
+{
+  "advancedDefensiveVariantReviews": [
+    {
+      "classExcluded": 106,
+      "classIds": [
+        90,
+        91
+      ],
+      "decisions": [
+        230,
+        252
+      ],
+      "evidence": "same defensive effect family as excluded Ultimate Defense in existing source evidence; distinct taunt also present",
+      "recommendation": "consider consistent exclusion; no approved replacement",
+      "sourceId": 368,
+      "state": "review_required"
+    },
+    {
+      "classIds": [
+        88
+      ],
+      "decisions": [
+        230
+      ],
+      "evidence": "temporary invincibility in existing effect evidence; not the same source identity as Ultimate Defense",
+      "recommendation": "review separately against combat-pacing rationale; do not remove automatically",
+      "sourceId": 442,
+      "state": "review_required"
+    },
+    {
+      "decisions": [
+        230
+      ],
+      "evidence": "not present by this name in pinned acquisition registry; do not infer identity",
+      "name": "Ultimate Escape",
+      "state": "source_identity_unverified"
+    }
+  ],
+  "counts": {
+    "advancedDefensiveVariantReviews": 3,
+    "classesWithPendingTalents": 8,
+    "pendingTalentIssues": 13,
+    "rogueInputConflictGroups": 4
+  },
+  "firstDecisionProposal": {
+    "alternative": "retain level 35 Phoenix Knight version; revise shared level 15 eligibility",
+    "classId": 90,
+    "decisions": [
+      172,
+      199,
+      234
+    ],
+    "question": "Which tier retains Shield Mastery?",
+    "recommended": "keep level 15 shared Knight talent; replace level 35 duplicate",
+    "replacement": null,
+    "sourceId": 153,
+    "status": "not approved"
+  },
+  "limitations": [
+    "Candidate screening uses known passive type, source ancestry and reviewed weapon compatibility; source-only entries are separated from legacy passives. It is not exhaustive or approval.",
+    "Names are a collision signal, not effect-family equivalence. Verify semantic overlap and class/weapon predicates individually.",
+    "Generic replaced starter masteries are excluded from this screening only; no gameplay decision is changed.",
+    "No automatic choice or playable export; preserve existing decisions until individual replacements are approved."
+  ],
+  "rogueInputConflicts": [
+    {
+      "classes": [
+        8,
+        93
+      ],
+      "decisions": [
+        171,
+        191,
+        256
+      ],
+      "skillIds": [
+        256,
+        356
+      ],
+      "slot": "auxiliary 1",
+      "status": "unresolved; Focus Chance explicitly approved on auxiliary 1; Rogue Accuracy allocation proposed"
+    },
+    {
+      "classes": [
+        9,
+        92
+      ],
+      "decisions": [
+        171,
+        192,
+        256
+      ],
+      "skillIds": [
+        256,
+        131
+      ],
+      "slot": "auxiliary 1",
+      "status": "unresolved; Hawk Eye explicitly approved on auxiliary 1; Rogue Accuracy allocation proposed"
+    },
+    {
+      "classes": [
+        35,
+        36,
+        37,
+        108,
+        109
+      ],
+      "decisions": [
+        179,
+        239,
+        256
+      ],
+      "skillIds": [
+        77,
+        312
+      ],
+      "slot": "auxiliary 2",
+      "status": "unresolved; inherited Attack Aura has approved auxiliary 2; Vicious Stance group allocation proposed"
+    },
+    {
+      "classes": [
+        7,
+        35
+      ],
+      "decisions": [
+        25,
+        256
+      ],
+      "skillIds": [
+        16,
+        56,
+        96,
+        101,
+        99
+      ],
+      "slot": "main bar",
+      "status": "unresolved; owner directed inclusion of shared abilities, not a new final Q/W layout; Bleed inclusion explicit for Human only"
+    }
+  ],
+  "schemaVersion": 1,
+  "status": "review docket; no new gameplay decisions or grants",
+  "talentReviews": [
+    {
+      "classId": 88,
+      "className": "Duelist",
+      "eligibleLegacyPassiveCandidates": [
+        {
+          "names": [
+            "Dual Weapon Mastery"
+          ],
+          "sourceId": 144,
+          "state": "candidate_only"
+        },
+        {
+          "names": [
+            "Light Armor Mastery"
+          ],
+          "sourceId": 227,
+          "state": "candidate_only"
+        },
+        {
+          "names": [
+            "Heavy Armor Mastery"
+          ],
+          "sourceId": 231,
+          "state": "candidate_only"
+        },
+        {
+          "names": [
+            "Final Frenzy"
+          ],
+          "sourceId": 290,
+          "state": "candidate_only"
+        },
+        {
+          "names": [
+            "Master of Combat"
+          ],
+          "sourceId": 430,
+          "state": "candidate_only"
+        }
+      ],
+      "incompatibleWeaponCandidatesExcludedFromScreening": [
+        {
+          "names": [
+            "Polearm Mastery"
+          ],
+          "sourceId": 216,
+          "state": "candidate_only"
+        },
+        {
+          "names": [
+            "Sword Blunt Mastery"
+          ],
+          "sourceId": 257,
+          "state": "candidate_only"
+        }
+      ],
+      "issues": [
+        {
+          "classId": 88,
+          "decision": 232,
+          "reason": "natural-only talent",
+          "retiredSkillId": 328
+        },
+        {
+          "classId": 88,
+          "decision": 232,
+          "reason": "natural-only talent",
+          "retiredSkillId": 329
+        }
+      ],
+      "sameNameAsExistingTalentReview": [],
+      "selectedReplacement": null,
+      "sourceOnlyCandidatesRequireEligibilityReview": []
+    },
+    {
+      "classId": 89,
+      "className": "Dreadnought",
+      "eligibleLegacyPassiveCandidates": [
+        {
+          "names": [
+            "Light Armor Mastery"
+          ],
+          "sourceId": 227,
+          "state": "candidate_only"
+        },
+        {
+          "names": [
+            "Heavy Armor Mastery"
+          ],
+          "sourceId": 231,
+          "state": "candidate_only"
+        },
+        {
+          "names": [
+            "Final Frenzy"
+          ],
+          "sourceId": 290,
+          "state": "candidate_only"
+        },
+        {
+          "names": [
+            "Master of Combat"
+          ],
+          "sourceId": 430,
+          "state": "candidate_only"
+        }
+      ],
+      "incompatibleWeaponCandidatesExcludedFromScreening": [
+        {
+          "names": [
+            "Sword Blunt Mastery"
+          ],
+          "sourceId": 257,
+          "state": "candidate_only"
+        }
+      ],
+      "issues": [
+        {
+          "classId": 89,
+          "decision": 232,
+          "reason": "natural-only talent",
+          "retiredSkillId": 328
+        },
+        {
+          "classId": 89,
+          "decision": 232,
+          "reason": "natural-only talent",
+          "retiredSkillId": 329
+        }
+      ],
+      "sameNameAsExistingTalentReview": [],
+      "selectedReplacement": null,
+      "sourceOnlyCandidatesRequireEligibilityReview": []
+    },
+    {
+      "classId": 90,
+      "className": "Phoenix Knight",
+      "eligibleLegacyPassiveCandidates": [
+        {
+          "names": [
+            "Magic Resistance"
+          ],
+          "sourceId": 147,
+          "state": "candidate_only"
+        },
+        {
+          "names": [
+            "Sword Blunt Mastery"
+          ],
+          "sourceId": 217,
+          "state": "candidate_only"
+        },
+        {
+          "names": [
+            "Heavy Armor Mastery"
+          ],
+          "sourceId": 232,
+          "state": "candidate_only"
+        },
+        {
+          "names": [
+            "Final Fortress"
+          ],
+          "sourceId": 291,
+          "state": "candidate_only"
+        },
+        {
+          "names": [
+            "Knighthood"
+          ],
+          "sourceId": 429,
+          "state": "candidate_only"
+        }
+      ],
+      "incompatibleWeaponCandidatesExcludedFromScreening": [],
+      "issues": [
+        {
+          "classId": 90,
+          "decision": 232,
+          "reason": "natural-only talent",
+          "retiredSkillId": 328
+        },
+        {
+          "classId": 90,
+          "decision": 232,
+          "reason": "natural-only talent",
+          "retiredSkillId": 329
+        },
+        {
+          "classId": 90,
+          "conflictingSkillId": 153,
+          "decision": 234,
+          "earlierClassId": 4,
+          "reason": "repeated talent; choose which tier retains it before replacement"
+        }
+      ],
+      "sameNameAsExistingTalentReview": [],
+      "selectedReplacement": null,
+      "sourceOnlyCandidatesRequireEligibilityReview": []
+    },
+    {
+      "classId": 91,
+      "className": "Hell Knight",
+      "eligibleLegacyPassiveCandidates": [
+        {
+          "names": [
+            "Sword Blunt Mastery"
+          ],
+          "sourceId": 217,
+          "state": "candidate_only"
+        },
+        {
+          "names": [
+            "Heavy Armor Mastery"
+          ],
+          "sourceId": 232,
+          "state": "candidate_only"
+        },
+        {
+          "names": [
+            "Final Fortress"
+          ],
+          "sourceId": 291,
+          "state": "candidate_only"
+        },
+        {
+          "names": [
+            "Knighthood"
+          ],
+          "sourceId": 429,
+          "state": "candidate_only"
+        }
+      ],
+      "incompatibleWeaponCandidatesExcludedFromScreening": [],
+      "issues": [
+        {
+          "classId": 91,
+          "decision": 232,
+          "reason": "natural-only talent",
+          "retiredSkillId": 328
+        },
+        {
+          "classId": 91,
+          "decision": 232,
+          "reason": "natural-only talent",
+          "retiredSkillId": 329
+        }
+      ],
+      "sameNameAsExistingTalentReview": [],
+      "selectedReplacement": null,
+      "sourceOnlyCandidatesRequireEligibilityReview": []
+    },
+    {
+      "classId": 92,
+      "className": "Sagittarius",
+      "eligibleLegacyPassiveCandidates": [
+        {
+          "names": [
+            "Long Shot"
+          ],
+          "sourceId": 113,
+          "state": "candidate_only"
+        },
+        {
+          "names": [
+            "Boost Attack Speed"
+          ],
+          "sourceId": 168,
+          "state": "candidate_only"
+        },
+        {
+          "names": [
+            "Critical Power"
+          ],
+          "sourceId": 193,
+          "state": "candidate_only"
+        },
+        {
+          "names": [
+            "Bow Mastery"
+          ],
+          "sourceId": 208,
+          "state": "candidate_only"
+        },
+        {
+          "names": [
+            "Acrobatic Move"
+          ],
+          "sourceId": 225,
+          "state": "candidate_only"
+        },
+        {
+          "names": [
+            "Light Armor Mastery"
+          ],
+          "sourceId": 233,
+          "state": "candidate_only"
+        },
+        {
+          "names": [
+            "Archery"
+          ],
+          "sourceId": 431,
+          "state": "candidate_only"
+        }
+      ],
+      "incompatibleWeaponCandidatesExcludedFromScreening": [
+        {
+          "names": [
+            "Dagger Mastery"
+          ],
+          "sourceId": 209,
+          "state": "candidate_only"
+        }
+      ],
+      "issues": [
+        {
+          "classId": 92,
+          "decision": 232,
+          "reason": "natural-only talent",
+          "retiredSkillId": 328
+        }
+      ],
+      "sameNameAsExistingTalentReview": [],
+      "selectedReplacement": null,
+      "sourceOnlyCandidatesRequireEligibilityReview": []
+    },
+    {
+      "classId": 93,
+      "className": "Adventurer",
+      "eligibleLegacyPassiveCandidates": [
+        {
+          "names": [
+            "Boost Attack Speed"
+          ],
+          "sourceId": 168,
+          "state": "candidate_only"
+        },
+        {
+          "names": [
+            "Critical Power"
+          ],
+          "sourceId": 193,
+          "state": "candidate_only"
+        },
+        {
+          "names": [
+            "Dagger Mastery"
+          ],
+          "sourceId": 209,
+          "state": "candidate_only"
+        },
+        {
+          "names": [
+            "Light Armor Mastery"
+          ],
+          "sourceId": 233,
+          "state": "candidate_only"
+        },
+        {
+          "names": [
+            "Assassination"
+          ],
+          "sourceId": 432,
+          "state": "candidate_only"
+        }
+      ],
+      "incompatibleWeaponCandidatesExcludedFromScreening": [
+        {
+          "names": [
+            "Long Shot"
+          ],
+          "sourceId": 113,
+          "state": "candidate_only"
+        },
+        {
+          "names": [
+            "Bow Mastery"
+          ],
+          "sourceId": 208,
+          "state": "candidate_only"
+        }
+      ],
+      "issues": [
+        {
+          "classId": 93,
+          "decision": 232,
+          "reason": "natural-only talent",
+          "retiredSkillId": 328
+        }
+      ],
+      "sameNameAsExistingTalentReview": [],
+      "selectedReplacement": null,
+      "sourceOnlyCandidatesRequireEligibilityReview": []
+    },
+    {
+      "classId": 108,
+      "className": "Ghost Hunter",
+      "eligibleLegacyPassiveCandidates": [
+        {
+          "names": [
+            "Assassination"
+          ],
+          "sourceId": 432,
+          "state": "candidate_only"
+        }
+      ],
+      "incompatibleWeaponCandidatesExcludedFromScreening": [
+        {
+          "names": [
+            "Long Shot"
+          ],
+          "sourceId": 113,
+          "state": "candidate_only"
+        },
+        {
+          "names": [
+            "Bow Mastery"
+          ],
+          "sourceId": 208,
+          "state": "candidate_only"
+        }
+      ],
+      "issues": [
+        {
+          "classId": 108,
+          "decision": 232,
+          "reason": "natural-only talent",
+          "retiredSkillId": 328
+        }
+      ],
+      "sameNameAsExistingTalentReview": [],
+      "selectedReplacement": null,
+      "sourceOnlyCandidatesRequireEligibilityReview": [
+        {
+          "names": [
+            "Shadow Sense"
+          ],
+          "sourceId": 294,
+          "state": "candidate_only"
+        }
+      ]
+    },
+    {
+      "classId": 109,
+      "className": "Ghost Sentinel",
+      "eligibleLegacyPassiveCandidates": [
+        {
+          "names": [
+            "Archery"
+          ],
+          "sourceId": 431,
+          "state": "candidate_only"
+        }
+      ],
+      "incompatibleWeaponCandidatesExcludedFromScreening": [
+        {
+          "names": [
+            "Dagger Mastery"
+          ],
+          "sourceId": 209,
+          "state": "candidate_only"
+        }
+      ],
+      "issues": [
+        {
+          "classId": 109,
+          "decision": 232,
+          "reason": "natural-only talent",
+          "retiredSkillId": 328
+        }
+      ],
+      "sameNameAsExistingTalentReview": [],
+      "selectedReplacement": null,
+      "sourceOnlyCandidatesRequireEligibilityReview": [
+        {
+          "names": [
+            "Critical Power"
+          ],
+          "sourceId": 193,
+          "state": "candidate_only"
+        },
+        {
+          "names": [
+            "Shadow Sense"
+          ],
+          "sourceId": 294,
+          "state": "candidate_only"
+        }
+      ]
+    }
+  ]
+}
