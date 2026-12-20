@@ -843,3 +843,9 @@ Define shared talent identity, effect, offered tier and eligibility once; class 
 
 ### Decision 281 — Accuracy passive balance (owner approved A)
 Accuracy (256) grants +1 Accuracy, down from the historical +3 toggle (66.7% reduction), only when the shared level-15 talent is selected. No activation, recurring MP, action slot, extra multiplier or automatic natural grant. Canonical magnitude: Shared/global-design-rules.json#rules.passiveConversions.approvedMagnitudes.256. Applies once to every eligible lineage; tier replacements and runtime integration still pending. The reference hit model implies about +2 percentage points in its uncapped linear region; gameplay validation pending. Other four converted passives remain numerically unapproved.
+
+### Decisions 281–284 — Consolidated passive balance (owner approved revision)
+Supersede earlier numerical choices: Accuracy +2; Vicious Stance retains 60% of legacy cAtkAdd per eligible rank (nearest integer, half up; endpoints 21/365), physical basic critical hits only; Holy Armor Dark resistance 5%/8%; Guard Stance retains 30% of legacy flat P.Def and shield block chance multiplier 1.20; Shield Fortress retains 40% of legacy additional shield defense (178.4–224), inheriting Guard Stance without duplication. Preserve decision 280 gates, predicates, zero MP and no action slot. Analytical tuning approved; actual build and runtime validation pending.
+
+### Decision 285 — Rogue level-15 talent migration (owner approved A)
+Rogue (7) level 15 offers Accuracy (256), Vicious Stance (312), Quick Step (169). Retire Boost Evasion (198) and Critical Chance (137) as selectable offers at this tier only; preserve natural passive acquisition and effects. Shared pair remains mutually exclusive and inherited. Next review Assassin (35) level 15 existing offers 169/198/171. Structured records, generator and tests pending.
