@@ -20,3 +20,12 @@ Original nominal uptime is a theoretical scheduling ceiling assuming the effect 
 
 ## Next design questions
 Confirm the placement and input usability of Rapid Fire/Dead Eye in the specific reviewed Archer kits without displacing approved actions. Review whether other short-lived class buffs genuinely have sustainable 100% uptime, checking duration, reuse, cast cost, effect target and original source acquisition before any conversion. Preserve already approved decisions and separate source evidence from playable grants.
+
+## Additional 100%-uptime Archer sources and existing approvals
+
+| ID | Skill | Original duration / reuse | Source effect | Current decision-specific result |
+|---|---|---|---|---|
+| 99 | Rapid Shot | 1200s / 10s | Bow attack speed ×1.08/×1.12 | **Already** converted to the weaker natural fallback under owner decision 292; canonical `Shared/self-buff-policy.json#fallbacks.99` and `Shared/rogue-design.json#approvedRapidShot`. Do not silently restore full original strength or an active button. |
+| 131 | Hawk Eye | 300s / 10s | Accuracy +6/+8/+10, P.Def ×0.90 | Nominal uptime 100%, but activating is also an explicit defensive trade-off. It remains a selected active Hawkeye/Sagittarius option under existing design. **Potential decision for later review:** permanent always-on benefit and defense penalty would remove the user's ability to switch the trade-off off; consider retaining active vs intentionally making both always-on, without presuming approval. |
+
+The uptime criterion is **necessary, not sufficient**, when original temporary buffs carry tactical opt-out, original resource exchanges or approved talent gates. Original source data: `Reference/interlude-c6/skills/0000-0099.json` and `0100-0199.json`. No new approval inferred here.

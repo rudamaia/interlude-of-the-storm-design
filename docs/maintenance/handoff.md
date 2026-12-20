@@ -887,3 +887,7 @@ Blessing of Sagittarius (416) was approved for **natural passive** conversion us
 
 ## Post-301 Archer uptime source audit
 Source audit in [Archer buff uptime](../design/archer-buff-uptime-audit.md): Rapid Fire 413 and Dead Eye 414 each last 120s with 180s reuse (theoretical maximum uptime 66.7%), therefore are **not** passive-equivalent to Spirit 415 and Blessing 416. Their ranged offensive trade-offs and fixed downtime support preserving existing active designs, with no new gameplay decision or balancing change. Pain 417 is an instant HP-to-MP transaction, likewise not an upkeep buff. Next: review remaining short-duration skills and class-specific input constraints. This is a source-backed audit, not new approved skill grants.
+
+
+### Archer follow-up audit (no new approval)
+Rapid Shot 99 is already a reduced approved fallback passive (decision 292), so its 1200s/10s source evidence does not reopen its magnitude. Hawk Eye 131 is 300s/10s but trades 10% P.Def for +6/+8/+10 Accuracy: permanent conversion would remove tactical opt-out. Keep current selected active design until explicit review. Detailed comparisons: `docs/design/archer-buff-uptime-audit.md`.
