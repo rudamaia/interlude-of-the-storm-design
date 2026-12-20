@@ -923,3 +923,7 @@ Vicious Stance (312) and Critical Power (193) both add flat cAtkAdd in the pinne
 ## Elven Fighter — Decision 297
 
 Keep Elemental Heal and Drain Health as their original skills. The [kit audit](../design/elven-fighter.md#decision-297-kit-audit) records retained skills and source-only exceptions. Remaining implementation review covers mapped unlock levels and insufficient MP during the shared song and dance cast sequence. Decision 298 keeps all planted Symbols source-only.
+
+
+### Archer resource passive conversion — Decision 300
+Approved design, not a new balance proposal: 303 Soul of Sagittarius remains original max-MP multiplier [1.10, 1.15, 1.20, 1.25] and 415 Spirit of Sagittarius remains original physical-skill MP-consumption multiplier [0.90, 0.80, 0.70], each natural and without activation costs after original source-rank eligibility. Audit uptime-adjusted impact, MP economy, rank/milestone scaling and interactions with existing fallback/provider families across Hawkeye, Silver Ranger, Phantom Ranger and their third jobs. Keep Pain 417 and Rapid Fire 413 active; Blessing 416 is not approved for conversion. Pinned C6 extraction in `Reference/interlude-c6/`; source acquisition in `Shared/source-acquisitions.json`. No numerical MOBA adjustment, runtime grant, or Unity implementation approved by this update.

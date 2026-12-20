@@ -289,6 +289,24 @@ def build_data():
             tap_e = next((slot.get('id') for slot in slots if slot['key'] == 'E'), None)
             bindings['E'] = {'tap': tap_e, **shared_bow['bindings']['E']}
         slot_override(slots, bindings, 299, {str(sid): ['Bow'] for sid in (19, 101, 314, 343, 354)})
+        # Decision 300: original source rank eligibility, never a free grant to a
+        # source-ineligible class. Inherited acquisition is checked across ancestry.
+        resource = archer['shared']['resourcePassiveConversion']
+        assert class_id in resource['classIds']
+        acquired = {row[0] for ancestor in c['ancestry']
+                    for row in source['classes'].get(ancestor, [])}
+        for sid in resource['sourceIds']:
+            if sid in acquired and str(sid) not in c['natural']:
+                c['natural'].append(str(sid))
+        # Original active buttons are retired, not their source XML evidence.
+        # Leave Pain (417) and Rapid Fire (413) untouched, including unique slots.
+        slots[:] = [slot for slot in slots if slot.get('id') not in resource['sourceIds']]
+        c['resourcePassiveRanks'] = {
+            str(sid): [(row[1], row[2], int(ancestor))
+                       for ancestor in c['ancestry']
+                       for row in source['classes'].get(ancestor, []) if row[0] == sid]
+            for sid in resource['sourceIds'] if sid in acquired
+        }
         c['bar'] = group_slots(slots)
     excluded_symbols = set(globals_['symbolExclusion']['sourceIds'])
     for c in nodes.values():

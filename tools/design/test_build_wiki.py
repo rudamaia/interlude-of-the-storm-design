@@ -46,8 +46,8 @@ class WikiTests(unittest.TestCase):
     def test_elf_audit_bindings_and_shared_performance_rules(self):
         for cid, key, mode, sid in [
             ('19', '3', 'tap', 112), ('21', 'W', 'hold', 112), ('22', 'Q', 'hold', 96),
-            ('23', 'D', 'hold', 12), ('24', '3', 'tap', 303), ('99', 'R', 'hold', 351),
-            ('101', 'D', 'hold', 358), ('101', '4', 'tap', 355), ('102', '3', 'tap', 303),
+            ('23', 'D', 'hold', 12), ('99', 'R', 'hold', 351),
+            ('101', 'D', 'hold', 358), ('101', '4', 'tap', 355),
         ]:
             slot = next(g for g in self.c[cid]['bar'] if g['key'] == key)[mode][0]
             self.assertEqual(slot['id'], sid)
@@ -135,6 +135,25 @@ class WikiTests(unittest.TestCase):
             self.assertFalse(set(map(str, symbols)) & set(c['natural']+c['talents']))
             for slot in c['slots']:
                 self.assertTrue(all(isinstance(weapon, str) for weapon in slot.get('weapons', [])))
+
+    def test_decision_300_archer_resource_passives(self):
+        from build_wiki import read
+        source = read('Shared/source-acquisitions.json')['classes']
+        archer = read('Shared/archer-design.json')['shared']['sagittariusResourceReview']
+        self.assertEqual(archer['decision'], 300)
+        for cid, base in [('9','9'), ('24','24'), ('37','37'),
+                          ('92','9'), ('102','24'), ('109','37')]:
+            c = self.c[cid]
+            self.assertTrue({'303','415'} <= set(c['natural']))
+            self.assertFalse({303,415} & {s.get('id') for s in c['slots']})
+            self.assertEqual(c['resourcePassiveRanks']['303'],
+                             [(row[1],row[2],int(base)) for row in source[base] if row[0]==303])
+            self.assertEqual(c['resourcePassiveRanks']['415'],
+                             [(row[1],row[2],int(base)) for row in source[base] if row[0]==415])
+            self.assertFalse({str(303),str(415)} & set(c['fallbacks']))
+        self.assertTrue(any(s.get('id')==413 for s in self.c['24']['slots']))
+        self.assertTrue(any(s.get('id')==417 for s in self.c['9']['slots']))
+        self.assertNotIn('416', self.c['37']['natural'])
 
     def test_owned_asset_mapping(self):
         from build_wiki import load_icon_assets, ROOT

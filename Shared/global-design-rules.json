@@ -330,6 +330,21 @@
       "otherOperationTypesUnchanged": true,
       "balancePending": [],
       "approvedMagnitudes": {
+        "197": {
+          "decisions": [
+            283,
+            284
+          ],
+          "darkResistancePercent": [
+            5,
+            8
+          ],
+          "legacyDarkResistancePercent": [
+            7,
+            10
+          ],
+          "requiresTalent": true
+        },
         "256": {
           "decisions": [
             281,
@@ -338,6 +353,28 @@
           "accuracy": 2,
           "legacyAccuracy": 3,
           "requiresTalent": true
+        },
+        "288": {
+          "decisions": [
+            280,
+            284
+          ],
+          "legacyFlatPDefMultiplier": 0.3,
+          "legacyFlatPDefRanks": [
+            121.8,
+            161.1,
+            212.1,
+            256.5
+          ],
+          "flatPDefRanks": [
+            36.54,
+            48.33,
+            63.63,
+            76.95
+          ],
+          "shieldBlockChanceMultiplier": 1.2,
+          "legacyShieldBlockChanceMultiplier": 1.5,
+          "requiresTalent": false
         },
         "312": {
           "decisions": [
@@ -393,43 +430,6 @@
             365
           ]
         },
-        "197": {
-          "decisions": [
-            283,
-            284
-          ],
-          "darkResistancePercent": [
-            5,
-            8
-          ],
-          "legacyDarkResistancePercent": [
-            7,
-            10
-          ],
-          "requiresTalent": true
-        },
-        "288": {
-          "decisions": [
-            280,
-            284
-          ],
-          "legacyFlatPDefMultiplier": 0.3,
-          "legacyFlatPDefRanks": [
-            121.8,
-            161.1,
-            212.1,
-            256.5
-          ],
-          "flatPDefRanks": [
-            36.54,
-            48.33,
-            63.63,
-            76.95
-          ],
-          "shieldBlockChanceMultiplier": 1.2,
-          "legacyShieldBlockChanceMultiplier": 1.5,
-          "requiresTalent": false
-        },
         "322": {
           "decisions": [
             280,
@@ -468,7 +468,15 @@
     },
     "symbolExclusion": {
       "decision": 298,
-      "sourceIds": [454, 455, 456, 457, 458, 459, 460],
+      "sourceIds": [
+        454,
+        455,
+        456,
+        457,
+        458,
+        459,
+        460
+      ],
       "rule": "No class plants Symbols. Preserve original skill identities and acquisition evidence as source reference only."
     },
     "armorEligibility": {
@@ -506,6 +514,36 @@
       "transition": "A class evolution cannot retain incompatible armor. Choose a valid set at the class/grade gate; compatible equipment may remain under the existing deferred selection rule. Exact unresolved manual-selection UX deferred.",
       "sourceDataPreserved": true,
       "balanceValidationPending": true
+    },
+    "archerResourcePassives": {
+      "decision": 300,
+      "ownerApproved": true,
+      "sourceIds": [
+        303,
+        415
+      ],
+      "classIds": [
+        9,
+        24,
+        37,
+        92,
+        102,
+        109
+      ],
+      "operation": "natural_passive",
+      "zeroActivationCost": true,
+      "fullSourceRankMagnitude": true,
+      "preserveRankAcquisition": true,
+      "preventDuplicateFallback": true,
+      "activeExceptions": [
+        417,
+        413
+      ],
+      "unapprovedConversion": [
+        416
+      ],
+      "source": "Shared/archer-design.json#shared.sagittariusResourceReview",
+      "noUnityImplementation": true
     }
   },
   "pending": [

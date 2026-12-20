@@ -564,6 +564,20 @@
         ],
         "name": "Rapid Fire"
       },
+      "415": {
+        "firstSourceLevel": 58,
+        "acquiringClassIds": [
+          9,
+          24,
+          37
+        ],
+        "inheritedBy": [
+          92,
+          102,
+          109
+        ],
+        "name": "Spirit of Sagittarius"
+      },
       "417": {
         "firstSourceLevel": 58,
         "acquiringClassIds": [
@@ -580,7 +594,7 @@
     "sagittariusResourceReview": {
       "decision": 300,
       "option": "B",
-      "status": "approved; generator and class records migration pending",
+      "status": "approved; design overlay and wiki reconciliation",
       "source": {
         "repository": "Hl4p3x/L2JServer_C6_Interlude",
         "revision": "f3d3b329657c0f031dab107e6d4ceb5ddad0bea6",
@@ -645,7 +659,92 @@
         416
       ],
       "rationale": "Full nominal sustainable uptime; infrequent maintenance. Balance validation pending.",
-      "migrationPending": "Remove active bindings for 303 and 415 across all archer classes; add natural passives, verify source acquisition, reconcile wiki and tests. Do not alter Pain or Rapid Fire."
+      "originalSourceAcquisition": {
+        "classes": [
+          9,
+          24,
+          37
+        ],
+        "descendants": [
+          92,
+          102,
+          109
+        ],
+        "originalLevels": {
+          "303": [
+            46,
+            58,
+            64,
+            70
+          ],
+          "413": [
+            60,
+            62,
+            64,
+            66,
+            68,
+            70,
+            72,
+            74
+          ],
+          "415": [
+            58,
+            66,
+            74
+          ],
+          "417": [
+            58,
+            62,
+            66,
+            70,
+            74
+          ]
+        },
+        "sourceAcquisitionRef": "Shared/source-acquisitions.json#classes",
+        "note": "Source skill levels are historical L2 levels, not MOBA milestone grants; apply ancestry and rank gates."
+      },
+      "approvedOperation": "natural_passive",
+      "skillModes": {
+        "303": "natural_passive",
+        "413": "active",
+        "415": "natural_passive",
+        "416": "unapproved_conversion; preserve existing effects and eligibility",
+        "417": "active"
+      },
+      "noLegacyBindings": [
+        303,
+        415
+      ],
+      "effectFamilyPolicy": "Converted natural passives are not fallback providers and do not stack with fallback copies of themselves; independent resource effects remain separate."
+    },
+    "resourcePassiveConversion": {
+      "decision": 300,
+      "sourceIds": [
+        303,
+        415
+      ],
+      "classIds": [
+        9,
+        24,
+        37,
+        92,
+        102,
+        109
+      ],
+      "scope": "all source-eligible Archer lineages after approved class unlock",
+      "natural": true,
+      "noActivation": true,
+      "activationCost": 0,
+      "preserveOriginalRanks": true,
+      "sourceEvidence": "Reference/interlude-c6/skills/0300-0399.json and 0400-0499.json",
+      "acquisitionEvidence": "Shared/source-acquisitions.json",
+      "activeUnchanged": [
+        417,
+        413
+      ],
+      "conversionNotApproved": [
+        416
+      ]
     }
   },
   "reviewedLayouts": {
@@ -717,7 +816,7 @@
     "Verify Lethal Shot proc eligibility, rates and damage ordering under global decisions 54–57",
     "Runtime integration",
     "Validate approved no-range Snipe adaptation in balance, generator and runtime",
-    "Propagate canonical shared Archer bindings to Elf and wiki generator; reconcile remaining unique bindings."
+    "Validate passive 303/415 gameplay balance and source-rank mapping independently of wiki display."
   ],
   "humanOverrides": {
     "sagittarius": {
