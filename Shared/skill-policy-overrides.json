@@ -113,6 +113,20 @@
         "ref": "global-design-rules.json#rules.restingRecoveryExclusion"
       }
     ],
+    "193": [
+      {
+        "scope": [
+          36,
+          37
+        ],
+        "state": "approved_policy_reference",
+        "decisions": [
+          211,
+          268
+        ],
+        "ref": "rogue-design.json#talentSpecializations.criticalPower"
+      }
+    ],
     "217": [
       {
         "scope": [

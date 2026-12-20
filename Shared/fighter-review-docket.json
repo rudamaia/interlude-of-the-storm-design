@@ -38,16 +38,15 @@
   ],
   "counts": {
     "advancedDefensiveVariantReviews": 3,
-    "classesWithPendingTalents": 4,
-    "pendingTalentIssues": 4,
+    "classesWithPendingTalents": 3,
+    "pendingTalentIssues": 3,
     "rogueInputConflictGroups": 4
   },
   "lastApprovedDecision": {
-    "classId": 92,
-    "decision": 267,
-    "globalRangeAmplificationProhibited": true,
-    "sourceId": 431,
-    "tier": 35
+    "classId": 37,
+    "decision": 268,
+    "sourceId": 193,
+    "tier": 25
   },
   "limitations": [
     "Candidate screening uses known passive type, source ancestry and reviewed weapon compatibility; source-only entries are separated from legacy passives. It is not exhaustive or approval.",
@@ -56,19 +55,18 @@
     "No automatic choice or playable export; preserve existing decisions until individual replacements are approved."
   ],
   "nextDecisionProposal": {
-    "alternative": "investigate another eligible talent",
-    "classId": 37,
+    "alternative": "review another eligible talent",
+    "classId": 93,
     "priorDecisions": [
-      211,
-      267
+      208,
+      234
     ],
-    "proposedDecision": 268,
-    "question": "Replace Phantom Ranger tier-25 Long Shot talent with Critical Power?",
-    "rationale": "verified Assassin ancestry and passive classification support Critical Power; it is absent from the legacy Phantom Ranger passive list, so migration requires explicit approval; distinct from Bow Mastery and retained armor mastery",
-    "recommended": "reuse the previously approved flat physical basic-attack critical damage contribution specialization from Abyss Walker, retaining natural source eligibility and no extra critical chance/range",
+    "proposedDecision": 269,
+    "question": "Use Dagger Mastery as final level-35 Adventurer talent?",
+    "rationale": "weapon-specific offensive choice distinct from existing Skill Mastery and Acrobatic Move; avoids specializing Assassination blow success on the same lineage as Focus Chance",
+    "recommended": "reuse the already reviewed Abyss Walker specialization of natural dagger P.Atk contribution",
     "replacement": null,
-    "sourceId": 193,
-    "sourceOnlyReview": true,
+    "sourceId": 209,
     "status": "not approved"
   },
   "rogueInputConflicts": [
@@ -213,54 +211,6 @@
     },
     {
       "approvedIndividualChoices": [],
-      "classId": 37,
-      "className": "Phantom Ranger",
-      "eligibleLegacyPassiveCandidates": [],
-      "incompatibleWeaponCandidatesExcludedFromScreening": [
-        {
-          "names": [
-            "Dagger Mastery"
-          ],
-          "sourceId": 209,
-          "state": "candidate_only"
-        }
-      ],
-      "issues": [
-        {
-          "classId": 37,
-          "decision": 267,
-          "reason": "natural-only range talent",
-          "retiredSkillId": 113
-        }
-      ],
-      "sameNameAsExistingTalentReview": [],
-      "selectedReplacement": null,
-      "sourceOnlyCandidatesRequireEligibilityReview": [
-        {
-          "names": [
-            "Critical Power"
-          ],
-          "sourceId": 193,
-          "state": "candidate_only"
-        },
-        {
-          "names": [
-            "Acrobatic Move"
-          ],
-          "sourceId": 225,
-          "state": "candidate_only"
-        },
-        {
-          "names": [
-            "Shadow Sense"
-          ],
-          "sourceId": 294,
-          "state": "candidate_only"
-        }
-      ]
-    },
-    {
-      "approvedIndividualChoices": [],
       "classId": 108,
       "className": "Ghost Hunter",
       "eligibleLegacyPassiveCandidates": [
@@ -334,13 +284,6 @@
       "sameNameAsExistingTalentReview": [],
       "selectedReplacement": null,
       "sourceOnlyCandidatesRequireEligibilityReview": [
-        {
-          "names": [
-            "Critical Power"
-          ],
-          "sourceId": 193,
-          "state": "candidate_only"
-        },
         {
           "names": [
             "Shadow Sense"

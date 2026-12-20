@@ -532,7 +532,8 @@
           590,
           768
         ],
-        "noBlowProbabilityBonus": true
+        "noBlowProbabilityBonus": true,
+        "canonicalRef": "rogue-design.json#talentSpecializations.criticalPower"
       }
     },
     "elf": {

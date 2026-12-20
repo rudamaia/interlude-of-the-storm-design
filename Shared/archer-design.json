@@ -405,7 +405,7 @@
       "latestDecision": 267,
       "talentEligible": false,
       "preserveNaturalRange": true,
-      "formerPhantomRangerTalent": "retired; replacement pending"
+      "formerPhantomRangerTalent": "retired; replacement Critical Power approved by 268"
     },
     "bowMastery": {
       "id": 208,
@@ -517,8 +517,7 @@
     "Verify Lethal Shot proc eligibility, rates and damage ordering under global decisions 54–57",
     "Replace talent-gated Vicious Stance and audit repeated talents",
     "Runtime integration",
-    "Review existing Snipe intrinsic temporary range effect under global decision 267; no automatic change",
-    "Replace Phantom Ranger level-25 Long Shot talent without modifying natural range"
+    "Review existing Snipe intrinsic temporary range effect under global decision 267; no automatic change"
   ],
   "humanOverrides": {
     "sagittarius": {
@@ -536,6 +535,30 @@
         ],
         "status": "three choices approved; balance/generator/runtime pending"
       }
+    }
+  },
+  "darkOverrides": {
+    "phantomRanger": {
+      "classId": 37,
+      "talents25Review": {
+        "choices": [
+          208,
+          193,
+          233
+        ],
+        "decisions": [
+          208,
+          210,
+          268
+        ],
+        "status": "three choices approved; balance/generator/runtime pending"
+      },
+      "criticalPower": {
+        "sourceId": 193,
+        "canonicalRef": "rogue-design.json#talentSpecializations.criticalPower",
+        "naturalEligibility": "verified Assassin ancestry; legacy missing passive reference must migrate, no early/free grant"
+      },
+      "longShot": "natural only, range unchanged"
     }
   }
 }

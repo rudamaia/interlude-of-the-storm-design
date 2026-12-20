@@ -757,5 +757,32 @@
     "Decision 254 supersedes shared cooldown wording in class pages; no extra shared cooldown.",
     "Decision 226 does not approve a Dark Assassin D pair. Do not extend a racial lineage-specific binding by analogy.",
     "Decision 256 requires inclusion/audit and architecture; final control layout, unlock and talent replacements remain pending."
-  ]
+  ],
+  "talentSpecializations": {
+    "criticalPower": {
+      "sourceId": 193,
+      "decisions": [
+        211,
+        268
+      ],
+      "approvedTalentOffers": [
+        {
+          "classId": 36,
+          "tier": 25
+        },
+        {
+          "classId": 37,
+          "tier": 25
+        }
+      ],
+      "naturalContributionMultiplier": 2,
+      "stat": "flat physical basic-attack critical damage contribution",
+      "preserveNaturalRanksAndPredicates": true,
+      "criticalChanceBonus": false,
+      "blowSuccessBonus": false,
+      "lethalProbabilityBonus": false,
+      "rangeBonus": false,
+      "balanceValidationPending": true
+    }
+  }
 }

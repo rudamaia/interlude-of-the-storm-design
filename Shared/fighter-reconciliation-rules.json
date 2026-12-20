@@ -368,30 +368,43 @@
         267
       ],
       "note": "Audit linkage only; natural Wisdom and natural bow range remain unchanged."
+    },
+    {
+      "classId": 37,
+      "tier": 25,
+      "legacyVacancyId": 113,
+      "choice": {
+        "sourceId": 193,
+        "name": "Critical Power"
+      },
+      "decisions": [
+        211,
+        267,
+        268
+      ],
+      "note": "Source ancestry verified; migrate missing natural passive eligibility separately. Natural Long Shot remains unchanged."
     }
   ],
   "reviewProgress": {
     "lastApprovedDecision": {
-      "decision": 267,
-      "classId": 92,
-      "sourceId": 431,
-      "tier": 35,
-      "globalRangeAmplificationProhibited": true
+      "decision": 268,
+      "classId": 37,
+      "sourceId": 193,
+      "tier": 25
     },
     "nextDecisionProposal": {
       "status": "not approved",
-      "proposedDecision": 268,
-      "classId": 37,
-      "sourceId": 193,
+      "proposedDecision": 269,
+      "classId": 93,
+      "sourceId": 209,
       "priorDecisions": [
-        211,
-        267
+        208,
+        234
       ],
-      "question": "Replace Phantom Ranger tier-25 Long Shot talent with Critical Power?",
-      "recommended": "reuse the previously approved flat physical basic-attack critical damage contribution specialization from Abyss Walker, retaining natural source eligibility and no extra critical chance/range",
-      "alternative": "investigate another eligible talent",
-      "rationale": "verified Assassin ancestry and passive classification support Critical Power; it is absent from the legacy Phantom Ranger passive list, so migration requires explicit approval; distinct from Bow Mastery and retained armor mastery",
-      "sourceOnlyReview": true,
+      "question": "Use Dagger Mastery as final level-35 Adventurer talent?",
+      "recommended": "reuse the already reviewed Abyss Walker specialization of natural dagger P.Atk contribution",
+      "alternative": "review another eligible talent",
+      "rationale": "weapon-specific offensive choice distinct from existing Skill Mastery and Acrobatic Move; avoids specializing Assassination blow success on the same lineage as Focus Chance",
       "replacement": null
     }
   }

@@ -40,14 +40,14 @@ class FighterReconciliationTests(unittest.TestCase):
                          {"Dual Weapon Mastery", "Martial Discipline", "Arcane Ritual"})
 
     def test_pending_talents_are_not_guessed(self):
-        self.assertEqual(len(self.report["pendingTalentReviews"]), 4)
+        self.assertEqual(len(self.report["pendingTalentReviews"]), 3)
         self.assertFalse(any(r["classId"] in (106, 107) for r in self.report["pendingTalentReviews"]))
         self.assertEqual({r["retiredSkillId"] for r in self.report["pendingTalentReviews"] if r["classId"] == 90}, set())
         allocation = self.report["approvedTierAllocations"][0]
         self.assertEqual((allocation["retainedTier"], allocation["retiredTier"]), (15, 35))
         replacement = self.report["approvedIndividualTalentReplacements"][0]
         self.assertEqual((replacement["classId"], replacement["legacyVacancyId"], replacement["choice"]["sourceId"]), (90, 153, 429))
-        self.assertEqual(self.report["counts"]["byDisposition"]["replace_with_approved_individual_talent"], 10)
+        self.assertEqual(self.report["counts"]["byDisposition"]["replace_with_approved_individual_talent"], 11)
 
     def test_compound_armor_talent_one_choice_distinct_ids(self):
         choices = [r["choice"] for r in self.report["approvedIndividualTalentReplacements"] if r["classId"] == 88]
@@ -64,7 +64,9 @@ class FighterReconciliationTests(unittest.TestCase):
 
     def test_talent_range_rule_retires_long_shot_not_natural_passive(self):
         pending = [x for x in self.report["pendingTalentReviews"] if x["classId"] == 37]
-        self.assertEqual((pending[0]["retiredSkillId"], pending[0]["decision"]), (113,267))
+        self.assertEqual(pending, [])
+        replacement = next(x for x in self.report["approvedIndividualTalentReplacements"] if x["classId"] == 37)
+        self.assertEqual((replacement["legacyVacancyId"], replacement["choice"]["sourceId"]), (113,193))
         registry, _ = shared.compile_design(shared.ROOT)
         self.assertEqual(shared.active_policies(registry, 113, 37)[0]["state"], "natural_only")
         archer = shared.read(shared.ROOT, "Shared/archer-design.json")["shared"]
