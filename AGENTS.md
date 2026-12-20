@@ -19,3 +19,6 @@ python3 tools/design/build_wiki.py --output _site
 ```
 
 `wiki/` contains the site shell, not a separate design database. The build resolves canonical records into a read-only site. Generated `_site/` is ignored. See `docs/maintenance/path-map.json` for moved files. Preserve history; no unapproved runtime changes.
+
+## Owner asset authorization and canonical client
+The owner explicitly states that all project assets were purchased and belong to them, and authorizes their use in this project, including skill and equipment icons in the published design wiki. Do not repeatedly ask for purchase confirmation. This records the owner's authorization, not an independent audit of third-party license terms. The canonical client and asset source is `rudamaia/l2moba`, the imported Fineage copy. `l2assets` is superseded and is not a dependency; do not clone or use it for new work. Prefer original icons from l2moba, deduplicated by source identity; use public database references only for missing icons. Wiki work remains documentation-only; do not modify Unity.
