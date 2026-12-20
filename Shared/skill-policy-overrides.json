@@ -170,6 +170,19 @@
         "ref": "dancer-singer-design.json#approvedDarkElf.excluded"
       }
     ],
+    "290": [
+      {
+        "scope": [
+          89
+        ],
+        "state": "approved_policy_reference",
+        "decisions": [
+          30,
+          266
+        ],
+        "ref": "warrior-design.json#sharedRules.finalFrenzySpecialization"
+      }
+    ],
     "294": [
       {
         "scope": [

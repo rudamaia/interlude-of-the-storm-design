@@ -341,33 +341,42 @@
         265
       ],
       "note": "Audit linkage only; one equipment-conditional talent, not two selectable talents."
+    },
+    {
+      "classId": 89,
+      "tier": 35,
+      "legacyVacancyId": 329,
+      "choice": {
+        "sourceId": 290,
+        "name": "Final Frenzy"
+      },
+      "decisions": [
+        30,
+        266
+      ],
+      "note": "Audit linkage only; natural Health remains."
     }
   ],
   "reviewProgress": {
     "lastApprovedDecision": {
-      "decision": 265,
+      "decision": 266,
       "classId": 89,
-      "designKey": "talent:adaptive-armor-mastery:warrior",
-      "componentSourceIds": [
-        227,
-        231
-      ],
+      "sourceId": 290,
       "tier": 35
     },
     "nextDecisionProposal": {
       "status": "not approved",
-      "proposedDecision": 266,
-      "classId": 89,
-      "sourceId": 290,
+      "proposedDecision": 267,
+      "classId": 92,
+      "sourceId": 431,
       "priorDecisions": [
-        30,
-        208,
-        265
+        209,
+        210
       ],
-      "question": "Use Final Frenzy as final level-35 Dreadnought talent?",
-      "recommended": "add 100% of its existing natural low-HP P.Atk contribution, with the same progressive curve and threshold",
-      "alternative": "review another distinct talent",
-      "rationale": "conditional low-HP offensive specialization, not a duplicate of weapon mastery; Skill Mastery and adaptive Armor Mastery already retained; no curve or threshold invented",
+      "question": "Use Archery as a level-35 Sagittarius talent?",
+      "recommended": "specialize the natural bow P.Atk and basic-attack range contributions individually by adding 100% of each; preserve Long Shot as natural",
+      "alternative": "review a different eligible specialization",
+      "rationale": "reinforce archer identity with a dedicated third-job bow passive; no multiplier to total attack or range, no skill cast-range change",
       "replacement": null
     }
   }

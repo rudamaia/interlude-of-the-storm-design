@@ -1153,6 +1153,24 @@
       "mixedArmor": "existing equipment eligibility governs; never apply both specializations; ambiguous profile requires generator review",
       "preserveNaturalRanks": true,
       "balanceValidationPending": true
+    },
+    "finalFrenzySpecialization": {
+      "sourceId": 290,
+      "decisions": [
+        30,
+        266
+      ],
+      "approvedTalentOffers": [
+        {
+          "classId": 89,
+          "tier": 35
+        }
+      ],
+      "naturalContributionMultiplier": 2,
+      "stat": "personal flat P.Atk conditional on low HP",
+      "preserveExistingProgressiveCurveAndThreshold": true,
+      "curveAndThresholdValues": "pending balance",
+      "preserveNaturalRanks": true
     }
   },
   "human": {
@@ -1269,13 +1287,14 @@
         "choices": [
           330,
           "talent:adaptive-armor-mastery:warrior",
-          null
+          290
         ],
         "decisions": [
           196,
-          265
+          265,
+          266
         ],
-        "status": "two choices approved; one pending"
+        "status": "all three choices approved; balance/generator/runtime pending"
       }
     }
   },

@@ -38,18 +38,14 @@
   ],
   "counts": {
     "advancedDefensiveVariantReviews": 3,
-    "classesWithPendingTalents": 5,
-    "pendingTalentIssues": 5,
+    "classesWithPendingTalents": 4,
+    "pendingTalentIssues": 4,
     "rogueInputConflictGroups": 4
   },
   "lastApprovedDecision": {
     "classId": 89,
-    "componentSourceIds": [
-      227,
-      231
-    ],
-    "decision": 265,
-    "designKey": "talent:adaptive-armor-mastery:warrior",
+    "decision": 266,
+    "sourceId": 290,
     "tier": 35
   },
   "limitations": [
@@ -59,19 +55,18 @@
     "No automatic choice or playable export; preserve existing decisions until individual replacements are approved."
   ],
   "nextDecisionProposal": {
-    "alternative": "review another distinct talent",
-    "classId": 89,
+    "alternative": "review a different eligible specialization",
+    "classId": 92,
     "priorDecisions": [
-      30,
-      208,
-      265
+      209,
+      210
     ],
-    "proposedDecision": 266,
-    "question": "Use Final Frenzy as final level-35 Dreadnought talent?",
-    "rationale": "conditional low-HP offensive specialization, not a duplicate of weapon mastery; Skill Mastery and adaptive Armor Mastery already retained; no curve or threshold invented",
-    "recommended": "add 100% of its existing natural low-HP P.Atk contribution, with the same progressive curve and threshold",
+    "proposedDecision": 267,
+    "question": "Use Archery as a level-35 Sagittarius talent?",
+    "rationale": "reinforce archer identity with a dedicated third-job bow passive; no multiplier to total attack or range, no skill cast-range change",
+    "recommended": "specialize the natural bow P.Atk and basic-attack range contributions individually by adding 100% of each; preserve Long Shot as natural",
     "replacement": null,
-    "sourceId": 290,
+    "sourceId": 431,
     "status": "not approved"
   },
   "rogueInputConflicts": [
@@ -152,57 +147,6 @@
   "schemaVersion": 1,
   "status": "review docket; no new gameplay decisions or grants",
   "talentReviews": [
-    {
-      "approvedIndividualChoices": [
-        {
-          "canonicalRef": "warrior-design.json#sharedRules.adaptiveArmorMasterySpecialization",
-          "componentSourceIds": [
-            227,
-            231
-          ],
-          "designKey": "talent:adaptive-armor-mastery:warrior",
-          "name": "Armor Mastery (Light/Heavy)"
-        }
-      ],
-      "classId": 89,
-      "className": "Dreadnought",
-      "eligibleLegacyPassiveCandidates": [
-        {
-          "names": [
-            "Final Frenzy"
-          ],
-          "sourceId": 290,
-          "state": "candidate_only"
-        },
-        {
-          "names": [
-            "Master of Combat"
-          ],
-          "sourceId": 430,
-          "state": "candidate_only"
-        }
-      ],
-      "incompatibleWeaponCandidatesExcludedFromScreening": [
-        {
-          "names": [
-            "Sword Blunt Mastery"
-          ],
-          "sourceId": 257,
-          "state": "candidate_only"
-        }
-      ],
-      "issues": [
-        {
-          "classId": 89,
-          "decision": 232,
-          "reason": "natural-only talent",
-          "retiredSkillId": 329
-        }
-      ],
-      "sameNameAsExistingTalentReview": [],
-      "selectedReplacement": null,
-      "sourceOnlyCandidatesRequireEligibilityReview": []
-    },
     {
       "approvedIndividualChoices": [],
       "classId": 92,
