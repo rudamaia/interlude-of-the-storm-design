@@ -31,7 +31,7 @@ class InterludeC6ExtractionTests(unittest.TestCase):
                 for name, values in record['tables'].items():
                     # Extraction stores the last direct table with a repeated name;
                     # the complete original XML remains authoritative for all occurrences.
-                    matches = [e for e in node.findall('table') if e.attrib['name'] == name]
+                    matches = [e for e in node.iter('table') if e.attrib['name'] == name]
                     element = matches[-1] if matches else None
                     self.assertIsNotNone(element, (record['id'], name))
                     self.assertEqual((element.text or '').split(), values)
