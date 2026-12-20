@@ -866,3 +866,6 @@ The [Elf class overlay](../../Shared/elven-fighter-design.json) extends the revi
 
 ### Decision 298 — Human archer corrections and Symbol exclusion
 Use the [shared archer overlay](../../Shared/archer-design.json) for Hawkeye and Sagittarius. The wiki resolves these bindings over the legacy roster, with Lethal Shot as Sagittarius R. Apply the global no-Symbol rule to future class reviews and gameplay export.
+
+### Decision 299 — Shared Archer shot progression (owner correction)
+All Archer branches evolve Power Shot (56) into Double Shot (19) on Q. Stunning Shot (101) is W tap; Lethal Shot (343) is W hold, third class only, with independent cooldowns. Hamstring Shot (354) is Hold E at third class. Remove Burst Shot (24) globally from playable kits and Freezing Strike (105) from Phantom Ranger and Ghost Sentinel only. Preserve Fatal Counter (314) on Hold Q and its approved mastery, and Evade Shot (369) on R for eligible third classes. Preserve original source records, effects and talents. Sagittarius resource skills must respect original acquisition eligibility; verification remains pending. Wiki overlay and regression assertions updated; execution validation pending. No Unity changes.
