@@ -1,0 +1,138 @@
+{
+  "status": "review inventory, no passive conversions approved yet",
+  "scope": "currently reviewed Human and Dark Fighter design; source operation typing incomplete for unreviewed trees",
+  "priorDecisions": [
+    14,
+    152,
+    157,
+    171,
+    179,
+    181,
+    186,
+    202,
+    203,
+    248,
+    249,
+    279
+  ],
+  "sharedUniqueDirection": "Define common talent effects, tiers and eligibility once; class trees reference the shared definition and specify only actual unique differences. Exact third choice and affected tier replacements pending.",
+  "candidates": [
+    {
+      "sourceId": 256,
+      "name": "Accuracy",
+      "designAvailability": "selected talent; global tier-15 plan approved 279, migration pending",
+      "effect": "+3 Accuracy",
+      "mpCost": "1 activation; recurring coefficient 0.2 every 5s",
+      "binding": "auxiliary 1",
+      "category": "stat_modifier",
+      "recommendation": "convert to selected passive, not natural access"
+    },
+    {
+      "sourceId": 312,
+      "name": "Vicious Stance",
+      "designAvailability": "selected talent; global tier-15 plan approved 279, migration pending",
+      "effect": "flat physical basic critical damage by eligible rank",
+      "mpCost": "rank activation; recurring coefficient 0.4 every 5s",
+      "binding": "auxiliary 2",
+      "category": "stat_modifier",
+      "recommendation": "convert to selected passive, preserve basic critical-only scope"
+    },
+    {
+      "sourceId": 197,
+      "name": "Holy Armor",
+      "designAvailability": "selected Paladin/Phoenix Knight talent",
+      "effect": "7/10% dark resistance",
+      "mpCost": "activation/recurring MP; exact handler unresolved",
+      "binding": "auxiliary 1",
+      "category": "stat_modifier",
+      "recommendation": "convert to selected passive"
+    },
+    {
+      "sourceId": 288,
+      "name": "Guard Stance",
+      "designAvailability": "natural Human Knight and Shillien Knight paths",
+      "effect": "personal P.Def; shield block chance multiplier 1.5",
+      "mpCost": "activation and recurring MP, 5s cadence",
+      "binding": "Human auxiliary 4, Shillien auxiliary 3",
+      "category": "stat_modifier",
+      "recommendation": "convert natural effect to passive; validate defense balance and equipment predicate"
+    },
+    {
+      "sourceId": 322,
+      "name": "Shield Fortress",
+      "designAvailability": "natural evolution of Guard Stance where eligible",
+      "effect": "retains Guard Stance effects and adds shield defense",
+      "mpCost": "combined activation and recurring MP, 5s cadence",
+      "binding": "inherits Guard Stance",
+      "category": "stat_modifier",
+      "recommendation": "passive evolution, not independent stacking grant"
+    },
+    {
+      "sourceId": 340,
+      "name": "Riposte Stance",
+      "designAvailability": "natural Duelist",
+      "effect": "reflect eligible melee basic damage and eligible effects; attack speed, accuracy and movement penalties; Lionheart on entry if selected",
+      "mpCost": "ongoing MP; source sample 35 per 3s, runtime mapping unvalidated",
+      "binding": "E",
+      "category": "tactical_mode",
+      "recommendation": "review separately; permanent conversion changes strategic tradeoff and Lionheart trigger"
+    },
+    {
+      "sourceId": 317,
+      "name": "Focus Attack",
+      "designAvailability": "natural Warlord/Dreadnought",
+      "effect": "switch polearm basic AoE to single-target mode",
+      "mpCost": "exact MP behavior not verified in local evidence",
+      "binding": "auxiliary 1 (potential conflict with tier-15 pair)",
+      "category": "tactical_mode",
+      "recommendation": "review separately; permanent single-target mode would erase AoE identity"
+    }
+  ],
+  "notCurrentMpToggles": [
+    {
+      "name": "Attack Aura / Defense Aura",
+      "sourceIds": [
+        77,
+        91
+      ],
+      "reason": "timed active buffs, not toggles (202/203)"
+    },
+    {
+      "name": "Thrill Fight / Majesty",
+      "sourceIds": [
+        130,
+        82
+      ],
+      "reason": "timed active buffs after 186; prior toggle proposals superseded"
+    },
+    {
+      "name": "Focus Chance / Hawk Eye / Reflect Damage / Deflect Arrow / Snipe / Rapid Shot",
+      "sourceIds": [
+        356,
+        131,
+        86,
+        112,
+        313,
+        99
+      ],
+      "reason": "timed active buffs"
+    },
+    {
+      "name": "Relax / Vital Force",
+      "sourceIds": [
+        226,
+        148
+      ],
+      "reason": "excluded globally (154)"
+    },
+    {
+      "name": "Soulshot / Blessed Spiritshot auto-consumption",
+      "reason": "shared shot-resource control, not MP skill toggle (82/83)"
+    }
+  ],
+  "unreviewedSourceOperationTypes": "No exhaustive complete operation-type inventory for future Elf/Orc/Mystic lineages; Focus Skill Mastery source-only note, not approved active grant. Do not infer conversion or grant from source name.",
+  "options": {
+    "A": "Convert five stat-modifier candidates (Guard Stance and Shield Fortress as one evolution chain) to passives preserving talent/natural gate and eligible rank; separately review tactical modes and exact balance before runtime.",
+    "B": "Review each candidate individually before approving any conversion."
+  }
+}

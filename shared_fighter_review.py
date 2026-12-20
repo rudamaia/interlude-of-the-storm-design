@@ -167,7 +167,19 @@ def compile_review(root):
         shared.require(item["state"] == "pending" and item["replacedOfferCount"] ==
                        (len(set(item["requiredOffers"])-set(item["existingOffers"])) if "requiredOffers" in item else 1),
                        "incorrect unresolved replacement count")
-    if proposal.get("reviewKind") == "talent_pair_retained_choice":
+    toggle_inventory = shared.read(root, "Shared/toggle-review.json")
+    if proposal.get("reviewKind") == "toggle_conversion_review":
+        candidates = toggle_inventory["candidates"]
+        shared.require(proposal["inventoryRef"] == "toggle-review.json" and proposal["revision"] == 2 and
+                       proposal["preserveTalentGates"] and proposal["preserveNaturalEligibility"] and
+                       proposal["noAutomaticConversion"] and
+                       {x["sourceId"] for x in candidates if x["category"] == "stat_modifier"} == {256,312,197,288,322} and
+                       {x["sourceId"] for x in candidates if x["category"] == "tactical_mode"} == {317,340} and
+                       all(str(x["sourceId"]) in source for x in candidates) and
+                       progress["suspendedDecisionProposal"]["classId"] == 7 and
+                       progress["suspendedDecisionProposal"]["status"] == "not approved",
+                       "toggle review must retain existing decisions and distinguish tactical modes")
+    elif proposal.get("reviewKind") == "talent_pair_retained_choice":
         target = next(x for x in migration["pendingReviews"] if x["classId"] == proposal["classId"])
         shared.require(not pending and target["tier"] == proposal["tier"] == 15 and target["requiredOffers"] ==
                        proposal["requiredOffers"] == [256,312] and proposal["preserveNaturalPassives"] and
@@ -256,6 +268,8 @@ def compile_review(root):
         "advancedDefensiveVariantReviews": defense,
         "deferredUltimateReview": ultimate_review,
         "approvedGlobalToggleTalentPlan": pair,
+        "toggleConversionInventory": toggle_inventory,
+        "suspendedDecisionProposal": progress.get("suspendedDecisionProposal"),
         "pendingTierMigrationReviews": migration["pendingReviews"],
         "lastApprovedDecision": progress["lastApprovedDecision"],
         "ownerCorrections": progress.get("ownerCorrections", []),

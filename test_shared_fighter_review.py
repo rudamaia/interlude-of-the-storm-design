@@ -22,7 +22,7 @@ class FighterReviewTests(unittest.TestCase):
                 self.assertFalse(forbidden & {s["sourceId"] for s in row[key]})
         self.assertNotIn(90, self.classes)
 
-    def test_279_approved_280_not_selected(self):
+    def test_279_approved_280_toggle_review_not_selected(self):
         approved = self.report["lastApprovedDecision"]
         self.assertEqual((approved["decision"], approved["skillIds"], approved["tier"]), (279, [256,312], 15))
         self.assertEqual(approved["option"], "B")
@@ -34,12 +34,16 @@ class FighterReviewTests(unittest.TestCase):
         self.assertEqual(self.report["counts"]["pendingTierMigrationReviews"], 6)
         self.assertEqual(self.report["counts"]["pendingTierMigrationOfferReplacements"], 8)
         proposed = self.report["nextDecisionProposal"]
-        self.assertEqual((proposed["proposedDecision"], proposed["classId"], proposed["tier"]), (280,7,15))
-        self.assertEqual(proposed["reviewKind"], "talent_pair_retained_choice")
+        self.assertEqual((proposed["proposedDecision"], proposed["revision"]), (280,2))
+        self.assertEqual(proposed["reviewKind"], "toggle_conversion_review")
         self.assertEqual(proposed["status"], "not approved")
         self.assertIsNone(proposed["replacement"])
-        self.assertEqual(proposed["options"]["A"], {"retainSourceId":169,"retireSourceIds":[198,137]})
-        self.assertTrue(proposed["preserveNaturalPassives"])
+        self.assertTrue(proposed["preserveTalentGates"])
+        self.assertTrue(proposed["noAutomaticConversion"])
+        inventory = self.report["toggleConversionInventory"]["candidates"]
+        self.assertEqual({x["sourceId"] for x in inventory if x["category"] == "stat_modifier"}, {256,312,197,288,322})
+        self.assertEqual({x["sourceId"] for x in inventory if x["category"] == "tactical_mode"}, {317,340})
+        self.assertEqual(self.report["suspendedDecisionProposal"]["options"]["A"]["retainSourceId"], 169)
         self.assertEqual(self.report["ownerCorrections"][0]["sourceId"], 115)
         rogue = shared.read(shared.ROOT, "Shared/rogue-design.json")
         self.assertEqual(rogue["approvedRapidShot"]["bindings"]["35"]["D"], {"tap":99})

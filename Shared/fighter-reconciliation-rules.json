@@ -453,6 +453,29 @@
     "nextDecisionProposal": {
       "status": "not approved",
       "proposedDecision": 280,
+      "revision": 2,
+      "reviewKind": "toggle_conversion_review",
+      "question": "Review current MP-consuming toggles for conversion to passives before continuing talent-tier migrations?",
+      "inventoryRef": "toggle-review.json",
+      "recommended": "A: convert the five stat-only toggles (including Guard Stance/Shield Fortress evolution) to passives, separately review tactical modes Riposte Stance and Focus Attack.",
+      "alternative": "B: review each candidate individually before converting any.",
+      "preserveTalentGates": true,
+      "preserveNaturalEligibility": true,
+      "noAutomaticConversion": true,
+      "replacement": null
+    },
+    "ownerCorrections": [
+      {
+        "decision": 278,
+        "sourceId": 115,
+        "scope": "global",
+        "status": "binding owner direction",
+        "effect": "exclude Power Break from all classes"
+      }
+    ],
+    "suspendedDecisionProposal": {
+      "status": "not approved",
+      "proposedDecision": 280,
       "reviewKind": "talent_pair_retained_choice",
       "classId": 7,
       "tier": 15,
@@ -497,16 +520,7 @@
       ],
       "preserveNaturalPassives": true,
       "replacement": null
-    },
-    "ownerCorrections": [
-      {
-        "decision": 278,
-        "sourceId": 115,
-        "scope": "global",
-        "status": "binding owner direction",
-        "effect": "exclude Power Break from all classes"
-      }
-    ]
+    }
   },
   "rejectedTalentProposals": [
     {

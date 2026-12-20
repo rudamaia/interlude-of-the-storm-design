@@ -168,52 +168,18 @@
     "No automatic choice or playable export; preserve existing decisions until individual replacements are approved."
   ],
   "nextDecisionProposal": {
-    "alternative": "B: retain Boost Evasion (198); retire Critical Chance and Quick Step as selectable talents only. C: retain Critical Chance (137); retire Boost Evasion and Quick Step as selectable talents only.",
-    "classId": 7,
-    "options": {
-      "A": {
-        "retainSourceId": 169,
-        "retireSourceIds": [
-          198,
-          137
-        ]
-      },
-      "B": {
-        "retainSourceId": 198,
-        "retireSourceIds": [
-          137,
-          169
-        ]
-      },
-      "C": {
-        "retainSourceId": 137,
-        "retireSourceIds": [
-          198,
-          169
-        ]
-      }
-    },
-    "preserveNaturalPassives": true,
-    "priorDecisions": [
-      234,
-      279
-    ],
+    "alternative": "B: review each candidate individually before converting any.",
+    "inventoryRef": "toggle-review.json",
+    "noAutomaticConversion": true,
+    "preserveNaturalEligibility": true,
+    "preserveTalentGates": true,
     "proposedDecision": 280,
-    "question": "Which existing level-15 Rogue talent remains alongside Accuracy and Vicious Stance?",
-    "rationale": "Quick Step offers a distinct mobility build versus precision or critical damage; preserve natural effects and approved rank predicates for unselected/retired talent variants. The Assassin and Warrior third choices require separate decisions.",
-    "recommended": "A: retain Quick Step (169); retire Boost Evasion and Critical Chance as selectable talents only.",
+    "question": "Review current MP-consuming toggles for conversion to passives before continuing talent-tier migrations?",
+    "recommended": "A: convert the five stat-only toggles (including Guard Stance/Shield Fortress evolution) to passives, separately review tactical modes Riposte Stance and Focus Attack.",
     "replacement": null,
-    "requiredOffers": [
-      256,
-      312
-    ],
-    "reviewKind": "talent_pair_retained_choice",
-    "skillIds": [
-      256,
-      312
-    ],
-    "status": "not approved",
-    "tier": 15
+    "reviewKind": "toggle_conversion_review",
+    "revision": 2,
+    "status": "not approved"
   },
   "ownerCorrections": [
     {
@@ -486,5 +452,191 @@
   "rogueInputConflicts": [],
   "schemaVersion": 1,
   "status": "review docket; no new gameplay decisions or grants",
-  "talentReviews": []
+  "suspendedDecisionProposal": {
+    "alternative": "B: retain Boost Evasion (198); retire Critical Chance and Quick Step as selectable talents only. C: retain Critical Chance (137); retire Boost Evasion and Quick Step as selectable talents only.",
+    "classId": 7,
+    "options": {
+      "A": {
+        "retainSourceId": 169,
+        "retireSourceIds": [
+          198,
+          137
+        ]
+      },
+      "B": {
+        "retainSourceId": 198,
+        "retireSourceIds": [
+          137,
+          169
+        ]
+      },
+      "C": {
+        "retainSourceId": 137,
+        "retireSourceIds": [
+          198,
+          169
+        ]
+      }
+    },
+    "preserveNaturalPassives": true,
+    "priorDecisions": [
+      234,
+      279
+    ],
+    "proposedDecision": 280,
+    "question": "Which existing level-15 Rogue talent remains alongside Accuracy and Vicious Stance?",
+    "rationale": "Quick Step offers a distinct mobility build versus precision or critical damage; preserve natural effects and approved rank predicates for unselected/retired talent variants. The Assassin and Warrior third choices require separate decisions.",
+    "recommended": "A: retain Quick Step (169); retire Boost Evasion and Critical Chance as selectable talents only.",
+    "replacement": null,
+    "requiredOffers": [
+      256,
+      312
+    ],
+    "reviewKind": "talent_pair_retained_choice",
+    "skillIds": [
+      256,
+      312
+    ],
+    "status": "not approved",
+    "tier": 15
+  },
+  "talentReviews": [],
+  "toggleConversionInventory": {
+    "candidates": [
+      {
+        "binding": "auxiliary 1",
+        "category": "stat_modifier",
+        "designAvailability": "selected talent; global tier-15 plan approved 279, migration pending",
+        "effect": "+3 Accuracy",
+        "mpCost": "1 activation; recurring coefficient 0.2 every 5s",
+        "name": "Accuracy",
+        "recommendation": "convert to selected passive, not natural access",
+        "sourceId": 256
+      },
+      {
+        "binding": "auxiliary 2",
+        "category": "stat_modifier",
+        "designAvailability": "selected talent; global tier-15 plan approved 279, migration pending",
+        "effect": "flat physical basic critical damage by eligible rank",
+        "mpCost": "rank activation; recurring coefficient 0.4 every 5s",
+        "name": "Vicious Stance",
+        "recommendation": "convert to selected passive, preserve basic critical-only scope",
+        "sourceId": 312
+      },
+      {
+        "binding": "auxiliary 1",
+        "category": "stat_modifier",
+        "designAvailability": "selected Paladin/Phoenix Knight talent",
+        "effect": "7/10% dark resistance",
+        "mpCost": "activation/recurring MP; exact handler unresolved",
+        "name": "Holy Armor",
+        "recommendation": "convert to selected passive",
+        "sourceId": 197
+      },
+      {
+        "binding": "Human auxiliary 4, Shillien auxiliary 3",
+        "category": "stat_modifier",
+        "designAvailability": "natural Human Knight and Shillien Knight paths",
+        "effect": "personal P.Def; shield block chance multiplier 1.5",
+        "mpCost": "activation and recurring MP, 5s cadence",
+        "name": "Guard Stance",
+        "recommendation": "convert natural effect to passive; validate defense balance and equipment predicate",
+        "sourceId": 288
+      },
+      {
+        "binding": "inherits Guard Stance",
+        "category": "stat_modifier",
+        "designAvailability": "natural evolution of Guard Stance where eligible",
+        "effect": "retains Guard Stance effects and adds shield defense",
+        "mpCost": "combined activation and recurring MP, 5s cadence",
+        "name": "Shield Fortress",
+        "recommendation": "passive evolution, not independent stacking grant",
+        "sourceId": 322
+      },
+      {
+        "binding": "E",
+        "category": "tactical_mode",
+        "designAvailability": "natural Duelist",
+        "effect": "reflect eligible melee basic damage and eligible effects; attack speed, accuracy and movement penalties; Lionheart on entry if selected",
+        "mpCost": "ongoing MP; source sample 35 per 3s, runtime mapping unvalidated",
+        "name": "Riposte Stance",
+        "recommendation": "review separately; permanent conversion changes strategic tradeoff and Lionheart trigger",
+        "sourceId": 340
+      },
+      {
+        "binding": "auxiliary 1 (potential conflict with tier-15 pair)",
+        "category": "tactical_mode",
+        "designAvailability": "natural Warlord/Dreadnought",
+        "effect": "switch polearm basic AoE to single-target mode",
+        "mpCost": "exact MP behavior not verified in local evidence",
+        "name": "Focus Attack",
+        "recommendation": "review separately; permanent single-target mode would erase AoE identity",
+        "sourceId": 317
+      }
+    ],
+    "notCurrentMpToggles": [
+      {
+        "name": "Attack Aura / Defense Aura",
+        "reason": "timed active buffs, not toggles (202/203)",
+        "sourceIds": [
+          77,
+          91
+        ]
+      },
+      {
+        "name": "Thrill Fight / Majesty",
+        "reason": "timed active buffs after 186; prior toggle proposals superseded",
+        "sourceIds": [
+          130,
+          82
+        ]
+      },
+      {
+        "name": "Focus Chance / Hawk Eye / Reflect Damage / Deflect Arrow / Snipe / Rapid Shot",
+        "reason": "timed active buffs",
+        "sourceIds": [
+          356,
+          131,
+          86,
+          112,
+          313,
+          99
+        ]
+      },
+      {
+        "name": "Relax / Vital Force",
+        "reason": "excluded globally (154)",
+        "sourceIds": [
+          226,
+          148
+        ]
+      },
+      {
+        "name": "Soulshot / Blessed Spiritshot auto-consumption",
+        "reason": "shared shot-resource control, not MP skill toggle (82/83)"
+      }
+    ],
+    "options": {
+      "A": "Convert five stat-modifier candidates (Guard Stance and Shield Fortress as one evolution chain) to passives preserving talent/natural gate and eligible rank; separately review tactical modes and exact balance before runtime.",
+      "B": "Review each candidate individually before approving any conversion."
+    },
+    "priorDecisions": [
+      14,
+      152,
+      157,
+      171,
+      179,
+      181,
+      186,
+      202,
+      203,
+      248,
+      249,
+      279
+    ],
+    "scope": "currently reviewed Human and Dark Fighter design; source operation typing incomplete for unreviewed trees",
+    "sharedUniqueDirection": "Define common talent effects, tiers and eligibility once; class trees reference the shared definition and specify only actual unique differences. Exact third choice and affected tier replacements pending.",
+    "status": "review inventory, no passive conversions approved yet",
+    "unreviewedSourceOperationTypes": "No exhaustive complete operation-type inventory for future Elf/Orc/Mystic lineages; Focus Skill Mastery source-only note, not approved active grant. Do not infer conversion or grant from source name."
+  }
 }
