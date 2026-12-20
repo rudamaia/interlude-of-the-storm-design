@@ -258,7 +258,7 @@ def main():
     html=(ROOT/'wiki/index.html').read_text()
     for name in ('styles.css','data.js','app.js'):
         html=html.replace('"'+name+'"','"'+name+'?v='+version+'"')
-    html=html.replace('<!-- BUILD_VERSION -->',' · versão '+version)
+    html=html.replace('<!-- BUILD_VERSION -->',' · version '+version)
     (a.output/'index.html').write_text(html)
     (a.output/'version.txt').write_text(version+'\n')
     (a.output/'.nojekyll').touch()

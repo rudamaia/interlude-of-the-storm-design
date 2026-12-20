@@ -2,7 +2,7 @@
 
 Static GitHub Pages wiki, generated from the shared registries and approved overlays.
 The primary view follows the owner's Project Diabo Docs screenshots: a centered base
-class, chronological active/passive lanes, transition cards, and parallel first-job
+class, chronological active/passive lanes and parallel first-job
 branches. Deeper evolutions stay within their first-job column. Each reviewed class
 also has a detailed ancestry timeline and physical-key bar.
 
@@ -51,12 +51,8 @@ separate.
 
 The class sidebar remains available. Each reviewed family can show all first-job
 branches or isolate one branch with its descendants, while preserving the base
-class. The rank visibility switch hides only projected source rank events, not
-designed kits, natural passives, talent options, gear gates or skills' numeric
-reference labels. Talent alternatives are grouped as one mutually exclusive
-choice per milestone. Transition cards distinguish changed/removed actions from
-unchanged actions, and expandable inheritance lists use the existing shared
-skill identifiers. Absence from a subsequent stage is reported as a record
+class. The default Skills & talents tab displays new and changed kit actions, natural passives and talent choices. The Skill timeline selector optionally reveals projected source rank progression; it does not change grants or numerical values. Equipment and Tattoos are separate tabs with the same hierarchy and match-level milestones. Talent alternatives are grouped as one mutually exclusive
+choice per milestone. The skill bar provides the effective stage kit; timeline cards show new or changed entries, not duplicated transition summaries. Absence from a subsequent stage is reported as a record
 difference, not an invented replacement or revocation rule.
 
 
@@ -65,8 +61,7 @@ difference, not an invented replacement or revocation rule.
 A branch begins with its class header, not a duplicated transition card. Neutral
 panels use blue active and green passive lanes; passive summaries are compact
 and full reference remains on the skill page. The weapon selector previews
-tap variants by equipment, not by holding a key. Gear choices are visible at
-each grade gate. Tattoo windows use the approved slot/potency milestones and
+tap variants by equipment, not by holding a key. Gear choices are visible at each grade gate in the Equipment tab. The Tattoos tab uses the approved slot/potency milestones and
 the shared catalog derived from the cited C6 Hennas.xml and L2MOBA item tables.
 The ten original Dye/Greater Dye PNGs are content-verified by Git blob SHA.
 Only reviewed fighters' eight physical/INT-WIT pairs are included; no future
@@ -74,3 +69,5 @@ lineage eligibility is inferred. At level 10 use ordinary class permissions
 with the approved Greater Dye remap. No Unity implementation.
 
 Decision 294: Only occupied keys are shown in compact and detailed bars, including weapon filtering. Equipment eligibility resolves through the shared armor policy; historical acquisition rows are untouched. Shared adaptive armor mastery uses the class-specific eligible component(s).
+
+All authored UI and canonical design data are English. The source-level projection is optional and disabled by default. Original source records remain unchanged.
