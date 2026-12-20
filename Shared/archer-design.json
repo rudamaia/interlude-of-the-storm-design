@@ -505,7 +505,36 @@
       "preserveHawkeyeSagittariusD": true,
       "specializedDescendantsUnchanged": true
     },
-    "rapidShotFallbackRef": "self-buff-policy.json#fallbacks.99"
+    "rapidShotFallbackRef": "self-buff-policy.json#fallbacks.99",
+    "bowProgression": {
+      "classIds": [
+        9,
+        24,
+        37,
+        92,
+        102,
+        109
+      ],
+      "bindings": {
+        "Q": 19,
+        "W": {
+          "tap": 101,
+          "hold": 343
+        }
+      },
+      "evolution": {
+        "from": 56,
+        "to": 19,
+        "replace": true
+      },
+      "thirdClassOnly": [
+        343
+      ],
+      "excludedSourceIds": [
+        24
+      ],
+      "independentCooldown": true
+    }
   },
   "reviewedLayouts": {
     "9": {
@@ -518,11 +547,11 @@
       "canonicalBindings": "archer-design.json#humanOverrides.bowProgression"
     },
     "37": {
-      "Q": "Stunning Shot",
-      "W": {
+      "Q": {
         "tap": "Double Shot",
         "hold": "Fatal Counter"
       },
+      "W": "Stunning Shot",
       "E": "Freezing Strike",
       "D": {
         "tap": "Hex",
@@ -533,10 +562,13 @@
       "canonicalBindings": "archer-design.json#humanOverrides.bowProgression"
     },
     "109": {
-      "Q": "Stunning Shot",
-      "W": {
-        "tap": "Lethal Shot",
+      "Q": {
+        "tap": "Double Shot",
         "hold": "Fatal Counter"
+      },
+      "W": {
+        "tap": "Stunning Shot",
+        "hold": "Lethal Shot"
       },
       "E": "Hamstring Shot",
       "D": {
@@ -569,9 +601,10 @@
   "pending": [
     "Elf design approval",
     "Reconcile Q/W layouts and inherited Rogue skills",
-    "Verify Lethal Shot proc eligibility, rates and damage ordering under global decisions 54\u201357",
+    "Verify Lethal Shot proc eligibility, rates and damage ordering under global decisions 54–57",
     "Runtime integration",
-    "Validate approved no-range Snipe adaptation in balance, generator and runtime"
+    "Validate approved no-range Snipe adaptation in balance, generator and runtime",
+    "Propagate canonical shared Archer bindings to Elf and wiki generator; verify Sagittarius resource skill source eligibility and reconcile remaining unique bindings."
   ],
   "humanOverrides": {
     "sagittarius": {
@@ -594,12 +627,9 @@
       "decision": 298,
       "sharedBindings": {
         "Q": 19,
-        "E": 24,
         "D": {
-          "tap": 417,
           "hold": 313
-        },
-        "4": 303
+        }
       },
       "selectedActions": [
         313
@@ -609,11 +639,16 @@
           "W": 101
         },
         "92": {
+          "4": 303,
           "W": {
             "tap": 101,
-            "hold": 354
+            "hold": 343
           },
-          "R": 343
+          "R": 354,
+          "D": {
+            "tap": 417,
+            "hold": 313
+          }
         }
       }
     }
@@ -669,7 +704,7 @@
         "name": "Fatal Counter Mastery",
         "kind": "active_skill_specialization",
         "linkedActiveSourceId": 314,
-        "linkedActiveBinding": "Hold W",
+        "linkedActiveBinding": "Hold Q",
         "decision": 272,
         "option": "A",
         "revision": 2,
