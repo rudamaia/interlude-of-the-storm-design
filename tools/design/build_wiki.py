@@ -79,6 +79,8 @@ def build_data():
             for r in csv.DictReader(f, delimiter='\t'):
                 descriptions.setdefault(r['id'], {})[directory] = r['description']
     skills = {k: {'name': v['names'][0], 'aliases': v['names'][1:], 'description': descriptions.get(k, {})} for k,v in source['skills'].items()}
+    dance_id_by_name = {skill['name']: int(sid) for sid, skill in skills.items() if skill['name'].startswith('Dance of ')}
+    dance_group_keys = {'1': 'fighter', '2': 'sustain', '3': 'mage', '4': 'defense'}
     def choice(value):
         if isinstance(value, int):
             return str(value)
@@ -184,8 +186,14 @@ def build_data():
                 if cid=='34':
                     layout.pop('R',None)
                 slot_override(slots,layout,254)
-                for key,name in dancer['auraEvolution']['auxiliary'].items():
-                    slots.append({'key':key,'label':name,'decision':294})
+                source_levels = {sid: level for ancestor in c['ancestry']
+                                 for sid, _, level, *_ in source['classes'].get(ancestor, [])}
+                for key, label in dancer['auraEvolution']['auxiliary'].items():
+                    members = [dance_id_by_name[name] for name in dancer['groups'][dance_group_keys[key]]]
+                    eligible = sorted((sid for sid in members if sid in source_levels), key=source_levels.__getitem__)
+                    if eligible:
+                        slots.append({'key': key, 'label': label.removesuffix(' when learned'),
+                                      'danceIds': eligible, 'decision': 294})
             if cid=='2':
                 slots.append({'key':'E','id':287,'talent':287,'decision':294})
             for b in rogue['approvedAuxiliaryBindings']['classSpecificBuffs']:

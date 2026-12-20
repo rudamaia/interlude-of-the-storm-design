@@ -199,3 +199,8 @@ body.navigation-hidden .shell{display:block}body.navigation-hidden aside{display
   color:#d2dbe2;font-size:clamp(10px,3.6cqi,13px);
 }
 .stage-bar-full{margin-top:12px}
+#classBar .stage-kit{margin-top:16px;border:1px solid var(--edge);border-radius:9px}
+#classBar h2{margin:0}
+.dance-group ul{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:6px}
+.dance-group li{display:flex;align-items:center;gap:6px}
+.dance-group li .game-icon{float:none;margin:0;width:24px;height:24px;flex:none}

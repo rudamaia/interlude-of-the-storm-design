@@ -95,12 +95,12 @@ function cardMetrics(id,kind,rank){
  const ref=sourceMetrics(id,rank,kind);
  return ref?'<small class="metric reference"><b>Source</b> '+e(ref)+'</small>':'';
 }
-function timelineCard(kind,title,meta,id,level,rank){
+function timelineCard(kind,title,meta,id,level,rank,iconId=id){
  const compact=kind==='passive';
  const label=id?'<a href="#skill/'+encodeURIComponent(id)+'">'+e(title)+'</a>':e(title);
  const metric=id?cardMetrics(id,kind,rank):'';
  return '<article class="timeline-card '+kind+'" aria-label="'+e(title+(level?' · Lv '+level:'')+(meta?' · '+meta:''))+'">'+
- (id?icon(id):'')+'<div class="timeline-copy">'+(!compact?'<div class="event-meta"><span class="event-type">'+({active:'Active',talent:'Talent',gate:'Milestone'}[kind])+'</span></div>':'')+
+ icon(iconId)+'<div class="timeline-copy">'+(!compact?'<div class="event-meta"><span class="event-type">'+({active:'Active',talent:'Talent',gate:'Milestone'}[kind])+'</span></div>':'')+
  '<strong>'+label+'</strong>'+(!compact&&meta?'<small>'+e(meta)+'</small>':'')+
  (compact?'<div class="passive-metric">'+metric+'</div>':metric)+'</div></article>';
 }
@@ -171,17 +171,17 @@ function compactKeys(c,weapon=''){
   if(!choices.length)return '';
   const label=choices.map(([s,mode])=>mode+' '+(s.label??name(s.id))+(s.weapons?.length?' ('+s.weapons.join('/')+')':'')).join(' · ');
   const seen=new Set();
-  const icons=choices.filter(([s])=>s.id&&!seen.has(s.id)&&seen.add(s.id)).map(([s])=>icon(s.id)).join('');
+  const icons=choices.map(([s])=>s.danceIds?.[0]??s.id).filter(id=>id&&!seen.has(id)&&seen.add(id)).map(id=>icon(id)).join('');
   const kind=hold.length&&tap.length?'Tap / Hold':hold.length?'Hold':tap.length>1&&tap.every(s=>s.weapons?.length)?'By weapon':tap.length>1?'By charges':'';
   const caption=kind||(choices[0][0].label??name(choices[0][0].id));
-  return '<div class="mini-key" title="'+e(label)+'"><kbd>'+e(g.key)+'</kbd><div class="mini-icons">'+(icons||'<span>—</span>')+'</div><small>'+e(caption)+'</small></div>';
+  return '<div class="mini-key" title="'+e(label)+'"><kbd>'+e(g.key)+'</kbd><div class="mini-icons">'+icons+'</div><small>'+e(caption)+'</small></div>';
  }
  const main=c.bar.slice(0,5).map(item).join(''),aux=c.bar.slice(5).map(item).join('');
  return (main?'<div class="mini-bar">'+main+'</div>':'')+(aux?'<div class="mini-bar mini-aux">'+aux+'</div>':'');
 }
-function compactBar(c){
+function compactBar(c, heading='<strong>Skill bar</strong>'){
  const selector=c.weapons.length>1?'<label class="stage-weapon-label">Weapon <select data-stage-weapon="'+c.id+'"><option value="">All</option>'+c.weapons.map(w=>'<option value="'+e(w)+'">'+e(w)+'</option>').join('')+'</select></label>':'';
- return '<div class="stage-kit"><div class="stage-kit-head"><strong>Skill bar</strong>'+selector+'</div><div class="compact-keys">'+compactKeys(c)+'</div><details class="stage-bar-full"><summary>Keys and conditions</summary><div class="stage-bar-detail">'+renderBar(c)+'</div></details></div>';
+ return '<div class="stage-kit"><div class="stage-kit-head">'+heading+selector+'</div><div class="compact-keys">'+compactKeys(c)+'</div><details class="stage-bar-full"><summary>Keys and conditions</summary><div class="stage-bar-detail">'+renderBar(c)+'</div></details></div>';
 }
 function talentName(c,id){
  const profiles=c.talentArmorVariants?.[id];
@@ -211,7 +211,8 @@ function timelineStage(c){
  const start=event(c.level);
 
  for(const s of added.filter(s=>!s.talent)){
-  start.active.push(timelineCard('active',s.label??name(s.id),slotMeta(s)+(s.id&&sourceRankLevel(c,s.id)!=null?' · Source Lv '+sourceRankLevel(c,s.id):''),s.id,c.level));
+  const acquisition=s.danceIds?' · Unlocks as dances are learned':s.id&&sourceRankLevel(c,s.id)!=null?' · Source Lv '+sourceRankLevel(c,s.id):'';
+  start.active.push(timelineCard('active',s.label??name(s.id),slotMeta(s)+acquisition,s.id,c.level,undefined,s.danceIds?.[0]??s.id));
  }
  for(const id of newPassives){
   start.passive.push(timelineCard('passive',name(id),(P.fallbacks[id]?'Fallback · 0 MP · no key':'Natural · no key')+(sourceRankLevel(c,id)!=null?' · Source Lv '+sourceRankLevel(c,id):''),id,c.level));
@@ -270,9 +271,13 @@ function renderBar(c,weapon=''){
   const variants=group[kind].filter(s=>!weapon||!s.weapons?.length||s.weapons.includes(weapon));
   if(!variants.length)return '';
   return '<div class="bar-mode"><span class="mode-label">'+(kind==='tap'?'Tap':'Hold')+'</span>'+variants.map(s=>{
+   if(s.danceIds){
+    const members=s.danceIds.map(id=>'<li>'+icon(id)+skillLink(id)+'</li>').join('');
+    return '<div class="bar-variant dance-group"><strong>'+e(s.label)+'</strong><small>Includes dances as they are learned.</small><ul>'+members+'</ul></div>';
+   }
    const charges=s.minCharges!=null||s.maxCharges!=null?(s.maxCharges==null?s.minCharges+'+ charges':s.minCharges===s.maxCharges?s.minCharges+' charges':(s.minCharges??0)+'–'+s.maxCharges+' charges'):null;
-   const detail=[s.weapons?.length?'Weapon: '+s.weapons.join(' / '):null,charges,s.talent?'Requires selected talent':null,s.decision?'Decision #'+s.decision:'Legacy baseline'].filter(Boolean).join(' · ');
-   return '<div class="bar-variant">'+icon(s.id)+(s.id?(s.label&&s.label!==name(s.id)?'<a href="#skill/'+encodeURIComponent(s.id)+'">'+e(s.label)+'</a>':skillLink(s.id)):'<strong>'+e(s.label)+'</strong>')+'<small>'+e(detail)+'</small></div>';
+   const detail=[s.weapons?.length?'Weapon: '+s.weapons.join(' / '):null,charges,s.talent?'Requires selected talent':null].filter(Boolean).join(' · ');
+   return '<div class="bar-variant">'+icon(s.id)+(s.id?(s.label&&s.label!==name(s.id)?'<a href="#skill/'+encodeURIComponent(s.id)+'">'+e(s.label)+'</a>':skillLink(s.id)):'<strong>'+e(s.label)+'</strong>')+(detail?'<small>'+e(detail)+'</small>':'')+'</div>';
   }).join('')+'</div>';
  }
  function group(g){
@@ -291,9 +296,7 @@ function classPage(c,tab='skills'){
   html+=tabNav(tab,'#class/'+c.id);
   if(tab!=='skills')return html+'<div class="timeline-route">'+c.ancestry.map(k=>itemStage(cls(k),tab)).join('')+'</div>'+(next.length?'<h2>Next classes</h2><div class="pills">'+next.map(a=>classLink(a,tab)).join('')+'</div>':'');
   html+='<nav class="class-sections" aria-label="Class sections">'+[['class-kit','Skill bar'],['class-talents','Talents'],['class-passives','Passives'],['class-timeline','Timeline']].map(([id,label])=>'<button type="button" data-jump="'+id+'">'+label+'</button>').join('')+'</nav>';
-  html+='<section id="class-kit" class="class-section"><h2>Skill bar</h2><p>One position per key. Variants depend on weapon, charges or press duration. Tap and Hold have independent cooldowns.</p>';
-  if(c.weapons.length>1)html+='<label class="weapon-filter">Equipped weapon <select id="barWeapon"><option value="">All variants</option>'+c.weapons.map(w=>'<option value="'+e(w)+'">'+e(w)+'</option>').join('')+'</select></label>';
-  html+='<div id="classBar">'+renderBar(c)+'</div></section>';
+  html+='<section id="class-kit" class="class-section"><div id="classBar">'+compactBar(c,'<h2>Skill bar</h2>')+'</div></section>';
   html+='<section id="class-talents" class="class-section"><h2>Build talents</h2><div class="talent-route">';
   for(const k of c.ancestry){const a=cls(k);if(a.level===1)continue;html+='<div class="talent-tier"><span>Lv '+a.tier+' · '+e(a.name)+'</span><small>Choose one option</small><div class="talent-options">'+a.talents.map(id=>'<div class="talent-option">'+icon(id)+'<a href="#skill/'+encodeURIComponent(id)+'">'+e(talentName(a,id))+'</a>'+(talentMeta(a,id)?'<small>'+e(talentMeta(a,id))+'</small>':cardMetrics(id,'talent'))+'</div>').join('')+'</div></div>'}
   html+='</div></section>';
@@ -391,7 +394,6 @@ function render(){
  });
  for(const family of document.querySelectorAll('[data-family-id]'))family.addEventListener('toggle',()=>familyOpen.set(Number(family.dataset.familyId),family.open));
  for(const select of document.querySelectorAll('[data-family-branch]')){applyBranchSelection(select);select.addEventListener('change',()=>applyBranchSelection(select))}
- if(section==='class'&&C[id]?.reviewed){const select=document.querySelector('#barWeapon');if(select)select.addEventListener('change',()=>{document.querySelector('#classBar').innerHTML=renderBar(C[id],select.value)})}
  for(const button of document.querySelectorAll('[data-jump]'))button.addEventListener('click',()=>document.getElementById(button.dataset.jump)?.scrollIntoView({behavior:'smooth',block:'start'}));
  if(section==='skills'){renderSkillList();document.querySelector('#skillSearch').addEventListener('input',renderSkillList)}
  showTree();window.scrollTo(0,0);

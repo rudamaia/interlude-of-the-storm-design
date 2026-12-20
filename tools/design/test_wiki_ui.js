@@ -118,6 +118,25 @@ assert(html.includes('value="new" selected')&&html.includes('Include projected r
 assert(evalJS('classPage(C[92],"equipment")').includes('Draconic Bow'));
 assert(!evalJS('classPage(C[92],"equipment").split("Equipment S").at(-1)').includes('Imperial Crusader'));
 assert(!evalJS('classPage(C[88],"tattoos")').includes('classBar'));
+for (const id of evalJS('Object.keys(C).filter(id => C[id].reviewed)')) {
+ const classBar = evalJS('classPage(C['+id+'])').split('id="classBar"')[1].split('</section>')[0];
+ const keycaps = classBar.split('<details')[0];
+ const expected = evalJS('C['+id+'].bar.filter(g => g.tap.length || g.hold.length).length');
+ assert.equal((keycaps.match(/<kbd>/g)||[]).length, expected);
+ assert.equal((keycaps.match(/class="mini-icons"><img /g)||[]).length, expected);
+}
+for (const id of [34,107]) {
+ const keys = evalJS('compactKeys(C['+id+'])').split('mini-aux')[1];
+ const bar = evalJS('renderBar(C['+id+'])');
+ for (const [group, iconId] of [['Fighter Core',274],['Melee Sustain',310],
+                                ['Mage Core',273],['Elemental/AoE Defense',309]]) {
+  assert(keys.includes(group) && keys.includes('icons/skills/'+iconId+'.png'));
+ }
+ assert(bar.includes('Dance of Fire') && bar.includes('href="#skill/274"'));
+ assert.equal(bar.includes('Dance of Siren'),id===107);
+ assert(!bar.includes('Dance of Light') && !bar.includes('Decision #'));
+}
+console.log('All reviewed class pages have keycaps and both dancer classes show their source dance icons');
 assert(shell.includes('lang="en"')&&!shell.includes('lang="pt-BR"'));
 assert(!/[ãõçáéíóúâêôà]|\b(?:não|habilidades|decisão|fonte|equipamento|passivas)\b/i.test([html,equipment,tattoos,detail,evalJS('buffs()'),evalJS('rules()'),evalJS('skills()'),evalJS('skillPage("1")'),shell].join(' ')));
 sandbox.location.hash='#class/4/equipment';
