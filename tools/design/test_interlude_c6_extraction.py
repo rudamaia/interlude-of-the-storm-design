@@ -29,7 +29,10 @@ class InterludeC6ExtractionTests(unittest.TestCase):
                 self.assertEqual(int(node.attrib['levels']), record['levels'])
                 self.assertEqual(node.attrib['name'], record['name'])
                 for name, values in record['tables'].items():
-                    element = next((e for e in node.findall('table') if e.attrib['name'] == name), None)
+                    # Extraction stores the last direct table with a repeated name;
+                    # the complete original XML remains authoritative for all occurrences.
+                    matches = [e for e in node.findall('table') if e.attrib['name'] == name]
+                    element = matches[-1] if matches else None
                     self.assertIsNotNone(element, (record['id'], name))
                     self.assertEqual((element.text or '').split(), values)
             total += len(payload['skills'])
