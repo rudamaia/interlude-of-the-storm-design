@@ -538,6 +538,41 @@
         24
       ],
       "independentCooldown": true
+    },
+    "resourceSourceEligibility": {
+      "303": {
+        "firstSourceLevel": 46,
+        "acquiringClassIds": [
+          9,
+          24,
+          37
+        ],
+        "inheritedBy": [
+          92,
+          102,
+          109
+        ]
+      },
+      "413": {
+        "firstSourceLevel": 60,
+        "acquiringClassIds": [
+          24
+        ],
+        "inheritedBy": [
+          102
+        ]
+      },
+      "417": {
+        "firstSourceLevel": 58,
+        "acquiringClassIds": [
+          9,
+          37
+        ],
+        "inheritedBy": [
+          92,
+          109
+        ]
+      }
     }
   },
   "reviewedLayouts": {
@@ -609,7 +644,7 @@
     "Verify Lethal Shot proc eligibility, rates and damage ordering under global decisions 54–57",
     "Runtime integration",
     "Validate approved no-range Snipe adaptation in balance, generator and runtime",
-    "Propagate canonical shared Archer bindings to Elf and wiki generator; verify Sagittarius resource skill source eligibility and reconcile remaining unique bindings."
+    "Propagate canonical shared Archer bindings to Elf and wiki generator; reconcile remaining unique bindings."
   ],
   "humanOverrides": {
     "sagittarius": {
@@ -631,8 +666,10 @@
     "bowProgression": {
       "decision": 298,
       "sharedBindings": {
+        "4": 303,
         "Q": 19,
         "D": {
+          "tap": 417,
           "hold": 313
         }
       },
@@ -644,14 +681,9 @@
           "W": 101
         },
         "92": {
-          "4": 303,
           "W": {
             "tap": 101,
             "hold": 343
-          },
-          "D": {
-            "tap": 417,
-            "hold": 313
           },
           "E": {
             "hold": 354
