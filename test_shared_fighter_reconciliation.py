@@ -1,0 +1,60 @@
+import unittest
+
+import shared_fighter_reconciliation as recon
+import shared_registry as shared
+
+
+class FighterReconciliationTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.report = recon.compile_reconciliation(shared.ROOT)
+
+    def test_no_unclassified_findings(self):
+        self.assertNotIn("unclassified_review_required", self.report["counts"]["byDisposition"])
+        self.assertEqual(self.report["counts"]["legacyAuditFindingsReconciled"],
+                         len(self.report["findings"]))
+
+    def test_level5_tattoo_retirement(self):
+        retired = self.report["retiredStarterTalents"]
+        self.assertEqual({(r["classId"], r["skillId"]) for r in retired},
+                         {(0, 168), (0, 211), (0, 198), (31, 77), (31, 91), (31, 294)})
+        self.assertEqual(self.report["counts"]["byDisposition"]["superseded_starter_tier"], 2)
+
+    def test_recovery_exclusion_preserves_source(self):
+        records = [r for r in self.report["findings"] if r["disposition"] == "exclude_resting_recovery"]
+        self.assertEqual(len(records), 16)
+        self.assertTrue(all(r["skillId"] == 226 and r["role"] == "passive" for r in records))
+        registry, _ = shared.compile_design(shared.ROOT)
+        for sid in (148, 226):
+            self.assertIn(str(sid), registry["skills"])
+            self.assertEqual(shared.active_policies(registry, sid, 0)[0]["state"], "excluded")
+
+    def test_approved_sets_and_namespaced_keys(self):
+        sets = self.report["approvedTalentSets"]
+        self.assertEqual(set(sets), {"34", "106", "107"})
+        self.assertEqual({c["name"] for c in sets["106"]["choices"]},
+                         {"Knighthood", "Life Leech Mastery", "Cubic Mastery"})
+        self.assertEqual({c["name"] for c in sets["107"]["choices"]},
+                         {"Inner Rhythm", "Blade Discipline", "Vampiric Blade"})
+        self.assertEqual({c["name"] for c in sets["34"]["choices"]},
+                         {"Dual Weapon Mastery", "Martial Discipline", "Arcane Ritual"})
+
+    def test_pending_talents_are_not_guessed(self):
+        self.assertEqual(len(self.report["pendingTalentReviews"]), 13)
+        self.assertFalse(any(r["classId"] in (106, 107) for r in self.report["pendingTalentReviews"]))
+        repeated = [r for r in self.report["pendingTalentReviews"] if r["decision"] == 234]
+        self.assertEqual(repeated[0]["classId"], 90)
+        self.assertEqual(repeated[0]["earlierClassId"], 4)
+        self.assertEqual(repeated[0]["conflictingSkillId"], 153)
+        self.assertNotIn("retiredSkillId", repeated[0])
+
+    def test_adaptations_not_silently_deleted(self):
+        records = [r for r in self.report["findings"] if r["disposition"] == "document_approved_adaptation"]
+        self.assertEqual({(r["classId"], r["skillId"]) for r in records}, {(4, 288), (6, 287), (8, 356)})
+
+    def test_generated_report_current(self):
+        self.assertEqual((shared.ROOT / recon.OUTPUT).read_text(), shared.dump(self.report))
+
+
+if __name__ == "__main__":
+    unittest.main()

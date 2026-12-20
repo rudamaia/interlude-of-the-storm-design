@@ -1,0 +1,122 @@
+"""Apply explicit owner decisions to the legacy audit without creating playable grants."""
+import argparse
+from collections import Counter
+from pathlib import Path
+
+import shared_registry as shared
+
+ROOT = shared.ROOT
+OUTPUT = Path("Shared/fighter-reconciliation-audit.json")
+
+
+def compile_reconciliation(root):
+    _, audit = shared.compile_design(root)
+    rules = shared.read(root, "Shared/fighter-reconciliation-rules.json")
+    rows = {r["id"]: r for path in shared.ROSTERS for r in shared.read(root, path)}
+    starter = rules["starter"]
+    starter_ids = set(starter["classes"])
+    approved = rules["approvedTalentSets"]
+    active = {(r["classId"], r["skillId"]): r for r in rules["excludedActiveSlots"]}
+    exceptions = {(r["classId"], r["skillId"], r["role"]): r
+                  for r in rules["approvedSourceAncestryExceptions"]}
+    source = shared.read(root, "Shared/source-acquisitions.json")["skills"]
+    # Fail if the legacy baseline changes under a manual migration record.
+    for key, rule in approved.items():
+        row = rows[int(key)]
+        shared.require(set(rule["retireLegacyIds"]).issubset(row["talents"]), f"stale talent set: {key}")
+        shared.require(len(rule["choices"]) == 3, f"invalid talent set: {key}")
+        shared.require(rule["tier"] == row["level"] + 5, f"incorrect talent tier: {key}")
+        identifiers = []
+        for choice in rule["choices"]:
+            shared.require(("sourceId" in choice) != ("designKey" in choice), "ambiguous talent identity")
+            if "sourceId" in choice:
+                sid = choice["sourceId"]
+                shared.require(sid in row["talents"] and str(sid) in source, f"unverified retained ID: {key}")
+                identifiers.append(str(sid))
+            else:
+                shared.require(choice["designKey"].startswith("talent:"), "invalid design key")
+                identifiers.append(choice["designKey"])
+        shared.require(len(set(identifiers)) == 3, f"duplicate talent choice: {key}")
+    for (cid, sid), rule in active.items():
+        shared.require(any(s["id"] == sid and s["key"] == rule["legacyBinding"] for s in rows[cid]["skills"]),
+                       f"stale active exclusion: {cid}/{sid}")
+
+    reviewed = []
+    pending = []
+    for finding in audit["findings"]:
+        cid, sid = finding["classId"], finding["skillId"]
+        kind, role = finding["kind"], finding.get("role")
+        result = dict(finding)
+        if cid in starter_ids and role == "talent":
+            result.update(disposition="retire_starter_talent", resolutionDecisions=starter["decisions"])
+        elif kind == "repeated_legacy_talent_id" and finding["earlierClassId"] in starter_ids:
+            result.update(disposition="superseded_starter_tier", resolutionDecisions=starter["decisions"])
+        elif kind == "legacy_policy_conflict" and sid in (148, 226):
+            result.update(disposition="exclude_resting_recovery", resolutionDecisions=[154])
+        elif kind == "legacy_policy_conflict" and (cid, sid) in active:
+            result.update(disposition="remove_excluded_active", resolutionDecisions=active[cid, sid]["decisions"],
+                          instruction=active[cid, sid]["disposition"])
+        elif kind == "legacy_policy_conflict" and role == "talent" and sid in (328, 329):
+            if str(cid) in approved and sid in approved[str(cid)]["retireLegacyIds"]:
+                result.update(disposition="replace_with_approved_talent_set",
+                              resolutionDecisions=approved[str(cid)]["decisions"])
+            else:
+                result.update(disposition="remove_from_talents_preserve_natural",
+                              resolutionDecisions=[232], replacement=None)
+                pending.append({"classId": cid, "retiredSkillId": sid, "reason": "natural-only talent", "decision": 232})
+        elif kind == "outside_source_ancestry_review" and (cid, sid, role) in exceptions:
+            e = exceptions[cid, sid, role]
+            result.update(disposition="document_approved_adaptation", resolutionDecisions=e["decisions"],
+                          instruction=e["disposition"])
+        elif kind == "repeated_legacy_talent_id":
+            result.update(disposition="needs_replacement_review", resolutionDecisions=[234], replacement=None)
+            pending.append({"classId": cid, "conflictingSkillId": sid, "earlierClassId": finding["earlierClassId"], "reason": "repeated talent; choose which tier retains it before replacement", "decision": 234})
+        else:
+            result.update(disposition="unclassified_review_required")
+        reviewed.append(result)
+
+    # Starter rows contain six stale options; some are covered by multiple audit findings.
+    retired_starter = [
+        {"classId": cid, "skillId": sid, "decisions": starter["decisions"]}
+        for cid in starter["classes"] for sid in rows[cid]["talents"]
+    ]
+    counts = Counter(x["disposition"] for x in reviewed)
+    return {
+        "schemaVersion": 1,
+        "status": "design migration and review ledger; not runtime authority",
+        "counts": {
+            "legacyAuditFindingsReconciled": len(reviewed),
+            "byDisposition": dict(counts),
+            "legacyStarterTalentsRetired": len(retired_starter),
+            "approvedFullTalentSets": len(approved),
+            "pendingTalentReviews": len(pending),
+        },
+        "findings": reviewed,
+        "retiredStarterTalents": retired_starter,
+        "approvedTalentSets": approved,
+        "pendingTalentReviews": pending,
+        "nextReview": [
+            "Resolve remaining tier-35 replacement slots and Phoenix Knight repeated Shield Mastery without guessing.",
+            "Audit inherited Rogue Accuracy/Vicious Stance and auxiliary conflicts, preserving explicit owner direction.",
+            "Audit advanced defensive variants on Human third jobs; do not extrapolate the explicit Shillien Templar exclusion.",
+            "Reconcile all legacy class and binding rows; only then integrate playable generator and runtime."
+        ],
+        "limitations": rules["limitations"],
+    }
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--check", action="store_true")
+    args = parser.parse_args()
+    data = compile_reconciliation(ROOT)
+    rendered = shared.dump(data)
+    if args.check:
+        shared.require((ROOT / OUTPUT).read_text() == rendered, "reconciliation ledger is stale")
+    else:
+        (ROOT / OUTPUT).write_text(rendered)
+    print(shared.dump(data["counts"]), end="")
+
+
+if __name__ == "__main__":
+    main()

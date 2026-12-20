@@ -28,3 +28,17 @@ python3 -m unittest -v test_shared_registry
 ```
 
 The tool independently recomputes inherited source rows and compares them to the stored resolved trees. It validates policy references and scopes, then reports legacy conflicts. The policy index is partial; exact effect-family equivalence, new talent alternatives, final playable inputs and runtime generator integration remain pending. The sibling Unity generators must not consume this source-only index as grants.
+
+## Fighter reconciliation
+
+`fighter-reconciliation-rules.json` records explicit dispositions of legacy conflicts, including approved replacement talent sets for Bladedancer, Shillien Templar and Spectral Dancer. `fighter-reconciliation-audit.json` is the generated review ledger. The source tables and legacy roster inputs are not altered; this does not authorize playable export.
+
+```sh
+python3 shared_registry.py
+python3 shared_fighter_reconciliation.py
+python3 shared_registry.py --check
+python3 shared_fighter_reconciliation.py --check
+python3 -m unittest -v test_shared_registry test_shared_fighter_reconciliation
+```
+
+The latest decision 154 excludes Relax/Vital Force; decision 159 replaces legacy level-5 class talents with Tattoos. Existing natural source acquisition evidence is retained. Unapproved replacements stay unresolved; design-key identifiers for owner-approved talents are migration identities, not runtime IDs.

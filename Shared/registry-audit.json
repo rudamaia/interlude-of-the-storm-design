@@ -2,18 +2,31 @@
   "counts": {
     "directSourceRows": 13798,
     "findingsByKind": {
-      "legacy_policy_conflict": 19,
+      "legacy_policy_conflict": 38,
       "outside_source_ancestry_review": 6,
       "repeated_legacy_talent_id": 3
     },
     "legacyClassesAudited": 27,
     "resolvedClassSkillRanks": 35664,
     "sameNameDistinctIdGroups": 7,
-    "skillsWithPolicyReferences": 11,
+    "skillsWithPolicyReferences": 16,
     "sourceClasses": 89,
     "sourceSkillIds": 602
   },
   "findings": [
+    {
+      "classId": 0,
+      "decisions": [
+        154
+      ],
+      "kind": "legacy_policy_conflict",
+      "names": [
+        "Relax"
+      ],
+      "role": "passive",
+      "roster": "HumanFighter/classes.json",
+      "skillId": 226
+    },
     {
       "classId": 0,
       "kind": "outside_source_ancestry_review",
@@ -46,6 +59,19 @@
     },
     {
       "classId": 1,
+      "decisions": [
+        154
+      ],
+      "kind": "legacy_policy_conflict",
+      "names": [
+        "Relax"
+      ],
+      "role": "passive",
+      "roster": "HumanFighter/classes.json",
+      "skillId": 226
+    },
+    {
+      "classId": 1,
       "decision": 234,
       "earlierClassId": 0,
       "kind": "repeated_legacy_talent_id",
@@ -66,6 +92,32 @@
       "skillId": 288
     },
     {
+      "classId": 4,
+      "decisions": [
+        154
+      ],
+      "kind": "legacy_policy_conflict",
+      "names": [
+        "Relax"
+      ],
+      "role": "passive",
+      "roster": "HumanFighter/classes.json",
+      "skillId": 226
+    },
+    {
+      "classId": 7,
+      "decisions": [
+        154
+      ],
+      "kind": "legacy_policy_conflict",
+      "names": [
+        "Relax"
+      ],
+      "role": "passive",
+      "roster": "HumanFighter/classes.json",
+      "skillId": 226
+    },
+    {
       "classId": 7,
       "decision": 234,
       "earlierClassId": 0,
@@ -75,6 +127,32 @@
       ],
       "roster": "HumanFighter/classes.json",
       "skillId": 198
+    },
+    {
+      "classId": 2,
+      "decisions": [
+        154
+      ],
+      "kind": "legacy_policy_conflict",
+      "names": [
+        "Relax"
+      ],
+      "role": "passive",
+      "roster": "HumanFighter/classes.json",
+      "skillId": 226
+    },
+    {
+      "classId": 3,
+      "decisions": [
+        154
+      ],
+      "kind": "legacy_policy_conflict",
+      "names": [
+        "Relax"
+      ],
+      "role": "passive",
+      "roster": "HumanFighter/classes.json",
+      "skillId": 226
     },
     {
       "classId": 5,
@@ -90,6 +168,32 @@
       "skillId": 110
     },
     {
+      "classId": 5,
+      "decisions": [
+        154
+      ],
+      "kind": "legacy_policy_conflict",
+      "names": [
+        "Relax"
+      ],
+      "role": "passive",
+      "roster": "HumanFighter/classes.json",
+      "skillId": 226
+    },
+    {
+      "classId": 6,
+      "decisions": [
+        154
+      ],
+      "kind": "legacy_policy_conflict",
+      "names": [
+        "Relax"
+      ],
+      "role": "passive",
+      "roster": "HumanFighter/classes.json",
+      "skillId": 226
+    },
+    {
       "classId": 6,
       "kind": "outside_source_ancestry_review",
       "names": [
@@ -98,6 +202,19 @@
       "role": "talent",
       "roster": "HumanFighter/classes.json",
       "skillId": 287
+    },
+    {
+      "classId": 8,
+      "decisions": [
+        154
+      ],
+      "kind": "legacy_policy_conflict",
+      "names": [
+        "Relax"
+      ],
+      "role": "passive",
+      "roster": "HumanFighter/classes.json",
+      "skillId": 226
     },
     {
       "classId": 8,
@@ -110,6 +227,32 @@
       "skillId": 356
     },
     {
+      "classId": 9,
+      "decisions": [
+        154
+      ],
+      "kind": "legacy_policy_conflict",
+      "names": [
+        "Relax"
+      ],
+      "role": "passive",
+      "roster": "HumanFighter/classes.json",
+      "skillId": 226
+    },
+    {
+      "classId": 88,
+      "decisions": [
+        154
+      ],
+      "kind": "legacy_policy_conflict",
+      "names": [
+        "Relax"
+      ],
+      "role": "passive",
+      "roster": "HumanFighter/classes.json",
+      "skillId": 226
+    },
+    {
       "classId": 88,
       "decisions": [
         232
@@ -138,6 +281,19 @@
     {
       "classId": 89,
       "decisions": [
+        154
+      ],
+      "kind": "legacy_policy_conflict",
+      "names": [
+        "Relax"
+      ],
+      "role": "passive",
+      "roster": "HumanFighter/classes.json",
+      "skillId": 226
+    },
+    {
+      "classId": 89,
+      "decisions": [
         232
       ],
       "kind": "legacy_policy_conflict",
@@ -160,6 +316,19 @@
       "role": "talent",
       "roster": "HumanFighter/classes.json",
       "skillId": 329
+    },
+    {
+      "classId": 90,
+      "decisions": [
+        154
+      ],
+      "kind": "legacy_policy_conflict",
+      "names": [
+        "Relax"
+      ],
+      "role": "passive",
+      "roster": "HumanFighter/classes.json",
+      "skillId": 226
     },
     {
       "classId": 90,
@@ -201,6 +370,19 @@
     {
       "classId": 91,
       "decisions": [
+        154
+      ],
+      "kind": "legacy_policy_conflict",
+      "names": [
+        "Relax"
+      ],
+      "role": "passive",
+      "roster": "HumanFighter/classes.json",
+      "skillId": 226
+    },
+    {
+      "classId": 91,
+      "decisions": [
         232
       ],
       "kind": "legacy_policy_conflict",
@@ -227,6 +409,19 @@
     {
       "classId": 92,
       "decisions": [
+        154
+      ],
+      "kind": "legacy_policy_conflict",
+      "names": [
+        "Relax"
+      ],
+      "role": "passive",
+      "roster": "HumanFighter/classes.json",
+      "skillId": 226
+    },
+    {
+      "classId": 92,
+      "decisions": [
         232
       ],
       "kind": "legacy_policy_conflict",
@@ -240,6 +435,19 @@
     {
       "classId": 93,
       "decisions": [
+        154
+      ],
+      "kind": "legacy_policy_conflict",
+      "names": [
+        "Relax"
+      ],
+      "role": "passive",
+      "roster": "HumanFighter/classes.json",
+      "skillId": 226
+    },
+    {
+      "classId": 93,
+      "decisions": [
         232
       ],
       "kind": "legacy_policy_conflict",
@@ -249,6 +457,49 @@
       "role": "talent",
       "roster": "HumanFighter/classes.json",
       "skillId": 328
+    },
+    {
+      "classId": 31,
+      "decisions": [
+        202,
+        239
+      ],
+      "kind": "legacy_policy_conflict",
+      "names": [
+        "Attack Aura"
+      ],
+      "role": "talent",
+      "roster": "DarkFighter/classes.json",
+      "skillId": 77
+    },
+    {
+      "classId": 31,
+      "decisions": [
+        203,
+        239
+      ],
+      "kind": "legacy_policy_conflict",
+      "names": [
+        "Defense Aura"
+      ],
+      "role": "talent",
+      "roster": "DarkFighter/classes.json",
+      "skillId": 91
+    },
+    {
+      "classId": 31,
+      "decisions": [
+        204,
+        205,
+        239
+      ],
+      "kind": "legacy_policy_conflict",
+      "names": [
+        "Shadow Sense"
+      ],
+      "role": "talent",
+      "roster": "DarkFighter/classes.json",
+      "skillId": 294
     },
     {
       "classId": 32,

@@ -1,0 +1,1072 @@
+{
+  "approvedTalentSets": {
+    "106": {
+      "choices": [
+        {
+          "name": "Knighthood",
+          "sourceId": 429
+        },
+        {
+          "designKey": "talent:cubic-mastery",
+          "name": "Cubic Mastery"
+        },
+        {
+          "designKey": "talent:life-leech-mastery",
+          "name": "Life Leech Mastery"
+        }
+      ],
+      "decisions": [
+        232,
+        253,
+        254
+      ],
+      "pending": "balance validation",
+      "retireLegacyIds": [
+        328,
+        329
+      ],
+      "tier": 35
+    },
+    "107": {
+      "choices": [
+        {
+          "name": "Inner Rhythm",
+          "sourceId": 428
+        },
+        {
+          "designKey": "talent:blade-discipline",
+          "name": "Blade Discipline"
+        },
+        {
+          "designKey": "talent:vampiric-blade",
+          "name": "Vampiric Blade"
+        }
+      ],
+      "decisions": [
+        232,
+        235,
+        237,
+        238
+      ],
+      "pending": "balance and stacking validation",
+      "retireLegacyIds": [
+        328,
+        329
+      ],
+      "tier": 35
+    },
+    "34": {
+      "choices": [
+        {
+          "name": "Dual Weapon Mastery",
+          "sourceId": 144
+        },
+        {
+          "designKey": "talent:martial-discipline",
+          "name": "Martial Discipline"
+        },
+        {
+          "designKey": "talent:arcane-ritual",
+          "name": "Arcane Ritual"
+        }
+      ],
+      "decisions": [
+        212,
+        231
+      ],
+      "pending": "numerical tuning of the two new specializations",
+      "retireLegacyIds": [
+        274,
+        310
+      ],
+      "tier": 25
+    }
+  },
+  "counts": {
+    "approvedFullTalentSets": 3,
+    "byDisposition": {
+      "document_approved_adaptation": 3,
+      "exclude_resting_recovery": 16,
+      "needs_replacement_review": 1,
+      "remove_excluded_active": 3,
+      "remove_from_talents_preserve_natural": 12,
+      "replace_with_approved_talent_set": 4,
+      "retire_starter_talent": 6,
+      "superseded_starter_tier": 2
+    },
+    "legacyAuditFindingsReconciled": 47,
+    "legacyStarterTalentsRetired": 6,
+    "pendingTalentReviews": 13
+  },
+  "findings": [
+    {
+      "classId": 0,
+      "decisions": [
+        154
+      ],
+      "disposition": "exclude_resting_recovery",
+      "kind": "legacy_policy_conflict",
+      "names": [
+        "Relax"
+      ],
+      "resolutionDecisions": [
+        154
+      ],
+      "role": "passive",
+      "roster": "HumanFighter/classes.json",
+      "skillId": 226
+    },
+    {
+      "classId": 0,
+      "disposition": "retire_starter_talent",
+      "kind": "outside_source_ancestry_review",
+      "names": [
+        "Boost Attack Speed"
+      ],
+      "resolutionDecisions": [
+        159,
+        168
+      ],
+      "role": "talent",
+      "roster": "HumanFighter/classes.json",
+      "skillId": 168
+    },
+    {
+      "classId": 0,
+      "disposition": "retire_starter_talent",
+      "kind": "outside_source_ancestry_review",
+      "names": [
+        "Boost Evasion"
+      ],
+      "resolutionDecisions": [
+        159,
+        168
+      ],
+      "role": "talent",
+      "roster": "HumanFighter/classes.json",
+      "skillId": 198
+    },
+    {
+      "classId": 0,
+      "disposition": "retire_starter_talent",
+      "kind": "outside_source_ancestry_review",
+      "names": [
+        "Boost HP"
+      ],
+      "resolutionDecisions": [
+        159,
+        168
+      ],
+      "role": "talent",
+      "roster": "HumanFighter/classes.json",
+      "skillId": 211
+    },
+    {
+      "classId": 1,
+      "decisions": [
+        154
+      ],
+      "disposition": "exclude_resting_recovery",
+      "kind": "legacy_policy_conflict",
+      "names": [
+        "Relax"
+      ],
+      "resolutionDecisions": [
+        154
+      ],
+      "role": "passive",
+      "roster": "HumanFighter/classes.json",
+      "skillId": 226
+    },
+    {
+      "classId": 1,
+      "decision": 234,
+      "disposition": "superseded_starter_tier",
+      "earlierClassId": 0,
+      "kind": "repeated_legacy_talent_id",
+      "names": [
+        "Boost HP"
+      ],
+      "resolutionDecisions": [
+        159,
+        168
+      ],
+      "roster": "HumanFighter/classes.json",
+      "skillId": 211
+    },
+    {
+      "classId": 4,
+      "disposition": "document_approved_adaptation",
+      "instruction": "explicit Human Knight early acquisition adaptation; move from legacy E to auxiliary 4, evolve only at natural Shield Fortress acquisition",
+      "kind": "outside_source_ancestry_review",
+      "names": [
+        "Guard Stance"
+      ],
+      "resolutionDecisions": [
+        249,
+        248
+      ],
+      "role": "active",
+      "roster": "HumanFighter/classes.json",
+      "skillId": 288
+    },
+    {
+      "classId": 4,
+      "decisions": [
+        154
+      ],
+      "disposition": "exclude_resting_recovery",
+      "kind": "legacy_policy_conflict",
+      "names": [
+        "Relax"
+      ],
+      "resolutionDecisions": [
+        154
+      ],
+      "role": "passive",
+      "roster": "HumanFighter/classes.json",
+      "skillId": 226
+    },
+    {
+      "classId": 7,
+      "decisions": [
+        154
+      ],
+      "disposition": "exclude_resting_recovery",
+      "kind": "legacy_policy_conflict",
+      "names": [
+        "Relax"
+      ],
+      "resolutionDecisions": [
+        154
+      ],
+      "role": "passive",
+      "roster": "HumanFighter/classes.json",
+      "skillId": 226
+    },
+    {
+      "classId": 7,
+      "decision": 234,
+      "disposition": "superseded_starter_tier",
+      "earlierClassId": 0,
+      "kind": "repeated_legacy_talent_id",
+      "names": [
+        "Boost Evasion"
+      ],
+      "resolutionDecisions": [
+        159,
+        168
+      ],
+      "roster": "HumanFighter/classes.json",
+      "skillId": 198
+    },
+    {
+      "classId": 2,
+      "decisions": [
+        154
+      ],
+      "disposition": "exclude_resting_recovery",
+      "kind": "legacy_policy_conflict",
+      "names": [
+        "Relax"
+      ],
+      "resolutionDecisions": [
+        154
+      ],
+      "role": "passive",
+      "roster": "HumanFighter/classes.json",
+      "skillId": 226
+    },
+    {
+      "classId": 3,
+      "decisions": [
+        154
+      ],
+      "disposition": "exclude_resting_recovery",
+      "kind": "legacy_policy_conflict",
+      "names": [
+        "Relax"
+      ],
+      "resolutionDecisions": [
+        154
+      ],
+      "role": "passive",
+      "roster": "HumanFighter/classes.json",
+      "skillId": 226
+    },
+    {
+      "classId": 5,
+      "decisions": [
+        230
+      ],
+      "disposition": "remove_excluded_active",
+      "instruction": "remove; no replacement approved; whole Paladin binding review pending",
+      "kind": "legacy_policy_conflict",
+      "names": [
+        "Ultimate Defense"
+      ],
+      "resolutionDecisions": [
+        230
+      ],
+      "role": "active",
+      "roster": "HumanFighter/classes.json",
+      "skillId": 110
+    },
+    {
+      "classId": 5,
+      "decisions": [
+        154
+      ],
+      "disposition": "exclude_resting_recovery",
+      "kind": "legacy_policy_conflict",
+      "names": [
+        "Relax"
+      ],
+      "resolutionDecisions": [
+        154
+      ],
+      "role": "passive",
+      "roster": "HumanFighter/classes.json",
+      "skillId": 226
+    },
+    {
+      "classId": 6,
+      "decisions": [
+        154
+      ],
+      "disposition": "exclude_resting_recovery",
+      "kind": "legacy_policy_conflict",
+      "names": [
+        "Relax"
+      ],
+      "resolutionDecisions": [
+        154
+      ],
+      "role": "passive",
+      "roster": "HumanFighter/classes.json",
+      "skillId": 226
+    },
+    {
+      "classId": 6,
+      "disposition": "document_approved_adaptation",
+      "instruction": "explicitly retained triggered Lionheart adaptation; not an unrestricted natural passive grant",
+      "kind": "outside_source_ancestry_review",
+      "names": [
+        "Lionheart"
+      ],
+      "resolutionDecisions": [
+        9,
+        186
+      ],
+      "role": "talent",
+      "roster": "HumanFighter/classes.json",
+      "skillId": 287
+    },
+    {
+      "classId": 8,
+      "decisions": [
+        154
+      ],
+      "disposition": "exclude_resting_recovery",
+      "kind": "legacy_policy_conflict",
+      "names": [
+        "Relax"
+      ],
+      "resolutionDecisions": [
+        154
+      ],
+      "role": "passive",
+      "roster": "HumanFighter/classes.json",
+      "skillId": 226
+    },
+    {
+      "classId": 8,
+      "disposition": "document_approved_adaptation",
+      "instruction": "explicit level-25 Focus Chance talent placement and approved active buff",
+      "kind": "outside_source_ancestry_review",
+      "names": [
+        "Focus Chance"
+      ],
+      "resolutionDecisions": [
+        10,
+        19,
+        191
+      ],
+      "role": "talent",
+      "roster": "HumanFighter/classes.json",
+      "skillId": 356
+    },
+    {
+      "classId": 9,
+      "decisions": [
+        154
+      ],
+      "disposition": "exclude_resting_recovery",
+      "kind": "legacy_policy_conflict",
+      "names": [
+        "Relax"
+      ],
+      "resolutionDecisions": [
+        154
+      ],
+      "role": "passive",
+      "roster": "HumanFighter/classes.json",
+      "skillId": 226
+    },
+    {
+      "classId": 88,
+      "decisions": [
+        154
+      ],
+      "disposition": "exclude_resting_recovery",
+      "kind": "legacy_policy_conflict",
+      "names": [
+        "Relax"
+      ],
+      "resolutionDecisions": [
+        154
+      ],
+      "role": "passive",
+      "roster": "HumanFighter/classes.json",
+      "skillId": 226
+    },
+    {
+      "classId": 88,
+      "decisions": [
+        232
+      ],
+      "disposition": "remove_from_talents_preserve_natural",
+      "kind": "legacy_policy_conflict",
+      "names": [
+        "Wisdom"
+      ],
+      "replacement": null,
+      "resolutionDecisions": [
+        232
+      ],
+      "role": "talent",
+      "roster": "HumanFighter/classes.json",
+      "skillId": 328
+    },
+    {
+      "classId": 88,
+      "decisions": [
+        232
+      ],
+      "disposition": "remove_from_talents_preserve_natural",
+      "kind": "legacy_policy_conflict",
+      "names": [
+        "Health"
+      ],
+      "replacement": null,
+      "resolutionDecisions": [
+        232
+      ],
+      "role": "talent",
+      "roster": "HumanFighter/classes.json",
+      "skillId": 329
+    },
+    {
+      "classId": 89,
+      "decisions": [
+        154
+      ],
+      "disposition": "exclude_resting_recovery",
+      "kind": "legacy_policy_conflict",
+      "names": [
+        "Relax"
+      ],
+      "resolutionDecisions": [
+        154
+      ],
+      "role": "passive",
+      "roster": "HumanFighter/classes.json",
+      "skillId": 226
+    },
+    {
+      "classId": 89,
+      "decisions": [
+        232
+      ],
+      "disposition": "remove_from_talents_preserve_natural",
+      "kind": "legacy_policy_conflict",
+      "names": [
+        "Wisdom"
+      ],
+      "replacement": null,
+      "resolutionDecisions": [
+        232
+      ],
+      "role": "talent",
+      "roster": "HumanFighter/classes.json",
+      "skillId": 328
+    },
+    {
+      "classId": 89,
+      "decisions": [
+        232
+      ],
+      "disposition": "remove_from_talents_preserve_natural",
+      "kind": "legacy_policy_conflict",
+      "names": [
+        "Health"
+      ],
+      "replacement": null,
+      "resolutionDecisions": [
+        232
+      ],
+      "role": "talent",
+      "roster": "HumanFighter/classes.json",
+      "skillId": 329
+    },
+    {
+      "classId": 90,
+      "decisions": [
+        154
+      ],
+      "disposition": "exclude_resting_recovery",
+      "kind": "legacy_policy_conflict",
+      "names": [
+        "Relax"
+      ],
+      "resolutionDecisions": [
+        154
+      ],
+      "role": "passive",
+      "roster": "HumanFighter/classes.json",
+      "skillId": 226
+    },
+    {
+      "classId": 90,
+      "decisions": [
+        232
+      ],
+      "disposition": "remove_from_talents_preserve_natural",
+      "kind": "legacy_policy_conflict",
+      "names": [
+        "Wisdom"
+      ],
+      "replacement": null,
+      "resolutionDecisions": [
+        232
+      ],
+      "role": "talent",
+      "roster": "HumanFighter/classes.json",
+      "skillId": 328
+    },
+    {
+      "classId": 90,
+      "decisions": [
+        232
+      ],
+      "disposition": "remove_from_talents_preserve_natural",
+      "kind": "legacy_policy_conflict",
+      "names": [
+        "Health"
+      ],
+      "replacement": null,
+      "resolutionDecisions": [
+        232
+      ],
+      "role": "talent",
+      "roster": "HumanFighter/classes.json",
+      "skillId": 329
+    },
+    {
+      "classId": 90,
+      "decision": 234,
+      "disposition": "needs_replacement_review",
+      "earlierClassId": 4,
+      "kind": "repeated_legacy_talent_id",
+      "names": [
+        "Shield Mastery"
+      ],
+      "replacement": null,
+      "resolutionDecisions": [
+        234
+      ],
+      "roster": "HumanFighter/classes.json",
+      "skillId": 153
+    },
+    {
+      "classId": 91,
+      "decisions": [
+        154
+      ],
+      "disposition": "exclude_resting_recovery",
+      "kind": "legacy_policy_conflict",
+      "names": [
+        "Relax"
+      ],
+      "resolutionDecisions": [
+        154
+      ],
+      "role": "passive",
+      "roster": "HumanFighter/classes.json",
+      "skillId": 226
+    },
+    {
+      "classId": 91,
+      "decisions": [
+        232
+      ],
+      "disposition": "remove_from_talents_preserve_natural",
+      "kind": "legacy_policy_conflict",
+      "names": [
+        "Wisdom"
+      ],
+      "replacement": null,
+      "resolutionDecisions": [
+        232
+      ],
+      "role": "talent",
+      "roster": "HumanFighter/classes.json",
+      "skillId": 328
+    },
+    {
+      "classId": 91,
+      "decisions": [
+        232
+      ],
+      "disposition": "remove_from_talents_preserve_natural",
+      "kind": "legacy_policy_conflict",
+      "names": [
+        "Health"
+      ],
+      "replacement": null,
+      "resolutionDecisions": [
+        232
+      ],
+      "role": "talent",
+      "roster": "HumanFighter/classes.json",
+      "skillId": 329
+    },
+    {
+      "classId": 92,
+      "decisions": [
+        154
+      ],
+      "disposition": "exclude_resting_recovery",
+      "kind": "legacy_policy_conflict",
+      "names": [
+        "Relax"
+      ],
+      "resolutionDecisions": [
+        154
+      ],
+      "role": "passive",
+      "roster": "HumanFighter/classes.json",
+      "skillId": 226
+    },
+    {
+      "classId": 92,
+      "decisions": [
+        232
+      ],
+      "disposition": "remove_from_talents_preserve_natural",
+      "kind": "legacy_policy_conflict",
+      "names": [
+        "Wisdom"
+      ],
+      "replacement": null,
+      "resolutionDecisions": [
+        232
+      ],
+      "role": "talent",
+      "roster": "HumanFighter/classes.json",
+      "skillId": 328
+    },
+    {
+      "classId": 93,
+      "decisions": [
+        154
+      ],
+      "disposition": "exclude_resting_recovery",
+      "kind": "legacy_policy_conflict",
+      "names": [
+        "Relax"
+      ],
+      "resolutionDecisions": [
+        154
+      ],
+      "role": "passive",
+      "roster": "HumanFighter/classes.json",
+      "skillId": 226
+    },
+    {
+      "classId": 93,
+      "decisions": [
+        232
+      ],
+      "disposition": "remove_from_talents_preserve_natural",
+      "kind": "legacy_policy_conflict",
+      "names": [
+        "Wisdom"
+      ],
+      "replacement": null,
+      "resolutionDecisions": [
+        232
+      ],
+      "role": "talent",
+      "roster": "HumanFighter/classes.json",
+      "skillId": 328
+    },
+    {
+      "classId": 31,
+      "decisions": [
+        202,
+        239
+      ],
+      "disposition": "retire_starter_talent",
+      "kind": "legacy_policy_conflict",
+      "names": [
+        "Attack Aura"
+      ],
+      "resolutionDecisions": [
+        159,
+        168
+      ],
+      "role": "talent",
+      "roster": "DarkFighter/classes.json",
+      "skillId": 77
+    },
+    {
+      "classId": 31,
+      "decisions": [
+        203,
+        239
+      ],
+      "disposition": "retire_starter_talent",
+      "kind": "legacy_policy_conflict",
+      "names": [
+        "Defense Aura"
+      ],
+      "resolutionDecisions": [
+        159,
+        168
+      ],
+      "role": "talent",
+      "roster": "DarkFighter/classes.json",
+      "skillId": 91
+    },
+    {
+      "classId": 31,
+      "decisions": [
+        204,
+        205,
+        239
+      ],
+      "disposition": "retire_starter_talent",
+      "kind": "legacy_policy_conflict",
+      "names": [
+        "Shadow Sense"
+      ],
+      "resolutionDecisions": [
+        159,
+        168
+      ],
+      "role": "talent",
+      "roster": "DarkFighter/classes.json",
+      "skillId": 294
+    },
+    {
+      "classId": 32,
+      "decisions": [
+        230
+      ],
+      "disposition": "remove_excluded_active",
+      "instruction": "remove; approved D tap Freezing Strike / hold Drain Health, gated by acquisition",
+      "kind": "legacy_policy_conflict",
+      "names": [
+        "Ultimate Defense"
+      ],
+      "resolutionDecisions": [
+        230,
+        240,
+        254
+      ],
+      "role": "active",
+      "roster": "DarkFighter/classes.json",
+      "skillId": 110
+    },
+    {
+      "classId": 106,
+      "decisions": [
+        252
+      ],
+      "disposition": "remove_excluded_active",
+      "instruction": "remove Vengeance; decision 240 reserves Hold Q for Aura of Hate, exact inherited binding/acquisition review pending",
+      "kind": "legacy_policy_conflict",
+      "names": [
+        "Vengeance"
+      ],
+      "resolutionDecisions": [
+        230,
+        240,
+        252
+      ],
+      "role": "active",
+      "roster": "DarkFighter/classes.json",
+      "skillId": 368
+    },
+    {
+      "classId": 106,
+      "decisions": [
+        232
+      ],
+      "disposition": "replace_with_approved_talent_set",
+      "kind": "legacy_policy_conflict",
+      "names": [
+        "Wisdom"
+      ],
+      "resolutionDecisions": [
+        232,
+        253,
+        254
+      ],
+      "role": "talent",
+      "roster": "DarkFighter/classes.json",
+      "skillId": 328
+    },
+    {
+      "classId": 106,
+      "decisions": [
+        232
+      ],
+      "disposition": "replace_with_approved_talent_set",
+      "kind": "legacy_policy_conflict",
+      "names": [
+        "Health"
+      ],
+      "resolutionDecisions": [
+        232,
+        253,
+        254
+      ],
+      "role": "talent",
+      "roster": "DarkFighter/classes.json",
+      "skillId": 329
+    },
+    {
+      "classId": 107,
+      "decisions": [
+        232
+      ],
+      "disposition": "replace_with_approved_talent_set",
+      "kind": "legacy_policy_conflict",
+      "names": [
+        "Wisdom"
+      ],
+      "resolutionDecisions": [
+        232,
+        235,
+        237,
+        238
+      ],
+      "role": "talent",
+      "roster": "DarkFighter/classes.json",
+      "skillId": 328
+    },
+    {
+      "classId": 107,
+      "decisions": [
+        232
+      ],
+      "disposition": "replace_with_approved_talent_set",
+      "kind": "legacy_policy_conflict",
+      "names": [
+        "Health"
+      ],
+      "resolutionDecisions": [
+        232,
+        235,
+        237,
+        238
+      ],
+      "role": "talent",
+      "roster": "DarkFighter/classes.json",
+      "skillId": 329
+    },
+    {
+      "classId": 108,
+      "decisions": [
+        232
+      ],
+      "disposition": "remove_from_talents_preserve_natural",
+      "kind": "legacy_policy_conflict",
+      "names": [
+        "Wisdom"
+      ],
+      "replacement": null,
+      "resolutionDecisions": [
+        232
+      ],
+      "role": "talent",
+      "roster": "DarkFighter/classes.json",
+      "skillId": 328
+    },
+    {
+      "classId": 109,
+      "decisions": [
+        232
+      ],
+      "disposition": "remove_from_talents_preserve_natural",
+      "kind": "legacy_policy_conflict",
+      "names": [
+        "Wisdom"
+      ],
+      "replacement": null,
+      "resolutionDecisions": [
+        232
+      ],
+      "role": "talent",
+      "roster": "DarkFighter/classes.json",
+      "skillId": 328
+    }
+  ],
+  "limitations": [
+    "Design keys are technical migration identifiers, not source IDs or runtime keys.",
+    "Choices are unordered sets; no ability is automatically granted.",
+    "Unresolved talent slots remain unfilled. Existing legacy class JSON remains historical input until generator integration.",
+    "The remaining effect-family uniqueness review is not reducible to identical names or source IDs."
+  ],
+  "nextReview": [
+    "Resolve remaining tier-35 replacement slots and Phoenix Knight repeated Shield Mastery without guessing.",
+    "Audit inherited Rogue Accuracy/Vicious Stance and auxiliary conflicts, preserving explicit owner direction.",
+    "Audit advanced defensive variants on Human third jobs; do not extrapolate the explicit Shillien Templar exclusion.",
+    "Reconcile all legacy class and binding rows; only then integrate playable generator and runtime."
+  ],
+  "pendingTalentReviews": [
+    {
+      "classId": 88,
+      "decision": 232,
+      "reason": "natural-only talent",
+      "retiredSkillId": 328
+    },
+    {
+      "classId": 88,
+      "decision": 232,
+      "reason": "natural-only talent",
+      "retiredSkillId": 329
+    },
+    {
+      "classId": 89,
+      "decision": 232,
+      "reason": "natural-only talent",
+      "retiredSkillId": 328
+    },
+    {
+      "classId": 89,
+      "decision": 232,
+      "reason": "natural-only talent",
+      "retiredSkillId": 329
+    },
+    {
+      "classId": 90,
+      "decision": 232,
+      "reason": "natural-only talent",
+      "retiredSkillId": 328
+    },
+    {
+      "classId": 90,
+      "decision": 232,
+      "reason": "natural-only talent",
+      "retiredSkillId": 329
+    },
+    {
+      "classId": 90,
+      "conflictingSkillId": 153,
+      "decision": 234,
+      "earlierClassId": 4,
+      "reason": "repeated talent; choose which tier retains it before replacement"
+    },
+    {
+      "classId": 91,
+      "decision": 232,
+      "reason": "natural-only talent",
+      "retiredSkillId": 328
+    },
+    {
+      "classId": 91,
+      "decision": 232,
+      "reason": "natural-only talent",
+      "retiredSkillId": 329
+    },
+    {
+      "classId": 92,
+      "decision": 232,
+      "reason": "natural-only talent",
+      "retiredSkillId": 328
+    },
+    {
+      "classId": 93,
+      "decision": 232,
+      "reason": "natural-only talent",
+      "retiredSkillId": 328
+    },
+    {
+      "classId": 108,
+      "decision": 232,
+      "reason": "natural-only talent",
+      "retiredSkillId": 328
+    },
+    {
+      "classId": 109,
+      "decision": 232,
+      "reason": "natural-only talent",
+      "retiredSkillId": 328
+    }
+  ],
+  "retiredStarterTalents": [
+    {
+      "classId": 0,
+      "decisions": [
+        159,
+        168
+      ],
+      "skillId": 168
+    },
+    {
+      "classId": 0,
+      "decisions": [
+        159,
+        168
+      ],
+      "skillId": 211
+    },
+    {
+      "classId": 0,
+      "decisions": [
+        159,
+        168
+      ],
+      "skillId": 198
+    },
+    {
+      "classId": 31,
+      "decisions": [
+        159,
+        168
+      ],
+      "skillId": 77
+    },
+    {
+      "classId": 31,
+      "decisions": [
+        159,
+        168
+      ],
+      "skillId": 91
+    },
+    {
+      "classId": 31,
+      "decisions": [
+        159,
+        168
+      ],
+      "skillId": 294
+    }
+  ],
+  "schemaVersion": 1,
+  "status": "design migration and review ledger; not runtime authority"
+}

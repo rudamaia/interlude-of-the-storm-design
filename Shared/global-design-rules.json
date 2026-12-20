@@ -79,6 +79,32 @@
         "damage ordering",
         "balance verification"
       ]
+    },
+    "restingRecoveryExclusion": {
+      "decision": 154,
+      "revision": "latest owner revision supersedes previous approval",
+      "ids": [
+        148,
+        226
+      ],
+      "scope": "global",
+      "effects": "none",
+      "preserveSourceEvidence": true
+    },
+    "tattooMilestone": {
+      "decisions": [
+        159,
+        168
+      ],
+      "level5ClassTalent": false,
+      "firstClassTalentLevel": 15,
+      "tattooLevels": [
+        5,
+        10,
+        20,
+        30
+      ],
+      "independentOfClassTalents": true
     }
   },
   "pending": [

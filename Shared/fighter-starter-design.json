@@ -1,6 +1,13 @@
 {
   "status": "reviewed starter design migration; other races source-only",
   "decisions": [
+    154,
+    159,
+    168,
+    202,
+    203,
+    204,
+    205,
     239,
     256
   ],
@@ -87,10 +94,8 @@
         0,
         44
       ],
-      "approvedClasses": [
-        0
-      ],
-      "rule": "Out-of-combat HP recovery; inherited Human only in reviewed scope"
+      "approvedClasses": [],
+      "rule": "Excluded globally by latest decision 154; source evidence only"
     },
     {
       "id": 70,
@@ -145,15 +150,46 @@
     "simultaneousWeapons": false,
     "masteryRankEvolution": "no duplicate stacking"
   },
-  "humanLevel5Talents": [
-    "Boost Attack Speed",
-    "Boost HP",
-    "Boost Evasion"
-  ],
   "pending": [
     "Exact Dark Fighter physical bindings",
     "Other race design eligibility",
-    "Dark Fighter level 5 talent reconciliation",
     "Runtime integration"
-  ]
+  ],
+  "level5": {
+    "classes": [
+      0,
+      31
+    ],
+    "type": "Tattoo configuration; no class talent choice",
+    "decisions": [
+      159,
+      168
+    ]
+  },
+  "naturalDarkFighter": {
+    "77": {
+      "role": "natural active buff",
+      "auxiliary": 2,
+      "decisions": [
+        202,
+        239
+      ]
+    },
+    "91": {
+      "role": "natural active buff",
+      "auxiliary": 4,
+      "decisions": [
+        203,
+        239
+      ]
+    },
+    "294": {
+      "role": "natural passive",
+      "decisions": [
+        204,
+        205,
+        239
+      ]
+    }
+  }
 }

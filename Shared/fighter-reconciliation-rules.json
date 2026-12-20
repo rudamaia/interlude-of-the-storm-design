@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "status": "approved decision reconciliation; no playable export",
+  "starter": {
+    "classes": [0, 31],
+    "decisions": [159, 168],
+    "disposition": "retire level-5 class talent choices; Tattoo milestone instead",
+    "naturalDarkFighter": [
+      {"skillId": 77, "role": "auxiliary active buff", "binding": 2, "decisions": [202, 239]},
+      {"skillId": 91, "role": "auxiliary active buff", "binding": 4, "decisions": [203, 239]},
+      {"skillId": 294, "role": "natural passive", "decisions": [204, 205, 239]}
+    ]
+  },
+  "approvedTalentSets": {
+    "34": {
+      "tier": 25,
+      "decisions": [212, 231],
+      "retireLegacyIds": [274, 310],
+      "choices": [
+        {"sourceId": 144, "name": "Dual Weapon Mastery"},
+        {"designKey": "talent:martial-discipline", "name": "Martial Discipline"},
+        {"designKey": "talent:arcane-ritual", "name": "Arcane Ritual"}
+      ],
+      "pending": "numerical tuning of the two new specializations"
+    },
+    "106": {
+      "tier": 35,
+      "decisions": [232, 253, 254],
+      "retireLegacyIds": [328, 329],
+      "choices": [
+        {"sourceId": 429, "name": "Knighthood"},
+        {"designKey": "talent:cubic-mastery", "name": "Cubic Mastery"},
+        {"designKey": "talent:life-leech-mastery", "name": "Life Leech Mastery"}
+      ],
+      "pending": "balance validation"
+    },
+    "107": {
+      "tier": 35,
+      "decisions": [232, 235, 237, 238],
+      "retireLegacyIds": [328, 329],
+      "choices": [
+        {"sourceId": 428, "name": "Inner Rhythm"},
+        {"designKey": "talent:blade-discipline", "name": "Blade Discipline"},
+        {"designKey": "talent:vampiric-blade", "name": "Vampiric Blade"}
+      ],
+      "pending": "balance and stacking validation"
+    }
+  },
+  "approvedSourceAncestryExceptions": [
+    {"classId": 4, "skillId": 288, "role": "active", "decisions": [249, 248], "disposition": "explicit Human Knight early acquisition adaptation; move from legacy E to auxiliary 4, evolve only at natural Shield Fortress acquisition"},
+    {"classId": 6, "skillId": 287, "role": "talent", "decisions": [9, 186], "disposition": "explicitly retained triggered Lionheart adaptation; not an unrestricted natural passive grant"},
+    {"classId": 8, "skillId": 356, "role": "talent", "decisions": [10, 19, 191], "disposition": "explicit level-25 Focus Chance talent placement and approved active buff"}
+  ],
+  "excludedActiveSlots": [
+    {"classId": 5, "skillId": 110, "legacyBinding": "D", "decisions": [230], "disposition": "remove; no replacement approved; whole Paladin binding review pending"},
+    {"classId": 32, "skillId": 110, "legacyBinding": "D", "decisions": [230, 240, 254], "disposition": "remove; approved D tap Freezing Strike / hold Drain Health, gated by acquisition"},
+    {"classId": 106, "skillId": 368, "legacyBinding": "Hold Q", "decisions": [230, 240, 252], "disposition": "remove Vengeance; decision 240 reserves Hold Q for Aura of Hate, exact inherited binding/acquisition review pending"}
+  ],
+  "limitations": [
+    "Design keys are technical migration identifiers, not source IDs or runtime keys.",
+    "Choices are unordered sets; no ability is automatically granted.",
+    "Unresolved talent slots remain unfilled. Existing legacy class JSON remains historical input until generator integration.",
+    "The remaining effect-family uniqueness review is not reducible to identical names or source IDs."
+  ]
+}
