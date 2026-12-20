@@ -849,3 +849,6 @@ Supersede earlier numerical choices: Accuracy +2; Vicious Stance retains 60% of 
 
 ### Decision 285 — Rogue level-15 talent migration (owner approved A)
 Rogue (7) level 15 offers Accuracy (256), Vicious Stance (312), Quick Step (169). Retire Boost Evasion (198) and Critical Chance (137) as selectable offers at this tier only; preserve natural passive acquisition and effects. Shared pair remains mutually exclusive and inherited. Next review Assassin (35) level 15 existing offers 169/198/171. Structured records, generator and tests pending.
+
+### Decision 286 — Assassin level-15 talent migration (owner approved A)
+Assassin (35) level 15 offers Accuracy (256), Vicious Stance (312), Quick Step (169), sharing the same offer set as Rogue. Retire Boost Evasion (198) and Esprit (171) as selectable offers at this tier only; preserve natural effects and eligibility. Next review Warrior (1) level 15 existing offers 211/212/256. Structured migration and tests pending.
