@@ -509,3 +509,9 @@ Effective Human Rogue auxiliary bindings: Accuracy 1 when eligible; selected Foc
 For Assassin (35) and its descendants (36,37,108,109), reserve Accuracy (256) auxiliary 1 and Vicious Stance (312) auxiliary 2 when eligible; move inherited Attack Aura (77) to auxiliary 3 at Assassin promotion, preserving Defense Aura (91) auxiliary 4. This explicit class override supersedes the Attack Aura auxiliary-2 assignment only for the Assassin lineage; Dark Fighter starter and other paths retain their approved bindings. Preserve effects, costs, talent/skill eligibility, natural aura acquisition and no dynamic compaction. No new skills or unlocks authorized by this input decision. All three auxiliary conflict groups resolved; main-bar conflict remains. Generator/runtime pending.
 
 Effective Assassin auxiliary order: 1 Accuracy, 2 Vicious Stance, 3 Attack Aura, 4 Defense Aura; eligibility gates unchanged. Other Dark Fighter paths unchanged.
+
+
+### Decision 277 — Rogue and Assassin shared weapon attack inputs (owner approved option A)
+At first profession, Rogue (7) and Assassin (35) retain Q tap Mortal Blow (16, dagger) and W tap Power Shot (56, bow); add Hold W Stunning Shot (101, bow) to both when eligible. Human Rogue alone receives Hold Q Bleed (96, dagger) under the explicit direction in 256. Do not infer Bleed for Assassin or Elf approval. Preserve source rank/acquisition and weapon predicates, independent tap/hold cooldown and MP costs (254). Existing E/D and higher-class specialized kits remain unchanged; no automatic inherited slot override or additional grant. Rapid Shot placement still pending. Generator and runtime integration pending.
+
+Effective level-10 Q/W: Rogue Q Mortal Blow / Hold Q Bleed; W Power Shot / Hold W Stunning Shot. Assassin Q Mortal Blow; W Power Shot / Hold W Stunning Shot. E/D remain as previously approved. Generated legacy rows pending sync.

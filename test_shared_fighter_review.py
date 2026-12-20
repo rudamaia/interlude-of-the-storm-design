@@ -22,19 +22,22 @@ class FighterReviewTests(unittest.TestCase):
                 self.assertFalse(forbidden & {s["sourceId"] for s in row[key]})
         self.assertNotIn(90, self.classes)
 
-    def test_276_approved_277_not_selected(self):
+    def test_277_approved_278_not_selected(self):
         approved = self.report["lastApprovedDecision"]
-        self.assertEqual((approved["decision"], approved["classIds"], approved["skillIds"]), (276, [35,36,37,108,109], [77,312]))
+        self.assertEqual((approved["decision"], approved["classIds"], approved["skillIds"]), (277, [7,35], [16,56,96,101]))
         self.assertEqual(approved["option"], "A")
-        self.assertEqual(approved["bindings"], {"256":1,"312":2,"77":3,"91":4})
+        self.assertEqual(approved["canonicalRef"], "rogue-design.json#approvedMainBarBindings")
         proposed = self.report["nextDecisionProposal"]
-        self.assertEqual((proposed["proposedDecision"], proposed["skillIds"], proposed["classIds"]), (277, [16,56,96,101], [7,35]))
-        self.assertEqual(proposed["reviewKind"], "rogue_main_bar_review")
+        self.assertEqual((proposed["proposedDecision"], proposed["skillIds"], proposed["classIds"]), (278, [99,115], [7,35]))
+        self.assertEqual(proposed["reviewKind"], "rogue_rapid_shot_review")
         self.assertEqual(proposed["status"], "not approved")
         self.assertIsNone(proposed["replacement"])
-        self.assertTrue(proposed["rapidShotReviewPending"])
-        self.assertNotIn("hold", proposed["proposedBindings"]["35"]["Q"])
-        self.assertEqual(len(self.report["resolvedRogueInputConflicts"]), 3)
+        self.assertTrue(proposed["balancePending"])
+        self.assertEqual(proposed["proposedBindings"]["35"]["D"], {"tap":99,"hold":115})
+        rogue = shared.read(shared.ROOT, "Shared/rogue-design.json")
+        self.assertNotIn("hold", rogue["approvedMainBarBindings"]["bindings"]["35"]["Q"])
+        self.assertTrue(rogue["approvedMainBarBindings"]["independentCooldowns"])
+        self.assertEqual(len(self.report["resolvedRogueInputConflicts"]), 4)
         ultimate = self.report["deferredUltimateReview"]
         self.assertEqual(ultimate["status"], "deferred_for_dedicated_review")
         self.assertTrue(ultimate["preservePriorExclusions"])

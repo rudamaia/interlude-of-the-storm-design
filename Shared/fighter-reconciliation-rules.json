@@ -430,30 +430,7 @@
   ],
   "reviewProgress": {
     "lastApprovedDecision": {
-      "decision": 276,
-      "classIds": [
-        35,
-        36,
-        37,
-        108,
-        109
-      ],
-      "skillIds": [
-        77,
-        312
-      ],
-      "option": "A",
-      "bindings": {
-        "256": 1,
-        "312": 2,
-        "77": 3,
-        "91": 4
-      }
-    },
-    "nextDecisionProposal": {
-      "status": "not approved",
-      "proposedDecision": 277,
-      "reviewKind": "rogue_main_bar_review",
+      "decision": 277,
       "classIds": [
         7,
         35
@@ -464,38 +441,47 @@
         96,
         101
       ],
+      "option": "A",
+      "canonicalRef": "rogue-design.json#approvedMainBarBindings"
+    },
+    "nextDecisionProposal": {
+      "status": "not approved",
+      "proposedDecision": 278,
+      "reviewKind": "rogue_rapid_shot_review",
+      "classIds": [
+        7,
+        35
+      ],
+      "skillIds": [
+        99,
+        115
+      ],
       "priorDecisions": [
         25,
         254,
-        256
+        256,
+        277
       ],
-      "question": "Assign required shared dagger/bow attacks to the first-profession Rogue/Assassin Q/W bar?",
-      "recommended": "A: Q Mortal Blow, Hold Q Bleed (Human Rogue only); W Power Shot, Hold W Stunning Shot (both paths). Independent cooldowns; weapon and acquisition predicates unchanged.",
-      "alternative": "B: Q Mortal Blow, Hold Q Bleed (Human Rogue only); W Stunning Shot, Hold W Power Shot (both paths). Preserve original Power Shot availability before stun unlock; review input transition.",
-      "rationale": "Preserve familiar primary attacks and assign requested additions without changing E/D or descendant specialized kits. Bleed was explicitly requested for Human Rogue, not Assassin. Rapid Shot placement/evolution is a separate remaining conflict.",
+      "question": "Should bow-only Rapid Shot be available on the first-profession Rogue and Assassin D bar?",
+      "recommended": "A: Rapid Shot on D tap in both roots; move Assassin Power Break to Hold D without changing its effect. Keep Human Rogue E Dash and Assassin E Freezing Strike. Bow-only eligibility and source acquisition preserved.",
+      "alternative": "B: Rapid Shot on D tap for Rogue and Hold D for Assassin, preserving Assassin Power Break on D tap. C: keep existing first-profession D layouts; no root Rapid Shot grant.",
+      "rationale": "Source eligibility includes both roots, and no existing approval gives root Rapid Shot. Common D tap preserves muscle memory and Hawkeye D continuity. Keep existing advanced specialized layouts unchanged; subsequent evolution, timing and balance require separate review.",
+      "sourceEligible": true,
+      "noAutomaticDescendantOverrides": true,
+      "balancePending": true,
       "proposedBindings": {
         "7": {
-          "Q": {
-            "tap": 16,
-            "hold": 96
-          },
-          "W": {
-            "tap": 56,
-            "hold": 101
+          "D": {
+            "tap": 99
           }
         },
         "35": {
-          "Q": {
-            "tap": 16
-          },
-          "W": {
-            "tap": 56,
-            "hold": 101
+          "D": {
+            "tap": 99,
+            "hold": 115
           }
         }
       },
-      "rapidShotReviewPending": true,
-      "noAutomaticDescendantOverrides": true,
       "replacement": null
     }
   },

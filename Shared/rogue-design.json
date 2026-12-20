@@ -77,8 +77,8 @@
         "35": 24
       },
       "kind": "active",
-      "designStatus": "owner-directed",
-      "rule": "Include Bleed in Human Rogue; shared binding pending"
+      "designStatus": "approved for Human Rogue only",
+      "rule": "Natural Bleed on Hold Q (277); Assassin/Elf not approved"
     },
     {
       "skillId": 99,
@@ -111,8 +111,8 @@
         "35": 36
       },
       "kind": "active",
-      "designStatus": "owner-directed",
-      "rule": "Include in Rogue and Assassin; binding pending"
+      "designStatus": "approved",
+      "rule": "Natural Stunning Shot on Hold W for Human Rogue and Assassin (277)"
     },
     {
       "skillId": 111,
@@ -554,7 +554,8 @@
         101,
         256,
         312
-      ]
+      ],
+      "mainBarRef": "rogue-design.json#approvedMainBarBindings.bindings.7"
     },
     "darkElf": {
       "classId": 35,
@@ -572,7 +573,8 @@
         "hold": 70,
         "status": "not approved for Assassin; 226 pertains only to Bladedancer/Spectral Dancer; 240 pertains to Palus Knight"
       },
-      "auxiliaryBindingsRef": "rogue-design.json#approvedAuxiliaryBindings.assassin"
+      "auxiliaryBindingsRef": "rogue-design.json#approvedAuxiliaryBindings.assassin",
+      "mainBarRef": "rogue-design.json#approvedMainBarBindings.bindings.35"
     },
     "elf": {
       "classId": 22,
@@ -605,7 +607,7 @@
     }
   ],
   "proposedSharedBindings": {
-    "status": "partial: aux1/aux2 approved by 275/276; proposed Q/W pending",
+    "status": "Q/W: approved 277 with Human-only Bleed; aux1/aux2 approved 275/276; D review pending",
     "Q": {
       "tap": 16,
       "hold": 96
@@ -685,18 +687,16 @@
         35
       ],
       "skillIds": [
-        16,
-        56,
-        96,
-        101,
-        99
+        99,
+        115
       ],
-      "slot": "main bar",
+      "slot": "D",
       "decisions": [
         25,
-        256
+        256,
+        277
       ],
-      "status": "unresolved; owner directed inclusion of shared abilities, not a new final Q/W layout; Bleed inclusion explicit for Human only"
+      "status": "unresolved; shared Rapid Shot acquisition and D binding pending; Assassin already has Power Break on D"
     }
   ],
   "precedenceNotes": [
@@ -826,6 +826,26 @@
         "77": 3,
         "91": 4
       }
+    },
+    {
+      "classes": [
+        7,
+        35
+      ],
+      "skillIds": [
+        16,
+        56,
+        96,
+        101
+      ],
+      "slot": "Q/W",
+      "decisions": [
+        25,
+        254,
+        256
+      ],
+      "status": "resolved",
+      "resolutionDecision": 277
     }
   ],
   "approvedAuxiliaryBindings": {
@@ -877,5 +897,44 @@
       "preserveOtherDarkFighterBindings": true,
       "preserveEffectsCostsAndEligibility": true
     }
+  },
+  "approvedMainBarBindings": {
+    "decision": 277,
+    "classIds": [
+      7,
+      35
+    ],
+    "bindings": {
+      "7": {
+        "Q": {
+          "tap": 16,
+          "hold": 96
+        },
+        "W": {
+          "tap": 56,
+          "hold": 101
+        }
+      },
+      "35": {
+        "Q": {
+          "tap": 16
+        },
+        "W": {
+          "tap": 56,
+          "hold": 101
+        }
+      }
+    },
+    "weapons": {
+      "16": "Dagger",
+      "96": "Dagger",
+      "56": "Bow",
+      "101": "Bow"
+    },
+    "independentCooldowns": true,
+    "acquisitionPredicatesPreserved": true,
+    "preserveExistingED": true,
+    "noAutomaticDescendantOverrides": true,
+    "bleedAssassinNotApproved": true
   }
 }

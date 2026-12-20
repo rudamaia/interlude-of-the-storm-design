@@ -83,24 +83,18 @@
     "status": "deferred_for_dedicated_review"
   },
   "lastApprovedDecision": {
-    "bindings": {
-      "256": 1,
-      "312": 2,
-      "77": 3,
-      "91": 4
-    },
+    "canonicalRef": "rogue-design.json#approvedMainBarBindings",
     "classIds": [
-      35,
-      36,
-      37,
-      108,
-      109
+      7,
+      35
     ],
-    "decision": 276,
+    "decision": 277,
     "option": "A",
     "skillIds": [
-      77,
-      312
+      16,
+      56,
+      96,
+      101
     ]
   },
   "limitations": [
@@ -111,7 +105,8 @@
     "No automatic choice or playable export; preserve existing decisions until individual replacements are approved."
   ],
   "nextDecisionProposal": {
-    "alternative": "B: Q Mortal Blow, Hold Q Bleed (Human Rogue only); W Stunning Shot, Hold W Power Shot (both paths). Preserve original Power Shot availability before stun unlock; review input transition.",
+    "alternative": "B: Rapid Shot on D tap for Rogue and Hold D for Assassin, preserving Assassin Power Break on D tap. C: keep existing first-profession D layouts; no root Rapid Shot grant.",
+    "balancePending": true,
     "classIds": [
       7,
       35
@@ -120,42 +115,33 @@
     "priorDecisions": [
       25,
       254,
-      256
+      256,
+      277
     ],
     "proposedBindings": {
       "35": {
-        "Q": {
-          "tap": 16
-        },
-        "W": {
-          "hold": 101,
-          "tap": 56
+        "D": {
+          "hold": 115,
+          "tap": 99
         }
       },
       "7": {
-        "Q": {
-          "hold": 96,
-          "tap": 16
-        },
-        "W": {
-          "hold": 101,
-          "tap": 56
+        "D": {
+          "tap": 99
         }
       }
     },
-    "proposedDecision": 277,
-    "question": "Assign required shared dagger/bow attacks to the first-profession Rogue/Assassin Q/W bar?",
-    "rapidShotReviewPending": true,
-    "rationale": "Preserve familiar primary attacks and assign requested additions without changing E/D or descendant specialized kits. Bleed was explicitly requested for Human Rogue, not Assassin. Rapid Shot placement/evolution is a separate remaining conflict.",
-    "recommended": "A: Q Mortal Blow, Hold Q Bleed (Human Rogue only); W Power Shot, Hold W Stunning Shot (both paths). Independent cooldowns; weapon and acquisition predicates unchanged.",
+    "proposedDecision": 278,
+    "question": "Should bow-only Rapid Shot be available on the first-profession Rogue and Assassin D bar?",
+    "rationale": "Source eligibility includes both roots, and no existing approval gives root Rapid Shot. Common D tap preserves muscle memory and Hawkeye D continuity. Keep existing advanced specialized layouts unchanged; subsequent evolution, timing and balance require separate review.",
+    "recommended": "A: Rapid Shot on D tap in both roots; move Assassin Power Break to Hold D without changing its effect. Keep Human Rogue E Dash and Assassin E Freezing Strike. Bow-only eligibility and source acquisition preserved.",
     "replacement": null,
-    "reviewKind": "rogue_main_bar_review",
+    "reviewKind": "rogue_rapid_shot_review",
     "skillIds": [
-      16,
-      56,
-      96,
-      101
+      99,
+      115
     ],
+    "sourceEligible": true,
     "status": "not approved"
   },
   "rejectedTalentProposals": [
@@ -279,6 +265,26 @@
       ],
       "slot": "auxiliary 2",
       "status": "resolved"
+    },
+    {
+      "classes": [
+        7,
+        35
+      ],
+      "decisions": [
+        25,
+        254,
+        256
+      ],
+      "resolutionDecision": 277,
+      "skillIds": [
+        16,
+        56,
+        96,
+        101
+      ],
+      "slot": "Q/W",
+      "status": "resolved"
     }
   ],
   "rogueInputConflicts": [
@@ -289,17 +295,15 @@
       ],
       "decisions": [
         25,
-        256
+        256,
+        277
       ],
       "skillIds": [
-        16,
-        56,
-        96,
-        101,
-        99
+        99,
+        115
       ],
-      "slot": "main bar",
-      "status": "unresolved; owner directed inclusion of shared abilities, not a new final Q/W layout; Bleed inclusion explicit for Human only"
+      "slot": "D",
+      "status": "unresolved; shared Rapid Shot acquisition and D binding pending; Assassin already has Power Break on D"
     }
   ],
   "schemaVersion": 1,
