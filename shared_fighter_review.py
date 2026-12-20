@@ -112,25 +112,34 @@ def compile_review(root):
                            for x in rows[cid]["skills"]) for cid in (90,91)),
                    "deferred ultimate review must preserve prior Vengeance decisions")
     rogue = shared.read(root, "Shared/rogue-design.json")
-    if proposal.get("reviewKind") == "rogue_auxiliary_review":
-        conflicts = [{k: x[k] for k in ("classes", "skillIds", "slot")} for x in rogue["controlConflicts"]]
-        approved_aux = rogue["approvedAuxiliaryBindings"]
-        shared.require(approved_aux["decision"] == 275 and approved_aux["accuracy"] ==
-                       {"sourceId": 256, "auxiliary": 1, "whenEligible": True} and
-                       approved_aux["classSpecificBuffs"] == [
-                           {"sourceId": 356, "classIds": [8,93], "auxiliary": 3, "requiresSelectedTalent": True},
-                           {"sourceId": 131, "classIds": [9,92], "auxiliary": 3, "requiresSelectedTalent": True}] and
-                       approved_aux["preserveEffectsCostsAndEligibility"] and
-                       len(rogue["resolvedControlConflicts"]) == 2 and
-                       all(x["resolutionDecision"] == 275 for x in rogue["resolvedControlConflicts"]),
-                       "approved Human Rogue bindings not preserved")
-        shared.require(not pending and proposal["classIds"] == [35,36,37,108,109] and
-                       proposal["skillIds"] == [77,312] and
-                       all(x in conflicts for x in proposal["conflictGroups"]) and
-                       len(proposal["conflictGroups"]) == 1 and
-                       rogue["proposedSharedBindings"]["aux2"] == 312 and
-                       all(str(x) in source for x in proposal["skillIds"]),
-                       "Rogue input proposal no longer matches unresolved auxiliary conflicts")
+    approved_aux = rogue["approvedAuxiliaryBindings"]
+    shared.require(approved_aux["decision"] == 275 and approved_aux["accuracy"] ==
+                   {"sourceId": 256, "auxiliary": 1, "whenEligible": True} and
+                   approved_aux["classSpecificBuffs"] == [
+                       {"sourceId": 356, "classIds": [8,93], "auxiliary": 3, "requiresSelectedTalent": True},
+                       {"sourceId": 131, "classIds": [9,92], "auxiliary": 3, "requiresSelectedTalent": True}] and
+                   approved_aux["preserveEffectsCostsAndEligibility"] and
+                   len(rogue["resolvedControlConflicts"]) == 3 and
+                   [x["resolutionDecision"] for x in rogue["resolvedControlConflicts"]] == [275,275,276],
+                   "approved Human and Assassin Rogue bindings not preserved")
+    assassin = approved_aux["assassin"]
+    shared.require(assassin["decision"] == 276 and assassin["classIds"] == [35,36,37,108,109] and
+                   assassin["bindings"] == {"256":1,"312":2,"77":3,"91":4} and
+                   assassin["moveAttackAuraAtPromotionOnly"] and assassin["preserveOtherDarkFighterBindings"] and
+                   assassin["preserveEffectsCostsAndEligibility"] and
+                   shared.read(root, "Shared/fighter-starter-design.json")["naturalDarkFighter"]["77"]["auxiliary"] == 2,
+                   "Assassin auxiliary override conflicts with starter binding")
+    if proposal.get("reviewKind") == "rogue_main_bar_review":
+        shared.require(not pending and proposal["classIds"] == [7,35] and
+                       proposal["skillIds"] == [16,56,96,101] and
+                       proposal["proposedBindings"] == {
+                           "7":{"Q":{"tap":16,"hold":96},"W":{"tap":56,"hold":101}},
+                           "35":{"Q":{"tap":16},"W":{"tap":56,"hold":101}}} and
+                       proposal["rapidShotReviewPending"] and proposal["noAutomaticDescendantOverrides"] and
+                       any(x["slot"] == "main bar" and x["classes"] == [7,35] for x in rogue["controlConflicts"]) and
+                       all(any(k.startswith(f"{sid}:") for k in resolved[str(cid)]["skills"])
+                           for cid, ids in [(7,[16,56,96,101]),(35,[16,56,101])] for sid in ids),
+                       "Rogue main bar proposal lacks eligible source skills or exceeds scope")
     else:
         target = next((x for x in talent_reviews if x["classId"] == proposal["classId"]), None)
         proposal_key = ("sourceOnlyCandidatesRequireEligibilityReview" if proposal.get("sourceOnlyReview")

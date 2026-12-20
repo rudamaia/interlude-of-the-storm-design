@@ -42,7 +42,7 @@
     "advancedDefensiveVariantReviews": 3,
     "classesWithPendingTalents": 0,
     "pendingTalentIssues": 0,
-    "rogueInputConflictGroups": 2
+    "rogueInputConflictGroups": 1
   },
   "deferredUltimateReview": {
     "decision": 274,
@@ -84,22 +84,23 @@
   },
   "lastApprovedDecision": {
     "bindings": {
-      "131": 3,
       "256": 1,
-      "356": 3
+      "312": 2,
+      "77": 3,
+      "91": 4
     },
     "classIds": [
-      8,
-      93,
-      9,
-      92
+      35,
+      36,
+      37,
+      108,
+      109
     ],
-    "decision": 275,
+    "decision": 276,
     "option": "A",
     "skillIds": [
-      256,
-      356,
-      131
+      77,
+      312
     ]
   },
   "limitations": [
@@ -110,45 +111,50 @@
     "No automatic choice or playable export; preserve existing decisions until individual replacements are approved."
   ],
   "nextDecisionProposal": {
-    "alternative": "B: retain Attack Aura auxiliary 2 through Assassin ancestry; put Vicious Stance on auxiliary 3 as an explicit Assassin-only exception.",
+    "alternative": "B: Q Mortal Blow, Hold Q Bleed (Human Rogue only); W Stunning Shot, Hold W Power Shot (both paths). Preserve original Power Shot availability before stun unlock; review input transition.",
     "classIds": [
-      35,
-      36,
-      37,
-      108,
-      109
+      7,
+      35
     ],
-    "conflictGroups": [
-      {
-        "classes": [
-          35,
-          36,
-          37,
-          108,
-          109
-        ],
-        "skillIds": [
-          77,
-          312
-        ],
-        "slot": "auxiliary 2"
-      }
-    ],
+    "noAutomaticDescendantOverrides": true,
     "priorDecisions": [
-      179,
-      239,
-      256,
-      275
+      25,
+      254,
+      256
     ],
-    "proposedDecision": 276,
-    "question": "Resolve the Assassin lineage auxiliary 2 collision between Attack Aura and Vicious Stance?",
-    "rationale": "The two existing assignments collide. Auxiliary 3 is unassigned in the reviewed Assassin paths; both choices preserve effects and availability. A keeps the shared Vicious Stance control consistent, but explicitly moves Attack Aura at promotion. No changes to other Dark Fighter paths.",
-    "recommended": "A: preserve standard Vicious Stance auxiliary 2 when eligible; move inherited Attack Aura to auxiliary 3 only on promotion to Assassin and its descendants. Keep Accuracy 1 and Defense Aura 4.",
+    "proposedBindings": {
+      "35": {
+        "Q": {
+          "tap": 16
+        },
+        "W": {
+          "hold": 101,
+          "tap": 56
+        }
+      },
+      "7": {
+        "Q": {
+          "hold": 96,
+          "tap": 16
+        },
+        "W": {
+          "hold": 101,
+          "tap": 56
+        }
+      }
+    },
+    "proposedDecision": 277,
+    "question": "Assign required shared dagger/bow attacks to the first-profession Rogue/Assassin Q/W bar?",
+    "rapidShotReviewPending": true,
+    "rationale": "Preserve familiar primary attacks and assign requested additions without changing E/D or descendant specialized kits. Bleed was explicitly requested for Human Rogue, not Assassin. Rapid Shot placement/evolution is a separate remaining conflict.",
+    "recommended": "A: Q Mortal Blow, Hold Q Bleed (Human Rogue only); W Power Shot, Hold W Stunning Shot (both paths). Independent cooldowns; weapon and acquisition predicates unchanged.",
     "replacement": null,
-    "reviewKind": "rogue_auxiliary_review",
+    "reviewKind": "rogue_main_bar_review",
     "skillIds": [
-      77,
-      312
+      16,
+      56,
+      96,
+      101
     ],
     "status": "not approved"
   },
@@ -246,9 +252,7 @@
       ],
       "slot": "auxiliary 1",
       "status": "resolved"
-    }
-  ],
-  "rogueInputConflicts": [
+    },
     {
       "classes": [
         35,
@@ -262,13 +266,22 @@
         239,
         256
       ],
+      "resolution": {
+        "256": 1,
+        "312": 2,
+        "77": 3,
+        "91": 4
+      },
+      "resolutionDecision": 276,
       "skillIds": [
         77,
         312
       ],
       "slot": "auxiliary 2",
-      "status": "unresolved; inherited Attack Aura has approved auxiliary 2; Vicious Stance group allocation proposed"
-    },
+      "status": "resolved"
+    }
+  ],
+  "rogueInputConflicts": [
     {
       "classes": [
         7,

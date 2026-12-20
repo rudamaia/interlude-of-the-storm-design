@@ -490,6 +490,11 @@
       "hawkEyeAuxiliary": 3,
       "canonicalRef": "rogue-design.json#approvedAuxiliaryBindings",
       "preserveTalentGate": true
+    },
+    "assassinAuxiliaryReview": {
+      "decision": 276,
+      "canonicalRef": "rogue-design.json#approvedAuxiliaryBindings.assassin",
+      "preserveEffectsCostsAndEligibility": true
     }
   },
   "reviewedLayouts": {

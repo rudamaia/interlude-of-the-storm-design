@@ -430,29 +430,7 @@
   ],
   "reviewProgress": {
     "lastApprovedDecision": {
-      "decision": 275,
-      "classIds": [
-        8,
-        93,
-        9,
-        92
-      ],
-      "skillIds": [
-        256,
-        356,
-        131
-      ],
-      "option": "A",
-      "bindings": {
-        "256": 1,
-        "356": 3,
-        "131": 3
-      }
-    },
-    "nextDecisionProposal": {
-      "status": "not approved",
-      "proposedDecision": 276,
-      "reviewKind": "rogue_auxiliary_review",
+      "decision": 276,
       "classIds": [
         35,
         36,
@@ -464,32 +442,60 @@
         77,
         312
       ],
+      "option": "A",
+      "bindings": {
+        "256": 1,
+        "312": 2,
+        "77": 3,
+        "91": 4
+      }
+    },
+    "nextDecisionProposal": {
+      "status": "not approved",
+      "proposedDecision": 277,
+      "reviewKind": "rogue_main_bar_review",
+      "classIds": [
+        7,
+        35
+      ],
+      "skillIds": [
+        16,
+        56,
+        96,
+        101
+      ],
       "priorDecisions": [
-        179,
-        239,
-        256,
-        275
+        25,
+        254,
+        256
       ],
-      "question": "Resolve the Assassin lineage auxiliary 2 collision between Attack Aura and Vicious Stance?",
-      "recommended": "A: preserve standard Vicious Stance auxiliary 2 when eligible; move inherited Attack Aura to auxiliary 3 only on promotion to Assassin and its descendants. Keep Accuracy 1 and Defense Aura 4.",
-      "alternative": "B: retain Attack Aura auxiliary 2 through Assassin ancestry; put Vicious Stance on auxiliary 3 as an explicit Assassin-only exception.",
-      "rationale": "The two existing assignments collide. Auxiliary 3 is unassigned in the reviewed Assassin paths; both choices preserve effects and availability. A keeps the shared Vicious Stance control consistent, but explicitly moves Attack Aura at promotion. No changes to other Dark Fighter paths.",
-      "conflictGroups": [
-        {
-          "classes": [
-            35,
-            36,
-            37,
-            108,
-            109
-          ],
-          "skillIds": [
-            77,
-            312
-          ],
-          "slot": "auxiliary 2"
+      "question": "Assign required shared dagger/bow attacks to the first-profession Rogue/Assassin Q/W bar?",
+      "recommended": "A: Q Mortal Blow, Hold Q Bleed (Human Rogue only); W Power Shot, Hold W Stunning Shot (both paths). Independent cooldowns; weapon and acquisition predicates unchanged.",
+      "alternative": "B: Q Mortal Blow, Hold Q Bleed (Human Rogue only); W Stunning Shot, Hold W Power Shot (both paths). Preserve original Power Shot availability before stun unlock; review input transition.",
+      "rationale": "Preserve familiar primary attacks and assign requested additions without changing E/D or descendant specialized kits. Bleed was explicitly requested for Human Rogue, not Assassin. Rapid Shot placement/evolution is a separate remaining conflict.",
+      "proposedBindings": {
+        "7": {
+          "Q": {
+            "tap": 16,
+            "hold": 96
+          },
+          "W": {
+            "tap": 56,
+            "hold": 101
+          }
+        },
+        "35": {
+          "Q": {
+            "tap": 16
+          },
+          "W": {
+            "tap": 56,
+            "hold": 101
+          }
         }
-      ],
+      },
+      "rapidShotReviewPending": true,
+      "noAutomaticDescendantOverrides": true,
       "replacement": null
     }
   },

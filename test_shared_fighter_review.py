@@ -22,18 +22,19 @@ class FighterReviewTests(unittest.TestCase):
                 self.assertFalse(forbidden & {s["sourceId"] for s in row[key]})
         self.assertNotIn(90, self.classes)
 
-    def test_275_approved_276_not_selected(self):
+    def test_276_approved_277_not_selected(self):
         approved = self.report["lastApprovedDecision"]
-        self.assertEqual((approved["decision"], approved["classIds"], approved["skillIds"]), (275, [8,93,9,92], [256,356,131]))
+        self.assertEqual((approved["decision"], approved["classIds"], approved["skillIds"]), (276, [35,36,37,108,109], [77,312]))
         self.assertEqual(approved["option"], "A")
-        self.assertEqual(approved["bindings"], {"256":1,"356":3,"131":3})
+        self.assertEqual(approved["bindings"], {"256":1,"312":2,"77":3,"91":4})
         proposed = self.report["nextDecisionProposal"]
-        self.assertEqual((proposed["proposedDecision"], proposed["skillIds"], proposed["classIds"]), (276, [77,312], [35,36,37,108,109]))
-        self.assertEqual(proposed["reviewKind"], "rogue_auxiliary_review")
+        self.assertEqual((proposed["proposedDecision"], proposed["skillIds"], proposed["classIds"]), (277, [16,56,96,101], [7,35]))
+        self.assertEqual(proposed["reviewKind"], "rogue_main_bar_review")
         self.assertEqual(proposed["status"], "not approved")
         self.assertIsNone(proposed["replacement"])
-        self.assertEqual(len(proposed["conflictGroups"]), 1)
-        self.assertEqual(len(self.report["resolvedRogueInputConflicts"]), 2)
+        self.assertTrue(proposed["rapidShotReviewPending"])
+        self.assertNotIn("hold", proposed["proposedBindings"]["35"]["Q"])
+        self.assertEqual(len(self.report["resolvedRogueInputConflicts"]), 3)
         ultimate = self.report["deferredUltimateReview"]
         self.assertEqual(ultimate["status"], "deferred_for_dedicated_review")
         self.assertTrue(ultimate["preservePriorExclusions"])
@@ -77,7 +78,7 @@ class FighterReviewTests(unittest.TestCase):
         self.assertNotIn("requiredPair", rogue["reviewedOverrides"]["darkElf"])
         self.assertIn("not approved", rogue["reviewedOverrides"]["darkElf"]["proposalOnlyPair"]["status"])
         self.assertEqual(rogue["toggleEffects"]["256"]["recurringMpPerLevel"], .2)
-        self.assertEqual(len(self.report["rogueInputConflicts"]), 2)
+        self.assertEqual(len(self.report["rogueInputConflicts"]), 1)
 
     def test_defensive_variant_review_is_not_global_exclusion(self):
         rows = self.report["advancedDefensiveVariantReviews"]

@@ -9,7 +9,7 @@
       "256": 1,
       "312": 2
     },
-    "auxiliaryBindingsStatus": "Accuracy auxiliary 1 approved by 275 when eligible; Vicious Stance auxiliary 2 reference, Assassin collision pending"
+    "auxiliaryBindingsStatus": "Accuracy auxiliary 1 (275), Vicious Stance auxiliary 2 (276); when eligible; Assassin Attack Aura 3 and Defense Aura 4"
   },
   "shared": [
     {
@@ -566,13 +566,13 @@
       "excluded": [
         129
       ],
-      "slotConflict": "Inherited Attack Aura auxiliary 2 versus proposed Vicious Stance; Rapid Shot placement and later input evolution pending",
       "proposalOnlyPair": {
         "slot": "D",
         "tap": 105,
         "hold": 70,
         "status": "not approved for Assassin; 226 pertains only to Bladedancer/Spectral Dancer; 240 pertains to Palus Knight"
-      }
+      },
+      "auxiliaryBindingsRef": "rogue-design.json#approvedAuxiliaryBindings.assassin"
     },
     "elf": {
       "classId": 22,
@@ -605,7 +605,7 @@
     }
   ],
   "proposedSharedBindings": {
-    "status": "partial: aux1 approved by 275; other proposed bindings pending",
+    "status": "partial: aux1/aux2 approved by 275/276; proposed Q/W pending",
     "Q": {
       "tap": 16,
       "hold": 96
@@ -679,26 +679,6 @@
     }
   },
   "controlConflicts": [
-    {
-      "classes": [
-        35,
-        36,
-        37,
-        108,
-        109
-      ],
-      "skillIds": [
-        77,
-        312
-      ],
-      "slot": "auxiliary 2",
-      "decisions": [
-        179,
-        239,
-        256
-      ],
-      "status": "unresolved; inherited Attack Aura has approved auxiliary 2; Vicious Stance group allocation proposed"
-    },
     {
       "classes": [
         7,
@@ -819,6 +799,33 @@
         "256": 1,
         "131": 3
       }
+    },
+    {
+      "classes": [
+        35,
+        36,
+        37,
+        108,
+        109
+      ],
+      "skillIds": [
+        77,
+        312
+      ],
+      "slot": "auxiliary 2",
+      "decisions": [
+        179,
+        239,
+        256
+      ],
+      "status": "resolved",
+      "resolutionDecision": 276,
+      "resolution": {
+        "256": 1,
+        "312": 2,
+        "77": 3,
+        "91": 4
+      }
     }
   ],
   "approvedAuxiliaryBindings": {
@@ -850,6 +857,25 @@
     ],
     "preserveEffectsCostsAndEligibility": true,
     "availabilityReviewPending": true,
-    "noDynamicCompaction": true
+    "noDynamicCompaction": true,
+    "assassin": {
+      "decision": 276,
+      "classIds": [
+        35,
+        36,
+        37,
+        108,
+        109
+      ],
+      "bindings": {
+        "256": 1,
+        "312": 2,
+        "77": 3,
+        "91": 4
+      },
+      "moveAttackAuraAtPromotionOnly": true,
+      "preserveOtherDarkFighterBindings": true,
+      "preserveEffectsCostsAndEligibility": true
+    }
   }
 }
