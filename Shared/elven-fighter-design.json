@@ -4,111 +4,336 @@
     "18": {
       "level": 1,
       "kitFrom": 31,
-      "bindings": {"W": 58},
+      "bindings": {
+        "W": 58
+      },
       "naturalFrom": 31,
-      "removeNatural": [294]
+      "removeNatural": [
+        294
+      ]
     },
     "19": {
       "level": 10,
       "kitFrom": 32,
-      "bindings": {"Q": 3, "W": 28, "E": 102, "D": 58, "1": 21, "2": 61, "3": 112},
-      "selectedActions": [112],
+      "bindings": {
+        "1": 21,
+        "2": 61,
+        "3": 112,
+        "Q": 3,
+        "W": 28,
+        "E": 102,
+        "D": 58
+      },
+      "selectedActions": [
+        112
+      ],
       "naturalFrom": 32,
-      "removeNatural": [294],
-      "talents": [147, 191, 112]
+      "removeNatural": [
+        294
+      ],
+      "talents": [
+        147,
+        191,
+        112
+      ]
     },
     "20": {
       "level": 20,
       "kitFrom": 19,
-      "bindings": {"Q": 400, "W": {"tap": 28, "hold": 18}},
-      "addNatural": [143, 288, 291, 316],
-      "talents": [153, 217, 291],
-      "cubics": [10, 67, 449]
+      "bindings": {
+        "Q": 400,
+        "W": {
+          "tap": 28,
+          "hold": 18
+        }
+      },
+      "addNatural": [
+        143,
+        288,
+        291,
+        316
+      ],
+      "talents": [
+        153,
+        217,
+        291
+      ],
+      "cubics": [
+        10,
+        67,
+        449
+      ]
     },
     "21": {
       "level": 20,
       "kitFrom": 19,
-      "weapons": ["Sword", "Blunt"],
-      "armor": ["Light"],
+      "weapons": [
+        "Sword",
+        "Blunt"
+      ],
+      "armor": [
+        "Light"
+      ],
       "shield": "optional",
-      "bindings": {"Q": {"tap": 402, "hold": 21}, "W": {"tap": 102, "hold": 112}, "E": 98, "D": {"tap": 58, "hold": 61}, "1": null, "2": null, "3": null},
-      "selectedActions": [112],
-      "removeNatural": [232],
-      "addNatural": [142],
+      "bindings": {
+        "1": null,
+        "2": null,
+        "3": null,
+        "Q": {
+          "tap": 402,
+          "hold": 21
+        },
+        "W": {
+          "tap": 102,
+          "hold": 112
+        },
+        "E": 98,
+        "D": {
+          "tap": 58,
+          "hold": 61
+        }
+      },
+      "selectedActions": [
+        112
+      ],
+      "removeNatural": [
+        232
+      ],
+      "addNatural": [
+        142
+      ],
       "talents": [
         "talent:martial-discipline",
         "talent:arcane-ritual",
-        {"designKey": "talent:symphonic-reach", "name": "Symphonic Reach", "kind": "Sword Symphony area specialization"}
+        {
+          "designKey": "talent:symphonic-reach",
+          "name": "Symphonic Reach",
+          "kind": "Sword Symphony area specialization"
+        }
       ]
     },
     "22": {
       "level": 10,
       "kitFrom": 35,
-      "bindings": {"Q": {"tap": 16, "hold": 96}, "E": 102, "D": 58, "1": 21, "2": 61},
-      "weaponsBySkill": {"16": ["Dagger"], "96": ["Dagger"]},
+      "bindings": {
+        "1": 21,
+        "2": 61,
+        "Q": {
+          "tap": 16,
+          "hold": 96
+        },
+        "E": 102,
+        "D": 58
+      },
+      "weaponsBySkill": {
+        "16": [
+          "Dagger"
+        ],
+        "96": [
+          "Dagger"
+        ]
+      },
       "naturalFrom": 35,
-      "removeNatural": [193, 294],
-      "addNatural": [137, 169, 171, 198],
+      "removeNatural": [
+        193,
+        294
+      ],
+      "addNatural": [
+        137,
+        169,
+        171,
+        198
+      ],
       "talentsFrom": 35
     },
     "23": {
       "level": 20,
       "kitFrom": 36,
-      "bindings": {"D": {"tap": 58, "hold": 12}, "E": {"tap": 321, "hold": 412}, "3": 453},
+      "bindings": {
+        "3": 453,
+        "D": {
+          "tap": 58,
+          "hold": 12
+        },
+        "E": {
+          "tap": 321,
+          "hold": 412
+        }
+      },
       "auxFrom": 22,
       "naturalFrom": 22,
-      "removeNatural": [99, 113, 208],
+      "removeNatural": [
+        99,
+        113,
+        208
+      ],
       "talentsFrom": 36
     },
     "24": {
       "level": 20,
       "kitFrom": 37,
-      "bindings": {"W": {"tap": 19, "hold": 24}, "E": 102, "D": {"tap": 58, "hold": 413}, "3": 303},
+      "bindings": {
+        "3": 303,
+        "W": 101,
+        "E": 102,
+        "D": {
+          "tap": 58,
+          "hold": 413
+        },
+        "Q": 19
+      },
       "auxFrom": 22,
       "naturalFrom": 22,
-      "removeNatural": [209],
+      "removeNatural": [
+        209
+      ],
       "talentsFrom": 37
     },
     "99": {
       "level": 30,
       "name": "Eva's Templar",
       "kitFrom": 20,
-      "bindings": {"E": {"tap": 102, "hold": 352}, "R": {"tap": 341, "hold": 351}},
-      "removeNatural": [288],
-      "addNatural": [322, 328, 329, 335, 429],
-      "talents": [429, 335, "talent:cubic-mastery"],
-      "cubics": [10, 67, 449]
+      "bindings": {
+        "E": {
+          "tap": 102,
+          "hold": 352
+        },
+        "R": {
+          "tap": 341,
+          "hold": 351
+        }
+      },
+      "removeNatural": [
+        288
+      ],
+      "addNatural": [
+        322,
+        328,
+        329,
+        335,
+        429
+      ],
+      "talents": [
+        429,
+        335,
+        "talent:cubic-mastery"
+      ],
+      "cubics": [
+        10,
+        67,
+        449
+      ]
     },
     "100": {
       "level": 30,
       "kitFrom": 21,
-      "bindings": {"E": {"tap": 98, "hold": 407}, "R": 437},
-      "addNatural": [328, 329, 428],
-      "talents": [428, 217, {"designKey": "talent:silent-verse", "name": "Silent Verse", "kind": "Reduces only the MP cost of Song of Silence"}]
+      "bindings": {
+        "E": {
+          "tap": 98,
+          "hold": 407
+        },
+        "R": 437
+      },
+      "addNatural": [
+        328,
+        329,
+        428
+      ],
+      "talents": [
+        428,
+        217,
+        {
+          "designKey": "talent:silent-verse",
+          "name": "Silent Verse",
+          "kind": "Reduces only the MP cost of Song of Silence"
+        }
+      ]
     },
     "101": {
       "level": 30,
       "kitFrom": 23,
-      "bindings": {"Q": 344, "D": {"tap": 58, "hold": 358}, "R": 446, "4": 355},
-      "addNatural": [225, 328, 432],
+      "bindings": {
+        "4": 355,
+        "Q": 344,
+        "D": {
+          "tap": 58,
+          "hold": 358
+        },
+        "R": 446
+      },
+      "addNatural": [
+        225,
+        328,
+        432
+      ],
       "talentsFrom": 108
     },
     "102": {
       "level": 30,
       "kitFrom": 24,
-      "bindings": {"W": {"tap": 343, "hold": 24}, "E": 354, "R": 369},
-      "addNatural": [225, 328, 431],
-      "talents": [330, 431, 225]
+      "bindings": {
+        "W": {
+          "tap": 101,
+          "hold": 343
+        },
+        "E": {
+          "tap": 102,
+          "hold": 354
+        },
+        "R": 369
+      },
+      "addNatural": [
+        225,
+        328,
+        431
+      ],
+      "talents": [
+        330,
+        431,
+        225
+      ]
     }
   },
   "songGroups": {
-    "classIds": [21, 100],
+    "classIds": [
+      21,
+      100
+    ],
     "castPolicy": "dancer-singer-design.json#approvedDarkElf.sequence",
     "bindings": {
-      "1": {"label": "Offense", "members": [269, 364]},
-      "2": {"label": "Recovery", "members": [265, 304, 349, 363]},
-      "3": {"label": "Defense", "members": [264, 267, 270, 306, 308]},
-      "4": {"label": "Mobility", "members": [266, 268]}
+      "1": {
+        "label": "Offense",
+        "members": [
+          269,
+          364
+        ]
+      },
+      "2": {
+        "label": "Recovery",
+        "members": [
+          265,
+          304,
+          349,
+          363
+        ]
+      },
+      "3": {
+        "label": "Defense",
+        "members": [
+          264,
+          267,
+          270,
+          306,
+          308
+        ]
+      },
+      "4": {
+        "label": "Mobility",
+        "members": [
+          266,
+          268
+        ]
+      }
     }
   }
 }
