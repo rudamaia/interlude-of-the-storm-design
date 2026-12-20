@@ -11,8 +11,8 @@ class FighterReviewTests(unittest.TestCase):
         cls.classes = {r["classId"]: r for r in cls.report["talentReviews"]}
 
     def test_all_pending_issues_are_reviewed_not_chosen(self):
-        self.assertEqual(self.report["counts"]["classesWithPendingTalents"], 3)
-        self.assertEqual(self.report["counts"]["pendingTalentIssues"], 3)
+        self.assertEqual(self.report["counts"]["classesWithPendingTalents"], 2)
+        self.assertEqual(self.report["counts"]["pendingTalentIssues"], 2)
         self.assertTrue(all(r["selectedReplacement"] is None for r in self.classes.values()))
 
     def test_excluded_and_specialized_ids_not_proposed(self):
@@ -22,21 +22,20 @@ class FighterReviewTests(unittest.TestCase):
                 self.assertFalse(forbidden & {s["sourceId"] for s in row[key]})
         self.assertNotIn(90, self.classes)
 
-    def test_268_approved_269_not_selected(self):
+    def test_269_approved_270_not_selected(self):
         approved = self.report["lastApprovedDecision"]
-        self.assertEqual((approved["decision"], approved["classId"], approved["sourceId"]), (268, 37, 193))
+        self.assertEqual((approved["decision"], approved["classId"], approved["sourceId"]), (269, 93, 209))
         proposed = self.report["nextDecisionProposal"]
-        self.assertEqual((proposed["classId"], proposed["sourceId"]), (93, 209))
+        self.assertEqual((proposed["classId"], proposed["sourceId"]), (108, 432))
         self.assertEqual(proposed["status"], "not approved")
         self.assertIsNone(proposed["replacement"])
-        self.assertNotIn(37, self.classes)
-        archer = shared.read(shared.ROOT, "Shared/archer-design.json")
-        self.assertEqual(archer["darkOverrides"]["phantomRanger"]["talents25Review"]["choices"], [208,193,233])
-        rogue = shared.read(shared.ROOT, "Shared/rogue-design.json")
-        self.assertFalse(rogue["talentSpecializations"]["criticalPower"]["rangeBonus"])
+        self.assertNotIn(93, self.classes)
+        dagger = shared.read(shared.ROOT, "Shared/dagger-design.json")
+        self.assertEqual(dagger["reviewedOverrides"]["human"]["93"]["talents35Review"]["choices"], [330,225,209])
+        self.assertNotIn(209, {x["sourceId"] for x in self.classes[108]["eligibleLegacyPassiveCandidates"]})
 
     def test_weapon_constraints(self):
-        for cid, forbidden in ((93, 208), (108, 208), (109, 209)):
+        for cid, forbidden in ((108, 208), (109, 209)):
             self.assertNotIn(forbidden, {s["sourceId"] for s in self.classes[cid]["eligibleLegacyPassiveCandidates"]})
             self.assertIn(forbidden, {s["sourceId"] for s in self.classes[cid]["incompatibleWeaponCandidatesExcludedFromScreening"]})
 

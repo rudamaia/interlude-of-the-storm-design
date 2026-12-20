@@ -812,3 +812,9 @@ Revalidate range comparisons, map units and prior Long Shot specialized range sc
 Replace the retired level-25 Long Shot talent with Critical Power (193) in Phantom Ranger (37), retained by Ghost Sentinel (109). Reuse decision 211: add 100% of the natural flat physical basic-attack critical damage contribution, preserving actual eligible rank progression and predicates; no extra critical chance, Blow success, lethal probability or range. Pinned Assassin ancestry supports natural eligibility; recover the missing legacy passive reference during generator migration without granting earlier ranks. Bow Mastery and Light Armor Mastery remain the other level-25 choices. Natural Long Shot and natural range remain unchanged under 267. Shared effect definition applies to both Abyss Walker and Phantom Ranger; no new numeric tuning. Balance and legacy/playable generator/runtime synchronization pending.
 
 Verify rank acquisition, bow basic critical damage contribution, no extra attack/cast range, and no accidental application of the talent to Blow or lethal proc chance.
+
+
+### Decision 269 — Adventurer Dagger Mastery (owner approved, option A)
+Add Dagger Mastery (209) as level-35 Adventurer (93) talent by reusing the approved Abyss Walker specialization in 208: add 100% of the natural flat dagger P.Atk contribution, preserve weapon predicate and actual source rank progression, no whole-stat or Blow/Lethal probability multiplier. Adventurer level-35 choices are Skill Mastery, Acrobatic Move and Dagger Mastery. Natural Wisdom, other natural passives and prior Focus Chance specialization remain unchanged. This completes the reviewed level-35 talent set, not the ongoing Rogue controls/balance/playable generator/runtime review.
+
+Verify dagger predicate, actual rank contribution and basic/skill damage formulas separately; no extra Blow or Lethal chance from specialization.

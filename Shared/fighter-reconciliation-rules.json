@@ -383,28 +383,43 @@
         268
       ],
       "note": "Source ancestry verified; migrate missing natural passive eligibility separately. Natural Long Shot remains unchanged."
+    },
+    {
+      "classId": 93,
+      "tier": 35,
+      "legacyVacancyId": 328,
+      "choice": {
+        "sourceId": 209,
+        "name": "Dagger Mastery"
+      },
+      "decisions": [
+        208,
+        269
+      ],
+      "note": "Audit linkage only; natural Wisdom remains."
     }
   ],
   "reviewProgress": {
     "lastApprovedDecision": {
-      "decision": 268,
-      "classId": 37,
-      "sourceId": 193,
-      "tier": 25
+      "decision": 269,
+      "classId": 93,
+      "sourceId": 209,
+      "tier": 35
     },
     "nextDecisionProposal": {
       "status": "not approved",
-      "proposedDecision": 269,
-      "classId": 93,
-      "sourceId": 209,
+      "proposedDecision": 270,
+      "classId": 108,
+      "sourceId": 432,
       "priorDecisions": [
         208,
+        211,
         234
       ],
-      "question": "Use Dagger Mastery as final level-35 Adventurer talent?",
-      "recommended": "reuse the already reviewed Abyss Walker specialization of natural dagger P.Atk contribution",
-      "alternative": "review another eligible talent",
-      "rationale": "weapon-specific offensive choice distinct from existing Skill Mastery and Acrobatic Move; avoids specializing Assassination blow success on the same lineage as Focus Chance",
+      "question": "Use Assassination as final level-35 Ghost Hunter talent, specializing Blow success only?",
+      "recommended": "add 100% of the natural Assassination Blow success contribution, preserving natural P.Atk, exact eligible predicates and probability bounds; no extra Lethal probability",
+      "alternative": "review a different eligible specialization",
+      "rationale": "Dagger Mastery and Critical Power already offered at tier 25; Assassination’s Blow success component is a distinct specialization for Ghost Hunter and does not repeat the earlier attack contribution",
       "replacement": null
     }
   }

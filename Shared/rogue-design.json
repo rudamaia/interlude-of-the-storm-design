@@ -783,6 +783,30 @@
       "lethalProbabilityBonus": false,
       "rangeBonus": false,
       "balanceValidationPending": true
+    },
+    "daggerMastery": {
+      "sourceId": 209,
+      "decisions": [
+        208,
+        269
+      ],
+      "approvedTalentOffers": [
+        {
+          "classId": 36,
+          "tier": 25
+        },
+        {
+          "classId": 93,
+          "tier": 35
+        }
+      ],
+      "naturalContributionMultiplier": 2,
+      "stat": "personal flat P.Atk",
+      "weapons": [
+        "Dagger"
+      ],
+      "preserveNaturalRanks": true,
+      "balanceValidationPending": true
     }
   }
 }

@@ -127,6 +127,20 @@
         "ref": "rogue-design.json#talentSpecializations.criticalPower"
       }
     ],
+    "209": [
+      {
+        "scope": [
+          36,
+          93
+        ],
+        "state": "approved_policy_reference",
+        "decisions": [
+          208,
+          269
+        ],
+        "ref": "rogue-design.json#talentSpecializations.daggerMastery"
+      }
+    ],
     "217": [
       {
         "scope": [

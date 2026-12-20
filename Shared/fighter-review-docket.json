@@ -38,15 +38,15 @@
   ],
   "counts": {
     "advancedDefensiveVariantReviews": 3,
-    "classesWithPendingTalents": 3,
-    "pendingTalentIssues": 3,
+    "classesWithPendingTalents": 2,
+    "pendingTalentIssues": 2,
     "rogueInputConflictGroups": 4
   },
   "lastApprovedDecision": {
-    "classId": 37,
-    "decision": 268,
-    "sourceId": 193,
-    "tier": 25
+    "classId": 93,
+    "decision": 269,
+    "sourceId": 209,
+    "tier": 35
   },
   "limitations": [
     "Candidate screening uses known passive type, source ancestry and reviewed weapon compatibility; source-only entries are separated from legacy passives. It is not exhaustive or approval.",
@@ -55,18 +55,19 @@
     "No automatic choice or playable export; preserve existing decisions until individual replacements are approved."
   ],
   "nextDecisionProposal": {
-    "alternative": "review another eligible talent",
-    "classId": 93,
+    "alternative": "review a different eligible specialization",
+    "classId": 108,
     "priorDecisions": [
       208,
+      211,
       234
     ],
-    "proposedDecision": 269,
-    "question": "Use Dagger Mastery as final level-35 Adventurer talent?",
-    "rationale": "weapon-specific offensive choice distinct from existing Skill Mastery and Acrobatic Move; avoids specializing Assassination blow success on the same lineage as Focus Chance",
-    "recommended": "reuse the already reviewed Abyss Walker specialization of natural dagger P.Atk contribution",
+    "proposedDecision": 270,
+    "question": "Use Assassination as final level-35 Ghost Hunter talent, specializing Blow success only?",
+    "rationale": "Dagger Mastery and Critical Power already offered at tier 25; Assassination’s Blow success component is a distinct specialization for Ghost Hunter and does not repeat the earlier attack contribution",
+    "recommended": "add 100% of the natural Assassination Blow success contribution, preserving natural P.Atk, exact eligible predicates and probability bounds; no extra Lethal probability",
     "replacement": null,
-    "sourceId": 209,
+    "sourceId": 432,
     "status": "not approved"
   },
   "rogueInputConflicts": [
@@ -147,68 +148,6 @@
   "schemaVersion": 1,
   "status": "review docket; no new gameplay decisions or grants",
   "talentReviews": [
-    {
-      "approvedIndividualChoices": [],
-      "classId": 93,
-      "className": "Adventurer",
-      "eligibleLegacyPassiveCandidates": [
-        {
-          "names": [
-            "Boost Attack Speed"
-          ],
-          "sourceId": 168,
-          "state": "candidate_only"
-        },
-        {
-          "names": [
-            "Critical Power"
-          ],
-          "sourceId": 193,
-          "state": "candidate_only"
-        },
-        {
-          "names": [
-            "Dagger Mastery"
-          ],
-          "sourceId": 209,
-          "state": "candidate_only"
-        },
-        {
-          "names": [
-            "Light Armor Mastery"
-          ],
-          "sourceId": 233,
-          "state": "candidate_only"
-        },
-        {
-          "names": [
-            "Assassination"
-          ],
-          "sourceId": 432,
-          "state": "candidate_only"
-        }
-      ],
-      "incompatibleWeaponCandidatesExcludedFromScreening": [
-        {
-          "names": [
-            "Bow Mastery"
-          ],
-          "sourceId": 208,
-          "state": "candidate_only"
-        }
-      ],
-      "issues": [
-        {
-          "classId": 93,
-          "decision": 232,
-          "reason": "natural-only talent",
-          "retiredSkillId": 328
-        }
-      ],
-      "sameNameAsExistingTalentReview": [],
-      "selectedReplacement": null,
-      "sourceOnlyCandidatesRequireEligibilityReview": []
-    },
     {
       "approvedIndividualChoices": [],
       "classId": 108,

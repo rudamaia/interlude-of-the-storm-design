@@ -478,6 +478,14 @@
       ],
       "legacyLowHealthPayoff": "superseded",
       "status": "approved conceptual rule; individual proc eligibility and numerical validation pending"
+    },
+    "daggerMasterySpecialization": {
+      "sourceId": 209,
+      "canonicalRef": "rogue-design.json#talentSpecializations.daggerMastery",
+      "decisions": [
+        208,
+        269
+      ]
     }
   },
   "reviewedOverrides": {
@@ -498,7 +506,20 @@
         "W": "Backstab",
         "E": "Dash",
         "D": "Bluff",
-        "R": "Mirage"
+        "R": "Mirage",
+        "talents35Review": {
+          "choices": [
+            330,
+            225,
+            209
+          ],
+          "decisions": [
+            196,
+            201,
+            269
+          ],
+          "status": "three choices approved; balance/generator/runtime pending"
+        }
       }
     },
     "darkElf": {
