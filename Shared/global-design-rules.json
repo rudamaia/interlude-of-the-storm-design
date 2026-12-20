@@ -466,6 +466,11 @@
       "scope": "all eligible lineages; source policy applies to future designs",
       "noUnityIntegration": true
     },
+    "symbolExclusion": {
+      "decision": 298,
+      "sourceIds": [454, 455, 456, 457, 458, 459, 460],
+      "rule": "No class plants Symbols. Preserve original skill identities and acquisition evidence as source reference only."
+    },
     "armorEligibility": {
       "decision": 294,
       "scope": "All reviewed classes; apply the same constraint when reviewing remaining lineages",

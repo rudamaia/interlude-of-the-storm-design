@@ -66,4 +66,4 @@ The audit compares each stage’s current kit against the pinned [C6 source tree
 | Silver Ranger | **3 Soul of Sagittarius** restores the original max-MP self-buff. Keeps Rapid Fire, Rapid Shot fallback, Long Shot and the existing bow attacks. | Spirit and Blessing of Sagittarius stay in the shared fallback review queue. Quiver skills are inventory utility. |
 | Moonlight Sentinel | Inherits Soul of Sagittarius and adds Lethal Shot, Hamstring Shot and Evade Shot. | Evade Shot keeps R. Symbol of the Sniper is source-only for Moonlight Sentinel. |
 
-All Elf Symbols remain source reference entries. The earlier Sagittarius design lists Symbol of the Sniper on R under decision 20. That historical Human design entry does not grant the skill to an Elf class or establish a shared Symbol system.
+Decision 298 excludes planted Symbols globally. All Symbol skills remain in the source catalog for reference.

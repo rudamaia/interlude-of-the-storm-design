@@ -10,7 +10,7 @@ Do not invent numbers during current design discussion. Import/verify Interlude 
 - Dreadnought: Shock Blast AoE control/defense shred vs Earthquake's local disruption; sustain vs tank roles; Warlord talent triggers approved: Battle Roar for Thrill Fight, Provoke for Lionheart; tune durations and bonuses, plus extra Polearm Mastery rank.
 - Tanks: shield block, taunt duration and targeting, HP-cost healing/curse eligibility and no lethal self-cost, Vengeance mobility restriction, prevention of overlapping mass taunts, resurrection delay/HP/expiry/counterplay, panther leash, targeting, summon/recall cadence, AI and combat stats.
 - Adventurer: positional blow success, Bluff facing manipulation, target-lock interruption and Mirage per-attacker limit; Lethal Blow/Shot low-health payoff without random kills.
-- Sagittarius: range differences between basic attacks and skills; overlapping zone/archer composition, stun/slow shared cooldown, Snipe movement reset.
+- Sagittarius: range differences between basic attacks and skills, independent stun/slow cooldowns and Snipe movement behavior. Use decision 298 for the current kit.
 - Verify all base-tree item and skill formulas against pinned retail-era evidence where possible, not merely community server tables. No numerical values established.
 
 Panther: preserve last target during owner death; validate invalid/unreachable target edge cases, resurrection and base respawn transitions. See decision 29.
@@ -922,4 +922,4 @@ Vicious Stance (312) and Critical Power (193) both add flat cAtkAdd in the pinne
 
 ## Elven Fighter — Decision 297
 
-Keep Elemental Heal and Drain Health as their original skills. The [kit audit](../design/elven-fighter.md#decision-297-kit-audit) records retained skills and source-only exceptions. Remaining implementation review covers mapped unlock levels and insufficient MP during the shared song and dance cast sequence. Elf Symbols remain source-only.
+Keep Elemental Heal and Drain Health as their original skills. The [kit audit](../design/elven-fighter.md#decision-297-kit-audit) records retained skills and source-only exceptions. Remaining implementation review covers mapped unlock levels and insufficient MP during the shared song and dance cast sequence. Decision 298 keeps all planted Symbols source-only.

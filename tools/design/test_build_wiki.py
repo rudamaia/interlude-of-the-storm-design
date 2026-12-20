@@ -103,11 +103,29 @@ class WikiTests(unittest.TestCase):
             self.assertEqual(self.c[cid]['bar'][6]['tap'][0]['talent'],130)
         for cid in ('9','92'):
             d=self.c[cid]['bar'][3]
-            self.assertFalse(d['tap'])
+            self.assertEqual(d['tap'][0]['id'],417)
             self.assertEqual(d['hold'][0]['talent'],313)
         t=self.c['106']['bar']
         self.assertEqual([(g['tap'][0]['id'],g['hold'][0]['id']) for g in t[:5]],
                          [(28,18),(122,129),(401,352),(105,289),(402,279)])
+
+    def test_human_archer_progression_and_global_symbol_exclusion(self):
+        self.assertEqual(self.c['7']['bar'][1]['tap'][0]['id'], 56)
+        for cid in ('9','92'):
+            c = self.c[cid]
+            self.assertEqual([c['bar'][i]['tap'][0]['id'] for i in range(4)], [19,101,24,417])
+            self.assertNotIn(56, {slot['id'] for slot in c['slots']})
+        self.assertEqual(self.c['92']['bar'][1]['hold'][0]['id'], 354)
+        self.assertEqual(self.c['92']['bar'][4]['tap'][0]['id'], 343)
+        self.assertIn(459, {row[0] for row in self.c['92']['sourceRows']})
+        symbols = set(range(454, 461))
+        for c in self.c.values():
+            if not c['reviewed']:
+                continue
+            self.assertFalse(symbols & {slot.get('id') for slot in c['slots']})
+            self.assertFalse(set(map(str, symbols)) & set(c['natural']+c['talents']))
+            for slot in c['slots']:
+                self.assertTrue(all(isinstance(weapon, str) for weapon in slot.get('weapons', [])))
 
     def test_owned_asset_mapping(self):
         from build_wiki import load_icon_assets, ROOT

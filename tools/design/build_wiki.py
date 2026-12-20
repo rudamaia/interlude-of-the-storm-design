@@ -69,6 +69,7 @@ def build_data():
     globals_ = read('Shared/global-design-rules.json')['rules']
     rogue = read('Shared/rogue-design.json')
     knight = read('Shared/knight-design.json')
+    human_bow = read('Shared/archer-design.json')['humanOverrides']['bowProgression']
     dancer = read('Shared/dancer-singer-design.json')['approvedDarkElf']
     elf_design = read('Shared/elven-fighter-design.json')
     roster = {}
@@ -104,7 +105,9 @@ def build_data():
                 slot = {'key': ('Hold ' if mode=='hold' else '')+key, 'decision':decision}
                 if isinstance(name,int): slot['id']=name
                 else: slot['label']=name
-                if weapons and str(name) in weapons: slot['weapons']=[weapons[str(name)]]
+                if weapons and str(name) in weapons:
+                    allowed = weapons[str(name)]
+                    slot['weapons'] = [allowed] if isinstance(allowed, str) else list(allowed)
                 slots.append(slot)
     nodes = {}
     for cid, h in hierarchy.items():
@@ -180,8 +183,12 @@ def build_data():
                 slots.extend([{'key':'1','id':317,'decision':182},
                               {'key':'2','id':130,'talent':130,'decision':187}])
             if cid in ('9','92'):
-                for s in slots:
-                    if s.get('id')==313: s['talent']=313; s['decision']=292
+                bindings = {**human_bow['sharedBindings'], **human_bow['overrides'][cid]}
+                bow_attacks = {str(sid): ['Bow'] for sid in (19,24,101,313,343,354)}
+                slot_override(slots, bindings, human_bow['decision'], bow_attacks)
+                for slot in slots:
+                    if slot.get('id') in human_bow['selectedActions']:
+                        slot['talent'] = slot['id']
             if cid in ('34','107'):
                 layout=dict(dancer['layout'])
                 if cid=='34':
@@ -261,9 +268,14 @@ def build_data():
                                   'sequenceIds': sorted(members, key=source_levels.__getitem__), 'decision': decision})
         c['slots'] = slots
         c['bar'] = group_slots(slots)
+    excluded_symbols = set(globals_['symbolExclusion']['sourceIds'])
+    for c in nodes.values():
+        if c['reviewed']:
+            c['slots'] = [slot for slot in c['slots'] if slot.get('id') not in excluded_symbols]
+            c['bar'] = group_slots(c['slots'])
     with (ROOT/'fighter-gear.tsv').open() as f:
         gear=list(csv.DictReader(f,delimiter='\t'))
-    return {'tattoos':read('Shared/tattoo-catalog.json'),'sourceStats':source_skill_stats(),'gear':gear,'classes':nodes,'skills':skills,'policy':policy,'performanceCast':dancer['sequence'],'passiveConversions':globals_['passiveConversions'],'counts':{'classes':len(nodes),'reviewed':sum(c['reviewed'] for c in nodes.values()),'sourceSkills':len(source['skills'])},'decision':elf_design['decision']}
+    return {'tattoos':read('Shared/tattoo-catalog.json'),'sourceStats':source_skill_stats(),'gear':gear,'classes':nodes,'skills':skills,'policy':policy,'performanceCast':dancer['sequence'],'passiveConversions':globals_['passiveConversions'],'counts':{'classes':len(nodes),'reviewed':sum(c['reviewed'] for c in nodes.values()),'sourceSkills':len(source['skills'])},'decision':globals_['symbolExclusion']['decision']}
 
 def load_icon_assets():
     assets=ROOT/'wiki/assets'

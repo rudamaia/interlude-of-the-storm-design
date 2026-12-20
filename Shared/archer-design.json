@@ -509,16 +509,13 @@
   },
   "reviewedLayouts": {
     "9": {
-      "Q": "Power Shot",
-      "W": "Stunning Shot",
-      "E": "Double Shot",
-      "D": "vacant tap; Hold D Snipe (if selected)",
       "talents25": [
         "Snipe",
         "Critical Chance",
         "Hawk Eye"
       ],
-      "criticalChanceTalentRef": "rogue-design.json#talentSpecializations.criticalChance"
+      "criticalChanceTalentRef": "rogue-design.json#talentSpecializations.criticalChance",
+      "canonicalBindings": "archer-design.json#humanOverrides.bowProgression"
     },
     "37": {
       "Q": "Stunning Shot",
@@ -533,14 +530,7 @@
       }
     },
     "92": {
-      "Q": "Power Shot",
-      "W": {
-        "tap": "Stunning Shot",
-        "hold": "Hamstring Shot"
-      },
-      "E": "Lethal Shot",
-      "D": "vacant tap; Hold D Snipe (if selected)",
-      "R": "Symbol of the Sniper"
+      "canonicalBindings": "archer-design.json#humanOverrides.bowProgression"
     },
     "109": {
       "Q": "Stunning Shot",
@@ -579,7 +569,7 @@
   "pending": [
     "Elf design approval",
     "Reconcile Q/W layouts and inherited Rogue skills",
-    "Verify Lethal Shot proc eligibility, rates and damage ordering under global decisions 54–57",
+    "Verify Lethal Shot proc eligibility, rates and damage ordering under global decisions 54\u201357",
     "Runtime integration",
     "Validate approved no-range Snipe adaptation in balance, generator and runtime"
   ],
@@ -598,6 +588,33 @@
           267
         ],
         "status": "three choices approved; balance/generator/runtime pending"
+      }
+    },
+    "bowProgression": {
+      "decision": 298,
+      "sharedBindings": {
+        "Q": 19,
+        "E": 24,
+        "D": {
+          "tap": 417,
+          "hold": 313
+        },
+        "4": 303
+      },
+      "selectedActions": [
+        313
+      ],
+      "overrides": {
+        "9": {
+          "W": 101
+        },
+        "92": {
+          "W": {
+            "tap": 101,
+            "hold": 354
+          },
+          "R": 343
+        }
       }
     }
   },

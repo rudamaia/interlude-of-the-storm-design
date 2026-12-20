@@ -863,3 +863,6 @@ The wiki uses three separate progression views (Skills & talents, Equipment, Tat
 
 ### Decision 296 — Elf martial design and wiki
 The [Elf class overlay](../../Shared/elven-fighter-design.json) extends the reviewed Dark Fighter kits and is consumed by the wiki build. Start future Elf balance passes with the [Elven Fighter design](../design/elven-fighter.md) and [backlog](../balance/backlog.md). Decision 297 audits kit coverage, preserves the two original sustain skills and applies the same song and dance casting rules. Keep Elf Symbols source-only and verify match-level unlock mapping before gameplay export.
+
+### Decision 298 — Human archer corrections and Symbol exclusion
+Use the [shared archer overlay](../../Shared/archer-design.json) for Hawkeye and Sagittarius. The wiki resolves these bindings over the legacy roster, with Lethal Shot as Sagittarius R. Apply the global no-Symbol rule to future class reviews and gameplay export.

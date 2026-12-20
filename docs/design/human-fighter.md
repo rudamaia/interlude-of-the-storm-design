@@ -1,5 +1,15 @@
 # Human Fighter tree
 
+**Current override #298:** Rogue's bow Power Shot gives way to Double Shot when Hawkeye unlocks at level 20. Sagittarius retains Double Shot and puts Lethal Shot on R. All planted Symbols are source-only. The [current archer controls](../../Shared/archer-design.json) supersede older layouts below.
+
+| Class | Q | W tap / hold | E | D tap / hold | R | Auxiliary 4 |
+|---|---|---|---|---|---|---|
+| Hawkeye | Double Shot | Stunning Shot | Burst Shot | Pain of Sagittarius / selected Snipe | | Soul of Sagittarius |
+| Sagittarius | Double Shot | Stunning Shot / Hamstring Shot | Burst Shot | Pain of Sagittarius / selected Snipe | Lethal Shot | Soul of Sagittarius |
+
+Burst Shot supplies the original area attack. Pain of Sagittarius trades HP for MP using the original self-cast and resource rules. Soul of Sagittarius retains the original max-MP buff. Selected Hawk Eye stays on auxiliary 3. Spirit and Blessing of Sagittarius remain classified by the shared self-buff policy. The approved Rapid Shot fallback, natural Long Shot and Archery, and existing talents remain in effect.
+
+
 **Current override #294:** Only Gladiator/Duelist can choose Light or Heavy. Former dual-permission classes are Light-only; existing Heavy-only tanks remain Heavy-only. See Shared/global-design-rules.json#rules.armorEligibility for the canonical current rule, including Dreadnought talent eligibility. Historical gear rows remain source evidence.
 
 **Current override #293:** Human Knight keeps Power Strike Q (Sword/Blunt), Aggression W, Shield Stun E; Paladin retains those and uses Holy Blessing/Sacrifice on D tap/hold. Dark Avenger and third jobs retain their existing full kits. See [Decision 293](../history/decisions.md). Historical rows below do not supersede this overlay.
