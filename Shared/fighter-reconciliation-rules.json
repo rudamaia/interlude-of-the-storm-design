@@ -453,16 +453,46 @@
         230,
         252
       ],
-      "question": "Resolve Vengeance on Phoenix Knight and Hell Knight under the Ultimate Defense exclusion?",
-      "recommended": "A: exclude Vengeance from the two Human knight classes; preserve existing Q Hate and its approved Sanctuary/Lionheart interactions; review the vacated D and R slots individually",
-      "alternative": "B: retain Vengeance only as an area taunt, remove its extreme defensive self-buff and immobilization; review timing/targeting separately; do not reverse Shillien Templar exclusion",
-      "rationale": "Existing Vengeance combines an extreme defensive self-buff from the excluded Ultimate Defense family and a distinct nearby taunt. No equivalent extreme defensive window should be retained.",
+      "question": "Defer Vengeance and advanced ultimate-style defensive reviews until a dedicated all-class ultimate pass?",
+      "recommended": "C: preserve the current Human Vengeance design provisionally; defer scope, effects and final disposition to a dedicated review of every class's ultimate. Keep UD/UE excluded and the explicit Shillien Templar exclusion binding.",
+      "alternative": "A: immediate exclusion; B: immediate area-taunt-only adaptation (both original alternatives, not recommended after owner feedback)",
+      "rationale": "Owner distinguished early defensive abilities from late-game class-defining ultimates and asked for a later review of each class's ultimate. Current Vengeance is R on Hell Knight, but D on Phoenix Knight, whose R is a distinct ultimate; avoid treating both Vengeance bindings as ultimates without review.",
       "legacyBindings": {
         "90": "D",
         "91": "R"
       },
       "shillienTemplarExclusionUnchanged": true,
-      "replacement": null
+      "replacement": null,
+      "revision": 2,
+      "futureUltimateReview": {
+        "status": "proposed",
+        "scope": "all playable classes with an ultimate; review existing R and other advanced ultimate-style skills individually",
+        "include": [
+          {
+            "sourceId": 368,
+            "classIds": [
+              90,
+              91
+            ]
+          },
+          {
+            "sourceId": 442,
+            "classIds": [
+              88
+            ]
+          }
+        ],
+        "preservePriorExclusions": true,
+        "noNewGrantsOrTuning": true,
+        "review": [
+          "class identity",
+          "role and counterplay",
+          "unlock and binding",
+          "effect duration and cooldown",
+          "internal synergies",
+          "cross-class balance"
+        ]
+      }
     }
   },
   "rejectedTalentProposals": [

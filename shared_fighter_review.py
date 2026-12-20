@@ -103,6 +103,10 @@ def compile_review(root):
                        proposal["legacyBindings"] == {"90": "D", "91": "R"} and
                        230 in proposal["priorDecisions"] and 252 in proposal["priorDecisions"] and
                        proposal["shillienTemplarExclusionUnchanged"] and
+                       proposal["revision"] == 2 and
+                       proposal["futureUltimateReview"]["status"] == "proposed" and
+                       proposal["futureUltimateReview"]["preservePriorExclusions"] and
+                       proposal["futureUltimateReview"]["noNewGrantsOrTuning"] and
                        all(any(s["id"] == 368 and s["key"] == proposal["legacyBindings"][str(cid)]
                                for s in rows[cid]["skills"]) for cid in proposal["classIds"]) and
                        any(p["state"] == "excluded" for p in shared.active_policies(registry, 368, 106)) and
@@ -165,10 +169,10 @@ def compile_review(root):
         {"sourceId": 368, "state": "review_required", "classIds": [90, 91],
          "classExcluded": 106, "decisions": [230, 252],
          "evidence": "same defensive effect family as excluded Ultimate Defense in existing source evidence; distinct taunt also present",
-         "recommendation": "consider consistent exclusion; no approved replacement"},
+         "recommendation": "owner requests later ultimate review; revised deferral proposal pending; no approved change"},
         {"sourceId": 442, "state": "review_required", "classIds": [88], "decisions": [230],
          "evidence": "temporary invincibility in existing effect evidence; not the same source identity as Ultimate Defense",
-         "recommendation": "review separately against combat-pacing rationale; do not remove automatically"},
+         "recommendation": "include in proposed dedicated ultimate review; no automatic exclusion"},
         {"name": "Ultimate Escape", "state": "source_identity_unverified",
          "decisions": [230], "evidence": "not present by this name in pinned acquisition registry; do not infer identity"},
     ]

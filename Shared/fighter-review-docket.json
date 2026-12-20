@@ -11,7 +11,7 @@
         252
       ],
       "evidence": "same defensive effect family as excluded Ultimate Defense in existing source evidence; distinct taunt also present",
-      "recommendation": "consider consistent exclusion; no approved replacement",
+      "recommendation": "owner requests later ultimate review; revised deferral proposal pending; no approved change",
       "sourceId": 368,
       "state": "review_required"
     },
@@ -23,7 +23,7 @@
         230
       ],
       "evidence": "temporary invincibility in existing effect evidence; not the same source identity as Ultimate Defense",
-      "recommendation": "review separately against combat-pacing rationale; do not remove automatically",
+      "recommendation": "include in proposed dedicated ultimate review; no automatic exclusion",
       "sourceId": 442,
       "state": "review_required"
     },
@@ -61,11 +61,40 @@
     "No automatic choice or playable export; preserve existing decisions until individual replacements are approved."
   ],
   "nextDecisionProposal": {
-    "alternative": "B: retain Vengeance only as an area taunt, remove its extreme defensive self-buff and immobilization; review timing/targeting separately; do not reverse Shillien Templar exclusion",
+    "alternative": "A: immediate exclusion; B: immediate area-taunt-only adaptation (both original alternatives, not recommended after owner feedback)",
     "classIds": [
       90,
       91
     ],
+    "futureUltimateReview": {
+      "include": [
+        {
+          "classIds": [
+            90,
+            91
+          ],
+          "sourceId": 368
+        },
+        {
+          "classIds": [
+            88
+          ],
+          "sourceId": 442
+        }
+      ],
+      "noNewGrantsOrTuning": true,
+      "preservePriorExclusions": true,
+      "review": [
+        "class identity",
+        "role and counterplay",
+        "unlock and binding",
+        "effect duration and cooldown",
+        "internal synergies",
+        "cross-class balance"
+      ],
+      "scope": "all playable classes with an ultimate; review existing R and other advanced ultimate-style skills individually",
+      "status": "proposed"
+    },
     "legacyBindings": {
       "90": "D",
       "91": "R"
@@ -75,11 +104,12 @@
       252
     ],
     "proposedDecision": 274,
-    "question": "Resolve Vengeance on Phoenix Knight and Hell Knight under the Ultimate Defense exclusion?",
-    "rationale": "Existing Vengeance combines an extreme defensive self-buff from the excluded Ultimate Defense family and a distinct nearby taunt. No equivalent extreme defensive window should be retained.",
-    "recommended": "A: exclude Vengeance from the two Human knight classes; preserve existing Q Hate and its approved Sanctuary/Lionheart interactions; review the vacated D and R slots individually",
+    "question": "Defer Vengeance and advanced ultimate-style defensive reviews until a dedicated all-class ultimate pass?",
+    "rationale": "Owner distinguished early defensive abilities from late-game class-defining ultimates and asked for a later review of each class's ultimate. Current Vengeance is R on Hell Knight, but D on Phoenix Knight, whose R is a distinct ultimate; avoid treating both Vengeance bindings as ultimates without review.",
+    "recommended": "C: preserve the current Human Vengeance design provisionally; defer scope, effects and final disposition to a dedicated review of every class's ultimate. Keep UD/UE excluded and the explicit Shillien Templar exclusion binding.",
     "replacement": null,
     "reviewKind": "advanced_defense_review",
+    "revision": 2,
     "shillienTemplarExclusionUnchanged": true,
     "sourceId": 368,
     "status": "not approved"

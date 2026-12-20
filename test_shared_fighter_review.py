@@ -36,6 +36,12 @@ class FighterReviewTests(unittest.TestCase):
         self.assertIn(252, proposed["priorDecisions"])
         self.assertEqual(proposed["legacyBindings"], {"90": "D", "91": "R"})
         self.assertTrue(proposed["shillienTemplarExclusionUnchanged"])
+        self.assertEqual(proposed["revision"], 2)
+        ultimate = proposed["futureUltimateReview"]
+        self.assertEqual(ultimate["status"], "proposed")
+        self.assertTrue(ultimate["preservePriorExclusions"])
+        self.assertTrue(ultimate["noNewGrantsOrTuning"])
+        self.assertEqual({x["sourceId"] for x in ultimate["include"]}, {368, 442})
         self.assertEqual(self.report["rejectedTalentProposals"][0]["sourceId"], 294)
         dagger = shared.read(shared.ROOT, "Shared/dagger-design.json")
         self.assertEqual(dagger["reviewedOverrides"]["darkElf"]["108"]["talents35Review"]["choices"], [330,225,432])
