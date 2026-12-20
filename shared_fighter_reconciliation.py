@@ -51,6 +51,7 @@ def compile_reconciliation(root):
     replacements = {(r["classId"], r["legacyVacancyId"]): r for r in replacements_list}
     shared.require(len(replacements) == len(replacements_list), "duplicate replacement vacancy")
     seen = set()
+    migrated_offers = {x["classId"]: x["approvedOffers"] for x in rules["approvedTierMigrationPlan"].get("approvedReviews", []) + rules["approvedTierMigrationPlan"].get("additionalEffectFamilyReviews", [])}
     for (cid, old), r in replacements.items():
         choice = r["choice"]
         ids = choice_source_ids(choice)
@@ -58,7 +59,7 @@ def compile_reconciliation(root):
                        f"stale individual replacement: {cid}/{old}")
         chain = resolved[str(cid)]["chain"]
         earlier_offers = {x for ancestor in chain[:-1] if ancestor in rows and rows[ancestor]["level"] > 1
-                          for x in rows[ancestor]["talents"]}
+                          for x in migrated_offers.get(ancestor, rows[ancestor]["talents"])}
         for other in replacements_list:
             if other["classId"] in chain[:-1]:
                 earlier_offers.update(choice_source_ids(other["choice"]))
@@ -138,12 +139,17 @@ def compile_reconciliation(root):
             result.update(disposition="exclude_resting_recovery", resolutionDecisions=[154])
         elif kind == "legacy_policy_conflict" and role == "active" and any(
                 p["state"] == "passive_only" for p in shared.active_policies(registry, sid, cid)):
-            result.update(disposition="convert_to_approved_passive_pending_tuning",
+            result.update(disposition="convert_to_approved_passive",
                           resolutionDecisions=finding["decisions"],
-                          instruction="retire active input; preserve gate and equipment predicates; numeric nerf pending")
+                          instruction="retire active input; preserve gate and equipment predicates; approved consolidated magnitude; gameplay validation pending")
         elif kind == "legacy_policy_conflict" and (cid, sid) in active:
             result.update(disposition="remove_excluded_active", resolutionDecisions=active[cid, sid]["decisions"],
                           instruction=active[cid, sid]["disposition"])
+        elif kind == "legacy_policy_conflict" and role == "talent" and sid == 193 and cid in migrated_offers:
+            shared.require(193 not in migrated_offers[cid] and 171 in migrated_offers[cid],
+                           "critical-damage family migration is inconsistent")
+            result.update(disposition="replace_with_approved_tier_migration",
+                          resolutionDecisions=[291], replacement={"sourceId":171,"name":"Esprit"})
         elif kind == "legacy_policy_conflict" and role == "talent" and sid in (113, 328, 329):
             if str(cid) in approved and sid in approved[str(cid)]["retireLegacyIds"]:
                 result.update(disposition="replace_with_approved_talent_set",
@@ -212,12 +218,13 @@ def compile_reconciliation(root):
         "retiredStarterTalents": retired_starter,
         "approvedTalentSets": approved,
         "approvedTierAllocations": list(tier_allocations.values()),
+        "approvedTierMigrationPlan": rules["approvedTierMigrationPlan"],
         "approvedIndividualTalentReplacements": replacements_list,
         "pendingTalentReviews": pending,
         "nextReview": [
             * (["Resolve remaining talent replacement slots without guessing."] if pending else
                ["Legacy talent vacancy audit resolved; Snipe no-range adaptation approved by 273; generator and runtime sync pending."]),
-            "Audit inherited Rogue Accuracy/Vicious Stance and auxiliary conflicts, preserving explicit owner direction.",
+            "Reviewed inherited Accuracy/Vicious Stance tier migrations and critical-damage family conflicts resolved; see approvedTierMigrationPlan. Future Elf/Orc trees require review.",
             "Dedicated all-class ultimate review deferred under 274; preserve existing Human Vengeance provisionally and Shillien Templar exclusion.",
             "Reconcile all legacy class and binding rows; only then integrate playable generator and runtime."
         ],

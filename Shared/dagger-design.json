@@ -533,8 +533,9 @@
         "talents25": [
           "Esprit",
           "Focus Chance",
-          "Vicious Stance (replacement pending)"
-        ]
+          "Critical Chance"
+        ],
+        "criticalChanceTalentRef": "rogue-design.json#talentSpecializations.criticalChance"
       },
       "93": {
         "Q": "Lethal Blow",
@@ -565,6 +566,19 @@
         "D": {
           "tap": "Hex",
           "hold": "Trick"
+        },
+        "talents25Review": {
+          "choices": [
+            209,
+            171,
+            233
+          ],
+          "decisions": [
+            208,
+            291
+          ],
+          "status": "approved; preserves natural Critical Power",
+          "espritTalentRef": "rogue-design.json#talentSpecializations.esprit"
         }
       },
       "108": {
@@ -603,7 +617,8 @@
           768
         ],
         "noBlowProbabilityBonus": true,
-        "canonicalRef": "rogue-design.json#talentSpecializations.criticalPower"
+        "canonicalRef": "rogue-design.json#talentSpecializations.criticalPower",
+        "status": "historical selected talent retired in decision 291; preserve natural contribution"
       }
     },
     "elf": {
@@ -614,10 +629,6 @@
     {
       "topic": "Inherited Rogue active bindings",
       "status": "pending shared layout and evolution review"
-    },
-    {
-      "topic": "Talents",
-      "status": "Wisdom/Health removal and Vicious Stance replacement pending"
     }
   ]
 }

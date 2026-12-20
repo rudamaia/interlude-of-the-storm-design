@@ -35,7 +35,14 @@
       "scope": "playable ancestry",
       "key": "effect family",
       "naturalRanksExempt": true,
-      "replacementsRequireReview": true
+      "replacementsRequireReview": true,
+      "selectedEffectFamilies": {
+        "physicalBasicCriticalDamage": [
+          193,
+          312
+        ]
+      },
+      "effectFamilyMigrationDecision": 291
     },
     "tapHold": {
       "decision": 254,
@@ -234,14 +241,53 @@
       ],
       "unreviewedTreesRequireFullReview": true,
       "noDuplicateLaterOffers": true,
-      "replacementReviewRequired": true,
+      "replacementReviewRequired": false,
       "noAutomaticPlayableGrant": true,
       "operation": "selected_passive",
       "conversionDecision": 280,
       "preserveTalentAndAcquisitionPredicates": true,
-      "effectMagnitudesPendingIndividualNerfs": true,
+      "effectMagnitudesPendingIndividualNerfs": false,
       "approvedMagnitudeRefs": {
-        "256": "global-design-rules.json#rules.passiveConversions.approvedMagnitudes.256"
+        "256": "global-design-rules.json#rules.passiveConversions.approvedMagnitudes.256",
+        "312": "global-design-rules.json#rules.passiveConversions.approvedMagnitudes.312"
+      },
+      "reviewedTierMigrationComplete": true,
+      "reviewedTierMigrationRef": "fighter-reconciliation-rules.json#approvedTierMigrationPlan",
+      "sharedOfferSets": {
+        "rogueLevel15": {
+          "classIds": [
+            7,
+            35
+          ],
+          "tier": 15,
+          "sourceIds": [
+            256,
+            312,
+            169
+          ],
+          "decisions": [
+            279,
+            280,
+            285,
+            286
+          ]
+        },
+        "warriorLevel15": {
+          "classIds": [
+            1
+          ],
+          "tier": 15,
+          "sourceIds": [
+            256,
+            312,
+            211
+          ],
+          "decisions": [
+            279,
+            280,
+            287
+          ]
+        }
       }
     },
     "passiveConversions": {
@@ -259,7 +305,7 @@
       "activationMp": 0,
       "recurringMp": 0,
       "actionSlot": null,
-      "effectMagnitudes": "individual significant nerfs required before playable export",
+      "effectMagnitudes": "approved consolidated analytical tuning 281–284; gameplay validation pending",
       "preserveEquipmentRankAndEligibility": true,
       "noExtraPassiveMultiplier": true,
       "selectedTalentIds": [
@@ -282,21 +328,128 @@
       ],
       "noDynamicCompaction": true,
       "otherOperationTypesUnchanged": true,
-      "balancePending": [
-        312,
-        197,
-        288,
-        322
-      ],
+      "balancePending": [],
       "approvedMagnitudes": {
         "256": {
-          "decision": 281,
-          "option": "A",
-          "accuracy": 1,
+          "decisions": [
+            281,
+            284
+          ],
+          "accuracy": 2,
           "legacyAccuracy": 3,
           "requiresTalent": true
+        },
+        "312": {
+          "decisions": [
+            282,
+            284
+          ],
+          "legacyRankBonusMultiplier": 0.6,
+          "rounding": "nearest integer, half up",
+          "legacyCriticalDamageFlat": [
+            35,
+            48,
+            64,
+            84,
+            109,
+            139,
+            166,
+            196,
+            229,
+            266,
+            306,
+            349,
+            379,
+            410,
+            443,
+            475,
+            509,
+            542,
+            576,
+            609
+          ],
+          "scope": "physical basic critical hits only",
+          "requiresTalent": true,
+          "criticalDamageFlat": [
+            21,
+            29,
+            38,
+            50,
+            65,
+            83,
+            100,
+            118,
+            137,
+            160,
+            184,
+            209,
+            227,
+            246,
+            266,
+            285,
+            305,
+            325,
+            346,
+            365
+          ]
+        },
+        "197": {
+          "decisions": [
+            283,
+            284
+          ],
+          "darkResistancePercent": [
+            5,
+            8
+          ],
+          "legacyDarkResistancePercent": [
+            7,
+            10
+          ],
+          "requiresTalent": true
+        },
+        "288": {
+          "decisions": [
+            280,
+            284
+          ],
+          "legacyFlatPDefMultiplier": 0.3,
+          "legacyFlatPDefRanks": [
+            121.8,
+            161.1,
+            212.1,
+            256.5
+          ],
+          "flatPDefRanks": [
+            36.54,
+            48.33,
+            63.63,
+            76.95
+          ],
+          "shieldBlockChanceMultiplier": 1.2,
+          "legacyShieldBlockChanceMultiplier": 1.5,
+          "requiresTalent": false
+        },
+        "322": {
+          "decisions": [
+            280,
+            284
+          ],
+          "legacyAdditionalShieldDefenseMultiplier": 0.4,
+          "legacyAdditionalShieldDefenseEndpoints": [
+            446,
+            560
+          ],
+          "additionalShieldDefenseEndpoints": [
+            178.4,
+            224
+          ],
+          "inheritsBasePassive": 288,
+          "stacking": false,
+          "requiresTalent": false
         }
-      }
+      },
+      "gameplayValidationPending": true
     }
   },
   "pending": [

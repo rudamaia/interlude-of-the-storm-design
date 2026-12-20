@@ -2,14 +2,14 @@
   "counts": {
     "directSourceRows": 13798,
     "findingsByKind": {
-      "legacy_policy_conflict": 41,
+      "legacy_policy_conflict": 42,
       "outside_source_ancestry_review": 6,
       "repeated_legacy_talent_id": 3
     },
     "legacyClassesAudited": 27,
     "resolvedClassSkillRanks": 35664,
     "sameNameDistinctIdGroups": 7,
-    "skillsWithPolicyReferences": 34,
+    "skillsWithPolicyReferences": 36,
     "sourceClasses": 89,
     "sourceSkillIds": 602
   },
@@ -540,6 +540,21 @@
       "role": "active",
       "roster": "DarkFighter/classes.json",
       "skillId": 115
+    },
+    {
+      "classId": 36,
+      "decisions": [
+        211,
+        268,
+        291
+      ],
+      "kind": "legacy_policy_conflict",
+      "names": [
+        "Critical Power"
+      ],
+      "role": "talent",
+      "roster": "DarkFighter/classes.json",
+      "skillId": 193
     },
     {
       "classId": 37,

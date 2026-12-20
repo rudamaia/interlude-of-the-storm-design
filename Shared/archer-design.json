@@ -513,9 +513,10 @@
       "D": "Rapid Shot",
       "talents25": [
         "Snipe",
-        "Vicious Stance (replacement pending)",
+        "Critical Chance",
         "Hawk Eye"
-      ]
+      ],
+      "criticalChanceTalentRef": "rogue-design.json#talentSpecializations.criticalChance"
     },
     "37": {
       "Q": "Stunning Shot",
@@ -576,8 +577,7 @@
   "pending": [
     "Elf design approval",
     "Reconcile Q/W layouts and inherited Rogue skills",
-    "Verify Lethal Shot proc eligibility, rates and damage ordering under global decisions 54\u201357",
-    "Replace talent-gated Vicious Stance and audit repeated talents",
+    "Verify Lethal Shot proc eligibility, rates and damage ordering under global decisions 54–57",
     "Runtime integration",
     "Validate approved no-range Snipe adaptation in balance, generator and runtime"
   ],
@@ -605,22 +605,25 @@
       "talents25Review": {
         "choices": [
           208,
-          193,
+          171,
           233
         ],
         "decisions": [
           208,
           210,
-          268
+          268,
+          291
         ],
         "status": "three choices approved; balance/generator/runtime pending"
       },
       "criticalPower": {
         "sourceId": 193,
         "canonicalRef": "rogue-design.json#talentSpecializations.criticalPower",
-        "naturalEligibility": "verified Assassin ancestry; legacy missing passive reference must migrate, no early/free grant"
+        "naturalEligibility": "verified Assassin ancestry; legacy missing passive reference must migrate, no early/free grant",
+        "status": "natural only; selected specialization superseded by 291"
       },
-      "longShot": "natural only, range unchanged"
+      "longShot": "natural only, range unchanged",
+      "espritTalentRef": "rogue-design.json#talentSpecializations.esprit"
     },
     "ghostSentinel": {
       "classId": 109,

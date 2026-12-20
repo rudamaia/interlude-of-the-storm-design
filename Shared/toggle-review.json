@@ -1,5 +1,5 @@
 {
-  "status": "conversion approved; Accuracy nerf approved; four individual significant nerfs unresolved",
+  "status": "conversion and all five magnitudes approved; gameplay validation pending",
   "scope": "currently reviewed Human and Dark Fighter design; source operation typing incomplete for unreviewed trees",
   "priorDecisions": [
     14,
@@ -15,30 +15,31 @@
     249,
     279
   ],
-  "sharedUniqueDirection": "Define common talent effects, tiers and eligibility once; class trees reference the shared definition and specify only actual unique differences. Exact third choice and affected tier replacements pending.",
+  "sharedUniqueDirection": "Define effects, tiers and eligibility once; approved shared offer sets and reconciled class-specific replacements are in global and fighter reconciliation rules.",
   "candidates": [
     {
       "sourceId": 256,
       "name": "Accuracy",
-      "designAvailability": "selected talent; global tier-15 plan approved 279, migration pending",
+      "designAvailability": "selected level-15 talent; reviewed migrations approved, future eligible trees require review",
       "effect": "+3 Accuracy",
       "mpCost": "1 activation; recurring coefficient 0.2 every 5s",
       "binding": "auxiliary 1",
       "category": "stat_modifier",
       "recommendation": "convert to selected passive, not natural access",
-      "disposition": "passive conversion and magnitude approved",
+      "disposition": "passive conversion and consolidated magnitude approved",
       "approvedMagnitudeRef": "global-design-rules.json#rules.passiveConversions.approvedMagnitudes.256"
     },
     {
       "sourceId": 312,
       "name": "Vicious Stance",
-      "designAvailability": "selected talent; global tier-15 plan approved 279, migration pending",
+      "designAvailability": "selected level-15 talent; reviewed migrations approved, future eligible trees require review",
       "effect": "flat physical basic critical damage by eligible rank",
       "mpCost": "rank activation; recurring coefficient 0.4 every 5s",
       "binding": "auxiliary 2",
       "category": "stat_modifier",
       "recommendation": "convert to selected passive, preserve basic critical-only scope",
-      "disposition": "passive conversion approved; magnitude pending"
+      "disposition": "passive conversion and consolidated magnitude approved",
+      "approvedMagnitudeRef": "global-design-rules.json#rules.passiveConversions.approvedMagnitudes.312"
     },
     {
       "sourceId": 197,
@@ -49,7 +50,8 @@
       "binding": "auxiliary 1",
       "category": "stat_modifier",
       "recommendation": "convert to selected passive",
-      "disposition": "passive conversion approved; magnitude pending"
+      "disposition": "passive conversion and consolidated magnitude approved",
+      "approvedMagnitudeRef": "global-design-rules.json#rules.passiveConversions.approvedMagnitudes.197"
     },
     {
       "sourceId": 288,
@@ -60,7 +62,8 @@
       "binding": "Human auxiliary 4, Shillien auxiliary 3",
       "category": "stat_modifier",
       "recommendation": "convert natural effect to passive; validate defense balance and equipment predicate",
-      "disposition": "passive conversion approved; magnitude pending"
+      "disposition": "passive conversion and consolidated magnitude approved",
+      "approvedMagnitudeRef": "global-design-rules.json#rules.passiveConversions.approvedMagnitudes.288"
     },
     {
       "sourceId": 322,
@@ -71,7 +74,8 @@
       "binding": "inherits Guard Stance",
       "category": "stat_modifier",
       "recommendation": "passive evolution, not independent stacking grant",
-      "disposition": "passive conversion approved; magnitude pending"
+      "disposition": "passive conversion and consolidated magnitude approved",
+      "approvedMagnitudeRef": "global-design-rules.json#rules.passiveConversions.approvedMagnitudes.322"
     },
     {
       "sourceId": 340,
@@ -155,10 +159,5 @@
     340,
     317
   ],
-  "balanceReviewPending": [
-    312,
-    197,
-    288,
-    322
-  ]
+  "balanceReviewPending": []
 }

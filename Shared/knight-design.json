@@ -470,8 +470,8 @@
       "activationMp": 0,
       "recurringMp": 0,
       "binding": null,
-      "approvedMagnitude": null,
-      "balanceStatus": "individual significant nerf pending"
+      "balanceStatus": "consolidated magnitude approved; gameplay/runtime validation pending",
+      "approvedMagnitudeRef": "global-design-rules.json#rules.passiveConversions.approvedMagnitudes.288"
     },
     "shieldFortress": {
       "id": 322,
@@ -490,8 +490,8 @@
       "recurringMp": 0,
       "binding": null,
       "stacking": false,
-      "approvedMagnitude": null,
-      "balanceStatus": "individual significant nerf pending"
+      "balanceStatus": "consolidated magnitude approved; gameplay/runtime validation pending",
+      "approvedMagnitudeRef": "global-design-rules.json#rules.passiveConversions.approvedMagnitudes.322"
     },
     "tapHold": {
       "decision": 254,
@@ -627,8 +627,8 @@
         7,
         10
       ],
-      "approvedMagnitude": null,
-      "balanceStatus": "individual significant nerf pending"
+      "balanceStatus": "consolidated magnitude approved; gameplay/runtime validation pending",
+      "approvedMagnitudeRef": "global-design-rules.json#rules.passiveConversions.approvedMagnitudes.197"
     }
   },
   "darkOverrides": {

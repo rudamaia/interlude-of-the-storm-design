@@ -312,8 +312,8 @@
         "35": 24
       },
       "kind": "passive",
-      "designStatus": "approved selected passive; tier migration pending",
-      "rule": "Selected level-15 passive under 279/280; no MP or action slot; magnitude approved by 281",
+      "designStatus": "approved selected passive; reviewed tier migration and balance approved",
+      "rule": "Selected level-15 passive under 279/280; no MP or action slot; consolidated magnitude in global-design-rules.",
       "approvedMagnitudeRef": "global-design-rules.json#rules.passiveConversions.approvedMagnitudes.256"
     },
     {
@@ -330,8 +330,9 @@
         "35": 20
       },
       "kind": "passive",
-      "designStatus": "approved selected passive; balance and tier migration pending",
-      "rule": "Selected level-15 passive under 279/280; no MP or action slot; significant magnitude nerf pending"
+      "designStatus": "approved selected passive; reviewed tier migration and balance approved",
+      "rule": "Selected level-15 passive under 279/280; no MP or action slot; consolidated magnitude in global-design-rules.",
+      "approvedMagnitudeRef": "global-design-rules.json#rules.passiveConversions.approvedMagnitudes.312"
     }
   ],
   "partialAndUnique": [
@@ -538,7 +539,6 @@
   ],
   "unresolved": [
     "Shared active slot layout",
-    "Rogue and Assassin talent replacements",
     "Elf design approval",
     "Verify source XML and runtime formulas"
   ],
@@ -555,7 +555,8 @@
         256,
         312
       ],
-      "mainBarRef": "rogue-design.json#approvedMainBarBindings.bindings.7"
+      "mainBarRef": "rogue-design.json#approvedMainBarBindings.bindings.7",
+      "talentOfferSetRef": "global-design-rules.json#rules.accuracyViciousStanceTalentPair.sharedOfferSets.rogueLevel15"
     },
     "darkElf": {
       "classId": 35,
@@ -575,40 +576,17 @@
         "status": "not approved for Assassin; 226 pertains only to Bladedancer/Spectral Dancer; 240 pertains to Palus Knight"
       },
       "auxiliaryBindingsRef": "rogue-design.json#approvedAuxiliaryBindings.assassin",
-      "mainBarRef": "rogue-design.json#approvedMainBarBindings.bindings.35"
+      "mainBarRef": "rogue-design.json#approvedMainBarBindings.bindings.35",
+      "talentOfferSetRef": "global-design-rules.json#rules.accuracyViciousStanceTalentPair.sharedOfferSets.rogueLevel15"
     },
     "elf": {
       "classId": 22,
       "status": "source eligibility only; design not approved"
     }
   },
-  "talentConflicts": [
-    {
-      "classes": [
-        8,
-        9
-      ],
-      "tier": 25,
-      "skillId": 312,
-      "reason": "Owner-directed inclusion under 256 requires reconciling existing selected toggle (179); natural unlock and replacement need explicit resolution",
-      "replacement": null
-    },
-    {
-      "classes": [
-        35,
-        36
-      ],
-      "tiers": [
-        15,
-        25
-      ],
-      "skillId": 193,
-      "reason": "Proposed tier 15 Critical Power conflicts with approved tier 25 specialization; tier 15 not approved",
-      "replacement": null
-    }
-  ],
+  "talentConflicts": [],
   "proposedSharedBindings": {
-    "status": "Q/W/D approved; shared toggle inputs retired under 280; tier migration pending",
+    "status": "Q/W/D approved; shared toggle inputs retired under 280; reviewed tier migration complete",
     "Q": {
       "tap": 16,
       "hold": 96
@@ -622,7 +600,7 @@
   "precedenceNotes": [
     "Decision 254 supersedes shared cooldown wording in class pages; no extra shared cooldown.",
     "Decision 226 does not approve a Dark Assassin D pair. Do not extend a racial lineage-specific binding by analogy.",
-    "Decision 256 requires inclusion/audit and architecture; final control layout, unlock and talent replacements remain pending."
+    "Decisions 285–291 reconcile reviewed tier migration and cAtkAdd effect-family conflicts; runtime pending."
   ],
   "talentSpecializations": {
     "criticalPower": {
@@ -631,7 +609,16 @@
         211,
         268
       ],
-      "approvedTalentOffers": [
+      "approvedTalentOffers": [],
+      "naturalContributionMultiplier": 2,
+      "stat": "flat physical basic-attack critical damage contribution",
+      "preserveNaturalRanksAndPredicates": true,
+      "criticalChanceBonus": false,
+      "blowSuccessBonus": false,
+      "lethalProbabilityBonus": false,
+      "rangeBonus": false,
+      "balanceValidationPending": true,
+      "historicalTalentOffers": [
         {
           "classId": 36,
           "tier": 25
@@ -641,14 +628,8 @@
           "tier": 25
         }
       ],
-      "naturalContributionMultiplier": 2,
-      "stat": "flat physical basic-attack critical damage contribution",
-      "preserveNaturalRanksAndPredicates": true,
-      "criticalChanceBonus": false,
-      "blowSuccessBonus": false,
-      "lethalProbabilityBonus": false,
-      "rangeBonus": false,
-      "balanceValidationPending": true
+      "supersededDecision": 291,
+      "naturalOnlyForReviewedAffectedLineages": true
     },
     "daggerMastery": {
       "sourceId": 209,
@@ -672,6 +653,85 @@
         "Dagger"
       ],
       "preserveNaturalRanks": true,
+      "balanceValidationPending": true
+    },
+    "criticalChance": {
+      "sourceId": 137,
+      "decisions": [
+        176,
+        289,
+        290
+      ],
+      "approvedTalentOffers": [
+        {
+          "classId": 8,
+          "tier": 25
+        },
+        {
+          "classId": 9,
+          "tier": 25
+        }
+      ],
+      "naturalContributionMultiplier": 2,
+      "stat": "base-relative basic attack critical rate contribution",
+      "legacyRankContributions": [
+        0.2,
+        0.3,
+        0.4
+      ],
+      "preserveNaturalRanksAndPredicates": true,
+      "noBlowSuccessBonus": true,
+      "noCriticalDamageBonus": true,
+      "balanceValidationPending": true
+    },
+    "esprit": {
+      "sourceId": 171,
+      "decisions": [
+        195,
+        291
+      ],
+      "approvedTalentOffers": [
+        {
+          "classId": 8,
+          "tier": 25
+        },
+        {
+          "classId": 36,
+          "tier": 25
+        },
+        {
+          "classId": 37,
+          "tier": 25
+        },
+        {
+          "classId": 92,
+          "tier": 35
+        }
+      ],
+      "naturalContributionMultiplier": 2,
+      "stat": "flat running HP/MP regeneration",
+      "legacyHpPer3Seconds": [
+        2.5,
+        3,
+        3.5,
+        4,
+        4.5,
+        5,
+        5.5,
+        6
+      ],
+      "legacyMpPer3Seconds": [
+        0.8,
+        0.9,
+        1,
+        1.1,
+        1.2,
+        1.3,
+        1.4,
+        1.5
+      ],
+      "preserveNaturalRanksAndPredicates": true,
+      "requiresRunning": true,
       "balanceValidationPending": true
     }
   },
@@ -847,7 +907,7 @@
       "preserveEffectsCostsAndEligibility": true,
       "conversionDecision": 280
     },
-    "availabilityReviewStatus": "Accuracy/Vicious Stance selected passive talents under 279/280; effect nerfs and tier replacements pending"
+    "availabilityReviewStatus": "selected passive pair; balance and reviewed tier migration approved; runtime pending"
   },
   "approvedMainBarBindings": {
     "decision": 277,
@@ -919,7 +979,7 @@
   "approvedToggleTalentTierPlan": {
     "decision": 279,
     "canonicalRef": "global-design-rules.json#rules.accuracyViciousStanceTalentPair",
-    "status": "tier and gating approved; individual replacements pending",
+    "status": "reviewed tier migrations approved; runtime pending",
     "rootTalentPair": [
       256,
       312
@@ -927,7 +987,8 @@
     "tier": 15,
     "mutuallyExclusive": true,
     "operation": "selected_passive",
-    "conversionDecision": 280
+    "conversionDecision": 280,
+    "canonicalOfferSetsRef": "global-design-rules.json#rules.accuracyViciousStanceTalentPair.sharedOfferSets"
   },
   "passiveTalentEffects": {
     "256": {
@@ -945,9 +1006,9 @@
         "recurringMpPerLevel": 0.2,
         "sourceHandlerVerificationPending": true
       },
-      "balanceStatus": "approved by 281; tier migration and runtime pending",
+      "balanceStatus": "consolidated magnitude approved; gameplay/runtime validation pending",
       "approvedMagnitudeRef": "global-design-rules.json#rules.passiveConversions.approvedMagnitudes.256",
-      "balanceDecision": 281
+      "balanceDecision": 284
     },
     "312": {
       "decision": 280,
@@ -1007,8 +1068,9 @@
         "scope": "physical basic critical hits",
         "sourceHandlerVerificationPending": true
       },
-      "approvedMagnitude": null,
-      "balanceStatus": "significant nerf pending individual review"
+      "balanceStatus": "consolidated magnitude approved; gameplay/runtime validation pending",
+      "approvedMagnitudeRef": "global-design-rules.json#rules.passiveConversions.approvedMagnitudes.312",
+      "balanceDecision": 284
     }
   }
 }

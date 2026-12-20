@@ -1158,19 +1158,25 @@
       "sourceId": 290,
       "decisions": [
         30,
-        266
+        266,
+        288
       ],
       "approvedTalentOffers": [
         {
           "classId": 89,
           "tier": 35
+        },
+        {
+          "classId": 2,
+          "tier": 25
         }
       ],
       "naturalContributionMultiplier": 2,
       "stat": "personal flat P.Atk conditional on low HP",
       "preserveExistingProgressiveCurveAndThreshold": true,
       "curveAndThresholdValues": "pending balance",
-      "preserveNaturalRanks": true
+      "preserveNaturalRanks": true,
+      "tierException": "Gladiator level 25 fills migrated Vicious Stance vacancy; Dreadnought level 35 remains under 266."
     },
     "convertedSharedTalentRef": "global-design-rules.json#rules.accuracyViciousStanceTalentPair",
     "passiveConversionRef": "global-design-rules.json#rules.passiveConversions"
@@ -1182,11 +1188,7 @@
       "W": "Stun Attack",
       "E": "War Cry",
       "D": "Battle Roar",
-      "talents15": [
-        "Boost HP",
-        "Fast HP Recovery",
-        "Accuracy"
-      ]
+      "talents15Ref": "global-design-rules.json#rules.accuracyViciousStanceTalentPair.sharedOfferSets.warriorLevel15"
     },
     "gladiator": {
       "id": 2,
@@ -1197,9 +1199,10 @@
       "weapon": "dual swords",
       "talents25": [
         "Sonic Move",
-        "Vicious Stance",
+        "Final Frenzy",
         "Lionheart"
-      ]
+      ],
+      "finalFrenzyTalentRef": "warrior-design.json#sharedRules.finalFrenzySpecialization"
     },
     "warlord": {
       "id": 3,
@@ -1248,10 +1251,7 @@
         },
         "sharedHold": false,
         "freedMainBarSlot": "unassigned pending review",
-        "doesNotGrant": [
-          "Accuracy",
-          "Vicious Stance"
-        ]
+        "inheritedLevel15SelectedPassives": "global-design-rules.json#rules.accuracyViciousStanceTalentPair.sharedOfferSets.warriorLevel15"
       }
     },
     "duelist": {

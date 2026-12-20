@@ -88,7 +88,8 @@ class FighterReconciliationTests(unittest.TestCase):
         pending = [x for x in self.report["pendingTalentReviews"] if x["classId"] == 37]
         self.assertEqual(pending, [])
         replacement = next(x for x in self.report["approvedIndividualTalentReplacements"] if x["classId"] == 37)
-        self.assertEqual((replacement["legacyVacancyId"], replacement["choice"]["sourceId"]), (113,193))
+        self.assertEqual((replacement["legacyVacancyId"], replacement["choice"]["sourceId"]), (113,171))
+        self.assertEqual(replacement["supersededChoice"]["sourceId"], 193)
         registry, _ = shared.compile_design(shared.ROOT)
         self.assertEqual(shared.active_policies(registry, 113, 37)[0]["state"], "natural_only")
         archer = shared.read(shared.ROOT, "Shared/archer-design.json")["shared"]

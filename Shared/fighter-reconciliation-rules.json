@@ -202,7 +202,7 @@
   "limitations": [
     "Design keys are technical migration identifiers, not source IDs or runtime keys.",
     "Choices are unordered sets; no ability is automatically granted.",
-    "Unresolved talent slots remain unfilled. Existing legacy class JSON remains historical input until generator integration.",
+    "Unresolved talent slots remain unfilled where applicable. Existing legacy class JSON remains historical input until generator integration.",
     "The remaining effect-family uniqueness review is not reducible to identical names or source IDs."
   ],
   "approvedTierAllocations": [
@@ -383,15 +383,20 @@
       "tier": 25,
       "legacyVacancyId": 113,
       "choice": {
-        "sourceId": 193,
-        "name": "Critical Power"
+        "sourceId": 171,
+        "name": "Esprit"
       },
       "decisions": [
         211,
         267,
-        268
+        268,
+        291
       ],
-      "note": "Source ancestry verified; migrate missing natural passive eligibility separately. Natural Long Shot remains unchanged."
+      "note": "Decision 291 supersedes selected Critical Power from 268 due to the shared tier-15 cAtkAdd family. Natural Critical Power and Long Shot unchanged.",
+      "supersededChoice": {
+        "sourceId": 193,
+        "name": "Critical Power"
+      }
     },
     {
       "classId": 93,
@@ -439,71 +444,12 @@
   ],
   "reviewProgress": {
     "lastApprovedDecision": {
-      "decision": 281,
-      "option": "A",
-      "sourceId": 256,
-      "canonicalRef": "global-design-rules.json#rules.passiveConversions.approvedMagnitudes.256",
-      "balancePending": true
+      "decision": 291,
+      "authority": "owner-delegated",
+      "scope": "close six tier migrations plus two same-effect family conflicts",
+      "gameplayValidationPending": true
     },
-    "nextDecisionProposal": {
-      "status": "not approved",
-      "proposedDecision": 282,
-      "reviewKind": "passive_balance_review",
-      "sourceId": 312,
-      "name": "Vicious Stance",
-      "priorDecisions": [
-        279,
-        280,
-        281
-      ],
-      "question": "How much of the previous rank-scaled flat physical basic critical damage should remain as a permanent selected passive?",
-      "recommended": "A: retain one-third of each legacy rank bonus (66.7% reduction).",
-      "alternative": "B: retain one-half of each legacy rank bonus (50% reduction).",
-      "rationale": "Basic critical damage is permanent without MP; retain existing effect scope and rank progression without introducing bonus critical chance, skill critical damage or a new damage multiplier. Illustrative old rank endpoints 35 and 609; one-third approximately 12 and 203, one-half approximately 18 and 305. Exact rank mapping and gameplay validation remain pending.",
-      "oldMagnitude": [
-        35,
-        48,
-        64,
-        84,
-        109,
-        139,
-        166,
-        196,
-        229,
-        266,
-        306,
-        349,
-        379,
-        410,
-        443,
-        475,
-        509,
-        542,
-        576,
-        609
-      ],
-      "options": {
-        "A": {
-          "legacyRankBonusMultiplier": {
-            "numerator": 1,
-            "denominator": 3
-          }
-        },
-        "B": {
-          "legacyRankBonusMultiplier": {
-            "numerator": 1,
-            "denominator": 2
-          }
-        }
-      },
-      "scope": "physical basic critical hits only",
-      "rounding": "nearest integer, half up",
-      "requiresTalent": true,
-      "activationMp": 0,
-      "recurringMp": 0,
-      "binding": null,
-      "replacement": null
-    },
+    "nextDecisionProposal": null,
     "ownerCorrections": [
       {
         "decision": 278,
@@ -512,55 +458,7 @@
         "status": "binding owner direction",
         "effect": "exclude Power Break from all classes"
       }
-    ],
-    "suspendedDecisionProposal": {
-      "status": "not approved",
-      "proposedDecision": 280,
-      "reviewKind": "talent_pair_retained_choice",
-      "classId": 7,
-      "tier": 15,
-      "skillIds": [
-        256,
-        312
-      ],
-      "priorDecisions": [
-        234,
-        279
-      ],
-      "question": "Which existing level-15 Rogue talent remains alongside Accuracy and Vicious Stance?",
-      "recommended": "A: retain Quick Step (169); retire Boost Evasion and Critical Chance as selectable talents only.",
-      "alternative": "B: retain Boost Evasion (198); retire Critical Chance and Quick Step as selectable talents only. C: retain Critical Chance (137); retire Boost Evasion and Quick Step as selectable talents only.",
-      "rationale": "Quick Step offers a distinct mobility build versus precision or critical damage; preserve natural effects and approved rank predicates for unselected/retired talent variants. The Assassin and Warrior third choices require separate decisions.",
-      "options": {
-        "A": {
-          "retainSourceId": 169,
-          "retireSourceIds": [
-            198,
-            137
-          ]
-        },
-        "B": {
-          "retainSourceId": 198,
-          "retireSourceIds": [
-            137,
-            169
-          ]
-        },
-        "C": {
-          "retainSourceId": 137,
-          "retireSourceIds": [
-            198,
-            169
-          ]
-        }
-      },
-      "requiredOffers": [
-        256,
-        312
-      ],
-      "preserveNaturalPassives": true,
-      "replacement": null
-    }
+    ]
   },
   "rejectedTalentProposals": [
     {
@@ -575,8 +473,8 @@
   "approvedTierMigrationPlan": {
     "decision": 279,
     "canonicalRef": "global-design-rules.json#rules.accuracyViciousStanceTalentPair",
-    "status": "approved tier placement; individual choices pending",
-    "pendingReviews": [
+    "status": "all six reviewed tier migrations approved; playable export pending",
+    "approvedReviews": [
       {
         "classId": 7,
         "tier": 15,
@@ -591,7 +489,20 @@
         ],
         "chooseRetainedCount": 1,
         "replacedOfferCount": 2,
-        "state": "pending"
+        "state": "approved",
+        "approvedOffers": [
+          256,
+          312,
+          169
+        ],
+        "decision": 285,
+        "rationale": "Mobility vs accuracy vs basic-attack critical damage; retire only selectable evasion and critical chance.",
+        "retireOfferIds": [
+          198,
+          137
+        ],
+        "preserveNaturalPassives": true,
+        "canonicalOfferSetRef": "global-design-rules.json#rules.accuracyViciousStanceTalentPair.sharedOfferSets.rogueLevel15"
       },
       {
         "classId": 35,
@@ -607,7 +518,20 @@
         ],
         "chooseRetainedCount": 1,
         "replacedOfferCount": 2,
-        "state": "pending"
+        "state": "approved",
+        "approvedOffers": [
+          256,
+          312,
+          169
+        ],
+        "decision": 286,
+        "rationale": "Exact shared Rogue offer set; preserve natural Esprit and evasion.",
+        "retireOfferIds": [
+          198,
+          171
+        ],
+        "preserveNaturalPassives": true,
+        "canonicalOfferSetRef": "global-design-rules.json#rules.accuracyViciousStanceTalentPair.sharedOfferSets.rogueLevel15"
       },
       {
         "classId": 1,
@@ -623,7 +547,19 @@
         ],
         "chooseRetainedCount": 1,
         "replacedOfferCount": 1,
-        "state": "pending"
+        "state": "approved",
+        "approvedOffers": [
+          256,
+          312,
+          211
+        ],
+        "decision": 287,
+        "rationale": "Retain burst survivability instead of low-impact regeneration; natural Fast HP Recovery remains.",
+        "retireOfferIds": [
+          212
+        ],
+        "preserveNaturalPassives": true,
+        "canonicalOfferSetRef": "global-design-rules.json#rules.accuracyViciousStanceTalentPair.sharedOfferSets.warriorLevel15"
       },
       {
         "classId": 2,
@@ -635,7 +571,19 @@
         ],
         "retireOffer": 312,
         "replacedOfferCount": 1,
-        "state": "pending"
+        "state": "approved",
+        "approvedOffers": [
+          451,
+          290,
+          287
+        ],
+        "decision": 288,
+        "rationale": "Low-HP fighter specialization complements charge mobility and control resistance; reuse Final Frenzy rule 266 at the Gladiator tier (not a new tier for Dreadnought).",
+        "retireOfferIds": [
+          312
+        ],
+        "preserveNaturalPassives": true,
+        "canonicalSpecializationRef": "warrior-design.json#sharedRules.finalFrenzySpecialization"
       },
       {
         "classId": 8,
@@ -647,7 +595,19 @@
         ],
         "retireOffer": 312,
         "replacedOfferCount": 1,
-        "state": "pending"
+        "state": "approved",
+        "approvedOffers": [
+          171,
+          356,
+          137
+        ],
+        "decision": 289,
+        "rationale": "Sustained basic-attack critical chance vs positional Blow buff vs running sustain; distinct from critical damage.",
+        "retireOfferIds": [
+          312
+        ],
+        "preserveNaturalPassives": true,
+        "canonicalSpecializationRef": "rogue-design.json#talentSpecializations.criticalChance"
       },
       {
         "classId": 9,
@@ -659,7 +619,71 @@
         ],
         "retireOffer": 312,
         "replacedOfferCount": 1,
-        "state": "pending"
+        "state": "approved",
+        "approvedOffers": [
+          313,
+          137,
+          131
+        ],
+        "decision": 290,
+        "rationale": "Shared Critical Chance at 25 provides constant basic-attack DPS alternative to two timed buffs, not a simultaneous Snipe specialization.",
+        "retireOfferIds": [
+          312
+        ],
+        "preserveNaturalPassives": true,
+        "canonicalSpecializationRef": "rogue-design.json#talentSpecializations.criticalChance"
+      }
+    ],
+    "pendingReviews": [],
+    "additionalEffectFamilyReviews": [
+      {
+        "classId": 36,
+        "tier": 25,
+        "existingOffers": [
+          209,
+          193,
+          233
+        ],
+        "approvedOffers": [
+          209,
+          171,
+          233
+        ],
+        "retireOfferIds": [
+          193
+        ],
+        "decision": 291,
+        "state": "approved",
+        "preserveNaturalPassives": true,
+        "canonicalSpecializationRef": "rogue-design.json#talentSpecializations.esprit",
+        "rationale": "Critical Power and Vicious Stance both add cAtkAdd; use trained running sustain instead."
+      },
+      {
+        "classId": 37,
+        "tier": 25,
+        "existingOffers": [
+          208,
+          113,
+          233
+        ],
+        "previousApprovedOffers": [
+          208,
+          193,
+          233
+        ],
+        "approvedOffers": [
+          208,
+          171,
+          233
+        ],
+        "retireOfferIds": [
+          193
+        ],
+        "decision": 291,
+        "state": "approved",
+        "preserveNaturalPassives": true,
+        "canonicalSpecializationRef": "rogue-design.json#talentSpecializations.esprit",
+        "rationale": "Supersede 268 only as selectable talent; Long Shot and Critical Power remain natural."
       }
     ]
   }

@@ -160,13 +160,61 @@ def compile_review(root):
                    set(pair["eligibleRootClassIds"]) == roots and set(pair["reviewedRoots"]) == roots & set(rows) and
                    set(pair["unreviewedRoots"]) == roots - set(rows) and pair["unreviewedTreesRequireFullReview"],
                    "global toggle talent plan conflicts with source scope or selected tier")
-    for item in migration["pendingReviews"]:
+    # The legacy roster is pinned evidence; overlay approved tier offers rather than
+    # silently treating historical talent IDs as current playable authority.
+    migrations = migration["approvedReviews"] + migration["additionalEffectFamilyReviews"]
+    effective = {cid: [{sid} for sid in row["talents"]]
+                 for cid, row in rows.items() if row["level"] > 1}
+    for r in ledger["approvedIndividualTalentReplacements"]:
+        cid = r["classId"]
+        effective[cid] = [recon.choice_source_ids(r["choice"]) if x == {r["legacyVacancyId"]} else x
+                          for x in effective[cid]]
+    for item in migrations:
         cid = item["classId"]
-        shared.require(item["tier"] == rows[cid]["level"]+5 and item["existingOffers"] == rows[cid]["talents"],
-                       "talent tier migration no longer matches existing offers")
-        shared.require(item["state"] == "pending" and item["replacedOfferCount"] ==
-                       (len(set(item["requiredOffers"])-set(item["existingOffers"])) if "requiredOffers" in item else 1),
-                       "incorrect unresolved replacement count")
+        offers = item["approvedOffers"]
+        baseline = item.get("previousApprovedOffers", item["existingOffers"])
+        shared.require(item["state"] == "approved" and item["preserveNaturalPassives"] and
+                       item["tier"] == rows[cid]["level"] + 5 and item["existingOffers"] == rows[cid]["talents"] and
+                       len(offers) == len(set(offers)) == 3 and
+                       set(item["retireOfferIds"]) == set(baseline) - set(offers),
+                       f"invalid approved tier migration {cid}")
+        for sid in set(offers) - set(baseline):
+            shared.require(any(k.startswith(f"{sid}:") for k in resolved[str(cid)]["skills"]) and
+                           (sid in known_passives or sid in pair["sourceIds"]) and
+                           not any(x["state"] in ("excluded", "natural_only")
+                                   for x in shared.active_policies(registry, sid, cid)),
+                           f"new talent is not an eligible passive: {cid}/{sid}")
+        if "requiredOffers" in item:
+            shared.require(set(item["requiredOffers"]).issubset(offers), "missing shared pair")
+            file, pointer = item["canonicalOfferSetRef"].split("#")
+            definition = shared.read(root, "Shared/" + file)
+            for key in pointer.split("."):
+                definition = definition[key]
+            shared.require(offers == definition["sourceIds"] and cid in definition["classIds"] and
+                           item["tier"] == definition["tier"], "shared offer definition drift")
+        else:
+            shared.require(not set(offers) & set(pair["sourceIds"]), "later duplicate shared pair")
+            file, pointer = item["canonicalSpecializationRef"].split("#")
+            definition = shared.read(root, "Shared/" + file)
+            for key in pointer.split("."):
+                definition = definition[key]
+            shared.require(definition["sourceId"] in offers and
+                           {"classId": cid, "tier": item["tier"]} in definition["approvedTalentOffers"],
+                           "specialization definition drift")
+        effective[cid] = [{sid} for sid in offers]
+    shared.require(not migration["pendingReviews"] and len(migration["approvedReviews"]) == 6 and
+                   len(migration["additionalEffectFamilyReviews"]) == 2 and
+                   set(effective[7][0] | effective[7][1] | effective[7][2]) ==
+                   set(effective[35][0] | effective[35][1] | effective[35][2]),
+                   "reviewed migration incomplete")
+    for cid in rows:
+        chain = resolved[str(cid)]["chain"]
+        if not set(chain) & set(pair["reviewedRoots"]):
+            continue
+        options = [sid for ancestor in chain if ancestor in effective for choice in effective[ancestor] for sid in choice]
+        shared.require(len(options) == len(set(options)), f"repeated talent in reviewed ancestry {cid}")
+        shared.require(len(set(options) & {193, 312}) <= 1,
+                       f"duplicate cAtkAdd talent effect family in reviewed ancestry {cid}")
     toggle_inventory = shared.read(root, "Shared/toggle-review.json")
     conversion = shared.read(root, "Shared/global-design-rules.json")["rules"]["passiveConversions"]
     candidates = toggle_inventory["candidates"]
@@ -183,76 +231,31 @@ def compile_review(root):
                    all(not any(x["state"] == "passive_only" for x in shared.active_policies(registry,sid,1))
                        for sid in conversion["keepUnchanged"]),
                    "approved passive conversion policy changed")
-    accuracy = rogue["passiveTalentEffects"]["256"]
-    shared.require(conversion["approvedMagnitudes"]["256"] == {"decision":281,"option":"A","accuracy":1,"legacyAccuracy":3,"requiresTalent":True} and
-                   accuracy["approvedMagnitudeRef"] == pair["approvedMagnitudeRefs"]["256"] ==
-                   "global-design-rules.json#rules.passiveConversions.approvedMagnitudes.256" and
-                   accuracy["legacyToggleBaseline"]["accuracy"] == 3 and accuracy["requiresTalent"] and
-                   accuracy["activationMp"] == accuracy["recurringMp"] == 0 and accuracy["binding"] is None,
-                   "Accuracy approved balance or talent restriction changed")
-    if proposal.get("reviewKind") == "passive_balance_review":
-        effect = rogue["passiveTalentEffects"]["312"]
-        shared.require(proposal["sourceId"] == 312 and proposal["oldMagnitude"] == effect["legacyToggleBaseline"]["criticalDamageFlat"] and
-                       effect["approvedMagnitude"] is None and effect["requiresTalent"] and
-                       proposal["requiresTalent"] and proposal["activationMp"] == proposal["recurringMp"] == 0 and
-                       proposal["binding"] is None and proposal["scope"] == effect["legacyToggleBaseline"]["scope"] + " only" and
-                       proposal["options"] == {"A":{"legacyRankBonusMultiplier":{"numerator":1,"denominator":3}},
-                                               "B":{"legacyRankBonusMultiplier":{"numerator":1,"denominator":2}}} and
-                       progress["suspendedDecisionProposal"]["classId"] == 7,
-                       "Vicious Stance balance proposal must remain unapproved and preserve talent gating")
-    elif proposal.get("reviewKind") == "talent_pair_retained_choice":
-        target = next(x for x in migration["pendingReviews"] if x["classId"] == proposal["classId"])
-        shared.require(not pending and target["tier"] == proposal["tier"] == 15 and target["requiredOffers"] ==
-                       proposal["requiredOffers"] == [256,312] and proposal["preserveNaturalPassives"] and
-                       target["chooseRetainedCount"] == 1,
-                       "retained talent proposal does not match pending migration")
-        for option in proposal["options"].values():
-            shared.require({option["retainSourceId"]} | set(option["retireSourceIds"]) == set(target["existingOffers"]) and
-                           option["retainSourceId"] not in option["retireSourceIds"] and len(option["retireSourceIds"]) == 2,
-                           "retained choice would violate the three-offer tier")
-    else:
-        target = next((x for x in talent_reviews if x["classId"] == proposal["classId"]), None)
-        proposal_key = ("sourceOnlyCandidatesRequireEligibilityReview" if proposal.get("sourceOnlyReview")
-                        else "eligibleLegacyPassiveCandidates")
-        shared.require(target is not None, "next proposal target is not pending")
-        if proposal.get("activeSpecializationReview"):
-            cid, sid = proposal["classId"], proposal["sourceId"]
-            row = rows[cid]
-            chain = resolved[str(cid)]["chain"]
-            prior_talents = {x for ancestor in chain if ancestor in rows
-                             for x in rows[ancestor]["talents"]}
-            for approved_choice in ledger["approvedIndividualTalentReplacements"]:
-                if approved_choice["classId"] in chain:
-                    prior_talents.update(recon.choice_source_ids(approved_choice["choice"]))
-            archer = shared.read(root, "Shared/archer-design.json")
-            shared.require(
-                sid not in known_passives and sid not in prior_talents and (cid, sid) not in rejected and
-                any(k.startswith(f"{sid}:") for k in resolved[str(cid)]["skills"]) and
-                any(x["id"] == sid and x["key"] == proposal["linkedActiveBinding"] for x in row["skills"]) and
-                any(x["id"] == sid and cid in x["eligible"] for x in archer["sourceSkills"]) and
-                any(x["id"] == sid for x in archer["uniqueEffects"].values()) and
-                not any(p["state"] in ("excluded", "natural_only") for p in shared.active_policies(registry, sid, cid)) and
-                proposal["tier"] == row["level"] + 5 and
-                proposal["proposedDesignKey"].startswith("talent:") and
-                proposal["preserve"] == {"mpCost": True, "hpCost": True, "cooldown": True,
-                                          "range": True, "bowPredicate": True, "hpAtRelease": True,
-                                          "otherSkills": True, "lethalProbability": True} and
-                "proposedMpCostMultiplier" not in proposal and
-                proposal["damageProposalOptions"] == {
-                    "A": {"missingHpDamageBonusMultiplier": 1.5, "baseDamageMultiplier": 1},
-                    "B": {"missingHpDamageBonusMultiplier": 1.25, "baseDamageMultiplier": 1},
-                    "C": {"totalSkillDamageMultiplier": 1.2}},
-                "active specialization proposal lacks eligible reviewed binding or valid scope")
-        else:
-            shared.require(recon.choice_source_ids(proposal).issubset(
-                           {c["sourceId"] for c in target[proposal_key]}),
-                           "next proposal no longer matches reviewed candidates")
-        if "alternativeSourceId" in proposal:
-            shared.require(any(c["sourceId"] == proposal["alternativeSourceId"]
-                               for c in target["eligibleLegacyPassiveCandidates"]),
-                           "alternative proposal no longer matches reviewed candidates")
-    shared.require(proposal["status"] == "not approved" and proposal["replacement"] is None,
-                   "proposal must not select an unapproved talent")
+    magnitudes = conversion["approvedMagnitudes"]
+    shared.require(not conversion["balancePending"] and conversion["gameplayValidationPending"] and
+                   magnitudes["256"]["accuracy"] == 2 and magnitudes["256"]["legacyAccuracy"] == 3 and
+                   magnitudes["312"]["legacyRankBonusMultiplier"] == .6 and
+                   magnitudes["312"]["criticalDamageFlat"] ==
+                   [(3*x + 2)//5 for x in magnitudes["312"]["legacyCriticalDamageFlat"]] and
+                   magnitudes["312"]["legacyCriticalDamageFlat"] ==
+                   rogue["passiveTalentEffects"]["312"]["legacyToggleBaseline"]["criticalDamageFlat"] and
+                   magnitudes["312"]["scope"] == "physical basic critical hits only" and
+                   magnitudes["197"]["darkResistancePercent"] == [5,8] and
+                   magnitudes["288"]["flatPDefRanks"] == [36.54,48.33,63.63,76.95] and
+                   magnitudes["288"]["shieldBlockChanceMultiplier"] == 1.2 and
+                   magnitudes["322"]["additionalShieldDefenseEndpoints"] == [178.4,224] and
+                   not magnitudes["322"]["stacking"] and magnitudes["322"]["inheritsBasePassive"] == 288 and
+                   all(magnitudes[str(sid)]["requiresTalent"] == (sid in conversion["selectedTalentIds"])
+                       for sid in conversion["sourceIds"]),
+                   "consolidated approved passive magnitudes changed")
+    for sid in pair["sourceIds"]:
+        effect = rogue["passiveTalentEffects"][str(sid)]
+        shared.require(effect["approvedMagnitudeRef"] == pair["approvedMagnitudeRefs"][str(sid)] ==
+                       f"global-design-rules.json#rules.passiveConversions.approvedMagnitudes.{sid}" and
+                       effect["requiresTalent"] and effect["activationMp"] == effect["recurringMp"] == 0 and
+                       effect["binding"] is None, "selected passive reference or gating changed")
+    shared.require(proposal is None and progress["lastApprovedDecision"]["decision"] == 291,
+                   "reviewed tier migration should not leave a stale proposal")
     active_source = {x["id"]: x for x in shared.read(root, "fighter-active-effects-source.json")}
     vengeance = active_source[368]
     ultimate = active_source[110]
@@ -279,6 +282,8 @@ def compile_review(root):
                    "pendingTalentIssues": sum(len(x["issues"]) for x in talent_reviews),
                    "rogueInputConflictGroups": len(rogue["controlConflicts"]),
                    "pendingTierMigrationReviews": len(migration["pendingReviews"]),
+                   "approvedTierMigrationReviews": len(migration["approvedReviews"]),
+                   "approvedEffectFamilyReviews": len(migration["additionalEffectFamilyReviews"]),
                    "pendingTierMigrationOfferReplacements": sum(x["replacedOfferCount"] for x in migration["pendingReviews"]),
                    "advancedDefensiveVariantReviews": len(defense)},
         "talentReviews": talent_reviews,
@@ -293,6 +298,8 @@ def compile_review(root):
         "approvedPassiveConversions": conversion,
         "suspendedDecisionProposal": progress.get("suspendedDecisionProposal"),
         "pendingTierMigrationReviews": migration["pendingReviews"],
+        "approvedTierMigrationReviews": migration["approvedReviews"],
+        "approvedEffectFamilyReviews": migration["additionalEffectFamilyReviews"],
         "lastApprovedDecision": progress["lastApprovedDecision"],
         "ownerCorrections": progress.get("ownerCorrections", []),
         "nextDecisionProposal": proposal,
@@ -301,7 +308,7 @@ def compile_review(root):
             "Names are a collision signal, not effect-family equivalence. Verify semantic overlap and class/weapon predicates individually.",
             "Generic replaced starter masteries are excluded from this screening only; no gameplay decision is changed.",
             "Explicitly rejected talent proposals are excluded only for the reviewed class; natural effects are not changed. Authored active specialization proposals require verified class binding and ancestry; proposals do not grant or tune skills.",
-            "No automatic choice or playable export; preserve existing decisions until individual replacements are approved.",
+            "Approved migration overlays historical evidence; no playable export. Future unreviewed lineages still require review.",
         ],
     }
 

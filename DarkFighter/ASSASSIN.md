@@ -58,19 +58,19 @@ Choose one talent at each milestone. Each pick stays selected through later clas
 | Level | Class | Choice | Effect |
 |---|---|---|---|
 | 15 | Assassin | Quick Step (169) | Extra movement speed with either weapon, retained when the level-20 automatic rank enters. |
-| 15 | Assassin | Boost Evasion (198) | Extra Evasion with either weapon, retained when the level-20 automatic rank enters. |
-| 15 | Assassin | Esprit (171) | Extra HP and MP recovery during voluntary running displacement, including in combat. Applies to both specializations and both armor types. |
+| 15 | Assassin | Accuracy (256) | +2 Accuracy; selected zero-MP passive. Natural Boost Evasion remains unchanged. |
+| 15 | Assassin | Vicious Stance (312) | 60% of the original eligible-rank flat physical basic critical damage; no MP or input. |
 | 25 | Abyss Walker | Dagger Mastery (209) | Additional P. Atk. with dagger, persisted on Ghost Hunter alongside Assassination. |
-| 25 | Abyss Walker | Critical Power (193) | Additional critical damage on ordinary physical crits, including basic attacks. The bonus leaves blow success and lethal odds governed by their own rules. |
+| 25 | Abyss Walker | Esprit (171) | Adds 100% of natural flat HP/MP recovery during running, including in combat; preserves natural Critical Power. |
 | 25 | Abyss Walker | Light Armor Mastery (233) | Additional P. Def. and Evasion in light armor. The selected rank remains ready if a later grade restores light armor. |
 | 25 | Phantom Ranger | Bow Mastery (208) | Additional P. Atk. with bow, persisted on Ghost Sentinel alongside Archery. |
-| 25 | Phantom Ranger | Long Shot (113) | Additional bow basic-attack range on top of the automatic rank and later Archery. The personal range indicator reflects the full bonus. |
+| 25 | Phantom Ranger | Esprit (171) | Same shared running recovery specialization; natural Long Shot and Critical Power unchanged. |
 | 25 | Phantom Ranger | Light Armor Mastery (233) | Additional P. Def. and Evasion in light armor. The selected rank remains ready if a later grade restores light armor. |
 | 35 | Ghost Hunter | Skill Mastery (330) | Chance of immediate reuse for an eligible cast or double duration for the eligible Blinding Blow self-buff. |
-| 35 | Ghost Hunter | Wisdom (328) | Resistance to hold/root, sleep and mental effects. |
+| 35 | Ghost Hunter | Assassination (432) | Specialize natural Blow-success component only; no Lethal increase (270). |
 | 35 | Ghost Hunter | Acrobatic Move (225) | Additional Evasion during voluntary running displacement, including in combat. |
 | 35 | Ghost Sentinel | Skill Mastery (330) | Chance of immediate reuse for an eligible cast or double duration for the eligible Dead Eye self-buff. The Attack Speed tradeoff lasts as long as the buff. |
-| 35 | Ghost Sentinel | Wisdom (328) | Resistance to hold/root, sleep and mental effects. |
+| 35 | Ghost Sentinel | Fatal Counter Mastery | +50% of the existing missing-HP damage bonus component, not total damage (272). |
 | 35 | Ghost Sentinel | Acrobatic Move (225) | Additional Evasion during voluntary running displacement, including in combat. |
 
 Esprit and Acrobatic Move use the same running check as Human Fighter descendants. Attempting to run into a wall or undergoing forced movement does not qualify. Acrobatic Move can coexist with Esprit because they affect different stats. Skill Mastery follows the shared STR-linked proc rules. It may reset Stunning Shot or Bluff, and neither the stun nor Target Lockout duration can double. A reset makes either variant of the shared slot eligible for the next cast. R is outside the proc pool. The Wisdom talent gives the same resistances as the Human Fighter version. [Esprit](https://lineage2wiki.org/interlude/skill/171/esprit/) · [Skill Mastery](https://l2interlude.com/en/skill/skill-mastery/) · [Abyss Walker passive tree](https://l2sanctum.net/wiki/interlude/classes/abyss-walker)
@@ -124,3 +124,21 @@ Offer Accuracy (256) and Vicious Stance (312) as mutually exclusive selected tal
 
 ### Decision 280 — Shared talent definitions and passive conversions (owner approved with balance amendment)
 Define shared talent identity, effect, offered tier and eligibility once; class trees reference the canonical definition, with explicit unique exceptions only. Convert Accuracy (256), Vicious Stance (312), Holy Armor (197), Guard Stance (288) and Shield Fortress (322) to zero-MP passives with no manual input. Preserve selected talent gates for Accuracy/Vicious Stance (global mutually exclusive level-15 plan 279) and Holy Armor; preserve natural acquisition and equipment predicates for Guard Stance and its Shield Fortress evolution. The latter is one evolving passive, not two stacking grants. Remove activation and recurring MP costs, manual toggling and action slots; preserve unrelated abilities and no dynamic compaction. Riposte Stance (340) and Focus Attack (317) are deliberately unchanged because their tactical modes are distinct. Timed active buffs and shot-resource controls remain unchanged. Owner requires significant individual nerfs before conversion values can be exported; every old magnitude is historical baseline only, not approved passive strength. No automatic extra passive specialization multiplier. Review all five magnitudes case by case, then resume shared tier migrations. Unreviewed future trees still require operation-type audit and design review. No runtime or playable grant yet.
+
+### Decisions 281–284 — Consolidated passive balance (owner-approved revision)
+Final approved analytical magnitudes supersede previous individual proposals and Accuracy +1: Accuracy (256) +2; Vicious Stance (312) 60% of the old flat basic-attack critical damage per eligible rank, rounded half up (+21 to +365); Holy Armor (197) 5%/8% Dark resistance; Guard Stance (288) 30% of original flat P.Def (36.54/48.33/63.63/76.95) and shield block chance multiplier 1.20; Shield Fortress (322) 40% of original additional shield defense (+178.4 to +224), inheriting the base without duplicated stacking. All five: zero MP, no action slot, selection/natural acquisition and source predicates preserved. Riposte Stance and Focus Attack unchanged. Canonical magnitudes: [global design rules](../Shared/global-design-rules.json). Actual gameplay verification remains pending.
+
+### Decision 287 — Warrior level-15 talent migration (owner-delegated)
+Retain Boost HP (211) alongside Accuracy (256) and Vicious Stance (312); remove Fast HP Recovery (212) only as a selectable talent. Preserve both natural contributions and rank eligibility. The +100% natural flat HP specialization (169) supports a distinct durability build: +150 HP Duelist / +480 Dreadnought at MOBA 40; the old recovery talent's maximum increment is only +4 HP per 3s. No new HP scaling.
+
+### Decision 288 — Gladiator level-25 talent migration (owner-delegated)
+Replace Vicious Stance (312), now offered at level 15, with Final Frenzy (290). Retain Sonic Move (451) and Lionheart (287). Reuse the approved 266 low-HP specialization: add 100% of the natural conditional flat P.Atk contribution at actual HP and rank, never multiply whole P.Atk; preserve existing low-HP curve and threshold. Different from the other mobility/control-resistance choices. Gladiator tier 25 is an explicit lineage placement; Dreadnought tier 35 remains unchanged. Curve and gameplay balance pending.
+
+### Decision 289 — Treasure Hunter level-25 talent migration (owner-delegated)
+Replace Vicious Stance with Critical Chance (137), reusing decision 176's +100% natural base-relative critical-rate contribution (not whole crit chance, no Blow/critical damage increase). Retain Esprit (171) for running sustain and Focus Chance (356) for positional Blow success. A sustained physical-basic-attack alternative to positional burst or sustain. Natural Critical Chance and all other natural ranks remain intact.
+
+### Decision 290 — Hawkeye level-25 talent migration (owner-delegated)
+Replace Vicious Stance with the same canonical level-25 Critical Chance (137) specialization as Treasure Hunter; retain Snipe (313) and Hawk Eye (131). Its sustained basic-attack crit-rate bonus is an alternative to timed offensive buffs; same-tier choices cannot stack with each other. Preserve rank and bow gating, and no added range (267/273). No new activation.
+
+### Decision 291 — Critical-damage effect-family collision (owner-delegated)
+Vicious Stance (312) and Critical Power (193) both add flat cAtkAdd in the pinned source and in the approved basic-attack critical specialization. Under 234, the new shared level-15 pair cannot be followed by a second selectable critical-damage specialization. Replace selected Critical Power at level 25 in Abyss Walker (36) and Phantom Ranger (37) with Esprit (171): +100% of natural flat HP/MP running recovery contribution under 195; same running predicate, rank eligibility, no new action, no whole-resource multiplier. Keep the dagger/bow mastery and Light Armor Mastery alternatives; preserve natural Critical Power and Long Shot. Supersede only the selectable Critical Power grants 211/268. No change to natural skills, other talent tiers, controls or source data. Tier-25 Esprit uses the existing shared effect, including Treasure Hunter; retain prior Sagittarius tier-35 offer. Six requested tier migrations and two discovered effect-family migrations are complete in reviewed Human/Dark Fighter design. Elf/Orc remain source eligibility only; gameplay tuning, playable generator and Unity integration pending.

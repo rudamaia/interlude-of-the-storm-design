@@ -117,12 +117,15 @@
       {
         "scope": [
           36,
-          37
+          37,
+          108,
+          109
         ],
-        "state": "approved_policy_reference",
+        "state": "natural_only",
         "decisions": [
           211,
-          268
+          268,
+          291
         ],
         "ref": "rogue-design.json#talentSpecializations.criticalPower"
       }
@@ -211,12 +214,14 @@
     "290": [
       {
         "scope": [
+          2,
           89
         ],
         "state": "approved_policy_reference",
         "decisions": [
           30,
-          266
+          266,
+          288
         ],
         "ref": "warrior-design.json#sharedRules.finalFrenzySpecialization"
       }
@@ -491,6 +496,39 @@
           280
         ],
         "ref": "global-design-rules.json#rules.passiveConversions"
+      }
+    ],
+    "137": [
+      {
+        "scope": [
+          8,
+          9,
+          93,
+          92
+        ],
+        "state": "approved_policy_reference",
+        "decisions": [
+          176,
+          289,
+          290
+        ],
+        "ref": "rogue-design.json#talentSpecializations.criticalChance"
+      }
+    ],
+    "171": [
+      {
+        "scope": [
+          8,
+          36,
+          37,
+          92
+        ],
+        "state": "approved_policy_reference",
+        "decisions": [
+          195,
+          291
+        ],
+        "ref": "rogue-design.json#talentSpecializations.esprit"
       }
     ]
   }
