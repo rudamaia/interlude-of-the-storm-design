@@ -778,8 +778,8 @@
       "status": "resolved",
       "resolutionDecision": 275,
       "resolution": {
-        "256": 1,
-        "131": 3
+        "131": 3,
+        "256": 1
       }
     },
     {
@@ -803,10 +803,10 @@
       "status": "resolved",
       "resolutionDecision": 276,
       "resolution": {
-        "256": 1,
-        "312": 2,
         "77": 3,
-        "91": 4
+        "91": 4,
+        "256": 1,
+        "312": 2
       }
     },
     {
@@ -884,8 +884,12 @@
           9,
           92
         ],
-        "auxiliary": 3,
-        "requiresSelectedTalent": true
+        "auxiliary": null,
+        "requiresSelectedTalent": true,
+        "historicalAuxiliary": 3,
+        "operation": "selected_talent_passive",
+        "conversionDecision": 302,
+        "preserveBothSourceEffectAndPenalty": true
       }
     ],
     "preserveEffectsCostsAndEligibility": true,
@@ -914,7 +918,8 @@
       },
       "canonicalRef": "self-buff-policy.json"
     },
-    "availabilityReviewStatus": "selected passive pair; balance and reviewed tier migration approved; runtime pending"
+    "availabilityReviewStatus": "selected passive pair; balance and reviewed tier migration approved; runtime pending",
+    "hawkEyePassiveDecision": 302
   },
   "approvedMainBarBindings": {
     "decision": 277,
@@ -945,8 +950,8 @@
     },
     "weapons": {
       "16": "Dagger",
-      "96": "Dagger",
       "56": "Bow",
+      "96": "Dagger",
       "101": "Bow"
     },
     "independentCooldowns": true,

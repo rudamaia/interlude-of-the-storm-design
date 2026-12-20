@@ -488,10 +488,11 @@
         92
       ],
       "accuracyAuxiliary": null,
-      "hawkEyeAuxiliary": 3,
+      "hawkEyeAuxiliary": null,
       "canonicalRef": "rogue-design.json#approvedAuxiliaryBindings",
       "preserveTalentGate": true,
-      "conversionDecision": 280
+      "conversionDecision": 280,
+      "hawkEyePassiveDecision": 302
     },
     "assassinAuxiliaryReview": {
       "decision": 276,
@@ -824,6 +825,47 @@
       "rationale": "Original 1200-second buff could be renewed every 6 seconds, so continuous uptime was already feasible. Conversion removes upkeep input only; retain full original magnitude and rank gates, no automatic balancing nerf.",
       "noFallbackDuplicate": true,
       "retainPreviousDecisions": true,
+      "gameplayBalanceValidationPending": true
+    },
+    "hawkEyeDecision302": {
+      "decision": 302,
+      "status": "approved owner request",
+      "sourceId": 131,
+      "name": "Hawk Eye",
+      "classIds": [
+        9,
+        92
+      ],
+      "sourceAcquiringClassId": 9,
+      "sourceRankLevels": [
+        40,
+        49,
+        58
+      ],
+      "sourceDurationSeconds": 300,
+      "sourceReuseSeconds": 10,
+      "sourceCastSeconds": 1.5,
+      "sourceMpCost": [
+        18,
+        22,
+        27
+      ],
+      "operation": "selected_talent_passive",
+      "talentChoiceId": 131,
+      "approvedTalentTier": 25,
+      "naturalWithoutSelection": false,
+      "activationCost": 0,
+      "requiresManualInput": false,
+      "sourceEffect": {
+        "accuracyFlat": [
+          6,
+          8,
+          10
+        ],
+        "physicalDefenseMultiplier": 0.9
+      },
+      "source": "Reference/interlude-c6/skills/0100-0199.json",
+      "rationale": "Original 300-second buff was renewable after 10 seconds; remove repetitive renewal, but preserve both +Accuracy and 10% P.Def penalty and the owner-approved level-25 talent choice. Not a blanket Archer natural skill.",
       "gameplayBalanceValidationPending": true
     }
   },

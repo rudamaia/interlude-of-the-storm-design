@@ -891,3 +891,7 @@ Source audit in [Archer buff uptime](../design/archer-buff-uptime-audit.md): Rap
 
 ### Archer follow-up audit (no new approval)
 Rapid Shot 99 is already a reduced approved fallback passive (decision 292), so its 1200s/10s source evidence does not reopen its magnitude. Hawk Eye 131 is 300s/10s but trades 10% P.Def for +6/+8/+10 Accuracy: permanent conversion would remove tactical opt-out. Keep current selected active design until explicit review. Detailed comparisons: `docs/design/archer-buff-uptime-audit.md`.
+
+
+## Decision 302 — Hawk Eye converted to selected passive
+Owner directly approved Hawk Eye 131 conversion; preserve level-25 Hawkeye talent selection, original rank Accuracy +6/+8/+10 and P.Def penalty ×0.90, remove legacy auxiliary 3 recast. Original C6 duration 300s and reuse 10s: sustainable permanent upkeep already. Do not grant 131 unconditionally to Sagittarius or other Archer branches: it is selected only with the relevant talent choice. Canonical `Shared/archer-design.json#shared.hawkEyeDecision302`. Rapid Shot 99 remains previously approved 4%/6% bow attack speed fallback; original source was 8%/12%, lasting 1200s/reuse 10s, and is not reopened. Verification by GitHub Actions required. No Unity changes.

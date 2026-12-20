@@ -556,6 +556,35 @@
         ]
       },
       "fullMagnitudeRationale": "Sustainable nominal 100% active-buff uptime under original 1200s duration and 6s reuse. Passive is input cleanup, not a numerical buff."
+    },
+    "hawkEyeSelectedPassive": {
+      "decision": 302,
+      "sourceId": 131,
+      "classes": [
+        9,
+        92
+      ],
+      "talentTier": 25,
+      "requiresSelection": true,
+      "originalSourceRankLevels": [
+        40,
+        49,
+        58
+      ],
+      "activeToPassive": true,
+      "originalEffect": {
+        "accuracyFlat": [
+          6,
+          8,
+          10
+        ],
+        "physicalDefenseMultiplier": 0.9
+      },
+      "zeroActivationCost": true,
+      "noAuxiliarySlot": true,
+      "originalDurationSeconds": 300,
+      "originalReuseSeconds": 10,
+      "source": "Shared/archer-design.json#shared.hawkEyeDecision302"
     }
   },
   "pending": [

@@ -935,3 +935,7 @@ Approved conversion to a natural passive in source-eligible Human and Elf Archer
 
 ### Post-301 Archer short buff uptime audit (source evidence only)
 Pinned C6: Rapid Fire (413) 120s/180s, ×1.20 attack speed and −300 bow range; Dead Eye (414) 120s/180s, ×0.80 bow attack speed and increased P.Atk/accuracy/crit damage. Both have at least 60s downtime under original reuse, and should retain active timing in the current design. This is not an authorized numerical MOBA revision. Pain (417) is instant HP-to-MP conversion, not a sustainable buff. See `docs/design/archer-buff-uptime-audit.md`.
+
+
+### Decision 302 — Hawk Eye uptime conversion
+Hawk Eye (131) is a **selected** level-25 Hawkeye talent, not an unconditional Archer passive. Original +6/+8/+10 Accuracy and −10% P.Def are permanently active only when selected, as its original 300s/10s duration/reuse already allowed continuous upkeep. Original ranks and source eligibility preserved; auxiliary cast removed. Audit the always-on defensive trade-off and selected-talent UI in subsequent gameplay validation. Original Rapid Shot 99 source effect +8%/+12% bow attack speed; existing approved fallback conversion uses +4%/+6% and remains unchanged (#292).

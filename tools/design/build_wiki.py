@@ -206,8 +206,12 @@ def build_data():
             if cid=='2':
                 slots.append({'key':'E','id':287,'talent':287,'decision':294})
             for b in rogue['approvedAuxiliaryBindings']['classSpecificBuffs']:
-                if r['id'] in b['classIds']:
+                if r['id'] in b['classIds'] and b.get('auxiliary') is not None:
                     slots.append({'key':str(b['auxiliary']),'id':b['sourceId'],'talent':b['sourceId'],'decision':275})
+            # Decision 302: Hawk Eye remains a level-25 talent choice; it is a
+            # passive only *when selected*. Never add 131 to unconditional natural.
+            if cid in ('9','92') and '131' in c['talents']:
+                c['selectedPassiveTalents'] = [131]
             # Only previously present natural defense conversions, plus inherited approved guard.
             eligible_guard = {sid for a in c['ancestry'] for sid, *_ in source['classes'].get(a, []) if sid in (288,322)}
             if 4 in [int(a) for a in c['ancestry']]:
@@ -289,6 +293,9 @@ def build_data():
             tap_e = next((slot.get('id') for slot in slots if slot['key'] == 'E'), None)
             bindings['E'] = {'tap': tap_e, **shared_bow['bindings']['E']}
         slot_override(slots, bindings, 299, {str(sid): ['Bow'] for sid in (19, 101, 314, 343, 354)})
+        if class_id in (9, 92):
+            # Selected talent 131 has no repeatable auxiliary cast after #302.
+            slots[:] = [slot for slot in slots if slot.get('id') != 131]
         # Decisions 300 and 301: original source rank eligibility, never a free grant to a
         # source-ineligible class. Inherited acquisition is checked across ancestry.
         resource = archer['shared']['resourcePassiveConversion']

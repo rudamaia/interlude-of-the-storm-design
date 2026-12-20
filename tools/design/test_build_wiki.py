@@ -166,6 +166,21 @@ class WikiTests(unittest.TestCase):
             self.assertNotIn('416',self.c[cid]['natural'])
             self.assertNotIn('416',self.c[cid]['resourcePassiveRanks'])
 
+    def test_decision_302_hawk_eye_selected_passive(self):
+        from build_wiki import read
+        decision = read('Shared/archer-design.json')['shared']['hawkEyeDecision302']
+        self.assertEqual(decision['sourceEffect']['accuracyFlat'], [6, 8, 10])
+        self.assertEqual(decision['sourceEffect']['physicalDefenseMultiplier'], 0.9)
+        for cid in ('9', '92'):
+            c = self.c[cid]
+            # Selection remains a talent offer; never a globally granted natural.
+            self.assertIn('131', c['talents']) if cid == '9' else None
+            self.assertFalse(any(slot.get('id') == 131 for slot in c['slots']))
+            self.assertNotIn('131', c['natural'])
+        self.assertEqual(self.c['9']['selectedPassiveTalents'], [131])
+        self.assertFalse(self.c['9']['bar'][7]['tap'])
+        self.assertNotIn('131', self.c['24']['natural'])
+
     def test_owned_asset_mapping(self):
         from build_wiki import load_icon_assets, ROOT
         import json
