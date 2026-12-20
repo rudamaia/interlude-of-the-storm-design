@@ -41,3 +41,34 @@ class WikiTests(unittest.TestCase):
                 self.assertEqual(len(c['talents']),len(set(c['talents'])))
             for cid in c['ancestry']:
                 self.assertIn(cid,self.c)
+
+    def test_physical_keys_not_duplicate_tiles(self):
+        for c in self.c.values():
+            if not c['reviewed']: continue
+            self.assertEqual([g['key'] for g in c['bar']], list('QWEDR1234'))
+            variants = [s for g in c['bar'] for mode in ('tap','hold') for s in g[mode]]
+            self.assertCountEqual(variants,c['slots'])
+        for cid in ('0','31'):
+            q=self.c[cid]['bar'][0]
+            self.assertEqual([s['id'] for s in q['tap']],[3,16,56])
+            self.assertFalse(q['hold'])
+            self.assertFalse(any('Polearm' in s['weapons'] for s in q['tap']))
+        self.assertEqual([(s.get('minCharges',0),s.get('maxCharges')) for s in self.c['2']['bar'][0]['tap']],[(0,1),(2,2),(3,None)])
+
+    def test_approved_bindings_and_predicates(self):
+        for cid in ('7','35'):
+            q,w,*_=self.c[cid]['bar']
+            self.assertEqual(q['tap'][0]['weapons'], ['Dagger'])
+            self.assertEqual(w['tap'][0]['weapons'], ['Bow'])
+            self.assertEqual(w['hold'][0]['weapons'], ['Bow'])
+            self.assertEqual(bool(q['hold']),cid=='7')
+        for cid in ('3','89'):
+            self.assertEqual(self.c[cid]['bar'][5]['tap'][0]['id'],317)
+            self.assertEqual(self.c[cid]['bar'][6]['tap'][0]['talent'],130)
+        for cid in ('9','92'):
+            d=self.c[cid]['bar'][3]
+            self.assertFalse(d['tap'])
+            self.assertEqual(d['hold'][0]['talent'],313)
+        t=self.c['106']['bar']
+        self.assertEqual([(g['tap'][0]['id'],g['hold'][0]['id']) for g in t[:5]],
+                         [(28,18),(122,129),(401,352),(105,289),(402,279)])

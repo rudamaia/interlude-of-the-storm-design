@@ -51,6 +51,21 @@ function rankTable(rows){
  if(!values.length)return '<p>Sem aquisições diretas registradas.</p>';
  return '<div class="table-scroll"><table><thead><tr><th>Nível fonte</th><th>Habilidade</th><th>Ranks</th></tr></thead><tbody>'+values.map(r=>'<tr><td>'+r.level+'</td><td>'+skillLink(r.id)+'</td><td>'+r.ranks.join(', ')+'</td></tr>').join('')+'</tbody></table></div>';
 }
+function renderBar(c,weapon=''){
+ function mode(group,kind){
+  const variants=group[kind].filter(s=>!weapon||!s.weapons?.length||s.weapons.includes(weapon));
+  if(!variants.length)return '<div class="bar-mode empty"><span class="mode-label">'+(kind==='tap'?'Pressionar':'Segurar')+'</span><small>'+(group[kind].length?'Indisponível com '+e(weapon):'—')+'</small></div>';
+  return '<div class="bar-mode"><span class="mode-label">'+(kind==='tap'?'Pressionar':'Segurar')+'</span>'+variants.map(s=>{
+   const charges=s.minCharges!=null||s.maxCharges!=null?(s.maxCharges==null?s.minCharges+'+ cargas':s.minCharges===s.maxCharges?s.minCharges+' cargas':(s.minCharges??0)+'–'+s.maxCharges+' cargas'):null;
+   const detail=[s.weapons?.join(' / '),charges,s.talent?'Requer talento selecionado':null,s.decision?'Decisão #'+s.decision:'Base legada'].filter(Boolean).join(' · ');
+   return '<div class="bar-variant">'+(s.id?(s.label&&s.label!==name(s.id)?'<a href="#skill/'+encodeURIComponent(s.id)+'">'+e(s.label)+'</a>':skillLink(s.id)):'<strong>'+e(s.label)+'</strong>')+'<small>'+e(detail)+'</small></div>';
+  }).join('')+'</div>';
+ }
+ function group(g){
+  return '<section class="slot '+(!g.tap.length&&!g.hold.length?'vacant':'')+'"><header><span class="key">'+e(g.key)+'</span>'+(!g.tap.length&&!g.hold.length?'<small>Livre</small>':'')+'</header>'+mode(g,'tap')+(g.hold.length?mode(g,'hold'):'')+'</section>';
+ }
+ return '<div class="slot-grid main-bar">'+c.bar.slice(0,5).map(group).join('')+'</div><h3 class="bar-heading">Atalhos auxiliares</h3><div class="slot-grid aux-bar">'+c.bar.slice(5).map(group).join('')+'</div>';
+}
 function classPage(c){
  const path=c.ancestry.map(k=>classLink(cls(k))).join(' <span>›</span> ');
  let html='<div class="crumb">'+path+'</div>'+hero(c.name,(races[c.race]||c.race)+' · '+(c.reviewed?'Progressão de design e reconciliações aprovadas.':'Árvore fonte; as decisões de MOBA desta classe ainda não foram revisadas.'),'<div class="actions">'+suggestion('Design: '+c.name,'Classe #'+c.id+' — '+c.name+'\nMudança sugerida:\nRacional:')+'</div>','Classe '+c.id)+status(c);
@@ -59,9 +74,10 @@ function classPage(c){
  if(c.reviewed){
   html+='<h2>Equipamento</h2><div class="pills">'+[...c.weapons,...c.armor,'Shield: '+c.shield].map(v=>'<span class="pill">'+e(v)+'</span>').join('')+'</div><h2>Talentos ao longo da build</h2>';
   for(const k of c.ancestry){const a=cls(k);if(!a.reviewed)continue;html+='<div class="panel" style="margin-bottom:10px"><h3>Nível '+a.tier+' · '+e(a.name)+'</h3>'+(a.level===1?'<p>Tattoo · nenhum talento de classe.</p>':'<p>Escolher um; escolha permanece após evolução.</p>'+pills(a.talents))+'</div>'}
-  html+='<h2>Barra de habilidades</h2><div class="note">Kit de referência legado com reconciliações explícitas. Não é uma exportação jogável; bindings e concessões não confirmados permanecem sujeitos à revisão. Slot livre não implica nova habilidade.</div><div class="slot-grid">';
-  for(const s of c.slots){html+='<div class="slot"><span class="key">'+e(s.key)+'</span>'+(s.id?skillLink(s.id):'<strong>'+e(s.label)+'</strong>')+'<small>'+e([s.weapons?.join('/'),s.talent?'Talento selecionado':null,s.decision?'Decisão #'+s.decision:'Base legada',s.minCharges?'Mín. '+s.minCharges+' cargas':null,s.maxCharges?'Máx. '+s.maxCharges+' cargas':null].filter(Boolean).join(' · '))+'</small></div>'}
-  html+='</div><h2>Passivas naturais</h2><p>Registro de passivas da classe, com os fallbacks naturais reconciliados. Não confundir aquisição fonte com concessão automática.</p>'+pills([...new Set(c.natural)]);
+  html+='<h2>Barra de habilidades</h2><p>Uma posição por tecla. Variantes dependem da arma, cargas ou tempo de pressão. Tap e Hold têm cooldowns independentes.</p>';
+  if(c.weapons.length>1)html+='<label class="weapon-filter">Arma equipada <select id="barWeapon"><option value="">Todas as variantes</option>'+c.weapons.map(w=>'<option value="'+e(w)+'">'+e(w)+'</option>').join('')+'</select></label>';
+  html+='<div id="classBar">'+renderBar(c)+'</div>';
+  html+='<h2>Passivas naturais</h2><p>Registro de passivas da classe, com os fallbacks naturais reconciliados. Não confundir aquisição fonte com concessão automática.</p>'+pills([...new Set(c.natural)]);
   if(c.fallbacks.length)html+='<h2>Fallbacks compartilhados</h2><p>Zero MP e nenhum botão. Talentos continuam exigindo seleção. Equipamento e rank continuam condicionando o efeito.</p>'+pills(c.fallbacks)+'<p><a href="#buffs">Ver as famílias de supressão →</a></p>';
  }else{html+='<div class="note">Nenhum talento, slot, nível de match ou concessão criada automaticamente. Abaixo estão apenas os dados de aquisição da fonte.</div>'}
  html+='<h2>Aquisição original por etapa</h2><p>Níveis da fonte, não níveis de partida do MOBA. Abra os ancestrais para examinar sua contribuição.</p>';
@@ -123,6 +139,7 @@ function render(){
  const [section,id]=current();
  for(const a of document.querySelectorAll('.top nav a')){const active=a.getAttribute('href')==='#'+(section==='class'?'classes':section==='skill'?'skills':section);if(active)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')}
  root.innerHTML=section==='class'&&C[id]?classPage(C[id]):section==='skill'?skillPage(id):section==='skills'?skills():section==='buffs'?buffs():section==='rules'?rules():overview();
+ if(section==='class'&&C[id]?.reviewed){const select=document.querySelector('#barWeapon');if(select)select.addEventListener('change',()=>{document.querySelector('#classBar').innerHTML=renderBar(C[id],select.value)})}
  if(section==='skills'){renderSkillList();document.querySelector('#skillSearch').addEventListener('input',renderSkillList)}
  showTree();window.scrollTo(0,0);
 }

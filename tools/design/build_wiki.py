@@ -6,6 +6,16 @@ import shutil
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
+MAIN_KEYS = ('Q', 'W', 'E', 'D', 'R')
+AUX_KEYS = ('1', '2', '3', '4')
+
+def group_slots(slots):
+    groups = {key: {'key': key, 'tap': [], 'hold': []} for key in MAIN_KEYS + AUX_KEYS}
+    for slot in slots:
+        hold = slot['key'].startswith('Hold ')
+        key = slot['key'].removeprefix('Hold ')
+        groups[key]['hold' if hold else 'tap'].append(slot)
+    return list(groups.values())
 
 def read(path):
     return json.loads((ROOT / path).read_text())
@@ -42,7 +52,7 @@ def build_data():
             parent = hierarchy[cid]['parent']
             cid = str(parent) if parent is not None else None
         return out
-    def slot_override(slots, bindings, decision):
+    def slot_override(slots, bindings, decision, weapons=None):
         for key,val in bindings.items():
             slots[:] = [s for s in slots if s['key'] not in (key,'Hold '+key)]
             for mode,name in (val.items() if isinstance(val,dict) else [('tap',val)]):
@@ -50,6 +60,7 @@ def build_data():
                 slot = {'key': ('Hold ' if mode=='hold' else '')+key, 'decision':decision}
                 if isinstance(name,int): slot['id']=name
                 else: slot['label']=name
+                if weapons and str(name) in weapons: slot['weapons']=[weapons[str(name)]]
                 slots.append(slot)
     nodes = {}
     for cid, h in hierarchy.items():
@@ -83,12 +94,35 @@ def build_data():
             # Also remove globally excluded source IDs even in legacy slots.
             slots=[s for s in slots if s['id'] not in exclude]
             if cid in ('7','35'):
-                slot_override(slots,rogue['approvedMainBarBindings']['bindings'][cid],277)
+                slot_override(slots,rogue['approvedMainBarBindings']['bindings'][cid],277,rogue['approvedMainBarBindings']['weapons'])
             if cid in ('32','33','106'):
                 for key in ['palus','shillien','templar']:
                     item=knight['darkOverrides'][key]
                     if item['classId']==r['id']:
                         slot_override(slots,item.get('bindings',{'E':item.get('E')}),item.get('decision',251))
+            if cid=='33':
+                for s in slots:
+                    if s['key'] in ('W','Hold W'): s['decision']=244
+                    elif s['key']=='E': s.update(decision=245,id=401,label='Judgment (evolui Sting)')
+                    elif s['key'] in ('D','Hold D'): s['decision']=242
+                    elif s['key'] in ('R','Hold R'): s['decision']=246
+            if cid=='106':
+                # W/D inherit approved SK evolutions; R explicitly applies to both (#246).
+                slot_override(slots,{'Q':{'tap':28,'hold':18},'W':{'tap':122,'hold':129},
+                                     'D':{'tap':105,'hold':289},'R':{'tap':402,'hold':279}},246)
+                # Cite the specific decisions instead of attributing all inherited slots to #246.
+                for s in slots:
+                    if s['key']=='Q': s['decision']=240
+                    elif s['key']=='Hold Q': s.pop('decision',None)
+                    elif s['key'] in ('W','Hold W'): s['decision']=244
+                    elif s['key'] in ('D','Hold D'): s['decision']=242
+            if cid in ('3','89'):
+                # Approved auxiliary inputs; not retired or auto-compacted by #280.
+                slots.extend([{'key':'1','id':317,'decision':182},
+                              {'key':'2','id':130,'talent':130,'decision':187}])
+            if cid in ('9','92'):
+                for s in slots:
+                    if s.get('id')==313: s['talent']=313; s['decision']=292
             if cid in ('34','107'):
                 layout=dict(dancer['layout'])
                 if cid=='34':
@@ -108,7 +142,18 @@ def build_data():
             c['natural']=[i for i in c['natural'] if i not in ('288','322')]
             if eligible_guard:
                 c['natural'].append(str(max(eligible_guard)))
+            # Links resolve to the shared identity where the approved label is exact.
+            # Composite abilities retain a descriptive label instead of inventing source IDs.
+            ids_by_name = {}
+            for sid, skill in skills.items():
+                ids_by_name.setdefault(skill['name'].casefold(), []).append(sid)
+            for slot in slots:
+                if 'label' in slot:
+                    matches=ids_by_name.get(slot['label'].casefold(), [])
+                    if len(matches)==1 and matches[0].isdigit():
+                        slot['id']=int(matches[0])
             c['slots']=slots
+            c['bar']=group_slots(slots)
         nodes[cid]=c
     return {'classes':nodes,'skills':skills,'policy':policy,'passiveConversions':globals_['passiveConversions'],'counts':{'classes':len(nodes),'reviewed':len(roster),'sourceSkills':len(source['skills'])},'decision':292}
 
