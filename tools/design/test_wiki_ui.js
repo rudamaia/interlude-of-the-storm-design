@@ -9,7 +9,7 @@ vm.runInContext(fs.readFileSync(path.join(dir,'wiki/app.js'),'utf8'),sandbox);
 const evalJS=s=>vm.runInContext(s,sandbox);
 const html=evalJS('overview()');
 const equipment=evalJS('overview("equipment")'), tattoos=evalJS('overview("tattoos")');
-assert.equal((html.match(/class="timeline-stage"/g)||[]).length,27);
+assert.equal((html.match(/class="timeline-stage"/g)||[]).length,38);
 assert.equal((html.match(/class="transition-card"/g)||[]).length,0);
 assert(html.includes('data-branch-class="1"')&&html.includes('data-branch-class="4"')&&html.includes('data-branch-class="7"'));
 assert(html.includes('icons/skills/3.png')&&equipment.includes('icons/gear/68.png'));
@@ -30,7 +30,7 @@ for(const id of evalJS('Object.keys(C).filter(id=>C[id].reviewed)')){
  const levels=evalJS('rankEvents(C['+id+']).map(x=>x.lv)');
  assert.deepStrictEqual(Array.from(levels),Array.from(levels).sort((a,b)=>a-b));
 }
-console.log('Wiki UI: 27 stages, no duplicated transition panels, icons, chronology, 20 weapon previews, class detail passed');
+console.log('Wiki UI: 38 stages, no duplicated transition panels, icons, chronology, 20 weapon previews, class detail passed');
 assert(html.includes('Approved design')&&html.includes('Source</b>'));
 assert(evalJS('approvedEffect(256)')==='+2 Accuracy · 0 MP');
 assert(evalJS('approvedEffect(77,2)').includes('6 percent P.Atk'));
@@ -48,7 +48,7 @@ assert(shell.includes('id="toggleClasses"')&&shell.includes('aria-expanded="true
 assert(!fs.readFileSync(path.join(dir,'wiki/styles.css'),'utf8').includes('.atlas-view aside{display:none}'));
 assert(evalJS('navigationOpen')===true);
 console.log('Class navigation visible by default');
-assert.equal((html.match(/class="stage-kit"/g)||[]).length,27);
+assert.equal((html.match(/class="stage-kit"/g)||[]).length,38);
 assert(detail.indexOf('id="classBar"')<detail.indexOf('id="class-timeline"'));
 for(const id of ['class-kit','class-talents','class-passives','class-timeline'])assert(detail.includes('id="'+id+'"'));
 console.log('Integrated class bar, talents, equipment, passives and timeline passed');
@@ -56,7 +56,7 @@ console.log('Integrated class bar, talents, equipment, passives and timeline pas
 assert(html.includes('data-family-branch="0"')&&html.includes('data-family-branch="31"'));
 assert(html.includes('id="rankVisibility"')&&detail.includes('id="rankVisibility"'));
 assert(html.includes('reference-ranks')&&html.includes('reference-only-row'));
-assert.equal((html.match(/class="talent-choice"/g)||[]).length,25);
+assert.equal((html.match(/class="talent-choice"/g)||[]).length,35);
 assert(!evalJS('timelineStage(C[0])').includes('Choose 1 of'));
 assert(evalJS('timelineStage(C[1])').includes('Choose 1 of 3'));
 for(const id of evalJS('Object.keys(C).filter(id=>C[id].reviewed)')){
@@ -78,7 +78,7 @@ select.value='';evalJS('applyBranchSelection(testSelect)');
 assert(!focused&&nodes.every(x=>!x.hidden));
 console.log('Branch focus, rank visibility, exclusive talent cards and inheritance deltas passed');
 
-assert.equal((tattoos.match(/class="tattoo-milestone"/g)||[]).length,27);
+assert.equal((tattoos.match(/class="tattoo-milestone"/g)||[]).length,38);
 assert(tattoos.includes('icons/dyes/etc_str_hena_i00.png')&&tattoos.includes('icons/dyes/etc_str_hena_i02.png'));
 assert.equal(evalJS('tattooOptions(C[0],5).length'),8);
 assert.equal(evalJS('tattooOptions(C[1],10).length'),16);
@@ -107,7 +107,7 @@ console.log('Occupied-only bars, armor restrictions, and contextual shared talen
 
 // Progression layers resolve the same reviewed tree, without mixed content.
 for(const layer of [equipment,tattoos]){
- assert.equal((layer.match(/class="timeline-stage item-stage"/g)||[]).length,27);
+ assert.equal((layer.match(/class="timeline-stage item-stage"/g)||[]).length,38);
  assert(!layer.includes('class="stage-kit"')&&!layer.includes('reference-ranks')&&!layer.includes('rankVisibility'));
 }
 assert(!html.includes('timeline-equipment')&&!html.includes('tattoo-milestone'));

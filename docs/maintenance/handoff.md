@@ -860,3 +860,6 @@ Vicious Stance (312) and Critical Power (193) both add flat cAtkAdd in the pinne
 ### Decision 295 — English progression wiki
 
 The wiki uses three separate progression views (Skills & talents, Equipment, Tattoos) for the same reviewed hierarchy and class detail route. Projected source ranks are optional and off by default. English is mandatory for repository-authored documentation, data and UI. Do not promote source projections to playable acquisitions. No design magnitude or Unity changes.
+
+### Decision 296 — Elf martial design and wiki
+The [Elf class overlay](../../Shared/elven-fighter-design.json) extends the reviewed Dark Fighter kits and is consumed by the wiki build. Start future Elf balance passes with the [Elven Fighter design](../design/elven-fighter.md) and [backlog](../balance/backlog.md). Verify per-skill match acquisition, cubic effects/timers, song-coverage ceilings and new talent magnitudes before gameplay export.

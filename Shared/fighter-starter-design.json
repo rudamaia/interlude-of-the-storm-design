@@ -1,5 +1,5 @@
 {
-  "status": "reviewed starter design migration; other races source-only",
+  "status": "reviewed Human, Dark Elf and Elf starters; remaining races source-only",
   "decisions": [
     154,
     159,
@@ -10,7 +10,8 @@
     205,
     239,
     256,
-    292
+    292,
+    296
   ],
   "skills": [
     {
@@ -24,6 +25,7 @@
       ],
       "approvedClasses": [
         0,
+        18,
         31
       ],
       "rule": "Sword/blunt compatible attack"
@@ -38,6 +40,7 @@
       ],
       "approvedClasses": [
         0,
+        18,
         31
       ],
       "rule": "Dagger attack"
@@ -52,6 +55,7 @@
       ],
       "approvedClasses": [
         0,
+        18,
         31
       ],
       "rule": "Bow attack"
@@ -68,6 +72,7 @@
       ],
       "approvedClasses": [
         0,
+        18,
         31
       ],
       "rule": "Automatic generic weapon mastery; replaced by specialized mastery"
@@ -84,6 +89,7 @@
       ],
       "approvedClasses": [
         0,
+        18,
         31
       ],
       "rule": "Automatic generic armor mastery; replaced by specialized mastery"
@@ -117,6 +123,7 @@
         31
       ],
       "approvedClasses": [
+        18,
         31
       ],
       "rule": "Natural fallback passive; see canonical suppression policy",
@@ -130,6 +137,7 @@
         31
       ],
       "approvedClasses": [
+        18,
         31
       ],
       "rule": "Natural fallback passive; see canonical suppression policy",
@@ -145,6 +153,18 @@
         31
       ],
       "rule": "Natural Shadow Sense"
+    },
+    {
+      "id": 58,
+      "name": "Elemental Heal",
+      "sourceStarterEligibility": [
+        18
+      ],
+      "approvedClasses": [
+        18
+      ],
+      "rule": "Elf starter sustain on W",
+      "canonicalRef": "elven-fighter-design.json#classes.18"
     }
   ],
   "sharedRules": {
@@ -154,13 +174,13 @@
     "masteryRankEvolution": "no duplicate stacking"
   },
   "pending": [
-    "Exact Dark Fighter physical bindings",
     "Other race design eligibility",
     "Runtime integration"
   ],
   "level5": {
     "classes": [
       0,
+      18,
       31
     ],
     "type": "Tattoo configuration; no class talent choice",

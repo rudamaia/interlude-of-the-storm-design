@@ -29,6 +29,8 @@ python3 -m unittest discover -s tools/design -p 'test_shared_*.py'
 
 The tool independently recomputes inherited source rows and compares them to the stored resolved trees. It validates policy references and scopes, then reports legacy conflicts. The policy index is partial; exact effect-family equivalence, new talent alternatives, final playable inputs and runtime generator integration remain pending. The sibling Unity generators must not consume this source-only index as grants.
 
+The [Elven Fighter overlay](elven-fighter-design.json) reuses the reviewed Fighter kits and holds Elf-specific overrides for the design wiki. See [decision 296](../docs/design/elven-fighter.md).
+
 ## Fighter reconciliation
 
 `fighter-reconciliation-rules.json` records explicit dispositions of legacy conflicts, including approved replacement talent sets for Bladedancer, Shillien Templar and Spectral Dancer. `fighter-reconciliation-audit.json` is the generated review ledger. The source tables and legacy roster inputs are not altered; this does not authorize playable export.

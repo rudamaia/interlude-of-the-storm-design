@@ -8,7 +8,7 @@ class WikiTests(unittest.TestCase):
         cls.c = cls.d['classes']
 
     def test_coverage_and_source_only(self):
-        self.assertEqual(self.d['counts'], {'classes':89,'reviewed':27,'sourceSkills':602})
+        self.assertEqual(self.d['counts'], {'classes':89,'reviewed':38,'sourceSkills':602})
         for c in self.c.values():
             if not c['reviewed']:
                 self.assertNotIn('talents',c)
@@ -22,6 +22,26 @@ class WikiTests(unittest.TestCase):
             self.assertEqual(self.c[cid]['talents'],list(map(str,ids)))
         self.assertEqual(self.c['0']['talents'],[])
         self.assertEqual(self.c['31']['talents'],[])
+
+    def test_elf_uses_eligible_shared_kits(self):
+        elves = [c for c in self.c.values() if c['race'] == 'ELF' and c['reviewed']]
+        self.assertEqual({c['id'] for c in elves}, {18,19,20,21,22,23,24,99,100,101,102})
+        self.assertEqual(self.c['22']['talents'], self.c['35']['talents'])
+        self.assertEqual(self.c['18']['bar'][1]['tap'][0]['id'], 58)
+        self.assertEqual(self.c['19']['bar'][0]['tap'][0]['id'], 3)
+        self.assertEqual(self.c['20']['cubics'], [10,67,449])
+        for c in elves:
+            eligible = {row[0] for ancestor in c['ancestry'] for row in self.c[ancestor]['sourceRows']}
+            granted = set(c['cubics'])
+            granted.update(sid for slot in c['slots'] for sid in slot.get('sequenceIds', [slot.get('id')]))
+            granted.update(int(sid) for sid in c['talents']+c['natural'] if sid.isdigit())
+            self.assertLessEqual(granted, eligible)
+            self.assertFalse({70,110,111,197,294,368} & granted)
+            self.assertEqual(bool(c['bar'][4]['tap']), c['level']==30)
+            ancestry_talents = [sid for ancestor in c['ancestry'] for sid in self.c[ancestor]['talents']]
+            self.assertEqual(len(ancestry_talents), len(set(ancestry_talents)))
+        self.assertNotIn(364, self.c['21']['bar'][5]['tap'][0]['sequenceIds'])
+        self.assertIn(364, self.c['100']['bar'][5]['tap'][0]['sequenceIds'])
 
     def test_slots_and_fallbacks(self):
         for c in self.c.values():
@@ -127,7 +147,7 @@ class WikiTests(unittest.TestCase):
     def test_armor_eligibility(self):
         reviewed=[c for c in self.c.values() if c['reviewed']]
         self.assertEqual({c['id'] for c in reviewed if set(c['armor'])=={'Light','Heavy'}},{2,88})
-        self.assertEqual({c['id'] for c in reviewed if c['armor']==['Heavy']},{4,5,6,32,33,90,91,106})
+        self.assertEqual({c['id'] for c in reviewed if c['armor']==['Heavy']},{4,5,6,19,20,32,33,90,91,99,106})
         for c in reviewed:
             if c['armor']==['Light']:
                 self.assertTrue({'231','232'}.isdisjoint(c['natural']))

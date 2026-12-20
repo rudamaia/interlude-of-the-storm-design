@@ -581,3 +581,7 @@ Replace Vicious Stance with the same canonical level-25 Critical Chance (137) sp
 
 ### Decision 291 — Critical-damage effect-family collision (owner-delegated)
 Vicious Stance (312) and Critical Power (193) both add flat cAtkAdd in the pinned source and in the approved basic-attack critical specialization. Under 234, the new shared level-15 pair cannot be followed by a second selectable critical-damage specialization. Replace selected Critical Power at level 25 in Abyss Walker (36) and Phantom Ranger (37) with Esprit (171): +100% of natural flat HP/MP running recovery contribution under 195; same running predicate, rank eligibility, no new action, no whole-resource multiplier. Keep the dagger/bow mastery and Light Armor Mastery alternatives; preserve natural Critical Power and Long Shot. Supersede only the selectable Critical Power grants 211/268. No change to natural skills, other talent tiers, controls or source data. Tier-25 Esprit uses the existing shared effect, including Treasure Hunter; retain prior Sagittarius tier-35 offer. Six requested tier migrations and two discovered effect-family migrations are complete in reviewed Human/Dark Fighter design. Elf/Orc remain source eligibility only; gameplay tuning, playable generator and Unity integration pending.
+
+## Elven Fighter
+
+Decision 296 covers all eleven classes. Use the [Elven Fighter progression and controls](docs/design/elven-fighter.md) and [structured overlay](Shared/elven-fighter-design.json) for current kits, talents, songs and equipment eligibility.

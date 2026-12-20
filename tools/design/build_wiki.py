@@ -70,6 +70,7 @@ def build_data():
     rogue = read('Shared/rogue-design.json')
     knight = read('Shared/knight-design.json')
     dancer = read('Shared/dancer-singer-design.json')['approvedDarkElf']
+    elf_design = read('Shared/elven-fighter-design.json')
     roster = {}
     descriptions = {}
     for directory in ['HumanFighter','DarkFighter']:
@@ -193,7 +194,7 @@ def build_data():
                     eligible = sorted((sid for sid in members if sid in source_levels), key=source_levels.__getitem__)
                     if eligible:
                         slots.append({'key': key, 'label': label.removesuffix(' when learned'),
-                                      'danceIds': eligible, 'decision': 294})
+                                      'sequenceIds': eligible, 'sequenceName': 'dances', 'decision': 294})
             if cid=='2':
                 slots.append({'key':'E','id':287,'talent':287,'decision':294})
             for b in rogue['approvedAuxiliaryBindings']['classSpecificBuffs']:
@@ -222,9 +223,41 @@ def build_data():
             c['slots']=slots
             c['bar']=group_slots(slots)
         nodes[cid]=c
+    elf_classes = elf_design['classes']
+    for cid, design in sorted(elf_classes.items(), key=lambda item: item[1]['level']):
+        c = nodes[cid]
+        baseline = nodes[str(design['kitFrom'])]
+        natural = nodes[str(design['naturalFrom'])] if 'naturalFrom' in design else nodes[str(c['parent'])]
+        decision = elf_design['decision']
+        c.update({key: design.get(key, baseline[key]) for key in ('weapons', 'armor', 'shield')})
+        level = design['level']
+        c.update(reviewed=True, level=level, tier=level+5 if level > 1 else 5,
+                 name=design.get('name', c['name']), cubics=design.get('cubics', []))
+        removed = set(map(str, design.get('removeNatural', [])))
+        c['natural'] = list(dict.fromkeys([sid for sid in natural['natural'] if sid not in removed]
+                                         + list(map(str, design.get('addNatural', [])))))
+        c['fallbacks'] = [sid for sid in c['natural'] if sid in policy['fallbacks']]
+        c['talents'] = [value if isinstance(value, str) else choice(value) for value in design.get('talents', [])]
+        if 'talentsFrom' in design:
+            c['talents'] = nodes[str(design['talentsFrom'])]['talents'].copy()
+        slots = [dict(slot) for slot in baseline['slots'] if 'sequenceIds' not in slot]
+        weapon_gate = {str(value): c['weapons'] for value in (19, 24, 30, 263, 321, 343, 344, 354, 369, 413, 446)
+                       if len(c['weapons']) == 1}
+        slot_override(slots, design['bindings'], decision, weapon_gate)
+        groups = elf_design['songGroups']
+        if c['id'] in groups['classIds']:
+            source_levels = {sid: source_level for ancestor in c['ancestry']
+                             for sid, _, source_level, *_ in source['classes'].get(ancestor, [])}
+            for key, group in groups['bindings'].items():
+                members = [sid for sid in group['members'] if sid in source_levels]
+                if members:
+                    slots.append({'key': key, 'label': group['label'], 'sequenceName': 'songs',
+                                  'sequenceIds': sorted(members, key=source_levels.__getitem__), 'decision': decision})
+        c['slots'] = slots
+        c['bar'] = group_slots(slots)
     with (ROOT/'fighter-gear.tsv').open() as f:
         gear=list(csv.DictReader(f,delimiter='\t'))
-    return {'tattoos':read('Shared/tattoo-catalog.json'),'sourceStats':source_skill_stats(),'gear':gear,'classes':nodes,'skills':skills,'policy':policy,'passiveConversions':globals_['passiveConversions'],'counts':{'classes':len(nodes),'reviewed':len(roster),'sourceSkills':len(source['skills'])},'decision':294}
+    return {'tattoos':read('Shared/tattoo-catalog.json'),'sourceStats':source_skill_stats(),'gear':gear,'classes':nodes,'skills':skills,'policy':policy,'passiveConversions':globals_['passiveConversions'],'counts':{'classes':len(nodes),'reviewed':sum(c['reviewed'] for c in nodes.values()),'sourceSkills':len(source['skills'])},'decision':elf_design['decision']}
 
 def load_icon_assets():
     assets=ROOT/'wiki/assets'

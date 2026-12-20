@@ -171,7 +171,7 @@ function compactKeys(c,weapon=''){
   if(!choices.length)return '';
   const label=choices.map(([s,mode])=>mode+' '+(s.label??name(s.id))+(s.weapons?.length?' ('+s.weapons.join('/')+')':'')).join(' · ');
   const seen=new Set();
-  const icons=choices.map(([s])=>s.danceIds?.[0]??s.id).filter(id=>id&&!seen.has(id)&&seen.add(id)).map(id=>icon(id)).join('');
+  const icons=choices.map(([s])=>s.sequenceIds?.[0]??s.id).filter(id=>id&&!seen.has(id)&&seen.add(id)).map(id=>icon(id)).join('');
   const kind=hold.length&&tap.length?'Tap / Hold':hold.length?'Hold':tap.length>1&&tap.every(s=>s.weapons?.length)?'By weapon':tap.length>1?'By charges':'';
   const caption=kind||(choices[0][0].label??name(choices[0][0].id));
   return '<div class="mini-key" title="'+e(label)+'"><kbd>'+e(g.key)+'</kbd><div class="mini-icons">'+icons+'</div><small>'+e(caption)+'</small></div>';
@@ -211,8 +211,8 @@ function timelineStage(c){
  const start=event(c.level);
 
  for(const s of added.filter(s=>!s.talent)){
-  const acquisition=s.danceIds?' · Unlocks as dances are learned':s.id&&sourceRankLevel(c,s.id)!=null?' · Source Lv '+sourceRankLevel(c,s.id):'';
-  start.active.push(timelineCard('active',s.label??name(s.id),slotMeta(s)+acquisition,s.id,c.level,undefined,s.danceIds?.[0]??s.id));
+  const acquisition=s.sequenceIds?' · Unlocks as '+s.sequenceName+' are learned':s.id&&sourceRankLevel(c,s.id)!=null?' · Source Lv '+sourceRankLevel(c,s.id):'';
+  start.active.push(timelineCard('active',s.label??name(s.id),slotMeta(s)+acquisition,s.id,c.level,undefined,s.sequenceIds?.[0]??s.id));
  }
  for(const id of newPassives){
   start.passive.push(timelineCard('passive',name(id),(P.fallbacks[id]?'Fallback · 0 MP · no key':'Natural · no key')+(sourceRankLevel(c,id)!=null?' · Source Lv '+sourceRankLevel(c,id):''),id,c.level));
@@ -271,9 +271,9 @@ function renderBar(c,weapon=''){
   const variants=group[kind].filter(s=>!weapon||!s.weapons?.length||s.weapons.includes(weapon));
   if(!variants.length)return '';
   return '<div class="bar-mode"><span class="mode-label">'+(kind==='tap'?'Tap':'Hold')+'</span>'+variants.map(s=>{
-   if(s.danceIds){
-    const members=s.danceIds.map(id=>'<li>'+icon(id)+skillLink(id)+'</li>').join('');
-    return '<div class="bar-variant dance-group"><strong>'+e(s.label)+'</strong><small>Includes dances as they are learned.</small><ul>'+members+'</ul></div>';
+   if(s.sequenceIds){
+    const members=s.sequenceIds.map(id=>'<li>'+icon(id)+skillLink(id)+'</li>').join('');
+    return '<div class="bar-variant dance-group"><strong>'+e(s.label)+'</strong><small>Includes '+e(s.sequenceName)+' as they are learned.</small><ul>'+members+'</ul></div>';
    }
    const charges=s.minCharges!=null||s.maxCharges!=null?(s.maxCharges==null?s.minCharges+'+ charges':s.minCharges===s.maxCharges?s.minCharges+' charges':(s.minCharges??0)+'–'+s.maxCharges+' charges'):null;
    const detail=[s.weapons?.length?'Weapon: '+s.weapons.join(' / '):null,charges,s.talent?'Requires selected talent':null].filter(Boolean).join(' · ');
@@ -297,6 +297,7 @@ function classPage(c,tab='skills'){
   if(tab!=='skills')return html+'<div class="timeline-route">'+c.ancestry.map(k=>itemStage(cls(k),tab)).join('')+'</div>'+(next.length?'<h2>Next classes</h2><div class="pills">'+next.map(a=>classLink(a,tab)).join('')+'</div>':'');
   html+='<nav class="class-sections" aria-label="Class sections">'+[['class-kit','Skill bar'],['class-talents','Talents'],['class-passives','Passives'],['class-timeline','Timeline']].map(([id,label])=>'<button type="button" data-jump="'+id+'">'+label+'</button>').join('')+'</nav>';
   html+='<section id="class-kit" class="class-section"><div id="classBar">'+compactBar(c,'<h2>Skill bar</h2>')+'</div></section>';
+  if(c.cubics?.length)html+='<h3>Automatic cubics</h3><p>Granted by the class. Each cubic uses its own proc timer.</p><div class="pills">'+c.cubics.map(id=>'<span class="pill">'+icon(id)+skillLink(id)+'</span>').join('')+'</div>';
   html+='<section id="class-talents" class="class-section"><h2>Build talents</h2><div class="talent-route">';
   for(const k of c.ancestry){const a=cls(k);if(a.level===1)continue;html+='<div class="talent-tier"><span>Lv '+a.tier+' · '+e(a.name)+'</span><small>Choose one option</small><div class="talent-options">'+a.talents.map(id=>'<div class="talent-option">'+icon(id)+'<a href="#skill/'+encodeURIComponent(id)+'">'+e(talentName(a,id))+'</a>'+(talentMeta(a,id)?'<small>'+e(talentMeta(a,id))+'</small>':cardMetrics(id,'talent'))+'</div>').join('')+'</div></div>'}
   html+='</div></section>';

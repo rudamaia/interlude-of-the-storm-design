@@ -1,0 +1,109 @@
+{
+  "decision": 296,
+  "classes": {
+    "18": {
+      "level": 1,
+      "kitFrom": 31,
+      "bindings": {"W": 58},
+      "naturalFrom": 31,
+      "removeNatural": [294]
+    },
+    "19": {
+      "level": 10,
+      "kitFrom": 32,
+      "bindings": {"Q": 3, "W": 28, "E": 102, "D": 58},
+      "naturalFrom": 32,
+      "removeNatural": [294],
+      "talents": [147, 191, 153]
+    },
+    "20": {
+      "level": 20,
+      "kitFrom": 19,
+      "bindings": {"Q": 400, "W": {"tap": 28, "hold": 18}},
+      "addNatural": [143, 288, 291, 316],
+      "talents": [316, 217, 291],
+      "cubics": [10, 67, 449]
+    },
+    "21": {
+      "level": 20,
+      "kitFrom": 19,
+      "weapons": ["Sword", "Blunt"],
+      "armor": ["Light"],
+      "shield": "optional",
+      "bindings": {"Q": 402, "W": 102, "E": 98},
+      "removeNatural": [232],
+      "addNatural": [142],
+      "talents": [
+        "talent:martial-discipline",
+        "talent:arcane-ritual",
+        {"designKey": "talent:symphonic-reach", "name": "Symphonic Reach", "kind": "Sword Symphony area specialization"}
+      ]
+    },
+    "22": {
+      "level": 10,
+      "kitFrom": 35,
+      "bindings": {"E": 102, "D": 58},
+      "naturalFrom": 35,
+      "removeNatural": [193, 294],
+      "addNatural": [137, 169, 171, 198],
+      "talentsFrom": 35
+    },
+    "23": {
+      "level": 20,
+      "kitFrom": 36,
+      "bindings": {"D": 58},
+      "naturalFrom": 22,
+      "removeNatural": [99, 113, 208],
+      "talentsFrom": 36
+    },
+    "24": {
+      "level": 20,
+      "kitFrom": 37,
+      "bindings": {"W": {"tap": 19, "hold": 24}, "E": 102, "D": {"tap": 58, "hold": 413}},
+      "naturalFrom": 22,
+      "removeNatural": [209],
+      "talentsFrom": 37
+    },
+    "99": {
+      "level": 30,
+      "name": "Eva's Templar",
+      "kitFrom": 20,
+      "bindings": {"E": {"tap": 102, "hold": 352}, "R": 341},
+      "removeNatural": [288],
+      "addNatural": [322, 328, 329, 335, 429],
+      "talents": [429, 335, "talent:cubic-mastery"],
+      "cubics": [10, 67, 449]
+    },
+    "100": {
+      "level": 30,
+      "kitFrom": 21,
+      "bindings": {"E": {"tap": 98, "hold": 407}, "R": 437},
+      "addNatural": [328, 329, 428],
+      "talents": [428, 217, {"designKey": "talent:silent-verse", "name": "Silent Verse", "kind": "Reduces only the MP cost of Song of Silence"}]
+    },
+    "101": {
+      "level": 30,
+      "kitFrom": 23,
+      "bindings": {"Q": 344, "D": {"tap": 58, "hold": 358}, "R": 446},
+      "addNatural": [225, 328, 432],
+      "talentsFrom": 108
+    },
+    "102": {
+      "level": 30,
+      "kitFrom": 24,
+      "bindings": {"W": {"tap": 343, "hold": 24}, "E": 354, "R": 369},
+      "addNatural": [225, 328, 431],
+      "talents": [330, 431, 225]
+    }
+  },
+  "songGroups": {
+    "classIds": [21, 100],
+    "castPolicy": "dancer-singer-design.json#approvedDarkElf.sequence",
+    "bindings": {
+      "1": {"label": "Offense", "members": [269, 364]},
+      "2": {"label": "Recovery", "members": [265, 304, 349, 363]},
+      "3": {"label": "Defense", "members": [264, 267, 270, 306, 308]},
+      "4": {"label": "Mobility", "members": [266, 268]}
+    }
+  }
+}
