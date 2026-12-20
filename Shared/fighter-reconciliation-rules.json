@@ -245,29 +245,43 @@
         259
       ],
       "note": "Audit linkage only; unordered choices; natural Wisdom remains."
+    },
+    {
+      "classId": 90,
+      "tier": 35,
+      "legacyVacancyId": 329,
+      "choice": {
+        "sourceId": 217,
+        "name": "Sword Blunt Mastery"
+      },
+      "decisions": [
+        208,
+        260
+      ],
+      "note": "Audit linkage only; unordered choices; natural Health remains."
     }
   ],
   "reviewProgress": {
     "lastApprovedDecision": {
-      "decision": 259,
+      "decision": 260,
       "classId": 90,
-      "sourceId": 147,
+      "sourceId": 217,
       "tier": 35
     },
     "nextDecisionProposal": {
       "status": "not approved",
-      "proposedDecision": 260,
-      "classId": 90,
-      "sourceId": 217,
+      "proposedDecision": 261,
+      "classId": 91,
+      "sourceId": 429,
       "priorDecisions": [
-        208,
+        253,
         258,
-        259
+        260
       ],
-      "question": "Use Sword Blunt Mastery as final level-35 Phoenix Knight talent?",
-      "recommended": "reuse offensive natural P.Atk contribution specialization of Shillien Knight, preserving sword/blunt predicate",
-      "alternative": "review a different eligible candidate before selecting",
-      "rationale": "offensive build option complements distinct physical and magical defenses; no whole-stat multiplier",
+      "question": "Use Knighthood as a level-35 Hell Knight talent?",
+      "recommended": "reuse approved Knighthood natural P.Def and shield-defense specialization for eligible Hell Knight",
+      "alternative": "review a distinct eligible alternative before selecting",
+      "rationale": "shared knight passive, distinct from existing Magic Resistance and earlier Shield Mastery",
       "replacement": null
     }
   }

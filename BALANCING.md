@@ -758,3 +758,9 @@ Validate actual heavy armor and shield predicates, independent block-chance inte
 Add Magic Resistance (147) as a level-35 Phoenix Knight (90) talent by reusing the approved specialization in decisions 200 and 206: add 100% of the natural flat M.Def contribution, retaining natural eligibility and rank progression, not doubling the whole character stat. It is distinct from Knighthood physical/shield defense (258) and Shield Mastery block chance (257). Two of three level-35 talent alternatives now approved; the final alternative remains pending. Natural Wisdom and Health remain unchanged, not selectable. Balance validation, legacy generated row and runtime synchronization pending.
 
 Validate combined natural M.Def and selected specialization, equipment predicates where applicable, rank acquisition and the mutually exclusive level-35 build choices. No new balance value beyond the existing approved specialization.
+
+
+### Decision 260 — Phoenix Knight Sword Blunt Mastery (owner approved, option A)
+Add Sword Blunt Mastery (217) as the final level-35 Phoenix Knight (90) talent by reusing the approved Shillien Knight specialization in 208: add 100% of natural flat P.Atk contribution, preserving sword/blunt equipment predicate, actual ancestry and rank progression. Do not double total P.Atk. Phoenix Knight level-35 mutually exclusive choices are now Knighthood (429), Magic Resistance (147) and Sword Blunt Mastery (217). Shield Mastery remains level 15 only; Wisdom and Health remain natural only. All three talent choices approved; this does not complete active control, balance, playable generation or runtime review.
+
+Validate weapon predicates and offensive build trade-off against the two defensive alternatives. Preserve rank-dependent contribution without whole-stat multiplication. No new numeric tuning.

@@ -88,6 +88,20 @@
         "ref": "global-design-rules.json#rules.restingRecoveryExclusion"
       }
     ],
+    "217": [
+      {
+        "scope": [
+          33,
+          90
+        ],
+        "state": "approved_policy_reference",
+        "decisions": [
+          208,
+          260
+        ],
+        "ref": "knight-design.json#shared.swordBluntMasterySpecialization"
+      }
+    ],
     "226": [
       {
         "scope": "global",

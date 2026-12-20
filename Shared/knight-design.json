@@ -545,6 +545,31 @@
       "stat": "personal flat M.Def",
       "preserveNaturalRanks": true,
       "balanceValidationPending": true
+    },
+    "swordBluntMasterySpecialization": {
+      "sourceId": 217,
+      "decisions": [
+        208,
+        260
+      ],
+      "approvedTalentOffers": [
+        {
+          "classId": 33,
+          "tier": 25
+        },
+        {
+          "classId": 90,
+          "tier": 35
+        }
+      ],
+      "naturalContributionMultiplier": 2,
+      "stat": "personal flat P.Atk",
+      "weapons": [
+        "Sword",
+        "Blunt"
+      ],
+      "preserveNaturalRanks": true,
+      "balanceValidationPending": true
     }
   },
   "darkOverrides": {
@@ -614,5 +639,23 @@
     "Human advanced defensive variant audit",
     "Exact source effect verification and runtime integration",
     "Talent replacement audit"
-  ]
+  ],
+  "humanOverrides": {
+    "phoenixKnight": {
+      "classId": 90,
+      "talents35": {
+        "status": "all three choices approved; balance/generator/runtime pending",
+        "choices": [
+          429,
+          147,
+          217
+        ],
+        "decisions": [
+          258,
+          259,
+          260
+        ]
+      }
+    }
+  }
 }

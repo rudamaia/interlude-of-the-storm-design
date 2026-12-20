@@ -29,6 +29,20 @@
       "legacyVacancyId": 328,
       "note": "Audit linkage only; unordered choices; natural Wisdom remains.",
       "tier": 35
+    },
+    {
+      "choice": {
+        "name": "Sword Blunt Mastery",
+        "sourceId": 217
+      },
+      "classId": 90,
+      "decisions": [
+        208,
+        260
+      ],
+      "legacyVacancyId": 329,
+      "note": "Audit linkage only; unordered choices; natural Health remains.",
+      "tier": 35
     }
   ],
   "approvedTalentSets": {
@@ -135,20 +149,20 @@
   ],
   "counts": {
     "approvedFullTalentSets": 3,
-    "approvedIndividualTalentReplacements": 2,
+    "approvedIndividualTalentReplacements": 3,
     "byDisposition": {
       "document_approved_adaptation": 3,
       "exclude_resting_recovery": 16,
       "remove_excluded_active": 3,
-      "remove_from_talents_preserve_natural": 11,
-      "replace_with_approved_individual_talent": 2,
+      "remove_from_talents_preserve_natural": 10,
+      "replace_with_approved_individual_talent": 3,
       "replace_with_approved_talent_set": 4,
       "retire_starter_talent": 6,
       "superseded_starter_tier": 2
     },
     "legacyAuditFindingsReconciled": 47,
     "legacyStarterTalentsRetired": 6,
-    "pendingTalentReviews": 11
+    "pendingTalentReviews": 10
   },
   "findings": [
     {
@@ -616,14 +630,18 @@
       "decisions": [
         232
       ],
-      "disposition": "remove_from_talents_preserve_natural",
+      "disposition": "replace_with_approved_individual_talent",
       "kind": "legacy_policy_conflict",
       "names": [
         "Health"
       ],
-      "replacement": null,
+      "replacement": {
+        "name": "Sword Blunt Mastery",
+        "sourceId": 217
+      },
       "resolutionDecisions": [
-        232
+        208,
+        260
       ],
       "role": "talent",
       "roster": "HumanFighter/classes.json",
@@ -1021,12 +1039,6 @@
     },
     {
       "classId": 89,
-      "decision": 232,
-      "reason": "natural-only talent",
-      "retiredSkillId": 329
-    },
-    {
-      "classId": 90,
       "decision": 232,
       "reason": "natural-only talent",
       "retiredSkillId": 329

@@ -11,8 +11,8 @@ class FighterReviewTests(unittest.TestCase):
         cls.classes = {r["classId"]: r for r in cls.report["talentReviews"]}
 
     def test_all_pending_issues_are_reviewed_not_chosen(self):
-        self.assertEqual(self.report["counts"]["classesWithPendingTalents"], 8)
-        self.assertEqual(self.report["counts"]["pendingTalentIssues"], 11)
+        self.assertEqual(self.report["counts"]["classesWithPendingTalents"], 7)
+        self.assertEqual(self.report["counts"]["pendingTalentIssues"], 10)
         self.assertTrue(all(r["selectedReplacement"] is None for r in self.classes.values()))
 
     def test_excluded_and_specialized_ids_not_proposed(self):
@@ -20,17 +20,19 @@ class FighterReviewTests(unittest.TestCase):
         for row in self.classes.values():
             for key in ("eligibleLegacyPassiveCandidates", "sourceOnlyCandidatesRequireEligibilityReview"):
                 self.assertFalse(forbidden & {s["sourceId"] for s in row[key]})
-        self.assertNotIn(153, {s["sourceId"] for s in self.classes[90]["eligibleLegacyPassiveCandidates"]})
+        self.assertNotIn(90, self.classes)
 
-    def test_259_approved_260_not_selected(self):
+    def test_260_approved_261_not_selected(self):
         approved = self.report["lastApprovedDecision"]
-        self.assertEqual((approved["decision"], approved["sourceId"], approved["tier"]), (259, 147, 35))
+        self.assertEqual((approved["decision"], approved["sourceId"], approved["tier"]), (260, 217, 35))
         proposed = self.report["nextDecisionProposal"]
-        self.assertEqual(proposed["sourceId"], 217)
+        self.assertEqual((proposed["classId"], proposed["sourceId"]), (91, 429))
         self.assertEqual(proposed["status"], "not approved")
         self.assertIsNone(proposed["replacement"])
-        self.assertEqual([x["sourceId"] for x in self.classes[90]["approvedIndividualChoices"]], [429, 147])
-        self.assertNotIn(429, {x["sourceId"] for x in self.classes[90]["eligibleLegacyPassiveCandidates"]})
+        self.assertNotIn(90, self.classes)
+        self.assertIn(429, {x["sourceId"] for x in self.classes[91]["eligibleLegacyPassiveCandidates"]})
+        knight = shared.read(shared.ROOT, "Shared/knight-design.json")
+        self.assertEqual(knight["humanOverrides"]["phoenixKnight"]["talents35"]["choices"], [429,147,217])
 
     def test_weapon_constraints(self):
         for cid, forbidden in ((88, 216), (92, 209), (93, 208)):

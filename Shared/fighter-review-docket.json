@@ -38,14 +38,14 @@
   ],
   "counts": {
     "advancedDefensiveVariantReviews": 3,
-    "classesWithPendingTalents": 8,
-    "pendingTalentIssues": 11,
+    "classesWithPendingTalents": 7,
+    "pendingTalentIssues": 10,
     "rogueInputConflictGroups": 4
   },
   "lastApprovedDecision": {
     "classId": 90,
-    "decision": 259,
-    "sourceId": 147,
+    "decision": 260,
+    "sourceId": 217,
     "tier": 35
   },
   "limitations": [
@@ -55,19 +55,19 @@
     "No automatic choice or playable export; preserve existing decisions until individual replacements are approved."
   ],
   "nextDecisionProposal": {
-    "alternative": "review a different eligible candidate before selecting",
-    "classId": 90,
+    "alternative": "review a distinct eligible alternative before selecting",
+    "classId": 91,
     "priorDecisions": [
-      208,
+      253,
       258,
-      259
+      260
     ],
-    "proposedDecision": 260,
-    "question": "Use Sword Blunt Mastery as final level-35 Phoenix Knight talent?",
-    "rationale": "offensive build option complements distinct physical and magical defenses; no whole-stat multiplier",
-    "recommended": "reuse offensive natural P.Atk contribution specialization of Shillien Knight, preserving sword/blunt predicate",
+    "proposedDecision": 261,
+    "question": "Use Knighthood as a level-35 Hell Knight talent?",
+    "rationale": "shared knight passive, distinct from existing Magic Resistance and earlier Shield Mastery",
+    "recommended": "reuse approved Knighthood natural P.Def and shield-defense specialization for eligible Hell Knight",
     "replacement": null,
-    "sourceId": 217,
+    "sourceId": 429,
     "status": "not approved"
   },
   "rogueInputConflicts": [
@@ -275,55 +275,6 @@
         },
         {
           "classId": 89,
-          "decision": 232,
-          "reason": "natural-only talent",
-          "retiredSkillId": 329
-        }
-      ],
-      "sameNameAsExistingTalentReview": [],
-      "selectedReplacement": null,
-      "sourceOnlyCandidatesRequireEligibilityReview": []
-    },
-    {
-      "approvedIndividualChoices": [
-        {
-          "name": "Knighthood",
-          "sourceId": 429
-        },
-        {
-          "name": "Magic Resistance",
-          "sourceId": 147
-        }
-      ],
-      "classId": 90,
-      "className": "Phoenix Knight",
-      "eligibleLegacyPassiveCandidates": [
-        {
-          "names": [
-            "Sword Blunt Mastery"
-          ],
-          "sourceId": 217,
-          "state": "candidate_only"
-        },
-        {
-          "names": [
-            "Heavy Armor Mastery"
-          ],
-          "sourceId": 232,
-          "state": "candidate_only"
-        },
-        {
-          "names": [
-            "Final Fortress"
-          ],
-          "sourceId": 291,
-          "state": "candidate_only"
-        }
-      ],
-      "incompatibleWeaponCandidatesExcludedFromScreening": [],
-      "issues": [
-        {
-          "classId": 90,
           "decision": 232,
           "reason": "natural-only talent",
           "retiredSkillId": 329
