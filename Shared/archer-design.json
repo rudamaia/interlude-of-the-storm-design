@@ -578,6 +578,18 @@
         ],
         "name": "Spirit of Sagittarius"
       },
+      "416": {
+        "name": "Blessing of Sagittarius",
+        "firstSourceLevel": 58,
+        "acquiringClassIds": [
+          9,
+          24
+        ],
+        "inheritedBy": [
+          92,
+          102
+        ]
+      },
       "417": {
         "firstSourceLevel": 58,
         "acquiringClassIds": [
@@ -655,9 +667,7 @@
         417,
         413
       ],
-      "pendingReview": [
-        416
-      ],
+      "pendingReview": [],
       "rationale": "Full nominal sustainable uptime; infrequent maintenance. Balance validation pending.",
       "originalSourceAcquisition": {
         "classes": [
@@ -708,12 +718,13 @@
         "303": "natural_passive",
         "413": "active",
         "415": "natural_passive",
-        "416": "unapproved_conversion; preserve existing effects and eligibility",
+        "416": "natural_passive; decision 301; source-eligible Human and Elf Archer lineages only",
         "417": "active"
       },
       "noLegacyBindings": [
         303,
-        415
+        415,
+        416
       ],
       "effectFamilyPolicy": "Converted natural passives are not fallback providers and do not stack with fallback copies of themselves; independent resource effects remain separate."
     },
@@ -721,7 +732,8 @@
       "decision": 300,
       "sourceIds": [
         303,
-        415
+        415,
+        416
       ],
       "classIds": [
         9,
@@ -742,9 +754,77 @@
         417,
         413
       ],
-      "conversionNotApproved": [
-        416
-      ]
+      "conversionNotApproved": [],
+      "decisions": [
+        300,
+        301
+      ],
+      "sourceSpecificEligibility": {
+        "416": {
+          "acquiringClassIds": [
+            9,
+            24
+          ],
+          "inheritedBy": [
+            92,
+            102
+          ],
+          "historicalSourceLevels": [
+            58,
+            66,
+            74
+          ],
+          "excludedClassIds": [
+            37,
+            109
+          ]
+        }
+      }
+    },
+    "blessingOfSagittariusDecision301": {
+      "decision": 301,
+      "status": "owner-approved uptime-equivalence passive conversion",
+      "sourceId": 416,
+      "source": "Reference/interlude-c6/skills/0400-0499.json",
+      "sourceRankLevels": [
+        58,
+        66,
+        74
+      ],
+      "sourceClassIds": [
+        9,
+        24,
+        92,
+        102
+      ],
+      "excludedClassIds": [
+        37,
+        109
+      ],
+      "sourceDurationSeconds": 1200,
+      "sourceReuseSeconds": 6,
+      "sourceCastSeconds": 2,
+      "sourceMpConsume": [
+        27,
+        31,
+        34
+      ],
+      "approvedEffect": {
+        "stat": "pReuse",
+        "multipliers": [
+          0.9,
+          0.8,
+          0.7
+        ],
+        "scope": "physical skill reuse only"
+      },
+      "operation": "natural_passive",
+      "activationCost": 0,
+      "manualInput": false,
+      "rationale": "Original 1200-second buff could be renewed every 6 seconds, so continuous uptime was already feasible. Conversion removes upkeep input only; retain full original magnitude and rank gates, no automatic balancing nerf.",
+      "noFallbackDuplicate": true,
+      "retainPreviousDecisions": true,
+      "gameplayBalanceValidationPending": true
     }
   },
   "reviewedLayouts": {

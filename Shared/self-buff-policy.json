@@ -1633,7 +1633,35 @@
         102
       ],
       "preserveSourceRankAndPredicates": true,
-      "gameplayValidationPending": true
+      "gameplayValidationPending": true,
+      "decision301Override": {
+        "decision": 301,
+        "status": "approved natural source-rank passive, not a playable fallback; legacy fallback audit record retained for inventory consistency",
+        "canonicalRef": "Shared/archer-design.json#shared.blessingOfSagittariusDecision301",
+        "noPlayableFallbackGrant": true,
+        "sourceRankLevels": [
+          58,
+          66,
+          74
+        ],
+        "sourceMultipliers": [
+          0.9,
+          0.8,
+          0.7
+        ],
+        "sourceAcquiringClassIds": [
+          9,
+          24
+        ],
+        "inheritedBy": [
+          92,
+          102
+        ],
+        "excludedClassIds": [
+          37,
+          109
+        ]
+      }
     },
     "422": {
       "sourceId": 422,

@@ -289,7 +289,7 @@ def build_data():
             tap_e = next((slot.get('id') for slot in slots if slot['key'] == 'E'), None)
             bindings['E'] = {'tap': tap_e, **shared_bow['bindings']['E']}
         slot_override(slots, bindings, 299, {str(sid): ['Bow'] for sid in (19, 101, 314, 343, 354)})
-        # Decision 300: original source rank eligibility, never a free grant to a
+        # Decisions 300 and 301: original source rank eligibility, never a free grant to a
         # source-ineligible class. Inherited acquisition is checked across ancestry.
         resource = archer['shared']['resourcePassiveConversion']
         assert class_id in resource['classIds']
@@ -300,6 +300,7 @@ def build_data():
                 c['natural'].append(str(sid))
         # Original active buttons are retired, not their source XML evidence.
         # Leave Pain (417) and Rapid Fire (413) untouched, including unique slots.
+        # Blessing (416) is source-eligible only on Human/Elf Archer ancestry.
         slots[:] = [slot for slot in slots if slot.get('id') not in resource['sourceIds']]
         c['resourcePassiveRanks'] = {
             str(sid): [(row[1], row[2], int(ancestor))

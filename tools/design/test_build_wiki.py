@@ -145,7 +145,7 @@ class WikiTests(unittest.TestCase):
                           ('92','9'), ('102','24'), ('109','37')]:
             c = self.c[cid]
             self.assertTrue({'303','415'} <= set(c['natural']))
-            self.assertFalse({303,415} & {s.get('id') for s in c['slots']})
+            self.assertFalse({303,415,416} & {s.get('id') for s in c['slots']})
             self.assertEqual(c['resourcePassiveRanks']['303'],
                              [(row[1],row[2],int(base)) for row in source[base] if row[0]==303])
             self.assertEqual(c['resourcePassiveRanks']['415'],
@@ -153,7 +153,18 @@ class WikiTests(unittest.TestCase):
             self.assertFalse({str(303),str(415)} & set(c['fallbacks']))
         self.assertTrue(any(s.get('id')==413 for s in self.c['24']['slots']))
         self.assertTrue(any(s.get('id')==417 for s in self.c['9']['slots']))
-        self.assertNotIn('416', self.c['37']['natural'])
+        # Decision 301: Blessing is learned only by Hawkeye/Silver Ranger;
+        # never grant it to Phantom Ranger or Ghost Sentinel.
+        for cid, base in [('9','9'),('24','24'),('92','9'),('102','24')]:
+            c=self.c[cid]
+            self.assertIn('416',c['natural'])
+            self.assertNotIn('416',c['fallbacks'])
+            self.assertEqual(c['resourcePassiveRanks']['416'],
+                             [(row[1],row[2],int(base)) for row in source[base] if row[0]==416])
+            self.assertFalse(any(s.get('id')==416 for s in c['slots']))
+        for cid in ('37','109'):
+            self.assertNotIn('416',self.c[cid]['natural'])
+            self.assertNotIn('416',self.c[cid]['resourcePassiveRanks'])
 
     def test_owned_asset_mapping(self):
         from build_wiki import load_icon_assets, ROOT
@@ -169,9 +180,9 @@ class WikiTests(unittest.TestCase):
             for s in c['slots']:
                 if 'id' in s: self.assertIn(str(s['id']),assets['skills'])
             for sid in c['natural']+c['talents']+c['fallbacks']:
-                if sid.isdigit() and sid != '415': self.assertIn(sid,assets['skills'])
-            # Original icon 415 is not present in the purchased canonical asset
-            # mapping yet. The wiki renders its skill text without a fake icon.
+                if sid.isdigit() and sid not in ('415','416'): self.assertIn(sid,assets['skills'])
+            # Original icons 415 and 416 are still missing from the canonical
+            # asset mapping. The wiki uses text, never an invented icon.
             self.assertNotIn('226',c['natural'])
             self.assertNotIn('148',c['natural'])
 

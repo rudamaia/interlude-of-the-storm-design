@@ -520,7 +520,8 @@
       "ownerApproved": true,
       "sourceIds": [
         303,
-        415
+        415,
+        416
       ],
       "classIds": [
         9,
@@ -539,11 +540,22 @@
         417,
         413
       ],
-      "unapprovedConversion": [
-        416
-      ],
+      "unapprovedConversion": [],
       "source": "Shared/archer-design.json#shared.sagittariusResourceReview",
-      "noUnityImplementation": true
+      "noUnityImplementation": true,
+      "decisions": [
+        300,
+        301
+      ],
+      "sourceSpecificEligibility": {
+        "416": [
+          9,
+          24,
+          92,
+          102
+        ]
+      },
+      "fullMagnitudeRationale": "Sustainable nominal 100% active-buff uptime under original 1200s duration and 6s reuse. Passive is input cleanup, not a numerical buff."
     }
   },
   "pending": [
