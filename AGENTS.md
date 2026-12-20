@@ -1,8 +1,21 @@
-# Continuation contract
-Read DESIGN-PRINCIPLES.md, DECISION-LOG.md, HUMAN-FIGHTER.md, PROGRESSION-TABLE.md, BALANCING.md and HANDOFF.md before proposing changes. Portuguese discussion; English canonical skill names. Approved decisions are binding until owner revises them. Proposed and pending are not approved. Verify actual Interlude skill trees and item data against sources before claiming authenticity; prior conversation contained unverified claims. Discuss one decision at a time, especially talents; do not jump ahead or ask for repeated approval after an explicit approval. Update decision log, class details, table and handoff together after decisions. Implementation is authorized. Do not infer numerical tuning from presentation. Never infer that a class is complete merely because its active kit is approved.
+# Design continuation contract
 
-## Interlude of the Storm design ownership
+This repository is the source of truth for design **only**, not Unity implementation. Read the latest [decisions](docs/history/decisions.md), [principles](docs/design/principles.md), [handoff](docs/maintenance/handoff.md), [Human Fighter](docs/design/human-fighter.md), [Dark Fighter](docs/design/dark-fighter.md), [progression](PROGRESSION-TABLE.md) and [balance backlog](docs/balance/backlog.md). Discussion in Portuguese; English canonical skill names. Latest approved decisions supersede historical prose and legacy generator inputs. Never infer a playable grant from source eligibility, or infer approval from a candidate.
 
-This checkout is the canonical design repository. Review the newest owner decisions and both fighter trees before implementing a change in the Unity checkout. Keep English skill and item IDs linked to Interlude source records. On any rule change, update the affected class pages, machine-readable records, decision log, handoff and balance backlog in the same task. Use `fighter-gear.tsv` for both rosters. Do not maintain a second design in the Unity checkout.
+## Shared / Unique
+Define skill identity, effect families, acquisition policy and talent definitions once in `Shared/`. Prefer inheritance and references; write only unique class overrides. Preserve source IDs and rank evidence. Decisions 280 and 292 distinguish tactical modes from generic fallback passives; suppress only matching active provider families, no stacking. Review source evidence before claiming equivalence. Update decision history, affected records, balance backlog and handoff together.
 
-Run `python3 tools/build_fighters.py` and `python3 tools/build_fighter_gear_effects.py` from the sibling l2moba checkout. Verify both with `--check`. The generators own the delimited sections of the progression matrix. Record adaptations and missing assets separately from verified source data. Commit only the task files and push both repositories to their respective origin/main branches.
+## Design-only workflow
+The owner explicitly excludes Unity integration here. Keep `HumanFighter/`, `DarkFighter/`, `fighter-gear.tsv`, and `PROGRESSION-TABLE.md` paths stable for the separate implementation agent. The two old generator-delimited sections of the progression table are historical input; the canonical Shared overlays take precedence. Do not run or modify sibling Unity generators here.
+
+Run from this repository root:
+```sh
+python3 tools/design/shared_registry.py --check
+python3 tools/design/shared_fighter_reconciliation.py --check
+python3 tools/design/shared_fighter_review.py --check
+python3 tools/design/self_buff_policy.py
+python3 -m unittest discover -s tools/design -p 'test_*.py'
+python3 tools/design/build_wiki.py --output _site
+```
+
+`wiki/` contains the site shell, not a separate design database. The build resolves canonical records into a read-only site. Generated `_site/` is ignored. See `docs/maintenance/path-map.json` for moved files. Preserve history; no unapproved runtime changes.

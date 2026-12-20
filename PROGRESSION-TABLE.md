@@ -1,4 +1,7 @@
 # Full progression matrix
+
+**Current override #292:** view the [shared self-buff policy](docs/design/self-buff-families.md), which supersedes legacy aura, War Cry, Rapid Shot and Reflect Damage slot/effect entries. This historical matrix and the legacy roster are not a current executable export.
+
 Both fighter trees use the [approved equipment catalog](fighter-gear.tsv). Class restrictions apply at every grade.
 
 ## Current approved talent migration (decisions 285–291)
@@ -45,7 +48,7 @@ The equipment column shows legal configurations for each transfer. See the [equi
 |35|A|All Human Fighter third jobs|Existing kit|Inherited|Choose one of the three level-35 talents above|A-grade choices for the equipped class|
 |40|S|All Human Fighter third jobs|Existing kit|Inherited|Previous choices persist|S-grade choices for the equipped class|
 
-See the [Human Fighter rules](HUMAN-FIGHTER.md) for stance, targeting and talent effects. The [item matrix](HumanFighter/GEAR.md) lists each grade and shield option.
+See the [Human Fighter rules](docs/design/human-fighter.md) for stance, targeting and talent effects. The [item matrix](HumanFighter/GEAR.md) lists each grade and shield option.
 
 <!-- HUMAN-FIGHTER:END -->
 
@@ -162,13 +165,13 @@ The equipment column shows legal configurations for each transfer. See the [equi
 |35|A|All Dark Fighter third jobs|Existing kit|Inherited|Choose one of the three level-35 talents above|A-grade choices for the equipped class|
 |40|S|All Dark Fighter third jobs|Existing kit|Inherited|Previous choices persist|S-grade choices for the equipped class|
 
-See the [Dark Fighter rules](DARK-FIGHTER.md) for stance, targeting and talent effects. The [item matrix](DarkFighter/GEAR.md) lists each grade and shield option.
+See the [Dark Fighter rules](docs/design/dark-fighter.md) for stance, targeting and talent effects. The [item matrix](DarkFighter/GEAR.md) lists each grade and shield option.
 
 <!-- DARK-FIGHTER:END -->
 
 
 ## HP/MP growth — decision 116
-Owner approved C2 mapping MOBA 1/10/20/30/40 to Interlude 1/20/40/68/80, piecewise linear effective level. Normalize intermediate growth segments to meet the next class base anchor continuously, preserving source endpoints and no artificial promotion bonus. For a segment of length N, source base B, increment A and next base C, use M=2*(C-B-A*N)/(N*(N+1)); evaluate B+A*n+M*n*(n+1)/2. Keep final segment source coefficient. Third-job kit unlock at MOBA 30 does not move the original growth boundary at effective level 76. Apply racial CON/MEN multipliers separately; preserve resource percentages. No CP. See [HP-MP-GROWTH.md](HP-MP-GROWTH.md). This is a MOBA adaptation, not verified retail data. Dark Fighter numeric validation and Unity integration remain pending.
+Owner approved C2 mapping MOBA 1/10/20/30/40 to Interlude 1/20/40/68/80, piecewise linear effective level. Normalize intermediate growth segments to meet the next class base anchor continuously, preserving source endpoints and no artificial promotion bonus. For a segment of length N, source base B, increment A and next base C, use M=2*(C-B-A*N)/(N*(N+1)); evaluate B+A*n+M*n*(n+1)/2. Keep final segment source coefficient. Third-job kit unlock at MOBA 30 does not move the original growth boundary at effective level 76. Apply racial CON/MEN multipliers separately; preserve resource percentages. No CP. See [HP-MP-GROWTH.md](docs/balance/hp-mp-growth.md). This is a MOBA adaptation, not verified retail data. Dark Fighter numeric validation and Unity integration remain pending.
 
 
 117. Owner approved delayed class transfer resource behavior: team level and natural HP/MP growth continue while the current class remains active. On transfer recalculate maxima for the selected class at current effective level and preserve current HP/MP percentages, without bonus healing, shot refill or cooldown reset. Implementation proposal (not separately owner-approved): extend the current normalized segment beyond its next growth anchor using its terminal derivative, rather than extrapolating quadratic acceleration; verify against all legal delayed-transfer routes before adoption. Shared ancestry segments have identical next base anchors in the current Fighter dataset. Decision 116 on-time tables remain unchanged. HP/MP growth design baseline complete for both Fighter races; independent coefficient corroboration and Unity implementation/tests remain outstanding. Regeneration and skill/equipment modifiers are separate balance work.

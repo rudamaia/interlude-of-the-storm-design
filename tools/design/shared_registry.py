@@ -7,7 +7,7 @@ import json
 from collections import defaultdict
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parents[2]
 AUDIT = Path("Shared/registry-audit.json")
 ROSTERS = ("HumanFighter/classes.json", "DarkFighter/classes.json")
 

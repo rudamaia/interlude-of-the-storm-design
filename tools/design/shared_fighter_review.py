@@ -17,7 +17,7 @@ def compile_review(root):
     source = shared.read(root, "Shared/source-acquisitions.json")["skills"]
     resolved = shared.read(root, "Shared/resolved-source-trees.json")["classes"]
     rows = {r["id"]: r for path in shared.ROSTERS for r in shared.read(root, path)}
-    type_evidence = shared.read(root, "fighter-passive-talent-source.json")
+    type_evidence = shared.read(root, "Reference/fighter/fighter-passive-talent-source.json")
     known_passives = {r["id"] for r in type_evidence
                       if re.search(r'name="operateType"\s+val="OP_PASSIVE"', r["xml"])}
     pending = defaultdict(list)
@@ -124,10 +124,10 @@ def compile_review(root):
                    "approved Human and Assassin Rogue bindings not preserved")
     assassin = approved_aux["assassin"]
     shared.require(assassin["decision"] == 276 and assassin["classIds"] == [35,36,37,108,109] and
-                   assassin["bindings"] == {"77":3,"91":4} and
-                   assassin["moveAttackAuraAtPromotionOnly"] and assassin["preserveOtherDarkFighterBindings"] and
+                   assassin["bindings"] == {"77":None,"91":None} and
+                   assassin["conversionDecision"] == 292 and not assassin["moveAttackAuraAtPromotionOnly"] and assassin["preserveOtherDarkFighterBindings"] and
                    assassin["preserveEffectsCostsAndEligibility"] and
-                   shared.read(root, "Shared/fighter-starter-design.json")["naturalDarkFighter"]["77"]["auxiliary"] == 2,
+                   shared.read(root, "Shared/fighter-starter-design.json")["naturalDarkFighter"]["77"]["auxiliary"] is None,
                    "Assassin auxiliary override conflicts with starter binding")
     main_bar = rogue["approvedMainBarBindings"]
     shared.require(main_bar["decision"] == 277 and main_bar["classIds"] == [7,35] and
@@ -140,8 +140,8 @@ def compile_review(root):
                        for cid, ids in [(7,[16,56,96,101]),(35,[16,56,101])] for sid in ids),
                    "approved Rogue Q/W input mapping changed")
     rapid = rogue["approvedRapidShot"]
-    shared.require(rapid["decision"] == 278 and rapid["revision"] == 2 and
-                   rapid["bindings"] == {"7":{"D":{"tap":99}},"35":{"D":{"tap":99}}} and
+    shared.require(rapid["decision"] == 278 and rapid["revision"] == 3 and rapid["conversionDecision"] == 292 and
+                   rapid["bindings"] == {"7":{"D":{}},"35":{"D":{}}} and
                    rapid["requiresBow"] and rapid["naturalAcquisition"] and rapid["holdDEmpty"] and
                    rapid["noAutomaticDescendantOverrides"] and
                    all(any(k.startswith("99:") for k in resolved[str(cid)]["skills"]) for cid in (7,35)) and
@@ -256,7 +256,7 @@ def compile_review(root):
                        effect["binding"] is None, "selected passive reference or gating changed")
     shared.require(proposal is None and progress["lastApprovedDecision"]["decision"] == 291,
                    "reviewed tier migration should not leave a stale proposal")
-    active_source = {x["id"]: x for x in shared.read(root, "fighter-active-effects-source.json")}
+    active_source = {x["id"]: x for x in shared.read(root, "Reference/fighter/fighter-active-effects-source.json")}
     vengeance = active_source[368]
     ultimate = active_source[110]
     shared.require(any("pDefSpec" in e["attributes"] for e in vengeance["effects"]) and
@@ -296,6 +296,7 @@ def compile_review(root):
         "approvedGlobalToggleTalentPlan": pair,
         "toggleConversionInventory": toggle_inventory,
         "approvedPassiveConversions": conversion,
+        "approvedSelfBuffPolicy": rules["approvedSelfBuffPolicy"],
         "suspendedDecisionProposal": progress.get("suspendedDecisionProposal"),
         "pendingTierMigrationReviews": migration["pendingReviews"],
         "approvedTierMigrationReviews": migration["approvedReviews"],

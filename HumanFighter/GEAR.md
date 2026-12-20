@@ -1,6 +1,6 @@
 # Human Fighter equipment
 
-Decisions 61–73 and 114 in the [decision log](../DECISION-LOG.md) govern equipment. Both fighter trees share [77 approved entries](../fighter-gear.tsv) across six grades. Class and weapon restrictions still apply.
+Decisions 61–73 and 114 in the [decision log](../docs/history/decisions.md) govern equipment. Both fighter trees share [77 approved entries](../fighter-gear.tsv) across six grades. Class and weapon restrictions still apply.
 
 ## Interlude item matrix
 

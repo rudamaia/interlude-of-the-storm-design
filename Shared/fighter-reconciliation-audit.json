@@ -540,7 +540,7 @@
     "approvedFullTalentSets": 3,
     "approvedIndividualTalentReplacements": 14,
     "byDisposition": {
-      "convert_to_approved_passive": 1,
+      "convert_to_approved_passive": 5,
       "document_approved_adaptation": 3,
       "exclude_resting_recovery": 16,
       "remove_excluded_active": 4,
@@ -550,7 +550,7 @@
       "retire_starter_talent": 6,
       "superseded_starter_tier": 2
     },
-    "legacyAuditFindingsReconciled": 51,
+    "legacyAuditFindingsReconciled": 55,
     "legacyStarterTalentsRetired": 6,
     "pendingTalentReviews": 0
   },
@@ -616,6 +616,24 @@
       "role": "talent",
       "roster": "HumanFighter/classes.json",
       "skillId": 211
+    },
+    {
+      "classId": 1,
+      "decisions": [
+        292
+      ],
+      "disposition": "convert_to_approved_passive",
+      "instruction": "retire active input; preserve gate and equipment predicates; approved consolidated magnitude; gameplay validation pending",
+      "kind": "legacy_policy_conflict",
+      "names": [
+        "War Cry"
+      ],
+      "resolutionDecisions": [
+        292
+      ],
+      "role": "active",
+      "roster": "HumanFighter/classes.json",
+      "skillId": 78
     },
     {
       "classId": 1,
@@ -733,6 +751,24 @@
       ],
       "roster": "HumanFighter/classes.json",
       "skillId": 198
+    },
+    {
+      "classId": 2,
+      "decisions": [
+        292
+      ],
+      "disposition": "convert_to_approved_passive",
+      "instruction": "retire active input; preserve gate and equipment predicates; approved consolidated magnitude; gameplay validation pending",
+      "kind": "legacy_policy_conflict",
+      "names": [
+        "War Cry"
+      ],
+      "resolutionDecisions": [
+        292
+      ],
+      "role": "active",
+      "roster": "HumanFighter/classes.json",
+      "skillId": 78
     },
     {
       "classId": 2,
@@ -869,6 +905,24 @@
       "role": "talent",
       "roster": "HumanFighter/classes.json",
       "skillId": 356
+    },
+    {
+      "classId": 9,
+      "decisions": [
+        292
+      ],
+      "disposition": "convert_to_approved_passive",
+      "instruction": "retire active input; preserve gate and equipment predicates; approved consolidated magnitude; gameplay validation pending",
+      "kind": "legacy_policy_conflict",
+      "names": [
+        "Rapid Shot"
+      ],
+      "resolutionDecisions": [
+        292
+      ],
+      "role": "active",
+      "roster": "HumanFighter/classes.json",
+      "skillId": 99
     },
     {
       "classId": 9,
@@ -1166,6 +1220,24 @@
       "role": "talent",
       "roster": "HumanFighter/classes.json",
       "skillId": 329
+    },
+    {
+      "classId": 92,
+      "decisions": [
+        292
+      ],
+      "disposition": "convert_to_approved_passive",
+      "instruction": "retire active input; preserve gate and equipment predicates; approved consolidated magnitude; gameplay validation pending",
+      "kind": "legacy_policy_conflict",
+      "names": [
+        "Rapid Shot"
+      ],
+      "resolutionDecisions": [
+        292
+      ],
+      "role": "active",
+      "roster": "HumanFighter/classes.json",
+      "skillId": 99
     },
     {
       "classId": 92,

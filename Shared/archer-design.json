@@ -478,7 +478,8 @@
       "independentRapidShotCooldown": true,
       "preservePriorOffensiveEffects": true,
       "sourceRangeEvidencePreserved": true,
-      "balanceValidationPending": true
+      "balanceValidationPending": true,
+      "rapidShotBindingSupersededDecision": 292
     },
     "humanAuxiliaryReview": {
       "decision": 275,
@@ -503,14 +504,15 @@
       "canonicalRef": "rogue-design.json#approvedRapidShot",
       "preserveHawkeyeSagittariusD": true,
       "specializedDescendantsUnchanged": true
-    }
+    },
+    "rapidShotFallbackRef": "self-buff-policy.json#fallbacks.99"
   },
   "reviewedLayouts": {
     "9": {
       "Q": "Power Shot",
       "W": "Stunning Shot",
       "E": "Double Shot",
-      "D": "Rapid Shot",
+      "D": "vacant tap; Hold D Snipe (if selected)",
       "talents25": [
         "Snipe",
         "Critical Chance",
@@ -537,7 +539,7 @@
         "hold": "Hamstring Shot"
       },
       "E": "Lethal Shot",
-      "D": "Rapid Shot",
+      "D": "vacant tap; Hold D Snipe (if selected)",
       "R": "Symbol of the Sniper"
     },
     "109": {

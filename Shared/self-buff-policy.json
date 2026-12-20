@@ -1,0 +1,5042 @@
+{
+  "schemaVersion": 1,
+  "decision": 292,
+  "status": "owner-directed global rule; numeric adaptations delegated; design only",
+  "sourceEvidence": {
+    "repository": "Hl4p3x/L2JServer_C6_Interlude",
+    "commit": "f3d3b329657c0f031dab107e6d4ceb5ddad0bea6",
+    "directory": "dist/game/data/stats/skills",
+    "sourceSkillIdsScanned": 602,
+    "sourceSkillIdsExpected": 602,
+    "coverageComplete": true,
+    "scope": "all pinned source skill XML IDs in acquisition registry; self BUFF/CONT/REFLECT/HEAL_PERCENT or stat-changing self operation; additionally explicit targetable exceptions. Source eligibility is not approved playable access.",
+    "xmlFiles": {
+      "0000-0099.xml": "ee8dd46aafb475cd7c77f4204f91b815c6653782",
+      "0100-0199.xml": "6b7a96b178c7571d064e93b77a0c03efaa36a5da",
+      "0200-0299.xml": "2447e132fec1f0e435e7aa4744f7a335b77e2d0c",
+      "0300-0399.xml": "36ffe6c771f212a3b45d7ced3b31f2db1996b84b",
+      "0400-0499.xml": "06d016c49bee37846972385d43cc6df4d2c77ba3",
+      "1000-1099.xml": "13270d4c398006ac60f7da7233263cd164fd803b",
+      "1100-1199.xml": "3e7f24de6b35fb251ece81054632e3f84b282764",
+      "1200-1299.xml": "9b43ecbf6c9a8eb495a53dc628755c4605ffc149",
+      "1300-1399.xml": "71efc4df77be5d7a5da69375525df5aac5c207b8",
+      "1400-1499.xml": "b9aa2ba8cb94314e6528185f89a1d3928c18cfd5"
+    }
+  },
+  "rules": {
+    "definition": "A plain self-only stat buff equivalent to an externally applied support buff becomes a weaker, automatic fallback passive. A tactical/multi-effect/conditional burst or non-self-only provider remains active or its approved operation. Do not infer new grants from source eligibility.",
+    "suppression": "On successful application of a positive active provider component, immediately suppress matching fallback family on recipient, regardless of rank or caster identity. The passive remains learned/selected; recompute immediately upon expiry, dispel, replacement, death/respawn, eligibility or weapon changes. No MP, cooldown or recast to resume. Multiple providers keep suppression until the last eligible provider component is gone.",
+    "stacking": "Within each fallback family, apply only the strongest eligible fallback when no provider is active; compare actual modifier contribution at the same pre-fallback baseline for different operations. Never sum two fallback ranks or fallback with provider. No new rule for active-active provider stacking; genuine native masteries, unique active effects and ordinary natural specializations unchanged. Composite provider only suppresses positive corresponding components; negative tradeoff does not suppress. Multi-family fallback suppress components independently.",
+    "acquisition": "Natural acquisition and chosen talents preserved; existing explicit exclusions stay. Class inheritance retains learned fallback even when a former active slot was replaced; predicates still apply. Source-only matches record design disposition and draft rank tuning, not a playable grant.",
+    "costs": "No activation/upkeep MP, cast, duration, recast, action slot, mana/item cost or manual cancel for fallback; zero new slot compaction.",
+    "balance": "Percent values below source support equivalent when directly comparable. For different operations cap fallback below matched-level provider contribution using the same baseline, pending MOBA buffer tuning. Existing selected passive magnitudes retained. Numerical values are design baseline subject to actual playtest, not source retail.",
+    "providerReview": "Provider IDs are an explicit C6 source-backed semantic map, not new playable provider grants. Only an active buff actually delivered by approved support design suppresses. Future support classes extend the shared effect-family map, not class-specific copies."
+  },
+  "families": {
+    "physical_attack": {
+      "label": "Physical attack (P.Atk)",
+      "stats": [
+        "pAtk"
+      ],
+      "providers": [
+        {
+          "sourceId": 1068,
+          "name": "Might",
+          "sourceTarget": "TARGET_ONE",
+          "sourceStats": [
+            [
+              "mul",
+              "pAtk",
+              "#rate"
+            ]
+          ],
+          "sourceFile": "1000-1099.xml",
+          "sourceOperation": "OP_ACTIVE"
+        },
+        {
+          "sourceId": 1007,
+          "name": "Chant of Battle",
+          "sourceTarget": "TARGET_PARTY",
+          "sourceStats": [
+            [
+              "mul",
+              "pAtk",
+              "#pAtk"
+            ]
+          ],
+          "sourceFile": "1000-1099.xml",
+          "sourceOperation": "OP_ACTIVE"
+        },
+        {
+          "sourceId": 1388,
+          "name": "Greater Might",
+          "sourceTarget": "TARGET_ONE",
+          "sourceStats": [
+            [
+              "mul",
+              "pAtk",
+              "#pAtk"
+            ]
+          ],
+          "sourceFile": "1300-1399.xml",
+          "sourceOperation": "OP_ACTIVE"
+        },
+        {
+          "sourceId": 1390,
+          "name": "War Chant",
+          "sourceTarget": "TARGET_PARTY",
+          "sourceStats": [
+            [
+              "mul",
+              "pAtk",
+              "#pAtk"
+            ]
+          ],
+          "sourceFile": "1300-1399.xml",
+          "sourceOperation": "OP_ACTIVE"
+        },
+        {
+          "sourceId": 271,
+          "name": "Dance of Warrior",
+          "sourceTarget": "TARGET_PARTY",
+          "sourceStats": [
+            [
+              "mul",
+              "pAtk",
+              "1.12"
+            ]
+          ],
+          "sourceFile": "0200-0299.xml",
+          "sourceOperation": "OP_ACTIVE"
+        },
+        {
+          "sourceId": 1062,
+          "name": "Berserker Spirit",
+          "sourceTarget": "TARGET_PARTY_MEMBER",
+          "sourceStats": [
+            [
+              "mul",
+              "pAtk",
+              "#val"
+            ]
+          ],
+          "sourceFile": "1000-1099.xml",
+          "sourceOperation": "OP_ACTIVE"
+        },
+        {
+          "sourceId": 1356,
+          "name": "Prophecy of Fire",
+          "sourceTarget": "TARGET_ONE",
+          "sourceStats": [
+            [
+              "mul",
+              "pAtk",
+              "1.1"
+            ]
+          ],
+          "sourceFile": "1300-1399.xml",
+          "sourceOperation": "OP_ACTIVE"
+        },
+        {
+          "sourceId": 1363,
+          "name": "Chant of Victory",
+          "sourceTarget": "TARGET_PARTY",
+          "sourceStats": [
+            [
+              "mul",
+              "pAtk",
+              "1.1"
+            ]
+          ],
+          "sourceFile": "1300-1399.xml",
+          "sourceOperation": "OP_ACTIVE"
+        }
+      ]
+    },
+    "physical_defense": {
+      "label": "Physical defense (P.Def)",
+      "stats": [
+        "pDef"
+      ],
+      "providers": [
+        {
+          "sourceId": 1040,
+          "name": "Shield",
+          "sourceTarget": "TARGET_ONE",
+          "sourceStats": [
+            [
+              "mul",
+              "pDef",
+              "#rate"
+            ]
+          ],
+          "sourceFile": "1000-1099.xml",
+          "sourceOperation": "OP_ACTIVE"
+        },
+        {
+          "sourceId": 1009,
+          "name": "Chant of Shielding",
+          "sourceTarget": "TARGET_PARTY",
+          "sourceStats": [
+            [
+              "mul",
+              "pDef",
+              "#pDef"
+            ]
+          ],
+          "sourceFile": "1000-1099.xml",
+          "sourceOperation": "OP_ACTIVE"
+        },
+        {
+          "sourceId": 1389,
+          "name": "Greater Shield",
+          "sourceTarget": "TARGET_ONE",
+          "sourceStats": [
+            [
+              "mul",
+              "pDef",
+              "#rate"
+            ]
+          ],
+          "sourceFile": "1300-1399.xml",
+          "sourceOperation": "OP_ACTIVE"
+        },
+        {
+          "sourceId": 1391,
+          "name": "Earth Chant",
+          "sourceTarget": "TARGET_PARTY",
+          "sourceStats": [
+            [
+              "mul",
+              "pDef",
+              "#pDef"
+            ]
+          ],
+          "sourceFile": "1300-1399.xml",
+          "sourceOperation": "OP_ACTIVE"
+        },
+        {
+          "sourceId": 264,
+          "name": "Song of Earth",
+          "sourceTarget": "TARGET_PARTY",
+          "sourceStats": [
+            [
+              "mul",
+              "pDef",
+              "1.25"
+            ]
+          ],
+          "sourceFile": "0200-0299.xml",
+          "sourceOperation": "OP_ACTIVE"
+        },
+        {
+          "sourceId": 1356,
+          "name": "Prophecy of Fire",
+          "sourceTarget": "TARGET_ONE",
+          "sourceStats": [
+            [
+              "mul",
+              "pDef",
+              "1.2"
+            ]
+          ],
+          "sourceFile": "1300-1399.xml",
+          "sourceOperation": "OP_ACTIVE"
+        },
+        {
+          "sourceId": 1363,
+          "name": "Chant of Victory",
+          "sourceTarget": "TARGET_PARTY",
+          "sourceStats": [
+            [
+              "mul",
+              "pDef",
+              "1.2"
+            ]
+          ],
+          "sourceFile": "1300-1399.xml",
+          "sourceOperation": "OP_ACTIVE"
+        },
+        {
+          "sourceId": 1010,
+          "name": "Soul Shield",
+          "sourceTarget": "TARGET_ONE",
+          "sourceStats": [
+            [
+              "mul",
+              "pDef",
+              "#pDef"
+            ]
+          ],
+          "sourceFile": "1000-1099.xml",
+          "sourceOperation": "OP_ACTIVE"
+        }
+      ]
+    },
+    "magical_defense": {
+      "label": "Magic defense (M.Def)",
+      "stats": [
+        "mDef"
+      ],
+      "providers": [
+        {
+          "sourceId": 1036,
+          "name": "Magic Barrier",
+          "sourceTarget": "TARGET_ONE",
+          "sourceStats": [
+            [
+              "mul",
+              "mDef",
+              "#mDef"
+            ]
+          ],
+          "sourceFile": "1000-1099.xml",
+          "sourceOperation": "OP_ACTIVE"
+        },
+        {
+          "sourceId": 1006,
+          "name": "Chant of Fire",
+          "sourceTarget": "TARGET_PARTY",
+          "sourceStats": [
+            [
+              "mul",
+              "mDef",
+              "#mDef"
+            ]
+          ],
+          "sourceFile": "1000-1099.xml",
+          "sourceOperation": "OP_ACTIVE"
+        },
+        {
+          "sourceId": 267,
+          "name": "Song of Warding",
+          "sourceTarget": "TARGET_PARTY",
+          "sourceStats": [
+            [
+              "mul",
+              "mDef",
+              "1.3"
+            ]
+          ],
+          "sourceFile": "0200-0299.xml",
+          "sourceOperation": "OP_ACTIVE"
+        },
+        {
+          "sourceId": 1355,
+          "name": "Prophecy of Water",
+          "sourceTarget": "TARGET_ONE",
+          "sourceStats": [
+            [
+              "mul",
+              "mDef",
+              "1.2"
+            ]
+          ],
+          "sourceFile": "1300-1399.xml",
+          "sourceOperation": "OP_ACTIVE"
+        },
+        {
+          "sourceId": 1363,
+          "name": "Chant of Victory",
+          "sourceTarget": "TARGET_PARTY",
+          "sourceStats": [
+            [
+              "mul",
+              "mDef",
+              "1.2"
+            ]
+          ],
+          "sourceFile": "1300-1399.xml",
+          "sourceOperation": "OP_ACTIVE"
+        }
+      ]
+    },
+    "physical_attack_speed": {
+      "label": "Physical attack speed",
+      "stats": [
+        "pAtkSpd"
+      ],
+      "providers": [
+        {
+          "sourceId": 1086,
+          "name": "Haste",
+          "sourceTarget": "TARGET_ONE",
+          "sourceStats": [
+            [
+              "mul",
+              "pAtkSpd",
+              "#pAtkSpd"
+            ]
+          ],
+          "sourceFile": "1000-1099.xml",
+          "sourceOperation": "OP_ACTIVE"
+        },
+        {
+          "sourceId": 1251,
+          "name": "Chant of Fury",
+          "sourceTarget": "TARGET_PARTY",
+          "sourceStats": [
+            [
+              "mul",
+              "pAtkSpd",
+              "#pAtkSpd"
+            ]
+          ],
+          "sourceFile": "1200-1299.xml",
+          "sourceOperation": "OP_ACTIVE"
+        },
+        {
+          "sourceId": 275,
+          "name": "Dance of Fury",
+          "sourceTarget": "TARGET_PARTY",
+          "sourceStats": [
+            [
+              "mul",
+              "pAtkSpd",
+              "1.15"
+            ]
+          ],
+          "sourceFile": "0200-0299.xml",
+          "sourceOperation": "OP_ACTIVE"
+        },
+        {
+          "sourceId": 1062,
+          "name": "Berserker Spirit",
+          "sourceTarget": "TARGET_PARTY_MEMBER",
+          "sourceStats": [
+            [
+              "mul",
+              "pAtkSpd",
+              "#val"
+            ]
+          ],
+          "sourceFile": "1000-1099.xml",
+          "sourceOperation": "OP_ACTIVE"
+        },
+        {
+          "sourceId": 1356,
+          "name": "Prophecy of Fire",
+          "sourceTarget": "TARGET_ONE",
+          "sourceStats": [
+            [
+              "mul",
+              "pAtkSpd",
+              "1.2"
+            ]
+          ],
+          "sourceFile": "1300-1399.xml",
+          "sourceOperation": "OP_ACTIVE"
+        },
+        {
+          "sourceId": 1357,
+          "name": "Prophecy of Wind",
+          "sourceTarget": "TARGET_ONE",
+          "sourceStats": [
+            [
+              "mul",
+              "pAtkSpd",
+              "1.2"
+            ]
+          ],
+          "sourceFile": "1300-1399.xml",
+          "sourceOperation": "OP_ACTIVE"
+        },
+        {
+          "sourceId": 1363,
+          "name": "Chant of Victory",
+          "sourceTarget": "TARGET_PARTY",
+          "sourceStats": [
+            [
+              "mul",
+              "pAtkSpd",
+              "1.2"
+            ]
+          ],
+          "sourceFile": "1300-1399.xml",
+          "sourceOperation": "OP_ACTIVE"
+        }
+      ]
+    },
+    "basic_attack_reflect": {
+      "label": "Basic physical damage reflection",
+      "stats": [
+        "reflectDam"
+      ],
+      "providers": [
+        {
+          "sourceId": 1284,
+          "name": "Chant of Revenge",
+          "sourceTarget": "TARGET_PARTY",
+          "sourceStats": [
+            [
+              "add",
+              "reflectDam",
+              "#power"
+            ]
+          ],
+          "sourceFile": "1200-1299.xml",
+          "sourceOperation": "OP_ACTIVE"
+        },
+        {
+          "sourceId": 305,
+          "name": "Song of Vengeance",
+          "sourceTarget": "TARGET_PARTY",
+          "sourceStats": [
+            [
+              "add",
+              "reflectDam",
+              "20"
+            ]
+          ],
+          "sourceFile": "0300-0399.xml",
+          "sourceOperation": "OP_ACTIVE"
+        }
+      ]
+    },
+    "movement_speed": {
+      "label": "Movement speed",
+      "stats": [
+        "runSpd"
+      ],
+      "providers": [
+        {
+          "sourceId": 1204,
+          "name": "Wind Walk",
+          "sourceTarget": "TARGET_ONE",
+          "sourceStats": [
+            [
+              "add",
+              "runSpd",
+              "#runSpd"
+            ]
+          ],
+          "sourceFile": "1200-1299.xml",
+          "sourceOperation": "OP_ACTIVE"
+        },
+        {
+          "sourceId": 268,
+          "name": "Song of Wind",
+          "sourceTarget": "TARGET_PARTY",
+          "sourceStats": [
+            [
+              "add",
+              "runSpd",
+              "20"
+            ]
+          ],
+          "sourceFile": "0200-0299.xml",
+          "sourceOperation": "OP_ACTIVE"
+        },
+        {
+          "sourceId": 1062,
+          "name": "Berserker Spirit",
+          "sourceTarget": "TARGET_PARTY_MEMBER",
+          "sourceStats": [
+            [
+              "add",
+              "runSpd",
+              "#runSpd"
+            ]
+          ],
+          "sourceFile": "1000-1099.xml",
+          "sourceOperation": "OP_ACTIVE"
+        }
+      ]
+    },
+    "accuracy": {
+      "label": "Physical basic attack accuracy",
+      "stats": [
+        "accCombat"
+      ],
+      "providers": [
+        {
+          "sourceId": 1240,
+          "name": "Guidance",
+          "sourceTarget": "TARGET_ONE",
+          "sourceStats": [
+            [
+              "add",
+              "accCombat",
+              "#accCombat"
+            ]
+          ],
+          "sourceFile": "1200-1299.xml",
+          "sourceOperation": "OP_ACTIVE"
+        },
+        {
+          "sourceId": 1309,
+          "name": "Chant of Eagle",
+          "sourceTarget": "TARGET_PARTY",
+          "sourceStats": [
+            [
+              "add",
+              "accCombat",
+              "#accCombat"
+            ]
+          ],
+          "sourceFile": "1300-1399.xml",
+          "sourceOperation": "OP_ACTIVE"
+        },
+        {
+          "sourceId": 272,
+          "name": "Dance of Inspiration",
+          "sourceTarget": "TARGET_PARTY",
+          "sourceStats": [
+            [
+              "add",
+              "accCombat",
+              "4"
+            ]
+          ],
+          "sourceFile": "0200-0299.xml",
+          "sourceOperation": "OP_ACTIVE"
+        },
+        {
+          "sourceId": 1356,
+          "name": "Prophecy of Fire",
+          "sourceTarget": "TARGET_ONE",
+          "sourceStats": [
+            [
+              "add",
+              "accCombat",
+              "4"
+            ]
+          ],
+          "sourceFile": "1300-1399.xml",
+          "sourceOperation": "OP_ACTIVE"
+        },
+        {
+          "sourceId": 1357,
+          "name": "Prophecy of Wind",
+          "sourceTarget": "TARGET_ONE",
+          "sourceStats": [
+            [
+              "add",
+              "accCombat",
+              "4"
+            ]
+          ],
+          "sourceFile": "1300-1399.xml",
+          "sourceOperation": "OP_ACTIVE"
+        },
+        {
+          "sourceId": 1363,
+          "name": "Chant of Victory",
+          "sourceTarget": "TARGET_PARTY",
+          "sourceStats": [
+            [
+              "add",
+              "accCombat",
+              "4"
+            ]
+          ],
+          "sourceFile": "1300-1399.xml",
+          "sourceOperation": "OP_ACTIVE"
+        }
+      ]
+    },
+    "basic_critical_damage": {
+      "label": "Basic physical critical damage",
+      "stats": [
+        "cAtk",
+        "cAtkAdd"
+      ],
+      "providers": [
+        {
+          "sourceId": 1242,
+          "name": "Death Whisper",
+          "sourceTarget": "TARGET_ONE",
+          "sourceStats": [
+            [
+              "mul",
+              "cAtk",
+              "#cAtk"
+            ]
+          ],
+          "sourceFile": "1200-1299.xml",
+          "sourceOperation": "OP_ACTIVE"
+        },
+        {
+          "sourceId": 1253,
+          "name": "Chant of Rage",
+          "sourceTarget": "TARGET_PARTY",
+          "sourceStats": [
+            [
+              "mul",
+              "cAtk",
+              "#cAtk"
+            ]
+          ],
+          "sourceFile": "1200-1299.xml",
+          "sourceOperation": "OP_ACTIVE"
+        },
+        {
+          "sourceId": 274,
+          "name": "Dance of Fire",
+          "sourceTarget": "TARGET_PARTY",
+          "sourceStats": [
+            [
+              "mul",
+              "cAtk",
+              "1.35"
+            ]
+          ],
+          "sourceFile": "0200-0299.xml",
+          "sourceOperation": "OP_ACTIVE"
+        },
+        {
+          "sourceId": 1357,
+          "name": "Prophecy of Wind",
+          "sourceTarget": "TARGET_ONE",
+          "sourceStats": [
+            [
+              "mul",
+              "cAtk",
+              "1.2"
+            ]
+          ],
+          "sourceFile": "1300-1399.xml",
+          "sourceOperation": "OP_ACTIVE"
+        },
+        {
+          "sourceId": 1363,
+          "name": "Chant of Victory",
+          "sourceTarget": "TARGET_PARTY",
+          "sourceStats": [
+            [
+              "mul",
+              "cAtk",
+              "1.2"
+            ]
+          ],
+          "sourceFile": "1300-1399.xml",
+          "sourceOperation": "OP_ACTIVE"
+        }
+      ]
+    },
+    "dark_resist": {
+      "label": "Dark resistance",
+      "stats": [
+        "darkVuln"
+      ],
+      "providers": [
+        {
+          "sourceId": 1393,
+          "name": "Unholy Resistance",
+          "sourceTarget": "TARGET_ONE",
+          "sourceStats": [
+            [
+              "mul",
+              "darkVuln",
+              "#darkVuln"
+            ]
+          ],
+          "sourceFile": "1300-1399.xml",
+          "sourceOperation": "OP_ACTIVE"
+        },
+        {
+          "sourceId": 1353,
+          "name": "Divine Protection",
+          "sourceTarget": "TARGET_ONE",
+          "sourceStats": [
+            [
+              "mul",
+              "darkVuln",
+              "0.7"
+            ]
+          ],
+          "sourceFile": "1300-1399.xml",
+          "sourceOperation": "OP_ACTIVE"
+        },
+        {
+          "sourceId": 270,
+          "name": "Song of Invocation",
+          "sourceTarget": "TARGET_PARTY",
+          "sourceStats": [
+            [
+              "mul",
+              "darkVuln",
+              "0.8"
+            ]
+          ],
+          "sourceFile": "0200-0299.xml",
+          "sourceOperation": "OP_ACTIVE"
+        }
+      ]
+    },
+    "fire_resist": {
+      "label": "Fire resistance",
+      "stats": [
+        "fireVuln"
+      ],
+      "providers": [
+        {
+          "sourceId": 1191,
+          "name": "Resist Fire",
+          "sourceTarget": "TARGET_ONE",
+          "sourceStats": [
+            [
+              "mul",
+              "fireVuln",
+              "#vuln"
+            ]
+          ],
+          "sourceFile": "1100-1199.xml",
+          "sourceOperation": "OP_ACTIVE"
+        },
+        {
+          "sourceId": 1352,
+          "name": "Elemental Protection",
+          "sourceTarget": "TARGET_ONE",
+          "sourceStats": [
+            [
+              "mul",
+              "fireVuln",
+              "0.8"
+            ]
+          ],
+          "sourceFile": "1300-1399.xml",
+          "sourceOperation": "OP_ACTIVE"
+        },
+        {
+          "sourceId": 306,
+          "name": "Song of Flame Guard",
+          "sourceTarget": "TARGET_PARTY",
+          "sourceStats": [
+            [
+              "mul",
+              "fireVuln",
+              "0.7"
+            ]
+          ],
+          "sourceFile": "0300-0399.xml",
+          "sourceOperation": "OP_ACTIVE"
+        }
+      ]
+    },
+    "undead_damage": {
+      "label": "Physical damage to undead",
+      "stats": [
+        "pAtk-undead"
+      ],
+      "providers": [
+        {
+          "sourceId": 1043,
+          "name": "Holy Weapon",
+          "sourceTarget": "TARGET_PARTY_MEMBER",
+          "sourceStats": [
+            [
+              "mul",
+              "pAtk-undead",
+              "1.3"
+            ]
+          ],
+          "sourceFile": "1000-1099.xml",
+          "sourceOperation": "OP_ACTIVE"
+        },
+        {
+          "sourceId": 277,
+          "name": "Dance of Light",
+          "sourceTarget": "TARGET_PARTY",
+          "sourceStats": [
+            [
+              "mul",
+              "pAtk-undead",
+              "1.3"
+            ]
+          ],
+          "sourceFile": "0200-0299.xml",
+          "sourceOperation": "OP_ACTIVE"
+        }
+      ]
+    },
+    "physical_mp_cost": {
+      "label": "Physical skill MP cost reduction",
+      "stats": [
+        "PhysicalMpConsumeRate"
+      ],
+      "providers": [
+        {
+          "sourceId": 1397,
+          "name": "Clarity",
+          "sourceTarget": "TARGET_ONE",
+          "sourceStats": [
+            [
+              "mul",
+              "PhysicalMpConsumeRate",
+              "#MpConsumeRate"
+            ]
+          ],
+          "sourceFile": "1300-1399.xml",
+          "sourceOperation": "OP_ACTIVE"
+        },
+        {
+          "sourceId": 349,
+          "name": "Song of Renewal",
+          "sourceTarget": "TARGET_PARTY",
+          "sourceStats": [
+            [
+              "mul",
+              "PhysicalMpConsumeRate",
+              "0.8"
+            ]
+          ],
+          "sourceFile": "0300-0399.xml",
+          "sourceOperation": "OP_ACTIVE"
+        },
+        {
+          "sourceId": 364,
+          "name": "Song of Champion",
+          "sourceTarget": "TARGET_PARTY",
+          "sourceStats": [
+            [
+              "mul",
+              "PhysicalMpConsumeRate",
+              "0.8"
+            ]
+          ],
+          "sourceFile": "0300-0399.xml",
+          "sourceOperation": "OP_ACTIVE"
+        }
+      ]
+    },
+    "physical_cooldown": {
+      "label": "Physical skill cooldown reduction",
+      "stats": [
+        "pReuse"
+      ],
+      "providers": [
+        {
+          "sourceId": 349,
+          "name": "Song of Renewal",
+          "sourceTarget": "TARGET_PARTY",
+          "sourceStats": [
+            [
+              "mul",
+              "pReuse",
+              "0.7"
+            ]
+          ],
+          "sourceFile": "0300-0399.xml",
+          "sourceOperation": "OP_ACTIVE"
+        },
+        {
+          "sourceId": 364,
+          "name": "Song of Champion",
+          "sourceTarget": "TARGET_PARTY",
+          "sourceStats": [
+            [
+              "mul",
+              "pReuse",
+              "0.8"
+            ]
+          ],
+          "sourceFile": "0300-0399.xml",
+          "sourceOperation": "OP_ACTIVE"
+        }
+      ]
+    },
+    "mana_regeneration": {
+      "label": "MP regeneration",
+      "stats": [
+        "regMp"
+      ],
+      "providers": [
+        {
+          "sourceId": 363,
+          "name": "Song of Meditation",
+          "sourceTarget": "TARGET_PARTY",
+          "sourceStats": [
+            [
+              "mul",
+              "regMp",
+              "1.2"
+            ]
+          ],
+          "sourceFile": "0300-0399.xml",
+          "sourceOperation": "OP_ACTIVE"
+        },
+        {
+          "sourceId": 1355,
+          "name": "Prophecy of Water",
+          "sourceTarget": "TARGET_ONE",
+          "sourceStats": [
+            [
+              "mul",
+              "regMp",
+              "1.2"
+            ]
+          ],
+          "sourceFile": "1300-1399.xml",
+          "sourceOperation": "OP_ACTIVE"
+        }
+      ]
+    },
+    "stun_resist": {
+      "label": "Stun resistance",
+      "stats": [
+        "stunVuln"
+      ],
+      "providers": [
+        {
+          "sourceId": 1259,
+          "name": "Resist Shock",
+          "sourceTarget": "TARGET_ONE",
+          "sourceStats": [
+            [
+              "mul",
+              "stunVuln",
+              "#vuln"
+            ]
+          ],
+          "sourceFile": "1200-1299.xml",
+          "sourceOperation": "OP_ACTIVE"
+        }
+      ]
+    },
+    "sleep_resist": {
+      "label": "Sleep resistance",
+      "stats": [
+        "sleepVuln"
+      ],
+      "providers": [
+        {
+          "sourceId": 1035,
+          "name": "Mental Shield",
+          "sourceTarget": "TARGET_ONE",
+          "sourceStats": [
+            [
+              "mul",
+              "sleepVuln",
+              "#vuln"
+            ]
+          ],
+          "sourceFile": "1000-1099.xml",
+          "sourceOperation": "OP_ACTIVE"
+        }
+      ]
+    }
+  },
+  "fallbacks": {
+    "77": {
+      "sourceId": 77,
+      "name": "Attack Aura",
+      "family": "physical_attack",
+      "designScope": "approved_reviewed",
+      "operation": "fallback_passive",
+      "activationMp": 0,
+      "recurringMp": 0,
+      "binding": null,
+      "gate": "natural",
+      "magnitude": {
+        "unit": "percent P.Atk",
+        "ranks": [
+          4,
+          6
+        ],
+        "legacy": [
+          8,
+          12
+        ]
+      },
+      "reason": "The generic self aura is a weaker Might/Chant of Battle. Retain through dancer promotion; dance/chant suppresses only its P.Atk family.",
+      "sourceEligibleClassIds": [
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        99,
+        100,
+        101,
+        102,
+        106,
+        107,
+        108,
+        109
+      ],
+      "preserveSourceRankAndPredicates": true,
+      "gameplayValidationPending": true,
+      "reviewedClassIds": [
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        106,
+        107,
+        108,
+        109
+      ]
+    },
+    "91": {
+      "sourceId": 91,
+      "name": "Defense Aura",
+      "family": "physical_defense",
+      "designScope": "approved_reviewed",
+      "operation": "fallback_passive",
+      "activationMp": 0,
+      "recurringMp": 0,
+      "binding": null,
+      "gate": "natural",
+      "magnitude": {
+        "unit": "percent P.Def",
+        "ranks": [
+          4,
+          6
+        ],
+        "legacy": [
+          8,
+          12
+        ]
+      },
+      "reason": "Weaker Shield/Chant of Shielding; never stack with an active provider of the same family.",
+      "sourceEligibleClassIds": [
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        99,
+        100,
+        101,
+        102,
+        106,
+        107,
+        108,
+        109
+      ],
+      "preserveSourceRankAndPredicates": true,
+      "gameplayValidationPending": true,
+      "reviewedClassIds": [
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        106,
+        107,
+        108,
+        109
+      ]
+    },
+    "78": {
+      "sourceId": 78,
+      "name": "War Cry",
+      "family": "physical_attack",
+      "designScope": "approved_reviewed",
+      "operation": "fallback_passive",
+      "activationMp": 0,
+      "recurringMp": 0,
+      "binding": null,
+      "gate": "natural",
+      "magnitude": {
+        "unit": "percent P.Atk",
+        "ranks": [
+          5,
+          7
+        ],
+        "legacy": [
+          20,
+          25
+        ]
+      },
+      "reason": "Generic pure P.Atk bonus, formerly stronger and short-lived; reduced below source Might. Preserve inherited Warrior acquisition, remove adapted duplicate War Cry term from Master of Combat; unique Gladiator Lionheart trigger handled separately.",
+      "sourceEligibleClassIds": [
+        1,
+        2,
+        3,
+        88,
+        89
+      ],
+      "preserveSourceRankAndPredicates": true,
+      "gameplayValidationPending": true,
+      "reviewedClassIds": [
+        1,
+        2,
+        3,
+        88,
+        89
+      ]
+    },
+    "99": {
+      "sourceId": 99,
+      "name": "Rapid Shot",
+      "family": "physical_attack_speed",
+      "designScope": "approved_reviewed",
+      "operation": "fallback_passive",
+      "activationMp": 0,
+      "recurringMp": 0,
+      "binding": null,
+      "gate": "natural",
+      "magnitude": {
+        "unit": "percent physical attack speed",
+        "ranks": [
+          4,
+          6
+        ],
+        "legacy": [
+          8,
+          12
+        ]
+      },
+      "reason": "Weaker Haste; bow-only design predicate remains, so dagger-equipped paths receive no effect.",
+      "sourceEligibleClassIds": [
+        7,
+        8,
+        9,
+        22,
+        23,
+        24,
+        35,
+        36,
+        37,
+        92,
+        93,
+        101,
+        102,
+        108,
+        109
+      ],
+      "preserveSourceRankAndPredicates": true,
+      "gameplayValidationPending": true,
+      "reviewedClassIds": [
+        7,
+        8,
+        9,
+        35,
+        36,
+        37,
+        92,
+        93,
+        108,
+        109
+      ]
+    },
+    "86": {
+      "sourceId": 86,
+      "name": "Reflect Damage",
+      "family": "basic_attack_reflect",
+      "designScope": "approved_reviewed",
+      "operation": "fallback_passive",
+      "activationMp": 0,
+      "recurringMp": 0,
+      "binding": null,
+      "gate": "selected_talent",
+      "magnitude": {
+        "unit": "percent eligible melee basic damage reflected",
+        "ranks": [
+          5,
+          7.5,
+          10
+        ],
+        "legacy": [
+          10,
+          15,
+          20
+        ]
+      },
+      "reason": "Exact Chant of Revenge family; keep talent selection and melee-basic-only/no mitigation/no recursion.",
+      "sourceEligibleClassIds": [
+        6,
+        91
+      ],
+      "preserveSourceRankAndPredicates": true,
+      "gameplayValidationPending": true,
+      "reviewedClassIds": [
+        6,
+        91
+      ]
+    },
+    "256": {
+      "sourceId": 256,
+      "name": "Accuracy",
+      "family": "accuracy",
+      "designScope": "already_passive_suppression_only",
+      "operation": "fallback_passive",
+      "activationMp": 0,
+      "recurringMp": 0,
+      "binding": null,
+      "gate": "selected_talent",
+      "magnitude": {
+        "canonicalRef": "global-design-rules.json#rules.passiveConversions.approvedMagnitudes.256"
+      },
+      "reason": "Previously converted selected passive is the same Accuracy family as Guidance; magnitude and selection unchanged.",
+      "sourceEligibleClassIds": [
+        1,
+        2,
+        3,
+        7,
+        8,
+        9,
+        22,
+        23,
+        24,
+        35,
+        36,
+        37,
+        45,
+        46,
+        88,
+        89,
+        92,
+        93,
+        101,
+        102,
+        108,
+        109,
+        113
+      ],
+      "preserveSourceRankAndPredicates": true,
+      "gameplayValidationPending": true,
+      "reviewedClassIds": [
+        1,
+        2,
+        3,
+        7,
+        8,
+        9,
+        35,
+        36,
+        37,
+        88,
+        89,
+        92,
+        93,
+        108,
+        109
+      ]
+    },
+    "312": {
+      "sourceId": 312,
+      "name": "Vicious Stance",
+      "family": "basic_critical_damage",
+      "designScope": "already_passive_suppression_only",
+      "operation": "fallback_passive",
+      "activationMp": 0,
+      "recurringMp": 0,
+      "binding": null,
+      "gate": "selected_talent",
+      "magnitude": {
+        "canonicalRef": "global-design-rules.json#rules.passiveConversions.approvedMagnitudes.312"
+      },
+      "reason": "Previously converted selected passive adds critical damage while Death Whisper multiplies; semantic family match only for fallback suppression, do not rewrite either formula.",
+      "sourceEligibleClassIds": [
+        1,
+        2,
+        3,
+        7,
+        8,
+        9,
+        22,
+        23,
+        24,
+        35,
+        36,
+        37,
+        45,
+        46,
+        88,
+        89,
+        92,
+        93,
+        101,
+        102,
+        108,
+        109,
+        113
+      ],
+      "preserveSourceRankAndPredicates": true,
+      "gameplayValidationPending": true,
+      "reviewedClassIds": [
+        1,
+        2,
+        3,
+        7,
+        8,
+        9,
+        35,
+        36,
+        37,
+        88,
+        89,
+        92,
+        93,
+        108,
+        109
+      ]
+    },
+    "197": {
+      "sourceId": 197,
+      "name": "Holy Armor",
+      "family": "dark_resist",
+      "designScope": "already_passive_suppression_only",
+      "operation": "fallback_passive",
+      "activationMp": 0,
+      "recurringMp": 0,
+      "binding": null,
+      "gate": "selected_talent",
+      "magnitude": {
+        "canonicalRef": "global-design-rules.json#rules.passiveConversions.approvedMagnitudes.197"
+      },
+      "reason": "Already selected passive, same resistance family as Unholy Resistance. No further numeric nerf.",
+      "sourceEligibleClassIds": [
+        5,
+        20,
+        90,
+        99
+      ],
+      "preserveSourceRankAndPredicates": true,
+      "gameplayValidationPending": true,
+      "reviewedClassIds": [
+        5,
+        90
+      ]
+    },
+    "72": {
+      "sourceId": 72,
+      "name": "Iron Will",
+      "family": "magical_defense",
+      "designScope": "source_policy_only",
+      "operation": "fallback_passive",
+      "activationMp": 0,
+      "recurringMp": 0,
+      "binding": null,
+      "gate": "natural",
+      "magnitude": {
+        "unit": "percent M.Def",
+        "ranks": [
+          6,
+          9,
+          12
+        ],
+        "legacy": [
+          15,
+          23,
+          30
+        ]
+      },
+      "reason": "Pure M.Def; match Magic Barrier. Source eligible, not an approved new Human active/passive grant.",
+      "sourceEligibleClassIds": [
+        5,
+        6,
+        90,
+        91
+      ],
+      "preserveSourceRankAndPredicates": true,
+      "gameplayValidationPending": true
+    },
+    "123": {
+      "sourceId": 123,
+      "name": "Spirit Barrier",
+      "family": "magical_defense",
+      "designScope": "source_policy_only",
+      "operation": "fallback_passive",
+      "activationMp": 0,
+      "recurringMp": 0,
+      "binding": null,
+      "gate": "natural",
+      "magnitude": {
+        "unit": "percent M.Def",
+        "ranks": [
+          6,
+          9,
+          12
+        ],
+        "legacy": [
+          15,
+          23,
+          30
+        ]
+      },
+      "reason": "Same canonical M.Def fallback ranks as Iron Will; Elf design not yet approved.",
+      "sourceEligibleClassIds": [
+        20,
+        21,
+        23,
+        24,
+        99,
+        100,
+        101,
+        102
+      ],
+      "preserveSourceRankAndPredicates": true,
+      "gameplayValidationPending": true
+    },
+    "230": {
+      "sourceId": 230,
+      "name": "Sprint",
+      "family": "movement_speed",
+      "designScope": "source_policy_only",
+      "operation": "fallback_passive",
+      "activationMp": 0,
+      "recurringMp": 0,
+      "binding": null,
+      "gate": "natural",
+      "magnitude": {
+        "unit": "flat movement speed",
+        "ranks": [
+          8,
+          12
+        ],
+        "legacy": [
+          20,
+          33
+        ]
+      },
+      "reason": "Equivalent sustained Wind Walk, unlike the tactical Dash burst.",
+      "sourceEligibleClassIds": [
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        99,
+        100,
+        101,
+        102
+      ],
+      "preserveSourceRankAndPredicates": true,
+      "gameplayValidationPending": true
+    },
+    "196": {
+      "sourceId": 196,
+      "name": "Holy Blade",
+      "family": "undead_damage",
+      "designScope": "source_policy_only",
+      "operation": "fallback_passive",
+      "activationMp": 0,
+      "recurringMp": 0,
+      "binding": null,
+      "gate": "natural",
+      "magnitude": {
+        "unit": "percent physical attack against undead",
+        "ranks": [
+          10
+        ],
+        "legacy": [
+          30
+        ]
+      },
+      "reason": "Holy Weapon exact target family; never invent eligibility for unreviewed skills.",
+      "sourceEligibleClassIds": [
+        5,
+        21,
+        90,
+        100
+      ],
+      "preserveSourceRankAndPredicates": true,
+      "gameplayValidationPending": true
+    },
+    "415": {
+      "sourceId": 415,
+      "name": "Spirit of Sagittarius",
+      "family": "physical_mp_cost",
+      "designScope": "source_policy_only",
+      "operation": "fallback_passive",
+      "activationMp": 0,
+      "recurringMp": 0,
+      "binding": null,
+      "gate": "natural",
+      "magnitude": {
+        "unit": "percent physical skill MP cost reduction",
+        "ranks": [
+          2,
+          4,
+          6
+        ],
+        "legacy": [
+          10,
+          20,
+          30
+        ]
+      },
+      "reason": "Generic resource efficiency; Clarity/Champion equivalents; preserve physical-only predicate.",
+      "sourceEligibleClassIds": [
+        9,
+        24,
+        37,
+        92,
+        102,
+        109
+      ],
+      "preserveSourceRankAndPredicates": true,
+      "gameplayValidationPending": true
+    },
+    "416": {
+      "sourceId": 416,
+      "name": "Blessing of Sagittarius",
+      "family": "physical_cooldown",
+      "designScope": "source_policy_only",
+      "operation": "fallback_passive",
+      "activationMp": 0,
+      "recurringMp": 0,
+      "binding": null,
+      "gate": "natural",
+      "magnitude": {
+        "unit": "percent physical reuse reduction",
+        "ranks": [
+          4,
+          6,
+          8
+        ],
+        "legacy": [
+          10,
+          20,
+          30
+        ]
+      },
+      "reason": "Same family as Song of Renewal/Champion physical reuse; preserve physical-only predicate.",
+      "sourceEligibleClassIds": [
+        9,
+        24,
+        92,
+        102
+      ],
+      "preserveSourceRankAndPredicates": true,
+      "gameplayValidationPending": true
+    },
+    "423": {
+      "sourceId": 423,
+      "name": "Infernal Form",
+      "family": "fire_resist",
+      "designScope": "source_policy_only",
+      "operation": "fallback_passive",
+      "activationMp": 0,
+      "recurringMp": 0,
+      "binding": null,
+      "gate": "natural",
+      "magnitude": {
+        "unit": "percent fire resistance",
+        "ranks": [
+          6,
+          9,
+          12
+        ],
+        "legacy": [
+          15,
+          23,
+          30
+        ]
+      },
+      "reason": "Equivalent Resist Fire; source-only Orc design.",
+      "sourceEligibleClassIds": [
+        46,
+        48,
+        113,
+        114
+      ],
+      "preserveSourceRankAndPredicates": true,
+      "gameplayValidationPending": true
+    },
+    "1047": {
+      "sourceId": 1047,
+      "name": "Mana Regeneration",
+      "family": "mana_regeneration",
+      "designScope": "source_policy_only",
+      "operation": "fallback_passive",
+      "activationMp": 0,
+      "recurringMp": 0,
+      "binding": null,
+      "gate": "natural",
+      "magnitude": {
+        "unit": "flat MP regeneration in original tick units",
+        "ranks": [
+          0.6,
+          0.8,
+          1.0,
+          1.2
+        ],
+        "legacy": [
+          1.72,
+          2.16,
+          2.74,
+          3.09
+        ],
+        "cap": "strictly below comparable provider contribution at matched level"
+      },
+      "reason": "Generic regeneration, source item/MP activation retired only if approved as future MOBA fallback; no grant.",
+      "sourceEligibleClassIds": [
+        27,
+        103
+      ],
+      "preserveSourceRankAndPredicates": true,
+      "gameplayValidationPending": true
+    },
+    "1001": {
+      "sourceId": 1001,
+      "name": "Soul Cry",
+      "family": "physical_attack",
+      "designScope": "source_policy_only",
+      "operation": "fallback_passive",
+      "activationMp": 0,
+      "recurringMp": 0,
+      "binding": null,
+      "gate": "natural",
+      "magnitude": {
+        "unit": "flat P.Atk",
+        "legacy": [
+          4.5,
+          14,
+          33.5,
+          66.5,
+          90.5,
+          141.5,
+          208.5,
+          247,
+          310,
+          375.5
+        ],
+        "rankMultiplier": 0.3,
+        "cap": "less than comparable provider contribution at matched level"
+      },
+      "reason": "Generic flat P.Atk toggle with ordinary MP upkeep; no new Orc grant.",
+      "sourceEligibleClassIds": [
+        49,
+        50,
+        51,
+        52,
+        115,
+        116
+      ],
+      "preserveSourceRankAndPredicates": true,
+      "gameplayValidationPending": true
+    },
+    "422": {
+      "sourceId": 422,
+      "name": "Polearm Accuracy",
+      "family": "accuracy",
+      "designScope": "source_policy_only",
+      "operation": "fallback_passive",
+      "activationMp": 0,
+      "recurringMp": 0,
+      "binding": null,
+      "gate": "natural",
+      "magnitude": {
+        "unit": "flat Accuracy",
+        "ranks": [
+          1,
+          1,
+          2
+        ],
+        "legacy": [
+          2,
+          3,
+          4
+        ]
+      },
+      "reason": "Generic accuracy with polearm predicate; no grant to unreviewed paths or new Warlord action.",
+      "sourceEligibleClassIds": [
+        3,
+        46,
+        55,
+        57,
+        89,
+        113,
+        117,
+        118
+      ],
+      "preserveSourceRankAndPredicates": true,
+      "gameplayValidationPending": true
+    },
+    "424": {
+      "sourceId": 424,
+      "name": "War Frenzy",
+      "family": [
+        "stun_resist",
+        "sleep_resist"
+      ],
+      "designScope": "source_policy_only",
+      "operation": "fallback_passive",
+      "activationMp": 0,
+      "recurringMp": 0,
+      "binding": null,
+      "gate": "natural",
+      "magnitude": {
+        "unit": "percent resistance per component",
+        "stunRanks": [
+          2,
+          4,
+          6
+        ],
+        "sleepRanks": [
+          4,
+          6,
+          10
+        ],
+        "legacyStun": [
+          5,
+          10,
+          15
+        ],
+        "legacySleep": [
+          10,
+          20,
+          30
+        ]
+      },
+      "reason": "Two generic resistance components; suppress independently, no source-only grant.",
+      "sourceEligibleClassIds": [
+        2,
+        3,
+        46,
+        48,
+        55,
+        57,
+        88,
+        89,
+        113,
+        114,
+        117,
+        118
+      ],
+      "preserveSourceRankAndPredicates": true,
+      "gameplayValidationPending": true
+    },
+    "1283": {
+      "sourceId": 1283,
+      "name": "Soul Guard",
+      "family": "physical_defense",
+      "designScope": "source_policy_only",
+      "operation": "fallback_passive",
+      "activationMp": 0,
+      "recurringMp": 0,
+      "binding": null,
+      "gate": "natural",
+      "magnitude": {
+        "unit": "flat P.Def",
+        "rankMultiplier": 0.3,
+        "cap": "less than comparable provider contribution at matched level",
+        "legacy": [
+          293.3,
+          333.2,
+          375.9,
+          421.4,
+          445.2,
+          469.7,
+          494.9,
+          520.1,
+          546.0,
+          571.9,
+          598.5,
+          625.8,
+          653.1
+        ]
+      },
+      "reason": "Generic flat P.Def toggle with MP upkeep; source-only Overlord.",
+      "sourceEligibleClassIds": [
+        51,
+        115
+      ],
+      "preserveSourceRankAndPredicates": true,
+      "gameplayValidationPending": true
+    }
+  },
+  "sourceInventory": [
+    {
+      "sourceId": 4,
+      "name": "Dash",
+      "sourceFile": "0000-0099.xml",
+      "sourceTarget": "TARGET_SELF",
+      "sourceOperation": "OP_ACTIVE",
+      "sourceType": "BUFF",
+      "sourceStats": [
+        [
+          "add",
+          "runSpd",
+          "#spd"
+        ]
+      ],
+      "sourceEffects": [
+        [
+          "Buff",
+          "SpeedUpS"
+        ]
+      ],
+      "disposition": "retain_unique",
+      "reason": "Tactical short burst mobility; Dash is not a weak sustained Wind Walk.",
+      "sourceEligibleClassIds": [
+        7,
+        8,
+        9,
+        92,
+        93
+      ]
+    },
+    {
+      "sourceId": 72,
+      "name": "Iron Will",
+      "sourceFile": "0000-0099.xml",
+      "sourceTarget": "TARGET_SELF",
+      "sourceOperation": "OP_ACTIVE",
+      "sourceType": "BUFF",
+      "sourceStats": [
+        [
+          "mul",
+          "mDef",
+          "#mDef"
+        ]
+      ],
+      "sourceEffects": [
+        [
+          "Buff",
+          "MagicDefUp"
+        ]
+      ],
+      "disposition": "fallback",
+      "reason": "Pure M.Def; match Magic Barrier. Source eligible, not an approved new Human active/passive grant.",
+      "sourceEligibleClassIds": [
+        5,
+        6,
+        90,
+        91
+      ]
+    },
+    {
+      "sourceId": 75,
+      "name": "Detect Insect Weakness",
+      "sourceFile": "0000-0099.xml",
+      "sourceTarget": "TARGET_SELF",
+      "sourceOperation": "OP_ACTIVE",
+      "sourceType": "BUFF",
+      "sourceStats": [
+        [
+          "mul",
+          "pAtk-insects",
+          "1.3"
+        ]
+      ],
+      "sourceEffects": [
+        [
+          "Buff",
+          "detect_weakness"
+        ]
+      ],
+      "disposition": "retain_unique",
+      "reason": "Monster-family specific PvE damage, not a generic party stat.",
+      "sourceEligibleClassIds": [
+        1,
+        2,
+        3,
+        88,
+        89
+      ]
+    },
+    {
+      "sourceId": 76,
+      "name": "Bear Spirit Totem",
+      "sourceFile": "0000-0099.xml",
+      "sourceTarget": "TARGET_SELF",
+      "sourceOperation": "OP_ACTIVE",
+      "sourceType": "BUFF",
+      "sourceStats": [
+        [
+          "mul",
+          "runSpd",
+          "0.7"
+        ],
+        [
+          "mul",
+          "pAtk",
+          "1.2"
+        ],
+        [
+          "mul",
+          "cAtk",
+          "1.2"
+        ]
+      ],
+      "sourceEffects": [
+        [
+          "Buff",
+          "possession"
+        ]
+      ],
+      "disposition": "retain_unique",
+      "reason": "Totem has speed penalty and offensive tradeoff.",
+      "sourceEligibleClassIds": [
+        47,
+        48,
+        114
+      ]
+    },
+    {
+      "sourceId": 77,
+      "name": "Attack Aura",
+      "sourceFile": "0000-0099.xml",
+      "sourceTarget": "TARGET_SELF",
+      "sourceOperation": "OP_ACTIVE",
+      "sourceType": "BUFF",
+      "sourceStats": [
+        [
+          "mul",
+          "pAtk",
+          "#rate"
+        ]
+      ],
+      "sourceEffects": [
+        [
+          "Buff",
+          "pAtk"
+        ]
+      ],
+      "disposition": "fallback",
+      "reason": "The generic self aura is a weaker Might/Chant of Battle. Retain through dancer promotion; dance/chant suppresses only its P.Atk family.",
+      "sourceEligibleClassIds": [
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        99,
+        100,
+        101,
+        102,
+        106,
+        107,
+        108,
+        109
+      ]
+    },
+    {
+      "sourceId": 78,
+      "name": "War Cry",
+      "sourceFile": "0000-0099.xml",
+      "sourceTarget": "TARGET_SELF",
+      "sourceOperation": "OP_ACTIVE",
+      "sourceType": "BUFF",
+      "sourceStats": [
+        [
+          "mul",
+          "pAtk",
+          "#pAtk"
+        ]
+      ],
+      "sourceEffects": [
+        [
+          "Buff",
+          "pAtks"
+        ]
+      ],
+      "disposition": "fallback",
+      "reason": "Generic pure P.Atk bonus, formerly stronger and short-lived; reduced below source Might. Preserve inherited Warrior acquisition, remove adapted duplicate War Cry term from Master of Combat; unique Gladiator Lionheart trigger handled separately.",
+      "sourceEligibleClassIds": [
+        1,
+        2,
+        3,
+        88,
+        89
+      ]
+    },
+    {
+      "sourceId": 80,
+      "name": "Detect Monster Weakness",
+      "sourceFile": "0000-0099.xml",
+      "sourceTarget": "TARGET_SELF",
+      "sourceOperation": "OP_ACTIVE",
+      "sourceType": "BUFF",
+      "sourceStats": [
+        [
+          "mul",
+          "pAtk-monsters",
+          "1.3"
+        ]
+      ],
+      "sourceEffects": [
+        [
+          "Buff",
+          "detect_weakness"
+        ]
+      ],
+      "disposition": "retain_unique",
+      "reason": "Monster-family specific PvE damage.",
+      "sourceEligibleClassIds": [
+        2,
+        3,
+        88,
+        89
+      ]
+    },
+    {
+      "sourceId": 82,
+      "name": "Majesty",
+      "sourceFile": "0000-0099.xml",
+      "sourceTarget": "TARGET_SELF",
+      "sourceOperation": "OP_ACTIVE",
+      "sourceType": "BUFF",
+      "sourceStats": [
+        [
+          "mul",
+          "pDef",
+          "#pDef"
+        ],
+        [
+          "sub",
+          "rEvas",
+          "#rEvas"
+        ]
+      ],
+      "sourceEffects": [
+        [
+          "Buff",
+          null
+        ]
+      ],
+      "disposition": "retain_unique",
+      "reason": "Majesty trades P.Def for offensive/evasion penalty; not a weaker Shield.",
+      "sourceEligibleClassIds": [
+        4,
+        5,
+        6,
+        90,
+        91
+      ]
+    },
+    {
+      "sourceId": 83,
+      "name": "Wolf Spirit Totem",
+      "sourceFile": "0000-0099.xml",
+      "sourceTarget": "TARGET_SELF",
+      "sourceOperation": "OP_ACTIVE",
+      "sourceType": "BUFF",
+      "sourceStats": [
+        [
+          "mul",
+          "runSpd",
+          "1.2"
+        ],
+        [
+          "add",
+          "accCombat",
+          "3"
+        ]
+      ],
+      "sourceEffects": [
+        [
+          "Buff",
+          "possession"
+        ]
+      ],
+      "disposition": "retain_unique",
+      "reason": "Totem is a separate stance identity with multiple effects.",
+      "sourceEligibleClassIds": [
+        47,
+        48,
+        114
+      ]
+    },
+    {
+      "sourceId": 86,
+      "name": "Reflect Damage",
+      "sourceFile": "0000-0099.xml",
+      "sourceTarget": "TARGET_SELF",
+      "sourceOperation": "OP_ACTIVE",
+      "sourceType": "REFLECT",
+      "sourceStats": [
+        [
+          "add",
+          "reflectDam",
+          "#power"
+        ]
+      ],
+      "sourceEffects": [
+        [
+          "Buff",
+          "DmgShield"
+        ]
+      ],
+      "disposition": "fallback",
+      "reason": "Exact Chant of Revenge family; keep talent selection and melee-basic-only/no mitigation/no recursion.",
+      "sourceEligibleClassIds": [
+        6,
+        91
+      ]
+    },
+    {
+      "sourceId": 87,
+      "name": "Detect Animal Weakness",
+      "sourceFile": "0000-0099.xml",
+      "sourceTarget": "TARGET_SELF",
+      "sourceOperation": "OP_ACTIVE",
+      "sourceType": "BUFF",
+      "sourceStats": [
+        [
+          "mul",
+          "pAtk-animals",
+          "1.3"
+        ]
+      ],
+      "sourceEffects": [
+        [
+          "Buff",
+          "detect_weakness"
+        ]
+      ],
+      "disposition": "retain_unique",
+      "reason": "Monster-family specific PvE damage.",
+      "sourceEligibleClassIds": [
+        2,
+        3,
+        88,
+        89
+      ]
+    },
+    {
+      "sourceId": 88,
+      "name": "Detect  Dragon Weakness",
+      "sourceFile": "0000-0099.xml",
+      "sourceTarget": "TARGET_SELF",
+      "sourceOperation": "OP_ACTIVE",
+      "sourceType": "BUFF",
+      "sourceStats": [
+        [
+          "mul",
+          "pAtk-dragons",
+          "1.3"
+        ]
+      ],
+      "sourceEffects": [
+        [
+          "Buff",
+          "detect_weakness"
+        ]
+      ],
+      "disposition": "retain_unique",
+      "reason": "Monster-family specific PvE damage.",
+      "sourceEligibleClassIds": [
+        2,
+        3,
+        88,
+        89
+      ]
+    },
+    {
+      "sourceId": 91,
+      "name": "Defense Aura",
+      "sourceFile": "0000-0099.xml",
+      "sourceTarget": "TARGET_SELF",
+      "sourceOperation": "OP_ACTIVE",
+      "sourceType": "BUFF",
+      "sourceStats": [
+        [
+          "mul",
+          "pDef",
+          "#rate"
+        ]
+      ],
+      "sourceEffects": [
+        [
+          "Buff",
+          "pDef"
+        ]
+      ],
+      "disposition": "fallback",
+      "reason": "Weaker Shield/Chant of Shielding; never stack with an active provider of the same family.",
+      "sourceEligibleClassIds": [
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        99,
+        100,
+        101,
+        102,
+        106,
+        107,
+        108,
+        109
+      ]
+    },
+    {
+      "sourceId": 94,
+      "name": "Rage",
+      "sourceFile": "0000-0099.xml",
+      "sourceTarget": "TARGET_SELF",
+      "sourceOperation": "OP_ACTIVE",
+      "sourceType": "BUFF",
+      "sourceStats": [
+        [
+          "mul",
+          "pDef",
+          "#pDef"
+        ],
+        [
+          "sub",
+          "rEvas",
+          "3"
+        ],
+        [
+          "add",
+          "accCombat",
+          "#accCombat"
+        ],
+        [
+          "mul",
+          "pAtk",
+          "#swordblunt"
+        ],
+        [
+          "mul",
+          "pAtk",
+          "#twohands"
+        ],
+        [
+          "mul",
+          "pAtk",
+          "#other"
+        ]
+      ],
+      "sourceEffects": [
+        [
+          "Buff",
+          "pAtks"
+        ]
+      ],
+      "disposition": "retain_unique",
+      "reason": "Multi-component offensive/defensive tradeoff.",
+      "sourceEligibleClassIds": [
+        45,
+        46,
+        113
+      ]
+    },
+    {
+      "sourceId": 99,
+      "name": "Rapid Shot",
+      "sourceFile": "0000-0099.xml",
+      "sourceTarget": "TARGET_SELF",
+      "sourceOperation": "OP_ACTIVE",
+      "sourceType": "BUFF",
+      "sourceStats": [
+        [
+          "mul",
+          "pAtkSpd",
+          "#rate"
+        ]
+      ],
+      "sourceEffects": [
+        [
+          "Buff",
+          null
+        ]
+      ],
+      "disposition": "fallback",
+      "reason": "Weaker Haste; bow-only design predicate remains, so dagger-equipped paths receive no effect.",
+      "sourceEligibleClassIds": [
+        7,
+        8,
+        9,
+        22,
+        23,
+        24,
+        35,
+        36,
+        37,
+        92,
+        93,
+        101,
+        102,
+        108,
+        109
+      ]
+    },
+    {
+      "sourceId": 104,
+      "name": "Detect Plant Weakness",
+      "sourceFile": "0100-0199.xml",
+      "sourceTarget": "TARGET_SELF",
+      "sourceOperation": "OP_ACTIVE",
+      "sourceType": "BUFF",
+      "sourceStats": [
+        [
+          "mul",
+          "pAtk-plants",
+          "1.2"
+        ]
+      ],
+      "sourceEffects": [
+        [
+          "Buff",
+          "detect_weakness"
+        ]
+      ],
+      "disposition": "retain_unique",
+      "reason": "Monster-family specific PvE damage.",
+      "sourceEligibleClassIds": [
+        2,
+        3,
+        88,
+        89
+      ]
+    },
+    {
+      "sourceId": 109,
+      "name": "Ogre Spirit Totem",
+      "sourceFile": "0100-0199.xml",
+      "sourceTarget": "TARGET_SELF",
+      "sourceOperation": "OP_ACTIVE",
+      "sourceType": "BUFF",
+      "sourceStats": [
+        [
+          "mul",
+          "pDef",
+          "1.3"
+        ],
+        [
+          "mul",
+          "mDef",
+          "1.3"
+        ],
+        [
+          "mul",
+          "runSpd",
+          "0.7"
+        ],
+        [
+          "sub",
+          "rEvas",
+          "9"
+        ]
+      ],
+      "sourceEffects": [
+        [
+          "Buff",
+          "possession"
+        ]
+      ],
+      "disposition": "retain_unique",
+      "reason": "Defensive totem with speed/evasion penalties.",
+      "sourceEligibleClassIds": [
+        48,
+        114
+      ]
+    },
+    {
+      "sourceId": 110,
+      "name": "Ultimate Defense",
+      "sourceFile": "0100-0199.xml",
+      "sourceTarget": "TARGET_SELF",
+      "sourceOperation": "OP_ACTIVE",
+      "sourceType": "BUFF",
+      "sourceStats": [
+        [
+          "add",
+          "pDef",
+          "#pDef"
+        ],
+        [
+          "add",
+          "mDef",
+          "#mDef"
+        ],
+        [
+          "mul",
+          "cancelVuln",
+          "0.9"
+        ]
+      ],
+      "sourceEffects": [
+        [
+          "ImobileBuff",
+          "pDefSpec"
+        ]
+      ],
+      "disposition": "excluded",
+      "reason": "Previously excluded Ultimate Defense (230); no conversion.",
+      "sourceEligibleClassIds": [
+        4,
+        5,
+        6,
+        19,
+        20,
+        21,
+        32,
+        33,
+        34,
+        90,
+        91,
+        99,
+        100,
+        106,
+        107
+      ]
+    },
+    {
+      "sourceId": 111,
+      "name": "Ultimate Evasion",
+      "sourceFile": "0100-0199.xml",
+      "sourceTarget": "TARGET_SELF",
+      "sourceOperation": "OP_ACTIVE",
+      "sourceType": "BUFF",
+      "sourceStats": [
+        [
+          "add",
+          "rEvas",
+          "#rEvas"
+        ],
+        [
+          "mul",
+          "cancelVuln",
+          "0.9"
+        ]
+      ],
+      "sourceEffects": [
+        [
+          "Buff",
+          "rEvasSpec"
+        ]
+      ],
+      "disposition": "excluded",
+      "reason": "Previously excluded Ultimate Evasion (230); no conversion.",
+      "sourceEligibleClassIds": [
+        7,
+        8,
+        9,
+        22,
+        23,
+        24,
+        35,
+        36,
+        37,
+        92,
+        93,
+        101,
+        102,
+        108,
+        109
+      ]
+    },
+    {
+      "sourceId": 112,
+      "name": "Deflect Arrow",
+      "sourceFile": "0100-0199.xml",
+      "sourceTarget": "TARGET_SELF",
+      "sourceOperation": "OP_ACTIVE",
+      "sourceType": "BUFF",
+      "sourceStats": [
+        [
+          "mul",
+          "bowWpnVuln",
+          "#bowVuln"
+        ]
+      ],
+      "sourceEffects": [
+        [
+          "Buff",
+          null
+        ]
+      ],
+      "disposition": "retain_unique",
+      "reason": "Bow-specific incoming damage resistance; no equivalent party buff.",
+      "sourceEligibleClassIds": [
+        4,
+        5,
+        6,
+        19,
+        20,
+        21,
+        32,
+        33,
+        34,
+        90,
+        91,
+        99,
+        100,
+        106,
+        107
+      ]
+    },
+    {
+      "sourceId": 121,
+      "name": "Battle Roar",
+      "sourceFile": "0100-0199.xml",
+      "sourceTarget": "TARGET_SELF",
+      "sourceOperation": "OP_ACTIVE",
+      "sourceType": "HEAL_PERCENT",
+      "sourceStats": [
+        [
+          "mul",
+          "maxHp",
+          "#maxHp"
+        ]
+      ],
+      "sourceEffects": [
+        [
+          "Buff",
+          "MaxHPUp"
+        ]
+      ],
+      "disposition": "retain_unique",
+      "reason": "Immediate heal plus max-HP window, not merely Bless the Body.",
+      "sourceEligibleClassIds": [
+        1,
+        2,
+        3,
+        45,
+        46,
+        88,
+        89,
+        113
+      ]
+    },
+    {
+      "sourceId": 123,
+      "name": "Spirit Barrier",
+      "sourceFile": "0100-0199.xml",
+      "sourceTarget": "TARGET_SELF",
+      "sourceOperation": "OP_ACTIVE",
+      "sourceType": "BUFF",
+      "sourceStats": [
+        [
+          "mul",
+          "mDef",
+          "#mDef"
+        ]
+      ],
+      "sourceEffects": [
+        [
+          "Buff",
+          "MagicDefUp"
+        ]
+      ],
+      "disposition": "fallback",
+      "reason": "Same canonical M.Def fallback ranks as Iron Will; Elf design not yet approved.",
+      "sourceEligibleClassIds": [
+        20,
+        21,
+        23,
+        24,
+        99,
+        100,
+        101,
+        102
+      ]
+    },
+    {
+      "sourceId": 130,
+      "name": "Thrill Fight",
+      "sourceFile": "0100-0199.xml",
+      "sourceTarget": "TARGET_SELF",
+      "sourceOperation": "OP_ACTIVE",
+      "sourceType": "BUFF",
+      "sourceStats": [
+        [
+          "mul",
+          "runSpd",
+          "0.8"
+        ],
+        [
+          "mul",
+          "pAtkSpd",
+          "#pAtkSpd"
+        ]
+      ],
+      "sourceEffects": [
+        [
+          "Buff",
+          null
+        ]
+      ],
+      "disposition": "retain_unique",
+      "reason": "Thrill Fight deliberately trades movement for attack speed.",
+      "sourceEligibleClassIds": [
+        3,
+        89
+      ]
+    },
+    {
+      "sourceId": 131,
+      "name": "Hawk Eye",
+      "sourceFile": "0100-0199.xml",
+      "sourceTarget": "TARGET_SELF",
+      "sourceOperation": "OP_ACTIVE",
+      "sourceType": "BUFF",
+      "sourceStats": [
+        [
+          "add",
+          "accCombat",
+          "#accCombat"
+        ],
+        [
+          "mul",
+          "pDef",
+          "#pDef"
+        ]
+      ],
+      "sourceEffects": [
+        [
+          "Buff",
+          "HawkEye"
+        ]
+      ],
+      "disposition": "retain_unique",
+      "reason": "Hawk Eye trades defense for accuracy.",
+      "sourceEligibleClassIds": [
+        9,
+        92
+      ]
+    },
+    {
+      "sourceId": 139,
+      "name": "Guts",
+      "sourceFile": "0100-0199.xml",
+      "sourceTarget": "TARGET_SELF",
+      "sourceOperation": "OP_ACTIVE",
+      "sourceType": "BUFF",
+      "sourceStats": [
+        [
+          "mul",
+          "pDef",
+          "#pDef"
+        ]
+      ],
+      "sourceEffects": [
+        [
+          "Buff",
+          "OrcBuff"
+        ]
+      ],
+      "disposition": "retain_unique",
+      "reason": "Low-HP emergency defensive burst, not a weaker Shield.",
+      "sourceEligibleClassIds": [
+        45,
+        46,
+        113
+      ]
+    },
+    {
+      "sourceId": 176,
+      "name": "Frenzy",
+      "sourceFile": "0100-0199.xml",
+      "sourceTarget": "TARGET_SELF",
+      "sourceOperation": "OP_ACTIVE",
+      "sourceType": "BUFF",
+      "sourceStats": [
+        [
+          "add",
+          "accCombat",
+          "#accCombat"
+        ],
+        [
+          "mul",
+          "pAtk",
+          "#swordbluntpole"
+        ],
+        [
+          "mul",
+          "pAtk",
+          "#twohands"
+        ],
+        [
+          "mul",
+          "pAtk",
+          "#other"
+        ]
+      ],
+      "sourceEffects": [
+        [
+          "Buff",
+          "OrcBuff"
+        ]
+      ],
+      "disposition": "retain_unique",
+      "reason": "Low-HP offensive burst with weapon predicates.",
+      "sourceEligibleClassIds": [
+        45,
+        46,
+        113
+      ]
+    },
+    {
+      "sourceId": 181,
+      "name": "Revival",
+      "sourceFile": "0100-0199.xml",
+      "sourceTarget": "TARGET_SELF",
+      "sourceOperation": "OP_ACTIVE",
+      "sourceType": "HEAL_PERCENT",
+      "sourceStats": [],
+      "sourceEffects": [],
+      "disposition": "retain_unique",
+      "reason": "Emergency instant self heal.",
+      "sourceEligibleClassIds": [
+        3,
+        89
+      ]
+    },
+    {
+      "sourceId": 196,
+      "name": "Holy Blade",
+      "sourceFile": "0100-0199.xml",
+      "sourceTarget": "TARGET_SELF",
+      "sourceOperation": "OP_TOGGLE",
+      "sourceType": "CONT",
+      "sourceStats": [
+        [
+          "mul",
+          "pAtk-undead",
+          "1.3"
+        ]
+      ],
+      "sourceEffects": [
+        [
+          "ManaDamOverTime",
+          null
+        ]
+      ],
+      "disposition": "fallback",
+      "reason": "Holy Weapon exact target family; never invent eligibility for unreviewed skills.",
+      "sourceEligibleClassIds": [
+        5,
+        21,
+        90,
+        100
+      ]
+    },
+    {
+      "sourceId": 197,
+      "name": "Holy Armor",
+      "sourceFile": "0100-0199.xml",
+      "sourceTarget": "TARGET_SELF",
+      "sourceOperation": "OP_TOGGLE",
+      "sourceType": "CONT",
+      "sourceStats": [
+        [
+          "mul",
+          "darkVuln",
+          "#darkVuln"
+        ]
+      ],
+      "sourceEffects": [
+        [
+          "ManaDamOverTime",
+          null
+        ]
+      ],
+      "disposition": "fallback",
+      "reason": "Already selected passive, same resistance family as Unholy Resistance. No further numeric nerf.",
+      "sourceEligibleClassIds": [
+        5,
+        20,
+        90,
+        99
+      ]
+    },
+    {
+      "sourceId": 221,
+      "name": "Silent Move",
+      "sourceFile": "0200-0299.xml",
+      "sourceTarget": "TARGET_SELF",
+      "sourceOperation": "OP_TOGGLE",
+      "sourceType": "CONT",
+      "sourceStats": [
+        [
+          "mul",
+          "runSpd",
+          "0.6"
+        ]
+      ],
+      "sourceEffects": [
+        [
+          "SilentMove",
+          null
+        ]
+      ],
+      "disposition": "retain_unique",
+      "reason": "Stealth movement mode with penalty.",
+      "sourceEligibleClassIds": [
+        8,
+        23,
+        36,
+        93,
+        101,
+        108
+      ]
+    },
+    {
+      "sourceId": 222,
+      "name": "Fist Fury",
+      "sourceFile": "0200-0299.xml",
+      "sourceTarget": "TARGET_SELF",
+      "sourceOperation": "OP_TOGGLE",
+      "sourceType": "CONT",
+      "sourceStats": [
+        [
+          "mul",
+          "pAtkSpd",
+          "1.25"
+        ]
+      ],
+      "sourceEffects": [
+        [
+          "DamOverTime",
+          null
+        ]
+      ],
+      "disposition": "retain_unique",
+      "reason": "Attack speed at continuous HP cost, tactical mode.",
+      "sourceEligibleClassIds": [
+        48,
+        114
+      ]
+    },
+    {
+      "sourceId": 226,
+      "name": "Relax",
+      "sourceFile": "0200-0299.xml",
+      "sourceTarget": "TARGET_SELF",
+      "sourceOperation": "OP_TOGGLE",
+      "sourceType": "CONT",
+      "sourceStats": [
+        [
+          "add",
+          "regHp",
+          "5"
+        ]
+      ],
+      "sourceEffects": [
+        [
+          "Relax",
+          null
+        ]
+      ],
+      "disposition": "excluded",
+      "reason": "Previously excluded resting recovery (154); no conversion.",
+      "sourceEligibleClassIds": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        44,
+        45,
+        46,
+        47,
+        48,
+        88,
+        89,
+        90,
+        91,
+        92,
+        93,
+        113,
+        114
+      ]
+    },
+    {
+      "sourceId": 230,
+      "name": "Sprint",
+      "sourceFile": "0200-0299.xml",
+      "sourceTarget": "TARGET_SELF",
+      "sourceOperation": "OP_ACTIVE",
+      "sourceType": "BUFF",
+      "sourceStats": [
+        [
+          "add",
+          "runSpd",
+          "#runSpd"
+        ]
+      ],
+      "sourceEffects": [
+        [
+          "Buff",
+          "SpeedUp"
+        ]
+      ],
+      "disposition": "fallback",
+      "reason": "Equivalent sustained Wind Walk, unlike the tactical Dash burst.",
+      "sourceEligibleClassIds": [
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        99,
+        100,
+        101,
+        102
+      ]
+    },
+    {
+      "sourceId": 256,
+      "name": "Accuracy",
+      "sourceFile": "0200-0299.xml",
+      "sourceTarget": "TARGET_SELF",
+      "sourceOperation": "OP_TOGGLE",
+      "sourceType": "CONT",
+      "sourceStats": [
+        [
+          "add",
+          "accCombat",
+          "3"
+        ]
+      ],
+      "sourceEffects": [
+        [
+          "MpConsumePerLevel",
+          null
+        ]
+      ],
+      "disposition": "fallback",
+      "reason": "Previously converted selected passive is the same Accuracy family as Guidance; magnitude and selection unchanged.",
+      "sourceEligibleClassIds": [
+        1,
+        2,
+        3,
+        7,
+        8,
+        9,
+        22,
+        23,
+        24,
+        35,
+        36,
+        37,
+        45,
+        46,
+        88,
+        89,
+        92,
+        93,
+        101,
+        102,
+        108,
+        109,
+        113
+      ]
+    },
+    {
+      "sourceId": 282,
+      "name": "Puma Spirit Totem",
+      "sourceFile": "0200-0299.xml",
+      "sourceTarget": "TARGET_SELF",
+      "sourceOperation": "OP_ACTIVE",
+      "sourceType": "BUFF",
+      "sourceStats": [
+        [
+          "mul",
+          "pAtkSpd",
+          "1.2"
+        ],
+        [
+          "add",
+          "accCombat",
+          "6"
+        ]
+      ],
+      "sourceEffects": [
+        [
+          "Buff",
+          "possession"
+        ]
+      ],
+      "disposition": "retain_unique",
+      "reason": "Totem stance with multiple weapon effects.",
+      "sourceEligibleClassIds": [
+        48,
+        114
+      ]
+    },
+    {
+      "sourceId": 287,
+      "name": "Lionheart",
+      "sourceFile": "0200-0299.xml",
+      "sourceTarget": "TARGET_SELF",
+      "sourceOperation": "OP_ACTIVE",
+      "sourceType": "BUFF",
+      "sourceStats": [
+        [
+          "mul",
+          "cancelVuln",
+          "0.9"
+        ],
+        [
+          "mul",
+          "stunVuln",
+          "#vuln"
+        ],
+        [
+          "mul",
+          "rootVuln",
+          "#vuln"
+        ],
+        [
+          "mul",
+          "sleepVuln",
+          "#vuln"
+        ],
+        [
+          "mul",
+          "paralyzeVuln",
+          "#vuln"
+        ]
+      ],
+      "sourceEffects": [
+        [
+          "Buff",
+          null
+        ]
+      ],
+      "disposition": "retain_unique",
+      "reason": "Triggered resistance window covering stun/root/sleep/paralysis/cancel, distinct from simple resistance buff.",
+      "sourceEligibleClassIds": [
+        1,
+        2,
+        3,
+        45,
+        46,
+        88,
+        89,
+        113
+      ]
+    },
+    {
+      "sourceId": 288,
+      "name": "Guard Stance",
+      "sourceFile": "0200-0299.xml",
+      "sourceTarget": "TARGET_SELF",
+      "sourceOperation": "OP_TOGGLE",
+      "sourceType": "CONT",
+      "sourceStats": [
+        [
+          "add",
+          "pDef",
+          "#pDef"
+        ],
+        [
+          "mul",
+          "rShld",
+          "1.5"
+        ]
+      ],
+      "sourceEffects": [
+        [
+          "ManaDamOverTime",
+          null
+        ]
+      ],
+      "disposition": "retain_unique",
+      "reason": "Previously approved tank passive: coupled flat P.Def and shield block specialization; unique, no generic suppression.",
+      "sourceEligibleClassIds": [
+        20,
+        33,
+        99,
+        106
+      ]
+    },
+    {
+      "sourceId": 292,
+      "name": "Bison Spirit Totem",
+      "sourceFile": "0200-0299.xml",
+      "sourceTarget": "TARGET_SELF",
+      "sourceOperation": "OP_ACTIVE",
+      "sourceType": "BUFF",
+      "sourceStats": [
+        [
+          "add",
+          "accCombat",
+          "6"
+        ],
+        [
+          "mul",
+          "pAtk",
+          "1.43"
+        ],
+        [
+          "add",
+          "rCrit",
+          "100"
+        ],
+        [
+          "add",
+          "rCrit",
+          "400"
+        ]
+      ],
+      "sourceEffects": [
+        [
+          "Buff",
+          "possession"
+        ]
+      ],
+      "disposition": "retain_unique",
+      "reason": "Low-HP conditional totem identity.",
+      "sourceEligibleClassIds": [
+        48,
+        114
+      ]
+    },
+    {
+      "sourceId": 296,
+      "name": "Rest of Chameleon",
+      "sourceFile": "0200-0299.xml",
+      "sourceTarget": "TARGET_SELF",
+      "sourceOperation": "OP_TOGGLE",
+      "sourceType": "CONT",
+      "sourceStats": [],
+      "sourceEffects": [
+        [
+          "ChameleonRest",
+          null
+        ]
+      ],
+      "disposition": "retain_unique",
+      "reason": "Rest/stealth behavior, not a provider stat buff.",
+      "sourceEligibleClassIds": [
+        23,
+        101
+      ]
+    },
+    {
+      "sourceId": 297,
+      "name": "Duelist Spirit",
+      "sourceFile": "0200-0299.xml",
+      "sourceTarget": "TARGET_SELF",
+      "sourceOperation": "OP_ACTIVE",
+      "sourceType": "BUFF",
+      "sourceStats": [
+        [
+          "mul",
+          "pAtkSpd",
+          "#pAtkSpd"
+        ],
+        [
+          "mul",
+          "pvpPhysDmg",
+          "1.10"
+        ],
+        [
+          "mul",
+          "pvpPhysSkillsDmg",
+          "1.25"
+        ]
+      ],
+      "sourceEffects": [
+        [
+          "Buff",
+          null
+        ]
+      ],
+      "disposition": "retain_unique",
+      "reason": "Duelist unique PvP damage and attack speed.",
+      "sourceEligibleClassIds": [
+        2,
+        88
+      ]
+    },
+    {
+      "sourceId": 298,
+      "name": "Rabbit Spirit Totem",
+      "sourceFile": "0200-0299.xml",
+      "sourceTarget": "TARGET_SELF",
+      "sourceOperation": "OP_ACTIVE",
+      "sourceType": "BUFF",
+      "sourceStats": [
+        [
+          "mul",
+          "pAtk",
+          "0.7"
+        ],
+        [
+          "add",
+          "rEvas",
+          "12"
+        ],
+        [
+          "mul",
+          "runSpd",
+          "1.3"
+        ],
+        [
+          "sub",
+          "accCombat",
+          "9"
+        ]
+      ],
+      "sourceEffects": [
+        [
+          "Buff",
+          "possession"
+        ]
+      ],
+      "disposition": "retain_unique",
+      "reason": "Escape totem with offensive penalties.",
+      "sourceEligibleClassIds": [
+        48,
+        114
+      ]
+    },
+    {
+      "sourceId": 303,
+      "name": "Soul of Sagittarius",
+      "sourceFile": "0300-0399.xml",
+      "sourceTarget": "TARGET_SELF",
+      "sourceOperation": "OP_ACTIVE",
+      "sourceType": "BUFF",
+      "sourceStats": [
+        [
+          "mul",
+          "maxMp",
+          "#mp"
+        ]
+      ],
+      "sourceEffects": [
+        [
+          "Buff",
+          "MPregen"
+        ]
+      ],
+      "disposition": "retain_unique",
+      "reason": "HP expenditure for a max-MP window is a resource tradeoff, not generic free Bless the Soul.",
+      "sourceEligibleClassIds": [
+        9,
+        24,
+        37,
+        92,
+        102,
+        109
+      ]
+    },
+    {
+      "sourceId": 312,
+      "name": "Vicious Stance",
+      "sourceFile": "0300-0399.xml",
+      "sourceTarget": "TARGET_SELF",
+      "sourceOperation": "OP_TOGGLE",
+      "sourceType": "CONT",
+      "sourceStats": [
+        [
+          "add",
+          "cAtkAdd",
+          "#crit"
+        ]
+      ],
+      "sourceEffects": [
+        [
+          "MpConsumePerLevel",
+          null
+        ]
+      ],
+      "disposition": "fallback",
+      "reason": "Previously converted selected passive adds critical damage while Death Whisper multiplies; semantic family match only for fallback suppression, do not rewrite either formula.",
+      "sourceEligibleClassIds": [
+        1,
+        2,
+        3,
+        7,
+        8,
+        9,
+        22,
+        23,
+        24,
+        35,
+        36,
+        37,
+        45,
+        46,
+        88,
+        89,
+        92,
+        93,
+        101,
+        102,
+        108,
+        109,
+        113
+      ]
+    },
+    {
+      "sourceId": 313,
+      "name": "Snipe",
+      "sourceFile": "0300-0399.xml",
+      "sourceTarget": "TARGET_SELF",
+      "sourceOperation": "OP_ACTIVE",
+      "sourceType": "BUFF",
+      "sourceStats": [
+        [
+          "add",
+          "pAtk",
+          "#pAtk"
+        ],
+        [
+          "add",
+          "accCombat",
+          "#accCombat"
+        ],
+        [
+          "basemul",
+          "rCrit",
+          "0.2"
+        ],
+        [
+          "add",
+          "pAtkRange",
+          "300"
+        ]
+      ],
+      "sourceEffects": [
+        [
+          "ImobileBuff",
+          null
+        ]
+      ],
+      "disposition": "retain_unique",
+      "reason": "Snipe bow-only timed immobility and composite offense; retain active.",
+      "sourceEligibleClassIds": [
+        9,
+        92
+      ]
+    },
+    {
+      "sourceId": 317,
+      "name": "Focus Attack",
+      "sourceFile": "0300-0399.xml",
+      "sourceTarget": "TARGET_SELF",
+      "sourceOperation": "OP_ACTIVE",
+      "sourceType": "BUFF",
+      "sourceStats": [
+        [
+          "mul",
+          "cAtk",
+          "#cAtk"
+        ],
+        [
+          "add",
+          "accCombat",
+          "#Accuracy"
+        ],
+        [
+          "add",
+          "atkCountMax",
+          "1"
+        ]
+      ],
+      "sourceEffects": [
+        [
+          "Buff",
+          null
+        ]
+      ],
+      "disposition": "retain_unique",
+      "reason": "Tactical AoE/single-target mode (approved unchanged).",
+      "sourceEligibleClassIds": [
+        3,
+        89
+      ]
+    },
+    {
+      "sourceId": 318,
+      "name": "Aegis Stance",
+      "sourceFile": "0300-0399.xml",
+      "sourceTarget": "TARGET_SELF",
+      "sourceOperation": "OP_TOGGLE",
+      "sourceType": "CONT",
+      "sourceStats": [
+        [
+          "mul",
+          "sDef",
+          "0.6"
+        ]
+      ],
+      "sourceEffects": [
+        [
+          "ManaDamOverTime",
+          null
+        ]
+      ],
+      "disposition": "retain_unique",
+      "reason": "Shield direction/defense stance with cost and penalty.",
+      "sourceEligibleClassIds": [
+        5,
+        90
+      ]
+    },
+    {
+      "sourceId": 322,
+      "name": "Shield Fortress",
+      "sourceFile": "0300-0399.xml",
+      "sourceTarget": "TARGET_SELF",
+      "sourceOperation": "OP_TOGGLE",
+      "sourceType": "CONT",
+      "sourceStats": [
+        [
+          "add",
+          "sDef",
+          "#ShieldDef"
+        ]
+      ],
+      "sourceEffects": [
+        [
+          "ManaDamOverTime",
+          null
+        ]
+      ],
+      "disposition": "retain_unique",
+      "reason": "Previously approved tank passive evolution; unique flat shield defense with no duplication.",
+      "sourceEligibleClassIds": [
+        5,
+        6,
+        20,
+        33,
+        90,
+        91,
+        99,
+        106
+      ]
+    },
+    {
+      "sourceId": 334,
+      "name": "Focus Skill Mastery",
+      "sourceFile": "0300-0399.xml",
+      "sourceTarget": "TARGET_SELF",
+      "sourceOperation": "OP_TOGGLE",
+      "sourceType": "CONT",
+      "sourceStats": [
+        [
+          "mul",
+          "skillMastery",
+          "10"
+        ]
+      ],
+      "sourceEffects": [
+        [
+          "MpConsumePerLevel",
+          null
+        ]
+      ],
+      "disposition": "retain_unique",
+      "reason": "Skill mastery proc control, no equivalent ordinary buff.",
+      "sourceEligibleClassIds": [
+        92,
+        93,
+        101,
+        102,
+        108,
+        109
+      ]
+    },
+    {
+      "sourceId": 335,
+      "name": "Fortitude",
+      "sourceFile": "0300-0399.xml",
+      "sourceTarget": "TARGET_SELF",
+      "sourceOperation": "OP_TOGGLE",
+      "sourceType": "CONT",
+      "sourceStats": [
+        [
+          "mul",
+          "paralyzeVuln",
+          "0.7"
+        ],
+        [
+          "mul",
+          "stunVuln",
+          "0.7"
+        ]
+      ],
+      "sourceEffects": [
+        [
+          "ManaDamOverTime",
+          null
+        ]
+      ],
+      "disposition": "retain_unique",
+      "reason": "Composite stun/paralysis resistance includes distinct paralysis defense; tactical upkeep retained pending unreviewed toggle design.",
+      "sourceEligibleClassIds": [
+        90,
+        91,
+        99,
+        106,
+        113,
+        114
+      ]
+    },
+    {
+      "sourceId": 336,
+      "name": "Arcane Wisdom",
+      "sourceFile": "0300-0399.xml",
+      "sourceTarget": "TARGET_SELF",
+      "sourceOperation": "OP_TOGGLE",
+      "sourceType": "CONT",
+      "sourceStats": [
+        [
+          "mul",
+          "mAtkSpd",
+          "0.9"
+        ],
+        [
+          "mul",
+          "MagicalMpConsumeRate",
+          "0.7"
+        ]
+      ],
+      "sourceEffects": [
+        [
+          "DamOverTime",
+          null
+        ]
+      ],
+      "disposition": "retain_unique",
+      "reason": "Cast-speed/MP-efficiency tradeoff plus HP cost.",
+      "sourceEligibleClassIds": [
+        97,
+        98,
+        105,
+        112,
+        116
+      ]
+    },
+    {
+      "sourceId": 337,
+      "name": "Arcane Power",
+      "sourceFile": "0300-0399.xml",
+      "sourceTarget": "TARGET_SELF",
+      "sourceOperation": "OP_TOGGLE",
+      "sourceType": "CONT",
+      "sourceStats": [
+        [
+          "mul",
+          "MagicalMpConsumeRate",
+          "1.1"
+        ],
+        [
+          "mul",
+          "mAtk",
+          "1.3"
+        ]
+      ],
+      "sourceEffects": [
+        [
+          "DamOverTime",
+          null
+        ]
+      ],
+      "disposition": "retain_unique",
+      "reason": "Spellpower/MP cost/HP tradeoff.",
+      "sourceEligibleClassIds": [
+        94,
+        95,
+        103,
+        110,
+        115
+      ]
+    },
+    {
+      "sourceId": 338,
+      "name": "Arcane Agility",
+      "sourceFile": "0300-0399.xml",
+      "sourceTarget": "TARGET_SELF",
+      "sourceOperation": "OP_TOGGLE",
+      "sourceType": "CONT",
+      "sourceStats": [
+        [
+          "mul",
+          "mAtkSpd",
+          "1.2"
+        ],
+        [
+          "mul",
+          "mReuse",
+          "0.9"
+        ],
+        [
+          "mul",
+          "MagicalMpConsumeRate",
+          "0.9"
+        ]
+      ],
+      "sourceEffects": [
+        [
+          "DamOverTime",
+          null
+        ]
+      ],
+      "disposition": "retain_unique",
+      "reason": "Arcane composite speed, reuse, cost and HP tradeoff.",
+      "sourceEligibleClassIds": [
+        96,
+        104,
+        111
+      ]
+    },
+    {
+      "sourceId": 339,
+      "name": "Parry Stance",
+      "sourceFile": "0300-0399.xml",
+      "sourceTarget": "TARGET_SELF",
+      "sourceOperation": "OP_TOGGLE",
+      "sourceType": "CONT",
+      "sourceStats": [
+        [
+          "mul",
+          "pDef",
+          "1.25"
+        ],
+        [
+          "mul",
+          "mDef",
+          "1.25"
+        ],
+        [
+          "mul",
+          "pAtkSpd",
+          "0.8"
+        ],
+        [
+          "mul",
+          "runSpd",
+          "0.9"
+        ],
+        [
+          "sub",
+          "accCombat",
+          "4"
+        ]
+      ],
+      "sourceEffects": [
+        [
+          "ManaDamOverTime",
+          null
+        ]
+      ],
+      "disposition": "retain_unique",
+      "reason": "Mixed defensive stance with offensive/movement penalty.",
+      "sourceEligibleClassIds": [
+        89,
+        113,
+        117,
+        118
+      ]
+    },
+    {
+      "sourceId": 340,
+      "name": "Riposte Stance",
+      "sourceFile": "0300-0399.xml",
+      "sourceTarget": "TARGET_SELF",
+      "sourceOperation": "OP_TOGGLE",
+      "sourceType": "CONT",
+      "sourceStats": [
+        [
+          "add",
+          "reflectDam",
+          "30"
+        ],
+        [
+          "add",
+          "reflectSkillPhysic",
+          "30"
+        ],
+        [
+          "add",
+          "reflectSkillMagic",
+          "30"
+        ],
+        [
+          "mul",
+          "pAtkSpd",
+          "0.8"
+        ],
+        [
+          "mul",
+          "runSpd",
+          "0.9"
+        ],
+        [
+          "sub",
+          "accCombat",
+          "4"
+        ]
+      ],
+      "sourceEffects": [
+        [
+          "ManaDamOverTime",
+          null
+        ]
+      ],
+      "disposition": "retain_unique",
+      "reason": "Tactical reflection stance with penalties (approved unchanged).",
+      "sourceEligibleClassIds": [
+        88,
+        114,
+        117,
+        118
+      ]
+    },
+    {
+      "sourceId": 350,
+      "name": "Physical Mirror",
+      "sourceFile": "0300-0399.xml",
+      "sourceTarget": "TARGET_SELF",
+      "sourceOperation": "OP_ACTIVE",
+      "sourceType": "BUFF",
+      "sourceStats": [
+        [
+          "add",
+          "reflectSkillPhysic",
+          "30"
+        ],
+        [
+          "add",
+          "reflectSkillMagic",
+          "10"
+        ]
+      ],
+      "sourceEffects": [
+        [
+          "Buff",
+          null
+        ]
+      ],
+      "disposition": "retain_unique",
+      "reason": "Physical/magical skill reflection, distinct from basic damage reflection.",
+      "sourceEligibleClassIds": [
+        90,
+        91
+      ]
+    },
+    {
+      "sourceId": 351,
+      "name": "Magical Mirror",
+      "sourceFile": "0300-0399.xml",
+      "sourceTarget": "TARGET_SELF",
+      "sourceOperation": "OP_ACTIVE",
+      "sourceType": "BUFF",
+      "sourceStats": [
+        [
+          "add",
+          "reflectSkillMagic",
+          "30"
+        ],
+        [
+          "add",
+          "reflectSkillPhysic",
+          "10"
+        ]
+      ],
+      "sourceEffects": [
+        [
+          "Buff",
+          null
+        ]
+      ],
+      "disposition": "retain_unique",
+      "reason": "Magical/physical skill reflection, distinct from basic damage reflection.",
+      "sourceEligibleClassIds": [
+        99,
+        106
+      ]
+    },
+    {
+      "sourceId": 355,
+      "name": "Focus Death",
+      "sourceFile": "0300-0399.xml",
+      "sourceTarget": "TARGET_SELF",
+      "sourceOperation": "OP_ACTIVE",
+      "sourceType": "BUFF",
+      "sourceStats": [
+        [
+          "basemul",
+          "rCrit",
+          "-0.3"
+        ],
+        [
+          "mul",
+          "blowRate",
+          "1.6"
+        ],
+        [
+          "mul",
+          "cAtk",
+          "0.70"
+        ],
+        [
+          "mul",
+          "cAtk",
+          "1.90"
+        ]
+      ],
+      "sourceEffects": [
+        [
+          "Buff",
+          "focus"
+        ]
+      ],
+      "disposition": "retain_unique",
+      "reason": "Positional/Blow-based tradeoff.",
+      "sourceEligibleClassIds": [
+        101,
+        108
+      ]
+    },
+    {
+      "sourceId": 356,
+      "name": "Focus Chance",
+      "sourceFile": "0300-0399.xml",
+      "sourceTarget": "TARGET_SELF",
+      "sourceOperation": "OP_ACTIVE",
+      "sourceType": "BUFF",
+      "sourceStats": [
+        [
+          "mul",
+          "rCrit",
+          "0.7"
+        ],
+        [
+          "mul",
+          "rCrit",
+          "1.3"
+        ],
+        [
+          "mul",
+          "rCrit",
+          "1.6"
+        ]
+      ],
+      "sourceEffects": [
+        [
+          "Buff",
+          "focus"
+        ]
+      ],
+      "disposition": "retain_unique",
+      "reason": "Positional Blow-success modifier, not generic Focus.",
+      "sourceEligibleClassIds": [
+        93,
+        101
+      ]
+    },
+    {
+      "sourceId": 357,
+      "name": "Focus Power",
+      "sourceFile": "0300-0399.xml",
+      "sourceTarget": "TARGET_SELF",
+      "sourceOperation": "OP_ACTIVE",
+      "sourceType": "BUFF",
+      "sourceStats": [
+        [
+          "mul",
+          "cAtk",
+          "0.70"
+        ],
+        [
+          "mul",
+          "cAtk",
+          "1.30"
+        ],
+        [
+          "mul",
+          "cAtk",
+          "1.60"
+        ]
+      ],
+      "sourceEffects": [
+        [
+          "Buff",
+          "focus"
+        ]
+      ],
+      "disposition": "retain_unique",
+      "reason": "Positional critical modifier, not generic Death Whisper.",
+      "sourceEligibleClassIds": [
+        93,
+        108
+      ]
+    },
+    {
+      "sourceId": 359,
+      "name": "Eye of Hunter",
+      "sourceFile": "0300-0399.xml",
+      "sourceTarget": "TARGET_SELF",
+      "sourceOperation": "OP_ACTIVE",
+      "sourceType": "BUFF",
+      "sourceStats": [
+        [
+          "mul",
+          "pAtk-insects",
+          "1.4"
+        ],
+        [
+          "mul",
+          "pAtk-plants",
+          "1.4"
+        ],
+        [
+          "mul",
+          "pAtk-animals",
+          "1.4"
+        ]
+      ],
+      "sourceEffects": [
+        [
+          "Buff",
+          "detect_weakness"
+        ]
+      ],
+      "disposition": "retain_unique",
+      "reason": "Combined monster-family hunting mode.",
+      "sourceEligibleClassIds": [
+        88,
+        89
+      ]
+    },
+    {
+      "sourceId": 360,
+      "name": "Eye of Slayer",
+      "sourceFile": "0300-0399.xml",
+      "sourceTarget": "TARGET_SELF",
+      "sourceOperation": "OP_ACTIVE",
+      "sourceType": "BUFF",
+      "sourceStats": [
+        [
+          "mul",
+          "pAtk-monsters",
+          "1.4"
+        ],
+        [
+          "mul",
+          "pAtk-dragons",
+          "1.4"
+        ]
+      ],
+      "sourceEffects": [
+        [
+          "Buff",
+          "detect_weakness"
+        ]
+      ],
+      "disposition": "retain_unique",
+      "reason": "Combined monster-family hunting mode.",
+      "sourceEligibleClassIds": [
+        88,
+        89
+      ]
+    },
+    {
+      "sourceId": 406,
+      "name": "Angelic Icon",
+      "sourceFile": "0400-0499.xml",
+      "sourceTarget": "TARGET_SELF",
+      "sourceOperation": "OP_ACTIVE",
+      "sourceType": "BUFF",
+      "sourceStats": [
+        [
+          "mul",
+          "mDef",
+          "1.5"
+        ],
+        [
+          "mul",
+          "pDef",
+          "1.5"
+        ],
+        [
+          "add",
+          "accCombat",
+          "6"
+        ],
+        [
+          "add",
+          "runSpd",
+          "#runSpd"
+        ],
+        [
+          "mul",
+          "pAtkSpd",
+          "#pAtkSpd"
+        ],
+        [
+          "mul",
+          "gainHp",
+          "0.2"
+        ],
+        [
+          "add",
+          "rCrit",
+          "#rCrit"
+        ],
+        [
+          "mul",
+          "cAtk",
+          "#cAtk"
+        ]
+      ],
+      "sourceEffects": [
+        [
+          "Buff",
+          null
+        ]
+      ],
+      "disposition": "retain_unique",
+      "reason": "Low-HP, multi-effect icon with healing penalty.",
+      "sourceEligibleClassIds": [
+        5,
+        90
+      ]
+    },
+    {
+      "sourceId": 410,
+      "name": "Mortal Strike",
+      "sourceFile": "0400-0499.xml",
+      "sourceTarget": "TARGET_SELF",
+      "sourceOperation": "OP_ACTIVE",
+      "sourceType": "BUFF",
+      "sourceStats": [
+        [
+          "mul",
+          "blowRate",
+          "#chance"
+        ]
+      ],
+      "sourceEffects": [
+        [
+          "Buff",
+          null
+        ]
+      ],
+      "disposition": "retain_unique",
+      "reason": "Unique Blow success, not basic critical chance.",
+      "sourceEligibleClassIds": [
+        23,
+        36,
+        101,
+        108
+      ]
+    },
+    {
+      "sourceId": 411,
+      "name": "Stealth",
+      "sourceFile": "0400-0499.xml",
+      "sourceTarget": "TARGET_SELF",
+      "sourceOperation": "OP_ACTIVE",
+      "sourceType": "BUFF",
+      "sourceStats": [
+        [
+          "mul",
+          "pAtk",
+          "0.85"
+        ],
+        [
+          "sub",
+          "accCombat",
+          "12"
+        ],
+        [
+          "sub",
+          "rEvas",
+          "4"
+        ],
+        [
+          "mul",
+          "pDef",
+          "0.85"
+        ],
+        [
+          "mul",
+          "mDef",
+          "0.85"
+        ]
+      ],
+      "sourceEffects": [
+        [
+          "SilentMove",
+          null
+        ]
+      ],
+      "disposition": "retain_unique",
+      "reason": "Stealth mode with offense and defense penalties.",
+      "sourceEligibleClassIds": [
+        8,
+        93
+      ]
+    },
+    {
+      "sourceId": 413,
+      "name": "Rapid Fire",
+      "sourceFile": "0400-0499.xml",
+      "sourceTarget": "TARGET_SELF",
+      "sourceOperation": "OP_ACTIVE",
+      "sourceType": "BUFF",
+      "sourceStats": [
+        [
+          "add",
+          "pAtk",
+          "#atk"
+        ],
+        [
+          "mul",
+          "pAtkSpd",
+          "1.2"
+        ],
+        [
+          "sub",
+          "pAtkRange",
+          "300"
+        ]
+      ],
+      "sourceEffects": [
+        [
+          "Buff",
+          null
+        ]
+      ],
+      "disposition": "retain_unique",
+      "reason": "Range/attack tradeoff.",
+      "sourceEligibleClassIds": [
+        24,
+        102
+      ]
+    },
+    {
+      "sourceId": 414,
+      "name": "Dead Eye",
+      "sourceFile": "0400-0499.xml",
+      "sourceTarget": "TARGET_SELF",
+      "sourceOperation": "OP_ACTIVE",
+      "sourceType": "BUFF",
+      "sourceStats": [
+        [
+          "mul",
+          "pAtkSpd",
+          "0.8"
+        ],
+        [
+          "add",
+          "pAtk",
+          "#pAtk"
+        ],
+        [
+          "add",
+          "accCombat",
+          "#accCombat"
+        ],
+        [
+          "mul",
+          "cAtk",
+          "#cAtk"
+        ]
+      ],
+      "sourceEffects": [
+        [
+          "Buff",
+          null
+        ]
+      ],
+      "disposition": "retain_unique",
+      "reason": "Dead Eye bow damage/attack speed tradeoff.",
+      "sourceEligibleClassIds": [
+        37,
+        109
+      ]
+    },
+    {
+      "sourceId": 415,
+      "name": "Spirit of Sagittarius",
+      "sourceFile": "0400-0499.xml",
+      "sourceTarget": "TARGET_SELF",
+      "sourceOperation": "OP_ACTIVE",
+      "sourceType": "BUFF",
+      "sourceStats": [
+        [
+          "mul",
+          "PhysicalMpConsumeRate",
+          "#MpConsumeRate"
+        ]
+      ],
+      "sourceEffects": [
+        [
+          "Buff",
+          null
+        ]
+      ],
+      "disposition": "fallback",
+      "reason": "Generic resource efficiency; Clarity/Champion equivalents; preserve physical-only predicate.",
+      "sourceEligibleClassIds": [
+        9,
+        24,
+        37,
+        92,
+        102,
+        109
+      ]
+    },
+    {
+      "sourceId": 416,
+      "name": "Blessing of Sagittarius",
+      "sourceFile": "0400-0499.xml",
+      "sourceTarget": "TARGET_SELF",
+      "sourceOperation": "OP_ACTIVE",
+      "sourceType": "BUFF",
+      "sourceStats": [
+        [
+          "mul",
+          "pReuse",
+          "#pReuseRate"
+        ]
+      ],
+      "sourceEffects": [
+        [
+          "Buff",
+          null
+        ]
+      ],
+      "disposition": "fallback",
+      "reason": "Same family as Song of Renewal/Champion physical reuse; preserve physical-only predicate.",
+      "sourceEligibleClassIds": [
+        9,
+        24,
+        92,
+        102
+      ]
+    },
+    {
+      "sourceId": 420,
+      "name": "Zealot",
+      "sourceFile": "0400-0499.xml",
+      "sourceTarget": "TARGET_SELF",
+      "sourceOperation": "OP_ACTIVE",
+      "sourceType": "BUFF",
+      "sourceStats": [
+        [
+          "sub",
+          "debuffVuln",
+          "80"
+        ],
+        [
+          "sub",
+          "cancelVuln",
+          "40"
+        ],
+        [
+          "add",
+          "accCombat",
+          "6"
+        ],
+        [
+          "add",
+          "runSpd",
+          "#runSpd"
+        ],
+        [
+          "mul",
+          "pAtkSpd",
+          "#pAtkSpd"
+        ],
+        [
+          "mul",
+          "gainHp",
+          "0.5"
+        ],
+        [
+          "add",
+          "rCrit",
+          "#rCrit"
+        ],
+        [
+          "mul",
+          "cAtk",
+          "#cAtk"
+        ]
+      ],
+      "sourceEffects": [
+        [
+          "Buff",
+          null
+        ]
+      ],
+      "disposition": "retain_unique",
+      "reason": "Low-HP composite with healing vulnerability and weapon predicates.",
+      "sourceEligibleClassIds": [
+        46,
+        48,
+        113,
+        114
+      ]
+    },
+    {
+      "sourceId": 421,
+      "name": "Fell Swoop",
+      "sourceFile": "0400-0499.xml",
+      "sourceTarget": "TARGET_SELF",
+      "sourceOperation": "OP_ACTIVE",
+      "sourceType": "BUFF",
+      "sourceStats": [
+        [
+          "add",
+          "atkCountMax",
+          "#atkCountMax"
+        ]
+      ],
+      "sourceEffects": [
+        [
+          "Buff",
+          null
+        ]
+      ],
+      "disposition": "retain_unique",
+      "reason": "Polearm multi-target count.",
+      "sourceEligibleClassIds": [
+        3,
+        89
+      ]
+    },
+    {
+      "sourceId": 422,
+      "name": "Polearm Accuracy",
+      "sourceFile": "0400-0499.xml",
+      "sourceTarget": "TARGET_SELF",
+      "sourceOperation": "OP_TOGGLE",
+      "sourceType": "CONT",
+      "sourceStats": [
+        [
+          "add",
+          "accCombat",
+          "#accCombat"
+        ]
+      ],
+      "sourceEffects": [
+        [
+          "ManaDamOverTime",
+          null
+        ]
+      ],
+      "disposition": "fallback",
+      "reason": "Generic accuracy with polearm predicate; no grant to unreviewed paths or new Warlord action.",
+      "sourceEligibleClassIds": [
+        3,
+        46,
+        55,
+        57,
+        89,
+        113,
+        117,
+        118
+      ]
+    },
+    {
+      "sourceId": 423,
+      "name": "Infernal Form",
+      "sourceFile": "0400-0499.xml",
+      "sourceTarget": "TARGET_SELF",
+      "sourceOperation": "OP_ACTIVE",
+      "sourceType": "BUFF",
+      "sourceStats": [
+        [
+          "mul",
+          "fireVuln",
+          "#vuln"
+        ]
+      ],
+      "sourceEffects": [
+        [
+          "Buff",
+          "MagicDefUpAtr"
+        ]
+      ],
+      "disposition": "fallback",
+      "reason": "Equivalent Resist Fire; source-only Orc design.",
+      "sourceEligibleClassIds": [
+        46,
+        48,
+        113,
+        114
+      ]
+    },
+    {
+      "sourceId": 424,
+      "name": "War Frenzy",
+      "sourceFile": "0400-0499.xml",
+      "sourceTarget": "TARGET_SELF",
+      "sourceOperation": "OP_TOGGLE",
+      "sourceType": "CONT",
+      "sourceStats": [
+        [
+          "mul",
+          "stunVuln",
+          "#stunvuln"
+        ],
+        [
+          "mul",
+          "sleepVuln",
+          "#sleepvuln"
+        ]
+      ],
+      "sourceEffects": [
+        [
+          "ManaDamOverTime",
+          null
+        ]
+      ],
+      "disposition": "fallback",
+      "reason": "Two generic resistance components; suppress independently, no source-only grant.",
+      "sourceEligibleClassIds": [
+        2,
+        3,
+        46,
+        48,
+        55,
+        57,
+        88,
+        89,
+        113,
+        114,
+        117,
+        118
+      ]
+    },
+    {
+      "sourceId": 425,
+      "name": "Hawk Spirit Totem",
+      "sourceFile": "0400-0499.xml",
+      "sourceTarget": "TARGET_SELF",
+      "sourceOperation": "OP_ACTIVE",
+      "sourceType": "BUFF",
+      "sourceStats": [
+        [
+          "add",
+          "rCrit",
+          "100"
+        ],
+        [
+          "mul",
+          "cAtk",
+          "1.3"
+        ],
+        [
+          "add",
+          "accCombat",
+          "6"
+        ]
+      ],
+      "sourceEffects": [
+        [
+          "Buff",
+          "possession"
+        ]
+      ],
+      "disposition": "retain_unique",
+      "reason": "Totem stance identity.",
+      "sourceEligibleClassIds": [
+        48,
+        114
+      ]
+    },
+    {
+      "sourceId": 438,
+      "name": "Soul of the Phoenix",
+      "sourceFile": "0400-0499.xml",
+      "sourceTarget": "TARGET_SELF",
+      "sourceOperation": "OP_ACTIVE",
+      "sourceType": "BUFF",
+      "sourceStats": [],
+      "sourceEffects": [
+        [
+          "PhoenixBless",
+          null
+        ]
+      ],
+      "disposition": "retain_unique",
+      "reason": "Death/revival effect.",
+      "sourceEligibleClassIds": [
+        90
+      ]
+    },
+    {
+      "sourceId": 439,
+      "name": "Shield of Revenge",
+      "sourceFile": "0400-0499.xml",
+      "sourceTarget": "TARGET_SELF",
+      "sourceOperation": "OP_ACTIVE",
+      "sourceType": "BUFF",
+      "sourceStats": [
+        [
+          "add",
+          "vengeanceSkillPhysic",
+          "40"
+        ]
+      ],
+      "sourceEffects": [
+        [
+          "Buff",
+          null
+        ]
+      ],
+      "disposition": "retain_unique",
+      "reason": "Skill retaliation rather than basic reflect.",
+      "sourceEligibleClassIds": [
+        91
+      ]
+    },
+    {
+      "sourceId": 441,
+      "name": "Force Meditation",
+      "sourceFile": "0400-0499.xml",
+      "sourceTarget": "TARGET_SELF",
+      "sourceOperation": "OP_ACTIVE",
+      "sourceType": "CHARGE_EFFECT",
+      "sourceStats": [
+        [
+          "mul",
+          "pDef",
+          "0.2"
+        ],
+        [
+          "mul",
+          "regMp",
+          "10"
+        ],
+        [
+          "mul",
+          "regHp",
+          "15"
+        ]
+      ],
+      "sourceEffects": [
+        [
+          "ImmobileUntilAttacked",
+          null
+        ]
+      ],
+      "disposition": "retain_unique",
+      "reason": "Immobile recovery interrupted by damage, severe P.Def penalty.",
+      "sourceEligibleClassIds": [
+        114
+      ]
+    },
+    {
+      "sourceId": 445,
+      "name": "Mirage",
+      "sourceFile": "0400-0499.xml",
+      "sourceTarget": "TARGET_SELF",
+      "sourceOperation": "OP_ACTIVE",
+      "sourceType": "BUFF",
+      "sourceStats": [],
+      "sourceEffects": [
+        [
+          "BestowSkill",
+          null
+        ]
+      ],
+      "disposition": "retain_unique",
+      "reason": "Retaliation/target loss mechanic.",
+      "sourceEligibleClassIds": [
+        93
+      ]
+    },
+    {
+      "sourceId": 446,
+      "name": "Dodge",
+      "sourceFile": "0400-0499.xml",
+      "sourceTarget": "TARGET_SELF",
+      "sourceOperation": "OP_ACTIVE",
+      "sourceType": "BUFF",
+      "sourceStats": [
+        [
+          "add",
+          "pSkillEvas",
+          "100"
+        ]
+      ],
+      "sourceEffects": [
+        [
+          "Buff",
+          null
+        ]
+      ],
+      "disposition": "retain_unique",
+      "reason": "Skill avoidance window, distinct from ordinary evasion.",
+      "sourceEligibleClassIds": [
+        101
+      ]
+    },
+    {
+      "sourceId": 447,
+      "name": "Counterattack",
+      "sourceFile": "0400-0499.xml",
+      "sourceTarget": "TARGET_SELF",
+      "sourceOperation": "OP_ACTIVE",
+      "sourceType": "BUFF",
+      "sourceStats": [
+        [
+          "add",
+          "vengeanceSkillPhysic",
+          "100"
+        ]
+      ],
+      "sourceEffects": [
+        [
+          "Buff",
+          null
+        ]
+      ],
+      "disposition": "retain_unique",
+      "reason": "Physical skill counterattack, not basic reflect.",
+      "sourceEligibleClassIds": [
+        108
+      ]
+    },
+    {
+      "sourceId": 451,
+      "name": "Sonic Move",
+      "sourceFile": "0400-0499.xml",
+      "sourceTarget": "TARGET_SELF",
+      "sourceOperation": "OP_ACTIVE",
+      "sourceType": "CHARGE_EFFECT",
+      "sourceStats": [
+        [
+          "add",
+          "runSpd",
+          "#spd"
+        ]
+      ],
+      "sourceEffects": [
+        [
+          "Buff",
+          "SpeedUpS"
+        ]
+      ],
+      "disposition": "retain_unique",
+      "reason": "Charge-triggered short mobility burst; no sustained Wind Walk equivalence.",
+      "sourceEligibleClassIds": [
+        2,
+        88
+      ]
+    },
+    {
+      "sourceId": 1001,
+      "name": "Soul Cry",
+      "sourceFile": "1000-1099.xml",
+      "sourceTarget": "TARGET_SELF",
+      "sourceOperation": "OP_TOGGLE",
+      "sourceType": "CONT",
+      "sourceStats": [
+        [
+          "add",
+          "pAtk",
+          "#patk-add"
+        ]
+      ],
+      "sourceEffects": [
+        [
+          "ManaDamOverTime",
+          null
+        ]
+      ],
+      "disposition": "fallback",
+      "reason": "Generic flat P.Atk toggle with ordinary MP upkeep; no new Orc grant.",
+      "sourceEligibleClassIds": [
+        49,
+        50,
+        51,
+        52,
+        115,
+        116
+      ]
+    },
+    {
+      "sourceId": 1010,
+      "name": "Soul Shield",
+      "sourceFile": "1000-1099.xml",
+      "sourceTarget": "TARGET_ONE",
+      "sourceOperation": "OP_ACTIVE",
+      "sourceType": "BUFF",
+      "sourceStats": [
+        [
+          "mul",
+          "pDef",
+          "#pDef"
+        ]
+      ],
+      "sourceEffects": [
+        [
+          "Buff",
+          "pDef"
+        ]
+      ],
+      "disposition": "targetable_not_self_only",
+      "reason": "Source TARGET_ONE, not self-only; keep provider capability. If future design explicitly changes to self-only, apply Shield fallback.",
+      "sourceEligibleClassIds": [
+        49,
+        50,
+        51,
+        52,
+        115,
+        116
+      ]
+    },
+    {
+      "sourceId": 1047,
+      "name": "Mana Regeneration",
+      "sourceFile": "1000-1099.xml",
+      "sourceTarget": "TARGET_SELF",
+      "sourceOperation": "OP_ACTIVE",
+      "sourceType": "BUFF",
+      "sourceStats": [
+        [
+          "add",
+          "regMp",
+          "#regMp"
+        ]
+      ],
+      "sourceEffects": [
+        [
+          "Buff",
+          null
+        ]
+      ],
+      "disposition": "fallback",
+      "reason": "Generic regeneration, source item/MP activation retired only if approved as future MOBA fallback; no grant.",
+      "sourceEligibleClassIds": [
+        27,
+        103
+      ]
+    },
+    {
+      "sourceId": 1232,
+      "name": "Blazing Skin",
+      "sourceFile": "1200-1299.xml",
+      "sourceTarget": "TARGET_ONE",
+      "sourceOperation": "OP_ACTIVE",
+      "sourceType": "REFLECT",
+      "sourceStats": [
+        [
+          "add",
+          "reflectDam",
+          "#power"
+        ]
+      ],
+      "sourceEffects": [
+        [
+          "Buff",
+          "DmgShield"
+        ]
+      ],
+      "disposition": "targetable_not_self_only",
+      "reason": "Source TARGET_ONE; keep externally targetable skin as active provider, no self-only conversion.",
+      "sourceEligibleClassIds": [
+        12,
+        94
+      ]
+    },
+    {
+      "sourceId": 1238,
+      "name": "Freezing Skin",
+      "sourceFile": "1200-1299.xml",
+      "sourceTarget": "TARGET_ONE",
+      "sourceOperation": "OP_ACTIVE",
+      "sourceType": "REFLECT",
+      "sourceStats": [
+        [
+          "add",
+          "reflectDam",
+          "#power"
+        ]
+      ],
+      "sourceEffects": [
+        [
+          "Buff",
+          "DmgShield"
+        ]
+      ],
+      "disposition": "targetable_not_self_only",
+      "reason": "Source TARGET_ONE; keep externally targetable skin as active provider, no self-only conversion.",
+      "sourceEligibleClassIds": [
+        27,
+        103
+      ]
+    },
+    {
+      "sourceId": 1262,
+      "name": "Transfer Pain",
+      "sourceFile": "1200-1299.xml",
+      "sourceTarget": "TARGET_SELF",
+      "sourceOperation": "OP_TOGGLE",
+      "sourceType": "CONT",
+      "sourceStats": [
+        [
+          "add",
+          "transDam",
+          "#power"
+        ]
+      ],
+      "sourceEffects": [
+        [
+          "ManaDamOverTime",
+          null
+        ]
+      ],
+      "disposition": "retain_unique",
+      "reason": "Servitor damage transfer.",
+      "sourceEligibleClassIds": [
+        13,
+        14,
+        28,
+        41,
+        95,
+        96,
+        104,
+        111
+      ]
+    },
+    {
+      "sourceId": 1283,
+      "name": "Soul Guard",
+      "sourceFile": "1200-1299.xml",
+      "sourceTarget": "TARGET_SELF",
+      "sourceOperation": "OP_TOGGLE",
+      "sourceType": "CONT",
+      "sourceStats": [
+        [
+          "add",
+          "pDef",
+          "#def"
+        ]
+      ],
+      "sourceEffects": [
+        [
+          "ManaDamOverTime",
+          null
+        ]
+      ],
+      "disposition": "fallback",
+      "reason": "Generic flat P.Def toggle with MP upkeep; source-only Overlord.",
+      "sourceEligibleClassIds": [
+        51,
+        115
+      ]
+    },
+    {
+      "sourceId": 1430,
+      "name": "Invocation",
+      "sourceFile": "1400-1499.xml",
+      "sourceTarget": "TARGET_SELF",
+      "sourceOperation": "OP_ACTIVE",
+      "sourceType": "BUFF",
+      "sourceStats": [
+        [
+          "add",
+          "regMp",
+          "#regMp"
+        ],
+        [
+          "mul",
+          "pDef",
+          "0.2"
+        ]
+      ],
+      "sourceEffects": [
+        [
+          "ImmobileUntilAttacked",
+          null
+        ]
+      ],
+      "disposition": "retain_unique",
+      "reason": "Immobile MP recovery and defense penalty.",
+      "sourceEligibleClassIds": [
+        16,
+        30,
+        43,
+        97,
+        105,
+        112
+      ]
+    }
+  ],
+  "classOverrides": {
+    "gladiatorLionheart": {
+      "classId": 2,
+      "sourceId": 287,
+      "onlyWhenSelected": true,
+      "binding": "E",
+      "operation": "manual_unique_active",
+      "durationSeconds": 60,
+      "reuseSeconds": 900,
+      "activationMp": 0,
+      "reason": "Old War Cry trigger is obsolete because War Cry is passive. Keep the original unique resistance window and inherited internal timer, no new P.Atk; E vacant without talent. Duelist retains Riposte entry trigger, others unchanged."
+    },
+    "duelistWarCry": {
+      "classId": 88,
+      "sourceId": 430,
+      "removeAdaptedWarCryComponent": true,
+      "preserveNaturalMasterOfCombat": true,
+      "inheritFallbackSourceId": 78
+    },
+    "dancerAuraSlots": {
+      "classIds": [
+        34,
+        107
+      ],
+      "preserveAuraFallbacks": [
+        77,
+        91
+      ],
+      "removeAuraInputs": true,
+      "danceGroupsUnchanged": true,
+      "noCompaction": true
+    },
+    "hawkeyeSnipe": {
+      "classIds": [
+        9,
+        92
+      ],
+      "holdDRemainsSelectedSnipe": true,
+      "tapDVacant": true,
+      "independentCooldownsPreserved": true
+    }
+  },
+  "counts": {
+    "selfAndTargetableCandidates": 89,
+    "newReviewedFallbacks": 5,
+    "existingPassivesWithSuppression": 3,
+    "sourceOnlyFallbacks": 12,
+    "uniqueRetained": 63,
+    "excluded": 3,
+    "targetableNotSelfOnly": 3
+  }
+}

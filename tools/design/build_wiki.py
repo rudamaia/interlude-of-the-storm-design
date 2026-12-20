@@ -1,0 +1,124 @@
+"""Build a read-only design wiki. Never writes gameplay/Unity artifacts."""
+import argparse
+import csv
+import json
+import shutil
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+
+def read(path):
+    return json.loads((ROOT / path).read_text())
+
+def build_data():
+    hierarchy = read('Shared/class-hierarchy.json')['classes']
+    source = read('Shared/source-acquisitions.json')
+    rules = read('Shared/fighter-reconciliation-rules.json')
+    policy = read('Shared/self-buff-policy.json')
+    globals_ = read('Shared/global-design-rules.json')['rules']
+    rogue = read('Shared/rogue-design.json')
+    knight = read('Shared/knight-design.json')
+    dancer = read('Shared/dancer-singer-design.json')['approvedDarkElf']
+    roster = {}
+    descriptions = {}
+    for directory in ['HumanFighter','DarkFighter']:
+        for r in read(directory + '/classes.json'):
+            roster[str(r['id'])] = r
+        with (ROOT / directory / 'skills.tsv').open() as f:
+            for r in csv.DictReader(f, delimiter='\t'):
+                descriptions.setdefault(r['id'], {})[directory] = r['description']
+    skills = {k: {'name': v['names'][0], 'aliases': v['names'][1:], 'description': descriptions.get(k, {})} for k,v in source['skills'].items()}
+    def choice(value):
+        if isinstance(value, int):
+            return str(value)
+        key = str(value.get('sourceId', value.get('designKey')))
+        if key not in skills:
+            skills[key] = {'name':value['name'], 'design':value}
+        return key
+    def chain(cid):
+        out = []
+        while cid is not None:
+            out.insert(0,cid)
+            parent = hierarchy[cid]['parent']
+            cid = str(parent) if parent is not None else None
+        return out
+    def slot_override(slots, bindings, decision):
+        for key,val in bindings.items():
+            slots[:] = [s for s in slots if s['key'] not in (key,'Hold '+key)]
+            for mode,name in (val.items() if isinstance(val,dict) else [('tap',val)]):
+                if name is None: continue
+                slot = {'key': ('Hold ' if mode=='hold' else '')+key, 'decision':decision}
+                if isinstance(name,int): slot['id']=name
+                else: slot['label']=name
+                slots.append(slot)
+    nodes = {}
+    for cid, h in hierarchy.items():
+        c = {**h, 'name':h['name'].replace('_',' ').title(), 'ancestry':chain(cid), 'sourceRows':source['classes'].get(cid, []), 'reviewed':cid in roster}
+        if cid in roster:
+            r=roster[cid]
+            c.update({k:r[k] for k in ['name','level','weapons','armor','shield']})
+            talents = [choice(i) for i in r['talents']] if r['level']>1 else []
+            if cid in rules['approvedTalentSets']:
+                talents = [choice(i) for i in rules['approvedTalentSets'][cid]['choices']]
+            for replacement in rules['approvedIndividualTalentReplacements']:
+                if replacement['classId']==r['id'] and str(replacement['legacyVacancyId']) in talents:
+                    talents[talents.index(str(replacement['legacyVacancyId']))]=choice(replacement['choice'])
+            for migration in rules['approvedTierMigrationPlan']['approvedReviews']+rules['approvedTierMigrationPlan']['additionalEffectFamilyReviews']:
+                if migration['classId']==r['id']:
+                    talents=[choice(i) for i in migration['approvedOffers']]
+            c['talents']=talents
+            c['tier']=r['level']+5 if r['level']>1 else 5
+            c['natural']=[str(x) for x in r['passives'] if x!=194]
+            if cid in ('31','32','33','34','35','36','37','106','107','108','109'):
+                c['natural']=list(dict.fromkeys(c['natural']+['294']))
+            if cid in ('35','36','37','108','109'):
+                c['natural']=list(dict.fromkeys(c['natural']+['193','113']))
+            # No new grants from source-only matching. Selected fallbacks are represented in talents.
+            c['fallbacks']=[k for k,v in policy['fallbacks'].items() if r['id'] in v.get('reviewedClassIds',[])]
+            c['natural']=[i for i in c['natural'] if i not in policy['fallbacks']]
+            c['natural'] += [i for i in c['fallbacks'] if policy['fallbacks'][i]['gate']=='natural']
+            slots = [dict(s) for s in r['skills']]
+            exclude = set(globals_['passiveConversions']['sourceIds']) | {int(x) for x in c['fallbacks']}
+            exclude |= {a['skillId'] for a in rules['excludedActiveSlots'] if a['classId']==r['id']}
+            # Also remove globally excluded source IDs even in legacy slots.
+            slots=[s for s in slots if s['id'] not in exclude]
+            if cid in ('7','35'):
+                slot_override(slots,rogue['approvedMainBarBindings']['bindings'][cid],277)
+            if cid in ('32','33','106'):
+                for key in ['palus','shillien','templar']:
+                    item=knight['darkOverrides'][key]
+                    if item['classId']==r['id']:
+                        slot_override(slots,item.get('bindings',{'E':item.get('E')}),item.get('decision',251))
+            if cid in ('34','107'):
+                layout=dict(dancer['layout'])
+                if cid=='34':
+                    layout.pop('R',None)
+                slot_override(slots,layout,254)
+                for key,name in dancer['auraEvolution']['auxiliary'].items():
+                    slots.append({'key':key,'label':name,'decision':292})
+            if cid=='2':
+                slots.append({'key':'E','id':287,'talent':287,'decision':292})
+            for b in rogue['approvedAuxiliaryBindings']['classSpecificBuffs']:
+                if r['id'] in b['classIds']:
+                    slots.append({'key':str(b['auxiliary']),'id':b['sourceId'],'talent':b['sourceId'],'decision':275})
+            # Only previously present natural defense conversions, plus inherited approved guard.
+            eligible_guard = {sid for a in c['ancestry'] for sid, *_ in source['classes'].get(a, []) if sid in (288,322)}
+            if 4 in [int(a) for a in c['ancestry']]:
+                eligible_guard.add(288)  # approved Human Knight ancestry exception
+            c['natural']=[i for i in c['natural'] if i not in ('288','322')]
+            if eligible_guard:
+                c['natural'].append(str(max(eligible_guard)))
+            c['slots']=slots
+        nodes[cid]=c
+    return {'classes':nodes,'skills':skills,'policy':policy,'passiveConversions':globals_['passiveConversions'],'counts':{'classes':len(nodes),'reviewed':len(roster),'sourceSkills':len(source['skills'])},'decision':292}
+
+def main():
+    p=argparse.ArgumentParser();p.add_argument('--output',type=Path,default=ROOT/'_site');a=p.parse_args()
+    a.output.mkdir(parents=True,exist_ok=True)
+    for name in ('index.html','styles.css','app.js'):
+        shutil.copyfile(ROOT/'wiki'/name,a.output/name)
+    (a.output/'data.js').write_text('window.DESIGN = '+json.dumps(build_data(),ensure_ascii=False,separators=(',',':'))+';\n')
+    (a.output/'.nojekyll').touch()
+    print('Built design wiki:',a.output)
+
+if __name__=='__main__': main()

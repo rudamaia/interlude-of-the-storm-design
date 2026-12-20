@@ -14,21 +14,25 @@
     "naturalDarkFighter": [
       {
         "skillId": 77,
-        "role": "auxiliary active buff",
-        "binding": 2,
+        "role": "natural fallback passive",
+        "binding": null,
         "decisions": [
           202,
-          239
-        ]
+          239,
+          292
+        ],
+        "canonicalRef": "self-buff-policy.json#fallbacks.77"
       },
       {
         "skillId": 91,
-        "role": "auxiliary active buff",
-        "binding": 4,
+        "role": "natural fallback passive",
+        "binding": null,
         "decisions": [
           203,
-          239
-        ]
+          239,
+          292
+        ],
+        "canonicalRef": "self-buff-policy.json#fallbacks.91"
       },
       {
         "skillId": 294,
@@ -458,7 +462,8 @@
         "status": "binding owner direction",
         "effect": "exclude Power Break from all classes"
       }
-    ]
+    ],
+    "latestGlobalDecision": 292
   },
   "rejectedTalentProposals": [
     {
@@ -686,5 +691,10 @@
         "rationale": "Supersede 268 only as selectable talent; Long Shot and Critical Power remain natural."
       }
     ]
+  },
+  "approvedSelfBuffPolicy": {
+    "decision": 292,
+    "canonicalRef": "self-buff-policy.json",
+    "designOnly": true
   }
 }

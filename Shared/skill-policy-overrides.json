@@ -13,6 +13,14 @@
           239
         ],
         "ref": "fighter-starter-design.json#naturalDarkFighter.77"
+      },
+      {
+        "scope": "global",
+        "state": "passive_only",
+        "decisions": [
+          292
+        ],
+        "ref": "self-buff-policy.json#fallbacks.77"
       }
     ],
     "91": [
@@ -26,6 +34,14 @@
           239
         ],
         "ref": "fighter-starter-design.json#naturalDarkFighter.91"
+      },
+      {
+        "scope": "global",
+        "state": "passive_only",
+        "decisions": [
+          292
+        ],
+        "ref": "self-buff-policy.json#fallbacks.91"
       }
     ],
     "110": [
@@ -424,6 +440,14 @@
           280
         ],
         "ref": "global-design-rules.json#rules.passiveConversions"
+      },
+      {
+        "scope": "global",
+        "state": "passive_only",
+        "decisions": [
+          292
+        ],
+        "ref": "self-buff-policy.json#fallbacks.256"
       }
     ],
     "312": [
@@ -466,6 +490,14 @@
           280
         ],
         "ref": "global-design-rules.json#rules.passiveConversions"
+      },
+      {
+        "scope": "global",
+        "state": "passive_only",
+        "decisions": [
+          292
+        ],
+        "ref": "self-buff-policy.json#fallbacks.312"
       }
     ],
     "197": [
@@ -476,6 +508,14 @@
           280
         ],
         "ref": "global-design-rules.json#rules.passiveConversions"
+      },
+      {
+        "scope": "global",
+        "state": "passive_only",
+        "decisions": [
+          292
+        ],
+        "ref": "self-buff-policy.json#fallbacks.197"
       }
     ],
     "288": [
@@ -529,6 +569,156 @@
           291
         ],
         "ref": "rogue-design.json#talentSpecializations.esprit"
+      }
+    ],
+    "78": [
+      {
+        "scope": "global",
+        "state": "passive_only",
+        "decisions": [
+          292
+        ],
+        "ref": "self-buff-policy.json#fallbacks.78"
+      }
+    ],
+    "99": [
+      {
+        "scope": "global",
+        "state": "passive_only",
+        "decisions": [
+          292
+        ],
+        "ref": "self-buff-policy.json#fallbacks.99"
+      }
+    ],
+    "86": [
+      {
+        "scope": "global",
+        "state": "passive_only",
+        "decisions": [
+          292
+        ],
+        "ref": "self-buff-policy.json#fallbacks.86"
+      }
+    ],
+    "72": [
+      {
+        "scope": "global",
+        "state": "passive_only",
+        "decisions": [
+          292
+        ],
+        "ref": "self-buff-policy.json#fallbacks.72"
+      }
+    ],
+    "123": [
+      {
+        "scope": "global",
+        "state": "passive_only",
+        "decisions": [
+          292
+        ],
+        "ref": "self-buff-policy.json#fallbacks.123"
+      }
+    ],
+    "230": [
+      {
+        "scope": "global",
+        "state": "passive_only",
+        "decisions": [
+          292
+        ],
+        "ref": "self-buff-policy.json#fallbacks.230"
+      }
+    ],
+    "196": [
+      {
+        "scope": "global",
+        "state": "passive_only",
+        "decisions": [
+          292
+        ],
+        "ref": "self-buff-policy.json#fallbacks.196"
+      }
+    ],
+    "415": [
+      {
+        "scope": "global",
+        "state": "passive_only",
+        "decisions": [
+          292
+        ],
+        "ref": "self-buff-policy.json#fallbacks.415"
+      }
+    ],
+    "416": [
+      {
+        "scope": "global",
+        "state": "passive_only",
+        "decisions": [
+          292
+        ],
+        "ref": "self-buff-policy.json#fallbacks.416"
+      }
+    ],
+    "423": [
+      {
+        "scope": "global",
+        "state": "passive_only",
+        "decisions": [
+          292
+        ],
+        "ref": "self-buff-policy.json#fallbacks.423"
+      }
+    ],
+    "1047": [
+      {
+        "scope": "global",
+        "state": "passive_only",
+        "decisions": [
+          292
+        ],
+        "ref": "self-buff-policy.json#fallbacks.1047"
+      }
+    ],
+    "1001": [
+      {
+        "scope": "global",
+        "state": "passive_only",
+        "decisions": [
+          292
+        ],
+        "ref": "self-buff-policy.json#fallbacks.1001"
+      }
+    ],
+    "422": [
+      {
+        "scope": "global",
+        "state": "passive_only",
+        "decisions": [
+          292
+        ],
+        "ref": "self-buff-policy.json#fallbacks.422"
+      }
+    ],
+    "424": [
+      {
+        "scope": "global",
+        "state": "passive_only",
+        "decisions": [
+          292
+        ],
+        "ref": "self-buff-policy.json#fallbacks.424"
+      }
+    ],
+    "1283": [
+      {
+        "scope": "global",
+        "state": "passive_only",
+        "decisions": [
+          292
+        ],
+        "ref": "self-buff-policy.json#fallbacks.1283"
       }
     ]
   }

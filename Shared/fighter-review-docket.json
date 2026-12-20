@@ -357,7 +357,13 @@
       197,
       288,
       322
-    ]
+    ],
+    "suppressionRef": "self-buff-policy.json#fallbacks"
+  },
+  "approvedSelfBuffPolicy": {
+    "canonicalRef": "self-buff-policy.json",
+    "decision": 292,
+    "designOnly": true
   },
   "approvedTierMigrationReviews": [
     {
@@ -630,6 +636,7 @@
         254,
         267
       ],
+      "rapidShotBindingSupersededDecision": 292,
       "requiresBow": true,
       "retainTalentGate": true,
       "retainsNaturalArcherRange": true,
@@ -865,14 +872,6 @@
     ],
     "notCurrentMpToggles": [
       {
-        "name": "Attack Aura / Defense Aura",
-        "reason": "timed active buffs, not toggles (202/203)",
-        "sourceIds": [
-          77,
-          91
-        ]
-      },
-      {
         "name": "Thrill Fight / Majesty",
         "reason": "timed active buffs after 186; prior toggle proposals superseded",
         "sourceIds": [
@@ -881,15 +880,13 @@
         ]
       },
       {
-        "name": "Focus Chance / Hawk Eye / Reflect Damage / Deflect Arrow / Snipe / Rapid Shot",
+        "name": "Focus Chance / Hawk Eye / Deflect Arrow / Snipe",
         "reason": "timed active buffs",
         "sourceIds": [
           356,
           131,
-          86,
           112,
-          313,
-          99
+          313
         ]
       },
       {
@@ -924,6 +921,11 @@
       279
     ],
     "scope": "currently reviewed Human and Dark Fighter design; source operation typing incomplete for unreviewed trees",
+    "selfBuffRevision": {
+      "canonicalRef": "self-buff-policy.json",
+      "decision": 292,
+      "notes": "Attack Aura / Defense Aura, War Cry, Rapid Shot and Reflect Damage converted. Existing selected Accuracy/Vicious/Holy Armor suppress only. Tactical modes unchanged."
+    },
     "sharedUniqueDirection": "Define effects, tiers and eligibility once; approved shared offer sets and reconciled class-specific replacements are in global and fighter reconciliation rules.",
     "status": "conversion and all five magnitudes approved; gameplay validation pending",
     "unchangedIds": [

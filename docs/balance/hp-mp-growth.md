@@ -2,7 +2,7 @@
 
 
 ## HP/MP growth — decision 116
-Owner approved C2 mapping MOBA 1/10/20/30/40 to Interlude 1/20/40/68/80, piecewise linear effective level. Normalize intermediate growth segments to meet the next class base anchor continuously, preserving source endpoints and no artificial promotion bonus. For a segment of length N, source base B, increment A and next base C, use M=2*(C-B-A*N)/(N*(N+1)); evaluate B+A*n+M*n*(n+1)/2. Keep final segment source coefficient. Third-job kit unlock at MOBA 30 does not move the original growth boundary at effective level 76. Apply racial CON/MEN multipliers separately; preserve resource percentages. No CP. See [HP-MP-GROWTH.md](HP-MP-GROWTH.md). This is a MOBA adaptation, not verified retail data. Dark Fighter numeric validation and Unity integration remain pending.
+Owner approved C2 mapping MOBA 1/10/20/30/40 to Interlude 1/20/40/68/80, piecewise linear effective level. Normalize intermediate growth segments to meet the next class base anchor continuously, preserving source endpoints and no artificial promotion bonus. For a segment of length N, source base B, increment A and next base C, use M=2*(C-B-A*N)/(N*(N+1)); evaluate B+A*n+M*n*(n+1)/2. Keep final segment source coefficient. Third-job kit unlock at MOBA 30 does not move the original growth boundary at effective level 76. Apply racial CON/MEN multipliers separately; preserve resource percentages. No CP. See [HP-MP-GROWTH.md](hp-mp-growth.md). This is a MOBA adaptation, not verified retail data. Dark Fighter numeric validation and Unity integration remain pending.
 
 Source: https://github.com/Hl4p3x/L2JServer_C6_Interlude/tree/f3d3b329657c0f031dab107e6d4ceb5ddad0bea6 ; dist/game/data/stats/playerTemplates.xml and statBonus.xml; java/org/l2jserver/gameserver/model/skills/Formulas.java. Historical formula corroboration: https://github.com/oonym/l2InterludeServer/blob/4a89de6427a4148308aaedc24f87c5db93b35f40/L2J_Server/java/net/sf/l2j/gameserver/skills/Formulas.java . Independent coefficient corroboration unavailable. All source HP mods .37, MP mods .14; CON43=1.58, MEN25=1.28.
 
@@ -29,7 +29,7 @@ All six routes checked monotonic across 40 levels. CSV values rounded to six dec
 
 
 ## Dark Fighter growth validation
-Same pinned C6 source and decision 116 method. STR/DEX/CON/INT/WIT/MEN 41/34/32/25/12/26; CON32 multiplier 1.14, MEN26 multiplier 1.30. All four routes monotonic across 40 levels; shared MP confirmed. Source coefficients HP .37 and MP .14. See [dark-fighter-hp-mp.csv](dark-fighter-hp-mp.csv). On-time transfers assumed; delayed transfer and Unity integration pending. Independent coefficient corroboration remains pending.
+Same pinned C6 source and decision 116 method. STR/DEX/CON/INT/WIT/MEN 41/34/32/25/12/26; CON32 multiplier 1.14, MEN26 multiplier 1.30. All four routes monotonic across 40 levels; shared MP confirmed. Source coefficients HP .37 and MP .14. See [dark-fighter-hp-mp.csv](../../Reference/fighter/dark-fighter-hp-mp.csv). On-time transfers assumed; delayed transfer and Unity integration pending. Independent coefficient corroboration remains pending.
 
 |ID|Class|Base level|HP base|HP add|MP base|MP add|
 |---|---|---|---|---|---|---|

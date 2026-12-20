@@ -90,9 +90,10 @@
         "22": 32,
         "35": 32
       },
-      "kind": "active",
-      "designStatus": "approved in Human Rogue and Assassin; existing Human archer approval preserved",
-      "rule": "Natural bow-only D tap in first-profession roots per 278; specialized descendant kits unchanged"
+      "kind": "passive",
+      "designStatus": "approved fallback passive under 292",
+      "rule": "Bow-only passive, no MP/input; suppressed by Haste-family active provider.",
+      "canonicalRef": "self-buff-policy.json#fallbacks.99"
     },
     {
       "skillId": 101,
@@ -600,7 +601,8 @@
   "precedenceNotes": [
     "Decision 254 supersedes shared cooldown wording in class pages; no extra shared cooldown.",
     "Decision 226 does not approve a Dark Assassin D pair. Do not extend a racial lineage-specific binding by analogy.",
-    "Decisions 285–291 reconcile reviewed tier migration and cAtkAdd effect-family conflicts; runtime pending."
+    "Decisions 285–291 reconcile reviewed tier migration and cAtkAdd effect-family conflicts; runtime pending.",
+    "Decision 292 removes prior Attack/Defense Aura and Rapid Shot slots; no dynamic compaction. Source and talent gates retained."
   ],
   "talentSpecializations": {
     "criticalPower": {
@@ -887,7 +889,7 @@
       }
     ],
     "preserveEffectsCostsAndEligibility": true,
-    "availabilityReviewPending": true,
+    "availabilityReviewPending": false,
     "noDynamicCompaction": true,
     "assassin": {
       "decision": 276,
@@ -899,13 +901,18 @@
         109
       ],
       "bindings": {
+        "77": null,
+        "91": null
+      },
+      "moveAttackAuraAtPromotionOnly": false,
+      "preserveOtherDarkFighterBindings": true,
+      "preserveEffectsCostsAndEligibility": true,
+      "conversionDecision": 292,
+      "historicalBindings": {
         "77": 3,
         "91": 4
       },
-      "moveAttackAuraAtPromotionOnly": true,
-      "preserveOtherDarkFighterBindings": true,
-      "preserveEffectsCostsAndEligibility": true,
-      "conversionDecision": 280
+      "canonicalRef": "self-buff-policy.json"
     },
     "availabilityReviewStatus": "selected passive pair; balance and reviewed tier migration approved; runtime pending"
   },
@@ -951,13 +958,27 @@
   "approvedRapidShot": {
     "decision": 278,
     "option": "A",
-    "revision": 2,
+    "revision": 3,
     "classIds": [
       7,
       35
     ],
     "sourceId": 99,
     "bindings": {
+      "7": {
+        "D": {}
+      },
+      "35": {
+        "D": {}
+      }
+    },
+    "requiresBow": true,
+    "naturalAcquisition": true,
+    "sourceAcquisitionPredicatesPreserved": true,
+    "holdDEmpty": true,
+    "noAutomaticDescendantOverrides": true,
+    "balanceValidationPending": true,
+    "historicalBindings": {
       "7": {
         "D": {
           "tap": 99
@@ -969,12 +990,10 @@
         }
       }
     },
-    "requiresBow": true,
-    "naturalAcquisition": true,
-    "sourceAcquisitionPredicatesPreserved": true,
-    "holdDEmpty": true,
-    "noAutomaticDescendantOverrides": true,
-    "balanceValidationPending": true
+    "operation": "natural fallback passive",
+    "conversionDecision": 292,
+    "canonicalRef": "self-buff-policy.json#fallbacks.99",
+    "inheritedByEligibleDescendants": true
   },
   "approvedToggleTalentTierPlan": {
     "decision": 279,
@@ -1008,7 +1027,8 @@
       },
       "balanceStatus": "consolidated magnitude approved; gameplay/runtime validation pending",
       "approvedMagnitudeRef": "global-design-rules.json#rules.passiveConversions.approvedMagnitudes.256",
-      "balanceDecision": 284
+      "balanceDecision": 284,
+      "suppressionRef": "self-buff-policy.json#fallbacks.256"
     },
     "312": {
       "decision": 280,
@@ -1070,7 +1090,8 @@
       },
       "balanceStatus": "consolidated magnitude approved; gameplay/runtime validation pending",
       "approvedMagnitudeRef": "global-design-rules.json#rules.passiveConversions.approvedMagnitudes.312",
-      "balanceDecision": 284
+      "balanceDecision": 284,
+      "suppressionRef": "self-buff-policy.json#fallbacks.312"
     }
   }
 }

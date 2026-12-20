@@ -1,35 +1,23 @@
-# Resume here
+# Deferred quantitative work
 
-**Current checkpoint (decisions 285–291):** all reviewed pair migrations and two cAtkAdd family conflicts resolved; consolidated passive magnitudes approved. Shared JSON and audit regenerated. Historical proposals below are superseded. Next: full future-tree audit (Elf/Orc) or dedicated ultimate review per owner direction; playable Unity generator/runtime and gameplay balance remain pending.
+**#292 balance backlog:** validate uptime and opportunity costs of fallback ranks versus actual active-paired buffer effects, including overlapping provider removal, equipment predicates and selected talent value. The canonical policy is [self-buff families](../design/self-buff-families.md).
 
-## Current fighter implementation
+Do not invent numbers during current design discussion. Import/verify Interlude item stats, set bonuses, STR DEX CON INT WIT MEN, derived stats, physical/magic damage, critical, blow success, shield block, evasion, attack speed, range, weapon AoE and skill formulas. Distinguish original retail from private-server modifications and later chronicles. Keep immutable reference dataset separate from MOBA overrides. Tune XP/time, cooldowns, mana/HP recovery, control duration, charge thresholds/costs, range and PvP/PvE effects. Match target 30–45 min; ensure third jobs have meaningful playtime. Evaluate full kit and role rather than equal button count. Test cross-class interactions, wave clear, burst, sustain, tanking, range, mobility, counterplay. All six grades are approved. Tune XP thresholds, proc rates, skill costs, terrain and objective timing, derived-stat growth and talent stacking coefficients separately. The game has no CP. Source verification especially needed for claimed original skill names, levels, formulas and equipment top-grade names; no source URLs were preserved from earlier voice citations.
 
-Read decisions 98–115 alongside the earlier Human and Dark Fighter specifications. Both trees have generated class kits, equipment, passive gates and talents. All C/B/A weapons and shields are confirmed. Edit the shared fighter catalog here and follow [the two generator checks](AGENTS.md). The Unity menu is **Interlude of the Storm → Fighter Workshop**.
+## Third-job validation backlog
+- Skill Mastery: eligible cooldown-reset / self-buff-extension proc rules, no R or hard-control extensions; ensure shared-slot resets cannot grant both actions.
+- Duelist: charge generation/spend cadence, invulnerability window, Riposte costs/penalties and reflection eligibility, War Cry absorption without inflated permanent bonus, inherited talent internal cooldowns.
+- Dreadnought: Shock Blast AoE control/defense shred vs Earthquake's local disruption; sustain vs tank roles; Warlord talent triggers approved: Battle Roar for Thrill Fight, Provoke for Lionheart; tune durations and bonuses, plus extra Polearm Mastery rank.
+- Tanks: shield block, taunt duration and targeting, HP-cost healing/curse eligibility and no lethal self-cost, Vengeance mobility restriction, prevention of overlapping mass taunts, resurrection delay/HP/expiry/counterplay, panther leash, targeting, summon/recall cadence, AI and combat stats.
+- Adventurer: positional blow success, Bluff facing manipulation, target-lock interruption and Mirage per-attacker limit; Lethal Blow/Shot low-health payoff without random kills.
+- Sagittarius: range differences between basic attacks and skills; overlapping zone/archer composition, stun/slow shared cooldown, Snipe movement reset.
+- Verify all base-tree item and skill formulas against pinned retail-era evidence where possible, not merely community server tables. No numerical values established.
 
-Use **Catalog** to preview all 77 approved items on either model. It leaves class eligibility and the selected build intact. For example, the Warrior can retain a D-grade Claymore while awaiting transfer. Neither successor supports greatswords, so C through S greatswords are available for visual inspection only in these two trees.
+Panther: preserve last target during owner death; validate invalid/unreachable target edge cases, resurrection and base respawn transitions. See decision 29.
 
-The workshop compares builds and previews actions by button or keyboard. Tap and hold share a key. Holy Blessing allows self or ally, Sacrifice and Touch of Life require another ally, and party dances originate from the caster. The item compiler validates 103 base and shield modifiers across the 27 sets. The shared runtime handles legal progression, cast commitments, resource and cooldown state, team XP and effect eligibility. The roster clock advances recovery and respawn, reports completed Recalls and freezes on Core victory. Skill Mastery supports mutually exclusive shared cooldown resets and eligible self-buff duration increases. The map must still bind Recall input, report movement and apply the return position. Global balance, per-skill impact execution, authoritative match integration and map systems remain separate work. The original duel still has its own combat simulation. Keep original item numbers and skill costs distinct from future match tuning.
-
-
-## 17 December 2026 · Interlude of the Storm
-
-The owner delegated all decisions for the [Dark Fighter tree](DARK-FIGHTER.md). Read decisions 94–97, the [two branches](DarkFighter/) and the generated matrix before continuing. The four routes, their skills, inherited passives, talent options and six grades are defined. Tune numbers separately. The Unity workshop is a progression and presentation test. Combat integration and live match balance must be verified independently. The Human Fighter notes below retain the chronology of their earlier decisions. Later entries in the decision log govern where they conflict.
-
-## Human Fighter history
-As of 2026-12-16 the Human Fighter active kits and talent selections are approved; final inherited-passive and mechanical review remains open: 16 classes, 48 talent options across levels 5/15/25/35, active kits and passive inheritance. Duelist and Dreadnought directly approved; Phoenix Knight, Hell Knight, Adventurer and Sagittarius finalized under explicit delegation. Later owner approvals supersede earlier recovery gaps and Focus Attack talent. Do not reopen approved choices unless requested.
-
-Read HUMAN-FIGHTER.md, PROGRESSION-TABLE.md, DECISION-LOG.md, DESIGN-PRINCIPLES.md, BALANCING.md and THIRD-JOB-REFERENCES.md. FIRST-JOB-RECOVERY.md is historical evidence, not an active backlog.
-
-Owner-directed order: finish inherited-passive review and remaining qualitative mechanics one decision at a time; then define NG–S equipment catalogs and armor choices; then global mechanics (CP, XP, targeting/input UX and objectives). Human Mystic is explicitly suspended until these are complete. Numerical balance, retail provenance verification and implementation remain separate workstreams. No numeric tuning or implementation authorized by this pass. Preserve approved Focus Chance placement and Rapid Shot naming. Use original distinct assets and presentation.
-
-Accuracy talent increases physical basic-attack accuracy with any compatible weapon; it does not modify skill-specific hit formulas. Persists through all Warrior descendants.
-
-Battle Roar (Warrior, Warlord, Dreadnought): activation temporarily increases maximum HP and heals; healing can reach the temporary cap. On expiry restore normal maximum HP and clamp current HP to that cap without additional damage or removal of healing below the cap. Repeated activations do not stack maximum HP bonuses. Thrill Fight retains its activation trigger.
+Final Frenzy (Gladiator/Warlord and descendants) progressively increases P.Atk below an HP threshold; Final Fortress (Paladin/Dark Avenger and descendants) progressively increases P.Def below an HP threshold. Both are automatic, with bonuses decreasing as HP recovers; thresholds, curves and magnitudes deferred.
 
 Sonic Charges: one shared expiration timer refreshed on successful charge generation or consumption; expiration clears all charges. Leaving combat does not immediately clear charges. Gladiator-to-Duelist evolution preserves charges; death clears them. Sonic Focus/Rage respect capacity. Timer duration, capacity and skill costs deferred to balance. This is approved MOBA behavior, not a claim of exact retail expiration semantics.
-
-Provoke PvP vulnerability applies to polearm basic attacks and offensive polearm skills (Whirlwind, Thunder Storm, Shock Blast, Earthquake), from the caster or allied polearm users; not universal damage amplification. PvE aggro and Lionheart trigger unchanged.
-Owner prefers radio choices for yes/no approvals.
 
 Owner directive: Interlude mechanics are the default; adapt only for a demonstrated MOBA need. Polearm multi-target basic attacks must not receive an artificial secondary-target damage penalty: lower MOBA enemy density already reduces aggregate AoE output. Preserve original weapon/mastery behavior as baseline; verify geometry, target capacity and per-target combat formulas before implementation. Exact retail damage distribution remains unverified. References: https://l2interlude.com/en/skill/polearm-multi-attack/ ; https://linedia.com.ua/en/wiki/Polearm_Mastery_%28216%29 .
 
@@ -42,12 +30,6 @@ Guard Stance overlap: multiple Knights may protect the same area; only the most 
 PvP Hate/Vengeance overlap: newest valid taunt replaces previous taunt per target, without adding durations. Sanctuary and Lionheart retain independent effect timers.
 
 Tank death immediately ends its active PvP Hate/Vengeance taunts and restores target control. Sanctuary persists for its remaining independent duration. Phoenix Knight resurrection does not restore previous taunts.
-
-Sanctuary is an enemy-bound debuff, not an aura: protects all allies regardless of distance from the applying Paladin/Phoenix Knight, excludes the applying tank, and retains its independent post-taunt duration.
-
-Treasure Hunter, Adventurer, Hawkeye and Sagittarius may equip heavy armor without artificial penalties; Light Armor Mastery benefits are inactive while wearing heavy armor. Equipment attributes and loss of mastery define the tradeoff.
-
-Esprit and Acrobatic Move require actual voluntary running displacement, including in combat; blocked movement and forced displacement do not qualify. Numerical activation timing deferred.
 
 Snipe (Hawkeye/Sagittarius level 25 talent): supersedes the stationary passive design. Active bow-required skill on hold D, tap D remains Rapid Shot; independent cooldowns. Increases P.Atk, Accuracy, Critical Rate and Attack Range; mandatory immobility for full duration, no voluntary cancellation; attacks and skills permitted; dynamic range indicator. Duration, cooldown and magnitudes deferred. Original retail details still require source verification.
 
@@ -89,21 +71,13 @@ Approved No Grade catalog: Falchion (one-handed sword), Flanged Mace (one-handed
 
 Approved D Grade (level 10): Elven Long Sword, Bonebreaker, Claymore, Glaive, Mithril Dagger, Light Crossbow; Brigandine heavy and Manticore Skin light only; Brigandine Shield with original conditional set bonus. Preserve original set bonuses, exclude helmets. Exact retail stats, item IDs, generic gloves/boots and assets require validation; numerical tuning deferred.
 
-C grade at level 20 opens the five armor sets and approved weapons and shields in the [fighter catalog](fighter-gear.tsv).
+C grade at level 20 opens the five armor sets and approved weapons and shields in the [fighter catalog](../../fighter-gear.tsv).
 
 B grade at level 30 opens eight armor sets, seven weapons and the Doom, Zubei and Avadon shields.
 
 A grade at level 35 opens eight armor sets and seven weapons including Damascus*Damascus, plus the Dark Crystal and Nightmare shields.
 
 S Grade level 40: owner approved Forgotten Blade, Basalt Battlehammer, Heaven's Divider, Saint Spear, Angel Slayer, Draconic Bow, Tallum Blade x Dark Legion's Edge, Imperial Crusader Shield, Imperial Crusader Heavy and Draconic Leather Light. Tallum Blade x Dark Legion's Edge is S, not A. All 27 armor sets approved. Original item identities, stats, exact components, shield bonuses and assets require verification; All weapons and shields are approved under decision 114. Numerical MOBA balance deferred.
-
-Owner directive: equipment grade unlock does not force replacement or interrupt gameplay. Until a player chooses equipment, retain current equipment, stats, set bonuses and visuals. Confirmed armor selection replaces the entire visual and statistical set atomically. Players may configure progression templates before the match or choose equipment in real time. Preconfigured choices apply at the relevant milestone; manual choices remain pending without interrupting gameplay. No shop or base visit required. Owner waived further item catalog revalidation as a design-stage gate; implementation asset mapping and numeric balance remain separate. Previously approved global mechanics need not be reopened. Decisions 71–73 define skipped grades and editable templates.
-
-Owner approved skipping equipment grades: when a higher grade is unlocked, players may select that grade directly without completing pending intermediate grade choices. Superseded intermediate choices are discarded without penalty. Current equipment remains active until replacement is confirmed.
-
-Owner approved hybrid progression templates: each grade independently supports automatic preconfigured or manual weapon configuration and armor set selection. Pending manual choices do not block automatic progression of other equipment categories. Existing equipment remains active until its own replacement is confirmed or automatically applied. Skipped-grade rules apply independently per equipment category.
-
-Owner approved editing future, unapplied template choices during a match, including switching between automatic and manual selection. Applied equipment choices remain locked until the next grade. Equipment progression conceptual design is complete.
 
 Owner approved Heroes of the Storm-style team-wide shared XP: one XP pool and level per team, independent opposing team progression. Each eligible XP event is credited once, not multiplied by nearby allies. All team members unlock class, talent and equipment milestones simultaneously, with individual choices and existing nonblocking equipment rules preserved. XP collection eligibility, minion soak mechanics, sources, catch-up and numerical XP curve remain open; HotS-style shared XP does not automatically approve every HotS collection rule.
 
@@ -145,7 +119,9 @@ Owner approved no friendly fire: offensive basic attacks, skills, AoE and hostil
 
 Owner approved target-based combat as global baseline, preserving original Interlude skill targeting, positional requirements and AoE geometry, subject to existing approved MOBA adaptations. Do not arbitrarily convert targeted skills into skillshots. Existing Target Lockout and forced targeting rules remain. Exact ranges, geometry and eligibility require original-source verification and balancing.
 
-Owner confirmed movement and input controls follow the existing implemented Heroes of the Storm model. Do not redesign or specify movement/automatic approach here; existing implementation is authoritative for controls. Decision 93 remains valid for skill targeting semantics. Implementation behavior was reported by owner, not independently audited.
+## Dark Fighter playtests
+
+Hold the grade, team level and shot mode constant. Compare early polearm clear versus dagger burst, bow pressure and Drain Health sustain. Check brush entry and reveal before awarding Shadow Sense. Test transfer delays and late talent picks against all four paths. Compare cubic sustain with and without Life Leech, repeat taunts into Shield Bash, dance overlap between two allies, Medusa timing around objectives, rear attacks against moving targets and Fatal Counter at several HP bands. Record time to kill, cast interruptions, mana and charge depletion, effective healing, forced-control duration and time spent unable to respond. Keep source formulas separate from tuned match coefficients.
 
 Owner approved removal of temporary buffs and debuffs on death, retaining equipment, talents, passives and ongoing cooldown timers. Explicit death-persistent effects such as Soul of Phoenix are exceptions. Resurrection does not restore removed buffs. Existing approved skill-specific death behavior remains intact.
 
@@ -154,10 +130,6 @@ Owner approved level-up resource handling: preserve current HP and MP percentage
 Owner approved uninterrupted class evolution during combat at levels 10/20/30. Retained skills preserve cooldowns; direct upgrades inherit remaining cooldown time; genuinely new skills are immediately available. Passives and masteries update automatically; HP/MP percentages and existing buffs/debuffs persist. Existing explicit skill-specific transition rules remain intact.
 
 Owner approved talent selection at levels 5/15/25/35: immediate application, permanent choice for the match, manual selection may be deferred without blocking progression or class evolution, pending talents remain available at later milestones, no cooldown reset, preserve HP/MP percentages when maxima change. Talents are cumulative unlike replaceable equipment.
-
-Owner approved HotS-style Fog of War: shared allied vision, unseen areas concealed, terrain occlusion, and bush concealment as an environmental MOBA mechanic. Do not invent class invisibility or detection skills for the Interlude kits. Mirage, Trick and Bluff remain target disruption/Target Lockout, not invisibility. Exact visibility parameters and implementation details deferred.
-
-Owner approved HotS-style collision and body blocking: allied and enemy heroes and minions have physical collision; positioning enables tactical blocking. Movement skills and summons follow their specific rules, including existing anti-exploit summon constraints. Collider dimensions and pathfinding details deferred to implementation.
 
 Owner approved no universal mounts or mount-based travel acceleration. Preserve class movement speed advantages both in and out of combat, including rotations and objective access. Movement skills, talents and buffs retain their strategic value. Map scale and travel distances should account for natural class movement speeds. Numerical map and speed tuning deferred.
 
@@ -171,16 +143,14 @@ Owner approved Raid Bosses as high-difficulty strategic map objectives using Lin
 
 Owner approved HotS-style defensive structures and victory condition with Lineage II castle/fortification visual identity: Towers, Gates, Walls, Forts, Keeps and Core. Destroying enemy Core wins the match; eligible structure destruction grants shared team XP. Layout, lane count, structure-specific mechanics and numerical values deferred to map design and balancing.
 
-Owner approved 5v5 matches with unrestricted team composition: no mandatory roles, race or class quotas, or duplicate-class restrictions. Individual class progression may diverge during the match. Team synergies and weaknesses emerge naturally from chosen kits.
-
 Owner approved aCis primary-stat curves as MOBA mathematical baseline, not a claim of exact retail equivalence. Human Fighter STR/DEX/CON/INT/WIT/MEN = 40/30/43/21/11/25. B(x)=floor(100*a^(x-b)+0.5)/100; (a,b) respectively (1.036,34.845), (1.009,19.360), (1.030,27.632), (1.020,31.375), (1.050,20), (1.010,-0.060). Historical Prima 2004 comparison was reported in discussion; source provenance and exact constants should be independently rechecked before implementation. Reference: https://github.com/VytautasBoznis/l2.skilas.lt/blob/master/aCis_gameserver/java/net/sf/l2j/gameserver/skills/Formulas.java . Next: class HP/MP growth, distinguish original data from MOBA level mapping.
 
 
 ## HP/MP growth — decision 116
-Owner approved C2 mapping MOBA 1/10/20/30/40 to Interlude 1/20/40/68/80, piecewise linear effective level. Normalize intermediate growth segments to meet the next class base anchor continuously, preserving source endpoints and no artificial promotion bonus. For a segment of length N, source base B, increment A and next base C, use M=2*(C-B-A*N)/(N*(N+1)); evaluate B+A*n+M*n*(n+1)/2. Keep final segment source coefficient. Third-job kit unlock at MOBA 30 does not move the original growth boundary at effective level 76. Apply racial CON/MEN multipliers separately; preserve resource percentages. No CP. See [HP-MP-GROWTH.md](HP-MP-GROWTH.md). This is a MOBA adaptation, not verified retail data. Dark Fighter numeric validation and Unity integration remain pending.
+Owner approved C2 mapping MOBA 1/10/20/30/40 to Interlude 1/20/40/68/80, piecewise linear effective level. Normalize intermediate growth segments to meet the next class base anchor continuously, preserving source endpoints and no artificial promotion bonus. For a segment of length N, source base B, increment A and next base C, use M=2*(C-B-A*N)/(N*(N+1)); evaluate B+A*n+M*n*(n+1)/2. Keep final segment source coefficient. Third-job kit unlock at MOBA 30 does not move the original growth boundary at effective level 76. Apply racial CON/MEN multipliers separately; preserve resource percentages. No CP. See [HP-MP-GROWTH.md](hp-mp-growth.md). This is a MOBA adaptation, not verified retail data. Dark Fighter numeric validation and Unity integration remain pending.
 
 
-Dark Fighter numeric baseline for decision 116 is now calculated and validated across all four on-time routes; see [HP-MP-GROWTH.md](HP-MP-GROWTH.md) and [dark-fighter-hp-mp.csv](dark-fighter-hp-mp.csv). Delayed transfers, independent coefficient corroboration and Unity integration remain pending.
+Dark Fighter numeric baseline for decision 116 is now calculated and validated across all four on-time routes; see [HP-MP-GROWTH.md](hp-mp-growth.md) and [dark-fighter-hp-mp.csv](../../Reference/fighter/dark-fighter-hp-mp.csv). Delayed transfers, independent coefficient corroboration and Unity integration remain pending.
 
 
 117. Owner approved delayed class transfer resource behavior: team level and natural HP/MP growth continue while the current class remains active. On transfer recalculate maxima for the selected class at current effective level and preserve current HP/MP percentages, without bonus healing, shot refill or cooldown reset. Implementation proposal (not separately owner-approved): extend the current normalized segment beyond its next growth anchor using its terminal derivative, rather than extrapolating quadratic acceleration; verify against all legal delayed-transfer routes before adoption. Shared ancestry segments have identical next base anchors in the current Fighter dataset. Decision 116 on-time tables remain unchanged. HP/MP growth design baseline complete for both Fighter races; independent coefficient corroboration and Unity implementation/tests remain outstanding. Regeneration and skill/equipment modifiers are separate balance work.
@@ -193,7 +163,7 @@ Dark Fighter numeric baseline for decision 116 is now calculated and validated a
 
 
 ## Regeneration numeric baseline (decisions 118–119)
-Pinned C6 source f3d3b329657c0f031dab107e6d4ceb5ddad0bea6: datatables/xml/PlayerTemplateData.java sets baseHpReg=1.5 and baseMpReg=.9; model/actor/instance/PlayerInstance.java getLevelMod=(89+level)/100; model/skills/Formulas.java calcHpRegen/calcMpRegen. With C2 effective level L (fractional evaluation), HP/s=max(1,(1.5+(L>10?(L-1)/10:.5))*((89+L)/100)*CONbonus)/3; MP/s=max(1,(.9+.03*(L-1))*((89+L)/100)*MENbonus)/3. Human CON/MEN bonuses 1.58/1.28; Dark 1.14/1.30. Unit server rates assumed, no movement modifiers, no skills/equipment/zone modifiers. Preserve original HP formula threshold. See [fighter-regeneration.csv](fighter-regeneration.csv). This is a source-derived baseline, not final gameplay tuning. Base-zone acceleration and passive modifiers remain pending; independent retail corroboration and Unity tests not performed.
+Pinned C6 source f3d3b329657c0f031dab107e6d4ceb5ddad0bea6: datatables/xml/PlayerTemplateData.java sets baseHpReg=1.5 and baseMpReg=.9; model/actor/instance/PlayerInstance.java getLevelMod=(89+level)/100; model/skills/Formulas.java calcHpRegen/calcMpRegen. With C2 effective level L (fractional evaluation), HP/s=max(1,(1.5+(L>10?(L-1)/10:.5))*((89+L)/100)*CONbonus)/3; MP/s=max(1,(.9+.03*(L-1))*((89+L)/100)*MENbonus)/3. Human CON/MEN bonuses 1.58/1.28; Dark 1.14/1.30. Unit server rates assumed, no movement modifiers, no skills/equipment/zone modifiers. Preserve original HP formula threshold. See [fighter-regeneration.csv](../../Reference/fighter/fighter-regeneration.csv). This is a source-derived baseline, not final gameplay tuning. Base-zone acceleration and passive modifiers remain pending; independent retail corroboration and Unity tests not performed.
 
 
 120. Owner approved full HP/MP recovery in base within ten seconds. Implementation interpretation: continuous recovery of 10% of each maximum resource per second simultaneously, replacing natural regeneration while inside the designated recovery zone, clamped to maxima. No racial or class penalty. Full resources on respawn remain unchanged. Base recovery is a MOBA adaptation, not an Interlude source value. Natural regeneration baseline remains as in fighter-regeneration.csv; passive modifiers and Unity integration/testing remain pending.
@@ -202,7 +172,7 @@ Pinned C6 source f3d3b329657c0f031dab107e6d4ceb5ddad0bea6: datatables/xml/Player
 121. Owner approved preserving Esprit's original running condition as a skill-specific exception to movement-independent natural regeneration. Applies in and out of combat; stopping removes only Esprit's additive bonus. C6 skill 171 ranks HP/tick 2.5,3,3.5,4,4.5,5,5.5,6; MP/tick .8,.9,1,1.1,1.2,1.3,1.4,1.5. Divide by three for continuous rates. Other verified C6 additive modifiers: Relax 226 +5 HP/tick (adapted out-of-combat passive, no sitting); Fast HP Recovery 212 HP/tick 1.1,1.6,1.7,2.1,2.6,2.7,3.4,4; Focus Mind 191 MP/tick 1.1,1.5,1.9,2.3,2.7,3.1. Source pinned f3d3b329657c0f031dab107e6d4ceb5ddad0bea6, dist/game/data/stats/skills/0100-0199.xml and 0200-0299.xml. Rank acquisition and MOBA talent rank mapping remain pending; no Unity tests performed.
 
 
-Regeneration passive rank evidence: [fighter-regeneration-passives.csv](fighter-regeneration-passives.csv), source pinned C6 dist/db_installer/sql/install/skill_trees.sql. Proposed mapping: first integer MOBA level whose effective C2 level reaches original acquisition, gated by actual selected talent (Fast HP Recovery/Focus Mind 15, Esprit 25); Relax starts at 1 per approved kit. Highest eligible rank replaces earlier rank, not cumulative; ranks may be skipped at talent selection. Mapping is proposed, not yet explicitly owner-approved. Source coefficients verified; no Unity tests or independent retail corroboration.
+Regeneration passive rank evidence: [fighter-regeneration-passives.csv](../../Reference/fighter/fighter-regeneration-passives.csv), source pinned C6 dist/db_installer/sql/install/skill_trees.sql. Proposed mapping: first integer MOBA level whose effective C2 level reaches original acquisition, gated by actual selected talent (Fast HP Recovery/Focus Mind 15, Esprit 25); Relax starts at 1 per approved kit. Highest eligible rank replaces earlier rank, not cumulative; ranks may be skipped at talent selection. Mapping is proposed, not yet explicitly owner-approved. Source coefficients verified; no Unity tests or independent retail corroboration.
 
 
 122. Owner approved regeneration passive rank progression in fighter-regeneration-passives.csv, including Focus Mind rank 1 at MOBA 15 instead of C2 level 18. Subsequent ranks follow C2 thresholds; highest eligible rank replaces previous ranks, gated by actual talent selection. Relax begins at 1, Fast HP Recovery at 15, Esprit rank 5 at 25. Stage 3/13 regeneration conceptual baseline complete. Independent retail corroboration, gameplay tuning and Unity implementation/tests remain pending.
@@ -394,7 +364,72 @@ C6 Formulas.calcSkillMastery uses resolved skillMastery stat (talent330 adds2) t
 131. Owner approved Sanctuary evolution: Paladin level-25 selected talent reduces physical damage dealt by affected enemies to allies by 23% (original C6 skill97 pAtk multiplier .77 adapted to outgoing physical damage). On promotion to Phoenix Knight at level30, the inherited selected talent automatically extends the same 23% reduction to magical damage. No additional talent selection, no reduction against applying tank. Hate/Vengeance triggers and independent post-taunt window remain as approved. Post-taunt duration not yet approved; do not assume proposed 3 seconds is binding.
 
 
-Decision 132: Sanctuary defined, 15 seconds total from application, independent of taunt duration. Decision 131 scope and 23% magnitude unchanged. Next: triggered talent duration/reuse policy, starting with Thrill Fight; preserve original numbers unless actual MOBA incompatibility.
+### Decision 132 — Sanctuary duration (owner approved)
+Sanctuary lasts exactly 15 seconds from successful application through Hate/Vengeance, not 15 seconds after taunt expiration. This preserves original C6 skill 97 duration. Independent enemy-bound timer survives taunt expiration and applying tank death; durations do not stack. Decision 131 damage scope and magnitude remain binding. Sanctuary design is defined; implementation/testing separate. This supersedes any proposed 3-second post-taunt window.
+
+
+### Decision 133 — Thrill Fight duration
+Owner approved Thrill Fight duration equal to Battle Roar duration, for Warlord and Dreadnought. Trigger on Battle Roar activation; no independent duration or reuse timer. Original attack speed rank modifiers retained. Movement speed penalty remains a separate unresolved adaptation question.
+
+
+### Decision 134 — Thrill Fight movement-speed penalty (owner rationale)
+Remove Thrill Fight's original -20% Movement Speed penalty in the Interlude of the Storm adaptation for Warlord and Dreadnought. Because Thrill Fight automatically triggers with Battle Roar (Decision 133), preserving the original movement penalty would impose an unavoidable drawback on Battle Roar rather than offer the original separate risk/reward choice. Keep the original Thrill Fight Attack Speed rank bonuses, Battle Roar-linked activation and duration, and no independent cooldown. This adaptation overrides the source movement multiplier 0.8 wherever Thrill Fight is modeled; the original value may remain documented as source evidence only. Design decision; runtime implementation and tests are separate.
+
+
+### Decision 135 — Thrill Fight / Focus Attack shared input (owner approved)
+Supersedes Decisions 133–134. For Warlord and Dreadnought, tap the Focus Attack slot to toggle its existing single-target mode; hold for 300 ms to activate Thrill Fight independently without toggling Focus Attack. Release does not trigger tap after a recognized hold. Thrill Fight is a timed buff with independent cooldown, original Attack Speed rank bonuses (+5%/+10%) and restored -20% Movement Speed penalty. Both effects may coexist. Battle Roar no longer triggers Thrill Fight. Numeric buff duration and cooldown remain to be resolved; preserve selected-talent eligibility. Runtime implementation and testing separate.
+
+
+### Decision 136 — Thrill Fight toggle (owner approved)
+Supersedes the timed-buff portion of Decision 135. Hold Focus Attack for 300 ms to toggle selected Thrill Fight independently; tap remains Focus Attack toggle. Thrill Fight grants +5%/+10% Attack Speed by rank and -20% Movement Speed while enabled, indefinitely, without continuous MP consumption. A 3-second lockout after each successful state change prevents rapid switching in either direction. No Battle Roar dependency. Both toggles may coexist. Runtime implementation and gameplay validation remain separate.
+
+
+### Decision 137 — Lionheart activation and source duration
+Owner approved Warlord/Dreadnought Lionheart triggered by Provoke with independent effect duration. Interlude skill 287 public data confirms 60-second original duration, 900-second base reuse, 1.5-second cast (https://lineage2wiki.org/interlude/skill/287/lionheart/ and https://l2get.com/en/knowledge-base/interlude/skills/lionheart). MOBA duration and internal lockout remain unapproved; proposed 10s/30s respectively. Public sources disagree with cataloged Cancel modifier; reconcile against project C6 datapack before changing it. No runtime implementation claimed.
+
+
+### Decision 138 — Lionheart original timing
+Following the owner's existing original-values-first policy and instruction to continue, Warlord/Dreadnought Lionheart triggered by Provoke retains original 60-second duration and 900-second base internal reuse. No refresh during lockout. The proposed 10s/30s adaptation is discarded. Original rank modifiers remain; Cancel discrepancy requires C6 source reconciliation. Rebalance only when a concrete mechanical incompatibility or gameplay evidence warrants it.
+
+
+### Decision 139 — Lionheart standardized timing (owner approved)
+All selected Lionheart talents retain original 60-second effect duration, 900-second base internal reuse, and rank-specific source resistance modifiers. Triggers: Warlord/Dreadnought Provoke; Gladiator War Cry; Duelist entering Riposte Stance; Dark Avenger/Hell Knight Hate or Vengeance. One activation per cast, no stacking or refresh during lockout; inherited talent shares its internal timer across triggers. Cancel modifier remains subject to C6 source reconciliation. No premature numeric rebalance. Runtime implementation separate.
+
+
+### Decision 140 — Sonic Move shared internal reuse (owner approved)
+Gladiator/Duelist selected Sonic Move triggers on successful Focus/Rage charge generation, with shared internal reuse, no stacking or refresh during lockout. Preserve source values: skill 451, 15 seconds, additive run speed +40/+66 by rank. Public Interlude sources disagree on base reuse (60 vs 120 seconds); use pinned project C6 datapack to resolve, not an arbitrary override. Evidence: https://l2get.com/en/knowledge-base/interlude/skills/sonic-move and https://l2sanctum.net/wiki/interlude/skills/sonic-move . No additional MP or charge consumption introduced by the triggered talent. Exact reuse remains unverified against pinned source.
+
+
+### Decision 141 — Vicious Stance source values (owner approved)
+Selected Vicious Stance is a permanent passive for Gladiator, Treasure Hunter, Hawkeye and descendants, without MP upkeep. Preserve C6 skill 312 additive cAtkAdd operation (order 0x40), unenchanted ranks 1–20: 35, 48, 64, 84, 109, 139, 166, 196, 229, 266, 306, 349, 379, 410, 443, 475, 509, 542, 576, 609. Source: fighter-passive-talent-source.json. Apply to basic physical critical attacks only per approved adaptation, not critical chance or Blow skills; do not interpret as percent or flat final damage. MOBA milestone-to-source-rank mapping remains separate.
+
+
+### Decision 142 — Resolve source discrepancies
+Project C6 extract fighter-passive-talent-source.json confirms skill 451 Sonic Move reuseDelay=60000 ms and effect time=15 s; use 60-second shared internal base reuse under Decision 140. Skill 287 Lionheart confirms cancelVuln multiplier 0.9, i.e. 10% relative vulnerability reduction, and 60s duration/900s reuse. These resolve the pending source discrepancies under the already approved original-values-first policy.
+
+
+### Decision 143 — Snipe original values and mandatory immobility (owner approved)
+Hawkeye/Sagittarius selected Snipe (C6 skill 313) activates via hold D; tap D remains Rapid Shot. Independent cooldowns. Preserve 120s duration, 180s base reuse, 2s source cast time, bow requirement, additive P.Atk ranks 124/134/145/155/166/177/188/199, Accuracy 1/3/4/4/5/5/6/6, base critical rate +20%, range +300. Mandatory immobility for full effect; no voluntary cancellation. Attacks and skills remain permitted; dynamic range indicator. Owner rationale: positional commitment is essential counterplay to the exceptional range and offensive bonuses. Source fighter-passive-talent-source.json; rank mapping and runtime validation separate.
+
+
+### Decision 144 — Focus Chance positional modifiers (owner approved)
+Treasure Hunter/Adventurer selected Focus Chance (C6 skill 356) remains permanent passive, dagger required, no MP cost. Preserve source positional multipliers front 0.7, side 1.3, rear 1.6, mutually exclusive. Apply to Blow success only, not basic critical chance; this is the approved MOBA adaptation of source rCrit operations. Backstab positional eligibility unchanged. Exact positional angles and runtime validation remain pending. Source: fighter-passive-talent-source.json.
+
+
+### Decision 145 — Final Frenzy and Final Fortress original threshold (owner approved)
+Supersedes progressive HP scaling. Both passive effects apply their full rank-specific additive bonus when HP falls below 30%, and cease above the threshold; exact equality follows C6 predicate implementation. Final Frenzy skill 290 (Gladiator/Warlord and descendants) pAtk ranks: 32.9,39.4,46.6,54.6,63.3,72.7,79.3,86.1,93.1,100.2,107.5,114.8,122.1,129.3. Final Fortress skill 291 (Paladin/Dark Avenger and descendants) pDef ranks: 116.9,129,141.6,150.4,159.3,168.4,177.7,187,196.5,206.2,215.8. Source fighter-passive-talent-source.json, add order 0x40, player hp=30. Rank mapping and runtime tests separate.
+
+
+### Decision 146 — Reflect Damage permanent talent (owner approved)
+Dark Avenger/Hell Knight selected Reflect Damage (C6 skill 86) is permanent passive, no MP upkeep. Preserve reflectDam ranks 10/15/20 percent; only incoming basic melee attacks qualify, excluding ranged attacks and skill damage. Reflection does not mitigate incoming damage and cannot recursively trigger reflection. Original buff duration 1200s and base reuse 6s justify passive adaptation. Source fighter-passive-talent-source.json. Rank mapping, exact damage pipeline and runtime tests remain separate.
+
+
+### Decision 147 — Aegis original behavior (owner approved)
+C6 skill 316, single-rank passive, requires equipped shield. Preserve all-direction shield block eligibility (360 degrees), normal block probability, sDef multiplier 1.2 and pDef multiplier 1.1. Source fighter-passive-talent-source.json; directional handler and runtime tests remain separate. No guaranteed block.
+
+
+### Decision 148 — Toggle resource-cost review (owner directive)
+Do not convert continuous-MP toggles into free permanent passives merely to fit limited slots. Reopen Accuracy (256, MpConsumePerLevel coefficient 0.2 every 5s) and Vicious Stance (312, coefficient 0.4 every 5s); supersede their free-passive approval pending replacement interaction design. Preserve existing Q/W/E/D/R slot budget. Audit Holy Armor and Relax separately for source costs and conditions; Riposte already retains upkeep. No new input mapping or automatic activation approved yet.
 
 
 ### Decision 149 — Natural passive inheritance and build specialization (owner approved)
@@ -419,6 +454,10 @@ All source-verified natural combat passives are automatic, inherited by class an
 
 ### Decision 149 audit continuation
 Classified all 177 distinct IDs in 2490 Human C6 acquisition rows against source XML: 42 passive, 120 active, 15 toggle, zero unknown. See HumanFighter/passive-talent-audit.json for all 48 talent classifications. Natural passive talent choices are incremental specialization, not gates; early/cross-class starter choices remain distinct. Do not invent extra source ranks for single-rank passives; incremental magnitude still requires design. Remaining eight passive IDs classified by applicability in audit; Vital Force, fall damage, death penalty and buff cap need explicit mechanics check. Holy Armor 197 source darkVuln .93/.9, mpConsume 7/9, ManaDamOverTime time5 val0; current general M.Def adaptation is not source-equivalent, handler costs pending. Relax 226 source mpConsume2, Relax effect time2 val2; upkeep handler pending. Accuracy and Vicious Stance free-passive conversions remain suspended. No extra slots or interface clicks. No active kit or talent replacement made in this slice; generator and Unity validation pending.
+
+
+### Passive specialization proposal — pending owner approval
+See HumanFighter/passive-talent-audit.json. Multi-rank talents use adjacent source rank marginal delta (additive difference, multiplicative ratio), last marginal delta at source cap; no synthetic source ranks. Early selected talents use first rank before natural acquisition. Single-rank Wisdom/Health proposed separate .9 vulnerability multiplier; Skill Mastery proposed +1 stat. These are explicit MOBA tuning proposals, not C6 values. Preserve predicates; discrete polearm target count changes need separate review. No runtime or generator validation yet.
 
 
 ### Decision 150 — impactful passive specialization (owner approved)
@@ -475,6 +514,71 @@ Preserve original aggregate limits: net Tattoo bonus at most +5 per attribute; n
 
 ### Decision 162 — Original class eligibility (owner approved)
 Preserve the original C6 per-class dye eligibility matrix. At MOBA level 5 use the intersection of immediate first-class descendants' ordinary Dye permissions. Human Fighter and Dark Fighter each have eight combinations: six physical STR/DEX/CON directions and INT/WIT in both directions; no MEN combinations. Source: https://github.com/Hl4p3x/L2JServer_C6_Interlude/blob/f3d3b329657c0f031dab107e6d4ceb5ddad0bea6/dist/game/data/Hennas.xml (180 entries, 60 balanced). Original ordinary/Greater grade class gates conflict with early MOBA potency progression; preserve attribute-pair eligibility by class, with grade remapping subject to next decision. Icons and Unity integration pending.
+
+Source balanced dye matrix (TSV; original class IDs, not MOBA eligibility):
+```tsv
+symbolId	dyeId	STR	DEX	CON	INT	WIT	MEN	classes
+25	4469	1	0	-1	0	0	0	1;4;7;11;15;19;22;26;29;32;35;39;42;45;47;50;54;56
+26	4470	1	-1	0	0	0	0	1;4;7;11;15;19;22;26;29;32;35;39;42;45;47;50;54;56
+27	4471	-1	0	1	0	0	0	1;4;7;11;15;19;22;26;29;32;35;39;42;45;47;50;54;56
+28	4472	0	-1	1	0	0	0	1;4;7;11;15;19;22;26;29;32;35;39;42;45;47;50;54;56
+29	4473	-1	1	0	0	0	0	1;4;7;11;15;19;22;26;29;32;35;39;42;45;47;50;54;56
+30	4474	0	1	-1	0	0	0	1;4;7;11;15;19;22;26;29;32;35;39;42;45;47;50;54;56
+31	4475	0	0	0	1	0	-1	11;26;39
+32	4476	0	0	0	1	-1	0	1;4;7;11;19;22;26;32;35;39;45;47;54;56
+33	4477	0	0	0	-1	0	1	11;26;39
+34	4478	0	0	0	0	-1	1	11;15;26;29;39;42;50
+35	4479	0	0	0	-1	1	0	1;4;7;11;19;22;26;32;35;39;45;47;54;56
+36	4480	0	0	0	0	1	-1	11;15;26;29;39;42;50
+109	4553	1	0	-1	0	0	0	2;3;5;6;8;9;12;13;14;16;17;20;21;23;24;27;28;30;33;34;36;37;40;41;43;46;48;51;52;55;57;88;89;90;91;92;93;94;95;96;97;98;99;100;101;102;103;104;105;106;107;108;109;110;111;112;113;114;115;116;117;118
+110	4554	1	-1	0	0	0	0	2;3;5;6;8;9;12;13;14;16;17;20;21;23;24;27;28;30;33;34;36;37;40;41;43;46;48;51;52;55;57;88;89;90;91;92;93;94;95;96;97;98;99;100;101;102;103;104;105;106;107;108;109;110;111;112;113;114;115;116;117;118
+111	4555	-1	0	1	0	0	0	2;3;5;6;8;9;12;13;14;16;17;20;21;23;24;27;28;30;33;34;36;37;40;41;43;46;48;51;52;55;57;88;89;90;91;92;93;94;95;96;97;98;99;100;101;102;103;104;105;106;107;108;109;110;111;112;113;114;115;116;117;118
+112	4556	0	-1	1	0	0	0	2;3;5;6;8;9;12;13;14;16;17;20;21;23;24;27;28;30;33;34;36;37;40;41;43;46;48;51;52;55;57;88;89;90;91;92;93;94;95;96;97;98;99;100;101;102;103;104;105;106;107;108;109;110;111;112;113;114;115;116;117;118
+113	4557	-1	1	0	0	0	0	2;3;5;6;8;9;12;13;14;16;17;20;21;23;24;27;28;30;33;34;36;37;40;41;43;46;48;51;52;55;57;88;89;90;91;92;93;94;95;96;97;98;99;100;101;102;103;104;105;106;107;108;109;110;111;112;113;114;115;116;117;118
+114	4558	0	1	-1	0	0	0	2;3;5;6;8;9;12;13;14;16;17;20;21;23;24;27;28;30;33;34;36;37;40;41;43;46;48;51;52;55;57;88;89;90;91;92;93;94;95;96;97;98;99;100;101;102;103;104;105;106;107;108;109;110;111;112;113;114;115;116;117;118
+115	4559	0	0	0	1	0	-1	12;13;14;27;28;40;41;94;95;96;103;104;110;111
+116	4560	0	0	0	1	-1	0	2;3;5;6;8;9;12;13;14;20;21;23;24;27;28;33;34;36;37;40;41;46;48;55;57;88;89;90;91;92;93;94;95;96;99;100;101;102;103;104;106;107;108;109;110;111;113;114;117;118
+117	4561	0	0	0	-1	0	1	12;13;14;27;28;40;41;94;95;96;103;104;110;111
+118	4562	0	0	0	0	-1	1	12;13;14;16;17;27;28;30;40;41;43;51;52;94;95;96;97;98;103;104;105;110;111;112;115;116
+119	4563	0	0	0	-1	1	0	2;3;5;6;8;9;12;13;14;20;21;23;24;27;28;33;34;36;37;40;41;46;48;55;57;88;89;90;91;92;93;94;95;96;99;100;101;102;103;104;106;107;108;109;110;111;113;114;117;118
+120	4564	0	0	0	0	1	-1	12;13;14;16;17;27;28;30;40;41;43;51;52;94;95;96;97;98;103;104;105;110;111;112;115;116
+145	4589	2	0	-2	0	0	0	2;3;5;6;8;9;12;13;14;16;17;20;21;23;24;27;28;30;33;34;36;37;40;41;43;46;48;51;52;55;57;88;89;90;91;92;93;94;95;96;97;98;99;100;101;102;103;104;105;106;107;108;109;110;111;112;113;114;115;116;117;118
+146	4590	2	-2	0	0	0	0	2;3;5;6;8;9;12;13;14;16;17;20;21;23;24;27;28;30;33;34;36;37;40;41;43;46;48;51;52;55;57;88;89;90;91;92;93;94;95;96;97;98;99;100;101;102;103;104;105;106;107;108;109;110;111;112;113;114;115;116;117;118
+147	4591	-2	0	2	0	0	0	2;3;5;6;8;9;12;13;14;16;17;20;21;23;24;27;28;30;33;34;36;37;40;41;43;46;48;51;52;55;57;88;89;90;91;92;93;94;95;96;97;98;99;100;101;102;103;104;105;106;107;108;109;110;111;112;113;114;115;116;117;118
+148	4592	0	-2	2	0	0	0	2;3;5;6;8;9;12;13;14;16;17;20;21;23;24;27;28;30;33;34;36;37;40;41;43;46;48;51;52;55;57;88;89;90;91;92;93;94;95;96;97;98;99;100;101;102;103;104;105;106;107;108;109;110;111;112;113;114;115;116;117;118
+149	4593	-2	2	0	0	0	0	2;3;5;6;8;9;12;13;14;16;17;20;21;23;24;27;28;30;33;34;36;37;40;41;43;46;48;51;52;55;57;88;89;90;91;92;93;94;95;96;97;98;99;100;101;102;103;104;105;106;107;108;109;110;111;112;113;114;115;116;117;118
+150	4594	0	2	-2	0	0	0	2;3;5;6;8;9;12;13;14;16;17;20;21;23;24;27;28;30;33;34;36;37;40;41;43;46;48;51;52;55;57;88;89;90;91;92;93;94;95;96;97;98;99;100;101;102;103;104;105;106;107;108;109;110;111;112;113;114;115;116;117;118
+151	4595	0	0	0	2	0	-2	12;13;14;27;28;40;41;94;95;96;103;104;110;111
+152	4596	0	0	0	2	-2	0	2;3;5;6;8;9;12;13;14;20;21;23;24;27;28;33;34;36;37;40;41;46;48;55;57;88;89;90;91;92;93;94;95;96;99;100;101;102;103;104;106;107;108;109;110;111;113;114;117;118
+153	4597	0	0	0	-2	0	2	12;13;14;27;28;40;41;94;95;96;103;104;110;111
+154	4598	0	0	0	0	-2	2	12;13;14;16;17;27;28;30;40;41;43;51;52;94;95;96;97;98;103;104;105;110;111;112;115;116
+155	4599	0	0	0	-2	2	0	2;3;5;6;8;9;12;13;14;20;21;23;24;27;28;33;34;36;37;40;41;46;48;55;57;88;89;90;91;92;93;94;95;96;99;100;101;102;103;104;106;107;108;109;110;111;113;114;117;118
+156	4600	0	0	0	0	2	-2	12;13;14;16;17;27;28;30;40;41;43;51;52;94;95;96;97;98;103;104;105;110;111;112;115;116
+157	4601	3	0	-3	0	0	0	2;3;5;6;8;9;12;13;14;16;17;20;21;23;24;27;28;30;33;34;36;37;40;41;43;46;48;51;52;55;57;88;89;90;91;92;93;94;95;96;97;98;99;100;101;102;103;104;105;106;107;108;109;110;111;112;113;114;115;116;117;118
+158	4602	3	-3	0	0	0	0	2;3;5;6;8;9;12;13;14;16;17;20;21;23;24;27;28;30;33;34;36;37;40;41;43;46;48;51;52;55;57;88;89;90;91;92;93;94;95;96;97;98;99;100;101;102;103;104;105;106;107;108;109;110;111;112;113;114;115;116;117;118
+159	4603	-3	0	3	0	0	0	2;3;5;6;8;9;12;13;14;16;17;20;21;23;24;27;28;30;33;34;36;37;40;41;43;46;48;51;52;55;57;88;89;90;91;92;93;94;95;96;97;98;99;100;101;102;103;104;105;106;107;108;109;110;111;112;113;114;115;116;117;118
+160	4604	0	-3	3	0	0	0	2;3;5;6;8;9;12;13;14;16;17;20;21;23;24;27;28;30;33;34;36;37;40;41;43;46;48;51;52;55;57;88;89;90;91;92;93;94;95;96;97;98;99;100;101;102;103;104;105;106;107;108;109;110;111;112;113;114;115;116;117;118
+161	4605	-3	3	0	0	0	0	2;3;5;6;8;9;12;13;14;16;17;20;21;23;24;27;28;30;33;34;36;37;40;41;43;46;48;51;52;55;57;88;89;90;91;92;93;94;95;96;97;98;99;100;101;102;103;104;105;106;107;108;109;110;111;112;113;114;115;116;117;118
+162	4606	0	3	-3	0	0	0	2;3;5;6;8;9;12;13;14;16;17;20;21;23;24;27;28;30;33;34;36;37;40;41;43;46;48;51;52;55;57;88;89;90;91;92;93;94;95;96;97;98;99;100;101;102;103;104;105;106;107;108;109;110;111;112;113;114;115;116;117;118
+163	4607	0	0	0	3	0	-3	12;13;14;27;28;40;41;94;95;96;103;104;110;111
+164	4608	0	0	0	3	-3	0	2;3;5;6;8;9;12;13;14;20;21;23;24;27;28;33;34;36;37;40;41;46;48;55;57;88;89;90;91;92;93;94;95;96;99;100;101;102;103;104;106;107;108;109;110;111;113;114;117;118
+165	4609	0	0	0	-3	0	3	12;13;14;27;28;40;41;94;95;96;103;104;110;111
+166	4610	0	0	0	0	-3	3	12;13;14;16;17;27;28;30;40;41;43;51;52;94;95;96;97;98;103;104;105;110;111;112;115;116
+167	4611	0	0	0	-3	3	0	2;3;5;6;8;9;12;13;14;20;21;23;24;27;28;33;34;36;37;40;41;46;48;55;57;88;89;90;91;92;93;94;95;96;99;100;101;102;103;104;106;107;108;109;110;111;113;114;117;118
+168	4612	0	0	0	0	3	-3	12;13;14;16;17;27;28;30;40;41;43;51;52;94;95;96;97;98;103;104;105;110;111;112;115;116
+169	4613	4	0	-4	0	0	0	2;3;5;6;8;9;12;13;14;16;17;20;21;23;24;27;28;30;33;34;36;37;40;41;43;46;48;51;52;55;57;88;89;90;91;92;93;94;95;96;97;98;99;100;101;102;103;104;105;106;107;108;109;110;111;112;113;114;115;116;117;118
+170	4614	4	-4	0	0	0	0	2;3;5;6;8;9;12;13;14;16;17;20;21;23;24;27;28;30;33;34;36;37;40;41;43;46;48;51;52;55;57;88;89;90;91;92;93;94;95;96;97;98;99;100;101;102;103;104;105;106;107;108;109;110;111;112;113;114;115;116;117;118
+171	4615	-4	0	4	0	0	0	2;3;5;6;8;9;12;13;14;16;17;20;21;23;24;27;28;30;33;34;36;37;40;41;43;46;48;51;52;55;57;88;89;90;91;92;93;94;95;96;97;98;99;100;101;102;103;104;105;106;107;108;109;110;111;112;113;114;115;116;117;118
+172	4616	0	-4	4	0	0	0	2;3;5;6;8;9;12;13;14;16;17;20;21;23;24;27;28;30;33;34;36;37;40;41;43;46;48;51;52;55;57;88;89;90;91;92;93;94;95;96;97;98;99;100;101;102;103;104;105;106;107;108;109;110;111;112;113;114;115;116;117;118
+173	4617	-4	4	0	0	0	0	2;3;5;6;8;9;12;13;14;16;17;20;21;23;24;27;28;30;33;34;36;37;40;41;43;46;48;51;52;55;57;88;89;90;91;92;93;94;95;96;97;98;99;100;101;102;103;104;105;106;107;108;109;110;111;112;113;114;115;116;117;118
+174	4618	0	4	-4	0	0	0	2;3;5;6;8;9;12;13;14;16;17;20;21;23;24;27;28;30;33;34;36;37;40;41;43;46;48;51;52;55;57;88;89;90;91;92;93;94;95;96;97;98;99;100;101;102;103;104;105;106;107;108;109;110;111;112;113;114;115;116;117;118
+175	4619	0	0	0	4	0	-4	12;13;14;27;28;40;41;94;95;96;103;104;110;111
+176	4620	0	0	0	4	-4	0	2;3;5;6;8;9;12;13;14;20;21;23;24;27;28;33;34;36;37;40;41;46;48;55;57;88;89;90;91;92;93;94;95;96;99;100;101;102;103;104;106;107;108;109;110;111;113;114;117;118
+177	4621	0	0	0	-4	0	4	12;13;14;27;28;40;41;94;95;96;103;104;110;111
+178	4622	0	0	0	0	-4	4	12;13;14;16;17;27;28;30;40;41;43;51;52;94;95;96;97;98;103;104;105;110;111;112;115;116
+179	4623	0	0	0	-4	4	0	2;3;5;6;8;9;12;13;14;20;21;23;24;27;28;33;34;36;37;40;41;46;48;55;57;88;89;90;91;92;93;94;95;96;99;100;101;102;103;104;106;107;108;109;110;111;113;114;117;118
+180	4624	0	0	0	0	4	-4	12;13;14;16;17;27;28;30;40;41;43;51;52;94;95;96;97;98;103;104;105;110;111;112;115;116
+```
 
 
 ### Decision 163 — Greater Dye transition (owner approved)
@@ -555,10 +659,6 @@ Selected Warlord/Dreadnought Thrill Fight (130) is an independent manual auxilia
 
 ### Decision 182 — Warlord auxiliary controls (owner approved)
 Warlord/Dreadnought Focus Attack natural toggle uses auxiliary key 1; selected Thrill Fight uses auxiliary key 2. Both independent, no hold input. Preserve all approved effects and costs; supersedes decision 181 key assignment and prior main-bar Focus Attack binding. Class-specific allocation explicitly approved; do not grant Accuracy or Vicious Stance through this allocation. Freed main-bar slot remains unassigned pending explicit design. Structured/runtime sync pending.
-
-
-### Decision 183 — Warlord level 25 review complete
-Owner reaffirmed decision 151 Polearm Mastery unchanged. Lionheart follows decision 180 with Provoke trigger; Thrill Fight follows 181/182. No new tuning. Structured/runtime sync pending.
 
 
 ### Decision 184 — Majesty auxiliary interaction (owner approved; numeric adaptation pending)
@@ -645,195 +745,161 @@ At natural Shield Fortress (322) acquisition, evolve Guard Stance (288) into Shi
 Tap and Hold share only a physical input slot, never a cooldown. Each distinct skill retains independent cooldown, MP cost, availability and execution checks. Default UI displays the primary (Tap) skill icon and its own radial opacity cooldown overlay. Holding switches display to the secondary skill icon and its own cooldown overlay; execute only if that skill is available, otherwise display its cooldown without execution. On release restore primary icon; both timers continue independently regardless of display. Supersedes all previous shared-slot cooldown statements globally, including Human and Dark Fighter lineages, without changing explicitly fused single skills or shared resource pools. Recalculate Life Leech talent balance without Freezing Strike cooldown contention. Structured/runtime synchronization and UI/input tests pending.
 
 
-### Decision 256 — Global scope clarification (owner confirmed)
-Shared/Unique architecture applies to ALL class trees and races, not only Rogue. Maintain canonical shared skill/effect/talent/control definitions, archetype inheritance and explicit racial/class eligibility, additions, exclusions and overrides. Shared does not imply universal acquisition; preserve pinned Interlude source ranks, conditions and approved MOBA adaptations. Support partially shared abilities and exclusive archetypes without artificial equivalence. Audit existing Human and Dark Elf trees before further racial review; preserve prior approved decisions except explicit owner corrections, surface conflicts for review. Migrate structured records and generators, validate resolved class trees against source and approved design before runtime integration. Architecture migration pending; illustrative archetype taxonomy is not final.
-
-
-### Shared migration — canonical identity and legacy audit (2026-12-19)
-All twelve family records are catalogued; this does not approve their gameplay kits. The design-only `shared_registry.py` recomputes all 89 source ancestry chains (13,798 direct source rows; 35,664 inherited class/skill/rank pairs), validates a partial 11-ID scoped policy overlay and emits a reproducible legacy Fighter audit. 602 source identity keys are distinct; seven same-name groups remain separate. The audit covers 27 legacy classes: 19 explicit policy conflicts, three repeated talent ID candidates and six outside-source-ancestry records requiring review (possibly intentional adaptations). No automatic replacement or grant. Corrected migrated Lethal precedence (54–57), independent Warlord auxiliary bindings (182/187) and Shadows contract (217–225/254). Ten focused tests and --check pass. Next: reconcile legacy active/passive/talent rows against the latest approved Human/Dark Elf decisions and extend the scoped policy overlay; identify effect-family equivalence and unresolved replacement choices; only then integrate/check playable generators in the sibling Unity repository. No runtime changes or new gameplay decisions.
-
-
-### Shared migration — Fighter conflict dispositions (2026-12-19)
-`Shared/fighter-reconciliation-rules.json` and generated `fighter-reconciliation-audit.json` now classify the legacy findings without rewriting the legacy gameplay inputs. Added latest decision 154 (global Relax/Vital Force exclusion) and 159/168 (level 5 Tattoo, no class talent); restored scoped natural-only starter policies for Dark Fighter aura buffs and Shadow Sense. Registry now has 16 policy IDs; 47 audit findings classified, including 16 legacy Relax passive rows, six obsolete starter choices (also represented by overlapping findings), three explicit active exclusions, three approved source-ancestry adaptations and two superseded repeat findings. Recovered complete approved talent sets for Bladedancer (231), Shillien Templar (253) and Spectral Dancer (237/238) using namespaced migration keys for authored non-source talents. Twelve natural-only talent vacancies plus Phoenix Knight repeated Shield Mastery allocation remain open, not invented. Both deterministic --check commands and 17 targeted tests pass. Next: resolve actual replacement decisions, audit Rogue auxiliary/evolution conflicts and advanced defensive variants, then integrate verified playable generators. No new gameplay decision or Unity change.
-
-
-### Shared migration — Fighter pending review docket (2026-12-19)
-The generated `Shared/fighter-review-docket.json` covers all 13 pending talent issues across eight classes. Screened candidates by actual source ancestry, existing passive classification, prior talent offers, exclusion policies and reviewed weapon compatibility; source-only candidates are separate, no selections made. Rogue control review now distinguishes four conflict groups and corrects the erroneous assertion that decision 226 approved an Assassin D pair (it only approved Bladedancer/Spectral Dancer). Accuracy .2 is an upkeep coefficient, not a flat charge. Advanced defensive evidence identifies Vengeance on Human knight descendants as a consistency review, Sonic Barrier as a separate invincibility review and Ultimate Escape source ID as unverified; only previously approved exclusions applied. First proposed owner decision: retain shared level-15 Shield Mastery for Knight/Phoenix Knight or retain the level-35 version and revise shared eligibility; recommend level 15 and review a distinct replacement at 35. No replacement chosen. All three deterministic --check commands and 23 targeted tests pass. No playable generator, runtime change or new gameplay decision.
-
-
 ### Decision 257 — Phoenix Knight Shield Mastery tier (owner approved, option A)
 Retain Shield Mastery (153) as the shared Human Knight level-15 talent under decision 172, inheriting a selected specialization through descendants. Remove the duplicate level-35 selectable Shield Mastery from Phoenix Knight (90). Preserve natural passive acquisition and block-rate specialization, not shield defense. The cumulative double selection in decision 199 is superseded by 234/257. No replacement for the level-35 choice is approved yet; Wisdom and Health remain natural only under 232. Do not remove natural mastery or alter shield formulas. Structured reconciliation now records the approved tier allocation; legacy generated rows, playable generator and runtime synchronization remain pending.
 
-Next proposal (not approved): use Knighthood (429) as one Phoenix Knight level-35 talent by reusing the separate armor/shield-defense specialization approved for Shillien Templar in 253. Existing pinned acquisition records and passive classification confirm natural Phoenix Knight eligibility. It is distinct from the level-15 shield-block mechanic; no numerical change proposed outside the shared approved characterization. Three tier-35 choices still need selection. All three deterministic --check commands and 24 targeted tests passed; no Unity or legacy roster changes.
+Remove the former cumulative +200% Shield Mastery scenario from future playable balance scenarios; retain historical reference evidence. Validate single selected talent, natural rank progression, shield defense separation and probability bounds at runtime. Replacement tuning remains pending.
 
 
 ### Decision 258 — Phoenix Knight Knighthood (owner approved, option A)
 Add Knighthood (429) as one level-35 Phoenix Knight (90) talent using the same approved specialization as Shillien Templar (253): double the natural P.Def and shield-defense contribution, preserve the heavy-armor and equipped-shield predicates, and do not modify shield block rate. Preserve natural eligibility and rank progression. Shield Mastery remains a distinct shared level-15 talent under 257; no duplicate. This fills one of the three vacated level-35 choices; two remain unfilled. The audit links the choice to the retired duplicate Shield Mastery for traceability, not positional ordering. Balance validation, legacy generated row and runtime synchronization pending.
 
-Next proposed decision (not approved): Magic Resistance (147) as another Phoenix Knight level-35 choice, reusing the existing 200/206 natural M.Def specialization. Pinned source ancestry confirms eligibility; it is distinct from physical/shield defense and block chance. 12 talent issues remain; 24 targeted tests and three deterministic checks pass. No Unity runtime change.
+Validate actual heavy armor and shield predicates, independent block-chance interaction and aggregate durability with the shared level-15 mastery. No new numerical tuning authorized.
 
 
 ### Decision 259 — Phoenix Knight Magic Resistance (owner approved, option A)
 Add Magic Resistance (147) as a level-35 Phoenix Knight (90) talent by reusing the approved specialization in decisions 200 and 206: add 100% of the natural flat M.Def contribution, retaining natural eligibility and rank progression, not doubling the whole character stat. It is distinct from Knighthood physical/shield defense (258) and Shield Mastery block chance (257). Two of three level-35 talent alternatives now approved; the final alternative remains pending. Natural Wisdom and Health remain unchanged, not selectable. Balance validation, legacy generated row and runtime synchronization pending.
 
-Next proposed decision (not approved): Sword Blunt Mastery (217), reusing the offensive natural-contribution specialization already reviewed for Shillien Knight under 208. Source ancestry and the reviewed sword/blunt weapon predicate support a distinct offensive build option. Eleven talent issues remain; 24 targeted tests and all three deterministic checks pass. No Unity change.
+Validate combined natural M.Def and selected specialization, equipment predicates where applicable, rank acquisition and the mutually exclusive level-35 build choices. No new balance value beyond the existing approved specialization.
 
 
 ### Decision 260 — Phoenix Knight Sword Blunt Mastery (owner approved, option A)
 Add Sword Blunt Mastery (217) as the final level-35 Phoenix Knight (90) talent by reusing the approved Shillien Knight specialization in 208: add 100% of natural flat P.Atk contribution, preserving sword/blunt equipment predicate, actual ancestry and rank progression. Do not double total P.Atk. Phoenix Knight level-35 mutually exclusive choices are now Knighthood (429), Magic Resistance (147) and Sword Blunt Mastery (217). Shield Mastery remains level 15 only; Wisdom and Health remain natural only. All three talent choices approved; this does not complete active control, balance, playable generation or runtime review.
 
-Next proposed decision (not approved): Hell Knight level-35 Knighthood (429), reusing the already approved natural armor/shield-defense specialization in 253/258. Hell Knight has natural eligibility and retains its existing Magic Resistance. Ten replacement issues remain across seven classes. All three deterministic --check commands and 24 tests pass. No Unity change.
+Validate weapon predicates and offensive build trade-off against the two defensive alternatives. Preserve rank-dependent contribution without whole-stat multiplication. No new numeric tuning.
 
 
 ### Decision 261 — Hell Knight Knighthood (owner approved, option A)
 Add Knighthood (429) as a level-35 Hell Knight (91) talent by reusing the shared specialization approved for Shillien Templar and Phoenix Knight (253/258). Double the natural P.Def and shield-defense contribution, preserving heavy armor and equipped shield predicates, natural ranks and distinct Shield Mastery block-rate mechanics. Retain the existing Magic Resistance talent (200). The final level-35 alternative remains pending. Wisdom and Health stay natural only. Balance, playable generator and legacy runtime synchronization pending.
 
-Next proposed decision (not approved): Hell Knight level-35 Sword Blunt Mastery (217), reusing the same offensive natural contribution under 208/260. Eligibility and matching weapon predicate checked. Nine replacement issues remain, seven affected classes. All three deterministic checks and 24 tests passed. No Unity change.
+Validate shared armor and shield predicates and the distinct physical versus magical defense choices. No new numeric tuning.
 
 
 ### Decision 262 — Hell Knight Sword Blunt Mastery (owner approved, option A)
 Add Sword Blunt Mastery (217) as the final level-35 Hell Knight (91) talent, reusing the specialization approved in 208/260: add 100% of natural flat P.Atk contribution, preserving sword/blunt predicate and natural rank progression without doubling total P.Atk. Hell Knight level-35 mutually exclusive choices are Magic Resistance (147), Knighthood (429) and Sword Blunt Mastery (217). Preserve earlier Shield Mastery and natural Wisdom/Health. All three choices approved; control review, balance and playable generator/runtime sync remain pending.
 
-Next proposal (not approved): Duelist level-35 Dual Weapon Mastery (144), reusing the Bladedancer natural dual-sword P.Atk specialization from 208/231. Source ancestry and reviewed weapon predicate support eligibility. Eight replacement issues remain across six classes; all three deterministic checks and 24 tests pass. No Unity change.
+Validate the offensive versus defensive trade-off and weapon-specific natural contribution without changing the shared specialty's approved magnitude.
 
 
 ### Decision 263 — Duelist Dual Weapon Mastery (owner approved, option A)
 Add Dual Weapon Mastery (144) as a level-35 Duelist (88) talent, reusing the specialization in 208/231 approved for Bladedancer: add 100% of the natural flat P.Atk contribution, retaining dual-sword equipment predicate and actual natural rank progression. No whole-stat multiplier. Preserve Skill Mastery, natural Wisdom and Health; one tier-35 alternative remains pending. The shared rule is referenced by both archetype records. Balance, playable generator and runtime synchronization pending.
 
-Next proposal (not approved): Duelist's final level-35 choice, Heavy Armor Mastery (231) versus Light Armor Mastery (227). Each proposal specializes the natural flat P.Def only, preserving its armor predicate and natural evasion if applicable. Distinct source IDs remain separate from the previously reviewed Dark Elf mastery IDs. Seven talent issues remain. All three deterministic checks and 24 tests pass. No Unity change.
+Validate weapon-specific natural contribution and distinct skill-driven build option. Do not assume source-rank values or balance from a different character without actual eligible progression.
 
 
 ### Decision 264 — Gladiator/Duelist adaptive Armor Mastery (owner approved, revised option C)
 Preserve both light and heavy armor choices in the Gladiator/Duelist lineage. The final level-35 Duelist (88) talent is one adaptive Armor Mastery specialization referencing natural Light Armor Mastery (227) and Heavy Armor Mastery (231). Add 100% of the qualifying natural flat P.Def contribution according to equipped armor profile; retain natural evasion without amplification and all original armor eligibility predicates. Never stack both specialization bonuses, never force an armor type at talent selection. Natural source IDs and rank progression remain distinct; the namespaced design key represents one selectable talent, not a third source skill. Mixed/ambiguous equipment classification remains a generator validation item, not an authorization to stack. Duelist level-35 choices: Skill Mastery, Dual Weapon Mastery and combined Armor Mastery. Balance and playable generator/runtime synchronization pending.
 
-Next proposal (not approved): reuse the same adaptive Armor Mastery on Dreadnought (89), which also supports both light and heavy armor and both natural source IDs. Six talent vacancies remain across five classes. The reconciliation validator preserves compound identities, checks eligible components and non-stacking definition; 25 tests and all three deterministic checks pass. No Unity change.
+Test light/heavy profile switching, mutually exclusive specialization contributions, unchanged natural evasion, source-rank predicates and mixed-gear handling; verify no duplicate stat application.
 
 
 ### Decision 265 — Dreadnought adaptive Armor Mastery (owner approved, option A)
 Reuse the one selectable adaptive Armor Mastery specialization from decision 264 for Dreadnought (89), which naturally supports Light Armor Mastery (227) and Heavy Armor Mastery (231). Apply only the qualifying equipped armor's natural flat P.Def specialization, preserve natural evasion/ranks/predicates, never stack both bonuses and do not lock the player to an armor type. Retain Skill Mastery and earlier Polearm Mastery; one level-35 choice remains. No new numerical tuning or gear classification rule. Balance, generator and runtime integration pending.
 
-Next proposal (not approved): Dreadnought level-35 Final Frenzy (290), specializing its existing approved progressive low-HP natural P.Atk contribution (30), with no change to threshold/curve and no whole-stat multiplier. Five talent issues remain across five classes. All three deterministic checks and 25 tests pass. No Unity change.
+Reuse the Duelist adaptive armor tests for Dreadnought equipment switching, natural rank eligibility and non-stacking; verify actual gear classification in Unity.
 
 
 ### Decision 266 — Dreadnought Final Frenzy (owner approved, option A)
 Add Final Frenzy (290) as the final level-35 Dreadnought (89) talent. Add 100% of the existing natural progressive low-HP P.Atk contribution under decision 30, at the same current HP and actual eligible rank. Do not alter the trigger threshold, curve, recovery behavior or whole-character P.Atk; exact natural curve and numerical balance remain pending. Distinct conditional effect from earlier Polearm Mastery. Dreadnought level-35 choices are Skill Mastery, adaptive Armor Mastery and Final Frenzy; natural Wisdom/Health unchanged. Playable generator and runtime synchronization pending.
 
-Next proposal (not approved): Sagittarius level-35 Archery (431). Existing natural source evidence identifies bow attack and basic-attack range contributions; propose specializing each by +100% of natural contribution, preserving separate Long Shot and cast ranges. Four talent issues remain across Sagittarius, Adventurer, Ghost Hunter and Ghost Sentinel. All three deterministic checks and 25 tests pass. No Unity change.
+Validate base low-HP curve separately, then verify natural and selected contribution at identical HP/rank, including recovery toward full HP; no new curve or threshold is approved.
 
 
 ### Decision 267 — Global no talent range amplification and Sagittarius Archery (owner approved, revised option C)
 Globally prohibit amplification of attack or skill cast range through talent specialization. Preserve natural range contributions and inherent source predicates; no artificial range compression. Archery (431) is approved as Sagittarius (92) level-35 talent with +100% of only the natural bow P.Atk contribution; preserve its natural range contribution unchanged. Retain Skill Mastery and Esprit. Long Shot (113) is natural only: retire the extra-range talent specialization previously approved for Phantom Ranger/Ghost Sentinel under decision 209; do not remove natural ranks or baseline archer range. Phantom Ranger level-25 replacement remains pending. Natural range preservation in decision 209 remains binding; only its amplified talent clause is superseded. Existing Snipe's intrinsic temporary range effect as a talent-unlocked active buff requires separate explicit review; no automatic rewrite. Balance and playable generator/runtime synchronization pending.
 
-Next proposal (not approved): Phantom Ranger (37) level-25 Critical Power (193) instead of Long Shot. Verified Assassin ancestry and passive classification support eligibility; the legacy Phantom Ranger passive list omits it, so explicit migration review is needed. Reuse the approved Abyss Walker flat critical damage contribution specialization under 211 without extra range or critical chance. Four talent vacancies remain, since Sagittarius is reconciled and the Long Shot vacancy is newly opened. 26 tests and all three deterministic checks pass. No Unity change.
+Revalidate range comparisons, map units and prior Long Shot specialized range scenarios against the non-amplification rule. Test natural range unchanged under Archery talent and separate Snipe review; do not apply previously delegated amplified range.
 
 
 ### Decision 268 — Phantom Ranger Critical Power (owner approved, option A)
 Replace the retired level-25 Long Shot talent with Critical Power (193) in Phantom Ranger (37), retained by Ghost Sentinel (109). Reuse decision 211: add 100% of the natural flat physical basic-attack critical damage contribution, preserving actual eligible rank progression and predicates; no extra critical chance, Blow success, lethal probability or range. Pinned Assassin ancestry supports natural eligibility; recover the missing legacy passive reference during generator migration without granting earlier ranks. Bow Mastery and Light Armor Mastery remain the other level-25 choices. Natural Long Shot and natural range remain unchanged under 267. Shared effect definition applies to both Abyss Walker and Phantom Ranger; no new numeric tuning. Balance and legacy/playable generator/runtime synchronization pending.
 
-Next proposal (not approved): Adventurer (93) level-35 Dagger Mastery (209), reusing the natural dagger P.Atk specialization reviewed for Abyss Walker under 208; avoids overlapping Focus Chance's existing Blow-success effect. Three legacy talent vacancies remain. All three deterministic checks and 26 tests pass. No Unity change.
+Verify rank acquisition, bow basic critical damage contribution, no extra attack/cast range, and no accidental application of the talent to Blow or lethal proc chance.
 
 
 ### Decision 269 — Adventurer Dagger Mastery (owner approved, option A)
 Add Dagger Mastery (209) as level-35 Adventurer (93) talent by reusing the approved Abyss Walker specialization in 208: add 100% of the natural flat dagger P.Atk contribution, preserve weapon predicate and actual source rank progression, no whole-stat or Blow/Lethal probability multiplier. Adventurer level-35 choices are Skill Mastery, Acrobatic Move and Dagger Mastery. Natural Wisdom, other natural passives and prior Focus Chance specialization remain unchanged. This completes the reviewed level-35 talent set, not the ongoing Rogue controls/balance/playable generator/runtime review.
 
-Next proposal (not approved): Ghost Hunter (108) level-35 Assassination (432), amplify only the natural Blow success contribution; preserve natural dagger P.Atk unchanged because Dagger Mastery is already offered in tier 25. No Lethal-proc bonus or guaranteed success. Two previous legacy talent vacancies remain, Ghost Hunter and Ghost Sentinel. All three deterministic checks and 26 tests pass. No Unity change.
+Verify dagger predicate, actual rank contribution and basic/skill damage formulas separately; no extra Blow or Lethal chance from specialization.
 
 
 ### Decision 270 — Ghost Hunter Assassination (owner approved, option A)
 Add Assassination (432) as level-35 Ghost Hunter (108) talent. Specialize only its natural Blow success contribution by adding 100% of that contribution, preserving applicable skill/weapon predicates, probability bounds and natural rank eligibility. Do not double the whole probability, grant guaranteed Blow success, amplify Lethal probability, change range or increase its natural dagger P.Atk contribution. Dagger Mastery and Critical Power remain distinct tier-25 choices. Ghost Hunter level-35 choices are Skill Mastery, Acrobatic Move and Assassination. Natural Wisdom unchanged; exact formula and balance validation, legacy generator and runtime sync pending.
 
-Next proposal (not approved): Ghost Sentinel (109) level-35 Shadow Sense (294), specialize the already approved stealth Accuracy contribution from +3 to +6 while preserving the 3-second post-stealth window (204/205). Natural ancestry verified; legacy passive reference missing. No added stealth capability, range or duration. Avoid Archery specialization duplicating earlier Bow Mastery attack contribution. One legacy talent vacancy remains. All three deterministic checks and 26 tests pass. No Unity change.
+Verify operation and probability caps against natural eligible Blow predicates, no double counting independent modifiers, separate Lethal proc checks and unchanged natural dagger P.Atk.
 
 
 ### Decision 271 — Ghost Sentinel Shadow Sense talent rejected (owner approved option B)
 Do not select Shadow Sense (294) for Ghost Sentinel (109) at level 35. Preserve the natural Shadow Sense passive approved in 204/205 (+3 Accuracy during stealth and for three seconds after exit); no additional stealth capability or change to natural effect. Keep Skill Mastery and Acrobatic Move as the two approved level-35 choices, leaving the third vacancy open. Investigate another distinct specialization under 234 and the global prohibition on talent range amplification in 267. No playable grant or balance tuning authorized.
 
-Next proposal #272 (not approved): authored Fatal Counter Mastery for Ghost Sentinel at level 35, linked to the existing Hold W Fatal Counter (314). Reduce only the skill's MP cost by 20% (proposed multiplier 0.8); preserve its damage/HP curve, availability at any HP, lack of HP cost, bow predicate, cast/attack range, cooldown and input binding. Archery's P.Atk specialization would repeat the previously offered Bow Mastery contribution; extra talent range is prohibited. This is a proposal only, not a replacement or gameplay grant. One talent vacancy remains. All three deterministic checks and 26 tests pass. Legacy/playable generator, balance and runtime integration pending.
-
-
-### Revised proposal #272 — Fatal Counter Mastery (pending owner selection)
-Owner directed that the talent increase damage rather than reduce MP consumption. Supersede the prior proposed 20% MP reduction; no change to the base skill or approved talent offers. All alternatives preserve MP cost, HP-at-release evaluation, absence of HP cost, cooldown, range, bow eligibility, other skills and lethal probability. A (recommended): multiply only Fatal Counter's existing missing-HP damage bonus by 1.50, preserving base damage. B: multiply that bonus by 1.25, preserving base damage. C: multiply total Fatal Counter skill damage by 1.20 at all HP values. These are candidate tuning values only, not approved decisions. Validate the underlying damage/HP curve and damage ordering in playtests before final balance. Ghost Sentinel's third level-35 choice remains unresolved; 26 tests and all three deterministic checks pass.
+Do not test or tune the proposed MP reduction as an approved rule; if later approved, verify MP cost ordering/rounding, no damage or HP curve changes, and no range increase.
 
 
 ### Decision 272 — Ghost Sentinel Fatal Counter Mastery (owner approved revised option A)
 Add authored selectable Fatal Counter Mastery (`talent:fatal-counter-mastery`, linked to existing Fatal Counter 314 on Hold W) only at Ghost Sentinel (109) level 35. Multiply the existing missing-HP damage bonus component by 1.50; base damage unchanged. Evaluate caster HP at release, preserve any-HP usability, bow predicate, MP cost, absence of HP cost, independent cooldown, range, other skills, and existing lethal eligibility. Do not multiply total final damage, confer an extra action, duplicate Bow Mastery or amplify range. The MP reduction proposal is superseded. Skill Mastery, Acrobatic Move and Fatal Counter Mastery are the final reviewed tier-35 options. Natural Wisdom and Shadow Sense remain unchanged. Actual curve, damage ordering and playtest balance, playable generator and runtime integration pending.
 
-The legacy talent vacancy reconciliation now has 0 outstanding vacancies, 14 individually approved replacements and 48 classified historical findings. All three deterministic checks and 27 tests pass. This does not certify the whole fighter design or Unity runtime. Next proposal #273 (not approved): Hawkeye/Sagittarius Snipe (313) presently selected at tier 25, triggered on Hold D, 15s duration/60s cooldown/2s cast and mandatory immobility; +300 attack range conflicts with global no talent range amplification rule 267. Option A (recommended): keep talent-gated Snipe, remove only its additional attack range, preserve other approved effects. Option B: make Snipe a natural class active with its original intrinsic range and later review a distinct replacement talent for its now-vacant tier-25 offer. Do not change Snipe until the owner selects. Advanced defensive variants and inherited Rogue bindings remain pending.
+At several caster-HP bands, compare untalented versus talented Fatal Counter with fixed defense, bow, level and modifiers; the incremental difference must equal half the existing missing-HP bonus before applicable common mitigation, not half overall skill damage. Confirm that at full HP only base damage applies if the base curve has no missing-HP bonus, no range/MP/cooldown changes, and compare low-HP burst versus counterplay. No Snipe range change approved yet.
 
 
 ### Decision 273 — Hawkeye/Sagittarius Snipe without extra range (owner approved option A)
 Keep Snipe (313) as a level-25 selectable active talent for Hawkeye (9), inherited by Sagittarius (92), on Hold D. Remove only the +300 basic attack range effect; additional attack and skill cast range are both zero. Preserve natural archer range including Long Shot and Archery. Keep previously approved P.Atk, Accuracy and Critical Rate effects, bow requirement, MP cost and rank progression, 2s cast, 15s duration, 60s cooldown, independent cooldown from Rapid Shot, mandatory immobility, permitted attacks/skills and no voluntary cancellation. Supersede only the range portion of decisions 143 and 189; apply global rule 267 without an exception. Source evidence retained unchanged. No alternative talent or additional action approved; balance and playable generator/runtime integration pending.
 
-Next proposal #274 (not approved): review Vengeance (368) on Phoenix Knight (90, D) and Hell Knight (91, R) against the Ultimate Defense exclusion in 230; its existing defense-family self-buff includes immobility and exceptional defensive bonuses, with separate nearby taunt. A (recommended): exclude Vengeance on both Human tanks, preserve existing Q Hate and approved Sanctuary/Lionheart interactions, review each vacated skill slot separately. B: adapt Vengeance as a pure area taunt without extreme defensive self-buff or immobilization; timing/targeting requires subsequent review. Shillien Templar exclusion (252) remains binding either way. No automatic replacement, no rule change until approval. Legacy talent vacancy count stays zero; 27 tests and all three deterministic checks pass. Rogue binding and other advanced defensive reviews remain pending.
-
-
-### Revised proposal #274 — dedicated ultimate review (pending owner selection)
-Owner distinguished early Ultimate Defense/Ultimate Evasion from late class-defining ultimate abilities and requested a later dedicated review for each class's ultimate. Option C (recommended): defer Vengeance and other advanced ultimate-style effects, including Duelist Sonic Barrier, to that review; keep existing Human Vengeance configuration provisional and unchanged meanwhile. Note that Hell Knight Vengeance occupies R but Phoenix Knight Vengeance occupies D, with a separate R. Review every class's ultimate identity, availability, effects, timings, counterplay, talent interactions and cross-class balance, without assuming current ultimate effects are final. Existing UD/UE global exclusions and explicit Shillien Templar Vengeance exclusion remain binding. Options A/B from the initial proposal remain alternatives, not approved. No new abilities, effects, tuning or implementation approved. All three deterministic checks and 27 tests pass.
+Verify unchanged natural attack and skill ranges before, during and after the Snipe buff, including Long Shot and Archery predicates; validate stationary 15s window, other offensive effects and independent reuse. Observe whether losing the range bonus makes the immobility tradeoff unattractive; any subsequent retuning requires review.
 
 
 ### Decision 274 — Dedicated review of class ultimates (owner approved revised option C)
 Distinguish early ordinary defensive skills from late class-defining ultimate abilities. Retain existing Human Vengeance (368) provisionally and defer final design and tuning to a dedicated review of every class's ultimate, including advanced defensive variants such as Sonic Barrier (442). Hell Knight (91) uses Vengeance on R, while Phoenix Knight (90) uses it on D and has a separate R; review those contexts individually rather than assuming both are ultimates. Assess class identity, availability, bindings, effects, duration, cooldown, counterplay, internal synergies and cross-class balance. Preserve global UD/UE exclusions (230) and the explicit Shillien Templar Vengeance exclusion (252); no new skills, reinstatements, numeric tuning or slot changes approved. Ultimate Escape source identity remains unverified. Existing ultimate designs are provisional until the dedicated review; do not mark fighter design or runtime complete.
 
-Next proposal #275 (not approved): resolve Human Rogue auxiliary 1 conflicts for Accuracy (256) and selected Focus Chance (356) on Treasure Hunter/Adventurer or Hawk Eye (131) on Hawkeye/Sagittarius. A (recommended): retain standard Accuracy auxiliary 1; move the class-specific selected buff to auxiliary 3 in each branch. B: retain the selected class-specific buff on auxiliary 1; use auxiliary 3 for Accuracy as a class-specific exception. Input only, no effect, stack, talent gate, MP or natural unlock change approved. Four Rogue conflict groups remain; 27 tests and all three deterministic checks pass. Legacy/playable generator and Unity sync pending.
+Future ultimate pass must compare role impact, target counterplay, damage mitigation, crowd control, availability windows, and talent/taunt interactions without mechanically applying ordinary defensive-skill exclusions or declaring present values final.
 
 
 ### Decision 275 — Shared Accuracy and Human Rogue auxiliary inputs (owner approved option A)
 Reserve auxiliary 1 for Accuracy (256) wherever eligible, including the reviewed Rogue lineage. In the Human dagger branch Treasure Hunter (8)/Adventurer (93), move selected Focus Chance (356) from auxiliary 1 to 3. In Hawkeye (9)/Sagittarius (92), move selected Hawk Eye (131) from auxiliary 1 to 3. Supersede only the input assignments of 191/192; preserve their existing selected talent gates, effects, timing, MP costs, weapon predicates and talent exclusivity. No new availability, effect stacking rule, passive conversion, talent allocation or dynamic slot compaction approved. Accuracy unlock/eligibility migration and Vicious Stance conflicts remain separate; other class paths unchanged. Human Rogue auxiliary 1 conflict groups resolved; generator/runtime pending.
 
-Next proposal #276 (not approved): Assassin (35) and descendants (36,37,108,109) inherit Attack Aura (77) on auxiliary 2, which conflicts with proposed shared Vicious Stance (312) on auxiliary 2. A (recommended): preserve Vicious Stance 2 where eligible and move Attack Aura to auxiliary 3 only in the Assassin lineage, explicitly at promotion; Accuracy 1, Defense Aura 4. B: preserve inherited Attack Aura 2 and assign Vicious Stance 3 only in Assassin lineage. Input only; preserve effects and do not infer unlocks or alter other Dark Fighter paths. Two Rogue input conflict groups remain; 27 tests and all three deterministic checks pass. No Unity change.
+Verify independent input resolution and UI availability when Accuracy and the selected class-specific buff coexist; do not infer changed stacking or unlock eligibility from binding approval.
 
 
 ### Decision 276 — Assassin auxiliary inputs (owner approved option A)
 For Assassin (35) and its descendants (36,37,108,109), reserve Accuracy (256) auxiliary 1 and Vicious Stance (312) auxiliary 2 when eligible; move inherited Attack Aura (77) to auxiliary 3 at Assassin promotion, preserving Defense Aura (91) auxiliary 4. This explicit class override supersedes the Attack Aura auxiliary-2 assignment only for the Assassin lineage; Dark Fighter starter and other paths retain their approved bindings. Preserve effects, costs, talent/skill eligibility, natural aura acquisition and no dynamic compaction. No new skills or unlocks authorized by this input decision. All three auxiliary conflict groups resolved; main-bar conflict remains. Generator/runtime pending.
 
-Next proposal #277 (not approved): reconcile first-profession Rogue (7) and Assassin (35) Q/W weapon-specific bar. A (recommended): Q Mortal Blow, Hold Q Bleed (Human Rogue only); W Power Shot, Hold W Stunning Shot (both paths). B: same Q; W Stunning Shot, Hold W Power Shot (both paths), preserve pre-stun Power Shot availability. Independent reuse, weapon predicates and acquisition rules unchanged. E/D and descendant kits unchanged; Rapid Shot placement/evolution remains a separate review. No Bleed grant to Assassin or Elf design approval inferred. One main-bar conflict remains; 27 tests and all three deterministic checks pass. No Unity change.
+Validate promotion moves only Attack Aura's input without toggling its effect or resetting its resource state; verify independent inputs and stable slots on all descendants.
 
 
 ### Decision 277 — Rogue and Assassin shared weapon attack inputs (owner approved option A)
 At first profession, Rogue (7) and Assassin (35) retain Q tap Mortal Blow (16, dagger) and W tap Power Shot (56, bow); add Hold W Stunning Shot (101, bow) to both when eligible. Human Rogue alone receives Hold Q Bleed (96, dagger) under the explicit direction in 256. Do not infer Bleed for Assassin or Elf approval. Preserve source rank/acquisition and weapon predicates, independent tap/hold cooldown and MP costs (254). Existing E/D and higher-class specialized kits remain unchanged; no automatic inherited slot override or additional grant. Rapid Shot placement still pending. Generator and runtime integration pending.
 
-Next proposal #278 (not approved): Rapid Shot (99), temporary bow attack-speed self-buff, is source-eligible in Rogue/Assassin but currently approved only for Hawkeye/Sagittarius on D. A (recommended): add D tap Rapid Shot at both roots, shift Assassin Power Break (115) to Hold D; E stays unchanged. B: Human D Rapid Shot, Assassin D Power Break / Hold D Rapid Shot. C: retain existing root D layouts and do not add Rapid Shot. Preserve bow requirement and rank/acquisition predicates; no changes to specialized descendant kits, no numeric/timing tuning yet. One Rogue D conflict remains. All three deterministic checks and 27 tests pass. No Unity change.
+Verify correct dagger/bow gating, hold selection, independent reuse, source unlock progression and promotion into specialized layouts. No new Assassin Bleed or inherited override.
 
 
 ### Owner correction associated with decision 278 — Power Break global exclusion (binding owner direction)
 Power Break (115) is excluded globally, across every class and race, overriding any historical active, hold, talent, inherited or combination reference. This extends the class-specific exclusion in decision 251; retain the source identity/effect evidence for provenance only. Remove the stale Assassin D binding; D is vacant pending decision 278 on Rapid Shot. Do not alter Hex, Phantom Cubic, Freezing Strike or other independently approved abilities, and do not infer an automatic replacement. No runtime integration yet.
 
-Revised proposal #278 (not approved): Power Break exclusion is already binding; the only outstanding decision is Rapid Shot (99). A (recommended): add bow-only Rapid Shot on D tap in both Rogue and Assassin when eligible; Hold D remains empty. B: leave D empty in both first-profession classes, retain Rapid Shot on Hawkeye/Sagittarius only. Existing descendant kits unchanged; balance/timing remains pending. Global registry audit now classifies 49 legacy findings (one new Power Break conflict, reconciled); 28 tests and all three deterministic checks pass. No Unity change.
+Verify global exclusion on all class grants and inherited or combined skills, including any stale debuff handlers. Preserve unrelated approved effects; do not use the historical Power Break formula as playable balance authority.
 
 
 ### Decision 278 — First-profession Rapid Shot (owner approved revised option A)
 Grant natural Rapid Shot (99), temporary bow-only attack-speed self-buff, on D tap in Human Rogue (7) and Assassin (35) when eligible. Hold D empty; Power Break is globally excluded by the binding owner correction associated with 278 and is not reinstated. Preserve source acquisition/rank predicates, current E skills (Dash and Freezing Strike), prior Q/W bindings (277), and existing specialized descendant layouts, including Hawkeye/Sagittarius D. Independent tap/hold rule remains binding. Numeric cast, duration, reuse and balance validation pending; no automatic extension to Elf or altered descendant grants. This resolves the final reviewed Rogue input conflict, not all skill availability or progression decisions. Generator/runtime pending.
 
-Next proposal #279 (not approved): shared Accuracy (256) on auxiliary 1 has approved input but unresolved acquisition. A (recommended): natural toggle in Rogue and Assassin and their eligible descendants, preserving +3 Accuracy, activation MP and recurring upkeep, auto-off, and existing Warrior selected talent. B: require a selected talent in the Rogue/Assassin paths; review a replacement slot before granting. No Elf approval, new stacking semantics or effect tuning inferred. Vicious Stance availability and existing Human tier-25 talent offers require separate review. Zero unresolved Rogue input conflicts, 28 tests and all three deterministic checks pass. No Unity change.
-
-
-### Revised proposal #279 — Accuracy and Vicious Stance talent milestones (pending owner selection)
-Owner withdrew natural Accuracy direction before publication and requested both existing toggles as selected build choices. No prior talent changes approved. A (recommended): Accuracy level 15 in Rogue/Assassin; Vicious Stance level 25 in Treasure Hunter/Hawkeye/Abyss Walker/Phantom Ranger, retaining existing Human tier-25 Vicious Stance; four existing offers require individual replacement review. B: both level 15, mutually exclusive, retire the two existing Human tier-25 Vicious Stance offers; six choices require replacement review. C: both level 25, mutually exclusive, preserve tier 15; six choices require replacement review. Preserve auxiliary 1/2, effect/cost, one choice per tier, talent inheritance and no duplicate effect family; Warrior Accuracy and Gladiator Vicious Stance unchanged. No Elf grant, natural unlock or specific replacements authorized. Actual approved slots unchanged until selection and replacement review. 28 tests and all three deterministic checks pass.
+Validate bow eligibility, attack-speed buff timing, promotion transitions and no hidden Power Break activation. Existing descendant designs retained pending evolution review.
 
 
 ### Decision 279 — Global level-15 Accuracy/Vicious Stance talent pair (owner approved revised option B, expanded scope)
 Offer Accuracy (256) and Vicious Stance (312) as mutually exclusive selected talents at level 15, inherited by descendants, in every source-eligible playable lineage. Preserve respective auxiliary 1/2 inputs, existing effects, MP activation/upkeep, natural weapon and acquisition predicates, and one choice per tier. Neither becomes naturally available, nor may either repeat as a later talent in the same ancestry. Verified source eligibility: Warrior (1), Rogue (7), Elven Scout (22), Assassin (35), Orc Raider (45) and their descendants (23 class IDs total). Only Warrior/Rogue/Assassin currently reviewed; Elf/Orc full tree design and availability mapping still require review. Do not grant elsewhere automatically. This supersedes level-25 Vicious Stance offers in Gladiator, Treasure Hunter and Hawkeye after individual replacement review; Warrior Accuracy remains level 15. Review which existing talent to retain in Rogue, Assassin and Warrior, then replace the three vacated tier-25 offers. Eight existing choices affected across six reviewed tiers; no specific retirement or replacement chosen yet. Prior offers preserved as historical inputs until reviewed migration; no playable export or runtime change.
 
-Next proposal #280 (not approved): Human Rogue level-15 currently offers Boost Evasion, Critical Chance and Quick Step. Required offers under 279: Accuracy and Vicious Stance. Choose one remaining existing talent: A (recommended) Quick Step, B Boost Evasion, C Critical Chance. Retire the other two only as selectable talents, preserving natural passives, source progression and effect predicates. Assassin/Warrior third choice and three level-25 replacements are separate decisions. Review docket tracks six pending tier migration groups/eight affected choices separately from the previously resolved 49 legacy findings; 28 tests and all three deterministic checks pass. No Unity change.
-
-
-### Owner design direction and revised proposal #280 — Shared talent definitions and MP-toggle review (pending selection)
-Owner wants shared talent identity, offered tier and eligibility defined canonically, with class references and explicit unique differences rather than replicated class choices. Owner proposes converting MP-consuming toggles to zero-MP passives to reduce input overhead, but wants to inspect all first. Pause the previous Rogue third-choice proposal (preserved under suspendedDecisionProposal). Inventory `Shared/toggle-review.json` identifies seven currently reviewed designs: Accuracy, Vicious Stance, Holy Armor, Guard Stance, Shield Fortress evolution, Riposte Stance, Focus Attack. Focus Attack's precise MP behavior is unverified; tactical single-target switch and Riposte's penalties/trigger require individual design. Timed active buffs, globally excluded recovery skills and Shot resource control are outside this toggle list. Operation-type evidence is incomplete for unreviewed trees, so do not claim exhaustive all-race inventory. A (recommended): convert five stat modifiers to passives preserving selected talent or natural acquisition gates, no MP/button, preserve Guard/Shield Fortress evolution and separately review tactical modes. B: review each candidate individually before approving conversion. No effect, gate, slot, cost or talent replacement change approved yet. 28 tests and all three deterministic checks pass.
+Validate mutual exclusivity and inherited selected access, no natural unlock, no later duplicate offer, no unrelated natural mastery loss, and independent controls. Reassess relative value of accuracy, critical damage and each remaining alternative; do not change numerical effects yet.
 
 
 ### Decision 280 — Shared talent definitions and passive conversions (owner approved with balance amendment)
 Define shared talent identity, effect, offered tier and eligibility once; class trees reference the canonical definition, with explicit unique exceptions only. Convert Accuracy (256), Vicious Stance (312), Holy Armor (197), Guard Stance (288) and Shield Fortress (322) to zero-MP passives with no manual input. Preserve selected talent gates for Accuracy/Vicious Stance (global mutually exclusive level-15 plan 279) and Holy Armor; preserve natural acquisition and equipment predicates for Guard Stance and its Shield Fortress evolution. The latter is one evolving passive, not two stacking grants. Remove activation and recurring MP costs, manual toggling and action slots; preserve unrelated abilities and no dynamic compaction. Riposte Stance (340) and Focus Attack (317) are deliberately unchanged because their tactical modes are distinct. Timed active buffs and shot-resource controls remain unchanged. Owner requires significant individual nerfs before conversion values can be exported; every old magnitude is historical baseline only, not approved passive strength. No automatic extra passive specialization multiplier. Review all five magnitudes case by case, then resume shared tier migrations. Unreviewed future trees still require operation-type audit and design review. No runtime or playable grant yet.
 
-Next proposal #281 (not approved): Accuracy previous toggle bonus +3. Option A (recommended) +1 as a permanent selected passive (66.7% reduction); B +2 (33.3% reduction). Existing reference hit probability model has +2 percentage points per Accuracy point in the uncapped linear region, so old +3 contributes about +6 points, A +2 points, B +4 points; actual matchup caps and balance validation pending. No MP or button, preserve selection gate. Vicious Stance, Holy Armor, Guard Stance and Shield Fortress nerfs remain pending. Original Rogue third-choice proposal suspended; shared tier replacements not chosen. 50 legacy findings classified, 29 tests and three deterministic checks pass. No Unity change.
+Prior toggle magnitudes may not be reused as final passive values. Review meaningful reductions separately, retain rank/equipment predicates, compare sustained versus former uptime/MP constraints, and verify no passive bonus or rank stacks twice. Preserve tactical modes unchanged.
 
 
 ### Decision 281 — Accuracy passive balance (owner approved A)
 Accuracy (256) grants +1 Accuracy, down from the historical +3 toggle (66.7% reduction), only when the shared level-15 talent is selected. No activation, recurring MP, action slot, extra multiplier or automatic natural grant. Canonical magnitude: Shared/global-design-rules.json#rules.passiveConversions.approvedMagnitudes.256. Applies once to every eligible lineage; tier replacements and runtime integration still pending. The reference hit model implies about +2 percentage points in its uncapped linear region; gameplay validation pending. Other four converted passives remain numerically unapproved.
 
-Next proposal #282 (not approved): Vicious Stance (312), selected passive, physical basic critical hits only. Retain A (recommended) one-third of each historical flat bonus by rank (66.7% reduction) or B one-half (50% reduction), rounding nearest integer half up. Illustrative former endpoints +35/+609 become +12/+203 or +18/+305. No bonus critical chance, skill critical damage or additional multiplier; rank mapping and gameplay validation remain pending. Holy Armor, Guard Stance and Shield Fortress follow. All 29 tests and three deterministic checks pass. No Unity change.
-
 ### Decisions 281–284 — Consolidated passive balance (owner-approved revision)
-Final approved analytical magnitudes supersede previous individual proposals and Accuracy +1: Accuracy (256) +2; Vicious Stance (312) 60% of the old flat basic-attack critical damage per eligible rank, rounded half up (+21 to +365); Holy Armor (197) 5%/8% Dark resistance; Guard Stance (288) 30% of original flat P.Def (36.54/48.33/63.63/76.95) and shield block chance multiplier 1.20; Shield Fortress (322) 40% of original additional shield defense (+178.4 to +224), inheriting the base without duplicated stacking. All five: zero MP, no action slot, selection/natural acquisition and source predicates preserved. Riposte Stance and Focus Attack unchanged. Canonical magnitudes: [global design rules](Shared/global-design-rules.json). Actual gameplay verification remains pending.
+Final approved analytical magnitudes supersede previous individual proposals and Accuracy +1: Accuracy (256) +2; Vicious Stance (312) 60% of the old flat basic-attack critical damage per eligible rank, rounded half up (+21 to +365); Holy Armor (197) 5%/8% Dark resistance; Guard Stance (288) 30% of original flat P.Def (36.54/48.33/63.63/76.95) and shield block chance multiplier 1.20; Shield Fortress (322) 40% of original additional shield defense (+178.4 to +224), inheriting the base without duplicated stacking. All five: zero MP, no action slot, selection/natural acquisition and source predicates preserved. Riposte Stance and Focus Attack unchanged. Canonical magnitudes: [global design rules](../../Shared/global-design-rules.json). Actual gameplay verification remains pending.
 
 ### Decision 287 — Warrior level-15 talent migration (owner-delegated)
 Retain Boost HP (211) alongside Accuracy (256) and Vicious Stance (312); remove Fast HP Recovery (212) only as a selectable talent. Preserve both natural contributions and rank eligibility. The +100% natural flat HP specialization (169) supports a distinct durability build: +150 HP Duelist / +480 Dreadnought at MOBA 40; the old recovery talent's maximum increment is only +4 HP per 3s. No new HP scaling.

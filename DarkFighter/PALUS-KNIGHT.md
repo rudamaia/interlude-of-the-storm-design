@@ -1,5 +1,8 @@
 # Dark Fighter → Palus Knight
 
+**Current override #292:** inherited auras are automatic fallbacks, not actions; see [shared policy](../docs/design/self-buff-families.md).
+
+
 Palus Knight protects by drawing attention and survives by draining enemies. At the second transfer, Shillien Knight commits to shield control and cubics. Bladedancer trades the shield and taunt for dual-sword pressure and local team buffs.
 
 ## Active progression

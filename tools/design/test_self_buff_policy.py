@@ -1,0 +1,34 @@
+import unittest
+from self_buff_policy import validate,fallback_state
+
+class SelfBuffPolicyTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):cls.p=validate()
+    def test_all_source_ids_scanned(self):
+        self.assertEqual(self.p['sourceEvidence']['sourceSkillIdsScanned'],602)
+        self.assertEqual(self.p['counts']['selfAndTargetableCandidates'],89)
+    def test_auras_automatically_suppress_and_restore(self):
+        eligible=[(77,'physical_attack',6),(91,'physical_defense',6)]
+        self.assertEqual(fallback_state(eligible,set()),{'physical_attack':(77,6),'physical_defense':(91,6)})
+        self.assertEqual(fallback_state(eligible,{'physical_attack'}),{'physical_defense':(91,6)})
+        self.assertEqual(fallback_state(eligible,{'physical_attack','physical_defense'}),{})
+        self.assertEqual(fallback_state(eligible,{'physical_defense'}),{'physical_attack':(77,6)})
+        self.assertEqual(fallback_state(eligible,set()),{'physical_attack':(77,6),'physical_defense':(91,6)})
+    def test_no_two_fallbacks_same_family(self):
+        self.assertEqual(fallback_state([(77,'physical_attack',6),(78,'physical_attack',7)],set()),{'physical_attack':(78,7)})
+    def test_provider_mapping_might_and_haste(self):
+        self.assertIn(1068,[r['sourceId'] for r in self.p['families']['physical_attack']['providers']])
+        self.assertIn(1086,[r['sourceId'] for r in self.p['families']['physical_attack_speed']['providers']])
+    def test_unique_and_existing_tactics_preserved(self):
+        rows={r['sourceId']:r for r in self.p['sourceInventory']}
+        for sid in (4,82,121,130,131,313,317,340,356,414):
+            self.assertEqual(rows[sid]['disposition'],'retain_unique')
+    def test_source_only_no_grant_and_selected_talent_gates(self):
+        for f in self.p['fallbacks'].values():
+            if f['designScope']=='source_policy_only':self.assertNotIn('reviewedClassIds',f)
+        for sid in ('86','256','312','197'):
+            self.assertEqual(self.p['fallbacks'][sid]['gate'],'selected_talent')
+    def test_lionheart_trigger_and_snipe(self):
+        a=self.p['classOverrides'];l=a['gladiatorLionheart']
+        self.assertTrue(l['onlyWhenSelected']);self.assertEqual((l['binding'],l['durationSeconds'],l['reuseSeconds']),('E',60,900))
+        self.assertTrue(a['hawkeyeSnipe']['holdDRemainsSelectedSnipe'])

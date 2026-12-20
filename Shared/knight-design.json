@@ -628,8 +628,14 @@
         10
       ],
       "balanceStatus": "consolidated magnitude approved; gameplay/runtime validation pending",
-      "approvedMagnitudeRef": "global-design-rules.json#rules.passiveConversions.approvedMagnitudes.197"
-    }
+      "approvedMagnitudeRef": "global-design-rules.json#rules.passiveConversions.approvedMagnitudes.197",
+      "suppressionRef": "self-buff-policy.json#fallbacks.197"
+    },
+    "reflectDamageFallbackRef": "self-buff-policy.json#fallbacks.86",
+    "auraFallbackRefs": [
+      "self-buff-policy.json#fallbacks.77",
+      "self-buff-policy.json#fallbacks.91"
+    ]
   },
   "darkOverrides": {
     "palus": {
@@ -642,9 +648,7 @@
         "D": {
           "tap": "Freezing Strike",
           "hold": "Drain Health"
-        },
-        "aux2": "Attack Aura",
-        "aux4": "Defense Aura"
+        }
       },
       "talents15": [
         "Magic Resistance",

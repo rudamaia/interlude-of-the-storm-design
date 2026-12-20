@@ -1,5 +1,8 @@
 # Dark Fighter → Assassin
 
+**Current override #292:** inherited auras and Rapid Shot are automatic fallbacks, not actions; see [shared policy](../docs/design/self-buff-families.md).
+
+
 Final design under delegated authority. Assassin learns to open fights with a slow and a curse, then specializes in turning an enemy for a dagger follow-up or trading bow attack speed for heavier, more accurate shots.
 
 ## Progression

@@ -709,15 +709,17 @@
       277
     ],
     "auraEvolution": {
-      "decision": 215,
-      "attackAura": "Vampire",
-      "defenseAura": "first defensive dance",
+      "decision": 292,
+      "attackAura": "fallback passive inherited, no auxiliary binding",
+      "defenseAura": "fallback passive inherited, no auxiliary binding",
       "auxiliary": {
         "1": "Fighter Core",
-        "2": "Attack Aura until Vampire",
+        "2": "Melee Sustain when learned",
         "3": "Mage Core",
-        "4": "Defense Aura until first defensive dance"
-      }
+        "4": "Elemental/AoE Defense when learned"
+      },
+      "historicalDecision": 215,
+      "canonicalRef": "self-buff-policy.json#classOverrides.dancerAuraSlots"
     },
     "layout": {
       "Q": "Arrest",

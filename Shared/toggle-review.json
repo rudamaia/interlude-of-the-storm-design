@@ -102,14 +102,6 @@
   ],
   "notCurrentMpToggles": [
     {
-      "name": "Attack Aura / Defense Aura",
-      "sourceIds": [
-        77,
-        91
-      ],
-      "reason": "timed active buffs, not toggles (202/203)"
-    },
-    {
       "name": "Thrill Fight / Majesty",
       "sourceIds": [
         130,
@@ -118,14 +110,12 @@
       "reason": "timed active buffs after 186; prior toggle proposals superseded"
     },
     {
-      "name": "Focus Chance / Hawk Eye / Reflect Damage / Deflect Arrow / Snipe / Rapid Shot",
+      "name": "Focus Chance / Hawk Eye / Deflect Arrow / Snipe",
       "sourceIds": [
         356,
         131,
-        86,
         112,
-        313,
-        99
+        313
       ],
       "reason": "timed active buffs"
     },
@@ -159,5 +149,10 @@
     340,
     317
   ],
-  "balanceReviewPending": []
+  "balanceReviewPending": [],
+  "selfBuffRevision": {
+    "decision": 292,
+    "canonicalRef": "self-buff-policy.json",
+    "notes": "Attack Aura / Defense Aura, War Cry, Rapid Shot and Reflect Damage converted. Existing selected Accuracy/Vicious/Holy Armor suppress only. Tactical modes unchanged."
+  }
 }

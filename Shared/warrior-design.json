@@ -1179,14 +1179,15 @@
       "tierException": "Gladiator level 25 fills migrated Vicious Stance vacancy; Dreadnought level 35 remains under 266."
     },
     "convertedSharedTalentRef": "global-design-rules.json#rules.accuracyViciousStanceTalentPair",
-    "passiveConversionRef": "global-design-rules.json#rules.passiveConversions"
+    "passiveConversionRef": "global-design-rules.json#rules.passiveConversions",
+    "warCryFallbackRef": "self-buff-policy.json#fallbacks.78"
   },
   "human": {
     "warrior": {
       "id": 1,
       "Q": "Power Smash / Wild Sweep contextual",
       "W": "Stun Attack",
-      "E": "War Cry",
+      "E": "vacant",
       "D": "Battle Roar",
       "talents15Ref": "global-design-rules.json#rules.accuracyViciousStanceTalentPair.sharedOfferSets.warriorLevel15"
     },
@@ -1194,7 +1195,7 @@
       "id": 2,
       "Q": "Triple Slash / Double Sonic Slash / Triple Sonic Slash by charges",
       "W": "Sonic Blaster",
-      "E": "War Cry",
+      "E": "Lionheart (only if selected)",
       "D": "Sonic Focus",
       "weapon": "dual swords",
       "talents25": [
@@ -1202,7 +1203,8 @@
         "Final Frenzy",
         "Lionheart"
       ],
-      "finalFrenzyTalentRef": "warrior-design.json#sharedRules.finalFrenzySpecialization"
+      "finalFrenzyTalentRef": "warrior-design.json#sharedRules.finalFrenzySpecialization",
+      "lionheartTriggerRef": "self-buff-policy.json#classOverrides.gladiatorLionheart"
     },
     "warlord": {
       "id": 3,
@@ -1275,7 +1277,8 @@
           264
         ],
         "status": "all three choices approved; balance/generator/runtime pending"
-      }
+      },
+      "warCryRef": "self-buff-policy.json#classOverrides.duelistWarCry"
     },
     "dreadnought": {
       "id": 89,

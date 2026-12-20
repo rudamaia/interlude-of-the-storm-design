@@ -1,0 +1,44 @@
+# Self-buff families — decision 292
+
+[Canonical policy and complete source audit](../../Shared/self-buff-policy.json)
+
+A generic self-only buff with an equivalent support buff becomes a weaker automatic fallback.
+It consumes no MP and has no action binding. When an active allied/provider buff successfully
+applies a positive modifier in the same family, the fallback contribution is suppressed.
+It automatically resumes when the last such modifier disappears. Learning, selected talent,
+rank, weapon predicates and genuine native masteries are preserved.
+
+| Skill | Former bonus | Fallback bonus | Example active suppressor |
+|---|---|---|---|
+| Attack Aura | +8 / +12% P.Atk | +4 / +6% | Might |
+| Defense Aura | +8 / +12% P.Def | +4 / +6% | Shield |
+| War Cry | +20 / +25% P.Atk | +5 / +7% | Might |
+| Rapid Shot | +8 / +12% bow attack speed | +4 / +6% | Haste |
+| Reflect Damage (selected talent) | 10 / 15 / 20% | 5 / 7.5 / 10% eligible melee basics | Chant of Revenge |
+| Accuracy (selected talent) | +2 (decision 284) | unchanged | Guidance |
+| Vicious Stance (selected talent) | 60% of old flat critical damage per rank | unchanged | Death Whisper |
+| Holy Armor (selected talent) | 5 / 8% Dark resistance | unchanged | Unholy Resistance |
+
+These are design baselines, not measured live-match values. The canonical policy enumerates
+all qualifying providers, including songs, dances, chants and positive components of composite
+buffs. Only the strongest eligible fallback per family wins; no fallback stacks with an active
+provider. Active-provider stacking rules are unchanged. A failed cast does not suppress anything.
+A permanent passive talent remains selected even while its effect is suppressed.
+
+**Distinct abilities remain distinct:** tactical bursts, tradeoffs, conditional modes and class
+identity effects (Dash, Majesty, Thrill Fight, Snipe, Riposte Stance, Focus Attack) are not
+generic fallback buffs. Guard Stance and Shield Fortress remain the existing unique defensive
+passive evolution. Targetable/party buffs remain active. No new skill is granted merely because
+it appeared in the source tree.
+
+**Reviewed exceptions:** Gladiator Lionheart becomes a selected-only unique E action because
+War Cry is no longer activated; Duelist retains the existing Riposte trigger and intrinsic
+Master of Combat, without the duplicated War Cry adaptation. Rapid Shot has no binding; selected
+Snipe keeps Hold D. Dark Fighter and dancer descendants retain both aura fallbacks without inputs,
+and the active dance groups are unchanged.
+
+The source audit covers 602 skill identities, 89 self/non-passive or targetable buff candidates:
+5 reviewed conversions, 3 previously converted passives now also suppressed, 12 source-only
+fallbacks, 63 retained distinct abilities, 3 exclusions, 3 targetable/non-self-only abilities.
+Source-only fallbacks have proposed magnitude policies, not approved playable acquisition.
+Future support-class reviews must tune the actual delivered buffs against these families.

@@ -1,8 +1,19 @@
 # Interlude of the Storm
-Game design source of truth, decision rationale, class progression and continuation handoff.
 
-- [Design principles](DESIGN-PRINCIPLES.md) and [decision history](DECISION-LOG.md)
-- [Human Fighter](HUMAN-FIGHTER.md) and [Dark Fighter](DARK-FIGHTER.md)
-- [Progression matrix](PROGRESSION-TABLE.md) and [shared equipment IDs](fighter-gear.tsv)
-- [Human equipment](HumanFighter/GEAR.md) and [Dark Fighter equipment](DarkFighter/GEAR.md)
-- [Continuation notes](HANDOFF.md) and [balance backlog](BALANCING.md)
+Design source of truth for a class-based MOBA. [Open the interactive design wiki](https://rudamaia.github.io/interlude-of-the-storm-design/).
+
+## Where to find things
+
+| Purpose | Location |
+|---|---|
+| Current rules and class families | [Shared](Shared/README.md) |
+| Human and Dark Fighter | [Human](docs/design/human-fighter.md) · [Dark](docs/design/dark-fighter.md) |
+| Self-buffs and suppression | [Shared family policy](docs/design/self-buff-families.md) |
+| Global principles | [Design principles](docs/design/principles.md) |
+| Full progression | [Progression matrix](PROGRESSION-TABLE.md) — historical generator sections plus current overrides |
+| Owner decisions | [Decision log](docs/history/decisions.md) |
+| Balance and research | [Backlog](docs/balance/backlog.md) · [Reference](Reference/README.md) |
+| Continuation and file migration | [Handoff](docs/maintenance/handoff.md) · [path map](docs/maintenance/path-map.json) |
+| Validation and site build | [tools/design](tools/design/README.md) · [wiki](wiki/README.md) |
+
+**Design only.** Source availability across 89 classes is not approval; 27 Human/Dark Fighter class records are reviewed but not certified playable. The implementation agent owns the separate Unity checkout. No runtime implementation or generated playable export is part of this repository's latest work.

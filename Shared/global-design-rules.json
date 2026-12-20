@@ -449,7 +449,22 @@
           "requiresTalent": false
         }
       },
-      "gameplayValidationPending": true
+      "gameplayValidationPending": true,
+      "suppressionRef": "self-buff-policy.json#fallbacks"
+    },
+    "selfBuffFallbacks": {
+      "decision": 292,
+      "canonicalRef": "self-buff-policy.json",
+      "operation": "fallback_passive",
+      "zeroMp": true,
+      "manualInput": false,
+      "suppressByMatchingActiveProviderComponent": true,
+      "automaticResume": true,
+      "noFallbackStacking": true,
+      "preserveUniqueActiveAndNaturalMasteries": true,
+      "noSourceOnlyPlayableGrant": true,
+      "scope": "all eligible lineages; source policy applies to future designs",
+      "noUnityIntegration": true
     }
   },
   "pending": [

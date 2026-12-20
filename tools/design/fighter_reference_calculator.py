@@ -2,7 +2,7 @@
 """Reference equipment/mastery calculator; not runtime eligibility or combat engine."""
 import csv, json, math
 from pathlib import Path
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parents[2] / "Reference" / "fighter"
 def rows(name, sep=','):
     with (ROOT/name).open() as f: return list(csv.DictReader(f, delimiter=sep))
 def load(name): return json.loads((ROOT/name).read_text())

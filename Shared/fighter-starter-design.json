@@ -9,7 +9,8 @@
     204,
     205,
     239,
-    256
+    256,
+    292
   ],
   "skills": [
     {
@@ -118,7 +119,8 @@
       "approvedClasses": [
         31
       ],
-      "rule": "Auxiliary 2"
+      "rule": "Natural fallback passive; see canonical suppression policy",
+      "canonicalRef": "self-buff-policy.json#fallbacks.77"
     },
     {
       "id": 91,
@@ -130,7 +132,8 @@
       "approvedClasses": [
         31
       ],
-      "rule": "Auxiliary 4"
+      "rule": "Natural fallback passive; see canonical suppression policy",
+      "canonicalRef": "self-buff-policy.json#fallbacks.91"
     },
     {
       "id": 294,
@@ -168,20 +171,24 @@
   },
   "naturalDarkFighter": {
     "77": {
-      "role": "natural active buff",
-      "auxiliary": 2,
+      "role": "natural fallback passive",
+      "auxiliary": null,
       "decisions": [
         202,
         239
-      ]
+      ],
+      "decision292": true,
+      "canonicalRef": "self-buff-policy.json#fallbacks.77"
     },
     "91": {
-      "role": "natural active buff",
-      "auxiliary": 4,
+      "role": "natural fallback passive",
+      "auxiliary": null,
       "decisions": [
         203,
         239
-      ]
+      ],
+      "decision292": true,
+      "canonicalRef": "self-buff-policy.json#fallbacks.91"
     },
     "294": {
       "role": "natural passive",
