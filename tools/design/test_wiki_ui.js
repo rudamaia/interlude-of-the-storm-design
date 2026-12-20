@@ -45,3 +45,7 @@ assert(shell.includes('id="toggleClasses"')&&shell.includes('aria-expanded="true
 assert(!fs.readFileSync(path.join(dir,'wiki/styles.css'),'utf8').includes('.atlas-view aside{display:none}'));
 assert(evalJS('navigationOpen')===true);
 console.log('Class navigation visible by default');
+assert.equal((html.match(/class="stage-kit"/g)||[]).length,27);
+assert(detail.indexOf('id="classBar"')<detail.indexOf('id="class-timeline"'));
+for(const id of ['class-kit','class-talents','class-gear','class-passives','class-timeline'])assert(detail.includes('id="'+id+'"'));
+console.log('Integrated class bar, talents, equipment, passives and timeline passed');

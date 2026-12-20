@@ -117,6 +117,16 @@ function transition(c){
  const weapons=parent.weapons.join(' / ')===c.weapons.join(' / ')?c.weapons.join(' / '):parent.weapons.join(' / ')+' → '+c.weapons.join(' / ');
  return '<div class="transition-card"><div class="event-meta"><span class="event-type">Evolução</span> Lv '+c.level+'</div><strong>'+e(parent.name)+' → '+e(c.name)+'</strong><div class="transition-effects"><small>Armas</small><span>'+e(weapons)+'</span><small>Alterações de ações</small><span>'+e(changed.map(s=>s.key+' '+(s.label??name(s.id))).join(' · ')||'Kit mantido')+'</span></div></div>';
 }
+function compactBar(c){
+ function item(g){
+  const choices=[...g.tap.map(s=>[s,'Tap']),...g.hold.map(s=>[s,'Hold'])];
+  const label=choices.map(([s,mode])=>mode+' '+(s.label??name(s.id))+(s.weapons?.length?' ('+s.weapons.join('/')+')':'')).join(' · ');
+  const seen=new Set();
+  const icons=choices.filter(([s])=>s.id&&!seen.has(s.id)&&seen.add(s.id)).map(([s])=>icon(s.id)).join('');
+  return '<div class="mini-key '+(choices.length?'':'vacant')+'" title="'+e(label||'Livre')+'"><kbd>'+e(g.key)+'</kbd><div class="mini-icons">'+(icons||'<span>—</span>')+'</div><small>'+e(choices.length===1?(choices[0][0].label??name(choices[0][0].id)):choices.length?choices.length+' variantes':'Livre')+'</small></div>';
+ }
+ return '<div class="stage-kit"><div class="stage-kit-head"><strong>Barra de habilidades</strong><a href="#class/'+c.id+'">Ver classe →</a></div><div class="mini-bar">'+c.bar.slice(0,5).map(item).join('')+'</div><div class="mini-bar mini-aux">'+c.bar.slice(5).map(item).join('')+'</div><details class="stage-bar-full"><summary>Teclas, variantes e condições</summary>'+renderBar(c)+'</details></div>';
+}
 function timelineStage(c){
  if(!c.reviewed)return '';
  const parent=c.parent!=null?cls(c.parent):null;
@@ -146,7 +156,7 @@ function timelineStage(c){
  const gear=grade=>'<details class="stage-gear"><summary>Equipamentos '+grade+'</summary><div class="gear-list">'+gearCards(c,grade)+'</div></details>';
  const rows=[...events].sort((a,b)=>a[0]-b[0]).map(([lv,g])=>'<div class="timeline-row" data-level="'+lv+'">'+(g.gate.length?'<div class="timeline-event gate-event">'+g.gate.join('')+'</div>':'')+((g.active.length||g.passive.length)?'<div class="timeline-lanes"><div class="timeline-lane active-lane">'+g.active.join('')+'</div><div class="timeline-lane passive-lane">'+g.passive.join('')+'</div></div>':'')+(gradeFor[lv]?gear(gradeFor[lv]):'')+'</div>').join('');
  return '<section class="timeline-stage"><header class="stage-head"><div><h3>'+classLink(c)+'</h3><small>Lv '+c.level+'–'+endLevel(c)+' · '+e(c.weapons.join(' / '))+'</small></div><span class="stage-grade">'+gradeFor[c.level]+'</span></header>'+
- '<div class="timeline-body"><div class="timeline-column-labels"><span>Ativas</span><span>Passivas / talentos</span></div>'+rows+
+ compactBar(c)+'<div class="timeline-body"><div class="timeline-column-labels"><span>Ativas</span><span>Passivas / talentos</span></div>'+rows+
  (parent?'<details class="stage-delta"><summary>Herdadas e substituições</summary><p>'+e(c.slots.filter(s=>previous.has(slotIdentity(s))).map(s=>s.key+' '+(s.label??name(s.id))).join(' · ')||'Nenhuma ação idêntica.')+'</p>'+(removed.length?'<p>Saem ou evoluem: '+e(removed.map(s=>s.key+' '+(s.label??name(s.id))).join(' · '))+'</p>':'')+'</details>':'')+
  '</div></section>';
 }
@@ -192,15 +202,21 @@ function renderBar(c,weapon=''){
 function classPage(c){
  const path=c.ancestry.map(k=>classLink(cls(k))).join(' <span>›</span> ');
  let html='<div class="crumb">'+path+'</div>'+hero(c.name,(races[c.race]||c.race)+' · '+(c.reviewed?'Progressão de design e reconciliações aprovadas.':'Árvore fonte; as decisões de MOBA desta classe ainda não foram revisadas.'),'<div class="actions">'+suggestion('Design: '+c.name,'Classe #'+c.id+' — '+c.name+'\nMudança sugerida:\nRacional:')+'</div>','Classe '+c.id)+status(c);
- if(c.reviewed)html+='<h2>Timeline da build</h2><div class="timeline-route">'+c.ancestry.map(k=>timelineStage(cls(k))).join('')+'</div>';
- const next=children(c.id);if(next.length)html+='<h2>Próximas classes</h2><div class="pills">'+next.map(a=>'<a class="pill" href="#class/'+a.id+'">'+e(a.name)+'</a>').join('')+'</div>';
+ const next=children(c.id);
  if(c.reviewed){
-  html+='<h2>Equipamento</h2><div class="gear-list">'+gearCards(c,gradeFor[c.level])+'</div><div class="pills">'+[...c.weapons,...c.armor,'Shield: '+c.shield].map(v=>'<span class="pill">'+e(v)+'</span>').join('')+'</div>';
-  html+='<h2>Barra de habilidades</h2><p>Uma posição por tecla. Variantes dependem da arma, cargas ou tempo de pressão. Tap e Hold têm cooldowns independentes.</p>';
+  html+='<nav class="class-sections" aria-label="Seções da classe">'+[['class-kit','Barra de habilidades'],['class-talents','Talentos'],['class-gear','Equipamento'],['class-passives','Passivas'],['class-timeline','Timeline']].map(([id,label])=>'<button type="button" data-jump="'+id+'">'+label+'</button>').join('')+'</nav>';
+  html+='<section id="class-kit" class="class-section"><h2>Barra de habilidades</h2><p>Uma posição por tecla. Variantes dependem da arma, cargas ou tempo de pressão. Tap e Hold têm cooldowns independentes.</p>';
   if(c.weapons.length>1)html+='<label class="weapon-filter">Arma equipada <select id="barWeapon"><option value="">Todas as variantes</option>'+c.weapons.map(w=>'<option value="'+e(w)+'">'+e(w)+'</option>').join('')+'</select></label>';
-  html+='<div id="classBar">'+renderBar(c)+'</div>';
-  html+='<h2>Passivas naturais</h2><p>Registro de passivas da classe, com os fallbacks naturais reconciliados. Não confundir aquisição fonte com concessão automática.</p>'+pills([...new Set(c.natural)]);
-  if(c.fallbacks.length)html+='<h2>Fallbacks compartilhados</h2><p>Zero MP e nenhum botão. Talentos continuam exigindo seleção. Equipamento e rank continuam condicionando o efeito.</p>'+pills(c.fallbacks)+'<p><a href="#buffs">Ver as famílias de supressão →</a></p>';
+  html+='<div id="classBar">'+renderBar(c)+'</div></section>';
+  html+='<section id="class-talents" class="class-section"><h2>Talentos da build</h2><div class="talent-route">';
+  for(const k of c.ancestry){const a=cls(k);if(a.level===1){html+='<div class="talent-tier"><span>Lv 5 · Tattoo</span><small>Escolha de atributo</small></div>';continue}html+='<div class="talent-tier"><span>Lv '+a.tier+' · '+e(a.name)+'</span><small>Escolher uma opção</small><div class="talent-options">'+a.talents.map(id=>'<div class="talent-option">'+icon(id)+skillLink(id)+cardMetrics(id,'talent')+'</div>').join('')+'</div></div>'}
+  html+='</div></section>';
+  html+='<section id="class-gear" class="class-section"><h2>Equipamento</h2><div class="pills">'+[...c.weapons,...c.armor,'Shield: '+c.shield].map(v=>'<span class="pill">'+e(v)+'</span>').join('')+'</div><div class="gear-grades">'+Object.entries(gradeFor).map(([lv,grade])=>'<details class="stage-gear" '+(Number(lv)===c.level?'open':'')+'><summary>Lv '+lv+' · '+grade+'</summary><div class="gear-list">'+gearCards(c,grade)+'</div></details>').join('')+'</div></section>';
+  html+='<section id="class-passives" class="class-section"><h2>Passivas naturais</h2><p>Registro de passivas da classe, com os fallbacks naturais reconciliados. Não confundir aquisição fonte com concessão automática.</p>'+pills([...new Set(c.natural)]);
+  if(c.fallbacks.length)html+='<h3>Fallbacks compartilhados</h3><p>Zero MP e nenhum botão. Talentos continuam exigindo seleção. Equipamento e rank continuam condicionando o efeito.</p>'+pills(c.fallbacks)+'<p><a href="#buffs">Ver as famílias de supressão →</a></p>';
+  html+='</section>';
+  if(next.length)html+='<h2>Próximas classes</h2><div class="pills">'+next.map(a=>'<a class="pill" href="#class/'+a.id+'">'+e(a.name)+'</a>').join('')+'</div>';
+  html+='<section id="class-timeline" class="class-section"><h2>Timeline da build</h2><div class="timeline-route">'+c.ancestry.map(k=>timelineStage(cls(k))).join('')+'</div></section>';
  }else{html+='<div class="note">Nenhum talento, slot, nível de match ou concessão criada automaticamente. Abaixo estão apenas os dados de aquisição da fonte.</div>'}
  html+='<h2>Aquisição original por etapa</h2><p>Níveis da fonte, não níveis de partida do MOBA. Abra os ancestrais para examinar sua contribuição.</p>';
  for(const k of c.ancestry){const a=cls(k);html+='<details class="family" '+(a.id===c.id?'open':'')+'><summary>'+e(a.name)+' · '+a.sourceRows.length+' registros</summary>'+rankTable(a.sourceRows)+'</details>'}
@@ -269,6 +285,7 @@ function render(){
  for(const a of document.querySelectorAll('.top nav a')){const active=a.getAttribute('href')==='#'+(section==='class'?'classes':section==='skill'?'skills':section);if(active)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')}
  root.innerHTML=section==='class'&&C[id]?classPage(C[id]):section==='skill'?skillPage(id):section==='skills'?skills():section==='buffs'?buffs():section==='rules'?rules():overview();
  if(section==='class'&&C[id]?.reviewed){const select=document.querySelector('#barWeapon');if(select)select.addEventListener('change',()=>{document.querySelector('#classBar').innerHTML=renderBar(C[id],select.value)})}
+ for(const button of document.querySelectorAll('[data-jump]'))button.addEventListener('click',()=>document.getElementById(button.dataset.jump)?.scrollIntoView({behavior:'smooth',block:'start'}));
  if(section==='skills'){renderSkillList();document.querySelector('#skillSearch').addEventListener('input',renderSkillList)}
  showTree();window.scrollTo(0,0);
 }
