@@ -515,3 +515,9 @@ Effective Assassin auxiliary order: 1 Accuracy, 2 Vicious Stance, 3 Attack Aura,
 At first profession, Rogue (7) and Assassin (35) retain Q tap Mortal Blow (16, dagger) and W tap Power Shot (56, bow); add Hold W Stunning Shot (101, bow) to both when eligible. Human Rogue alone receives Hold Q Bleed (96, dagger) under the explicit direction in 256. Do not infer Bleed for Assassin or Elf approval. Preserve source rank/acquisition and weapon predicates, independent tap/hold cooldown and MP costs (254). Existing E/D and higher-class specialized kits remain unchanged; no automatic inherited slot override or additional grant. Rapid Shot placement still pending. Generator and runtime integration pending.
 
 Effective level-10 Q/W: Rogue Q Mortal Blow / Hold Q Bleed; W Power Shot / Hold W Stunning Shot. Assassin Q Mortal Blow; W Power Shot / Hold W Stunning Shot. E/D remain as previously approved. Generated legacy rows pending sync.
+
+
+### Owner correction associated with decision 278 — Power Break global exclusion (binding owner direction)
+Power Break (115) is excluded globally, across every class and race, overriding any historical active, hold, talent, inherited or combination reference. This extends the class-specific exclusion in decision 251; retain the source identity/effect evidence for provenance only. Remove the stale Assassin D binding; D is vacant pending decision 278 on Rapid Shot. Do not alter Hex, Phantom Cubic, Freezing Strike or other independently approved abilities, and do not infer an automatic replacement. No runtime integration yet.
+
+Effective Assassin D no longer contains Power Break. Historical generated rows are retained for audit until generator sync; no Power Break in playable export.

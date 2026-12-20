@@ -866,3 +866,9 @@ Validate promotion moves only Attack Aura's input without toggling its effect or
 At first profession, Rogue (7) and Assassin (35) retain Q tap Mortal Blow (16, dagger) and W tap Power Shot (56, bow); add Hold W Stunning Shot (101, bow) to both when eligible. Human Rogue alone receives Hold Q Bleed (96, dagger) under the explicit direction in 256. Do not infer Bleed for Assassin or Elf approval. Preserve source rank/acquisition and weapon predicates, independent tap/hold cooldown and MP costs (254). Existing E/D and higher-class specialized kits remain unchanged; no automatic inherited slot override or additional grant. Rapid Shot placement still pending. Generator and runtime integration pending.
 
 Verify correct dagger/bow gating, hold selection, independent reuse, source unlock progression and promotion into specialized layouts. No new Assassin Bleed or inherited override.
+
+
+### Owner correction associated with decision 278 — Power Break global exclusion (binding owner direction)
+Power Break (115) is excluded globally, across every class and race, overriding any historical active, hold, talent, inherited or combination reference. This extends the class-specific exclusion in decision 251; retain the source identity/effect evidence for provenance only. Remove the stale Assassin D binding; D is vacant pending decision 278 on Rapid Shot. Do not alter Hex, Phantom Cubic, Freezing Strike or other independently approved abilities, and do not infer an automatic replacement. No runtime integration yet.
+
+Verify global exclusion on all class grants and inherited or combined skills, including any stale debuff handlers. Preserve unrelated approved effects; do not use the historical Power Break formula as playable balance authority.

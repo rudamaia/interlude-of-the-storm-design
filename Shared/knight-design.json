@@ -397,7 +397,9 @@
           "classId": 33,
           "firstLevel": 40
         }
-      ]
+      ],
+      "designStatus": "excluded globally",
+      "decision": 278
     },
     {
       "id": 103,

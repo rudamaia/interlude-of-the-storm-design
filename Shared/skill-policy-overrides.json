@@ -367,6 +367,17 @@
         ],
         "ref": "dagger-design.json#shared.assassinationSpecialization"
       }
+    ],
+    "115": [
+      {
+        "scope": "global",
+        "state": "excluded",
+        "decisions": [
+          251,
+          278
+        ],
+        "ref": "global-design-rules.json#rules.powerBreakExclusion"
+      }
     ]
   }
 }

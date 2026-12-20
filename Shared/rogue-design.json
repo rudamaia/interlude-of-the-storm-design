@@ -513,7 +513,9 @@
       ],
       "firstLevel": {
         "35": 32
-      }
+      },
+      "designStatus": "excluded globally",
+      "decision": 278
     },
     {
       "skillId": 129,
@@ -565,6 +567,7 @@
         312
       ],
       "excluded": [
+        115,
         129
       ],
       "proposalOnlyPair": {
@@ -687,16 +690,16 @@
         35
       ],
       "skillIds": [
-        99,
-        115
+        99
       ],
       "slot": "D",
       "decisions": [
         25,
         256,
-        277
+        277,
+        278
       ],
-      "status": "unresolved; shared Rapid Shot acquisition and D binding pending; Assassin already has Power Break on D"
+      "status": "Rapid Shot availability/binding pending; Power Break excluded globally, D otherwise vacant in both roots"
     }
   ],
   "precedenceNotes": [

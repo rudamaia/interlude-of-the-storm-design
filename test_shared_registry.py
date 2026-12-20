@@ -37,6 +37,14 @@ class SharedRegistryTests(unittest.TestCase):
         self.assertEqual(sr.active_policies(self.registry, 130, 89)[0]["state"], "approved_policy_reference")
         self.assertEqual(sr.active_policies(self.registry, 130, 88), [])
 
+    def test_power_break_globally_excluded(self):
+        for cid in self.hierarchy["classes"]:
+            rules = sr.active_policies(self.registry, 115, int(cid))
+            self.assertEqual(rules[0]["state"], "excluded")
+            self.assertEqual(rules[0]["scope"], "global")
+        self.assertTrue(any(f["kind"] == "legacy_policy_conflict" and f["skillId"] == 115
+                            and f["classId"] == 35 for f in self.report["findings"]))
+
     def test_global_lethal_and_shadows_precedence(self):
         for sid in (343, 344):
             self.assertEqual(sr.active_policies(self.registry, sid, 93)[0]["decisions"], [54, 55, 56, 57])

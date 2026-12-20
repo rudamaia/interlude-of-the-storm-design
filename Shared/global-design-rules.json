@@ -159,6 +159,16 @@
         "90": "D",
         "91": "R"
       }
+    },
+    "powerBreakExclusion": {
+      "decision": 278,
+      "ownerCorrection": true,
+      "sourceId": 115,
+      "scope": "global",
+      "excluded": true,
+      "preserveSourceEvidence": true,
+      "noReplacementImplied": true,
+      "supersedesClassSpecificRestriction": 251
     }
   },
   "pending": [

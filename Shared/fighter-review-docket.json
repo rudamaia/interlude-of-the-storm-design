@@ -105,23 +105,24 @@
     "No automatic choice or playable export; preserve existing decisions until individual replacements are approved."
   ],
   "nextDecisionProposal": {
-    "alternative": "B: Rapid Shot on D tap for Rogue and Hold D for Assassin, preserving Assassin Power Break on D tap. C: keep existing first-profession D layouts; no root Rapid Shot grant.",
+    "alternative": "B: keep D empty in both roots; Rapid Shot remains approved in Hawkeye/Sagittarius only.",
     "balancePending": true,
     "classIds": [
       7,
       35
     ],
     "noAutomaticDescendantOverrides": true,
+    "powerBreakExcludedGlobally": true,
     "priorDecisions": [
       25,
       254,
       256,
-      277
+      277,
+      278
     ],
     "proposedBindings": {
       "35": {
         "D": {
-          "hold": 115,
           "tap": 99
         }
       },
@@ -133,17 +134,26 @@
     },
     "proposedDecision": 278,
     "question": "Should bow-only Rapid Shot be available on the first-profession Rogue and Assassin D bar?",
-    "rationale": "Source eligibility includes both roots, and no existing approval gives root Rapid Shot. Common D tap preserves muscle memory and Hawkeye D continuity. Keep existing advanced specialized layouts unchanged; subsequent evolution, timing and balance require separate review.",
-    "recommended": "A: Rapid Shot on D tap in both roots; move Assassin Power Break to Hold D without changing its effect. Keep Human Rogue E Dash and Assassin E Freezing Strike. Bow-only eligibility and source acquisition preserved.",
+    "rationale": "Owner explicitly excluded Power Break globally; no longer any D conflict. Rapid Shot source eligibility verified in both roots, grant pending. Preserve existing descendant layouts.",
+    "recommended": "A: Rapid Shot on D tap in both roots when bow eligible; Assassin Power Break is globally excluded; Hold D empty.",
     "replacement": null,
     "reviewKind": "rogue_rapid_shot_review",
+    "revision": 2,
     "skillIds": [
-      99,
-      115
+      99
     ],
     "sourceEligible": true,
     "status": "not approved"
   },
+  "ownerCorrections": [
+    {
+      "decision": 278,
+      "effect": "exclude Power Break from all classes",
+      "scope": "global",
+      "sourceId": 115,
+      "status": "binding owner direction"
+    }
+  ],
   "rejectedTalentProposals": [
     {
       "classId": 109,
@@ -296,14 +306,14 @@
       "decisions": [
         25,
         256,
-        277
+        277,
+        278
       ],
       "skillIds": [
-        99,
-        115
+        99
       ],
       "slot": "D",
-      "status": "unresolved; shared Rapid Shot acquisition and D binding pending; Assassin already has Power Break on D"
+      "status": "Rapid Shot availability/binding pending; Power Break excluded globally, D otherwise vacant in both roots"
     }
   ],
   "schemaVersion": 1,

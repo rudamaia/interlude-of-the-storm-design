@@ -2,14 +2,14 @@
   "counts": {
     "directSourceRows": 13798,
     "findingsByKind": {
-      "legacy_policy_conflict": 39,
+      "legacy_policy_conflict": 40,
       "outside_source_ancestry_review": 6,
       "repeated_legacy_talent_id": 3
     },
     "legacyClassesAudited": 27,
     "resolvedClassSkillRanks": 35664,
     "sameNameDistinctIdGroups": 7,
-    "skillsWithPolicyReferences": 28,
+    "skillsWithPolicyReferences": 29,
     "sourceClasses": 89,
     "sourceSkillIds": 602
   },
@@ -513,6 +513,20 @@
       "role": "active",
       "roster": "DarkFighter/classes.json",
       "skillId": 110
+    },
+    {
+      "classId": 35,
+      "decisions": [
+        251,
+        278
+      ],
+      "kind": "legacy_policy_conflict",
+      "names": [
+        "Power Break"
+      ],
+      "role": "active",
+      "roster": "DarkFighter/classes.json",
+      "skillId": 115
     },
     {
       "classId": 37,

@@ -186,7 +186,9 @@
       "eligible": [
         34,
         107
-      ]
+      ],
+      "designStatus": "excluded globally",
+      "decision": 278
     },
     {
       "id": 122,

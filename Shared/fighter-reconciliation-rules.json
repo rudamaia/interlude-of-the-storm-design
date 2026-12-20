@@ -188,6 +188,15 @@
         252
       ],
       "disposition": "remove Vengeance; decision 240 reserves Hold Q for Aura of Hate, exact inherited binding/acquisition review pending"
+    },
+    {
+      "classId": 35,
+      "skillId": 115,
+      "legacyBinding": "D",
+      "decisions": [
+        278
+      ],
+      "disposition": "global removal; D empty until Rapid Shot decision, no replacement implied"
     }
   ],
   "limitations": [
@@ -453,19 +462,19 @@
         35
       ],
       "skillIds": [
-        99,
-        115
+        99
       ],
       "priorDecisions": [
         25,
         254,
         256,
-        277
+        277,
+        278
       ],
       "question": "Should bow-only Rapid Shot be available on the first-profession Rogue and Assassin D bar?",
-      "recommended": "A: Rapid Shot on D tap in both roots; move Assassin Power Break to Hold D without changing its effect. Keep Human Rogue E Dash and Assassin E Freezing Strike. Bow-only eligibility and source acquisition preserved.",
-      "alternative": "B: Rapid Shot on D tap for Rogue and Hold D for Assassin, preserving Assassin Power Break on D tap. C: keep existing first-profession D layouts; no root Rapid Shot grant.",
-      "rationale": "Source eligibility includes both roots, and no existing approval gives root Rapid Shot. Common D tap preserves muscle memory and Hawkeye D continuity. Keep existing advanced specialized layouts unchanged; subsequent evolution, timing and balance require separate review.",
+      "recommended": "A: Rapid Shot on D tap in both roots when bow eligible; Assassin Power Break is globally excluded; Hold D empty.",
+      "alternative": "B: keep D empty in both roots; Rapid Shot remains approved in Hawkeye/Sagittarius only.",
+      "rationale": "Owner explicitly excluded Power Break globally; no longer any D conflict. Rapid Shot source eligibility verified in both roots, grant pending. Preserve existing descendant layouts.",
       "sourceEligible": true,
       "noAutomaticDescendantOverrides": true,
       "balancePending": true,
@@ -477,13 +486,23 @@
         },
         "35": {
           "D": {
-            "tap": 99,
-            "hold": 115
+            "tap": 99
           }
         }
       },
-      "replacement": null
-    }
+      "replacement": null,
+      "revision": 2,
+      "powerBreakExcludedGlobally": true
+    },
+    "ownerCorrections": [
+      {
+        "decision": 278,
+        "sourceId": 115,
+        "scope": "global",
+        "status": "binding owner direction",
+        "effect": "exclude Power Break from all classes"
+      }
+    ]
   },
   "rejectedTalentProposals": [
     {

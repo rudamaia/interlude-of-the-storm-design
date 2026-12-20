@@ -140,11 +140,16 @@ def compile_review(root):
                        for cid, ids in [(7,[16,56,96,101]),(35,[16,56,101])] for sid in ids),
                    "approved Rogue Q/W input mapping changed")
     if proposal.get("reviewKind") == "rogue_rapid_shot_review":
-        shared.require(not pending and proposal["classIds"] == [7,35] and proposal["skillIds"] == [99,115] and
-                       proposal["proposedBindings"] == {"7":{"D":{"tap":99}},"35":{"D":{"tap":99,"hold":115}}} and
+        shared.require(not pending and proposal["classIds"] == [7,35] and proposal["skillIds"] == [99] and
+                       proposal["proposedBindings"] == {"7":{"D":{"tap":99}},"35":{"D":{"tap":99}}} and
                        proposal["noAutomaticDescendantOverrides"] and proposal["balancePending"] and
                        any(x["slot"] == "D" and x["classes"] == [7,35] for x in rogue["controlConflicts"]) and
                        all(any(k.startswith("99:") for k in resolved[str(cid)]["skills"]) for cid in (7,35)) and
+                       proposal["powerBreakExcludedGlobally"] and proposal["revision"] == 2 and
+                       all(any(x["state"] == "excluded" and x["scope"] == "global"
+                               for x in shared.active_policies(registry, 115, int(cid))) for cid in resolved) and
+                       any(x["classId"] == 35 and x["skillId"] == 115 and x["legacyBinding"] == "D"
+                           for x in rules["excludedActiveSlots"]) and
                        any(x["id"] == 115 and x["key"] == "D" for x in rows[35]["skills"]) and
                        not any(x["key"] == "D" for x in rows[7]["skills"]),
                        "Rapid Shot proposal lacks eligible source or existing D binding")
@@ -225,6 +230,7 @@ def compile_review(root):
         "advancedDefensiveVariantReviews": defense,
         "deferredUltimateReview": ultimate_review,
         "lastApprovedDecision": progress["lastApprovedDecision"],
+        "ownerCorrections": progress.get("ownerCorrections", []),
         "nextDecisionProposal": proposal,
         "limitations": [
             "Candidate screening uses known passive type, source ancestry and reviewed weapon compatibility; source-only entries are separated from legacy passives. It is not exhaustive or approval.",

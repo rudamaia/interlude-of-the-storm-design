@@ -320,13 +320,13 @@
     "byDisposition": {
       "document_approved_adaptation": 3,
       "exclude_resting_recovery": 16,
-      "remove_excluded_active": 3,
+      "remove_excluded_active": 4,
       "replace_with_approved_individual_talent": 14,
       "replace_with_approved_talent_set": 4,
       "retire_starter_talent": 6,
       "superseded_starter_tier": 2
     },
-    "legacyAuditFindingsReconciled": 48,
+    "legacyAuditFindingsReconciled": 49,
     "legacyStarterTalentsRetired": 6,
     "pendingTalentReviews": 0
   },
@@ -1079,6 +1079,25 @@
       "role": "active",
       "roster": "DarkFighter/classes.json",
       "skillId": 110
+    },
+    {
+      "classId": 35,
+      "decisions": [
+        251,
+        278
+      ],
+      "disposition": "remove_excluded_active",
+      "instruction": "global removal; D empty until Rapid Shot decision, no replacement implied",
+      "kind": "legacy_policy_conflict",
+      "names": [
+        "Power Break"
+      ],
+      "resolutionDecisions": [
+        278
+      ],
+      "role": "active",
+      "roster": "DarkFighter/classes.json",
+      "skillId": 115
     },
     {
       "classId": 37,
