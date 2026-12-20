@@ -552,7 +552,8 @@
       "sourceId": 217,
       "decisions": [
         208,
-        260
+        260,
+        262
       ],
       "approvedTalentOffers": [
         {
@@ -561,6 +562,10 @@
         },
         {
           "classId": 90,
+          "tier": 35
+        },
+        {
+          "classId": 91,
           "tier": 35
         }
       ],
@@ -662,15 +667,16 @@
     "hellKnight": {
       "classId": 91,
       "talents35": {
-        "status": "two choices approved; one pending",
+        "status": "all three choices approved; balance/generator/runtime pending",
         "choices": [
           147,
           429,
-          null
+          217
         ],
         "decisions": [
           200,
-          261
+          261,
+          262
         ]
       }
     }

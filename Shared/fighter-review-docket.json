@@ -38,14 +38,14 @@
   ],
   "counts": {
     "advancedDefensiveVariantReviews": 3,
-    "classesWithPendingTalents": 7,
-    "pendingTalentIssues": 9,
+    "classesWithPendingTalents": 6,
+    "pendingTalentIssues": 8,
     "rogueInputConflictGroups": 4
   },
   "lastApprovedDecision": {
     "classId": 91,
-    "decision": 261,
-    "sourceId": 429,
+    "decision": 262,
+    "sourceId": 217,
     "tier": 35
   },
   "limitations": [
@@ -55,19 +55,18 @@
     "No automatic choice or playable export; preserve existing decisions until individual replacements are approved."
   ],
   "nextDecisionProposal": {
-    "alternative": "review a distinct eligible alternative before selecting",
-    "classId": 91,
+    "alternative": "review another eligible candidate",
+    "classId": 88,
     "priorDecisions": [
       208,
-      260,
-      261
+      231
     ],
-    "proposedDecision": 262,
-    "question": "Use Sword Blunt Mastery as final level-35 Hell Knight talent?",
-    "rationale": "offensive build matches Hell Knight combat identity and differs from physical/shield and magical defense",
-    "recommended": "reuse existing natural P.Atk contribution specialization for eligible Hell Knight",
+    "proposedDecision": 263,
+    "question": "Use Dual Weapon Mastery as a level-35 Duelist talent?",
+    "rationale": "natural eligible blade specialization, weapon-matched and distinct from retained Skill Mastery",
+    "recommended": "reuse the already approved Bladedancer specialization of natural dual-sword P.Atk contribution",
     "replacement": null,
-    "sourceId": 217,
+    "sourceId": 144,
     "status": "not approved"
   },
   "rogueInputConflicts": [
@@ -275,51 +274,6 @@
         },
         {
           "classId": 89,
-          "decision": 232,
-          "reason": "natural-only talent",
-          "retiredSkillId": 329
-        }
-      ],
-      "sameNameAsExistingTalentReview": [],
-      "selectedReplacement": null,
-      "sourceOnlyCandidatesRequireEligibilityReview": []
-    },
-    {
-      "approvedIndividualChoices": [
-        {
-          "name": "Knighthood",
-          "sourceId": 429
-        }
-      ],
-      "classId": 91,
-      "className": "Hell Knight",
-      "eligibleLegacyPassiveCandidates": [
-        {
-          "names": [
-            "Sword Blunt Mastery"
-          ],
-          "sourceId": 217,
-          "state": "candidate_only"
-        },
-        {
-          "names": [
-            "Heavy Armor Mastery"
-          ],
-          "sourceId": 232,
-          "state": "candidate_only"
-        },
-        {
-          "names": [
-            "Final Fortress"
-          ],
-          "sourceId": 291,
-          "state": "candidate_only"
-        }
-      ],
-      "incompatibleWeaponCandidatesExcludedFromScreening": [],
-      "issues": [
-        {
-          "classId": 91,
           "decision": 232,
           "reason": "natural-only talent",
           "retiredSkillId": 329

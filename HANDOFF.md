@@ -687,3 +687,9 @@ Next proposed decision (not approved): Hell Knight level-35 Knighthood (429), re
 Add Knighthood (429) as a level-35 Hell Knight (91) talent by reusing the shared specialization approved for Shillien Templar and Phoenix Knight (253/258). Double the natural P.Def and shield-defense contribution, preserving heavy armor and equipped shield predicates, natural ranks and distinct Shield Mastery block-rate mechanics. Retain the existing Magic Resistance talent (200). The final level-35 alternative remains pending. Wisdom and Health stay natural only. Balance, playable generator and legacy runtime synchronization pending.
 
 Next proposed decision (not approved): Hell Knight level-35 Sword Blunt Mastery (217), reusing the same offensive natural contribution under 208/260. Eligibility and matching weapon predicate checked. Nine replacement issues remain, seven affected classes. All three deterministic checks and 24 tests passed. No Unity change.
+
+
+### Decision 262 — Hell Knight Sword Blunt Mastery (owner approved, option A)
+Add Sword Blunt Mastery (217) as the final level-35 Hell Knight (91) talent, reusing the specialization approved in 208/260: add 100% of natural flat P.Atk contribution, preserving sword/blunt predicate and natural rank progression without doubling total P.Atk. Hell Knight level-35 mutually exclusive choices are Magic Resistance (147), Knighthood (429) and Sword Blunt Mastery (217). Preserve earlier Shield Mastery and natural Wisdom/Health. All three choices approved; control review, balance and playable generator/runtime sync remain pending.
+
+Next proposal (not approved): Duelist level-35 Dual Weapon Mastery (144), reusing the Bladedancer natural dual-sword P.Atk specialization from 208/231. Source ancestry and reviewed weapon predicate support eligibility. Eight replacement issues remain across six classes; all three deterministic checks and 24 tests pass. No Unity change.

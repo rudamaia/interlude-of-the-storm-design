@@ -274,29 +274,43 @@
         261
       ],
       "note": "Audit linkage only; unordered choices; natural Wisdom remains."
+    },
+    {
+      "classId": 91,
+      "tier": 35,
+      "legacyVacancyId": 329,
+      "choice": {
+        "sourceId": 217,
+        "name": "Sword Blunt Mastery"
+      },
+      "decisions": [
+        208,
+        260,
+        262
+      ],
+      "note": "Audit linkage only; unordered choices; natural Health remains."
     }
   ],
   "reviewProgress": {
     "lastApprovedDecision": {
-      "decision": 261,
+      "decision": 262,
       "classId": 91,
-      "sourceId": 429,
+      "sourceId": 217,
       "tier": 35
     },
     "nextDecisionProposal": {
       "status": "not approved",
-      "proposedDecision": 262,
-      "classId": 91,
-      "sourceId": 217,
+      "proposedDecision": 263,
+      "classId": 88,
+      "sourceId": 144,
       "priorDecisions": [
         208,
-        260,
-        261
+        231
       ],
-      "question": "Use Sword Blunt Mastery as final level-35 Hell Knight talent?",
-      "recommended": "reuse existing natural P.Atk contribution specialization for eligible Hell Knight",
-      "alternative": "review a distinct eligible alternative before selecting",
-      "rationale": "offensive build matches Hell Knight combat identity and differs from physical/shield and magical defense",
+      "question": "Use Dual Weapon Mastery as a level-35 Duelist talent?",
+      "recommended": "reuse the already approved Bladedancer specialization of natural dual-sword P.Atk contribution",
+      "alternative": "review another eligible candidate",
+      "rationale": "natural eligible blade specialization, weapon-matched and distinct from retained Skill Mastery",
       "replacement": null
     }
   }
