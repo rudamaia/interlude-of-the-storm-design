@@ -1,0 +1,30 @@
+'use strict';
+const fs=require('fs'),vm=require('vm'),assert=require('assert'),path=require('path');
+const dir=path.resolve(__dirname,'../..');
+const mock={innerHTML:'',value:'',addEventListener(){}};
+const sandbox={window:{addEventListener(){},scrollTo(){}},document:{body:{classList:{toggle(){}}},querySelector(){return mock},querySelectorAll(){return []}},location:{hash:'#classes'}};
+vm.createContext(sandbox);
+vm.runInContext(fs.readFileSync(path.join(dir,'_site/data.js'),'utf8'),sandbox);
+vm.runInContext(fs.readFileSync(path.join(dir,'wiki/app.js'),'utf8'),sandbox);
+const evalJS=s=>vm.runInContext(s,sandbox);
+const html=evalJS('overview()');
+assert.equal((html.match(/class="timeline-stage"/g)||[]).length,27);
+assert.equal((html.match(/class="transition-card"/g)||[]).length,25);
+assert(html.includes('Human Fighter → Warrior')&&html.includes('Human Fighter → Human Knight')&&html.includes('Human Fighter → Rogue'));
+assert(html.includes('icons/skills/3.png')&&html.includes('icons/gear/68.png'));
+assert(html.includes('C2 ref.')&&html.includes('Lv 40'));
+for(const id of [0,31,7,35]){
+ for(const weapon of ['','Sword','Dagger','Bow','Polearm']){
+  const bar=evalJS('renderBar(C['+id+'],'+JSON.stringify(weapon)+')');
+  assert.equal((bar.match(/class="key"/g)||[]).length,9);
+  if(id===0&&weapon==='Dagger'){assert(bar.includes('Mortal Blow'));assert(!bar.includes('Power Strike'))}
+ }
+}
+const detail=evalJS('classPage(C[88])');
+assert.equal((detail.match(/class="timeline-stage"/g)||[]).length,4);
+assert(detail.includes('classBar'));
+for(const id of evalJS('Object.keys(C).filter(id=>C[id].reviewed)')){
+ const levels=evalJS('rankEvents(C['+id+']).map(x=>x.lv)');
+ assert.deepStrictEqual(Array.from(levels),Array.from(levels).sort((a,b)=>a-b));
+}
+console.log('Wiki UI: 27 stages, 25 gates, icons, chronology, 20 weapon previews, class detail passed');

@@ -72,3 +72,21 @@ class WikiTests(unittest.TestCase):
         t=self.c['106']['bar']
         self.assertEqual([(g['tap'][0]['id'],g['hold'][0]['id']) for g in t[:5]],
                          [(28,18),(122,129),(401,352),(105,289),(402,279)])
+
+    def test_owned_asset_mapping(self):
+        from build_wiki import load_icon_assets, ROOT
+        import json
+        assets=load_icon_assets()
+        gear_map=json.loads((ROOT/'wiki/assets/gear-map.json').read_text())
+        skill_map=json.loads((ROOT/'wiki/assets/skill-map.json').read_text())
+        self.assertEqual(set(gear_map), set(assets['gear']))
+        self.assertEqual(set(skill_map), set(assets['skills']))
+        self.assertEqual({g['id'] for g in self.d['gear']}, set(assets['gear']))
+        for c in self.c.values():
+            if not c['reviewed']: continue
+            for s in c['slots']:
+                if 'id' in s: self.assertIn(str(s['id']),assets['skills'])
+            for sid in c['natural']+c['talents']+c['fallbacks']:
+                if sid.isdigit(): self.assertIn(sid,assets['skills'])
+            self.assertNotIn('226',c['natural'])
+            self.assertNotIn('148',c['natural'])

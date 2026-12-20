@@ -21,6 +21,7 @@ jobs:
       - run: python tools/design/shared_fighter_reconciliation.py --check
       - run: python tools/design/shared_fighter_review.py --check
       - run: python tools/design/build_wiki.py --output _site
+      - run: node tools/design/test_wiki_ui.js
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

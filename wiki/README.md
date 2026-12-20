@@ -1,20 +1,34 @@
 # Design Atlas
 
-Static GitHub Pages wiki. Built from the same shared registry, class hierarchy, roster
-records, reconciliation overlays and self-buff policy as the design repository. No copied
-skill definitions per class; class references use IDs. The source-only view explicitly
-does not grant playable skills.
+Static GitHub Pages wiki, generated from the shared registries and approved overlays.
+The primary view follows the owner's Project Diabo Docs screenshots: a centered base
+class, chronological active/passive lanes, transition cards, and parallel first-job
+branches. Deeper evolutions stay within their first-job column. Each reviewed class
+also has a detailed ancestry timeline and physical-key bar.
 
-The current class bar is a **legacy-reference projection with explicit overlays**, not a
-runtime export. Review class design, numerical tuning, acquisition and bindings before
-implementation. The exact requested visual reference (Project-Diabo-docs) was unavailable,
-so the wiki uses an original dark technical documentation layout.
+Class stages mark the designed kit, not unconditional grants. C2 rank events project
+the original source acquisition using the approved effective-level curve; exceptions,
+rank gating and numerical balance are not inferred as playable implementation.
+Unreviewed classes remain source-only.
+
+## Owned icon assets
+
+The owner confirmed ownership/purchase of the assets and directed reuse from the
+imported Fineage project `rudamaia/l2moba`, not the obsolete L2Assets repository.
+`assets/skill-map.json` is verified against `Skillgrp_Interlude.txt`;
+`assets/gear-map.json` maps the approved item IDs through `Weapongrp_interlude.txt`
+and `Armorgrp_interlude.txt`. Original PNGs from
+`l2-unity/Assets/Resources/Data/SysTextures/Icon/` are stored as base64 transport
+shards with source Git blob hashes. The build verifies and decodes them to static
+PNG files. No Unity or third-party database requests are required by the wiki.
+Custom composite skills without an original identity do not receive invented icons.
 
 Preview:
 ```sh
 python3 tools/design/build_wiki.py --output _site
+node tools/design/test_wiki_ui.js
 python3 -m http.server 8000 --directory _site
 ```
 
-GitHub Pages workflow builds and validates the site from main. Suggestions open a
-prefilled GitHub issue for the user to review and submit (if Issues are enabled).
+GitHub Pages builds and validates the site from main. Suggestions open a prefilled
+GitHub issue for the user to review and submit (if Issues are enabled).

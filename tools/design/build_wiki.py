@@ -1,5 +1,7 @@
 """Build a read-only design wiki. Never writes gameplay/Unity artifacts."""
 import argparse
+import base64
+import hashlib
 import csv
 import json
 import shutil
@@ -79,7 +81,7 @@ def build_data():
                     talents=[choice(i) for i in migration['approvedOffers']]
             c['talents']=talents
             c['tier']=r['level']+5 if r['level']>1 else 5
-            c['natural']=[str(x) for x in r['passives'] if x!=194]
+            c['natural']=[str(x) for x in r['passives'] if x not in {194,173,195,418,239,1320,1405,*globals_['restingRecoveryExclusion']['ids']}]
             if cid in ('31','32','33','34','35','36','37','106','107','108','109'):
                 c['natural']=list(dict.fromkeys(c['natural']+['294']))
             if cid in ('35','36','37','108','109'):
@@ -152,17 +154,45 @@ def build_data():
                     matches=ids_by_name.get(slot['label'].casefold(), [])
                     if len(matches)==1 and matches[0].isdigit():
                         slot['id']=int(matches[0])
+            for slot in slots:
+                if slot.get('label')=='Demonic Blade Dance + Poison': slot['id']=408
+                if slot.get('label')=='Dance of Shadows': slot['id']=366
             c['slots']=slots
             c['bar']=group_slots(slots)
         nodes[cid]=c
-    return {'classes':nodes,'skills':skills,'policy':policy,'passiveConversions':globals_['passiveConversions'],'counts':{'classes':len(nodes),'reviewed':len(roster),'sourceSkills':len(source['skills'])},'decision':292}
+    with (ROOT/'fighter-gear.tsv').open() as f:
+        gear=list(csv.DictReader(f,delimiter='\t'))
+    return {'gear':gear,'classes':nodes,'skills':skills,'policy':policy,'passiveConversions':globals_['passiveConversions'],'counts':{'classes':len(nodes),'reviewed':len(roster),'sourceSkills':len(source['skills'])},'decision':292}
+
+def load_icon_assets():
+    assets=ROOT/'wiki/assets'
+    result={}
+    for kind in ('skills','gear'):
+        images={}
+        for path in sorted(assets.glob(kind+'-[0-9][0-9].json')):
+            for sid,entry in json.loads(path.read_text()).items():
+                assert sid not in images, f'duplicate {kind} {sid}'
+                png=base64.b64decode(entry['png'],validate=True)
+                assert png.startswith(b'\x89PNG\r\n\x1a\n'), f'not PNG: {sid}'
+                blob=hashlib.sha1(b'blob '+str(len(png)).encode()+b'\0'+png).hexdigest()
+                assert blob==entry['sha'], f'source blob mismatch: {sid}'
+                images[sid]=png
+        result[kind]=images
+    return result
 
 def main():
     p=argparse.ArgumentParser();p.add_argument('--output',type=Path,default=ROOT/'_site');a=p.parse_args()
     a.output.mkdir(parents=True,exist_ok=True)
     for name in ('index.html','styles.css','app.js'):
         shutil.copyfile(ROOT/'wiki'/name,a.output/name)
-    (a.output/'data.js').write_text('window.DESIGN = '+json.dumps(build_data(),ensure_ascii=False,separators=(',',':'))+';\n')
+    data=build_data()
+    data['icons']={}
+    for kind, images in load_icon_assets().items():
+        dest=a.output/'icons'/kind
+        dest.mkdir(parents=True,exist_ok=True)
+        data['icons'][kind]=list(images)
+        for sid,png in images.items(): (dest/(sid+'.png')).write_bytes(png)
+    (a.output/'data.js').write_text('window.DESIGN = '+json.dumps(data,ensure_ascii=False,separators=(',',':'))+';\n')
     (a.output/'.nojekyll').touch()
     print('Built design wiki:',a.output)
 
