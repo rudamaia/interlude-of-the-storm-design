@@ -920,9 +920,6 @@ Vicious Stance (312) and Critical Power (193) both add flat cAtkAdd in the pinne
 
 **#294:** Validate durability and gear transition UX for former Light/Heavy classes, especially dancers (inherited Heavy Armor Mastery no longer applies; no new Light mastery granted) and the Dreadnought Light-only specialization. Keep all source values unchanged.
 
-## Elven Fighter — Decision 296
+## Elven Fighter — Decision 297
 
-- Model Elemental Heal lane uptime against Drain Health using the same MP, cast commitment and target-access scenarios. Tune cooldowns and rank breakpoints alongside Entangle and Hamstring Shot's spacing advantage.
-- Validate Tribunal and the three automatic Elf cubics against the shared tank kit. Test healing targets, proc rates, vision, taunt boundaries and Touch of Life health-cost limits.
-- Measure full-party song uptime, mana surcharge, interruption and support overlap with dances and other buffers. Confirm slot unlocks and exact rank progression. Assess Symphonic Reach radius as an alternative to Martial Discipline and Arcane Ritual.
-- Tune Aegis, Fortitude and Silent Verse specialization values. Verify the PvP evasion window and counterplay of Dodge and Evade Shot in the same scenarios as their Dark Fighter alternatives. Tune Rapid Fire's temporary pressure against the loss of range.
+Keep Elemental Heal and Drain Health as their original skills. The [kit audit](../design/elven-fighter.md#decision-297-kit-audit) records retained skills and source-only exceptions. Remaining implementation review covers shared signets, mapped unlock levels, and insufficient MP during the shared song and dance cast sequence.

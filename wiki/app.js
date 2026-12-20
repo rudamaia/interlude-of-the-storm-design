@@ -285,7 +285,9 @@ function renderBar(c,weapon=''){
   return modes?'<section class="slot"><header><span class="key">'+e(g.key)+'</span></header>'+modes+'</section>':'';
  }
  const main=c.bar.slice(0,5).map(group).join(''),aux=c.bar.slice(5).map(group).join('');
- return (main?'<div class="slot-grid main-bar">'+main+'</div>':'')+(aux?'<h3 class="bar-heading">Auxiliary keys</h3><div class="slot-grid aux-bar">'+aux+'</div>':'');
+ const performance=c.slots.some(s=>s.sequenceIds)&&D.performanceCast?.continuousSegmentedCast;
+ const castNote=performance?'<p>Groups cast learned skills in acquisition order. Each completed segment spends MP and buffs allies in range. Interrupting the cast preserves completed buffs.</p>':'';
+ return (main?'<div class="slot-grid main-bar">'+main+'</div>':'')+(aux?'<h3 class="bar-heading">Auxiliary keys</h3><div class="slot-grid aux-bar">'+aux+'</div>':'')+castNote;
 
 }
 function classPage(c,tab='skills'){

@@ -674,12 +674,18 @@
       "cancelPreservesCompletedSegments": true,
       "proximityPerSegment": true,
       "innerRhythmPerDance": true,
+      "innerRhythmPerSegment": true,
+      "innerRhythmCostMultiplier": 0.8,
+      "segmentOrder": "acquisition",
+      "surchargeCountsActiveSupportSongsAndDances": true,
+      "completedBuffsPersistOutsideRangeAndAfterCasterDeath": true,
+      "sameEffectGroupStacks": false,
       "decisions": [
         212,
-        213
+        213,
+        297
       ],
       "pending": [
-        "segment order",
         "insufficient MP handling",
         "exact progression"
       ]

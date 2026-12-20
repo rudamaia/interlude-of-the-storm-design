@@ -43,6 +43,22 @@ class WikiTests(unittest.TestCase):
         self.assertNotIn(364, self.c['21']['bar'][5]['tap'][0]['sequenceIds'])
         self.assertIn(364, self.c['100']['bar'][5]['tap'][0]['sequenceIds'])
 
+    def test_elf_audit_bindings_and_shared_performance_rules(self):
+        for cid, key, mode, sid in [
+            ('19', '3', 'tap', 112), ('21', 'W', 'hold', 112), ('22', 'Q', 'hold', 96),
+            ('23', 'D', 'hold', 12), ('24', '3', 'tap', 303), ('99', 'R', 'hold', 351),
+            ('101', 'D', 'hold', 358), ('101', '4', 'tap', 355), ('102', '3', 'tap', 303),
+        ]:
+            slot = next(g for g in self.c[cid]['bar'] if g['key'] == key)[mode][0]
+            self.assertEqual(slot['id'], sid)
+            if sid == 112:
+                self.assertEqual(slot['talent'], sid)
+        policy = self.d['performanceCast']
+        self.assertEqual(policy['segmentOrder'], 'acquisition')
+        self.assertTrue(policy['surchargeCountsActiveSupportSongsAndDances'])
+        self.assertTrue(policy['cancelPreservesCompletedSegments'])
+        self.assertEqual(policy['innerRhythmCostMultiplier'], 0.8)
+
     def test_slots_and_fallbacks(self):
         for c in self.c.values():
             if not c['reviewed']: continue

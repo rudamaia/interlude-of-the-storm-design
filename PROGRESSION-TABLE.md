@@ -584,4 +584,4 @@ Vicious Stance (312) and Critical Power (193) both add flat cAtkAdd in the pinne
 
 ## Elven Fighter
 
-Decision 296 covers all eleven classes. Use the [Elven Fighter progression and controls](docs/design/elven-fighter.md) and [structured overlay](Shared/elven-fighter-design.json) for current kits, talents, songs and equipment eligibility.
+Decisions 296–297 cover all eleven classes and their kit coverage. Use the [Elven Fighter progression and controls](docs/design/elven-fighter.md) and [structured overlay](Shared/elven-fighter-design.json) for current kits, talents, songs and equipment eligibility.

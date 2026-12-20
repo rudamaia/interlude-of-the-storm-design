@@ -1,5 +1,5 @@
 {
-  "decision": 296,
+  "decision": 297,
   "classes": {
     "18": {
       "level": 1,
@@ -11,17 +11,18 @@
     "19": {
       "level": 10,
       "kitFrom": 32,
-      "bindings": {"Q": 3, "W": 28, "E": 102, "D": 58},
+      "bindings": {"Q": 3, "W": 28, "E": 102, "D": 58, "1": 21, "2": 61, "3": 112},
+      "selectedActions": [112],
       "naturalFrom": 32,
       "removeNatural": [294],
-      "talents": [147, 191, 153]
+      "talents": [147, 191, 112]
     },
     "20": {
       "level": 20,
       "kitFrom": 19,
       "bindings": {"Q": 400, "W": {"tap": 28, "hold": 18}},
       "addNatural": [143, 288, 291, 316],
-      "talents": [316, 217, 291],
+      "talents": [153, 217, 291],
       "cubics": [10, 67, 449]
     },
     "21": {
@@ -30,7 +31,8 @@
       "weapons": ["Sword", "Blunt"],
       "armor": ["Light"],
       "shield": "optional",
-      "bindings": {"Q": 402, "W": 102, "E": 98},
+      "bindings": {"Q": {"tap": 402, "hold": 21}, "W": {"tap": 102, "hold": 112}, "E": 98, "D": {"tap": 58, "hold": 61}, "1": null, "2": null, "3": null},
+      "selectedActions": [112],
       "removeNatural": [232],
       "addNatural": [142],
       "talents": [
@@ -42,7 +44,8 @@
     "22": {
       "level": 10,
       "kitFrom": 35,
-      "bindings": {"E": 102, "D": 58},
+      "bindings": {"Q": {"tap": 16, "hold": 96}, "E": 102, "D": 58, "1": 21, "2": 61},
+      "weaponsBySkill": {"16": ["Dagger"], "96": ["Dagger"]},
       "naturalFrom": 35,
       "removeNatural": [193, 294],
       "addNatural": [137, 169, 171, 198],
@@ -51,7 +54,8 @@
     "23": {
       "level": 20,
       "kitFrom": 36,
-      "bindings": {"D": 58},
+      "bindings": {"D": {"tap": 58, "hold": 12}, "E": {"tap": 321, "hold": 412}, "3": 453},
+      "auxFrom": 22,
       "naturalFrom": 22,
       "removeNatural": [99, 113, 208],
       "talentsFrom": 36
@@ -59,7 +63,8 @@
     "24": {
       "level": 20,
       "kitFrom": 37,
-      "bindings": {"W": {"tap": 19, "hold": 24}, "E": 102, "D": {"tap": 58, "hold": 413}},
+      "bindings": {"W": {"tap": 19, "hold": 24}, "E": 102, "D": {"tap": 58, "hold": 413}, "3": 303},
+      "auxFrom": 22,
       "naturalFrom": 22,
       "removeNatural": [209],
       "talentsFrom": 37
@@ -68,7 +73,7 @@
       "level": 30,
       "name": "Eva's Templar",
       "kitFrom": 20,
-      "bindings": {"E": {"tap": 102, "hold": 352}, "R": 341},
+      "bindings": {"E": {"tap": 102, "hold": 352}, "R": {"tap": 341, "hold": 351}},
       "removeNatural": [288],
       "addNatural": [322, 328, 329, 335, 429],
       "talents": [429, 335, "talent:cubic-mastery"],
@@ -84,7 +89,7 @@
     "101": {
       "level": 30,
       "kitFrom": 23,
-      "bindings": {"Q": 344, "D": {"tap": 58, "hold": 358}, "R": 446},
+      "bindings": {"Q": 344, "D": {"tap": 58, "hold": 358}, "R": 446, "4": 355},
       "addNatural": [225, 328, 432],
       "talentsFrom": 108
     },

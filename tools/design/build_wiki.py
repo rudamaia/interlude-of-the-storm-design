@@ -241,9 +241,15 @@ def build_data():
         if 'talentsFrom' in design:
             c['talents'] = nodes[str(design['talentsFrom'])]['talents'].copy()
         slots = [dict(slot) for slot in baseline['slots'] if 'sequenceIds' not in slot]
-        weapon_gate = {str(value): c['weapons'] for value in (19, 24, 30, 263, 321, 343, 344, 354, 369, 413, 446)
+        if 'auxFrom' in design:
+            slots.extend(dict(slot) for slot in nodes[str(design['auxFrom'])]['slots'] if slot['key'] in AUX_KEYS)
+        weapon_gate = {str(value): c['weapons'] for value in (12, 19, 24, 30, 263, 321, 343, 344, 354, 355, 369, 413, 446)
                        if len(c['weapons']) == 1}
+        weapon_gate.update(design.get('weaponsBySkill', {}))
         slot_override(slots, design['bindings'], decision, weapon_gate)
+        for slot in slots:
+            if slot.get('id') in design.get('selectedActions', []):
+                slot['talent'] = slot['id']
         groups = elf_design['songGroups']
         if c['id'] in groups['classIds']:
             source_levels = {sid: source_level for ancestor in c['ancestry']
@@ -257,7 +263,7 @@ def build_data():
         c['bar'] = group_slots(slots)
     with (ROOT/'fighter-gear.tsv').open() as f:
         gear=list(csv.DictReader(f,delimiter='\t'))
-    return {'tattoos':read('Shared/tattoo-catalog.json'),'sourceStats':source_skill_stats(),'gear':gear,'classes':nodes,'skills':skills,'policy':policy,'passiveConversions':globals_['passiveConversions'],'counts':{'classes':len(nodes),'reviewed':sum(c['reviewed'] for c in nodes.values()),'sourceSkills':len(source['skills'])},'decision':elf_design['decision']}
+    return {'tattoos':read('Shared/tattoo-catalog.json'),'sourceStats':source_skill_stats(),'gear':gear,'classes':nodes,'skills':skills,'policy':policy,'performanceCast':dancer['sequence'],'passiveConversions':globals_['passiveConversions'],'counts':{'classes':len(nodes),'reviewed':sum(c['reviewed'] for c in nodes.values()),'sourceSkills':len(source['skills'])},'decision':elf_design['decision']}
 
 def load_icon_assets():
     assets=ROOT/'wiki/assets'
