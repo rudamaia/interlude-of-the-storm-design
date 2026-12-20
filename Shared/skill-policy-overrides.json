@@ -355,6 +355,18 @@
         ],
         "ref": "archer-design.json#shared.archerySpecialization"
       }
+    ],
+    "432": [
+      {
+        "scope": [
+          108
+        ],
+        "state": "approved_policy_reference",
+        "decisions": [
+          270
+        ],
+        "ref": "dagger-design.json#shared.assassinationSpecialization"
+      }
     ]
   }
 }

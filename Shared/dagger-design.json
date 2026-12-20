@@ -486,6 +486,23 @@
         208,
         269
       ]
+    },
+    "assassinationSpecialization": {
+      "sourceId": 432,
+      "decision": 270,
+      "approvedTalentOffers": [
+        {
+          "classId": 108,
+          "tier": 35
+        }
+      ],
+      "naturalBlowSuccessContributionMultiplier": 2,
+      "operation": "double deviation from unity for each applicable natural predicate; formula and bounds validation pending",
+      "naturalDaggerPAtkContributionMultiplier": 1,
+      "lethalProbabilityBonus": false,
+      "rangeBonus": false,
+      "preserveNaturalRanksAndPredicates": true,
+      "balanceValidationPending": true
     }
   },
   "reviewedOverrides": {
@@ -540,7 +557,21 @@
           "tap": "Hex",
           "hold": "Bluff"
         },
-        "R": "Counterattack"
+        "R": "Counterattack",
+        "talents35Review": {
+          "choices": [
+            330,
+            225,
+            432
+          ],
+          "decisions": [
+            196,
+            201,
+            208,
+            270
+          ],
+          "status": "three choices approved; balance/generator/runtime pending"
+        }
       },
       "criticalPowerTalent": {
         "decision": 211,

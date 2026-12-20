@@ -181,6 +181,19 @@
       "legacyVacancyId": 328,
       "note": "Audit linkage only; natural Wisdom remains.",
       "tier": 35
+    },
+    {
+      "choice": {
+        "name": "Assassination",
+        "sourceId": 432
+      },
+      "classId": 108,
+      "decisions": [
+        270
+      ],
+      "legacyVacancyId": 328,
+      "note": "Audit linkage only; natural Wisdom remains; specialize Blow success only.",
+      "tier": 35
     }
   ],
   "approvedTalentSets": {
@@ -287,20 +300,20 @@
   ],
   "counts": {
     "approvedFullTalentSets": 3,
-    "approvedIndividualTalentReplacements": 12,
+    "approvedIndividualTalentReplacements": 13,
     "byDisposition": {
       "document_approved_adaptation": 3,
       "exclude_resting_recovery": 16,
       "remove_excluded_active": 3,
-      "remove_from_talents_preserve_natural": 2,
-      "replace_with_approved_individual_talent": 12,
+      "remove_from_talents_preserve_natural": 1,
+      "replace_with_approved_individual_talent": 13,
       "replace_with_approved_talent_set": 4,
       "retire_starter_talent": 6,
       "superseded_starter_tier": 2
     },
     "legacyAuditFindingsReconciled": 48,
     "legacyStarterTalentsRetired": 6,
-    "pendingTalentReviews": 2
+    "pendingTalentReviews": 1
   },
   "findings": [
     {
@@ -1178,14 +1191,17 @@
       "decisions": [
         232
       ],
-      "disposition": "remove_from_talents_preserve_natural",
+      "disposition": "replace_with_approved_individual_talent",
       "kind": "legacy_policy_conflict",
       "names": [
         "Wisdom"
       ],
-      "replacement": null,
+      "replacement": {
+        "name": "Assassination",
+        "sourceId": 432
+      },
       "resolutionDecisions": [
-        232
+        270
       ],
       "role": "talent",
       "roster": "DarkFighter/classes.json",
@@ -1223,12 +1239,6 @@
     "Reconcile all legacy class and binding rows; only then integrate playable generator and runtime."
   ],
   "pendingTalentReviews": [
-    {
-      "classId": 108,
-      "decision": 232,
-      "reason": "natural-only talent",
-      "retiredSkillId": 328
-    },
     {
       "classId": 109,
       "decision": 232,

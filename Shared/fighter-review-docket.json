@@ -38,14 +38,14 @@
   ],
   "counts": {
     "advancedDefensiveVariantReviews": 3,
-    "classesWithPendingTalents": 2,
-    "pendingTalentIssues": 2,
+    "classesWithPendingTalents": 1,
+    "pendingTalentIssues": 1,
     "rogueInputConflictGroups": 4
   },
   "lastApprovedDecision": {
-    "classId": 93,
-    "decision": 269,
-    "sourceId": 209,
+    "classId": 108,
+    "decision": 270,
+    "sourceId": 432,
     "tier": 35
   },
   "limitations": [
@@ -56,18 +56,21 @@
   ],
   "nextDecisionProposal": {
     "alternative": "review a different eligible specialization",
-    "classId": 108,
+    "classId": 109,
     "priorDecisions": [
-      208,
-      211,
-      234
+      204,
+      205,
+      234,
+      267,
+      268
     ],
-    "proposedDecision": 270,
-    "question": "Use Assassination as final level-35 Ghost Hunter talent, specializing Blow success only?",
-    "rationale": "Dagger Mastery and Critical Power already offered at tier 25; Assassination’s Blow success component is a distinct specialization for Ghost Hunter and does not repeat the earlier attack contribution",
-    "recommended": "add 100% of the natural Assassination Blow success contribution, preserving natural P.Atk, exact eligible predicates and probability bounds; no extra Lethal probability",
+    "proposedDecision": 271,
+    "question": "Use Shadow Sense as final level-35 Ghost Sentinel talent?",
+    "rationale": "Archery P.Atk would overlap the existing Bow Mastery specialization and range amplification is prohibited. Shadow Sense is natural in the Dark Fighter ancestry, distinct from earlier talent effects, but omitted from the legacy class passive list; no new stealth capability or range",
+    "recommended": "double only the approved natural stealth/ambush Accuracy contribution from +3 to +6, preserving stealth trigger and 3-second exit window",
     "replacement": null,
-    "sourceId": 432,
+    "sourceId": 294,
+    "sourceOnlyReview": true,
     "status": "not approved"
   },
   "rogueInputConflicts": [
@@ -148,48 +151,6 @@
   "schemaVersion": 1,
   "status": "review docket; no new gameplay decisions or grants",
   "talentReviews": [
-    {
-      "approvedIndividualChoices": [],
-      "classId": 108,
-      "className": "Ghost Hunter",
-      "eligibleLegacyPassiveCandidates": [
-        {
-          "names": [
-            "Assassination"
-          ],
-          "sourceId": 432,
-          "state": "candidate_only"
-        }
-      ],
-      "incompatibleWeaponCandidatesExcludedFromScreening": [
-        {
-          "names": [
-            "Bow Mastery"
-          ],
-          "sourceId": 208,
-          "state": "candidate_only"
-        }
-      ],
-      "issues": [
-        {
-          "classId": 108,
-          "decision": 232,
-          "reason": "natural-only talent",
-          "retiredSkillId": 328
-        }
-      ],
-      "sameNameAsExistingTalentReview": [],
-      "selectedReplacement": null,
-      "sourceOnlyCandidatesRequireEligibilityReview": [
-        {
-          "names": [
-            "Shadow Sense"
-          ],
-          "sourceId": 294,
-          "state": "candidate_only"
-        }
-      ]
-    },
     {
       "approvedIndividualChoices": [],
       "classId": 109,
