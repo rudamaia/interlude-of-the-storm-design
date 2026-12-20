@@ -16,7 +16,9 @@ assert(html.includes('C2 ref.')&&html.includes('Lv 40'));
 for(const id of [0,31,7,35]){
  for(const weapon of ['','Sword','Dagger','Bow','Polearm']){
   const bar=evalJS('renderBar(C['+id+'],'+JSON.stringify(weapon)+')');
-  assert.equal((bar.match(/class="key"/g)||[]).length,9);
+  const count=evalJS('C['+id+'].bar.filter(g=>[...g.tap,...g.hold].some(s=>!'+JSON.stringify(weapon)+'||!s.weapons?.length||s.weapons.includes('+JSON.stringify(weapon)+'))).length');
+  assert.equal((bar.match(/class="key"/g)||[]).length,count);
+  assert(!bar.includes('Livre')&&!bar.includes('class="bar-mode empty"'));
   if(id===0&&weapon==='Dagger'){assert(bar.includes('Mortal Blow'));assert(!bar.includes('Power Strike'))}
  }
 }
@@ -89,3 +91,15 @@ assert(evalJS('compactKeys(C[1],"Polearm")').includes('Wild Sweep'));
 assert(evalJS('timelineStage(C[4])').includes('Equipamento D')&&evalJS('timelineStage(C[4])').includes('Brigandine Shield'));
 assert(evalJS('classPage(C[90])').includes('id="class-tattoos"'));
 console.log('Neutral tree, compact passives, visible equipment, verified tattoos and weapon-selected actions passed');
+
+
+assert(!html.includes('>Livre<')&&!html.includes('class="mini-key vacant"'));
+assert.equal(evalJS('compactKeys(C[4]).match(/class="mini-key"/g).length'),3);
+assert(!evalJS('compactKeys(C[4])').includes('mini-aux'));
+assert(!evalJS('renderBar(C[4])').includes('Atalhos auxiliares'));
+assert(!evalJS('gearCards(C[92],"S")').includes('Imperial Crusader'));
+assert(evalJS('gearCards(C[88],"S")').includes('Imperial Crusader'));
+assert(evalJS('gearCards(C[90],"S")').includes('Imperial Crusader'));
+assert(evalJS('talentName(C[89],"talent:adaptive-armor-mastery:warrior")')==='Light Armor Mastery');
+assert(evalJS('talentName(C[88],"talent:adaptive-armor-mastery:warrior")')==='Armor Mastery (Light/Heavy)');
+console.log('Occupied-only bars, armor restrictions, and contextual shared talent passed');

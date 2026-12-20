@@ -1152,7 +1152,8 @@
       "selection": "one talent; specialize only qualifying equipped armor profile; preserve natural source predicates",
       "mixedArmor": "existing equipment eligibility governs; never apply both specializations; ambiguous profile requires generator review",
       "preserveNaturalRanks": true,
-      "balanceValidationPending": true
+      "balanceValidationPending": true,
+      "currentEligibilityRef": "global-design-rules.json#rules.armorEligibility.adaptiveArmorTalent"
     },
     "finalFrenzySpecialization": {
       "sourceId": 290,

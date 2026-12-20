@@ -72,3 +72,5 @@ The ten original Dye/Greater Dye PNGs are content-verified by Git blob SHA.
 Only reviewed fighters' eight physical/INT-WIT pairs are included; no future
 lineage eligibility is inferred. At level 10 use ordinary class permissions
 with the approved Greater Dye remap. No Unity implementation.
+
+Decision 294: Only occupied keys are shown in compact and detailed bars, including weapon filtering. Equipment eligibility resolves through the shared armor policy; historical acquisition rows are untouched. Shared adaptive armor mastery uses the class-specific eligible component(s).

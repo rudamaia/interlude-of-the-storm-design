@@ -1,5 +1,7 @@
 # Interlude of the Storm · Dark Fighter
 
+**Current override #294:** Only Gladiator/Duelist can choose Light or Heavy. Former dual-permission classes are Light-only; existing Heavy-only tanks remain Heavy-only. See Shared/global-design-rules.json#rules.armorEligibility for the canonical current rule, including Dreadnought talent eligibility. Historical gear rows remain source evidence.
+
 **Current override #292:** Attack Aura, Defense Aura and Rapid Shot use [shared fallback policy](self-buff-families.md). Earlier activation/slot/magnitude descriptions below are historical where they conflict.
 
 

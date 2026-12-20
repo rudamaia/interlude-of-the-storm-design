@@ -1,5 +1,7 @@
 # Resume here
 
+**Current override #294:** Only Gladiator/Duelist can choose Light or Heavy. Former dual-permission classes are Light-only; existing Heavy-only tanks remain Heavy-only. See Shared/global-design-rules.json#rules.armorEligibility for the canonical current rule, including Dreadnought talent eligibility. Historical gear rows remain source evidence.
+
 **Current override #293:** Human Knight keeps Power Strike Q (Sword/Blunt), Aggression W, Shield Stun E; Paladin retains those and uses Holy Blessing/Sacrifice on D tap/hold. Dark Avenger and third jobs retain their existing full kits. See [Decision 293](../history/decisions.md). Historical rows below do not supersede this overlay.
 
 **Current checkpoint (#292):** shared self-buff family audit and suppression policy documented; 27 reviewed class records, source-only coverage for the rest. Next: review unapproved class branches (especially actual support providers, their eligibility and numerical tuning) against the global family contract; then hand off to the implementation agent separately. The wiki is a design view, not a playable export. Historical Unity instructions below are retained only for context.

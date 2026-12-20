@@ -123,3 +123,16 @@ class WikiTests(unittest.TestCase):
             self.assertIn(item['icon'],load_icon_assets()['dyes'])
             self.assertNotEqual(item['gain'],item['loss'])
         self.assertEqual([(i['level'],i['slots'],i['maxPotency']) for i in catalog['milestones']], [(5,1,1),(10,2,2),(20,3,3),(30,3,4)])
+
+    def test_armor_eligibility(self):
+        reviewed=[c for c in self.c.values() if c['reviewed']]
+        self.assertEqual({c['id'] for c in reviewed if set(c['armor'])=={'Light','Heavy'}},{2,88})
+        self.assertEqual({c['id'] for c in reviewed if c['armor']==['Heavy']},{4,5,6,32,33,90,91,106})
+        for c in reviewed:
+            if c['armor']==['Light']:
+                self.assertTrue({'231','232'}.isdisjoint(c['natural']))
+        key='talent:adaptive-armor-mastery:warrior'
+        self.assertEqual(self.c['89']['talentArmorVariants'][key],['Light'])
+        self.assertEqual(self.c['88']['talentArmorVariants'][key],['Light','Heavy'])
+        self.assertIn(key,self.c['89']['talents'])
+        self.assertIn(key,self.c['88']['talents'])

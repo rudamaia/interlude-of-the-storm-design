@@ -465,6 +465,42 @@
       "noSourceOnlyPlayableGrant": true,
       "scope": "all eligible lineages; source policy applies to future designs",
       "noUnityIntegration": true
+    },
+    "armorEligibility": {
+      "decision": 294,
+      "scope": "All reviewed classes; apply the same constraint when reviewing remaining lineages",
+      "rule": "Classes with Light and Heavy access retain Light only, except the Gladiator lineage. Existing Heavy-only classes remain Heavy-only; source eligibility is historical, not a grant.",
+      "dualArmorExceptionClassIds": [
+        2,
+        88
+      ],
+      "incompatibleNaturalMasteries": {
+        "Heavy": [
+          231,
+          232
+        ],
+        "Light": [
+          227,
+          233
+        ]
+      },
+      "adaptiveArmorTalent": {
+        "designKey": "talent:adaptive-armor-mastery:warrior",
+        "variantsByClass": {
+          "88": [
+            "Light",
+            "Heavy"
+          ],
+          "89": [
+            "Light"
+          ]
+        },
+        "preserveMagnitude": true,
+        "preserveIdentity": true
+      },
+      "transition": "A class evolution cannot retain incompatible armor. Choose a valid set at the class/grade gate; compatible equipment may remain under the existing deferred selection rule. Exact unresolved manual-selection UX deferred.",
+      "sourceDataPreserved": true,
+      "balanceValidationPending": true
     }
   },
   "pending": [

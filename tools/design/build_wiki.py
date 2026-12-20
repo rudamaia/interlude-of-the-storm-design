@@ -109,6 +109,9 @@ def build_data():
         if cid in roster:
             r=roster[cid]
             c.update({k:r[k] for k in ['name','level','weapons','armor','shield']})
+            armor_rule=globals_['armorEligibility']
+            if {'Light','Heavy'} <= set(c['armor']) and r['id'] not in armor_rule['dualArmorExceptionClassIds']:
+                c['armor']=[a for a in c['armor'] if a!='Heavy']
             talents = [choice(i) for i in r['talents']] if r['level']>1 else []
             if cid in rules['approvedTalentSets']:
                 talents = [choice(i) for i in rules['approvedTalentSets'][cid]['choices']]
@@ -119,12 +122,18 @@ def build_data():
                 if migration['classId']==r['id']:
                     talents=[choice(i) for i in migration['approvedOffers']]
             c['talents']=talents
+            specialization=armor_rule['adaptiveArmorTalent']
+            if specialization['designKey'] in talents:
+                c['talentArmorVariants']={specialization['designKey']:specialization['variantsByClass'][cid]}
+
             c['tier']=r['level']+5 if r['level']>1 else 5
             c['natural']=[str(x) for x in r['passives'] if x not in {194,173,195,418,239,1320,1405,*globals_['restingRecoveryExclusion']['ids']}]
             if cid in ('31','32','33','34','35','36','37','106','107','108','109'):
                 c['natural']=list(dict.fromkeys(c['natural']+['294']))
             if cid in ('35','36','37','108','109'):
                 c['natural']=list(dict.fromkeys(c['natural']+['193','113']))
+            incompatible={str(i) for a,ids in armor_rule['incompatibleNaturalMasteries'].items() if a not in c['armor'] for i in ids}
+            c['natural']=[i for i in c['natural'] if i not in incompatible]
             # No new grants from source-only matching. Selected fallbacks are represented in talents.
             c['fallbacks']=[k for k,v in policy['fallbacks'].items() if r['id'] in v.get('reviewedClassIds',[])]
             c['natural']=[i for i in c['natural'] if i not in policy['fallbacks']]
@@ -176,9 +185,9 @@ def build_data():
                     layout.pop('R',None)
                 slot_override(slots,layout,254)
                 for key,name in dancer['auraEvolution']['auxiliary'].items():
-                    slots.append({'key':key,'label':name,'decision':293})
+                    slots.append({'key':key,'label':name,'decision':294})
             if cid=='2':
-                slots.append({'key':'E','id':287,'talent':287,'decision':293})
+                slots.append({'key':'E','id':287,'talent':287,'decision':294})
             for b in rogue['approvedAuxiliaryBindings']['classSpecificBuffs']:
                 if r['id'] in b['classIds']:
                     slots.append({'key':str(b['auxiliary']),'id':b['sourceId'],'talent':b['sourceId'],'decision':275})
@@ -207,7 +216,7 @@ def build_data():
         nodes[cid]=c
     with (ROOT/'fighter-gear.tsv').open() as f:
         gear=list(csv.DictReader(f,delimiter='\t'))
-    return {'tattoos':read('Shared/tattoo-catalog.json'),'sourceStats':source_skill_stats(),'gear':gear,'classes':nodes,'skills':skills,'policy':policy,'passiveConversions':globals_['passiveConversions'],'counts':{'classes':len(nodes),'reviewed':len(roster),'sourceSkills':len(source['skills'])},'decision':293}
+    return {'tattoos':read('Shared/tattoo-catalog.json'),'sourceStats':source_skill_stats(),'gear':gear,'classes':nodes,'skills':skills,'policy':policy,'passiveConversions':globals_['passiveConversions'],'counts':{'classes':len(nodes),'reviewed':len(roster),'sourceSkills':len(source['skills'])},'decision':294}
 
 def load_icon_assets():
     assets=ROOT/'wiki/assets'

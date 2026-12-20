@@ -130,3 +130,9 @@ body.navigation-hidden .shell{display:block}body.navigation-hidden aside{display
 .dye-gain{color:#7bdfad;font-weight:700}.dye-loss{color:#f5a2a0;font-weight:700}
 .tattoo-stage-label{font-weight:700;color:var(--muted);font-size:12px;margin-top:15px}
 @container (max-width:440px){.stage-head{min-height:91px}.stage-kit-head strong{font-size:11px}.stage-weapon-label select{max-width:75px}.mini-bar{grid-template-columns:repeat(5,minmax(0,1fr))}.mini-aux{grid-template-columns:repeat(4,minmax(0,1fr))}.mini-key{padding:3px;min-height:72px}.mini-icons .game-icon{width:18px;height:18px}.mini-key small{font-size:9px}.timeline-card.active{flex-direction:column;align-items:flex-start;min-height:92px}.timeline-card.active .game-icon{order:0;width:34px;height:34px}.timeline-card.passive .game-icon{width:23px;height:23px}.timeline-card.passive strong{font-size:11px}}
+
+/* Only occupied physical keys; preserve their actual bindings. */
+.mini-bar,.mini-aux,.main-bar,.aux-bar{grid-template-columns:repeat(auto-fit,minmax(56px,1fr))}
+.main-bar,.aux-bar{grid-template-columns:repeat(auto-fit,minmax(145px,1fr))}
+.mini-key{max-width:140px}
+@container (max-width:440px){.mini-bar,.mini-aux{grid-template-columns:repeat(auto-fit,minmax(48px,1fr))}}
