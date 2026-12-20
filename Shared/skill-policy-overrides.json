@@ -411,6 +411,14 @@
           279
         ],
         "ref": "global-design-rules.json#rules.accuracyViciousStanceTalentPair"
+      },
+      {
+        "scope": "global",
+        "state": "passive_only",
+        "decisions": [
+          280
+        ],
+        "ref": "global-design-rules.json#rules.passiveConversions"
       }
     ],
     "312": [
@@ -445,6 +453,44 @@
           279
         ],
         "ref": "global-design-rules.json#rules.accuracyViciousStanceTalentPair"
+      },
+      {
+        "scope": "global",
+        "state": "passive_only",
+        "decisions": [
+          280
+        ],
+        "ref": "global-design-rules.json#rules.passiveConversions"
+      }
+    ],
+    "197": [
+      {
+        "scope": "global",
+        "state": "passive_only",
+        "decisions": [
+          280
+        ],
+        "ref": "global-design-rules.json#rules.passiveConversions"
+      }
+    ],
+    "288": [
+      {
+        "scope": "global",
+        "state": "passive_only",
+        "decisions": [
+          280
+        ],
+        "ref": "global-design-rules.json#rules.passiveConversions"
+      }
+    ],
+    "322": [
+      {
+        "scope": "global",
+        "state": "passive_only",
+        "decisions": [
+          280
+        ],
+        "ref": "global-design-rules.json#rules.passiveConversions"
       }
     ]
   }

@@ -62,7 +62,7 @@ def resolve(source, hierarchy):
 
 def validate_policies(root, policies, source, hierarchy):
     require(policies["schemaVersion"] == 1, "unsupported policy schema")
-    allowed = {"excluded", "natural_only", "approved_policy_reference"}
+    allowed = {"excluded", "natural_only", "approved_policy_reference", "passive_only"}
     for sid, rules in policies["overrides"].items():
         require(sid in source["skills"], f"unknown policy skill {sid}")
         for rule in rules:
@@ -129,7 +129,7 @@ def audit_rosters(rosters, registry, source, resolved):
                     elif sid not in eligible:
                         add("outside_source_ancestry_review", sid, role=role)
                     for policy in active_policies(registry, sid, cid):
-                        if policy["state"] == "excluded" or (policy["state"] == "natural_only" and role == "talent"):
+                        if policy["state"] == "excluded" or (policy["state"] == "natural_only" and role == "talent") or (policy["state"] == "passive_only" and role == "active"):
                             add("legacy_policy_conflict", sid, role=role, decisions=policy["decisions"])
             for sid in sorted(set(row["talents"])):
                 for earlier in chain[:-1]:

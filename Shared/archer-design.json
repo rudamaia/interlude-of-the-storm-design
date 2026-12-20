@@ -486,15 +486,17 @@
         9,
         92
       ],
-      "accuracyAuxiliary": 1,
+      "accuracyAuxiliary": null,
       "hawkEyeAuxiliary": 3,
       "canonicalRef": "rogue-design.json#approvedAuxiliaryBindings",
-      "preserveTalentGate": true
+      "preserveTalentGate": true,
+      "conversionDecision": 280
     },
     "assassinAuxiliaryReview": {
       "decision": 276,
       "canonicalRef": "rogue-design.json#approvedAuxiliaryBindings.assassin",
-      "preserveEffectsCostsAndEligibility": true
+      "preserveEffectsCostsAndEligibility": true,
+      "conversionDecision": 280
     },
     "firstProfessionRapidShot": {
       "decision": 278,

@@ -2,14 +2,14 @@
   "counts": {
     "directSourceRows": 13798,
     "findingsByKind": {
-      "legacy_policy_conflict": 40,
+      "legacy_policy_conflict": 41,
       "outside_source_ancestry_review": 6,
       "repeated_legacy_talent_id": 3
     },
     "legacyClassesAudited": 27,
     "resolvedClassSkillRanks": 35664,
     "sameNameDistinctIdGroups": 7,
-    "skillsWithPolicyReferences": 31,
+    "skillsWithPolicyReferences": 34,
     "sourceClasses": 89,
     "sourceSkillIds": 602
   },
@@ -84,6 +84,19 @@
     {
       "classId": 4,
       "kind": "outside_source_ancestry_review",
+      "names": [
+        "Guard Stance"
+      ],
+      "role": "active",
+      "roster": "HumanFighter/classes.json",
+      "skillId": 288
+    },
+    {
+      "classId": 4,
+      "decisions": [
+        280
+      ],
+      "kind": "legacy_policy_conflict",
       "names": [
         "Guard Stance"
       ],

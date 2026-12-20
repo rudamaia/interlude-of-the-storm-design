@@ -114,7 +114,7 @@ def compile_review(root):
     rogue = shared.read(root, "Shared/rogue-design.json")
     approved_aux = rogue["approvedAuxiliaryBindings"]
     shared.require(approved_aux["decision"] == 275 and approved_aux["accuracy"] ==
-                   {"sourceId": 256, "auxiliary": 1, "whenEligible": True} and
+                   {"sourceId": 256, "auxiliary": None, "whenEligible": True, "conversionDecision":280} and
                    approved_aux["classSpecificBuffs"] == [
                        {"sourceId": 356, "classIds": [8,93], "auxiliary": 3, "requiresSelectedTalent": True},
                        {"sourceId": 131, "classIds": [9,92], "auxiliary": 3, "requiresSelectedTalent": True}] and
@@ -124,7 +124,7 @@ def compile_review(root):
                    "approved Human and Assassin Rogue bindings not preserved")
     assassin = approved_aux["assassin"]
     shared.require(assassin["decision"] == 276 and assassin["classIds"] == [35,36,37,108,109] and
-                   assassin["bindings"] == {"256":1,"312":2,"77":3,"91":4} and
+                   assassin["bindings"] == {"77":3,"91":4} and
                    assassin["moveAttackAuraAtPromotionOnly"] and assassin["preserveOtherDarkFighterBindings"] and
                    assassin["preserveEffectsCostsAndEligibility"] and
                    shared.read(root, "Shared/fighter-starter-design.json")["naturalDarkFighter"]["77"]["auxiliary"] == 2,
@@ -155,7 +155,7 @@ def compile_review(root):
     roots = {cid for cid in eligible if not (set(resolved[str(cid)]["chain"][:-1]) & eligible)}
     shared.require(pair["decision"] == 279 and pair["option"] == "B" and pair["tier"] == 15 and
                    pair["mutuallyExclusive"] and not pair["naturalUnlock"] and pair["inheritSelectedTalent"] and
-                   pair["bindings"] == {"256":1,"312":2} and pair["noDuplicateLaterOffers"] and
+                   pair["bindings"] == {"256":None,"312":None} and pair["noDuplicateLaterOffers"] and
                    pair["noAutomaticPlayableGrant"] and set(pair["sourceEligibleClassIds"]) == eligible and
                    set(pair["eligibleRootClassIds"]) == roots and set(pair["reviewedRoots"]) == roots & set(rows) and
                    set(pair["unreviewedRoots"]) == roots - set(rows) and pair["unreviewedTreesRequireFullReview"],
@@ -168,17 +168,27 @@ def compile_review(root):
                        (len(set(item["requiredOffers"])-set(item["existingOffers"])) if "requiredOffers" in item else 1),
                        "incorrect unresolved replacement count")
     toggle_inventory = shared.read(root, "Shared/toggle-review.json")
-    if proposal.get("reviewKind") == "toggle_conversion_review":
-        candidates = toggle_inventory["candidates"]
-        shared.require(proposal["inventoryRef"] == "toggle-review.json" and proposal["revision"] == 2 and
-                       proposal["preserveTalentGates"] and proposal["preserveNaturalEligibility"] and
-                       proposal["noAutomaticConversion"] and
-                       {x["sourceId"] for x in candidates if x["category"] == "stat_modifier"} == {256,312,197,288,322} and
-                       {x["sourceId"] for x in candidates if x["category"] == "tactical_mode"} == {317,340} and
-                       all(str(x["sourceId"]) in source for x in candidates) and
-                       progress["suspendedDecisionProposal"]["classId"] == 7 and
-                       progress["suspendedDecisionProposal"]["status"] == "not approved",
-                       "toggle review must retain existing decisions and distinguish tactical modes")
+    conversion = shared.read(root, "Shared/global-design-rules.json")["rules"]["passiveConversions"]
+    candidates = toggle_inventory["candidates"]
+    shared.require(conversion["sourceIds"] == [256,312,197,288,322] and conversion["keepUnchanged"] == [340,317] and
+                   conversion["activationMp"] == conversion["recurringMp"] == 0 and conversion["actionSlot"] is None and
+                   conversion["selectedTalentIds"] == [256,312,197] and conversion["naturalIds"] == [288,322] and
+                   conversion["evolution"] == {"base":288,"successor":322,"stacking":False} and
+                   conversion["balancePending"] == conversion["sourceIds"] and
+                   toggle_inventory["approvedConversionIds"] == conversion["sourceIds"] and
+                   all(any(x["state"] == "passive_only" for x in shared.active_policies(registry,sid,1))
+                       for sid in conversion["sourceIds"]) and
+                   all(not any(x["state"] == "passive_only" for x in shared.active_policies(registry,sid,1))
+                       for sid in conversion["keepUnchanged"]),
+                   "approved passive conversion policy changed")
+    effect = rogue["passiveTalentEffects"]["256"]
+    if proposal.get("reviewKind") == "passive_balance_review":
+        shared.require(proposal["sourceId"] == 256 and proposal["oldMagnitude"] == effect["legacyToggleBaseline"]["accuracy"] == 3 and
+                       effect["approvedMagnitude"] is None and effect["requiresTalent"] and
+                       proposal["requiresTalent"] and proposal["activationMp"] == proposal["recurringMp"] == 0 and
+                       proposal["binding"] is None and proposal["options"] == {"A":{"accuracy":1},"B":{"accuracy":2}} and
+                       progress["suspendedDecisionProposal"]["classId"] == 7,
+                       "Accuracy balance proposal must remain unapproved and preserve talent gating")
     elif proposal.get("reviewKind") == "talent_pair_retained_choice":
         target = next(x for x in migration["pendingReviews"] if x["classId"] == proposal["classId"])
         shared.require(not pending and target["tier"] == proposal["tier"] == 15 and target["requiredOffers"] ==
@@ -269,6 +279,7 @@ def compile_review(root):
         "deferredUltimateReview": ultimate_review,
         "approvedGlobalToggleTalentPlan": pair,
         "toggleConversionInventory": toggle_inventory,
+        "approvedPassiveConversions": conversion,
         "suspendedDecisionProposal": progress.get("suspendedDecisionProposal"),
         "pendingTierMigrationReviews": migration["pendingReviews"],
         "lastApprovedDecision": progress["lastApprovedDecision"],

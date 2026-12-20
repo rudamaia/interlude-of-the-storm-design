@@ -443,38 +443,55 @@
     "guardStance": {
       "id": 288,
       "decision": 249,
-      "personalToggle": true,
-      "upkeepSeconds": 5,
-      "autoOffInsufficientMp": true,
-      "shieldBlockMultiplier": 1.5,
-      "pDefRanks": [
-        121.8,
-        161.1,
-        212.1,
-        256.5
-      ],
-      "bindings": [
+      "legacyToggleBaseline": {
+        "personalToggle": true,
+        "upkeepSeconds": 5,
+        "autoOffInsufficientMp": true,
+        "shieldBlockMultiplier": 1.5,
+        "pDefRanks": [
+          121.8,
+          161.1,
+          212.1,
+          256.5
+        ]
+      },
+      "acquisition": [
         {
           "root": 4,
-          "aux": 4,
           "mobaLevel": 10
         },
         {
           "root": 33,
-          "aux": 3,
           "sourceLevel": 43
         }
-      ]
+      ],
+      "conversionDecision": 280,
+      "operation": "natural_passive",
+      "activationMp": 0,
+      "recurringMp": 0,
+      "binding": null,
+      "approvedMagnitude": null,
+      "balanceStatus": "individual significant nerf pending"
     },
     "shieldFortress": {
       "id": 322,
       "decision": 248,
       "replaces": 288,
-      "retainBothEffects": true,
-      "sumActivationMp": true,
-      "sumRecurringMp": true,
       "eligibility": "natural acquisition only",
-      "retainBinding": true
+      "legacyToggleBaseline": {
+        "retainBothEffects": true,
+        "sumActivationMp": true,
+        "sumRecurringMp": true,
+        "retainBinding": true
+      },
+      "conversionDecision": 280,
+      "operation": "natural_passive_evolution",
+      "activationMp": 0,
+      "recurringMp": 0,
+      "binding": null,
+      "stacking": false,
+      "approvedMagnitude": null,
+      "balanceStatus": "individual significant nerf pending"
     },
     "tapHold": {
       "decision": 254,
@@ -594,6 +611,24 @@
       "retainExistingHumanDesign": true,
       "noNewTuning": true,
       "globalRef": "global-design-rules.json#rules.ultimateReview"
+    },
+    "holyArmor": {
+      "id": 197,
+      "decision": 280,
+      "operation": "selected_passive",
+      "approvedClasses": [
+        5,
+        90
+      ],
+      "activationMp": 0,
+      "recurringMp": 0,
+      "binding": null,
+      "legacyDarkResistancePercent": [
+        7,
+        10
+      ],
+      "approvedMagnitude": null,
+      "balanceStatus": "individual significant nerf pending"
     }
   },
   "darkOverrides": {

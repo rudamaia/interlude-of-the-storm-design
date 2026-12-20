@@ -1,5 +1,5 @@
 {
-  "status": "review inventory, no passive conversions approved yet",
+  "status": "conversion approved; individual significant nerfs unresolved",
   "scope": "currently reviewed Human and Dark Fighter design; source operation typing incomplete for unreviewed trees",
   "priorDecisions": [
     14,
@@ -25,7 +25,8 @@
       "mpCost": "1 activation; recurring coefficient 0.2 every 5s",
       "binding": "auxiliary 1",
       "category": "stat_modifier",
-      "recommendation": "convert to selected passive, not natural access"
+      "recommendation": "convert to selected passive, not natural access",
+      "disposition": "passive conversion approved; magnitude pending"
     },
     {
       "sourceId": 312,
@@ -35,7 +36,8 @@
       "mpCost": "rank activation; recurring coefficient 0.4 every 5s",
       "binding": "auxiliary 2",
       "category": "stat_modifier",
-      "recommendation": "convert to selected passive, preserve basic critical-only scope"
+      "recommendation": "convert to selected passive, preserve basic critical-only scope",
+      "disposition": "passive conversion approved; magnitude pending"
     },
     {
       "sourceId": 197,
@@ -45,7 +47,8 @@
       "mpCost": "activation/recurring MP; exact handler unresolved",
       "binding": "auxiliary 1",
       "category": "stat_modifier",
-      "recommendation": "convert to selected passive"
+      "recommendation": "convert to selected passive",
+      "disposition": "passive conversion approved; magnitude pending"
     },
     {
       "sourceId": 288,
@@ -55,7 +58,8 @@
       "mpCost": "activation and recurring MP, 5s cadence",
       "binding": "Human auxiliary 4, Shillien auxiliary 3",
       "category": "stat_modifier",
-      "recommendation": "convert natural effect to passive; validate defense balance and equipment predicate"
+      "recommendation": "convert natural effect to passive; validate defense balance and equipment predicate",
+      "disposition": "passive conversion approved; magnitude pending"
     },
     {
       "sourceId": 322,
@@ -65,7 +69,8 @@
       "mpCost": "combined activation and recurring MP, 5s cadence",
       "binding": "inherits Guard Stance",
       "category": "stat_modifier",
-      "recommendation": "passive evolution, not independent stacking grant"
+      "recommendation": "passive evolution, not independent stacking grant",
+      "disposition": "passive conversion approved; magnitude pending"
     },
     {
       "sourceId": 340,
@@ -75,7 +80,8 @@
       "mpCost": "ongoing MP; source sample 35 per 3s, runtime mapping unvalidated",
       "binding": "E",
       "category": "tactical_mode",
-      "recommendation": "review separately; permanent conversion changes strategic tradeoff and Lionheart trigger"
+      "recommendation": "review separately; permanent conversion changes strategic tradeoff and Lionheart trigger",
+      "disposition": "retain existing tactical mode unchanged"
     },
     {
       "sourceId": 317,
@@ -85,7 +91,8 @@
       "mpCost": "exact MP behavior not verified in local evidence",
       "binding": "auxiliary 1 (potential conflict with tier-15 pair)",
       "category": "tactical_mode",
-      "recommendation": "review separately; permanent single-target mode would erase AoE identity"
+      "recommendation": "review separately; permanent single-target mode would erase AoE identity",
+      "disposition": "retain existing tactical mode unchanged"
     }
   ],
   "notCurrentMpToggles": [
@@ -134,5 +141,24 @@
   "options": {
     "A": "Convert five stat-modifier candidates (Guard Stance and Shield Fortress as one evolution chain) to passives preserving talent/natural gate and eligible rank; separately review tactical modes and exact balance before runtime.",
     "B": "Review each candidate individually before approving any conversion."
-  }
+  },
+  "approvedDecision": 280,
+  "approvedConversionIds": [
+    256,
+    312,
+    197,
+    288,
+    322
+  ],
+  "unchangedIds": [
+    340,
+    317
+  ],
+  "balanceReviewPending": [
+    256,
+    312,
+    197,
+    288,
+    322
+  ]
 }

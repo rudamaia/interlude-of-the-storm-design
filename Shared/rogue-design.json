@@ -5,11 +5,8 @@
   "globalRules": {
     "tapHoldCooldown": "independent",
     "naturalPassives": "automatic when eligible",
-    "auxiliaryBindings": {
-      "256": 1,
-      "312": 2
-    },
-    "auxiliaryBindingsStatus": "Accuracy auxiliary 1 (275), Vicious Stance auxiliary 2 (276); when eligible; Assassin Attack Aura 3 and Defense Aura 4"
+    "auxiliaryBindings": {},
+    "auxiliaryBindingsStatus": "Accuracy and Vicious Stance passive under 280; former input assignments retired"
   },
   "shared": [
     {
@@ -314,9 +311,9 @@
         "22": 24,
         "35": 24
       },
-      "kind": "toggle",
-      "designStatus": "approved talent tier plan; replacement review pending",
-      "rule": "Selected level-15 talent, mutually exclusive with other toggle under 279; no natural access; existing binding/effect/cost preserved"
+      "kind": "passive",
+      "designStatus": "approved selected passive; balance and tier migration pending",
+      "rule": "Selected level-15 passive under 279/280; no MP or action slot; significant magnitude nerf pending"
     },
     {
       "skillId": 312,
@@ -331,9 +328,9 @@
         "22": 20,
         "35": 20
       },
-      "kind": "toggle",
-      "designStatus": "approved talent tier plan; replacement review pending",
-      "rule": "Selected level-15 talent, mutually exclusive with other toggle under 279; no natural access; existing binding/effect/cost preserved"
+      "kind": "passive",
+      "designStatus": "approved selected passive; balance and tier migration pending",
+      "rule": "Selected level-15 passive under 279/280; no MP or action slot; significant magnitude nerf pending"
     }
   ],
   "partialAndUnique": [
@@ -610,7 +607,7 @@
     }
   ],
   "proposedSharedBindings": {
-    "status": "Q/W approved 277, aux1/aux2 approved 275/276, D Rapid Shot approved 278; toggle availability and progression reviews pending",
+    "status": "Q/W/D approved; shared toggle inputs retired under 280; tier migration pending",
     "Q": {
       "tap": 16,
       "hold": 96
@@ -618,69 +615,6 @@
     "W": {
       "tap": 56,
       "hold": 101
-    },
-    "aux1": 256,
-    "aux2": 312
-  },
-  "toggleEffects": {
-    "256": {
-      "accuracy": 3,
-      "initialMp": 1,
-      "intervalSeconds": 5,
-      "autoOff": true,
-      "recurringMpPerLevel": 0.2,
-      "sourceHandlerVerificationPending": true
-    },
-    "312": {
-      "criticalDamageFlat": [
-        35,
-        48,
-        64,
-        84,
-        109,
-        139,
-        166,
-        196,
-        229,
-        266,
-        306,
-        349,
-        379,
-        410,
-        443,
-        475,
-        509,
-        542,
-        576,
-        609
-      ],
-      "initialMp": [
-        4,
-        5,
-        5,
-        6,
-        7,
-        7,
-        8,
-        9,
-        9,
-        10,
-        10,
-        11,
-        11,
-        12,
-        12,
-        13,
-        13,
-        13,
-        14,
-        14
-      ],
-      "recurringMpPerLevel": 0.4,
-      "intervalSeconds": 5,
-      "autoOff": true,
-      "scope": "physical basic critical hits",
-      "sourceHandlerVerificationPending": true
     }
   },
   "controlConflicts": [],
@@ -867,8 +801,9 @@
     "decision": 275,
     "accuracy": {
       "sourceId": 256,
-      "auxiliary": 1,
-      "whenEligible": true
+      "auxiliary": null,
+      "whenEligible": true,
+      "conversionDecision": 280
     },
     "classSpecificBuffs": [
       {
@@ -903,16 +838,15 @@
         109
       ],
       "bindings": {
-        "256": 1,
-        "312": 2,
         "77": 3,
         "91": 4
       },
       "moveAttackAuraAtPromotionOnly": true,
       "preserveOtherDarkFighterBindings": true,
-      "preserveEffectsCostsAndEligibility": true
+      "preserveEffectsCostsAndEligibility": true,
+      "conversionDecision": 280
     },
-    "availabilityReviewStatus": "Both selected level-15 talents approved in principle by 279; replacement selections pending"
+    "availabilityReviewStatus": "Accuracy/Vicious Stance selected passive talents under 279/280; effect nerfs and tier replacements pending"
   },
   "approvedMainBarBindings": {
     "decision": 277,
@@ -990,6 +924,89 @@
       312
     ],
     "tier": 15,
-    "mutuallyExclusive": true
+    "mutuallyExclusive": true,
+    "operation": "selected_passive",
+    "conversionDecision": 280
+  },
+  "passiveTalentEffects": {
+    "256": {
+      "decision": 280,
+      "operation": "selected_passive",
+      "activationMp": 0,
+      "recurringMp": 0,
+      "binding": null,
+      "requiresTalent": true,
+      "legacyToggleBaseline": {
+        "accuracy": 3,
+        "initialMp": 1,
+        "intervalSeconds": 5,
+        "autoOff": true,
+        "recurringMpPerLevel": 0.2,
+        "sourceHandlerVerificationPending": true
+      },
+      "approvedMagnitude": null,
+      "balanceStatus": "significant nerf pending individual review"
+    },
+    "312": {
+      "decision": 280,
+      "operation": "selected_passive",
+      "activationMp": 0,
+      "recurringMp": 0,
+      "binding": null,
+      "requiresTalent": true,
+      "legacyToggleBaseline": {
+        "criticalDamageFlat": [
+          35,
+          48,
+          64,
+          84,
+          109,
+          139,
+          166,
+          196,
+          229,
+          266,
+          306,
+          349,
+          379,
+          410,
+          443,
+          475,
+          509,
+          542,
+          576,
+          609
+        ],
+        "initialMp": [
+          4,
+          5,
+          5,
+          6,
+          7,
+          7,
+          8,
+          9,
+          9,
+          10,
+          10,
+          11,
+          11,
+          12,
+          12,
+          13,
+          13,
+          13,
+          14,
+          14
+        ],
+        "recurringMpPerLevel": 0.4,
+        "intervalSeconds": 5,
+        "autoOff": true,
+        "scope": "physical basic critical hits",
+        "sourceHandlerVerificationPending": true
+      },
+      "approvedMagnitude": null,
+      "balanceStatus": "significant nerf pending individual review"
+    }
   }
 }

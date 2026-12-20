@@ -1171,7 +1171,9 @@
       "preserveExistingProgressiveCurveAndThreshold": true,
       "curveAndThresholdValues": "pending balance",
       "preserveNaturalRanks": true
-    }
+    },
+    "convertedSharedTalentRef": "global-design-rules.json#rules.accuracyViciousStanceTalentPair",
+    "passiveConversionRef": "global-design-rules.json#rules.passiveConversions"
   },
   "human": {
     "warrior": {

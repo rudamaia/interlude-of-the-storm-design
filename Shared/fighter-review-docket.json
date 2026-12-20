@@ -40,10 +40,12 @@
   ],
   "approvedGlobalToggleTalentPlan": {
     "bindings": {
-      "256": 1,
-      "312": 2
+      "256": null,
+      "312": null
     },
+    "conversionDecision": 280,
     "decision": 279,
+    "effectMagnitudesPendingIndividualNerfs": true,
     "eligibleRootClassIds": [
       1,
       7,
@@ -56,8 +58,9 @@
     "naturalUnlock": false,
     "noAutomaticPlayableGrant": true,
     "noDuplicateLaterOffers": true,
+    "operation": "selected_passive",
     "option": "B",
-    "preserveEffectsCostsAndAcquisitionPredicates": true,
+    "preserveTalentAndAcquisitionPredicates": true,
     "replacementReviewRequired": true,
     "reviewedRoots": [
       1,
@@ -101,6 +104,52 @@
       45
     ],
     "unreviewedTreesRequireFullReview": true
+  },
+  "approvedPassiveConversions": {
+    "actionSlot": null,
+    "activationMp": 0,
+    "balancePending": [
+      256,
+      312,
+      197,
+      288,
+      322
+    ],
+    "decision": 280,
+    "effectMagnitudes": "individual significant nerfs required before playable export",
+    "evolution": {
+      "base": 288,
+      "stacking": false,
+      "successor": 322
+    },
+    "keepUnchanged": [
+      340,
+      317
+    ],
+    "naturalIds": [
+      288,
+      322
+    ],
+    "noDynamicCompaction": true,
+    "noExtraPassiveMultiplier": true,
+    "operation": "passive",
+    "otherOperationTypesUnchanged": true,
+    "ownerApproved": true,
+    "preserveEquipmentRankAndEligibility": true,
+    "recurringMp": 0,
+    "scope": "all eligible lineages, preserve previously approved gates",
+    "selectedTalentIds": [
+      256,
+      312,
+      197
+    ],
+    "sourceIds": [
+      256,
+      312,
+      197,
+      288,
+      322
+    ]
   },
   "counts": {
     "advancedDefensiveVariantReviews": 3,
@@ -149,16 +198,22 @@
     "status": "deferred_for_dedicated_review"
   },
   "lastApprovedDecision": {
-    "canonicalRef": "global-design-rules.json#rules.accuracyViciousStanceTalentPair",
-    "decision": 279,
-    "option": "B",
+    "balancePending": true,
+    "canonicalRef": "global-design-rules.json#rules.passiveConversions",
+    "decision": 280,
+    "option": "A with owner amendment",
     "revision": 2,
-    "scope": "global source-eligible lineages",
-    "skillIds": [
+    "sourceIds": [
       256,
-      312
+      312,
+      197,
+      288,
+      322
     ],
-    "tier": 15
+    "unchangedSourceIds": [
+      340,
+      317
+    ]
   },
   "limitations": [
     "Candidate screening uses known passive type, source ancestry and reviewed weapon compatibility; source-only entries are separated from legacy passives. It is not exhaustive or approval.",
@@ -168,17 +223,33 @@
     "No automatic choice or playable export; preserve existing decisions until individual replacements are approved."
   ],
   "nextDecisionProposal": {
-    "alternative": "B: review each candidate individually before converting any.",
-    "inventoryRef": "toggle-review.json",
-    "noAutomaticConversion": true,
-    "preserveNaturalEligibility": true,
-    "preserveTalentGates": true,
-    "proposedDecision": 280,
-    "question": "Review current MP-consuming toggles for conversion to passives before continuing talent-tier migrations?",
-    "recommended": "A: convert the five stat-only toggles (including Guard Stance/Shield Fortress evolution) to passives, separately review tactical modes Riposte Stance and Focus Attack.",
+    "activationMp": 0,
+    "alternative": "B: +2 Accuracy (two-thirds of old +3; 33.3% reduction).",
+    "binding": null,
+    "name": "Accuracy",
+    "oldMagnitude": 3,
+    "options": {
+      "A": {
+        "accuracy": 1
+      },
+      "B": {
+        "accuracy": 2
+      }
+    },
+    "priorDecisions": [
+      171,
+      279,
+      280
+    ],
+    "proposedDecision": 281,
+    "question": "Set the reduced permanent selected Accuracy bonus after removing all MP costs?",
+    "rationale": "Current reference hit model adds 2 percentage points per Accuracy point in its uncapped linear region; +1/+2 correspond to approximately +2/+4 points versus old +6. Permanent benefit warrants reduction; exact playtest balance remains pending.",
+    "recommended": "A: +1 Accuracy (one-third of old +3 bonus; 66.7% reduction).",
+    "recurringMp": 0,
     "replacement": null,
-    "reviewKind": "toggle_conversion_review",
-    "revision": 2,
+    "requiresTalent": true,
+    "reviewKind": "passive_balance_review",
+    "sourceId": 256,
     "status": "not approved"
   },
   "ownerCorrections": [
@@ -502,11 +573,27 @@
   },
   "talentReviews": [],
   "toggleConversionInventory": {
+    "approvedConversionIds": [
+      256,
+      312,
+      197,
+      288,
+      322
+    ],
+    "approvedDecision": 280,
+    "balanceReviewPending": [
+      256,
+      312,
+      197,
+      288,
+      322
+    ],
     "candidates": [
       {
         "binding": "auxiliary 1",
         "category": "stat_modifier",
         "designAvailability": "selected talent; global tier-15 plan approved 279, migration pending",
+        "disposition": "passive conversion approved; magnitude pending",
         "effect": "+3 Accuracy",
         "mpCost": "1 activation; recurring coefficient 0.2 every 5s",
         "name": "Accuracy",
@@ -517,6 +604,7 @@
         "binding": "auxiliary 2",
         "category": "stat_modifier",
         "designAvailability": "selected talent; global tier-15 plan approved 279, migration pending",
+        "disposition": "passive conversion approved; magnitude pending",
         "effect": "flat physical basic critical damage by eligible rank",
         "mpCost": "rank activation; recurring coefficient 0.4 every 5s",
         "name": "Vicious Stance",
@@ -527,6 +615,7 @@
         "binding": "auxiliary 1",
         "category": "stat_modifier",
         "designAvailability": "selected Paladin/Phoenix Knight talent",
+        "disposition": "passive conversion approved; magnitude pending",
         "effect": "7/10% dark resistance",
         "mpCost": "activation/recurring MP; exact handler unresolved",
         "name": "Holy Armor",
@@ -537,6 +626,7 @@
         "binding": "Human auxiliary 4, Shillien auxiliary 3",
         "category": "stat_modifier",
         "designAvailability": "natural Human Knight and Shillien Knight paths",
+        "disposition": "passive conversion approved; magnitude pending",
         "effect": "personal P.Def; shield block chance multiplier 1.5",
         "mpCost": "activation and recurring MP, 5s cadence",
         "name": "Guard Stance",
@@ -547,6 +637,7 @@
         "binding": "inherits Guard Stance",
         "category": "stat_modifier",
         "designAvailability": "natural evolution of Guard Stance where eligible",
+        "disposition": "passive conversion approved; magnitude pending",
         "effect": "retains Guard Stance effects and adds shield defense",
         "mpCost": "combined activation and recurring MP, 5s cadence",
         "name": "Shield Fortress",
@@ -557,6 +648,7 @@
         "binding": "E",
         "category": "tactical_mode",
         "designAvailability": "natural Duelist",
+        "disposition": "retain existing tactical mode unchanged",
         "effect": "reflect eligible melee basic damage and eligible effects; attack speed, accuracy and movement penalties; Lionheart on entry if selected",
         "mpCost": "ongoing MP; source sample 35 per 3s, runtime mapping unvalidated",
         "name": "Riposte Stance",
@@ -567,6 +659,7 @@
         "binding": "auxiliary 1 (potential conflict with tier-15 pair)",
         "category": "tactical_mode",
         "designAvailability": "natural Warlord/Dreadnought",
+        "disposition": "retain existing tactical mode unchanged",
         "effect": "switch polearm basic AoE to single-target mode",
         "mpCost": "exact MP behavior not verified in local evidence",
         "name": "Focus Attack",
@@ -636,7 +729,11 @@
     ],
     "scope": "currently reviewed Human and Dark Fighter design; source operation typing incomplete for unreviewed trees",
     "sharedUniqueDirection": "Define common talent effects, tiers and eligibility once; class trees reference the shared definition and specify only actual unique differences. Exact third choice and affected tier replacements pending.",
-    "status": "review inventory, no passive conversions approved yet",
+    "status": "conversion approved; individual significant nerfs unresolved",
+    "unchangedIds": [
+      340,
+      317
+    ],
     "unreviewedSourceOperationTypes": "No exhaustive complete operation-type inventory for future Elf/Orc/Mystic lineages; Focus Skill Mastery source-only note, not approved active grant. Do not infer conversion or grant from source name."
   }
 }

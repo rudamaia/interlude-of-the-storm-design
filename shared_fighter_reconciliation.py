@@ -136,6 +136,11 @@ def compile_reconciliation(root):
             result.update(disposition="superseded_starter_tier", resolutionDecisions=starter["decisions"])
         elif kind == "legacy_policy_conflict" and sid in (148, 226):
             result.update(disposition="exclude_resting_recovery", resolutionDecisions=[154])
+        elif kind == "legacy_policy_conflict" and role == "active" and any(
+                p["state"] == "passive_only" for p in shared.active_policies(registry, sid, cid)):
+            result.update(disposition="convert_to_approved_passive_pending_tuning",
+                          resolutionDecisions=finding["decisions"],
+                          instruction="retire active input; preserve gate and equipment predicates; numeric nerf pending")
         elif kind == "legacy_policy_conflict" and (cid, sid) in active:
             result.update(disposition="remove_excluded_active", resolutionDecisions=active[cid, sid]["decisions"],
                           instruction=active[cid, sid]["disposition"])

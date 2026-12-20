@@ -439,29 +439,51 @@
   ],
   "reviewProgress": {
     "lastApprovedDecision": {
-      "decision": 279,
-      "option": "B",
+      "decision": 280,
       "revision": 2,
-      "skillIds": [
+      "option": "A with owner amendment",
+      "sourceIds": [
         256,
-        312
+        312,
+        197,
+        288,
+        322
       ],
-      "tier": 15,
-      "scope": "global source-eligible lineages",
-      "canonicalRef": "global-design-rules.json#rules.accuracyViciousStanceTalentPair"
+      "unchangedSourceIds": [
+        340,
+        317
+      ],
+      "balancePending": true,
+      "canonicalRef": "global-design-rules.json#rules.passiveConversions"
     },
     "nextDecisionProposal": {
       "status": "not approved",
-      "proposedDecision": 280,
-      "revision": 2,
-      "reviewKind": "toggle_conversion_review",
-      "question": "Review current MP-consuming toggles for conversion to passives before continuing talent-tier migrations?",
-      "inventoryRef": "toggle-review.json",
-      "recommended": "A: convert the five stat-only toggles (including Guard Stance/Shield Fortress evolution) to passives, separately review tactical modes Riposte Stance and Focus Attack.",
-      "alternative": "B: review each candidate individually before converting any.",
-      "preserveTalentGates": true,
-      "preserveNaturalEligibility": true,
-      "noAutomaticConversion": true,
+      "proposedDecision": 281,
+      "reviewKind": "passive_balance_review",
+      "sourceId": 256,
+      "name": "Accuracy",
+      "priorDecisions": [
+        171,
+        279,
+        280
+      ],
+      "question": "Set the reduced permanent selected Accuracy bonus after removing all MP costs?",
+      "recommended": "A: +1 Accuracy (one-third of old +3 bonus; 66.7% reduction).",
+      "alternative": "B: +2 Accuracy (two-thirds of old +3; 33.3% reduction).",
+      "rationale": "Current reference hit model adds 2 percentage points per Accuracy point in its uncapped linear region; +1/+2 correspond to approximately +2/+4 points versus old +6. Permanent benefit warrants reduction; exact playtest balance remains pending.",
+      "oldMagnitude": 3,
+      "options": {
+        "A": {
+          "accuracy": 1
+        },
+        "B": {
+          "accuracy": 2
+        }
+      },
+      "requiresTalent": true,
+      "activationMp": 0,
+      "recurringMp": 0,
+      "binding": null,
       "replacement": null
     },
     "ownerCorrections": [

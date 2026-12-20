@@ -45,6 +45,14 @@ class SharedRegistryTests(unittest.TestCase):
         self.assertTrue(any(f["kind"] == "legacy_policy_conflict" and f["skillId"] == 115
                             and f["classId"] == 35 for f in self.report["findings"]))
 
+    def test_passive_conversions_flag_stale_guard_active(self):
+        for sid in (256,312,197,288,322):
+            self.assertTrue(any(r["state"] == "passive_only" for r in sr.active_policies(self.registry, sid, 4)))
+        self.assertTrue(any(f["kind"] == "legacy_policy_conflict" and f["classId"] == 4 and
+                            f["skillId"] == 288 and f["role"] == "active" for f in self.report["findings"]))
+        for sid in (317,340):
+            self.assertFalse(any(r["state"] == "passive_only" for r in sr.active_policies(self.registry, sid, 3)))
+
     def test_global_lethal_and_shadows_precedence(self):
         for sid in (343, 344):
             self.assertEqual(sr.active_policies(self.registry, sid, 93)[0]["decisions"], [54, 55, 56, 57])

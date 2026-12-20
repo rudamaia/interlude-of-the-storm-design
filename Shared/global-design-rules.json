@@ -55,7 +55,11 @@
       "canonicalSkillKey": "source skill ID",
       "eligibilitySeparate": true,
       "inheritance": true,
-      "explicitOverrides": true
+      "explicitOverrides": true,
+      "sharedTalentDefinitionsAndTierPlacement": true,
+      "sharedTalentDirectionDecision": 280,
+      "classReferencesCanonicalTalents": true,
+      "uniqueOverridesRequireExplicitDesign": true
     },
     "lethal": {
       "decisions": [
@@ -184,8 +188,8 @@
       "naturalUnlock": false,
       "inheritSelectedTalent": true,
       "bindings": {
-        "256": 1,
-        "312": 2
+        "256": null,
+        "312": null
       },
       "eligibleRootClassIds": [
         1,
@@ -229,10 +233,59 @@
         45
       ],
       "unreviewedTreesRequireFullReview": true,
-      "preserveEffectsCostsAndAcquisitionPredicates": true,
       "noDuplicateLaterOffers": true,
       "replacementReviewRequired": true,
-      "noAutomaticPlayableGrant": true
+      "noAutomaticPlayableGrant": true,
+      "operation": "selected_passive",
+      "conversionDecision": 280,
+      "preserveTalentAndAcquisitionPredicates": true,
+      "effectMagnitudesPendingIndividualNerfs": true
+    },
+    "passiveConversions": {
+      "decision": 280,
+      "ownerApproved": true,
+      "scope": "all eligible lineages, preserve previously approved gates",
+      "sourceIds": [
+        256,
+        312,
+        197,
+        288,
+        322
+      ],
+      "operation": "passive",
+      "activationMp": 0,
+      "recurringMp": 0,
+      "actionSlot": null,
+      "effectMagnitudes": "individual significant nerfs required before playable export",
+      "preserveEquipmentRankAndEligibility": true,
+      "noExtraPassiveMultiplier": true,
+      "selectedTalentIds": [
+        256,
+        312,
+        197
+      ],
+      "naturalIds": [
+        288,
+        322
+      ],
+      "evolution": {
+        "base": 288,
+        "successor": 322,
+        "stacking": false
+      },
+      "keepUnchanged": [
+        340,
+        317
+      ],
+      "noDynamicCompaction": true,
+      "otherOperationTypesUnchanged": true,
+      "balancePending": [
+        256,
+        312,
+        197,
+        288,
+        322
+      ]
     }
   },
   "pending": [
