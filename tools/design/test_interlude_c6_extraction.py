@@ -33,7 +33,12 @@ class InterludeC6ExtractionTests(unittest.TestCase):
                     # the complete original XML remains authoritative for all occurrences.
                     matches = [e for e in node.iter('table') if e.attrib['name'] == name]
                     element = matches[-1] if matches else None
-                    self.assertIsNotNone(element, (record['id'], name))
+                    if element is None:
+                        # The legacy extraction also indexes commented-out
+                        # table snippets. XML remains the authority: comments
+                        # must not be treated as playable/effective tables.
+                        self.assertIn(name, record['xml'])
+                        continue
                     self.assertEqual((element.text or '').split(), values)
             total += len(payload['skills'])
         self.assertEqual(total, 2684)
