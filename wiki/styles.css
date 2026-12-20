@@ -96,3 +96,37 @@ body.navigation-hidden .shell{display:block}body.navigation-hidden aside{display
 .stage-delta .pills{gap:4px}.stage-delta .pill{font-size:11px;padding:4px 6px}
 @container (max-width:520px){.timeline-talent-options{grid-template-columns:1fr}.timeline-talent-options .timeline-card{flex-direction:row;align-items:center}.timeline-talent-options .game-icon{order:0;width:38px;height:38px}.reference-ranks{padding:6px}.mini-key small{font-size:10px}}
 @media(max-width:700px){.atlas-family-controls{margin:10px 10px 0;justify-content:flex-start}.atlas-family-controls label{max-width:100%;flex-wrap:wrap}.atlas-controls{align-items:flex-start}}
+
+/* Neutral stages: type colors belong to the timeline lanes, not classes. */
+.atlas-view .first-branches>.branch-node :is(.timeline-stage,.transition-card),.timeline-stage{background:#252c34;border-color:#424c58}
+.stage-head{background:#272f38;min-height:91px;align-items:flex-start}
+.stage-head h3{font-size:17px;overflow-wrap:anywhere}.stage-head small{font-size:12px;line-height:1.4;display:block}
+.stage-kit-head{min-height:32px;flex-wrap:nowrap;align-items:center}
+.stage-weapon-label{display:flex;align-items:center;gap:4px;font-size:10px;color:var(--muted)}
+.stage-weapon-label select{font:inherit;max-width:90px;background:#18212c;color:var(--text);border:1px solid #566474;border-radius:4px;padding:4px}
+.mini-key{min-height:72px;display:flex;flex-direction:column;align-items:center;justify-content:flex-start}
+.mini-key small{min-height:22px;display:flex;align-items:center;justify-content:center;line-height:1.1}
+.mini-icons{height:27px;flex-wrap:nowrap}.mini-icons .game-icon{max-width:100%;width:25px;height:25px}.mini-key .mini-icons:has(.game-icon:nth-child(3)) .game-icon{width:17px;height:17px}
+.timeline-column-labels span:first-child{color:#81b5ff}.timeline-column-labels span:last-child{color:#58e3b5}
+.timeline-lane.active-lane{border-left-color:#6ca9ff}.timeline-lane.passive-lane{border-left-color:#51d9ac}
+.active{--dot:#81b5ff}.passive{--dot:#58e3b5}
+.timeline-card.active{min-height:92px;align-items:center}.timeline-card.active .game-icon{width:48px;height:48px;order:2}
+.timeline-card.passive{min-height:44px;padding:6px 7px;gap:6px;flex-wrap:nowrap;align-items:center;flex-direction:row}
+.timeline-card.passive .game-icon{width:26px;height:26px;order:0}
+.timeline-card.passive strong{font-size:12px;line-height:1.2}
+.timeline-card.passive .metric{font-size:10px;line-height:1.12;margin:2px 0 0;overflow:hidden;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical}
+.timeline-card.passive .metric b{display:none}
+.timeline-lane.passive-lane .timeline-card:before{top:17px}
+.timeline-lane.passive-lane{gap:5px}
+.timeline-equipment,.tattoo-milestone{padding:8px;background:#1c242e;border:1px solid #48556370;border-radius:8px;margin:8px 0}
+.timeline-equipment h4,.tattoo-milestone h4{font-size:12px;color:var(--gold);margin:0 0 7px}
+.timeline-equipment .gear-list{grid-template-columns:repeat(auto-fit,minmax(106px,1fr));gap:5px;margin:0}
+.timeline-equipment .gear-entry{font-size:11px;line-height:1.2;padding:4px;min-width:0;overflow-wrap:anywhere}
+.timeline-equipment .gear-entry .game-icon{width:28px;height:28px}
+.dye-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(98px,1fr));gap:5px}
+.dye-entry{display:flex;align-items:center;gap:5px;padding:5px;background:#141b23;border-radius:5px;font-size:11px;min-width:0}
+.dye-entry .game-icon{width:27px;height:27px}
+.dye-entry small{display:block;color:var(--muted);font-size:9px;line-height:1.2}
+.dye-gain{color:#7bdfad;font-weight:700}.dye-loss{color:#f5a2a0;font-weight:700}
+.tattoo-stage-label{font-weight:700;color:var(--muted);font-size:12px;margin-top:15px}
+@container (max-width:440px){.stage-head{min-height:91px}.stage-kit-head strong{font-size:11px}.stage-weapon-label select{max-width:75px}.mini-bar{grid-template-columns:repeat(5,minmax(0,1fr))}.mini-aux{grid-template-columns:repeat(4,minmax(0,1fr))}.mini-key{padding:3px;min-height:72px}.mini-icons .game-icon{width:18px;height:18px}.mini-key small{font-size:9px}.timeline-card.active{flex-direction:column;align-items:flex-start;min-height:92px}.timeline-card.active .game-icon{order:0;width:34px;height:34px}.timeline-card.passive .game-icon{width:23px;height:23px}.timeline-card.passive strong{font-size:11px}}

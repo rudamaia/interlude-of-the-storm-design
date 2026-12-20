@@ -9,8 +9,8 @@ vm.runInContext(fs.readFileSync(path.join(dir,'wiki/app.js'),'utf8'),sandbox);
 const evalJS=s=>vm.runInContext(s,sandbox);
 const html=evalJS('overview()');
 assert.equal((html.match(/class="timeline-stage"/g)||[]).length,27);
-assert.equal((html.match(/class="transition-card"/g)||[]).length,25);
-assert(html.includes('Human Fighter → Warrior')&&html.includes('Human Fighter → Human Knight')&&html.includes('Human Fighter → Rogue'));
+assert.equal((html.match(/class="transition-card"/g)||[]).length,0);
+assert(html.includes('data-branch-class="1"')&&html.includes('data-branch-class="4"')&&html.includes('data-branch-class="7"'));
 assert(html.includes('icons/skills/3.png')&&html.includes('icons/gear/68.png'));
 assert(html.includes('C2 ref.')&&html.includes('Lv 40'));
 for(const id of [0,31,7,35]){
@@ -27,7 +27,7 @@ for(const id of evalJS('Object.keys(C).filter(id=>C[id].reviewed)')){
  const levels=evalJS('rankEvents(C['+id+']).map(x=>x.lv)');
  assert.deepStrictEqual(Array.from(levels),Array.from(levels).sort((a,b)=>a-b));
 }
-console.log('Wiki UI: 27 stages, 25 gates, icons, chronology, 20 weapon previews, class detail passed');
+console.log('Wiki UI: 27 stages, no duplicated transition panels, icons, chronology, 20 weapon previews, class detail passed');
 assert(html.includes('Design aprovado')&&html.includes('Fonte</b>'));
 assert(evalJS('approvedEffect(256)')==='+2 Accuracy · 0 MP');
 assert(evalJS('approvedEffect(77,2)').includes('6 percent P.Atk'));
@@ -62,7 +62,7 @@ for(const id of evalJS('Object.keys(C).filter(id=>C[id].reviewed)')){
 }
 assert(evalJS('classPage(C[1])').includes('Dependem da seleção de talento'));
 assert(evalJS('classPage(C[1])').includes('Fallbacks compartilhados'));
-assert(evalJS('transition(C[1])').includes('Saem ou mudam'));
+assert(!html.includes('Saem ou mudam')&&!html.includes('Entram ou mudam'));
 const nodes=[{dataset:{branchClass:'1'}},{dataset:{branchClass:'4'}},{dataset:{branchClass:'7'}}];
 let focused=false;
 const group={children:nodes,classList:{toggle(_key,val){focused=val}}};
@@ -74,3 +74,18 @@ assert(evalJS('overview()').includes('value="4" selected'));
 select.value='';evalJS('applyBranchSelection(testSelect)');
 assert(!focused&&nodes.every(x=>!x.hidden));
 console.log('Branch focus, rank visibility, exclusive talent cards and inheritance deltas passed');
+
+assert.equal((html.match(/class="tattoo-milestone"/g)||[]).length,27);
+assert(html.includes('icons/dyes/etc_str_hena_i00.png')&&html.includes('icons/dyes/etc_str_hena_i02.png'));
+assert.equal(evalJS('tattooOptions(C[0],5).length'),8);
+assert.equal(evalJS('tattooOptions(C[1],10).length'),16);
+assert.equal(evalJS('tattooOptions(C[5],20).length'),24);
+assert.equal(evalJS('tattooOptions(C[90],30).length'),32);
+assert(evalJS('compactKeys(C[1])').includes('Por arma'));
+assert(!evalJS('compactKeys(C[1],"Sword")').includes('Wild Sweep'));
+assert(!evalJS('compactKeys(C[1],"Polearm")').includes('Power Smash'));
+assert(evalJS('compactKeys(C[1],"Sword")').includes('Power Smash'));
+assert(evalJS('compactKeys(C[1],"Polearm")').includes('Wild Sweep'));
+assert(evalJS('timelineStage(C[4])').includes('Equipamento D')&&evalJS('timelineStage(C[4])').includes('Brigandine Shield'));
+assert(evalJS('classPage(C[90])').includes('id="class-tattoos"'));
+console.log('Neutral tree, compact passives, visible equipment, verified tattoos and weapon-selected actions passed');

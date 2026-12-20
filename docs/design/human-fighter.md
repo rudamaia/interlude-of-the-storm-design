@@ -1,5 +1,7 @@
 # Human Fighter tree
 
+**Current override #293:** Human Knight keeps Power Strike Q (Sword/Blunt), Aggression W, Shield Stun E; Paladin retains those and uses Holy Blessing/Sacrifice on D tap/hold. Dark Avenger and third jobs retain their existing full kits. See [Decision 293](../history/decisions.md). Historical rows below do not supersede this overlay.
+
 **Current override #292:** War Cry, Rapid Shot and Reflect Damage use [shared fallback policy](self-buff-families.md). Earlier activation/slot/magnitude descriptions below are historical where they conflict.
 
 See the [progression matrix](../../PROGRESSION-TABLE.md#human-fighter), [class records](../../HumanFighter/classes.json), [match descriptions](../../HumanFighter/skills.tsv), [equipment gates](../../HumanFighter/requirements.json) and [equipment](../../HumanFighter/GEAR.md). The match has 16 Human jobs and 48 talent choices. All six equipment grades are approved. The first job of the shield branch is Human Knight in the class data. Hate uses Interlude Aggression #28.

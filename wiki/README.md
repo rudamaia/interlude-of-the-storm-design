@@ -58,3 +58,17 @@ choice per milestone. Transition cards distinguish changed/removed actions from
 unchanged actions, and expandable inheritance lists use the existing shared
 skill identifiers. Absence from a subsequent stage is reported as a record
 difference, not an invented replacement or revocation rule.
+
+
+## Compact progression and Tattoos
+
+A branch begins with its class header, not a duplicated transition card. Neutral
+panels use blue active and green passive lanes; passive summaries are compact
+and full reference remains on the skill page. The weapon selector previews
+tap variants by equipment, not by holding a key. Gear choices are visible at
+each grade gate. Tattoo windows use the approved slot/potency milestones and
+the shared catalog derived from the cited C6 Hennas.xml and L2MOBA item tables.
+The ten original Dye/Greater Dye PNGs are content-verified by Git blob SHA.
+Only reviewed fighters' eight physical/INT-WIT pairs are included; no future
+lineage eligibility is inferred. At level 10 use ordinary class permissions
+with the approved Greater Dye remap. No Unity implementation.

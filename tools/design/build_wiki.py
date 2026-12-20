@@ -134,6 +134,12 @@ def build_data():
             exclude |= {a['skillId'] for a in rules['excludedActiveSlots'] if a['classId']==r['id']}
             # Also remove globally excluded source IDs even in legacy slots.
             slots=[s for s in slots if s['id'] not in exclude]
+            continuity=knight['humanOverrides']['powerStrikeContinuity']
+            if cid in continuity['bindings']:
+                slot_override(slots,continuity['bindings'][cid],continuity['decision'])
+                for slot in slots:
+                    if slot.get('id')==3:
+                        slot['weapons']=continuity['weaponRequirement']['3']
             if cid in ('7','35'):
                 slot_override(slots,rogue['approvedMainBarBindings']['bindings'][cid],277,rogue['approvedMainBarBindings']['weapons'])
             if cid in ('32','33','106'):
@@ -170,9 +176,9 @@ def build_data():
                     layout.pop('R',None)
                 slot_override(slots,layout,254)
                 for key,name in dancer['auraEvolution']['auxiliary'].items():
-                    slots.append({'key':key,'label':name,'decision':292})
+                    slots.append({'key':key,'label':name,'decision':293})
             if cid=='2':
-                slots.append({'key':'E','id':287,'talent':287,'decision':292})
+                slots.append({'key':'E','id':287,'talent':287,'decision':293})
             for b in rogue['approvedAuxiliaryBindings']['classSpecificBuffs']:
                 if r['id'] in b['classIds']:
                     slots.append({'key':str(b['auxiliary']),'id':b['sourceId'],'talent':b['sourceId'],'decision':275})
@@ -201,12 +207,12 @@ def build_data():
         nodes[cid]=c
     with (ROOT/'fighter-gear.tsv').open() as f:
         gear=list(csv.DictReader(f,delimiter='\t'))
-    return {'sourceStats':source_skill_stats(),'gear':gear,'classes':nodes,'skills':skills,'policy':policy,'passiveConversions':globals_['passiveConversions'],'counts':{'classes':len(nodes),'reviewed':len(roster),'sourceSkills':len(source['skills'])},'decision':292}
+    return {'tattoos':read('Shared/tattoo-catalog.json'),'sourceStats':source_skill_stats(),'gear':gear,'classes':nodes,'skills':skills,'policy':policy,'passiveConversions':globals_['passiveConversions'],'counts':{'classes':len(nodes),'reviewed':len(roster),'sourceSkills':len(source['skills'])},'decision':293}
 
 def load_icon_assets():
     assets=ROOT/'wiki/assets'
     result={}
-    for kind in ('skills','gear'):
+    for kind in ('skills','gear','dyes'):
         images={}
         for path in sorted(assets.glob(kind+'-[0-9][0-9].json')):
             for sid,entry in json.loads(path.read_text()).items():

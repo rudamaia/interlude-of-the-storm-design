@@ -875,3 +875,8 @@ Vicious Stance (312) and Critical Power (193) both add flat cAtkAdd in the pinne
 - Reviewed changes: Attack Aura, Defense Aura, War Cry, Rapid Shot, Reflect Damage; add suppression to Accuracy, Vicious Stance and Holy Armor without changing their approved magnitude.
 - Preserve unique Lionheart activation, Master of Combat native effect and Snipe hold predicate as specified in the [shared design](../design/self-buff-families.md). Remaining source-only candidates are classified without new playable grants.
 - Reorganize design-only sources and build a shared-data class progression wiki; preserve legacy machine input paths used by external tools. No Unity edits or integration. See [canonical policy](../../Shared/self-buff-policy.json).
+
+
+## 293 — Human Knight Power Strike continuity (owner correction)
+
+Keep inherited Power Strike (3) as Q on the Human Knight, Sword/Blunt only; shift Aggression (28) to W and Shield Stun (92) to E. D remains free. Carry this forward to Paladin while space permits: Holy Blessing/Sacrifice move together to D tap/hold. Dark Avenger and both third jobs already need all four core slots for their existing approved actions, so retire Power Strike there and retain their existing bindings. R remains reserved for third job. No new skill, rank, power or cost changes. Warrior Q remains a weapon-selected tap (Power Smash for sword/blunt/greatsword; Wild Sweep for polearm), not a hold switch. Canonical overlay: Shared/knight-design.json, humanOverrides.powerStrikeContinuity. Design only.

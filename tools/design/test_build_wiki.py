@@ -99,3 +99,27 @@ class WikiTests(unittest.TestCase):
         self.assertEqual(stats['4']['2']['mp'],21)
         self.assertEqual(self.d['passiveConversions']['approvedMagnitudes']['256']['accuracy'],2)
         self.assertIn('effects',stats['141']['1'])
+
+    def test_knight_power_strike_continuity(self):
+        for cid in ('4','5'):
+            c=self.c[cid]
+            self.assertEqual([g['tap'][0]['id'] for g in c['bar'][:3]], [3,28,92])
+            self.assertEqual(c['bar'][0]['tap'][0]['weapons'], ['Sword','Blunt'])
+            self.assertFalse(c['bar'][0]['hold'])
+        self.assertFalse(self.c['4']['bar'][3]['tap'])
+        self.assertEqual([self.c['5']['bar'][3][k][0]['id'] for k in ('tap','hold')], [262,69])
+        for cid in ('6','90','91'):
+            self.assertFalse(any(s.get('id')==3 for s in self.c[cid]['slots']))
+        q=self.c['1']['bar'][0]
+        self.assertEqual([s['id'] for s in q['tap']], [255,245])
+        self.assertFalse(q['hold'])
+
+    def test_tattoo_data_and_assets(self):
+        from build_wiki import load_icon_assets
+        catalog=self.d['tattoos']
+        self.assertEqual(len(catalog['items']),40)
+        self.assertEqual(len(load_icon_assets()['dyes']),10)
+        for item in catalog['items']:
+            self.assertIn(item['icon'],load_icon_assets()['dyes'])
+            self.assertNotEqual(item['gain'],item['loss'])
+        self.assertEqual([(i['level'],i['slots'],i['maxPotency']) for i in catalog['milestones']], [(5,1,1),(10,2,2),(20,3,3),(30,3,4)])

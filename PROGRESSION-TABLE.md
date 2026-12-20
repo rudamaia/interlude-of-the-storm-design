@@ -1,5 +1,7 @@
 # Full progression matrix
 
+**Current override #293:** Human Knight keeps Power Strike Q (Sword/Blunt), Aggression W, Shield Stun E; Paladin retains those and uses Holy Blessing/Sacrifice on D tap/hold. Dark Avenger and third jobs retain their existing full kits. See [Decision 293](docs/history/decisions.md). Historical rows below do not supersede this overlay.
+
 **Current override #292:** view the [shared self-buff policy](docs/design/self-buff-families.md), which supersedes legacy aura, War Cry, Rapid Shot and Reflect Damage slot/effect entries. This historical matrix and the legacy roster are not a current executable export.
 
 Both fighter trees use the [approved equipment catalog](fighter-gear.tsv). Class restrictions apply at every grade.

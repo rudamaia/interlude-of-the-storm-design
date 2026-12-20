@@ -16,7 +16,7 @@ const current=()=>decodeURIComponent(location.hash.slice(1)||'classes').split('/
 let showSourceRanks=true;
 const branchSelections=new Map();
 let filter='all';
-const issue=(subject,body)=>REPO+'/issues/new?title='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body+'\n\nDecisão de referência: #292');
+const issue=(subject,body)=>REPO+'/issues/new?title='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body+'\n\nDecisão de referência: #'+D.decision);
 function suggestion(subject,body){return '<a class="button" href="'+e(issue(subject,body))+'">Sugerir mudança ↗</a>'}
 function showTree(){
  const q=search.value.trim().toLowerCase(), [section,sel]=current();
@@ -89,14 +89,43 @@ function cardMetrics(id,kind,rank){
  return ref?'<small class="metric reference"><b>Fonte</b> '+e(ref)+'</small>':'';
 }
 function timelineCard(kind,title,meta,id,level,rank){
- return '<article class="timeline-card '+kind+'"><div class="timeline-copy"><div class="event-meta"><span class="event-type">'+({active:'Ativa',passive:'Passiva',talent:'Talento',gate:'Marco'}[kind])+'</span>'+ (level?' <span>Lv '+level+'</span>':'')+'</div><strong>'+(id?'<a href="#skill/'+encodeURIComponent(id)+'">'+e(title)+'</a>':e(title))+'</strong>'+(meta?'<small>'+e(meta)+'</small>':'')+cardMetrics(id,kind,rank)+'</div>'+(id?icon(id):'')+'</article>';
+ const compact=kind==='passive';
+ const label=id?'<a href="#skill/'+encodeURIComponent(id)+'">'+e(title)+'</a>':e(title);
+ const metric=id?cardMetrics(id,kind,rank):'';
+ return '<article class="timeline-card '+kind+'" aria-label="'+e(title+(level?' · Lv '+level:'')+(meta?' · '+meta:''))+'">'+
+ (id?icon(id):'')+'<div class="timeline-copy">'+(!compact?'<div class="event-meta"><span class="event-type">'+({active:'Ativa',talent:'Talento',gate:'Marco'}[kind])+'</span></div>':'')+
+ '<strong>'+label+'</strong>'+(!compact&&meta?'<small>'+e(meta)+'</small>':'')+
+ (compact?'<div class="passive-metric">'+metric+'</div>':metric)+'</div></article>';
 }
 const endLevel=c=>c.level===1?9:c.level===10?19:c.level===20?29:40;
 const effectiveLevel=level=>level<=10?1+(level-1)*19/9:level<=20?20+(level-10)*2:level<=30?40+(level-20)*2.8:68+(level-30)*1.2;
 const mappedLevel=source=>Array.from({length:40},(_,i)=>i+1).find(l=>effectiveLevel(l)+1e-7>=source)??null;
 function gearCards(c,grade){
  const families=new Set([...c.weapons,...c.armor,...(String(c.shield).toLowerCase()==='no'||String(c.shield).toLowerCase()==='none' ? []:['Shield'])]);
- return D.gear.filter(g=>g.grade===grade&&families.has(g.family)).map(g=>'<div class="gear-entry">'+icon(g.id,'gear')+'<span>'+e(g.name)+'</span></div>').join('');
+ return D.gear.filter(g=>g.grade===grade&&families.has(g.family)).map(g=>'<div class="gear-entry" title="'+e(g.family+' · '+g.name)+'">'+icon(g.id,'gear')+'<span>'+e(g.name)+'</span></div>').join('');
+}
+function equipmentAt(c,grade){
+ return '<section class="timeline-equipment"><h4>Equipamento '+grade+'</h4><div class="gear-list">'+gearCards(c,grade)+'</div></section>';
+}
+function tattooOptions(c,lv){
+ const config=D.tattoos.milestones.find(m=>m.level===lv);
+ if(!config)return [];
+ const permitted=c.level===1?children(c.id).map(x=>x.id):[c.id];
+ // At the first job use ordinary permissions with approved Greater Dye remapping.
+ const eligibilityGrade=c.level<=10?'Dye':'Greater Dye';
+ const eligible=new Set(D.tattoos.items.filter(i=>i.grade===eligibilityGrade&&i.potency===1&&permitted.every(id=>i.classes.includes(id))).map(i=>i.gain+'/'+i.loss));
+ return D.tattoos.items.filter(i=>i.grade===config.grade&&i.potency<=config.maxPotency&&eligible.has(i.gain+'/'+i.loss));
+}
+function tattooCards(c,lv){
+ const config=D.tattoos.milestones.find(m=>m.level===lv);
+ if(!config)return '';
+ const options=tattooOptions(c,lv);
+ const pairs=new Map();
+ for(const i of options){const key=i.gain+'/'+i.loss; if(!pairs.has(key))pairs.set(key,[]);pairs.get(key).push(i)}
+ return '<section class="tattoo-milestone"><h4> Tattoos · '+config.slots+' '+(config.slots===1?'slot':'slots')+' · até +'+config.maxPotency+'/−'+config.maxPotency+'</h4><div class="dye-grid">'+[...pairs.values()].map(items=>{
+  const i=items.at(-1);
+  return '<div class="dye-entry" title="'+e(items.map(x=>x.name).join(' | '))+'">'+icon(i.icon,'dyes')+'<div><span class="dye-gain">+'+i.gain+'</span> <span class="dye-loss">−'+i.loss+'</span><small>'+e(i.grade)+' · '+items.map(x=>x.potency).join('/')+'</small></div></div>'
+ }).join('')+'</div></section>';
 }
 function rankEvents(c){
  const allowed=new Map(c.slots.filter(s=>s.id&&!s.talent).map(s=>[String(s.id),'active']));
@@ -127,33 +156,32 @@ function stageChanges(c){
   inheritedPassives:[...nextPassives].filter(id=>oldPassives.has(id))
  };
 }
-function transition(c){
- const parent=cls(c.parent);
- const delta=stageChanges(c);
- const weapons=parent.weapons.join(' / ')===c.weapons.join(' / ')?c.weapons.join(' / '):parent.weapons.join(' / ')+' → '+c.weapons.join(' / ');
- const changeList=(label,items)=>items.length?'<div class="delta-line"><small>'+label+'</small><ul>'+items.map(x=>'<li>'+e(x)+'</li>').join('')+'</ul></div>':'';
- return '<div class="transition-card"><div class="event-meta"><span class="event-type">Evolução</span> Lv '+c.level+'</div><strong>'+e(parent.name)+' → '+e(c.name)+'</strong><div class="transition-effects"><small>Armas</small><span>'+e(weapons)+'</span>'+changeList('Entram ou mudam',delta.added.map(slotLabel))+changeList('Saem ou mudam',delta.removed.map(slotLabel))+
- '<div class="transition-counts"><span>'+delta.inherited.length+' ações mantidas</span><span>'+delta.newPassives.length+' passivas na nova etapa</span></div></div></div>';
-}
-function compactBar(c){
+function compactKeys(c,weapon=''){
  function item(g){
-  const choices=[...g.tap.map(s=>[s,'Tap']),...g.hold.map(s=>[s,'Hold'])];
+  const allowed=s=>!weapon||!s.weapons?.length||s.weapons.includes(weapon);
+  const tap=g.tap.filter(allowed),hold=g.hold.filter(allowed);
+  const choices=[...tap.map(s=>[s,'Tap']),...hold.map(s=>[s,'Hold'])];
   const label=choices.map(([s,mode])=>mode+' '+(s.label??name(s.id))+(s.weapons?.length?' ('+s.weapons.join('/')+')':'')).join(' · ');
   const seen=new Set();
   const icons=choices.filter(([s])=>s.id&&!seen.has(s.id)&&seen.add(s.id)).map(([s])=>icon(s.id)).join('');
-  return '<div class="mini-key '+(choices.length?'':'vacant')+'" title="'+e(label||'Livre')+'"><kbd>'+e(g.key)+'</kbd><div class="mini-icons">'+(icons||'<span>—</span>')+'</div><small>'+e(choices.length===1?(choices[0][0].label??name(choices[0][0].id)):choices.length?choices.length+' variantes':'Livre')+'</small></div>';
+  const kind=hold.length&&tap.length?'Tap / Hold':hold.length?'Hold':tap.length>1&&tap.every(s=>s.weapons?.length)?'Por arma':tap.length>1?'Por cargas':'';
+  const caption=kind|| (choices.length===1?(choices[0][0].label??name(choices[0][0].id)):'Livre');
+  return '<div class="mini-key '+(choices.length?'':'vacant')+'" title="'+e(label||'Livre')+'"><kbd>'+e(g.key)+'</kbd><div class="mini-icons">'+(icons||'<span>—</span>')+'</div><small>'+e(caption)+'</small></div>';
  }
- return '<div class="stage-kit"><div class="stage-kit-head"><strong>Barra de habilidades</strong><a href="#class/'+c.id+'">Ver classe →</a></div><div class="mini-bar">'+c.bar.slice(0,5).map(item).join('')+'</div><div class="mini-bar mini-aux">'+c.bar.slice(5).map(item).join('')+'</div><details class="stage-bar-full"><summary>Teclas, variantes e condições</summary>'+renderBar(c)+'</details></div>';
+ return '<div class="mini-bar">'+c.bar.slice(0,5).map(item).join('')+'</div><div class="mini-bar mini-aux">'+c.bar.slice(5).map(item).join('')+'</div>';
+}
+function compactBar(c){
+ const selector=c.weapons.length>1?'<label class="stage-weapon-label">Arma <select data-stage-weapon="'+c.id+'"><option value="">Todas</option>'+c.weapons.map(w=>'<option value="'+e(w)+'">'+e(w)+'</option>').join('')+'</select></label>':'';
+ return '<div class="stage-kit"><div class="stage-kit-head"><strong>Barra de habilidades</strong>'+selector+'</div><div class="compact-keys">'+compactKeys(c)+'</div><details class="stage-bar-full"><summary>Teclas e condições</summary><div class="stage-bar-detail">'+renderBar(c)+'</div></details></div>';
 }
 function timelineStage(c){
  if(!c.reviewed)return '';
- const parent=c.parent!=null?cls(c.parent):null;
- const {added,removed,inherited,newPassives,removedPassives,inheritedPassives}=stageChanges(c);
+ const {added,newPassives}=stageChanges(c);
  const slotMeta=s=>[s.key.startsWith('Hold ')?s.key.replace('Hold ','Segurar '):'Tecla '+s.key,s.weapons?.join(' / '),s.maxCharges!=null?(s.minCharges??0)+'–'+s.maxCharges+' cargas':s.minCharges!=null?s.minCharges+'+ cargas':null,s.talent?'Se selecionado no Lv '+c.tier:null].filter(Boolean).join(' · ');
  const events=new Map();
  const event=lv=>{if(!events.has(lv))events.set(lv,{active:[],passive:[],gate:[],ranks:[],talents:[]});return events.get(lv)};
  const start=event(c.level);
- start.gate.push(timelineCard('gate',c.level===1?'Entrada na partida':'Kit de '+c.name,'Equipamento '+gradeFor[c.level]+(c.level===10||c.level===20||c.level===30?' · Tattoo disponível':''),null,c.level));
+
  for(const s of added.filter(s=>!s.talent)){
   start.active.push(timelineCard('active',s.label??name(s.id),slotMeta(s)+(s.id&&sourceRankLevel(c,s.id)!=null?' · Fonte Lv '+sourceRankLevel(c,s.id):''),s.id,c.level));
  }
@@ -164,10 +192,8 @@ function timelineStage(c){
   event(row.lv).ranks.push({...row,html:timelineCard(row.kind,name(row.id)+' · rank '+row.rank,'C2 ref. · Fonte Lv '+row.source,row.id,row.lv,row.rank)});
  }
  const tier=event(c.tier);
- tier.gate.push(timelineCard('gate',c.level===1?'Tattoo — primeira escolha':'Escolha de talento',c.level===1?'Ajuste de atributo, sem talento de classe':'Escolher uma das três alternativas',null,c.tier));
  for(const id of c.talents){const action=c.slots.find(s=>String(s.talent)===id);tier.talents.push(timelineCard('talent',name(id),action?slotMeta(action):'Permanece na build se escolhido',id,c.tier));}
- if(c.level===30){event(35).gate.push(timelineCard('gate','Equipamento A','Escolhas anteriores permanecem',null,35));event(40).gate.push(timelineCard('gate','Equipamento S','Kit final',null,40));}
- const gear=grade=>'<details class="stage-gear"><summary>Equipamentos '+grade+'</summary><div class="gear-list">'+gearCards(c,grade)+'</div></details>';
+ if(c.level===30){event(35);event(40);}
  const rows=[...events].sort((a,b)=>a[0]-b[0]).map(([lv,g])=>{
   const lanes=(act,pas)=>'<div class="timeline-lanes"><div class="timeline-lane active-lane">'+act.join('')+'</div><div class="timeline-lane passive-lane">'+pas.join('')+'</div></div>';
   const onlyRanks=!g.gate.length&&!g.active.length&&!g.passive.length&&!g.talents.length&&!gradeFor[lv];
@@ -176,18 +202,15 @@ function timelineStage(c){
    (g.active.length||g.passive.length?lanes(g.active,g.passive):'')+
    (g.talents.length?'<div class="talent-choice"><strong>Escolha 1 de '+g.talents.length+'</strong><div class="timeline-talent-options">'+g.talents.join('')+'</div></div>':'')+
    (g.ranks.length?'<div class="reference-ranks"><div class="rank-caption">Ranks da fonte (projeção)</div>'+lanes(g.ranks.filter(r=>r.kind==='active').map(r=>r.html),g.ranks.filter(r=>r.kind==='passive').map(r=>r.html))+'</div>':'')+
-   (gradeFor[lv]?gear(gradeFor[lv]):'')+'</div>';
+   (gradeFor[lv]?equipmentAt(c,gradeFor[lv]):'')+tattooCards(c,lv)+'</div>';
  }).join('');
  return '<section class="timeline-stage"><header class="stage-head"><div><h3>'+classLink(c)+'</h3><small>Lv '+c.level+'–'+endLevel(c)+' · '+e(c.weapons.join(' / '))+'</small></div><span class="stage-grade">'+gradeFor[c.level]+'</span></header>'+
- compactBar(c)+'<div class="timeline-body"><div class="timeline-column-labels"><span>Ativas</span><span>Passivas / talentos</span></div>'+rows+
- (parent?'<details class="stage-delta"><summary>Herança e substituições</summary><h4>Ações mantidas ('+inherited.length+')</h4><p>'+e(inherited.map(slotLabel).join(' · ')||'Nenhuma ação idêntica.')+'</p>'+(removed.length?'<h4>Ações removidas / alteradas</h4><p>'+e(removed.map(slotLabel).join(' · '))+'</p>':'')+
- '<h4>Passivas mantidas ('+inheritedPassives.length+')</h4>'+pills(inheritedPassives)+(removedPassives.length?'<h4>Passivas que deixam de constar nesta etapa</h4>'+pills(removedPassives):'')+
- '<p>Talentos escolhidos em etapas anteriores permanecem; condições e ranks continuam aplicáveis.</p></details>':'')+
+ compactBar(c)+'<div class="timeline-body"><div class="timeline-column-labels"><span>Ativas</span><span>Passivas</span></div>'+rows+
  '</div></section>';
 }
 function branchTree(c){
  const kids=children(c.id).filter(a=>a.reviewed);
- return '<div class="branch-node" data-branch-class="'+c.id+'">'+(c.parent!=null?transition(c):'')+timelineStage(c)+(kids.length?'<div class="branch-children '+(c.level===1?'first-branches':'deeper-branches')+'">'+kids.map(branchTree).join('')+'</div>':'')+'</div>';
+ return '<div class="branch-node" data-branch-class="'+c.id+'">'+timelineStage(c)+(kids.length?'<div class="branch-children '+(c.level===1?'first-branches':'deeper-branches')+'">'+kids.map(branchTree).join('')+'</div>':'')+'</div>';
 }
 function rankControl(){return '<div class="atlas-controls"><label><input type="checkbox" id="rankVisibility" '+(showSourceRanks?'checked':'')+'> Exibir ranks da fonte</label><span>Desmarque para comparar apenas kits, talentos e marcos.</span></div>'}
 function overview(){
@@ -220,7 +243,7 @@ function renderBar(c,weapon=''){
   if(!variants.length)return '<div class="bar-mode empty"><span class="mode-label">'+(kind==='tap'?'Pressionar':'Segurar')+'</span><small>'+(group[kind].length?'Indisponível com '+e(weapon):'—')+'</small></div>';
   return '<div class="bar-mode"><span class="mode-label">'+(kind==='tap'?'Pressionar':'Segurar')+'</span>'+variants.map(s=>{
    const charges=s.minCharges!=null||s.maxCharges!=null?(s.maxCharges==null?s.minCharges+'+ cargas':s.minCharges===s.maxCharges?s.minCharges+' cargas':(s.minCharges??0)+'–'+s.maxCharges+' cargas'):null;
-   const detail=[s.weapons?.join(' / '),charges,s.talent?'Requer talento selecionado':null,s.decision?'Decisão #'+s.decision:'Base legada'].filter(Boolean).join(' · ');
+   const detail=[s.weapons?.length?'Arma: '+s.weapons.join(' / '):null,charges,s.talent?'Requer talento selecionado':null,s.decision?'Decisão #'+s.decision:'Base legada'].filter(Boolean).join(' · ');
    return '<div class="bar-variant">'+icon(s.id)+(s.id?(s.label&&s.label!==name(s.id)?'<a href="#skill/'+encodeURIComponent(s.id)+'">'+e(s.label)+'</a>':skillLink(s.id)):'<strong>'+e(s.label)+'</strong>')+'<small>'+e(detail)+'</small></div>';
   }).join('')+'</div>';
  }
@@ -234,14 +257,15 @@ function classPage(c){
  let html='<div class="crumb">'+path+'</div>'+hero(c.name,(races[c.race]||c.race)+' · '+(c.reviewed?'Progressão de design e reconciliações aprovadas.':'Árvore fonte; as decisões de MOBA desta classe ainda não foram revisadas.'),'<div class="actions">'+suggestion('Design: '+c.name,'Classe #'+c.id+' — '+c.name+'\nMudança sugerida:\nRacional:')+'</div>','Classe '+c.id)+status(c);
  const next=children(c.id);
  if(c.reviewed){
-  html+='<nav class="class-sections" aria-label="Seções da classe">'+[['class-kit','Barra de habilidades'],['class-talents','Talentos'],['class-gear','Equipamento'],['class-passives','Passivas'],['class-timeline','Timeline']].map(([id,label])=>'<button type="button" data-jump="'+id+'">'+label+'</button>').join('')+'</nav>';
+  html+='<nav class="class-sections" aria-label="Seções da classe">'+[['class-kit','Barra de habilidades'],['class-talents','Talentos'],['class-gear','Equipamento'],['class-tattoos','Tattoos'],['class-passives','Passivas'],['class-timeline','Timeline']].map(([id,label])=>'<button type="button" data-jump="'+id+'">'+label+'</button>').join('')+'</nav>';
   html+='<section id="class-kit" class="class-section"><h2>Barra de habilidades</h2><p>Uma posição por tecla. Variantes dependem da arma, cargas ou tempo de pressão. Tap e Hold têm cooldowns independentes.</p>';
   if(c.weapons.length>1)html+='<label class="weapon-filter">Arma equipada <select id="barWeapon"><option value="">Todas as variantes</option>'+c.weapons.map(w=>'<option value="'+e(w)+'">'+e(w)+'</option>').join('')+'</select></label>';
   html+='<div id="classBar">'+renderBar(c)+'</div></section>';
   html+='<section id="class-talents" class="class-section"><h2>Talentos da build</h2><div class="talent-route">';
-  for(const k of c.ancestry){const a=cls(k);if(a.level===1){html+='<div class="talent-tier"><span>Lv 5 · Tattoo</span><small>Escolha de atributo</small></div>';continue}html+='<div class="talent-tier"><span>Lv '+a.tier+' · '+e(a.name)+'</span><small>Escolher uma opção</small><div class="talent-options">'+a.talents.map(id=>'<div class="talent-option">'+icon(id)+skillLink(id)+cardMetrics(id,'talent')+'</div>').join('')+'</div></div>'}
+  for(const k of c.ancestry){const a=cls(k);if(a.level===1)continue;html+='<div class="talent-tier"><span>Lv '+a.tier+' · '+e(a.name)+'</span><small>Escolher uma opção</small><div class="talent-options">'+a.talents.map(id=>'<div class="talent-option">'+icon(id)+skillLink(id)+cardMetrics(id,'talent')+'</div>').join('')+'</div></div>'}
   html+='</div></section>';
   html+='<section id="class-gear" class="class-section"><h2>Equipamento</h2><div class="pills">'+[...c.weapons,...c.armor,'Shield: '+c.shield].map(v=>'<span class="pill">'+e(v)+'</span>').join('')+'</div><div class="gear-grades">'+Object.entries(gradeFor).map(([lv,grade])=>'<details class="stage-gear" '+(Number(lv)===c.level?'open':'')+'><summary>Lv '+lv+' · '+grade+'</summary><div class="gear-list">'+gearCards(c,grade)+'</div></details>').join('')+'</div></section>';
+  html+='<section id="class-tattoos" class="class-section"><h2>Tattoos</h2>'+c.ancestry.map(k=>{const a=cls(k);return '<div class="tattoo-stage-label">Lv '+(a.level===1?5:a.level)+'</div>'+tattooCards(a,a.level===1?5:a.level)}).join('')+'</section>';
   html+='<section id="class-passives" class="class-section"><h2>Passivas naturais</h2><p>Registro de passivas da classe, com os fallbacks naturais reconciliados. Não confundir aquisição fonte com concessão automática.</p>'+pills([...new Set(c.natural)].filter(id=>!P.fallbacks[id]));
   if(c.fallbacks.length){
    const natural=c.fallbacks.filter(id=>P.fallbacks[id]?.gate==='natural'), selected=c.fallbacks.filter(id=>P.fallbacks[id]?.gate!=='natural');
@@ -329,6 +353,11 @@ function render(){
  document.body.classList.toggle('hide-source-ranks',!showSourceRanks);
  const rankVisibility=document.querySelector('#rankVisibility');
  if(rankVisibility)rankVisibility.addEventListener('change',()=>{showSourceRanks=rankVisibility.checked;document.body.classList.toggle('hide-source-ranks',!showSourceRanks)});
+ for(const select of document.querySelectorAll('[data-stage-weapon]'))select.addEventListener('change',()=>{
+  const c=cls(select.dataset.stageWeapon), kit=select.closest('.stage-kit');
+  kit.querySelector('.compact-keys').innerHTML=compactKeys(c,select.value);
+  kit.querySelector('.stage-bar-detail').innerHTML=renderBar(c,select.value);
+ });
  for(const select of document.querySelectorAll('[data-family-branch]')){applyBranchSelection(select);select.addEventListener('change',()=>applyBranchSelection(select))}
  if(section==='class'&&C[id]?.reviewed){const select=document.querySelector('#barWeapon');if(select)select.addEventListener('change',()=>{document.querySelector('#classBar').innerHTML=renderBar(C[id],select.value)})}
  for(const button of document.querySelectorAll('[data-jump]'))button.addEventListener('click',()=>document.getElementById(button.dataset.jump)?.scrollIntoView({behavior:'smooth',block:'start'}));
