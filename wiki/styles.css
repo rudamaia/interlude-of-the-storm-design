@@ -148,3 +148,25 @@ body.navigation-hidden .shell{display:block}body.navigation-hidden aside{display
 .item-stage .stage-head{min-height:91px}
 .item-stage .timeline-row:last-child{margin-bottom:0}
 .item-stage .timeline-equipment,.item-stage .tattoo-milestone{margin-top:4px}
+
+/* Center the two progression lanes as a balanced timeline pair. */
+.timeline-column-labels,.timeline-row .timeline-lanes,.reference-ranks .timeline-lanes{width:min(100%,980px);margin-left:auto;margin-right:auto}
+.timeline-column-labels{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(14px,3vw,36px)}
+.timeline-row .timeline-lanes,.reference-ranks .timeline-lanes{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(14px,3vw,36px)}
+.timeline-row .timeline-lane,.reference-ranks .timeline-lane{padding-left:12px}
+@media(max-width:480px){.timeline-column-labels{display:grid}.timeline-row .timeline-lanes,.reference-ranks .timeline-lanes{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}.timeline-row .timeline-lane:empty{display:block;min-height:18px}.timeline-lane{padding-left:8px}.timeline-lane .timeline-card:before{left:-13px}}
+
+/* Icon-fronted raised keycaps for the compact skill bar. */
+.mini-key{position:relative;isolation:isolate;display:flex;align-items:center;justify-content:flex-start;gap:4px;min-height:76px;padding:5px 4px 8px;overflow:visible;background:linear-gradient(155deg,#293441 0%,#151f2a 62%,#101720 100%);border:1px solid #758497;border-radius:9px;box-shadow:inset 0 1px 0 #ffffff24,inset 0 -3px 0 #0007,0 3px 0 #0a1119,0 5px 8px #0005;transform:perspective(170px) rotateX(5deg);transform-origin:50% 100%;transition:transform .14s ease,box-shadow .14s ease,border-color .14s ease}
+.mini-key:hover{transform:perspective(170px) rotateX(0deg) translateY(-2px);border-color:#a8bbd0;box-shadow:inset 0 1px 0 #ffffff30,inset 0 -2px 0 #0005,0 4px 0 #0a1119,0 7px 10px #0006}
+.mini-key kbd{position:absolute;z-index:2;top:4px;left:5px;display:grid;place-items:center;min-width:20px;height:20px;padding:0 4px;border:1px solid #ffffffa8;border-radius:5px;background:linear-gradient(155deg,#0d1520df,#192331d9);box-shadow:0 1px 3px #0009,inset 0 1px 0 #ffffff38;color:#fff;font:800 12px/1 ui-monospace,SFMono-Regular,Menlo,monospace;text-shadow:0 1px 2px #000;transform:translateZ(5px)}
+.mini-key .mini-icons{width:100%;height:42px;min-height:42px;display:flex;align-items:center;justify-content:center;gap:2px;padding-top:7px}
+.mini-key .mini-icons .game-icon{width:34px;height:34px;max-width:calc(100% - 3px);object-fit:cover;border:1px solid #c9d9e633;border-radius:6px;box-shadow:0 2px 5px #0009,0 0 0 2px #0d151dd9;image-rendering:auto}
+.mini-key .mini-icons:has(.game-icon:nth-child(2)) .game-icon{width:29px;height:29px}
+.mini-key .mini-icons:has(.game-icon:nth-child(3)) .game-icon{width:22px;height:22px}
+.mini-key .mini-icons>span{font-size:16px;color:#c7d2df}
+.mini-key small{position:relative;z-index:1;width:100%;min-height:20px;margin-top:0;padding:0 2px;color:#e3eaf1;font-size:10px;line-height:1.1;text-align:center;text-shadow:0 1px 2px #000;overflow-wrap:anywhere}
+.mini-bar,.mini-aux{align-items:stretch;justify-items:center;gap:10px}
+.mini-bar .mini-key{width:min(100%,116px)}
+@container (max-width:440px){.mini-bar,.mini-aux{grid-template-columns:repeat(auto-fit,minmax(54px,1fr));gap:7px}.mini-bar .mini-key{width:min(100%,100px)}.mini-key{min-height:69px;padding:4px 2px 7px}.mini-key kbd{top:3px;left:3px;min-width:18px;height:18px;font-size:11px}.mini-key .mini-icons{height:38px;min-height:38px}.mini-key .mini-icons .game-icon{width:29px;height:29px}.mini-key .mini-icons:has(.game-icon:nth-child(2)) .game-icon{width:24px;height:24px}.mini-key small{font-size:9px}}
+@media(prefers-reduced-motion:reduce){.mini-key{transition:none}}
