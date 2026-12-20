@@ -519,6 +519,32 @@
       "preserveHeavyArmorAndShieldPredicates": true,
       "doesNotModifyShieldBlockRate": true,
       "balanceValidationPending": true
+    },
+    "magicResistanceSpecialization": {
+      "sourceId": 147,
+      "decisions": [
+        200,
+        206,
+        259
+      ],
+      "approvedTalentOffers": [
+        {
+          "classId": 32,
+          "tier": 15
+        },
+        {
+          "classId": 90,
+          "tier": 35
+        },
+        {
+          "classId": 91,
+          "tier": 35
+        }
+      ],
+      "naturalContributionMultiplier": 2,
+      "stat": "personal flat M.Def",
+      "preserveNaturalRanks": true,
+      "balanceValidationPending": true
     }
   },
   "darkOverrides": {

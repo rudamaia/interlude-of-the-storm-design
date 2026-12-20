@@ -40,14 +40,14 @@ class FighterReconciliationTests(unittest.TestCase):
                          {"Dual Weapon Mastery", "Martial Discipline", "Arcane Ritual"})
 
     def test_pending_talents_are_not_guessed(self):
-        self.assertEqual(len(self.report["pendingTalentReviews"]), 12)
+        self.assertEqual(len(self.report["pendingTalentReviews"]), 11)
         self.assertFalse(any(r["classId"] in (106, 107) for r in self.report["pendingTalentReviews"]))
-        self.assertEqual({r["retiredSkillId"] for r in self.report["pendingTalentReviews"] if r["classId"] == 90}, {328, 329})
+        self.assertEqual({r["retiredSkillId"] for r in self.report["pendingTalentReviews"] if r["classId"] == 90}, {329})
         allocation = self.report["approvedTierAllocations"][0]
         self.assertEqual((allocation["retainedTier"], allocation["retiredTier"]), (15, 35))
         replacement = self.report["approvedIndividualTalentReplacements"][0]
         self.assertEqual((replacement["classId"], replacement["legacyVacancyId"], replacement["choice"]["sourceId"]), (90, 153, 429))
-        self.assertEqual(self.report["counts"]["byDisposition"]["replace_with_approved_individual_talent"], 1)
+        self.assertEqual(self.report["counts"]["byDisposition"]["replace_with_approved_individual_talent"], 2)
 
     def test_adaptations_not_silently_deleted(self):
         records = [r for r in self.report["findings"] if r["disposition"] == "document_approved_adaptation"]

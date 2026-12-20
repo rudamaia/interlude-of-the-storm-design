@@ -39,13 +39,13 @@
   "counts": {
     "advancedDefensiveVariantReviews": 3,
     "classesWithPendingTalents": 8,
-    "pendingTalentIssues": 12,
+    "pendingTalentIssues": 11,
     "rogueInputConflictGroups": 4
   },
   "lastApprovedDecision": {
     "classId": 90,
-    "decision": 258,
-    "sourceId": 429,
+    "decision": 259,
+    "sourceId": 147,
     "tier": 35
   },
   "limitations": [
@@ -55,19 +55,19 @@
     "No automatic choice or playable export; preserve existing decisions until individual replacements are approved."
   ],
   "nextDecisionProposal": {
-    "alternative": "review another distinct eligible alternative before selecting",
+    "alternative": "review a different eligible candidate before selecting",
     "classId": 90,
     "priorDecisions": [
-      200,
-      206,
-      258
+      208,
+      258,
+      259
     ],
-    "proposedDecision": 259,
-    "question": "Use Magic Resistance as a level-35 Phoenix Knight talent?",
-    "rationale": "Magic Resistance supports magical defense, distinct from Knighthood physical/shield defense and Shield Mastery block chance",
-    "recommended": "reuse approved natural M.Def specialization from Hell Knight and Palus Knight where naturally eligible",
+    "proposedDecision": 260,
+    "question": "Use Sword Blunt Mastery as final level-35 Phoenix Knight talent?",
+    "rationale": "offensive build option complements distinct physical and magical defenses; no whole-stat multiplier",
+    "recommended": "reuse offensive natural P.Atk contribution specialization of Shillien Knight, preserving sword/blunt predicate",
     "replacement": null,
-    "sourceId": 147,
+    "sourceId": 217,
     "status": "not approved"
   },
   "rogueInputConflicts": [
@@ -289,18 +289,15 @@
         {
           "name": "Knighthood",
           "sourceId": 429
+        },
+        {
+          "name": "Magic Resistance",
+          "sourceId": 147
         }
       ],
       "classId": 90,
       "className": "Phoenix Knight",
       "eligibleLegacyPassiveCandidates": [
-        {
-          "names": [
-            "Magic Resistance"
-          ],
-          "sourceId": 147,
-          "state": "candidate_only"
-        },
         {
           "names": [
             "Sword Blunt Mastery"
@@ -325,12 +322,6 @@
       ],
       "incompatibleWeaponCandidatesExcludedFromScreening": [],
       "issues": [
-        {
-          "classId": 90,
-          "decision": 232,
-          "reason": "natural-only talent",
-          "retiredSkillId": 328
-        },
         {
           "classId": 90,
           "decision": 232,

@@ -62,6 +62,22 @@
         "ref": "warrior-design.json#human.warlord.auxiliary"
       }
     ],
+    "147": [
+      {
+        "scope": [
+          32,
+          90,
+          91
+        ],
+        "state": "approved_policy_reference",
+        "decisions": [
+          200,
+          206,
+          259
+        ],
+        "ref": "knight-design.json#shared.magicResistanceSpecialization"
+      }
+    ],
     "148": [
       {
         "scope": "global",

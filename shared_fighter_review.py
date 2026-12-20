@@ -75,9 +75,14 @@ def compile_review(root):
             "selectedReplacement": None,
         })
 
-    phoenix = next(x for x in talent_reviews if x["classId"] == 90)
-    shared.require(any(c["sourceId"] == 147 for c in phoenix["eligibleLegacyPassiveCandidates"]),
-                   "Magic Resistance proposal no longer matches reviewed candidates")
+    progress = shared.read(root, "Shared/fighter-reconciliation-rules.json")["reviewProgress"]
+    proposal = progress["nextDecisionProposal"]
+    target = next((x for x in talent_reviews if x["classId"] == proposal["classId"]), None)
+    shared.require(target is not None and any(c["sourceId"] == proposal["sourceId"]
+                    for c in target["eligibleLegacyPassiveCandidates"]),
+                   "next proposal no longer matches reviewed candidates")
+    shared.require(proposal["status"] == "not approved" and proposal["replacement"] is None,
+                   "proposal must not select an unapproved talent")
     rogue = shared.read(root, "Shared/rogue-design.json")
     active_source = {x["id"]: x for x in shared.read(root, "fighter-active-effects-source.json")}
     vengeance = active_source[368]
@@ -108,16 +113,8 @@ def compile_review(root):
         "talentReviews": talent_reviews,
         "rogueInputConflicts": rogue["controlConflicts"],
         "advancedDefensiveVariantReviews": defense,
-        "lastApprovedDecision": {"decision": 258, "classId": 90, "sourceId": 429,
-                                 "tier": 35},
-        "nextDecisionProposal": {
-            "status": "not approved", "proposedDecision": 259, "classId": 90, "sourceId": 147,
-            "priorDecisions": [200, 206, 258], "question": "Use Magic Resistance as a level-35 Phoenix Knight talent?",
-            "recommended": "reuse approved natural M.Def specialization from Hell Knight and Palus Knight where naturally eligible",
-            "alternative": "review another distinct eligible alternative before selecting",
-            "rationale": "Magic Resistance supports magical defense, distinct from Knighthood physical/shield defense and Shield Mastery block chance",
-            "replacement": None,
-        },
+        "lastApprovedDecision": progress["lastApprovedDecision"],
+        "nextDecisionProposal": proposal,
         "limitations": [
             "Candidate screening uses known passive type, source ancestry and reviewed weapon compatibility; source-only entries are separated from legacy passives. It is not exhaustive or approval.",
             "Names are a collision signal, not effect-family equivalence. Verify semantic overlap and class/weapon predicates individually.",

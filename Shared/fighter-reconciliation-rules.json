@@ -230,6 +230,45 @@
         258
       ],
       "note": "Audit linkage to a vacated choice; talent choices are unordered."
+    },
+    {
+      "classId": 90,
+      "tier": 35,
+      "legacyVacancyId": 328,
+      "choice": {
+        "sourceId": 147,
+        "name": "Magic Resistance"
+      },
+      "decisions": [
+        200,
+        206,
+        259
+      ],
+      "note": "Audit linkage only; unordered choices; natural Wisdom remains."
     }
-  ]
+  ],
+  "reviewProgress": {
+    "lastApprovedDecision": {
+      "decision": 259,
+      "classId": 90,
+      "sourceId": 147,
+      "tier": 35
+    },
+    "nextDecisionProposal": {
+      "status": "not approved",
+      "proposedDecision": 260,
+      "classId": 90,
+      "sourceId": 217,
+      "priorDecisions": [
+        208,
+        258,
+        259
+      ],
+      "question": "Use Sword Blunt Mastery as final level-35 Phoenix Knight talent?",
+      "recommended": "reuse offensive natural P.Atk contribution specialization of Shillien Knight, preserving sword/blunt predicate",
+      "alternative": "review a different eligible candidate before selecting",
+      "rationale": "offensive build option complements distinct physical and magical defenses; no whole-stat multiplier",
+      "replacement": null
+    }
+  }
 }
