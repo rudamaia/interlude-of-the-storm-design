@@ -922,4 +922,4 @@ Vicious Stance (312) and Critical Power (193) both add flat cAtkAdd in the pinne
 
 ## Elven Fighter — Decision 297
 
-Keep Elemental Heal and Drain Health as their original skills. The [kit audit](../design/elven-fighter.md#decision-297-kit-audit) records retained skills and source-only exceptions. Remaining implementation review covers shared signets, mapped unlock levels, and insufficient MP during the shared song and dance cast sequence.
+Keep Elemental Heal and Drain Health as their original skills. The [kit audit](../design/elven-fighter.md#decision-297-kit-audit) records retained skills and source-only exceptions. Remaining implementation review covers mapped unlock levels and insufficient MP during the shared song and dance cast sequence. Elf Symbols remain source-only.
