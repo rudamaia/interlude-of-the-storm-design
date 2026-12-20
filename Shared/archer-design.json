@@ -520,6 +520,9 @@
         "W": {
           "tap": 101,
           "hold": 343
+        },
+        "E": {
+          "hold": 354
         }
       },
       "evolution": {
@@ -528,7 +531,8 @@
         "replace": true
       },
       "thirdClassOnly": [
-        343
+        343,
+        354
       ],
       "excludedSourceIds": [
         24
@@ -552,7 +556,7 @@
         "hold": "Fatal Counter"
       },
       "W": "Stunning Shot",
-      "E": "Freezing Strike",
+      "E": null,
       "D": {
         "tap": "Hex",
         "hold": "Dead Eye"
@@ -570,7 +574,9 @@
         "tap": "Stunning Shot",
         "hold": "Lethal Shot"
       },
-      "E": "Hamstring Shot",
+      "E": {
+        "hold": "Hamstring Shot"
+      },
       "D": {
         "tap": "Hex",
         "hold": "Dead Eye"
@@ -600,7 +606,6 @@
   },
   "pending": [
     "Elf design approval",
-    "Reconcile Q/W layouts and inherited Rogue skills",
     "Verify Lethal Shot proc eligibility, rates and damage ordering under global decisions 54–57",
     "Runtime integration",
     "Validate approved no-range Snipe adaptation in balance, generator and runtime",
@@ -644,10 +649,12 @@
             "tap": 101,
             "hold": 343
           },
-          "R": 354,
           "D": {
             "tap": 417,
             "hold": 313
+          },
+          "E": {
+            "hold": 354
           }
         }
       }
@@ -729,6 +736,9 @@
         "scope": "only the existing missing-HP bonus component of Fatal Counter; no whole-damage multiplier",
         "balanceValidationPending": true
       }
-    }
+    },
+    "excludedSourceIds": [
+      105
+    ]
   }
 }
