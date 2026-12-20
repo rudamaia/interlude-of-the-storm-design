@@ -17,6 +17,15 @@ def compile_reconciliation(root):
     starter_ids = set(starter["classes"])
     approved = rules["approvedTalentSets"]
     active = {(r["classId"], r["skillId"]): r for r in rules["excludedActiveSlots"]}
+    tier_allocations = {(r["classId"], r["skillId"]): r for r in rules.get("approvedTierAllocations", [])}
+    for (cid, sid), allocation in tier_allocations.items():
+        retained = rows[allocation["retainedClassId"]]
+        retired = rows[cid]
+        shared.require(sid in retained["talents"] and sid in retired["talents"],
+                       f"stale tier allocation: {cid}/{sid}")
+        shared.require(retained["level"] + 5 == allocation["retainedTier"] and
+                       retired["level"] + 5 == allocation["retiredTier"],
+                       f"invalid tier allocation: {cid}/{sid}")
     exceptions = {(r["classId"], r["skillId"], r["role"]): r
                   for r in rules["approvedSourceAncestryExceptions"]}
     source = shared.read(root, "Shared/source-acquisitions.json")["skills"]
@@ -69,8 +78,20 @@ def compile_reconciliation(root):
             result.update(disposition="document_approved_adaptation", resolutionDecisions=e["decisions"],
                           instruction=e["disposition"])
         elif kind == "repeated_legacy_talent_id":
-            result.update(disposition="needs_replacement_review", resolutionDecisions=[234], replacement=None)
-            pending.append({"classId": cid, "conflictingSkillId": sid, "earlierClassId": finding["earlierClassId"], "reason": "repeated talent; choose which tier retains it before replacement", "decision": 234})
+            allocation = tier_allocations.get((cid, sid))
+            if allocation:
+                shared.require(finding["earlierClassId"] == allocation["retainedClassId"],
+                               f"tier allocation ancestry mismatch: {cid}/{sid}")
+                result.update(disposition="approved_tier_allocation_replacement_pending",
+                              resolutionDecisions=allocation["decisions"], replacement=None)
+                pending.append({"classId": cid, "retiredSkillId": sid,
+                                "retainedTier": allocation["retainedTier"],
+                                "replacementTier": allocation["retiredTier"],
+                                "reason": "approved retirement of duplicate; distinct replacement pending",
+                                "decision": 257})
+            else:
+                result.update(disposition="needs_replacement_review", resolutionDecisions=[234], replacement=None)
+                pending.append({"classId": cid, "conflictingSkillId": sid, "earlierClassId": finding["earlierClassId"], "reason": "repeated talent; choose which tier retains it before replacement", "decision": 234})
         else:
             result.update(disposition="unclassified_review_required")
         reviewed.append(result)
@@ -94,9 +115,10 @@ def compile_reconciliation(root):
         "findings": reviewed,
         "retiredStarterTalents": retired_starter,
         "approvedTalentSets": approved,
+        "approvedTierAllocations": list(tier_allocations.values()),
         "pendingTalentReviews": pending,
         "nextReview": [
-            "Resolve remaining tier-35 replacement slots and Phoenix Knight repeated Shield Mastery without guessing.",
+            "Resolve remaining tier-35 replacement slots, including the retired Phoenix Knight duplicate, without guessing.",
             "Audit inherited Rogue Accuracy/Vicious Stance and auxiliary conflicts, preserving explicit owner direction.",
             "Audit advanced defensive variants on Human third jobs; do not extrapolate the explicit Shillien Templar exclusion.",
             "Reconcile all legacy class and binding rows; only then integrate playable generator and runtime."

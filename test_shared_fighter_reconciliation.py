@@ -42,11 +42,12 @@ class FighterReconciliationTests(unittest.TestCase):
     def test_pending_talents_are_not_guessed(self):
         self.assertEqual(len(self.report["pendingTalentReviews"]), 13)
         self.assertFalse(any(r["classId"] in (106, 107) for r in self.report["pendingTalentReviews"]))
-        repeated = [r for r in self.report["pendingTalentReviews"] if r["decision"] == 234]
+        repeated = [r for r in self.report["pendingTalentReviews"] if r["decision"] == 257]
         self.assertEqual(repeated[0]["classId"], 90)
-        self.assertEqual(repeated[0]["earlierClassId"], 4)
-        self.assertEqual(repeated[0]["conflictingSkillId"], 153)
-        self.assertNotIn("retiredSkillId", repeated[0])
+        self.assertEqual(repeated[0]["retiredSkillId"], 153)
+        self.assertEqual(repeated[0]["retainedTier"], 15)
+        self.assertEqual(repeated[0]["replacementTier"], 35)
+        self.assertEqual(self.report["counts"]["byDisposition"]["approved_tier_allocation_replacement_pending"], 1)
 
     def test_adaptations_not_silently_deleted(self):
         records = [r for r in self.report["findings"] if r["disposition"] == "document_approved_adaptation"]

@@ -42,19 +42,12 @@
     "pendingTalentIssues": 13,
     "rogueInputConflictGroups": 4
   },
-  "firstDecisionProposal": {
-    "alternative": "retain level 35 Phoenix Knight version; revise shared level 15 eligibility",
+  "lastApprovedDecision": {
     "classId": 90,
-    "decisions": [
-      172,
-      199,
-      234
-    ],
-    "question": "Which tier retains Shield Mastery?",
-    "recommended": "keep level 15 shared Knight talent; replace level 35 duplicate",
-    "replacement": null,
-    "sourceId": 153,
-    "status": "not approved"
+    "decision": 257,
+    "retainedTier": 15,
+    "retiredTier": 35,
+    "sourceId": 153
   },
   "limitations": [
     "Candidate screening uses known passive type, source ancestry and reviewed weapon compatibility; source-only entries are separated from legacy passives. It is not exhaustive or approval.",
@@ -62,6 +55,21 @@
     "Generic replaced starter masteries are excluded from this screening only; no gameplay decision is changed.",
     "No automatic choice or playable export; preserve existing decisions until individual replacements are approved."
   ],
+  "nextDecisionProposal": {
+    "alternative": "review distinct eligible alternatives before selecting",
+    "classId": 90,
+    "priorDecisions": [
+      253,
+      257
+    ],
+    "proposedDecision": 258,
+    "question": "Use Knighthood as one level-35 Phoenix Knight talent?",
+    "rationale": "Knighthood specialists improve armor and shield defense, not Shield Mastery block chance",
+    "recommended": "reuse approved Shillien Templar Knighthood specialization where naturally eligible",
+    "replacement": null,
+    "sourceId": 429,
+    "status": "not approved"
+  },
   "rogueInputConflicts": [
     {
       "classes": [
@@ -330,10 +338,11 @@
         },
         {
           "classId": 90,
-          "conflictingSkillId": 153,
-          "decision": 234,
-          "earlierClassId": 4,
-          "reason": "repeated talent; choose which tier retains it before replacement"
+          "decision": 257,
+          "reason": "approved retirement of duplicate; distinct replacement pending",
+          "replacementTier": 35,
+          "retainedTier": 15,
+          "retiredSkillId": 153
         }
       ],
       "sameNameAsExistingTalentReview": [],

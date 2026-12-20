@@ -82,12 +82,31 @@
       "tier": 25
     }
   },
+  "approvedTierAllocations": [
+    {
+      "classId": 90,
+      "decisions": [
+        172,
+        234,
+        257
+      ],
+      "preserveNaturalRanks": true,
+      "replacement": null,
+      "retainedClassId": 4,
+      "retainedTier": 15,
+      "retiredTier": 35,
+      "skillId": 153,
+      "supersedes": [
+        199
+      ]
+    }
+  ],
   "counts": {
     "approvedFullTalentSets": 3,
     "byDisposition": {
+      "approved_tier_allocation_replacement_pending": 1,
       "document_approved_adaptation": 3,
       "exclude_resting_recovery": 16,
-      "needs_replacement_review": 1,
       "remove_excluded_active": 3,
       "remove_from_talents_preserve_natural": 12,
       "replace_with_approved_talent_set": 4,
@@ -575,7 +594,7 @@
     {
       "classId": 90,
       "decision": 234,
-      "disposition": "needs_replacement_review",
+      "disposition": "approved_tier_allocation_replacement_pending",
       "earlierClassId": 4,
       "kind": "repeated_legacy_talent_id",
       "names": [
@@ -583,7 +602,9 @@
       ],
       "replacement": null,
       "resolutionDecisions": [
-        234
+        172,
+        234,
+        257
       ],
       "roster": "HumanFighter/classes.json",
       "skillId": 153
@@ -931,7 +952,7 @@
     "The remaining effect-family uniqueness review is not reducible to identical names or source IDs."
   ],
   "nextReview": [
-    "Resolve remaining tier-35 replacement slots and Phoenix Knight repeated Shield Mastery without guessing.",
+    "Resolve remaining tier-35 replacement slots, including the retired Phoenix Knight duplicate, without guessing.",
     "Audit inherited Rogue Accuracy/Vicious Stance and auxiliary conflicts, preserving explicit owner direction.",
     "Audit advanced defensive variants on Human third jobs; do not extrapolate the explicit Shillien Templar exclusion.",
     "Reconcile all legacy class and binding rows; only then integrate playable generator and runtime."
@@ -975,10 +996,11 @@
     },
     {
       "classId": 90,
-      "conflictingSkillId": 153,
-      "decision": 234,
-      "earlierClassId": 4,
-      "reason": "repeated talent; choose which tier retains it before replacement"
+      "decision": 257,
+      "reason": "approved retirement of duplicate; distinct replacement pending",
+      "replacementTier": 35,
+      "retainedTier": 15,
+      "retiredSkillId": 153
     },
     {
       "classId": 91,

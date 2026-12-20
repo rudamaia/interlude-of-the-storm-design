@@ -22,6 +22,14 @@ class FighterReviewTests(unittest.TestCase):
                 self.assertFalse(forbidden & {s["sourceId"] for s in row[key]})
         self.assertNotIn(153, {s["sourceId"] for s in self.classes[90]["eligibleLegacyPassiveCandidates"]})
 
+    def test_257_approved_258_not_selected(self):
+        approved = self.report["lastApprovedDecision"]
+        self.assertEqual((approved["decision"], approved["retainedTier"], approved["retiredTier"]), (257, 15, 35))
+        proposed = self.report["nextDecisionProposal"]
+        self.assertEqual(proposed["sourceId"], 429)
+        self.assertEqual(proposed["status"], "not approved")
+        self.assertIsNone(proposed["replacement"])
+
     def test_weapon_constraints(self):
         for cid, forbidden in ((88, 216), (92, 209), (93, 208)):
             self.assertNotIn(forbidden, {s["sourceId"] for s in self.classes[cid]["eligibleLegacyPassiveCandidates"]})

@@ -477,6 +477,24 @@
     "tapHold": {
       "decision": 254,
       "independentCooldown": true
+    },
+    "shieldMasteryTalent": {
+      "sourceId": 153,
+      "decisions": [
+        172,
+        234,
+        257
+      ],
+      "rootClassId": 4,
+      "tier": 15,
+      "inheritSelection": true,
+      "preserveNaturalRanks": true,
+      "specialization": "approved contribution to shield block rate, not shield defense",
+      "duplicateTier35PhoenixKnight": false,
+      "supersedes": [
+        199
+      ],
+      "replacement35": null
     }
   },
   "darkOverrides": {

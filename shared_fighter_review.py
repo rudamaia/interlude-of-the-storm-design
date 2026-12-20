@@ -72,6 +72,9 @@ def compile_review(root):
             "selectedReplacement": None,
         })
 
+    phoenix = next(x for x in talent_reviews if x["classId"] == 90)
+    shared.require(any(c["sourceId"] == 429 for c in phoenix["eligibleLegacyPassiveCandidates"]),
+                   "Knighthood proposal no longer matches reviewed candidates")
     rogue = shared.read(root, "Shared/rogue-design.json")
     active_source = {x["id"]: x for x in shared.read(root, "fighter-active-effects-source.json")}
     vengeance = active_source[368]
@@ -102,11 +105,14 @@ def compile_review(root):
         "talentReviews": talent_reviews,
         "rogueInputConflicts": rogue["controlConflicts"],
         "advancedDefensiveVariantReviews": defense,
-        "firstDecisionProposal": {
-            "status": "not approved", "classId": 90, "sourceId": 153,
-            "decisions": [172, 199, 234], "question": "Which tier retains Shield Mastery?",
-            "recommended": "keep level 15 shared Knight talent; replace level 35 duplicate",
-            "alternative": "retain level 35 Phoenix Knight version; revise shared level 15 eligibility",
+        "lastApprovedDecision": {"decision": 257, "classId": 90, "sourceId": 153,
+                                 "retainedTier": 15, "retiredTier": 35},
+        "nextDecisionProposal": {
+            "status": "not approved", "proposedDecision": 258, "classId": 90, "sourceId": 429,
+            "priorDecisions": [253, 257], "question": "Use Knighthood as one level-35 Phoenix Knight talent?",
+            "recommended": "reuse approved Shillien Templar Knighthood specialization where naturally eligible",
+            "alternative": "review distinct eligible alternatives before selecting",
+            "rationale": "Knighthood specialists improve armor and shield defense, not Shield Mastery block chance",
             "replacement": None,
         },
         "limitations": [
