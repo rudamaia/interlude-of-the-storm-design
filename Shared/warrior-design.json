@@ -1122,11 +1122,16 @@
     "adaptiveArmorMasterySpecialization": {
       "designKey": "talent:adaptive-armor-mastery:warrior",
       "decisions": [
-        264
+        264,
+        265
       ],
       "approvedTalentOffers": [
         {
           "classId": 88,
+          "tier": 35
+        },
+        {
+          "classId": 89,
           "tier": 35
         }
       ],
@@ -1259,7 +1264,19 @@
       "E": "Provoke",
       "D": "Battle Roar",
       "R": "Earthquake",
-      "talents35": "Skill Mastery retained; Wisdom and Health replacements pending"
+      "talents35": "Skill Mastery retained; Wisdom and Health replacements pending",
+      "talents35Review": {
+        "choices": [
+          330,
+          "talent:adaptive-armor-mastery:warrior",
+          null
+        ],
+        "decisions": [
+          196,
+          265
+        ],
+        "status": "two choices approved; one pending"
+      }
     }
   },
   "pending": [

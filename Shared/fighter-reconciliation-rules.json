@@ -322,12 +322,31 @@
         264
       ],
       "note": "Audit linkage only; one talent; conditional components, not two selectable talents."
+    },
+    {
+      "classId": 89,
+      "tier": 35,
+      "legacyVacancyId": 328,
+      "choice": {
+        "designKey": "talent:adaptive-armor-mastery:warrior",
+        "name": "Armor Mastery (Light/Heavy)",
+        "componentSourceIds": [
+          227,
+          231
+        ],
+        "canonicalRef": "warrior-design.json#sharedRules.adaptiveArmorMasterySpecialization"
+      },
+      "decisions": [
+        264,
+        265
+      ],
+      "note": "Audit linkage only; one equipment-conditional talent, not two selectable talents."
     }
   ],
   "reviewProgress": {
     "lastApprovedDecision": {
-      "decision": 264,
-      "classId": 88,
+      "decision": 265,
+      "classId": 89,
       "designKey": "talent:adaptive-armor-mastery:warrior",
       "componentSourceIds": [
         227,
@@ -337,20 +356,18 @@
     },
     "nextDecisionProposal": {
       "status": "not approved",
-      "proposedDecision": 265,
+      "proposedDecision": 266,
       "classId": 89,
-      "designKey": "talent:adaptive-armor-mastery:warrior",
-      "componentSourceIds": [
-        227,
-        231
-      ],
+      "sourceId": 290,
       "priorDecisions": [
-        264
+        30,
+        208,
+        265
       ],
-      "question": "Reuse adaptive Armor Mastery as one level-35 Dreadnought talent?",
-      "recommended": "apply the same equipment-conditional single talent to Dreadnought because both armor profiles are naturally eligible",
-      "alternative": "review a different eligible specialization",
-      "rationale": "Dreadnought likewise permits both armor types; no forced armor selection or stacked bonuses",
+      "question": "Use Final Frenzy as final level-35 Dreadnought talent?",
+      "recommended": "add 100% of its existing natural low-HP P.Atk contribution, with the same progressive curve and threshold",
+      "alternative": "review another distinct talent",
+      "rationale": "conditional low-HP offensive specialization, not a duplicate of weapon mastery; Skill Mastery and adaptive Armor Mastery already retained; no curve or threshold invented",
       "replacement": null
     }
   }

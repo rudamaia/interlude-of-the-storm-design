@@ -132,11 +132,13 @@
     "227": [
       {
         "scope": [
-          88
+          88,
+          89
         ],
         "state": "approved_policy_reference",
         "decisions": [
-          264
+          264,
+          265
         ],
         "ref": "warrior-design.json#sharedRules.adaptiveArmorMasterySpecialization"
       }
@@ -144,11 +146,13 @@
     "231": [
       {
         "scope": [
-          88
+          88,
+          89
         ],
         "state": "approved_policy_reference",
         "decisions": [
-          264
+          264,
+          265
         ],
         "ref": "warrior-design.json#sharedRules.adaptiveArmorMasterySpecialization"
       }

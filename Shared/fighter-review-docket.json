@@ -39,16 +39,16 @@
   "counts": {
     "advancedDefensiveVariantReviews": 3,
     "classesWithPendingTalents": 5,
-    "pendingTalentIssues": 6,
+    "pendingTalentIssues": 5,
     "rogueInputConflictGroups": 4
   },
   "lastApprovedDecision": {
-    "classId": 88,
+    "classId": 89,
     "componentSourceIds": [
       227,
       231
     ],
-    "decision": 264,
+    "decision": 265,
     "designKey": "talent:adaptive-armor-mastery:warrior",
     "tier": 35
   },
@@ -59,21 +59,19 @@
     "No automatic choice or playable export; preserve existing decisions until individual replacements are approved."
   ],
   "nextDecisionProposal": {
-    "alternative": "review a different eligible specialization",
+    "alternative": "review another distinct talent",
     "classId": 89,
-    "componentSourceIds": [
-      227,
-      231
-    ],
-    "designKey": "talent:adaptive-armor-mastery:warrior",
     "priorDecisions": [
-      264
+      30,
+      208,
+      265
     ],
-    "proposedDecision": 265,
-    "question": "Reuse adaptive Armor Mastery as one level-35 Dreadnought talent?",
-    "rationale": "Dreadnought likewise permits both armor types; no forced armor selection or stacked bonuses",
-    "recommended": "apply the same equipment-conditional single talent to Dreadnought because both armor profiles are naturally eligible",
+    "proposedDecision": 266,
+    "question": "Use Final Frenzy as final level-35 Dreadnought talent?",
+    "rationale": "conditional low-HP offensive specialization, not a duplicate of weapon mastery; Skill Mastery and adaptive Armor Mastery already retained; no curve or threshold invented",
+    "recommended": "add 100% of its existing natural low-HP P.Atk contribution, with the same progressive curve and threshold",
     "replacement": null,
+    "sourceId": 290,
     "status": "not approved"
   },
   "rogueInputConflicts": [
@@ -155,24 +153,20 @@
   "status": "review docket; no new gameplay decisions or grants",
   "talentReviews": [
     {
-      "approvedIndividualChoices": [],
+      "approvedIndividualChoices": [
+        {
+          "canonicalRef": "warrior-design.json#sharedRules.adaptiveArmorMasterySpecialization",
+          "componentSourceIds": [
+            227,
+            231
+          ],
+          "designKey": "talent:adaptive-armor-mastery:warrior",
+          "name": "Armor Mastery (Light/Heavy)"
+        }
+      ],
       "classId": 89,
       "className": "Dreadnought",
       "eligibleLegacyPassiveCandidates": [
-        {
-          "names": [
-            "Light Armor Mastery"
-          ],
-          "sourceId": 227,
-          "state": "candidate_only"
-        },
-        {
-          "names": [
-            "Heavy Armor Mastery"
-          ],
-          "sourceId": 231,
-          "state": "candidate_only"
-        },
         {
           "names": [
             "Final Frenzy"
@@ -198,12 +192,6 @@
         }
       ],
       "issues": [
-        {
-          "classId": 89,
-          "decision": 232,
-          "reason": "natural-only talent",
-          "retiredSkillId": 328
-        },
         {
           "classId": 89,
           "decision": 232,
