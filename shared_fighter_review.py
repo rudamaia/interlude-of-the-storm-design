@@ -98,21 +98,29 @@ def compile_review(root):
         all(any(x["id"] == snipe["sourceId"] and x["key"] == snipe["binding"] and x.get("talent") == snipe["sourceId"]
                 for x in rows[cid]["skills"]) for cid in snipe["classIds"]),
         "approved Snipe adaptation conflicts with preserved talent gate, timing or no-range rule")
-    if proposal.get("reviewKind") == "advanced_defense_review":
-        shared.require(not pending and proposal["sourceId"] == 368 and proposal["classIds"] == [90, 91] and
-                       proposal["legacyBindings"] == {"90": "D", "91": "R"} and
-                       230 in proposal["priorDecisions"] and 252 in proposal["priorDecisions"] and
-                       proposal["shillienTemplarExclusionUnchanged"] and
-                       proposal["revision"] == 2 and
-                       proposal["futureUltimateReview"]["status"] == "proposed" and
-                       proposal["futureUltimateReview"]["preservePriorExclusions"] and
-                       proposal["futureUltimateReview"]["noNewGrantsOrTuning"] and
-                       all(any(s["id"] == 368 and s["key"] == proposal["legacyBindings"][str(cid)]
-                               for s in rows[cid]["skills"]) for cid in proposal["classIds"]) and
-                       any(p["state"] == "excluded" for p in shared.active_policies(registry, 368, 106)) and
-                       all(not any(p["state"] == "excluded" for p in shared.active_policies(registry, 368, cid))
-                           for cid in proposal["classIds"]),
-                       "advanced defensive review must match unresolved Human bindings without reversing Shillien Templar exclusion")
+    ultimate_review = shared.read(root, "Shared/global-design-rules.json")["rules"]["ultimateReview"]
+    vengeance_review = shared.read(root, "Shared/knight-design.json")["shared"]["vengeanceReview"]
+    shared.require(ultimate_review["decision"] == 274 and ultimate_review["status"] == "deferred_for_dedicated_review" and
+                   ultimate_review["preservePriorExclusions"] and ultimate_review["noNewGrantsOrTuning"] and
+                   ultimate_review["explicitShillienTemplarExclusion"] and
+                   vengeance_review["decision"] == 274 and vengeance_review["retainExistingHumanDesign"] and
+                   vengeance_review["excludedClassIds"] == [106] and
+                   vengeance_review["provisionalHumanBindings"] == {"90": "D", "91": "R"} and
+                   any(p["state"] == "excluded" for p in shared.active_policies(registry, 368, 106)) and
+                   all(not any(p["state"] == "excluded" for p in shared.active_policies(registry, 368, cid)) and
+                       any(x["id"] == 368 and x["key"] == vengeance_review["provisionalHumanBindings"][str(cid)]
+                           for x in rows[cid]["skills"]) for cid in (90,91)),
+                   "deferred ultimate review must preserve prior Vengeance decisions")
+    rogue = shared.read(root, "Shared/rogue-design.json")
+    if proposal.get("reviewKind") == "rogue_auxiliary_review":
+        conflicts = [{k: x[k] for k in ("classes", "skillIds", "slot")} for x in rogue["controlConflicts"]]
+        shared.require(not pending and proposal["classIds"] == [8,93,9,92] and
+                       proposal["skillIds"] == [256,356,131] and
+                       all(x in conflicts for x in proposal["conflictGroups"]) and
+                       len(proposal["conflictGroups"]) == 2 and
+                       rogue["proposedSharedBindings"]["aux1"] == 256 and
+                       all(str(x) in source for x in proposal["skillIds"]),
+                       "Rogue input proposal no longer matches unresolved auxiliary conflicts")
     else:
         target = next((x for x in talent_reviews if x["classId"] == proposal["classId"]), None)
         proposal_key = ("sourceOnlyCandidatesRequireEligibilityReview" if proposal.get("sourceOnlyReview")
@@ -156,7 +164,6 @@ def compile_review(root):
                            "alternative proposal no longer matches reviewed candidates")
     shared.require(proposal["status"] == "not approved" and proposal["replacement"] is None,
                    "proposal must not select an unapproved talent")
-    rogue = shared.read(root, "Shared/rogue-design.json")
     active_source = {x["id"]: x for x in shared.read(root, "fighter-active-effects-source.json")}
     vengeance = active_source[368]
     ultimate = active_source[110]
@@ -166,13 +173,13 @@ def compile_review(root):
     shared.require(any("Invincible" in e["attributes"] for e in active_source[442]["effects"]),
                    "Sonic Barrier evidence changed; review again")
     defense = [
-        {"sourceId": 368, "state": "review_required", "classIds": [90, 91],
-         "classExcluded": 106, "decisions": [230, 252],
+        {"sourceId": 368, "state": "deferred_for_ultimate_review", "classIds": [90, 91],
+         "classExcluded": 106, "decisions": [230, 252, 274],
          "evidence": "same defensive effect family as excluded Ultimate Defense in existing source evidence; distinct taunt also present",
-         "recommendation": "owner requests later ultimate review; revised deferral proposal pending; no approved change"},
-        {"sourceId": 442, "state": "review_required", "classIds": [88], "decisions": [230],
+         "recommendation": "approved deferral; preserve existing Human configuration provisionally"},
+        {"sourceId": 442, "state": "deferred_for_ultimate_review", "classIds": [88], "decisions": [230, 274],
          "evidence": "temporary invincibility in existing effect evidence; not the same source identity as Ultimate Defense",
-         "recommendation": "include in proposed dedicated ultimate review; no automatic exclusion"},
+         "recommendation": "include in approved dedicated ultimate review; no automatic exclusion"},
         {"name": "Ultimate Escape", "state": "source_identity_unverified",
          "decisions": [230], "evidence": "not present by this name in pinned acquisition registry; do not infer identity"},
     ]
@@ -188,6 +195,7 @@ def compile_review(root):
         "rejectedTalentProposals": list(rejected.values()),
         "rogueInputConflicts": rogue["controlConflicts"],
         "advancedDefensiveVariantReviews": defense,
+        "deferredUltimateReview": ultimate_review,
         "lastApprovedDecision": progress["lastApprovedDecision"],
         "nextDecisionProposal": proposal,
         "limitations": [

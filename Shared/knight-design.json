@@ -577,6 +577,21 @@
       ],
       "preserveNaturalRanks": true,
       "balanceValidationPending": true
+    },
+    "vengeanceReview": {
+      "sourceId": 368,
+      "decision": 274,
+      "status": "deferred_for_dedicated_review",
+      "provisionalHumanBindings": {
+        "90": "D",
+        "91": "R"
+      },
+      "excludedClassIds": [
+        106
+      ],
+      "retainExistingHumanDesign": true,
+      "noNewTuning": true,
+      "globalRef": "global-design-rules.json#rules.ultimateReview"
     }
   },
   "darkOverrides": {
@@ -643,9 +658,9 @@
   },
   "pending": [
     "Elf design not approved",
-    "Human advanced defensive variant audit",
     "Exact source effect verification and runtime integration",
-    "Talent replacement audit"
+    "Talent replacement audit",
+    "Vengeance deferred to global ultimate review; Phoenix Knight D and Hell Knight R evaluated separately"
   ],
   "humanOverrides": {
     "phoenixKnight": {

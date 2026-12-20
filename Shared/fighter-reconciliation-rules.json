@@ -430,69 +430,66 @@
   ],
   "reviewProgress": {
     "lastApprovedDecision": {
-      "decision": 273,
-      "classIds": [
-        9,
-        92
-      ],
-      "sourceId": 313,
-      "tier": 25,
-      "option": "A",
-      "approvedAttackRangeBonus": 0
-    },
-    "nextDecisionProposal": {
-      "status": "not approved",
-      "proposedDecision": 274,
-      "reviewKind": "advanced_defense_review",
+      "decision": 274,
       "classIds": [
         90,
         91
       ],
       "sourceId": 368,
-      "priorDecisions": [
-        230,
-        252
-      ],
-      "question": "Defer Vengeance and advanced ultimate-style defensive reviews until a dedicated all-class ultimate pass?",
-      "recommended": "C: preserve the current Human Vengeance design provisionally; defer scope, effects and final disposition to a dedicated review of every class's ultimate. Keep UD/UE excluded and the explicit Shillien Templar exclusion binding.",
-      "alternative": "A: immediate exclusion; B: immediate area-taunt-only adaptation (both original alternatives, not recommended after owner feedback)",
-      "rationale": "Owner distinguished early defensive abilities from late-game class-defining ultimates and asked for a later review of each class's ultimate. Current Vengeance is R on Hell Knight, but D on Phoenix Knight, whose R is a distinct ultimate; avoid treating both Vengeance bindings as ultimates without review.",
-      "legacyBindings": {
-        "90": "D",
-        "91": "R"
-      },
-      "shillienTemplarExclusionUnchanged": true,
-      "replacement": null,
+      "option": "C",
       "revision": 2,
-      "futureUltimateReview": {
-        "status": "proposed",
-        "scope": "all playable classes with an ultimate; review existing R and other advanced ultimate-style skills individually",
-        "include": [
-          {
-            "sourceId": 368,
-            "classIds": [
-              90,
-              91
-            ]
-          },
-          {
-            "sourceId": 442,
-            "classIds": [
-              88
-            ]
-          }
-        ],
-        "preservePriorExclusions": true,
-        "noNewGrantsOrTuning": true,
-        "review": [
-          "class identity",
-          "role and counterplay",
-          "unlock and binding",
-          "effect duration and cooldown",
-          "internal synergies",
-          "cross-class balance"
-        ]
-      }
+      "disposition": "defer to dedicated all-class ultimate review; preserve existing Human Vengeance provisionally"
+    },
+    "nextDecisionProposal": {
+      "status": "not approved",
+      "proposedDecision": 275,
+      "reviewKind": "rogue_auxiliary_review",
+      "classIds": [
+        8,
+        93,
+        9,
+        92
+      ],
+      "skillIds": [
+        256,
+        356,
+        131
+      ],
+      "priorDecisions": [
+        171,
+        191,
+        192,
+        256
+      ],
+      "question": "Resolve auxiliary 1 conflicts for Accuracy and the Human Rogue descendants' selected timed buffs?",
+      "recommended": "A: reserve auxiliary 1 for Accuracy when eligible; move selected Focus Chance (Treasure Hunter/Adventurer) and Hawk Eye (Hawkeye/Sagittarius) to auxiliary 3",
+      "alternative": "B: preserve Focus Chance/Hawk Eye on auxiliary 1 and move Accuracy to auxiliary 3 in those descendants only",
+      "rationale": "Keep shared Accuracy input consistent across class trees; auxiliary 3 is unassigned in the reviewed Human Rogue paths, and the two selected buffs occur in separate branches. This decision concerns input only, not availability, effects, stacking, talent exclusivity or MP cost.",
+      "conflictGroups": [
+        {
+          "classes": [
+            8,
+            93
+          ],
+          "skillIds": [
+            256,
+            356
+          ],
+          "slot": "auxiliary 1"
+        },
+        {
+          "classes": [
+            9,
+            92
+          ],
+          "skillIds": [
+            256,
+            131
+          ],
+          "slot": "auxiliary 1"
+        }
+      ],
+      "replacement": null
     }
   },
   "rejectedTalentProposals": [

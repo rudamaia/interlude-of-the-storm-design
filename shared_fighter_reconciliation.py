@@ -213,7 +213,7 @@ def compile_reconciliation(root):
             * (["Resolve remaining talent replacement slots without guessing."] if pending else
                ["Legacy talent vacancy audit resolved; Snipe no-range adaptation approved by 273; generator and runtime sync pending."]),
             "Audit inherited Rogue Accuracy/Vicious Stance and auxiliary conflicts, preserving explicit owner direction.",
-            "Audit advanced defensive variants on Human third jobs; do not extrapolate the explicit Shillien Templar exclusion.",
+            "Dedicated all-class ultimate review deferred under 274; preserve existing Human Vengeance provisionally and Shillien Templar exclusion.",
             "Reconcile all legacy class and binding rows; only then integrate playable generator and runtime."
         ],
         "limitations": rules["limitations"],

@@ -121,11 +121,49 @@
       "snipeResolutionDecision": 273,
       "snipeAdditionalAttackRange": 0,
       "snipeAdditionalSkillCastRange": 0
+    },
+    "ultimateReview": {
+      "status": "deferred_for_dedicated_review",
+      "scope": "all playable classes with an ultimate; review existing R and other advanced ultimate-style skills individually",
+      "include": [
+        {
+          "sourceId": 368,
+          "classIds": [
+            90,
+            91
+          ]
+        },
+        {
+          "sourceId": 442,
+          "classIds": [
+            88
+          ]
+        }
+      ],
+      "preservePriorExclusions": true,
+      "noNewGrantsOrTuning": true,
+      "review": [
+        "class identity",
+        "role and counterplay",
+        "unlock and binding",
+        "effect duration and cooldown",
+        "internal synergies",
+        "cross-class balance"
+      ],
+      "decision": 274,
+      "option": "C",
+      "revision": 2,
+      "preserveExistingHumanVengeanceProvisionally": true,
+      "explicitShillienTemplarExclusion": true,
+      "legacyBindings": {
+        "90": "D",
+        "91": "R"
+      }
     }
   },
   "pending": [
-    "Resolve advanced defensive variants globally",
     "Audit class talent conflicts",
-    "Wire generators and runtime"
+    "Wire generators and runtime",
+    "Dedicated per-class ultimate review (274); Ultimate Escape source identity remains unverified"
   ]
 }

@@ -22,26 +22,23 @@ class FighterReviewTests(unittest.TestCase):
                 self.assertFalse(forbidden & {s["sourceId"] for s in row[key]})
         self.assertNotIn(90, self.classes)
 
-    def test_273_approved_274_not_selected(self):
+    def test_274_approved_275_not_selected(self):
         approved = self.report["lastApprovedDecision"]
-        self.assertEqual((approved["decision"], approved["classIds"], approved["sourceId"]), (273, [9, 92], 313))
-        self.assertEqual(approved["option"], "A")
-        self.assertEqual(approved["approvedAttackRangeBonus"], 0)
+        self.assertEqual((approved["decision"], approved["classIds"], approved["sourceId"]), (274, [90,91], 368))
+        self.assertEqual(approved["option"], "C")
+        self.assertEqual(approved["revision"], 2)
         proposed = self.report["nextDecisionProposal"]
-        self.assertEqual((proposed["proposedDecision"], proposed["sourceId"], proposed["classIds"]), (274, 368, [90, 91]))
-        self.assertEqual(proposed["reviewKind"], "advanced_defense_review")
+        self.assertEqual((proposed["proposedDecision"], proposed["skillIds"], proposed["classIds"]), (275, [256,356,131], [8,93,9,92]))
+        self.assertEqual(proposed["reviewKind"], "rogue_auxiliary_review")
         self.assertEqual(proposed["status"], "not approved")
         self.assertIsNone(proposed["replacement"])
-        self.assertIn(230, proposed["priorDecisions"])
-        self.assertIn(252, proposed["priorDecisions"])
-        self.assertEqual(proposed["legacyBindings"], {"90": "D", "91": "R"})
-        self.assertTrue(proposed["shillienTemplarExclusionUnchanged"])
-        self.assertEqual(proposed["revision"], 2)
-        ultimate = proposed["futureUltimateReview"]
-        self.assertEqual(ultimate["status"], "proposed")
+        self.assertEqual(len(proposed["conflictGroups"]), 2)
+        ultimate = self.report["deferredUltimateReview"]
+        self.assertEqual(ultimate["status"], "deferred_for_dedicated_review")
         self.assertTrue(ultimate["preservePriorExclusions"])
         self.assertTrue(ultimate["noNewGrantsOrTuning"])
         self.assertEqual({x["sourceId"] for x in ultimate["include"]}, {368, 442})
+        self.assertEqual(ultimate["legacyBindings"], {"90": "D", "91": "R"})
         self.assertEqual(self.report["rejectedTalentProposals"][0]["sourceId"], 294)
         dagger = shared.read(shared.ROOT, "Shared/dagger-design.json")
         self.assertEqual(dagger["reviewedOverrides"]["darkElf"]["108"]["talents35Review"]["choices"], [330,225,432])
@@ -83,7 +80,8 @@ class FighterReviewTests(unittest.TestCase):
 
     def test_defensive_variant_review_is_not_global_exclusion(self):
         rows = self.report["advancedDefensiveVariantReviews"]
-        self.assertEqual(rows[0]["state"], "review_required")
+        self.assertEqual(rows[0]["state"], "deferred_for_ultimate_review")
+        self.assertEqual(rows[1]["state"], "deferred_for_ultimate_review")
         self.assertEqual(rows[0]["classExcluded"], 106)
         self.assertEqual(rows[2]["state"], "source_identity_unverified")
 

@@ -8,24 +8,26 @@
       ],
       "decisions": [
         230,
-        252
+        252,
+        274
       ],
       "evidence": "same defensive effect family as excluded Ultimate Defense in existing source evidence; distinct taunt also present",
-      "recommendation": "owner requests later ultimate review; revised deferral proposal pending; no approved change",
+      "recommendation": "approved deferral; preserve existing Human configuration provisionally",
       "sourceId": 368,
-      "state": "review_required"
+      "state": "deferred_for_ultimate_review"
     },
     {
       "classIds": [
         88
       ],
       "decisions": [
-        230
+        230,
+        274
       ],
       "evidence": "temporary invincibility in existing effect evidence; not the same source identity as Ultimate Defense",
-      "recommendation": "include in proposed dedicated ultimate review; no automatic exclusion",
+      "recommendation": "include in approved dedicated ultimate review; no automatic exclusion",
       "sourceId": 442,
-      "state": "review_required"
+      "state": "deferred_for_ultimate_review"
     },
     {
       "decisions": [
@@ -42,16 +44,54 @@
     "pendingTalentIssues": 0,
     "rogueInputConflictGroups": 4
   },
-  "lastApprovedDecision": {
-    "approvedAttackRangeBonus": 0,
-    "classIds": [
-      9,
-      92
+  "deferredUltimateReview": {
+    "decision": 274,
+    "explicitShillienTemplarExclusion": true,
+    "include": [
+      {
+        "classIds": [
+          90,
+          91
+        ],
+        "sourceId": 368
+      },
+      {
+        "classIds": [
+          88
+        ],
+        "sourceId": 442
+      }
     ],
-    "decision": 273,
-    "option": "A",
-    "sourceId": 313,
-    "tier": 25
+    "legacyBindings": {
+      "90": "D",
+      "91": "R"
+    },
+    "noNewGrantsOrTuning": true,
+    "option": "C",
+    "preserveExistingHumanVengeanceProvisionally": true,
+    "preservePriorExclusions": true,
+    "review": [
+      "class identity",
+      "role and counterplay",
+      "unlock and binding",
+      "effect duration and cooldown",
+      "internal synergies",
+      "cross-class balance"
+    ],
+    "revision": 2,
+    "scope": "all playable classes with an ultimate; review existing R and other advanced ultimate-style skills individually",
+    "status": "deferred_for_dedicated_review"
+  },
+  "lastApprovedDecision": {
+    "classIds": [
+      90,
+      91
+    ],
+    "decision": 274,
+    "disposition": "defer to dedicated all-class ultimate review; preserve existing Human Vengeance provisionally",
+    "option": "C",
+    "revision": 2,
+    "sourceId": 368
   },
   "limitations": [
     "Candidate screening uses known passive type, source ancestry and reviewed weapon compatibility; source-only entries are separated from legacy passives. It is not exhaustive or approval.",
@@ -61,57 +101,54 @@
     "No automatic choice or playable export; preserve existing decisions until individual replacements are approved."
   ],
   "nextDecisionProposal": {
-    "alternative": "A: immediate exclusion; B: immediate area-taunt-only adaptation (both original alternatives, not recommended after owner feedback)",
+    "alternative": "B: preserve Focus Chance/Hawk Eye on auxiliary 1 and move Accuracy to auxiliary 3 in those descendants only",
     "classIds": [
-      90,
-      91
+      8,
+      93,
+      9,
+      92
     ],
-    "futureUltimateReview": {
-      "include": [
-        {
-          "classIds": [
-            90,
-            91
-          ],
-          "sourceId": 368
-        },
-        {
-          "classIds": [
-            88
-          ],
-          "sourceId": 442
-        }
-      ],
-      "noNewGrantsOrTuning": true,
-      "preservePriorExclusions": true,
-      "review": [
-        "class identity",
-        "role and counterplay",
-        "unlock and binding",
-        "effect duration and cooldown",
-        "internal synergies",
-        "cross-class balance"
-      ],
-      "scope": "all playable classes with an ultimate; review existing R and other advanced ultimate-style skills individually",
-      "status": "proposed"
-    },
-    "legacyBindings": {
-      "90": "D",
-      "91": "R"
-    },
+    "conflictGroups": [
+      {
+        "classes": [
+          8,
+          93
+        ],
+        "skillIds": [
+          256,
+          356
+        ],
+        "slot": "auxiliary 1"
+      },
+      {
+        "classes": [
+          9,
+          92
+        ],
+        "skillIds": [
+          256,
+          131
+        ],
+        "slot": "auxiliary 1"
+      }
+    ],
     "priorDecisions": [
-      230,
-      252
+      171,
+      191,
+      192,
+      256
     ],
-    "proposedDecision": 274,
-    "question": "Defer Vengeance and advanced ultimate-style defensive reviews until a dedicated all-class ultimate pass?",
-    "rationale": "Owner distinguished early defensive abilities from late-game class-defining ultimates and asked for a later review of each class's ultimate. Current Vengeance is R on Hell Knight, but D on Phoenix Knight, whose R is a distinct ultimate; avoid treating both Vengeance bindings as ultimates without review.",
-    "recommended": "C: preserve the current Human Vengeance design provisionally; defer scope, effects and final disposition to a dedicated review of every class's ultimate. Keep UD/UE excluded and the explicit Shillien Templar exclusion binding.",
+    "proposedDecision": 275,
+    "question": "Resolve auxiliary 1 conflicts for Accuracy and the Human Rogue descendants' selected timed buffs?",
+    "rationale": "Keep shared Accuracy input consistent across class trees; auxiliary 3 is unassigned in the reviewed Human Rogue paths, and the two selected buffs occur in separate branches. This decision concerns input only, not availability, effects, stacking, talent exclusivity or MP cost.",
+    "recommended": "A: reserve auxiliary 1 for Accuracy when eligible; move selected Focus Chance (Treasure Hunter/Adventurer) and Hawk Eye (Hawkeye/Sagittarius) to auxiliary 3",
     "replacement": null,
-    "reviewKind": "advanced_defense_review",
-    "revision": 2,
-    "shillienTemplarExclusionUnchanged": true,
-    "sourceId": 368,
+    "reviewKind": "rogue_auxiliary_review",
+    "skillIds": [
+      256,
+      356,
+      131
+    ],
     "status": "not approved"
   },
   "rejectedTalentProposals": [
