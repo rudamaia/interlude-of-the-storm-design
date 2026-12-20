@@ -69,7 +69,8 @@ def build_data():
     globals_ = read('Shared/global-design-rules.json')['rules']
     rogue = read('Shared/rogue-design.json')
     knight = read('Shared/knight-design.json')
-    human_bow = read('Shared/archer-design.json')['humanOverrides']['bowProgression']
+    archer = read('Shared/archer-design.json')
+    human_bow = archer['humanOverrides']['bowProgression']
     dancer = read('Shared/dancer-singer-design.json')['approvedDarkElf']
     elf_design = read('Shared/elven-fighter-design.json')
     roster = {}
@@ -267,6 +268,27 @@ def build_data():
                     slots.append({'key': key, 'label': group['label'], 'sequenceName': 'songs',
                                   'sequenceIds': sorted(members, key=source_levels.__getitem__), 'decision': decision})
         c['slots'] = slots
+        c['bar'] = group_slots(slots)
+    # Resolve shared Archer controls after racial inheritance and legacy overlays.
+    shared_bow = archer['shared']['bowProgression']
+    for class_id in shared_bow['classIds']:
+        cid = str(class_id)
+        c = nodes[cid]
+        slots = c['slots']
+        excluded = {56, 19, 101, 343, 354, *shared_bow['excludedSourceIds']}
+        if class_id in (37, 109):
+            excluded.update(archer['darkOverrides']['excludedSourceIds'])
+            excluded.add(314)
+        slots[:] = [slot for slot in slots if slot.get('id') not in excluded]
+        third = class_id in (92, 102, 109)
+        bindings = {'Q': shared_bow['bindings']['Q'],
+                    'W': shared_bow['bindings']['W'] if third else shared_bow['bindings']['W']['tap']}
+        if class_id in (37, 109):
+            bindings['Q'] = {'tap': bindings['Q'], 'hold': 314}
+        if third:
+            tap_e = next((slot.get('id') for slot in slots if slot['key'] == 'E'), None)
+            bindings['E'] = {'tap': tap_e, **shared_bow['bindings']['E']}
+        slot_override(slots, bindings, 299, {str(sid): ['Bow'] for sid in (19, 101, 314, 343, 354)})
         c['bar'] = group_slots(slots)
     excluded_symbols = set(globals_['symbolExclusion']['sourceIds'])
     for c in nodes.values():
