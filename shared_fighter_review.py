@@ -148,39 +148,35 @@ def compile_review(root):
                    all(any(x["state"] == "excluded" and x["scope"] == "global"
                            for x in shared.active_policies(registry, 115, int(cid))) for cid in resolved),
                    "approved Rapid Shot must preserve global Power Break exclusion")
-    if proposal.get("reviewKind") == "rogue_talent_tier_review":
-        roots, branches = (7,35), (8,9,36,37)
-        offers = {str(cid): list(rows[cid]["talents"]) for cid in roots + branches}
-        # Use approved replacement records, not stale legacy offers.
-        for r in ledger["approvedIndividualTalentReplacements"]:
-            cid = str(r["classId"])
-            if cid in offers and r["legacyVacancyId"] in offers[cid]:
-                choice = r["choice"]
-                shared.require("sourceId" in choice, "compound choice requires individual review")
-                offers[cid][offers[cid].index(r["legacyVacancyId"])] = choice["sourceId"]
-        shared.require(not pending and not rogue["controlConflicts"] and proposal["skillIds"] == [256,312] and
-                       proposal["revision"] == 2 and
-                       proposal["classIds"] == [7,8,9,93,92,35,36,37,108,109] and
-                       proposal["preserveWarriorTalent"] and proposal["preserveEffectsAndCosts"] and
-                       proposal["preserveBindings"] == {"256":1,"312":2} and
-                       proposal["preserveOneChoicePerTier"] and proposal["noReplacementSelected"] and
-                       proposal["reviewedEffectiveTierOffers"] == offers and
-                       rogue["approvedAuxiliaryBindings"]["availabilityReviewPending"] and
-                       256 in rows[1]["talents"] and 312 in rows[2]["talents"] and
-                       all(any(k.startswith(f"{sid}:") for k in resolved[str(cid)]["skills"])
-                           for cid in proposal["classIds"] for sid in proposal["skillIds"]),
-                       "Rogue talent tier proposal lacks verified eligibility or approved prior offers")
-        for option in proposal["tierOptions"].values():
-            displaced = 0
-            for cid in roots + branches:
-                tier = rows[cid]["level"] + 5
-                wanted = {sid for sid,key in [(256,"accuracyTier"),(312,"viciousStanceTier")] if option[key] == tier}
-                current = set(offers[str(cid)])
-                # Count originally selected offers requiring replacement, including retiring earlier Vicious Stance.
-                displaced += max(len(wanted-current),len((current & {256,312})-wanted))
-            shared.require(option["displacedOfferCount"] == displaced and
-                           option["mutuallyExclusive"] == (option["accuracyTier"] == option["viciousStanceTier"]),
-                           "incorrect talent tier tradeoff")
+    pair = shared.read(root, "Shared/global-design-rules.json")["rules"]["accuracyViciousStanceTalentPair"]
+    migration = rules["approvedTierMigrationPlan"]
+    eligible = {int(cid) for cid, node in resolved.items()
+                if all(any(k.startswith(f"{sid}:") for k in node["skills"]) for sid in (256,312))}
+    roots = {cid for cid in eligible if not (set(resolved[str(cid)]["chain"][:-1]) & eligible)}
+    shared.require(pair["decision"] == 279 and pair["option"] == "B" and pair["tier"] == 15 and
+                   pair["mutuallyExclusive"] and not pair["naturalUnlock"] and pair["inheritSelectedTalent"] and
+                   pair["bindings"] == {"256":1,"312":2} and pair["noDuplicateLaterOffers"] and
+                   pair["noAutomaticPlayableGrant"] and set(pair["sourceEligibleClassIds"]) == eligible and
+                   set(pair["eligibleRootClassIds"]) == roots and set(pair["reviewedRoots"]) == roots & set(rows) and
+                   set(pair["unreviewedRoots"]) == roots - set(rows) and pair["unreviewedTreesRequireFullReview"],
+                   "global toggle talent plan conflicts with source scope or selected tier")
+    for item in migration["pendingReviews"]:
+        cid = item["classId"]
+        shared.require(item["tier"] == rows[cid]["level"]+5 and item["existingOffers"] == rows[cid]["talents"],
+                       "talent tier migration no longer matches existing offers")
+        shared.require(item["state"] == "pending" and item["replacedOfferCount"] ==
+                       (len(set(item["requiredOffers"])-set(item["existingOffers"])) if "requiredOffers" in item else 1),
+                       "incorrect unresolved replacement count")
+    if proposal.get("reviewKind") == "talent_pair_retained_choice":
+        target = next(x for x in migration["pendingReviews"] if x["classId"] == proposal["classId"])
+        shared.require(not pending and target["tier"] == proposal["tier"] == 15 and target["requiredOffers"] ==
+                       proposal["requiredOffers"] == [256,312] and proposal["preserveNaturalPassives"] and
+                       target["chooseRetainedCount"] == 1,
+                       "retained talent proposal does not match pending migration")
+        for option in proposal["options"].values():
+            shared.require({option["retainSourceId"]} | set(option["retireSourceIds"]) == set(target["existingOffers"]) and
+                           option["retainSourceId"] not in option["retireSourceIds"] and len(option["retireSourceIds"]) == 2,
+                           "retained choice would violate the three-offer tier")
     else:
         target = next((x for x in talent_reviews if x["classId"] == proposal["classId"]), None)
         proposal_key = ("sourceOnlyCandidatesRequireEligibilityReview" if proposal.get("sourceOnlyReview")
@@ -249,6 +245,8 @@ def compile_review(root):
         "counts": {"classesWithPendingTalents": len(talent_reviews),
                    "pendingTalentIssues": sum(len(x["issues"]) for x in talent_reviews),
                    "rogueInputConflictGroups": len(rogue["controlConflicts"]),
+                   "pendingTierMigrationReviews": len(migration["pendingReviews"]),
+                   "pendingTierMigrationOfferReplacements": sum(x["replacedOfferCount"] for x in migration["pendingReviews"]),
                    "advancedDefensiveVariantReviews": len(defense)},
         "talentReviews": talent_reviews,
         "resolvedRangeReviews": [snipe],
@@ -257,6 +255,8 @@ def compile_review(root):
         "resolvedRogueInputConflicts": rogue["resolvedControlConflicts"],
         "advancedDefensiveVariantReviews": defense,
         "deferredUltimateReview": ultimate_review,
+        "approvedGlobalToggleTalentPlan": pair,
+        "pendingTierMigrationReviews": migration["pendingReviews"],
         "lastApprovedDecision": progress["lastApprovedDecision"],
         "ownerCorrections": progress.get("ownerCorrections", []),
         "nextDecisionProposal": proposal,

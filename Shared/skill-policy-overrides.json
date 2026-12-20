@@ -378,6 +378,74 @@
         ],
         "ref": "global-design-rules.json#rules.powerBreakExclusion"
       }
+    ],
+    "256": [
+      {
+        "scope": [
+          1,
+          2,
+          3,
+          7,
+          8,
+          9,
+          22,
+          23,
+          24,
+          35,
+          36,
+          37,
+          45,
+          46,
+          88,
+          89,
+          92,
+          93,
+          101,
+          102,
+          108,
+          109,
+          113
+        ],
+        "state": "approved_policy_reference",
+        "decisions": [
+          279
+        ],
+        "ref": "global-design-rules.json#rules.accuracyViciousStanceTalentPair"
+      }
+    ],
+    "312": [
+      {
+        "scope": [
+          1,
+          2,
+          3,
+          7,
+          8,
+          9,
+          22,
+          23,
+          24,
+          35,
+          36,
+          37,
+          45,
+          46,
+          88,
+          89,
+          92,
+          93,
+          101,
+          102,
+          108,
+          109,
+          113
+        ],
+        "state": "approved_policy_reference",
+        "decisions": [
+          279
+        ],
+        "ref": "global-design-rules.json#rules.accuracyViciousStanceTalentPair"
+      }
     ]
   }
 }

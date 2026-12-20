@@ -38,10 +38,76 @@
       "state": "source_identity_unverified"
     }
   ],
+  "approvedGlobalToggleTalentPlan": {
+    "bindings": {
+      "256": 1,
+      "312": 2
+    },
+    "decision": 279,
+    "eligibleRootClassIds": [
+      1,
+      7,
+      22,
+      35,
+      45
+    ],
+    "inheritSelectedTalent": true,
+    "mutuallyExclusive": true,
+    "naturalUnlock": false,
+    "noAutomaticPlayableGrant": true,
+    "noDuplicateLaterOffers": true,
+    "option": "B",
+    "preserveEffectsCostsAndAcquisitionPredicates": true,
+    "replacementReviewRequired": true,
+    "reviewedRoots": [
+      1,
+      7,
+      35
+    ],
+    "revision": 2,
+    "scope": "all source-eligible playable lineages",
+    "sourceEligibleClassIds": [
+      1,
+      2,
+      3,
+      7,
+      8,
+      9,
+      22,
+      23,
+      24,
+      35,
+      36,
+      37,
+      45,
+      46,
+      88,
+      89,
+      92,
+      93,
+      101,
+      102,
+      108,
+      109,
+      113
+    ],
+    "sourceIds": [
+      256,
+      312
+    ],
+    "tier": 15,
+    "unreviewedRoots": [
+      22,
+      45
+    ],
+    "unreviewedTreesRequireFullReview": true
+  },
   "counts": {
     "advancedDefensiveVariantReviews": 3,
     "classesWithPendingTalents": 0,
     "pendingTalentIssues": 0,
+    "pendingTierMigrationOfferReplacements": 8,
+    "pendingTierMigrationReviews": 6,
     "rogueInputConflictGroups": 0
   },
   "deferredUltimateReview": {
@@ -83,17 +149,16 @@
     "status": "deferred_for_dedicated_review"
   },
   "lastApprovedDecision": {
-    "canonicalRef": "rogue-design.json#approvedRapidShot",
-    "classIds": [
-      7,
-      35
-    ],
-    "decision": 278,
-    "option": "A",
+    "canonicalRef": "global-design-rules.json#rules.accuracyViciousStanceTalentPair",
+    "decision": 279,
+    "option": "B",
     "revision": 2,
+    "scope": "global source-eligible lineages",
     "skillIds": [
-      99
-    ]
+      256,
+      312
+    ],
+    "tier": 15
   },
   "limitations": [
     "Candidate screening uses known passive type, source ancestry and reviewed weapon compatibility; source-only entries are separated from legacy passives. It is not exhaustive or approval.",
@@ -103,101 +168,52 @@
     "No automatic choice or playable export; preserve existing decisions until individual replacements are approved."
   ],
   "nextDecisionProposal": {
-    "alternative": "B: both at level 15, mutually exclusive; retire Human level-25 Vicious Stance offers and review six replaced choices. C: both at level 25, mutually exclusive; preserve level-15 choices and review six replaced choices.",
-    "classIds": [
-      7,
-      8,
-      9,
-      93,
-      92,
-      35,
-      36,
-      37,
-      108,
-      109
-    ],
-    "noReplacementSelected": true,
-    "ownerDirection": "Both must be talent-gated; prior proposed natural access withdrawn before publication. No specific tier or replacement approved.",
-    "preserveBindings": {
-      "256": 1,
-      "312": 2
+    "alternative": "B: retain Boost Evasion (198); retire Critical Chance and Quick Step as selectable talents only. C: retain Critical Chance (137); retire Boost Evasion and Quick Step as selectable talents only.",
+    "classId": 7,
+    "options": {
+      "A": {
+        "retainSourceId": 169,
+        "retireSourceIds": [
+          198,
+          137
+        ]
+      },
+      "B": {
+        "retainSourceId": 198,
+        "retireSourceIds": [
+          137,
+          169
+        ]
+      },
+      "C": {
+        "retainSourceId": 137,
+        "retireSourceIds": [
+          198,
+          169
+        ]
+      }
     },
-    "preserveEffectsAndCosts": true,
-    "preserveOneChoicePerTier": true,
-    "preserveWarriorTalent": true,
+    "preserveNaturalPassives": true,
     "priorDecisions": [
-      171,
-      179,
       234,
-      256,
-      275,
-      276
+      279
     ],
-    "proposedDecision": 279,
-    "question": "At which talent milestones should Accuracy and Vicious Stance be offered in the reviewed Rogue and Assassin lineages?",
-    "rationale": "Owner withdrew natural Accuracy direction and requested both existing toggles as build choices. A matches Warrior Accuracy (15) and Gladiator/Human Rogue Vicious Stance (25), preserves more approved choices and allows combining them if selected at distinct tiers. B/C enable an exclusive accuracy-versus-critical-damage choice.",
-    "recommended": "A: Accuracy at level 15 in Rogue/Assassin; Vicious Stance at level 25 in the four second-profession branches. Retain existing Human Vicious Stance offers; four existing choices require replacement. A player may select both across tiers.",
+    "proposedDecision": 280,
+    "question": "Which existing level-15 Rogue talent remains alongside Accuracy and Vicious Stance?",
+    "rationale": "Quick Step offers a distinct mobility build versus precision or critical damage; preserve natural effects and approved rank predicates for unselected/retired talent variants. The Assassin and Warrior third choices require separate decisions.",
+    "recommended": "A: retain Quick Step (169); retire Boost Evasion and Critical Chance as selectable talents only.",
     "replacement": null,
-    "reviewKind": "rogue_talent_tier_review",
-    "reviewedEffectiveTierOffers": {
-      "35": [
-        169,
-        198,
-        171
-      ],
-      "36": [
-        209,
-        193,
-        233
-      ],
-      "37": [
-        208,
-        193,
-        233
-      ],
-      "7": [
-        198,
-        137,
-        169
-      ],
-      "8": [
-        171,
-        356,
-        312
-      ],
-      "9": [
-        313,
-        312,
-        131
-      ]
-    },
-    "revision": 2,
+    "requiredOffers": [
+      256,
+      312
+    ],
+    "reviewKind": "talent_pair_retained_choice",
     "skillIds": [
       256,
       312
     ],
-    "sourceEligible": true,
     "status": "not approved",
-    "tierOptions": {
-      "A": {
-        "accuracyTier": 15,
-        "displacedOfferCount": 4,
-        "mutuallyExclusive": false,
-        "viciousStanceTier": 25
-      },
-      "B": {
-        "accuracyTier": 15,
-        "displacedOfferCount": 6,
-        "mutuallyExclusive": true,
-        "viciousStanceTier": 15
-      },
-      "C": {
-        "accuracyTier": 25,
-        "displacedOfferCount": 6,
-        "mutuallyExclusive": true,
-        "viciousStanceTier": 25
-      }
-    }
+    "tier": 15
   },
   "ownerCorrections": [
     {
@@ -206,6 +222,92 @@
       "scope": "global",
       "sourceId": 115,
       "status": "binding owner direction"
+    }
+  ],
+  "pendingTierMigrationReviews": [
+    {
+      "chooseRetainedCount": 1,
+      "classId": 7,
+      "existingOffers": [
+        198,
+        137,
+        169
+      ],
+      "replacedOfferCount": 2,
+      "requiredOffers": [
+        256,
+        312
+      ],
+      "state": "pending",
+      "tier": 15
+    },
+    {
+      "chooseRetainedCount": 1,
+      "classId": 35,
+      "existingOffers": [
+        169,
+        198,
+        171
+      ],
+      "replacedOfferCount": 2,
+      "requiredOffers": [
+        256,
+        312
+      ],
+      "state": "pending",
+      "tier": 15
+    },
+    {
+      "chooseRetainedCount": 1,
+      "classId": 1,
+      "existingOffers": [
+        211,
+        212,
+        256
+      ],
+      "replacedOfferCount": 1,
+      "requiredOffers": [
+        256,
+        312
+      ],
+      "state": "pending",
+      "tier": 15
+    },
+    {
+      "classId": 2,
+      "existingOffers": [
+        451,
+        312,
+        287
+      ],
+      "replacedOfferCount": 1,
+      "retireOffer": 312,
+      "state": "pending",
+      "tier": 25
+    },
+    {
+      "classId": 8,
+      "existingOffers": [
+        171,
+        356,
+        312
+      ],
+      "replacedOfferCount": 1,
+      "retireOffer": 312,
+      "state": "pending",
+      "tier": 25
+    },
+    {
+      "classId": 9,
+      "existingOffers": [
+        313,
+        312,
+        131
+      ],
+      "replacedOfferCount": 1,
+      "retireOffer": 312,
+      "state": "pending",
+      "tier": 25
     }
   ],
   "rejectedTalentProposals": [

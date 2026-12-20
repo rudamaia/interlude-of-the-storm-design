@@ -315,8 +315,8 @@
         "35": 24
       },
       "kind": "toggle",
-      "designStatus": "owner-directed",
-      "rule": "Inclusion directed under 256; decision 171 establishes operation and Warrior auxiliary 1; Rogue/Assassin binding and unlock migration pending"
+      "designStatus": "approved talent tier plan; replacement review pending",
+      "rule": "Selected level-15 talent, mutually exclusive with other toggle under 279; no natural access; existing binding/effect/cost preserved"
     },
     {
       "skillId": 312,
@@ -332,8 +332,8 @@
         "35": 20
       },
       "kind": "toggle",
-      "designStatus": "owner-directed",
-      "rule": "Inclusion directed under 256; decision 179 establishes talent toggle and auxiliary 2; natural unlock and replacement migration pending; Gladiator talent remains unchanged"
+      "designStatus": "approved talent tier plan; replacement review pending",
+      "rule": "Selected level-15 talent, mutually exclusive with other toggle under 279; no natural access; existing binding/effect/cost preserved"
     }
   ],
   "partialAndUnique": [
@@ -911,7 +911,8 @@
       "moveAttackAuraAtPromotionOnly": true,
       "preserveOtherDarkFighterBindings": true,
       "preserveEffectsCostsAndEligibility": true
-    }
+    },
+    "availabilityReviewStatus": "Both selected level-15 talents approved in principle by 279; replacement selections pending"
   },
   "approvedMainBarBindings": {
     "decision": 277,
@@ -979,5 +980,16 @@
     "holdDEmpty": true,
     "noAutomaticDescendantOverrides": true,
     "balanceValidationPending": true
+  },
+  "approvedToggleTalentTierPlan": {
+    "decision": 279,
+    "canonicalRef": "global-design-rules.json#rules.accuracyViciousStanceTalentPair",
+    "status": "tier and gating approved; individual replacements pending",
+    "rootTalentPair": [
+      256,
+      312
+    ],
+    "tier": 15,
+    "mutuallyExclusive": true
   }
 }
