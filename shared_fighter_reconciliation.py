@@ -9,6 +9,18 @@ ROOT = shared.ROOT
 OUTPUT = Path("Shared/fighter-reconciliation-audit.json")
 
 
+def choice_source_ids(choice):
+    """Resolve audit identities without collapsing a compound talent's source IDs."""
+    if "sourceId" in choice:
+        shared.require("designKey" not in choice and "componentSourceIds" not in choice,
+                       "ambiguous single-source choice")
+        return {choice["sourceId"]}
+    ids = choice.get("componentSourceIds", [])
+    shared.require(choice.get("designKey", "").startswith("talent:") and len(set(ids)) == len(ids) and len(ids) > 1,
+                   "invalid compound choice")
+    return set(ids)
+
+
 def compile_reconciliation(root):
     registry, audit = shared.compile_design(root)
     rules = shared.read(root, "Shared/fighter-reconciliation-rules.json")
@@ -35,20 +47,39 @@ def compile_reconciliation(root):
     shared.require(len(replacements) == len(replacements_list), "duplicate replacement vacancy")
     seen = set()
     for (cid, old), r in replacements.items():
-        sid = r["choice"]["sourceId"]
+        choice = r["choice"]
+        ids = choice_source_ids(choice)
         shared.require(old in rows[cid]["talents"] and r["tier"] == rows[cid]["level"] + 5,
                        f"stale individual replacement: {cid}/{old}")
-        shared.require(str(sid) in source and any(k.startswith(f"{sid}:") for k in resolved[str(cid)]["skills"]),
-                       f"replacement lacks source ancestry: {cid}/{sid}")
-        shared.require(r["choice"]["name"] in source[str(sid)]["names"], "replacement name mismatch")
         chain = resolved[str(cid)]["chain"]
         earlier_offers = {x for ancestor in chain[:-1] if ancestor in rows and rows[ancestor]["level"] > 1
                           for x in rows[ancestor]["talents"]}
-        shared.require(sid not in earlier_offers and sid not in rows[cid]["talents"] and (cid, sid) not in seen,
-                       f"replacement duplicates existing talent: {cid}/{sid}")
-        shared.require(not any(p["state"] in ("excluded", "natural_only") for p in shared.active_policies(registry, sid, cid)),
-                       f"replacement conflicts with policy: {cid}/{sid}")
-        seen.add((cid, sid))
+        for other in replacements_list:
+            if other["classId"] in chain[:-1]:
+                earlier_offers.update(choice_source_ids(other["choice"]))
+        if "sourceId" in choice:
+            sid = choice["sourceId"]
+            shared.require(str(sid) in source and choice["name"] in source[str(sid)]["names"],
+                           "replacement name mismatch")
+        else:
+            file, pointer = choice["canonicalRef"].split("#", 1)
+            definition = shared.read(root, Path("Shared") / file)
+            for part in pointer.split("."):
+                definition = definition[part]
+            shared.require(definition["designKey"] == choice["designKey"] and
+                           definition["stacking"] is False and
+                           set(definition["variants"]).issubset(rows[cid]["armor"]) and
+                           ids == {x["sourceId"] for x in definition["variants"].values()} and
+                           {"classId": cid, "tier": r["tier"]} in definition["approvedTalentOffers"],
+                           f"invalid compound equipment specialization: {cid}/{old}")
+        for sid in ids:
+            shared.require(str(sid) in source and any(k.startswith(f"{sid}:") for k in resolved[str(cid)]["skills"]),
+                           f"replacement lacks source ancestry: {cid}/{sid}")
+            shared.require(sid not in earlier_offers and sid not in rows[cid]["talents"] and (cid, sid) not in seen,
+                           f"replacement duplicates existing talent: {cid}/{sid}")
+            shared.require(not any(p["state"] in ("excluded", "natural_only") for p in shared.active_policies(registry, sid, cid)),
+                           f"replacement conflicts with policy: {cid}/{sid}")
+            seen.add((cid, sid))
     applied = set()
     # Fail if the legacy baseline changes under a manual migration record.
     for key, rule in approved.items():

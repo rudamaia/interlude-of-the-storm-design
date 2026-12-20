@@ -41,7 +41,8 @@ def compile_review(root):
         already_offered = {sid for x in chain if x in rows and rows[x]["level"] > 1
                            for sid in rows[x]["talents"]}
         approved_choices = [r for r in ledger["approvedIndividualTalentReplacements"] if r["classId"] in chain]
-        already_offered.update(r["choice"]["sourceId"] for r in approved_choices)
+        for approved_choice in approved_choices:
+            already_offered.update(recon.choice_source_ids(approved_choice["choice"]))
         offered_names = set().union(*(name_keys(sid) for sid in already_offered if str(sid) in source))
         candidates = []
         name_collision_review = []
@@ -78,8 +79,8 @@ def compile_review(root):
     progress = shared.read(root, "Shared/fighter-reconciliation-rules.json")["reviewProgress"]
     proposal = progress["nextDecisionProposal"]
     target = next((x for x in talent_reviews if x["classId"] == proposal["classId"]), None)
-    shared.require(target is not None and any(c["sourceId"] == proposal["sourceId"]
-                    for c in target["eligibleLegacyPassiveCandidates"]),
+    shared.require(target is not None and recon.choice_source_ids(proposal).issubset(
+                    {c["sourceId"] for c in target["eligibleLegacyPassiveCandidates"]}),
                    "next proposal no longer matches reviewed candidates")
     if "alternativeSourceId" in proposal:
         shared.require(any(c["sourceId"] == proposal["alternativeSourceId"]

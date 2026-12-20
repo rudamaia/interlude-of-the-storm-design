@@ -129,6 +129,30 @@
         "ref": "global-design-rules.json#rules.restingRecoveryExclusion"
       }
     ],
+    "227": [
+      {
+        "scope": [
+          88
+        ],
+        "state": "approved_policy_reference",
+        "decisions": [
+          264
+        ],
+        "ref": "warrior-design.json#sharedRules.adaptiveArmorMasterySpecialization"
+      }
+    ],
+    "231": [
+      {
+        "scope": [
+          88
+        ],
+        "state": "approved_policy_reference",
+        "decisions": [
+          264
+        ],
+        "ref": "warrior-design.json#sharedRules.adaptiveArmorMasterySpecialization"
+      }
+    ],
     "277": [
       {
         "scope": [

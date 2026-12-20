@@ -38,14 +38,18 @@
   ],
   "counts": {
     "advancedDefensiveVariantReviews": 3,
-    "classesWithPendingTalents": 6,
-    "pendingTalentIssues": 7,
+    "classesWithPendingTalents": 5,
+    "pendingTalentIssues": 6,
     "rogueInputConflictGroups": 4
   },
   "lastApprovedDecision": {
     "classId": 88,
-    "decision": 263,
-    "sourceId": 144,
+    "componentSourceIds": [
+      227,
+      231
+    ],
+    "decision": 264,
+    "designKey": "talent:adaptive-armor-mastery:warrior",
     "tier": 35
   },
   "limitations": [
@@ -55,19 +59,21 @@
     "No automatic choice or playable export; preserve existing decisions until individual replacements are approved."
   ],
   "nextDecisionProposal": {
-    "alternative": "Light Armor Mastery 227: specialize natural flat P.Def with light armor; preserve natural evasion without additional scaling",
-    "alternativeSourceId": 227,
-    "classId": 88,
-    "priorDecisions": [
-      208,
-      263
+    "alternative": "review a different eligible specialization",
+    "classId": 89,
+    "componentSourceIds": [
+      227,
+      231
     ],
-    "proposedDecision": 264,
-    "question": "Which armor specialization should be the final level-35 Duelist talent?",
-    "rationale": "defensive build alternative to skill mastery and dual-sword attack; preserve the actual armor predicate and distinct source IDs",
-    "recommended": "Heavy Armor Mastery 231: specialize natural flat P.Def with heavy armor; distinct identity from 232",
+    "designKey": "talent:adaptive-armor-mastery:warrior",
+    "priorDecisions": [
+      264
+    ],
+    "proposedDecision": 265,
+    "question": "Reuse adaptive Armor Mastery as one level-35 Dreadnought talent?",
+    "rationale": "Dreadnought likewise permits both armor types; no forced armor selection or stacked bonuses",
+    "recommended": "apply the same equipment-conditional single talent to Dreadnought because both armor profiles are naturally eligible",
     "replacement": null,
-    "sourceId": 231,
     "status": "not approved"
   },
   "rogueInputConflicts": [
@@ -148,73 +154,6 @@
   "schemaVersion": 1,
   "status": "review docket; no new gameplay decisions or grants",
   "talentReviews": [
-    {
-      "approvedIndividualChoices": [
-        {
-          "name": "Dual Weapon Mastery",
-          "sourceId": 144
-        }
-      ],
-      "classId": 88,
-      "className": "Duelist",
-      "eligibleLegacyPassiveCandidates": [
-        {
-          "names": [
-            "Light Armor Mastery"
-          ],
-          "sourceId": 227,
-          "state": "candidate_only"
-        },
-        {
-          "names": [
-            "Heavy Armor Mastery"
-          ],
-          "sourceId": 231,
-          "state": "candidate_only"
-        },
-        {
-          "names": [
-            "Final Frenzy"
-          ],
-          "sourceId": 290,
-          "state": "candidate_only"
-        },
-        {
-          "names": [
-            "Master of Combat"
-          ],
-          "sourceId": 430,
-          "state": "candidate_only"
-        }
-      ],
-      "incompatibleWeaponCandidatesExcludedFromScreening": [
-        {
-          "names": [
-            "Polearm Mastery"
-          ],
-          "sourceId": 216,
-          "state": "candidate_only"
-        },
-        {
-          "names": [
-            "Sword Blunt Mastery"
-          ],
-          "sourceId": 257,
-          "state": "candidate_only"
-        }
-      ],
-      "issues": [
-        {
-          "classId": 88,
-          "decision": 232,
-          "reason": "natural-only talent",
-          "retiredSkillId": 329
-        }
-      ],
-      "sameNameAsExistingTalentReview": [],
-      "selectedReplacement": null,
-      "sourceOnlyCandidatesRequireEligibilityReview": []
-    },
     {
       "approvedIndividualChoices": [],
       "classId": 89,

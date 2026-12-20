@@ -40,14 +40,27 @@ class FighterReconciliationTests(unittest.TestCase):
                          {"Dual Weapon Mastery", "Martial Discipline", "Arcane Ritual"})
 
     def test_pending_talents_are_not_guessed(self):
-        self.assertEqual(len(self.report["pendingTalentReviews"]), 7)
+        self.assertEqual(len(self.report["pendingTalentReviews"]), 6)
         self.assertFalse(any(r["classId"] in (106, 107) for r in self.report["pendingTalentReviews"]))
         self.assertEqual({r["retiredSkillId"] for r in self.report["pendingTalentReviews"] if r["classId"] == 90}, set())
         allocation = self.report["approvedTierAllocations"][0]
         self.assertEqual((allocation["retainedTier"], allocation["retiredTier"]), (15, 35))
         replacement = self.report["approvedIndividualTalentReplacements"][0]
         self.assertEqual((replacement["classId"], replacement["legacyVacancyId"], replacement["choice"]["sourceId"]), (90, 153, 429))
-        self.assertEqual(self.report["counts"]["byDisposition"]["replace_with_approved_individual_talent"], 6)
+        self.assertEqual(self.report["counts"]["byDisposition"]["replace_with_approved_individual_talent"], 7)
+
+    def test_compound_armor_talent_one_choice_distinct_ids(self):
+        choices = [r["choice"] for r in self.report["approvedIndividualTalentReplacements"] if r["classId"] == 88]
+        self.assertEqual(len(choices), 2)
+        armor = next(c for c in choices if "designKey" in c)
+        self.assertEqual(recon.choice_source_ids(armor), {227, 231})
+        self.assertNotIn("sourceId", armor)
+        rule = shared.read(shared.ROOT, "Shared/warrior-design.json")["sharedRules"]["adaptiveArmorMasterySpecialization"]
+        self.assertFalse(rule["stacking"])
+        self.assertTrue(rule["variants"]["Light"]["preserveNaturalEvasion"])
+        self.assertEqual({v["sourceId"] for v in rule["variants"].values()}, {227, 231})
+        with self.assertRaisesRegex(ValueError, "invalid compound choice"):
+            recon.choice_source_ids({"designKey":"talent:invalid", "componentSourceIds":[227,227]})
 
     def test_adaptations_not_silently_deleted(self):
         records = [r for r in self.report["findings"] if r["disposition"] == "document_approved_adaptation"]

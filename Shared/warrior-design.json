@@ -1118,6 +1118,36 @@
       ],
       "preserveNaturalRanks": true,
       "balanceValidationPending": true
+    },
+    "adaptiveArmorMasterySpecialization": {
+      "designKey": "talent:adaptive-armor-mastery:warrior",
+      "decisions": [
+        264
+      ],
+      "approvedTalentOffers": [
+        {
+          "classId": 88,
+          "tier": 35
+        }
+      ],
+      "variants": {
+        "Light": {
+          "sourceId": 227,
+          "naturalContributionMultiplier": 2,
+          "stat": "personal flat P.Def",
+          "preserveNaturalEvasion": true
+        },
+        "Heavy": {
+          "sourceId": 231,
+          "naturalContributionMultiplier": 2,
+          "stat": "personal flat P.Def"
+        }
+      },
+      "stacking": false,
+      "selection": "one talent; specialize only qualifying equipped armor profile; preserve natural source predicates",
+      "mixedArmor": "existing equipment eligibility governs; never apply both specializations; ambiguous profile requires generator review",
+      "preserveNaturalRanks": true,
+      "balanceValidationPending": true
     }
   },
   "human": {
@@ -1212,13 +1242,14 @@
         "choices": [
           330,
           144,
-          null
+          "talent:adaptive-armor-mastery:warrior"
         ],
         "decisions": [
           196,
-          263
+          263,
+          264
         ],
-        "status": "two approved choices; one pending"
+        "status": "all three choices approved; balance/generator/runtime pending"
       }
     },
     "dreadnought": {

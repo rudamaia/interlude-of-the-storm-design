@@ -304,29 +304,53 @@
         263
       ],
       "note": "Audit linkage only; unordered choices; natural Wisdom remains."
+    },
+    {
+      "classId": 88,
+      "tier": 35,
+      "legacyVacancyId": 329,
+      "choice": {
+        "designKey": "talent:adaptive-armor-mastery:warrior",
+        "name": "Armor Mastery (Light/Heavy)",
+        "componentSourceIds": [
+          227,
+          231
+        ],
+        "canonicalRef": "warrior-design.json#sharedRules.adaptiveArmorMasterySpecialization"
+      },
+      "decisions": [
+        264
+      ],
+      "note": "Audit linkage only; one talent; conditional components, not two selectable talents."
     }
   ],
   "reviewProgress": {
     "lastApprovedDecision": {
-      "decision": 263,
+      "decision": 264,
       "classId": 88,
-      "sourceId": 144,
+      "designKey": "talent:adaptive-armor-mastery:warrior",
+      "componentSourceIds": [
+        227,
+        231
+      ],
       "tier": 35
     },
     "nextDecisionProposal": {
       "status": "not approved",
-      "proposedDecision": 264,
-      "classId": 88,
-      "sourceId": 231,
-      "alternativeSourceId": 227,
-      "priorDecisions": [
-        208,
-        263
+      "proposedDecision": 265,
+      "classId": 89,
+      "designKey": "talent:adaptive-armor-mastery:warrior",
+      "componentSourceIds": [
+        227,
+        231
       ],
-      "question": "Which armor specialization should be the final level-35 Duelist talent?",
-      "recommended": "Heavy Armor Mastery 231: specialize natural flat P.Def with heavy armor; distinct identity from 232",
-      "alternative": "Light Armor Mastery 227: specialize natural flat P.Def with light armor; preserve natural evasion without additional scaling",
-      "rationale": "defensive build alternative to skill mastery and dual-sword attack; preserve the actual armor predicate and distinct source IDs",
+      "priorDecisions": [
+        264
+      ],
+      "question": "Reuse adaptive Armor Mastery as one level-35 Dreadnought talent?",
+      "recommended": "apply the same equipment-conditional single talent to Dreadnought because both armor profiles are naturally eligible",
+      "alternative": "review a different eligible specialization",
+      "rationale": "Dreadnought likewise permits both armor types; no forced armor selection or stacked bonuses",
       "replacement": null
     }
   }

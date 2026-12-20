@@ -88,6 +88,24 @@
       "legacyVacancyId": 328,
       "note": "Audit linkage only; unordered choices; natural Wisdom remains.",
       "tier": 35
+    },
+    {
+      "choice": {
+        "canonicalRef": "warrior-design.json#sharedRules.adaptiveArmorMasterySpecialization",
+        "componentSourceIds": [
+          227,
+          231
+        ],
+        "designKey": "talent:adaptive-armor-mastery:warrior",
+        "name": "Armor Mastery (Light/Heavy)"
+      },
+      "classId": 88,
+      "decisions": [
+        264
+      ],
+      "legacyVacancyId": 329,
+      "note": "Audit linkage only; one talent; conditional components, not two selectable talents.",
+      "tier": 35
     }
   ],
   "approvedTalentSets": {
@@ -194,20 +212,20 @@
   ],
   "counts": {
     "approvedFullTalentSets": 3,
-    "approvedIndividualTalentReplacements": 6,
+    "approvedIndividualTalentReplacements": 7,
     "byDisposition": {
       "document_approved_adaptation": 3,
       "exclude_resting_recovery": 16,
       "remove_excluded_active": 3,
-      "remove_from_talents_preserve_natural": 7,
-      "replace_with_approved_individual_talent": 6,
+      "remove_from_talents_preserve_natural": 6,
+      "replace_with_approved_individual_talent": 7,
       "replace_with_approved_talent_set": 4,
       "retire_starter_talent": 6,
       "superseded_starter_tier": 2
     },
     "legacyAuditFindingsReconciled": 47,
     "legacyStarterTalentsRetired": 6,
-    "pendingTalentReviews": 7
+    "pendingTalentReviews": 6
   },
   "findings": [
     {
@@ -569,14 +587,22 @@
       "decisions": [
         232
       ],
-      "disposition": "remove_from_talents_preserve_natural",
+      "disposition": "replace_with_approved_individual_talent",
       "kind": "legacy_policy_conflict",
       "names": [
         "Health"
       ],
-      "replacement": null,
+      "replacement": {
+        "canonicalRef": "warrior-design.json#sharedRules.adaptiveArmorMasterySpecialization",
+        "componentSourceIds": [
+          227,
+          231
+        ],
+        "designKey": "talent:adaptive-armor-mastery:warrior",
+        "name": "Armor Mastery (Light/Heavy)"
+      },
       "resolutionDecisions": [
-        232
+        264
       ],
       "role": "talent",
       "roster": "HumanFighter/classes.json",
@@ -1079,12 +1105,6 @@
     "Reconcile all legacy class and binding rows; only then integrate playable generator and runtime."
   ],
   "pendingTalentReviews": [
-    {
-      "classId": 88,
-      "decision": 232,
-      "reason": "natural-only talent",
-      "retiredSkillId": 329
-    },
     {
       "classId": 89,
       "decision": 232,
