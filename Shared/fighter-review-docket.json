@@ -43,14 +43,15 @@
     "rogueInputConflictGroups": 4
   },
   "lastApprovedDecision": {
-    "classId": 109,
-    "decision": 272,
-    "designKey": "talent:fatal-counter-mastery",
-    "missingHpDamageBonusMultiplier": 1.5,
+    "approvedAttackRangeBonus": 0,
+    "classIds": [
+      9,
+      92
+    ],
+    "decision": 273,
     "option": "A",
-    "revision": 2,
-    "sourceId": 314,
-    "tier": 35
+    "sourceId": 313,
+    "tier": 25
   },
   "limitations": [
     "Candidate screening uses known passive type, source ancestry and reviewed weapon compatibility; source-only entries are separated from legacy passives. It is not exhaustive or approval.",
@@ -60,26 +61,28 @@
     "No automatic choice or playable export; preserve existing decisions until individual replacements are approved."
   ],
   "nextDecisionProposal": {
-    "alternative": "B: make Snipe a natural class active with its intrinsic +300 attack-range bonus; separately review the vacated level-25 talent slot",
+    "alternative": "B: retain Vengeance only as an area taunt, remove its extreme defensive self-buff and immobilization; review timing/targeting separately; do not reverse Shillien Templar exclusion",
     "classIds": [
-      9,
-      92
+      90,
+      91
     ],
+    "legacyBindings": {
+      "90": "D",
+      "91": "R"
+    },
     "priorDecisions": [
-      143,
-      189,
-      254,
-      267
+      230,
+      252
     ],
-    "proposedDecision": 273,
-    "question": "Reconcile Snipe's talent-unlocked temporary attack-range buff with global no-talent-range rule?",
-    "rationale": "Decision 267 prohibits increased range from any talent, while existing 143/189 Snipe is talent-gated. No automatic rewrite; preserve natural archer range and other approved effects.",
-    "recommended": "A: retain Snipe as level-25 selectable active talent; remove only its +300 attack-range bonus, keep other approved effects and timing",
+    "proposedDecision": 274,
+    "question": "Resolve Vengeance on Phoenix Knight and Hell Knight under the Ultimate Defense exclusion?",
+    "rationale": "Existing Vengeance combines an extreme defensive self-buff from the excluded Ultimate Defense family and a distinct nearby taunt. No equivalent extreme defensive window should be retained.",
+    "recommended": "A: exclude Vengeance from the two Human knight classes; preserve existing Q Hate and its approved Sanctuary/Lionheart interactions; review the vacated D and R slots individually",
     "replacement": null,
-    "reviewKind": "active_range_review",
-    "sourceId": 313,
-    "status": "not approved",
-    "tier": 25
+    "reviewKind": "advanced_defense_review",
+    "shillienTemplarExclusionUnchanged": true,
+    "sourceId": 368,
+    "status": "not approved"
   },
   "rejectedTalentProposals": [
     {
@@ -89,6 +92,46 @@
       "option": "B",
       "sourceId": 294,
       "tier": 35
+    }
+  ],
+  "resolvedRangeReviews": [
+    {
+      "approvedAttackRangeBonus": 0,
+      "approvedCastSeconds": 2,
+      "approvedCooldownSeconds": 60,
+      "approvedDecision": 273,
+      "approvedDurationSeconds": 15,
+      "approvedOption": "A",
+      "approvedSkillCastRangeBonus": 0,
+      "attacksAndSkillsAllowed": true,
+      "balanceValidationPending": true,
+      "binding": "Hold D",
+      "classIds": [
+        9,
+        92
+      ],
+      "immobility": true,
+      "independentRapidShotCooldown": true,
+      "preservePriorOffensiveEffects": true,
+      "priorApprovedCastSeconds": 2,
+      "priorApprovedCooldownSeconds": 60,
+      "priorApprovedDurationSeconds": 15,
+      "priorApprovedRangeBonus": 300,
+      "priorDecisions": [
+        143,
+        189,
+        254,
+        267
+      ],
+      "requiresBow": true,
+      "retainTalentGate": true,
+      "retainsNaturalArcherRange": true,
+      "reviewDecision": 273,
+      "sourceId": 313,
+      "sourceRangeEvidencePreserved": true,
+      "state": "approved",
+      "talentTier": 25,
+      "voluntaryCancel": false
     }
   ],
   "rogueInputConflicts": [

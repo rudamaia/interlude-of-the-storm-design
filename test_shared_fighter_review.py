@@ -22,18 +22,20 @@ class FighterReviewTests(unittest.TestCase):
                 self.assertFalse(forbidden & {s["sourceId"] for s in row[key]})
         self.assertNotIn(90, self.classes)
 
-    def test_272_approved_273_not_selected(self):
+    def test_273_approved_274_not_selected(self):
         approved = self.report["lastApprovedDecision"]
-        self.assertEqual((approved["decision"], approved["classId"], approved["sourceId"]), (272, 109, 314))
+        self.assertEqual((approved["decision"], approved["classIds"], approved["sourceId"]), (273, [9, 92], 313))
         self.assertEqual(approved["option"], "A")
-        self.assertEqual(approved["missingHpDamageBonusMultiplier"], 1.5)
-        self.assertEqual(approved["revision"], 2)
+        self.assertEqual(approved["approvedAttackRangeBonus"], 0)
         proposed = self.report["nextDecisionProposal"]
-        self.assertEqual((proposed["proposedDecision"], proposed["sourceId"], proposed["classIds"]), (273, 313, [9, 92]))
-        self.assertEqual(proposed["reviewKind"], "active_range_review")
+        self.assertEqual((proposed["proposedDecision"], proposed["sourceId"], proposed["classIds"]), (274, 368, [90, 91]))
+        self.assertEqual(proposed["reviewKind"], "advanced_defense_review")
         self.assertEqual(proposed["status"], "not approved")
         self.assertIsNone(proposed["replacement"])
-        self.assertIn(267, proposed["priorDecisions"])
+        self.assertIn(230, proposed["priorDecisions"])
+        self.assertIn(252, proposed["priorDecisions"])
+        self.assertEqual(proposed["legacyBindings"], {"90": "D", "91": "R"})
+        self.assertTrue(proposed["shillienTemplarExclusionUnchanged"])
         self.assertEqual(self.report["rejectedTalentProposals"][0]["sourceId"], 294)
         dagger = shared.read(shared.ROOT, "Shared/dagger-design.json")
         self.assertEqual(dagger["reviewedOverrides"]["darkElf"]["108"]["talents35Review"]["choices"], [330,225,432])
@@ -42,7 +44,7 @@ class FighterReviewTests(unittest.TestCase):
         self.assertEqual(specialty["naturalBlowSuccessContributionMultiplier"], 2)
         self.assertFalse(specialty["lethalProbabilityBonus"])
 
-    def test_snipe_review_preserves_prior_approval_until_selection(self):
+    def test_snipe_approved_removes_range_only(self):
         archer = shared.read(shared.ROOT, "Shared/archer-design.json")
         snipe = archer["shared"]["snipeRangeReview"]
         self.assertEqual(snipe["priorApprovedRangeBonus"], 300)
@@ -50,8 +52,17 @@ class FighterReviewTests(unittest.TestCase):
         self.assertEqual(snipe["priorApprovedCooldownSeconds"], 60)
         self.assertEqual(snipe["priorApprovedCastSeconds"], 2)
         self.assertTrue(snipe["immobility"])
-        self.assertTrue(snipe["noAutomaticChange"])
-        self.assertEqual(snipe["state"], "review_required")
+        self.assertEqual(snipe["state"], "approved")
+        self.assertEqual(snipe["approvedDecision"], 273)
+        self.assertEqual(snipe["approvedAttackRangeBonus"], 0)
+        self.assertEqual(snipe["approvedSkillCastRangeBonus"], 0)
+        self.assertEqual((snipe["approvedDurationSeconds"], snipe["approvedCooldownSeconds"], snipe["approvedCastSeconds"]), (15, 60, 2))
+        self.assertTrue(snipe["retainTalentGate"])
+        self.assertTrue(snipe["retainsNaturalArcherRange"])
+        self.assertTrue(snipe["preservePriorOffensiveEffects"])
+        self.assertTrue(snipe["independentRapidShotCooldown"])
+        self.assertFalse(snipe["voluntaryCancel"])
+        self.assertEqual(self.report["resolvedRangeReviews"], [snipe])
         self.assertEqual(snipe["binding"], "Hold D")
         rules = shared.read(shared.ROOT, "Shared/fighter-reconciliation-rules.json")
         self.assertTrue(any(x["skillId"] == 294 and x["role"] == "natural passive"

@@ -461,9 +461,24 @@
       "priorApprovedCooldownSeconds": 60,
       "priorApprovedCastSeconds": 2,
       "immobility": true,
-      "state": "review_required",
+      "state": "approved",
       "reviewDecision": 273,
-      "noAutomaticChange": true
+      "approvedDecision": 273,
+      "approvedOption": "A",
+      "approvedAttackRangeBonus": 0,
+      "approvedSkillCastRangeBonus": 0,
+      "retainTalentGate": true,
+      "retainsNaturalArcherRange": true,
+      "approvedDurationSeconds": 15,
+      "approvedCooldownSeconds": 60,
+      "approvedCastSeconds": 2,
+      "voluntaryCancel": false,
+      "attacksAndSkillsAllowed": true,
+      "requiresBow": true,
+      "independentRapidShotCooldown": true,
+      "preservePriorOffensiveEffects": true,
+      "sourceRangeEvidencePreserved": true,
+      "balanceValidationPending": true
     }
   },
   "reviewedLayouts": {
@@ -540,7 +555,7 @@
     "Verify Lethal Shot proc eligibility, rates and damage ordering under global decisions 54\u201357",
     "Replace talent-gated Vicious Stance and audit repeated talents",
     "Runtime integration",
-    "Review existing Snipe intrinsic temporary range effect under global decision 267; no automatic change"
+    "Validate approved no-range Snipe adaptation in balance, generator and runtime"
   ],
   "humanOverrides": {
     "sagittarius": {

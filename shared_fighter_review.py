@@ -82,22 +82,33 @@ def compile_review(root):
 
     progress = rules["reviewProgress"]
     proposal = progress["nextDecisionProposal"]
-    if proposal.get("reviewKind") == "active_range_review":
-        archer = shared.read(root, "Shared/archer-design.json")
-        review = archer["shared"]["snipeRangeReview"]
-        sid = proposal["sourceId"]
-        source_evidence = next(x["xml"] for x in type_evidence if x["id"] == sid)
-        shared.require(not pending and review["state"] == "review_required" and
-                       review["reviewDecision"] == proposal["proposedDecision"] and
-                       review["sourceId"] == sid and review["classIds"] == proposal["classIds"] and
-                       review["talentTier"] == proposal["tier"] and 267 in proposal["priorDecisions"] and
-                       re.search(r'stat="pAtkRange"\s+val="300"', source_evidence) is not None and
-                       review["priorApprovedRangeBonus"] == 300 and
-                       review["noAutomaticChange"] is True and
-                       all(any(s["id"] == sid and s["key"] == review["binding"] and s.get("talent") == sid
-                               for s in rows[cid]["skills"]) for cid in review["classIds"]) and
-                       sid in rows[review["classIds"][0]]["talents"],
-                       "Snipe review lacks a verified talent-gated active range conflict")
+    archer = shared.read(root, "Shared/archer-design.json")
+    snipe = archer["shared"]["snipeRangeReview"]
+    range_rule = shared.read(root, "Shared/global-design-rules.json")["rules"]["talentRangeAmplification"]
+    shared.require(
+        snipe["state"] == "approved" and snipe["approvedDecision"] == 273 and
+        snipe["approvedAttackRangeBonus"] == snipe["approvedSkillCastRangeBonus"] == 0 and
+        range_rule["snipeResolutionDecision"] == 273 and range_rule["snipeAdditionalAttackRange"] == 0 and
+        range_rule["snipeAdditionalSkillCastRange"] == 0 and range_rule["preserveNaturalRange"] and
+        snipe["retainTalentGate"] and snipe["retainsNaturalArcherRange"] and
+        snipe["preservePriorOffensiveEffects"] and snipe["independentRapidShotCooldown"] and
+        (snipe["approvedDurationSeconds"], snipe["approvedCooldownSeconds"], snipe["approvedCastSeconds"]) == (15, 60, 2) and
+        snipe["immobility"] and not snipe["voluntaryCancel"] and snipe["requiresBow"] and snipe["attacksAndSkillsAllowed"] and
+        re.search(r'stat="pAtkRange"\s+val="300"', next(x["xml"] for x in type_evidence if x["id"] == snipe["sourceId"])) is not None and
+        all(any(x["id"] == snipe["sourceId"] and x["key"] == snipe["binding"] and x.get("talent") == snipe["sourceId"]
+                for x in rows[cid]["skills"]) for cid in snipe["classIds"]),
+        "approved Snipe adaptation conflicts with preserved talent gate, timing or no-range rule")
+    if proposal.get("reviewKind") == "advanced_defense_review":
+        shared.require(not pending and proposal["sourceId"] == 368 and proposal["classIds"] == [90, 91] and
+                       proposal["legacyBindings"] == {"90": "D", "91": "R"} and
+                       230 in proposal["priorDecisions"] and 252 in proposal["priorDecisions"] and
+                       proposal["shillienTemplarExclusionUnchanged"] and
+                       all(any(s["id"] == 368 and s["key"] == proposal["legacyBindings"][str(cid)]
+                               for s in rows[cid]["skills"]) for cid in proposal["classIds"]) and
+                       any(p["state"] == "excluded" for p in shared.active_policies(registry, 368, 106)) and
+                       all(not any(p["state"] == "excluded" for p in shared.active_policies(registry, 368, cid))
+                           for cid in proposal["classIds"]),
+                       "advanced defensive review must match unresolved Human bindings without reversing Shillien Templar exclusion")
     else:
         target = next((x for x in talent_reviews if x["classId"] == proposal["classId"]), None)
         proposal_key = ("sourceOnlyCandidatesRequireEligibilityReview" if proposal.get("sourceOnlyReview")
@@ -169,6 +180,7 @@ def compile_review(root):
                    "rogueInputConflictGroups": len(rogue["controlConflicts"]),
                    "advancedDefensiveVariantReviews": len(defense)},
         "talentReviews": talent_reviews,
+        "resolvedRangeReviews": [snipe],
         "rejectedTalentProposals": list(rejected.values()),
         "rogueInputConflicts": rogue["controlConflicts"],
         "advancedDefensiveVariantReviews": defense,

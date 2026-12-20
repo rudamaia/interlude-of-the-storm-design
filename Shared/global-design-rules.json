@@ -117,7 +117,10 @@
         209
       ],
       "longShotTalent": "natural-only; previous Phantom Ranger tier-25 specialization retired",
-      "intrinsicRangeOfTalentUnlockedActiveBuff": "separate review; Snipe timing/effects not automatically changed"
+      "intrinsicRangeOfTalentUnlockedActiveBuff": "Snipe range bonus removed by decision 273; retain its other approved effects and talent gate",
+      "snipeResolutionDecision": 273,
+      "snipeAdditionalAttackRange": 0,
+      "snipeAdditionalSkillCastRange": 0
     }
   },
   "pending": [
