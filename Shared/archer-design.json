@@ -402,13 +402,10 @@
         200,
         400
       ],
-      "phantomRangerTalent": {
-        "tier": 25,
-        "rangeBonus": [
-          400,
-          800
-        ]
-      }
+      "latestDecision": 267,
+      "talentEligible": false,
+      "preserveNaturalRange": true,
+      "formerPhantomRangerTalent": "retired; replacement pending"
     },
     "bowMastery": {
       "id": 208,
@@ -429,6 +426,21 @@
         57
       ],
       "legacyLowHealthPayoff": "superseded"
+    },
+    "archerySpecialization": {
+      "sourceId": 431,
+      "decision": 267,
+      "approvedTalentOffers": [
+        {
+          "classId": 92,
+          "tier": 35
+        }
+      ],
+      "naturalBowPAtkContributionMultiplier": 2,
+      "naturalRangeContributionMultiplier": 1,
+      "extraTalentRange": false,
+      "preserveNaturalRanksAndBowPredicate": true,
+      "balanceValidationPending": true
     }
   },
   "reviewedLayouts": {
@@ -504,6 +516,26 @@
     "Reconcile Q/W layouts and inherited Rogue skills",
     "Verify Lethal Shot proc eligibility, rates and damage ordering under global decisions 54–57",
     "Replace talent-gated Vicious Stance and audit repeated talents",
-    "Runtime integration"
-  ]
+    "Runtime integration",
+    "Review existing Snipe intrinsic temporary range effect under global decision 267; no automatic change",
+    "Replace Phantom Ranger level-25 Long Shot talent without modifying natural range"
+  ],
+  "humanOverrides": {
+    "sagittarius": {
+      "classId": 92,
+      "talents35Review": {
+        "choices": [
+          330,
+          171,
+          431
+        ],
+        "decisions": [
+          195,
+          196,
+          267
+        ],
+        "status": "three choices approved; balance/generator/runtime pending"
+      }
+    }
+  }
 }

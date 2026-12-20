@@ -355,28 +355,43 @@
         266
       ],
       "note": "Audit linkage only; natural Health remains."
+    },
+    {
+      "classId": 92,
+      "tier": 35,
+      "legacyVacancyId": 328,
+      "choice": {
+        "sourceId": 431,
+        "name": "Archery"
+      },
+      "decisions": [
+        267
+      ],
+      "note": "Audit linkage only; natural Wisdom and natural bow range remain unchanged."
     }
   ],
   "reviewProgress": {
     "lastApprovedDecision": {
-      "decision": 266,
-      "classId": 89,
-      "sourceId": 290,
-      "tier": 35
+      "decision": 267,
+      "classId": 92,
+      "sourceId": 431,
+      "tier": 35,
+      "globalRangeAmplificationProhibited": true
     },
     "nextDecisionProposal": {
       "status": "not approved",
-      "proposedDecision": 267,
-      "classId": 92,
-      "sourceId": 431,
+      "proposedDecision": 268,
+      "classId": 37,
+      "sourceId": 193,
       "priorDecisions": [
-        209,
-        210
+        211,
+        267
       ],
-      "question": "Use Archery as a level-35 Sagittarius talent?",
-      "recommended": "specialize the natural bow P.Atk and basic-attack range contributions individually by adding 100% of each; preserve Long Shot as natural",
-      "alternative": "review a different eligible specialization",
-      "rationale": "reinforce archer identity with a dedicated third-job bow passive; no multiplier to total attack or range, no skill cast-range change",
+      "question": "Replace Phantom Ranger tier-25 Long Shot talent with Critical Power?",
+      "recommended": "reuse the previously approved flat physical basic-attack critical damage contribution specialization from Abyss Walker, retaining natural source eligibility and no extra critical chance/range",
+      "alternative": "investigate another eligible talent",
+      "rationale": "verified Assassin ancestry and passive classification support Critical Power; it is absent from the legacy Phantom Ranger passive list, so migration requires explicit approval; distinct from Bow Mastery and retained armor mastery",
+      "sourceOnlyReview": true,
       "replacement": null
     }
   }

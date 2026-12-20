@@ -43,9 +43,10 @@
     "rogueInputConflictGroups": 4
   },
   "lastApprovedDecision": {
-    "classId": 89,
-    "decision": 266,
-    "sourceId": 290,
+    "classId": 92,
+    "decision": 267,
+    "globalRangeAmplificationProhibited": true,
+    "sourceId": 431,
     "tier": 35
   },
   "limitations": [
@@ -55,18 +56,19 @@
     "No automatic choice or playable export; preserve existing decisions until individual replacements are approved."
   ],
   "nextDecisionProposal": {
-    "alternative": "review a different eligible specialization",
-    "classId": 92,
+    "alternative": "investigate another eligible talent",
+    "classId": 37,
     "priorDecisions": [
-      209,
-      210
+      211,
+      267
     ],
-    "proposedDecision": 267,
-    "question": "Use Archery as a level-35 Sagittarius talent?",
-    "rationale": "reinforce archer identity with a dedicated third-job bow passive; no multiplier to total attack or range, no skill cast-range change",
-    "recommended": "specialize the natural bow P.Atk and basic-attack range contributions individually by adding 100% of each; preserve Long Shot as natural",
+    "proposedDecision": 268,
+    "question": "Replace Phantom Ranger tier-25 Long Shot talent with Critical Power?",
+    "rationale": "verified Assassin ancestry and passive classification support Critical Power; it is absent from the legacy Phantom Ranger passive list, so migration requires explicit approval; distinct from Bow Mastery and retained armor mastery",
+    "recommended": "reuse the previously approved flat physical basic-attack critical damage contribution specialization from Abyss Walker, retaining natural source eligibility and no extra critical chance/range",
     "replacement": null,
-    "sourceId": 431,
+    "sourceId": 193,
+    "sourceOnlyReview": true,
     "status": "not approved"
   },
   "rogueInputConflicts": [
@@ -149,82 +151,6 @@
   "talentReviews": [
     {
       "approvedIndividualChoices": [],
-      "classId": 92,
-      "className": "Sagittarius",
-      "eligibleLegacyPassiveCandidates": [
-        {
-          "names": [
-            "Long Shot"
-          ],
-          "sourceId": 113,
-          "state": "candidate_only"
-        },
-        {
-          "names": [
-            "Boost Attack Speed"
-          ],
-          "sourceId": 168,
-          "state": "candidate_only"
-        },
-        {
-          "names": [
-            "Critical Power"
-          ],
-          "sourceId": 193,
-          "state": "candidate_only"
-        },
-        {
-          "names": [
-            "Bow Mastery"
-          ],
-          "sourceId": 208,
-          "state": "candidate_only"
-        },
-        {
-          "names": [
-            "Acrobatic Move"
-          ],
-          "sourceId": 225,
-          "state": "candidate_only"
-        },
-        {
-          "names": [
-            "Light Armor Mastery"
-          ],
-          "sourceId": 233,
-          "state": "candidate_only"
-        },
-        {
-          "names": [
-            "Archery"
-          ],
-          "sourceId": 431,
-          "state": "candidate_only"
-        }
-      ],
-      "incompatibleWeaponCandidatesExcludedFromScreening": [
-        {
-          "names": [
-            "Dagger Mastery"
-          ],
-          "sourceId": 209,
-          "state": "candidate_only"
-        }
-      ],
-      "issues": [
-        {
-          "classId": 92,
-          "decision": 232,
-          "reason": "natural-only talent",
-          "retiredSkillId": 328
-        }
-      ],
-      "sameNameAsExistingTalentReview": [],
-      "selectedReplacement": null,
-      "sourceOnlyCandidatesRequireEligibilityReview": []
-    },
-    {
-      "approvedIndividualChoices": [],
       "classId": 93,
       "className": "Adventurer",
       "eligibleLegacyPassiveCandidates": [
@@ -267,13 +193,6 @@
       "incompatibleWeaponCandidatesExcludedFromScreening": [
         {
           "names": [
-            "Long Shot"
-          ],
-          "sourceId": 113,
-          "state": "candidate_only"
-        },
-        {
-          "names": [
             "Bow Mastery"
           ],
           "sourceId": 208,
@@ -294,6 +213,54 @@
     },
     {
       "approvedIndividualChoices": [],
+      "classId": 37,
+      "className": "Phantom Ranger",
+      "eligibleLegacyPassiveCandidates": [],
+      "incompatibleWeaponCandidatesExcludedFromScreening": [
+        {
+          "names": [
+            "Dagger Mastery"
+          ],
+          "sourceId": 209,
+          "state": "candidate_only"
+        }
+      ],
+      "issues": [
+        {
+          "classId": 37,
+          "decision": 267,
+          "reason": "natural-only range talent",
+          "retiredSkillId": 113
+        }
+      ],
+      "sameNameAsExistingTalentReview": [],
+      "selectedReplacement": null,
+      "sourceOnlyCandidatesRequireEligibilityReview": [
+        {
+          "names": [
+            "Critical Power"
+          ],
+          "sourceId": 193,
+          "state": "candidate_only"
+        },
+        {
+          "names": [
+            "Acrobatic Move"
+          ],
+          "sourceId": 225,
+          "state": "candidate_only"
+        },
+        {
+          "names": [
+            "Shadow Sense"
+          ],
+          "sourceId": 294,
+          "state": "candidate_only"
+        }
+      ]
+    },
+    {
+      "approvedIndividualChoices": [],
       "classId": 108,
       "className": "Ghost Hunter",
       "eligibleLegacyPassiveCandidates": [
@@ -306,13 +273,6 @@
         }
       ],
       "incompatibleWeaponCandidatesExcludedFromScreening": [
-        {
-          "names": [
-            "Long Shot"
-          ],
-          "sourceId": 113,
-          "state": "candidate_only"
-        },
         {
           "names": [
             "Bow Mastery"

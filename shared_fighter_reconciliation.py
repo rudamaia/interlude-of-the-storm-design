@@ -117,7 +117,7 @@ def compile_reconciliation(root):
         elif kind == "legacy_policy_conflict" and (cid, sid) in active:
             result.update(disposition="remove_excluded_active", resolutionDecisions=active[cid, sid]["decisions"],
                           instruction=active[cid, sid]["disposition"])
-        elif kind == "legacy_policy_conflict" and role == "talent" and sid in (328, 329):
+        elif kind == "legacy_policy_conflict" and role == "talent" and sid in (113, 328, 329):
             if str(cid) in approved and sid in approved[str(cid)]["retireLegacyIds"]:
                 result.update(disposition="replace_with_approved_talent_set",
                               resolutionDecisions=approved[str(cid)]["decisions"])
@@ -128,8 +128,10 @@ def compile_reconciliation(root):
                 applied.add((cid, sid))
             else:
                 result.update(disposition="remove_from_talents_preserve_natural",
-                              resolutionDecisions=[232], replacement=None)
-                pending.append({"classId": cid, "retiredSkillId": sid, "reason": "natural-only talent", "decision": 232})
+                              resolutionDecisions=finding["decisions"], replacement=None)
+                pending.append({"classId": cid, "retiredSkillId": sid,
+                                "reason": "natural-only range talent" if sid == 113 else "natural-only talent",
+                                "decision": finding["decisions"][-1]})
         elif kind == "outside_source_ancestry_review" and (cid, sid, role) in exceptions:
             e = exceptions[cid, sid, role]
             result.update(disposition="document_approved_adaptation", resolutionDecisions=e["decisions"],

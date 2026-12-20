@@ -47,7 +47,7 @@ class FighterReconciliationTests(unittest.TestCase):
         self.assertEqual((allocation["retainedTier"], allocation["retiredTier"]), (15, 35))
         replacement = self.report["approvedIndividualTalentReplacements"][0]
         self.assertEqual((replacement["classId"], replacement["legacyVacancyId"], replacement["choice"]["sourceId"]), (90, 153, 429))
-        self.assertEqual(self.report["counts"]["byDisposition"]["replace_with_approved_individual_talent"], 9)
+        self.assertEqual(self.report["counts"]["byDisposition"]["replace_with_approved_individual_talent"], 10)
 
     def test_compound_armor_talent_one_choice_distinct_ids(self):
         choices = [r["choice"] for r in self.report["approvedIndividualTalentReplacements"] if r["classId"] == 88]
@@ -61,6 +61,16 @@ class FighterReconciliationTests(unittest.TestCase):
         self.assertEqual({v["sourceId"] for v in rule["variants"].values()}, {227, 231})
         with self.assertRaisesRegex(ValueError, "invalid compound choice"):
             recon.choice_source_ids({"designKey":"talent:invalid", "componentSourceIds":[227,227]})
+
+    def test_talent_range_rule_retires_long_shot_not_natural_passive(self):
+        pending = [x for x in self.report["pendingTalentReviews"] if x["classId"] == 37]
+        self.assertEqual((pending[0]["retiredSkillId"], pending[0]["decision"]), (113,267))
+        registry, _ = shared.compile_design(shared.ROOT)
+        self.assertEqual(shared.active_policies(registry, 113, 37)[0]["state"], "natural_only")
+        archer = shared.read(shared.ROOT, "Shared/archer-design.json")["shared"]
+        self.assertTrue(archer["longShot"]["preserveNaturalRange"])
+        self.assertEqual(archer["archerySpecialization"]["naturalRangeContributionMultiplier"], 1)
+        self.assertEqual(archer["archerySpecialization"]["naturalBowPAtkContributionMultiplier"], 2)
 
     def test_adaptations_not_silently_deleted(self):
         records = [r for r in self.report["findings"] if r["disposition"] == "document_approved_adaptation"]

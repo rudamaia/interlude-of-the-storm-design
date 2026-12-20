@@ -79,8 +79,10 @@ def compile_review(root):
     progress = shared.read(root, "Shared/fighter-reconciliation-rules.json")["reviewProgress"]
     proposal = progress["nextDecisionProposal"]
     target = next((x for x in talent_reviews if x["classId"] == proposal["classId"]), None)
+    proposal_key = ("sourceOnlyCandidatesRequireEligibilityReview" if proposal.get("sourceOnlyReview")
+                    else "eligibleLegacyPassiveCandidates")
     shared.require(target is not None and recon.choice_source_ids(proposal).issubset(
-                    {c["sourceId"] for c in target["eligibleLegacyPassiveCandidates"]}),
+                    {c["sourceId"] for c in target[proposal_key]}),
                    "next proposal no longer matches reviewed candidates")
     if "alternativeSourceId" in proposal:
         shared.require(any(c["sourceId"] == proposal["alternativeSourceId"]

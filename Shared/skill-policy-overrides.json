@@ -48,6 +48,16 @@
         "ref": "global-design-rules.json#rules.defensiveExclusions"
       }
     ],
+    "113": [
+      {
+        "scope": "global",
+        "state": "natural_only",
+        "decisions": [
+          267
+        ],
+        "ref": "global-design-rules.json#rules.talentRangeAmplification"
+      }
+    ],
     "130": [
       {
         "scope": [
@@ -304,6 +314,18 @@
           261
         ],
         "ref": "knight-design.json#shared.knighthoodSpecialization"
+      }
+    ],
+    "431": [
+      {
+        "scope": [
+          92
+        ],
+        "state": "approved_policy_reference",
+        "decisions": [
+          267
+        ],
+        "ref": "archer-design.json#shared.archerySpecialization"
       }
     ]
   }

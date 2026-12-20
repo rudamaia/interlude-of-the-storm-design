@@ -2,14 +2,14 @@
   "counts": {
     "directSourceRows": 13798,
     "findingsByKind": {
-      "legacy_policy_conflict": 38,
+      "legacy_policy_conflict": 39,
       "outside_source_ancestry_review": 6,
       "repeated_legacy_talent_id": 3
     },
     "legacyClassesAudited": 27,
     "resolvedClassSkillRanks": 35664,
     "sameNameDistinctIdGroups": 7,
-    "skillsWithPolicyReferences": 23,
+    "skillsWithPolicyReferences": 25,
     "sourceClasses": 89,
     "sourceSkillIds": 602
   },
@@ -513,6 +513,19 @@
       "role": "active",
       "roster": "DarkFighter/classes.json",
       "skillId": 110
+    },
+    {
+      "classId": 37,
+      "decisions": [
+        267
+      ],
+      "kind": "legacy_policy_conflict",
+      "names": [
+        "Long Shot"
+      ],
+      "role": "talent",
+      "roster": "DarkFighter/classes.json",
+      "skillId": 113
     },
     {
       "classId": 106,

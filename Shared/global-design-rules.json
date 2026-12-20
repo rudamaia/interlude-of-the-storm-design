@@ -105,6 +105,19 @@
         30
       ],
       "independentOfClassTalents": true
+    },
+    "talentRangeAmplification": {
+      "decision": 267,
+      "scope": "global",
+      "extraAttackRangeFromTalentSpecialization": false,
+      "extraSkillCastRangeFromTalentSpecialization": false,
+      "preserveNaturalRange": true,
+      "preserveSourceRangePredicates": true,
+      "supersedes": [
+        209
+      ],
+      "longShotTalent": "natural-only; previous Phantom Ranger tier-25 specialization retired",
+      "intrinsicRangeOfTalentUnlockedActiveBuff": "separate review; Snipe timing/effects not automatically changed"
     }
   },
   "pending": [
