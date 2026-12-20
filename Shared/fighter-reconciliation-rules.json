@@ -410,62 +410,56 @@
         270
       ],
       "note": "Audit linkage only; natural Wisdom remains; specialize Blow success only."
+    },
+    {
+      "classId": 109,
+      "tier": 35,
+      "legacyVacancyId": 328,
+      "choice": {
+        "designKey": "talent:fatal-counter-mastery",
+        "name": "Fatal Counter Mastery",
+        "kind": "active_skill_specialization",
+        "linkedActiveSourceId": 314,
+        "canonicalRef": "archer-design.json#darkOverrides.ghostSentinel.fatalCounterMastery"
+      },
+      "decisions": [
+        272
+      ],
+      "note": "Distinct authored specialization of an existing active; natural Wisdom and Shadow Sense unchanged; no new action or range bonus."
     }
   ],
   "reviewProgress": {
     "lastApprovedDecision": {
-      "decision": 271,
-      "classId": 109,
-      "sourceId": 294,
-      "tier": 35,
-      "option": "B",
-      "disposition": "reject talent proposal; investigate another; preserve natural passive"
-    },
-    "nextDecisionProposal": {
-      "status": "not approved",
-      "proposedDecision": 272,
+      "decision": 272,
       "classId": 109,
       "sourceId": 314,
       "tier": 35,
-      "priorDecisions": [
-        234,
-        267,
-        268,
-        271
-      ],
-      "question": "How should Fatal Counter Mastery increase damage for Ghost Sentinel's final level-35 talent?",
-      "recommended": "A: add 50% to the existing missing-HP damage bonus only; preserve base damage",
-      "alternative": "B: add 25% to that bonus only; C: increase total Fatal Counter skill damage by 20% regardless of caster HP",
-      "rationale": "Owner requested damage rather than MP efficiency. Specialize the existing active's distinctive risk/reward scaling without repeating Bow Mastery or Critical Power and without amplifying range. Values are proposals for balance validation.",
-      "activeSpecializationReview": true,
-      "proposedDesignKey": "talent:fatal-counter-mastery",
-      "linkedActiveBinding": "Hold W",
-      "replacement": null,
+      "option": "A",
       "revision": 2,
-      "supersededProposal": "MP cost reduction rejected by owner; no MP change",
-      "damageProposalOptions": {
-        "A": {
-          "missingHpDamageBonusMultiplier": 1.5,
-          "baseDamageMultiplier": 1
-        },
-        "B": {
-          "missingHpDamageBonusMultiplier": 1.25,
-          "baseDamageMultiplier": 1
-        },
-        "C": {
-          "totalSkillDamageMultiplier": 1.2
-        }
-      },
-      "preserve": {
-        "mpCost": true,
-        "hpCost": true,
-        "cooldown": true,
-        "range": true,
-        "bowPredicate": true,
-        "hpAtRelease": true,
-        "otherSkills": true,
-        "lethalProbability": true
-      }
+      "designKey": "talent:fatal-counter-mastery",
+      "missingHpDamageBonusMultiplier": 1.5
+    },
+    "nextDecisionProposal": {
+      "status": "not approved",
+      "proposedDecision": 273,
+      "reviewKind": "active_range_review",
+      "classIds": [
+        9,
+        92
+      ],
+      "sourceId": 313,
+      "tier": 25,
+      "priorDecisions": [
+        143,
+        189,
+        254,
+        267
+      ],
+      "question": "Reconcile Snipe's talent-unlocked temporary attack-range buff with global no-talent-range rule?",
+      "recommended": "A: retain Snipe as level-25 selectable active talent; remove only its +300 attack-range bonus, keep other approved effects and timing",
+      "alternative": "B: make Snipe a natural class active with its intrinsic +300 attack-range bonus; separately review the vacated level-25 talent slot",
+      "rationale": "Decision 267 prohibits increased range from any talent, while existing 143/189 Snipe is talent-gated. No automatic rewrite; preserve natural archer range and other approved effects.",
+      "replacement": null
     }
   },
   "rejectedTalentProposals": [

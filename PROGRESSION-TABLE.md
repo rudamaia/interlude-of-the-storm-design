@@ -481,3 +481,9 @@ Effective Ghost Hunter level-35 talent set: Skill Mastery / Acrobatic Move / Ass
 Do not select Shadow Sense (294) for Ghost Sentinel (109) at level 35. Preserve the natural Shadow Sense passive approved in 204/205 (+3 Accuracy during stealth and for three seconds after exit); no additional stealth capability or change to natural effect. Keep Skill Mastery and Acrobatic Move as the two approved level-35 choices, leaving the third vacancy open. Investigate another distinct specialization under 234 and the global prohibition on talent range amplification in 267. No playable grant or balance tuning authorized.
 
 Effective Ghost Sentinel level-35 talent set: Skill Mastery / Acrobatic Move / unresolved vacancy. Legacy Wisdom talent excluded, natural Wisdom and Shadow Sense unchanged. No generator sync yet.
+
+
+### Decision 272 — Ghost Sentinel Fatal Counter Mastery (owner approved revised option A)
+Add authored selectable Fatal Counter Mastery (`talent:fatal-counter-mastery`, linked to existing Fatal Counter 314 on Hold W) only at Ghost Sentinel (109) level 35. Multiply the existing missing-HP damage bonus component by 1.50; base damage unchanged. Evaluate caster HP at release, preserve any-HP usability, bow predicate, MP cost, absence of HP cost, independent cooldown, range, other skills, and existing lethal eligibility. Do not multiply total final damage, confer an extra action, duplicate Bow Mastery or amplify range. The MP reduction proposal is superseded. Skill Mastery, Acrobatic Move and Fatal Counter Mastery are the final reviewed tier-35 options. Natural Wisdom and Shadow Sense remain unchanged. Actual curve, damage ordering and playtest balance, playable generator and runtime integration pending.
+
+Effective Ghost Sentinel level-35 talent set: Skill Mastery / Acrobatic Move / Fatal Counter Mastery. Legacy generated row remains historical until generator sync.

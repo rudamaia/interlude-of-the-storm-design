@@ -38,16 +38,18 @@
   ],
   "counts": {
     "advancedDefensiveVariantReviews": 3,
-    "classesWithPendingTalents": 1,
-    "pendingTalentIssues": 1,
+    "classesWithPendingTalents": 0,
+    "pendingTalentIssues": 0,
     "rogueInputConflictGroups": 4
   },
   "lastApprovedDecision": {
     "classId": 109,
-    "decision": 271,
-    "disposition": "reject talent proposal; investigate another; preserve natural passive",
-    "option": "B",
-    "sourceId": 294,
+    "decision": 272,
+    "designKey": "talent:fatal-counter-mastery",
+    "missingHpDamageBonusMultiplier": 1.5,
+    "option": "A",
+    "revision": 2,
+    "sourceId": 314,
     "tier": 35
   },
   "limitations": [
@@ -58,51 +60,37 @@
     "No automatic choice or playable export; preserve existing decisions until individual replacements are approved."
   ],
   "nextDecisionProposal": {
-    "activeSpecializationReview": true,
-    "alternative": "B: add 25% to that bonus only; C: increase total Fatal Counter skill damage by 20% regardless of caster HP",
-    "classId": 109,
-    "damageProposalOptions": {
-      "A": {
-        "baseDamageMultiplier": 1,
-        "missingHpDamageBonusMultiplier": 1.5
-      },
-      "B": {
-        "baseDamageMultiplier": 1,
-        "missingHpDamageBonusMultiplier": 1.25
-      },
-      "C": {
-        "totalSkillDamageMultiplier": 1.2
-      }
-    },
-    "linkedActiveBinding": "Hold W",
-    "preserve": {
-      "bowPredicate": true,
-      "cooldown": true,
-      "hpAtRelease": true,
-      "hpCost": true,
-      "lethalProbability": true,
-      "mpCost": true,
-      "otherSkills": true,
-      "range": true
-    },
-    "priorDecisions": [
-      234,
-      267,
-      268,
-      271
+    "alternative": "B: make Snipe a natural class active with its intrinsic +300 attack-range bonus; separately review the vacated level-25 talent slot",
+    "classIds": [
+      9,
+      92
     ],
-    "proposedDecision": 272,
-    "proposedDesignKey": "talent:fatal-counter-mastery",
-    "question": "How should Fatal Counter Mastery increase damage for Ghost Sentinel's final level-35 talent?",
-    "rationale": "Owner requested damage rather than MP efficiency. Specialize the existing active's distinctive risk/reward scaling without repeating Bow Mastery or Critical Power and without amplifying range. Values are proposals for balance validation.",
-    "recommended": "A: add 50% to the existing missing-HP damage bonus only; preserve base damage",
+    "priorDecisions": [
+      143,
+      189,
+      254,
+      267
+    ],
+    "proposedDecision": 273,
+    "question": "Reconcile Snipe's talent-unlocked temporary attack-range buff with global no-talent-range rule?",
+    "rationale": "Decision 267 prohibits increased range from any talent, while existing 143/189 Snipe is talent-gated. No automatic rewrite; preserve natural archer range and other approved effects.",
+    "recommended": "A: retain Snipe as level-25 selectable active talent; remove only its +300 attack-range bonus, keep other approved effects and timing",
     "replacement": null,
-    "revision": 2,
-    "sourceId": 314,
+    "reviewKind": "active_range_review",
+    "sourceId": 313,
     "status": "not approved",
-    "supersededProposal": "MP cost reduction rejected by owner; no MP change",
-    "tier": 35
+    "tier": 25
   },
+  "rejectedTalentProposals": [
+    {
+      "classId": 109,
+      "decision": 271,
+      "disposition": "rejected as selectable talent; natural Shadow Sense unchanged under decisions 204/205",
+      "option": "B",
+      "sourceId": 294,
+      "tier": 35
+    }
+  ],
   "rogueInputConflicts": [
     {
       "classes": [
@@ -180,50 +168,5 @@
   ],
   "schemaVersion": 1,
   "status": "review docket; no new gameplay decisions or grants",
-  "talentReviews": [
-    {
-      "approvedIndividualChoices": [],
-      "classId": 109,
-      "className": "Ghost Sentinel",
-      "eligibleLegacyPassiveCandidates": [
-        {
-          "names": [
-            "Archery"
-          ],
-          "sourceId": 431,
-          "state": "candidate_only"
-        }
-      ],
-      "incompatibleWeaponCandidatesExcludedFromScreening": [
-        {
-          "names": [
-            "Dagger Mastery"
-          ],
-          "sourceId": 209,
-          "state": "candidate_only"
-        }
-      ],
-      "issues": [
-        {
-          "classId": 109,
-          "decision": 232,
-          "reason": "natural-only talent",
-          "retiredSkillId": 328
-        }
-      ],
-      "rejectedCandidates": [
-        {
-          "classId": 109,
-          "decision": 271,
-          "disposition": "rejected as selectable talent; natural Shadow Sense unchanged under decisions 204/205",
-          "option": "B",
-          "sourceId": 294,
-          "tier": 35
-        }
-      ],
-      "sameNameAsExistingTalentReview": [],
-      "selectedReplacement": null,
-      "sourceOnlyCandidatesRequireEligibilityReview": []
-    }
-  ]
+  "talentReviews": []
 }

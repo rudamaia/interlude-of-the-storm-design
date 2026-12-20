@@ -194,6 +194,22 @@
       "legacyVacancyId": 328,
       "note": "Audit linkage only; natural Wisdom remains; specialize Blow success only.",
       "tier": 35
+    },
+    {
+      "choice": {
+        "canonicalRef": "archer-design.json#darkOverrides.ghostSentinel.fatalCounterMastery",
+        "designKey": "talent:fatal-counter-mastery",
+        "kind": "active_skill_specialization",
+        "linkedActiveSourceId": 314,
+        "name": "Fatal Counter Mastery"
+      },
+      "classId": 109,
+      "decisions": [
+        272
+      ],
+      "legacyVacancyId": 328,
+      "note": "Distinct authored specialization of an existing active; natural Wisdom and Shadow Sense unchanged; no new action or range bonus.",
+      "tier": 35
     }
   ],
   "approvedTalentSets": {
@@ -300,20 +316,19 @@
   ],
   "counts": {
     "approvedFullTalentSets": 3,
-    "approvedIndividualTalentReplacements": 13,
+    "approvedIndividualTalentReplacements": 14,
     "byDisposition": {
       "document_approved_adaptation": 3,
       "exclude_resting_recovery": 16,
       "remove_excluded_active": 3,
-      "remove_from_talents_preserve_natural": 1,
-      "replace_with_approved_individual_talent": 13,
+      "replace_with_approved_individual_talent": 14,
       "replace_with_approved_talent_set": 4,
       "retire_starter_talent": 6,
       "superseded_starter_tier": 2
     },
     "legacyAuditFindingsReconciled": 48,
     "legacyStarterTalentsRetired": 6,
-    "pendingTalentReviews": 1
+    "pendingTalentReviews": 0
   },
   "findings": [
     {
@@ -1212,14 +1227,20 @@
       "decisions": [
         232
       ],
-      "disposition": "remove_from_talents_preserve_natural",
+      "disposition": "replace_with_approved_individual_talent",
       "kind": "legacy_policy_conflict",
       "names": [
         "Wisdom"
       ],
-      "replacement": null,
+      "replacement": {
+        "canonicalRef": "archer-design.json#darkOverrides.ghostSentinel.fatalCounterMastery",
+        "designKey": "talent:fatal-counter-mastery",
+        "kind": "active_skill_specialization",
+        "linkedActiveSourceId": 314,
+        "name": "Fatal Counter Mastery"
+      },
       "resolutionDecisions": [
-        232
+        272
       ],
       "role": "talent",
       "roster": "DarkFighter/classes.json",
@@ -1233,19 +1254,12 @@
     "The remaining effect-family uniqueness review is not reducible to identical names or source IDs."
   ],
   "nextReview": [
-    "Resolve remaining tier-35 replacement slots without guessing.",
+    "Legacy talent vacancy audit resolved; review Snipe's talent-gated temporary range separately under 267.",
     "Audit inherited Rogue Accuracy/Vicious Stance and auxiliary conflicts, preserving explicit owner direction.",
     "Audit advanced defensive variants on Human third jobs; do not extrapolate the explicit Shillien Templar exclusion.",
     "Reconcile all legacy class and binding rows; only then integrate playable generator and runtime."
   ],
-  "pendingTalentReviews": [
-    {
-      "classId": 109,
-      "decision": 232,
-      "reason": "natural-only talent",
-      "retiredSkillId": 328
-    }
-  ],
+  "pendingTalentReviews": [],
   "retiredStarterTalents": [
     {
       "classId": 0,

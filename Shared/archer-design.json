@@ -441,6 +441,29 @@
       "extraTalentRange": false,
       "preserveNaturalRanksAndBowPredicate": true,
       "balanceValidationPending": true
+    },
+    "snipeRangeReview": {
+      "sourceId": 313,
+      "classIds": [
+        9,
+        92
+      ],
+      "talentTier": 25,
+      "binding": "Hold D",
+      "priorDecisions": [
+        143,
+        189,
+        254,
+        267
+      ],
+      "priorApprovedRangeBonus": 300,
+      "priorApprovedDurationSeconds": 15,
+      "priorApprovedCooldownSeconds": 60,
+      "priorApprovedCastSeconds": 2,
+      "immobility": true,
+      "state": "review_required",
+      "reviewDecision": 273,
+      "noAutomaticChange": true
     }
   },
   "reviewedLayouts": {
@@ -566,18 +589,49 @@
         "choices": [
           330,
           225,
-          null
+          "talent:fatal-counter-mastery"
         ],
         "decisions": [
           232,
-          271
+          271,
+          272
         ],
-        "status": "one vacancy pending; Shadow Sense talent rejected; natural passive unchanged"
+        "status": "all three choices approved; balance/generator/runtime pending"
       },
       "rejectedTalent": {
         "sourceId": 294,
         "decision": 271,
         "naturalEffectUnchanged": true
+      },
+      "fatalCounterMastery": {
+        "designKey": "talent:fatal-counter-mastery",
+        "name": "Fatal Counter Mastery",
+        "kind": "active_skill_specialization",
+        "linkedActiveSourceId": 314,
+        "linkedActiveBinding": "Hold W",
+        "decision": 272,
+        "option": "A",
+        "revision": 2,
+        "approvedTalentOffers": [
+          {
+            "classId": 109,
+            "tier": 35
+          }
+        ],
+        "missingHpDamageBonusMultiplier": 1.5,
+        "baseDamageMultiplier": 1,
+        "preserve": {
+          "mpCost": true,
+          "hpCost": true,
+          "cooldown": true,
+          "range": true,
+          "bowPredicate": true,
+          "hpAtRelease": true,
+          "otherSkills": true,
+          "lethalProbability": true
+        },
+        "scope": "only the existing missing-HP bonus component of Fatal Counter; no whole-damage multiplier",
+        "balanceValidationPending": true
       }
     }
   }

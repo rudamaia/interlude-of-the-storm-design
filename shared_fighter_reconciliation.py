@@ -15,6 +15,11 @@ def choice_source_ids(choice):
         shared.require("designKey" not in choice and "componentSourceIds" not in choice,
                        "ambiguous single-source choice")
         return {choice["sourceId"]}
+    if choice.get("kind") == "active_skill_specialization":
+        shared.require(choice.get("designKey", "").startswith("talent:") and
+                       "componentSourceIds" not in choice and isinstance(choice.get("linkedActiveSourceId"), int),
+                       "invalid active specialization identity")
+        return {choice["linkedActiveSourceId"]}
     ids = choice.get("componentSourceIds", [])
     shared.require(choice.get("designKey", "").startswith("talent:") and len(set(ids)) == len(ids) and len(ids) > 1,
                    "invalid compound choice")
@@ -66,7 +71,24 @@ def compile_reconciliation(root):
             definition = shared.read(root, Path("Shared") / file)
             for part in pointer.split("."):
                 definition = definition[part]
-            shared.require(definition["designKey"] == choice["designKey"] and
+            if choice.get("kind") == "active_skill_specialization":
+                shared.require(
+                    definition["designKey"] == choice["designKey"] and
+                    definition["name"] == choice["name"] and
+                    definition["kind"] == choice["kind"] and
+                    definition["linkedActiveSourceId"] == choice["linkedActiveSourceId"] and
+                    any(s["id"] == choice["linkedActiveSourceId"] and
+                        s["key"] == definition["linkedActiveBinding"] for s in rows[cid]["skills"]) and
+                    {"classId": cid, "tier": r["tier"]} in definition["approvedTalentOffers"] and
+                    definition["decision"] in r["decisions"] and
+                    definition["missingHpDamageBonusMultiplier"] == 1.5 and
+                    definition["baseDamageMultiplier"] == 1 and
+                    definition["preserve"] == {"mpCost": True, "hpCost": True, "cooldown": True,
+                        "range": True, "bowPredicate": True, "hpAtRelease": True,
+                        "otherSkills": True, "lethalProbability": True},
+                    f"invalid active skill specialization: {cid}/{old}")
+            else:
+                shared.require(definition["designKey"] == choice["designKey"] and
                            definition["stacking"] is False and
                            set(definition["variants"]).issubset(rows[cid]["armor"]) and
                            ids == {x["sourceId"] for x in definition["variants"].values()} and
@@ -188,7 +210,8 @@ def compile_reconciliation(root):
         "approvedIndividualTalentReplacements": replacements_list,
         "pendingTalentReviews": pending,
         "nextReview": [
-            "Resolve remaining tier-35 replacement slots without guessing.",
+            * (["Resolve remaining talent replacement slots without guessing."] if pending else
+               ["Legacy talent vacancy audit resolved; review Snipe's talent-gated temporary range separately under 267."]),
             "Audit inherited Rogue Accuracy/Vicious Stance and auxiliary conflicts, preserving explicit owner direction.",
             "Audit advanced defensive variants on Human third jobs; do not extrapolate the explicit Shillien Templar exclusion.",
             "Reconcile all legacy class and binding rows; only then integrate playable generator and runtime."

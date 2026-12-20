@@ -40,14 +40,14 @@ class FighterReconciliationTests(unittest.TestCase):
                          {"Dual Weapon Mastery", "Martial Discipline", "Arcane Ritual"})
 
     def test_pending_talents_are_not_guessed(self):
-        self.assertEqual(len(self.report["pendingTalentReviews"]), 1)
+        self.assertEqual(len(self.report["pendingTalentReviews"]), 0)
         self.assertFalse(any(r["classId"] in (106, 107) for r in self.report["pendingTalentReviews"]))
         self.assertEqual({r["retiredSkillId"] for r in self.report["pendingTalentReviews"] if r["classId"] == 90}, set())
         allocation = self.report["approvedTierAllocations"][0]
         self.assertEqual((allocation["retainedTier"], allocation["retiredTier"]), (15, 35))
         replacement = self.report["approvedIndividualTalentReplacements"][0]
         self.assertEqual((replacement["classId"], replacement["legacyVacancyId"], replacement["choice"]["sourceId"]), (90, 153, 429))
-        self.assertEqual(self.report["counts"]["byDisposition"]["replace_with_approved_individual_talent"], 13)
+        self.assertEqual(self.report["counts"]["byDisposition"]["replace_with_approved_individual_talent"], 14)
 
     def test_compound_armor_talent_one_choice_distinct_ids(self):
         choices = [r["choice"] for r in self.report["approvedIndividualTalentReplacements"] if r["classId"] == 88]
@@ -61,6 +61,28 @@ class FighterReconciliationTests(unittest.TestCase):
         self.assertEqual({v["sourceId"] for v in rule["variants"].values()}, {227, 231})
         with self.assertRaisesRegex(ValueError, "invalid compound choice"):
             recon.choice_source_ids({"designKey":"talent:invalid", "componentSourceIds":[227,227]})
+
+    def test_approved_authored_fatal_counter_mastery_is_not_new_active(self):
+        replacement = next(x for x in self.report["approvedIndividualTalentReplacements"]
+                           if x["classId"] == 109)
+        self.assertEqual((replacement["tier"], replacement["legacyVacancyId"], replacement["decisions"]), (35, 328, [272]))
+        choice = replacement["choice"]
+        self.assertEqual(choice["designKey"], "talent:fatal-counter-mastery")
+        self.assertEqual(recon.choice_source_ids(choice), {314})
+        self.assertNotIn("sourceId", choice)
+        archer = shared.read(shared.ROOT, "Shared/archer-design.json")
+        ghost = archer["darkOverrides"]["ghostSentinel"]
+        self.assertEqual(ghost["talents35Review"]["choices"], [330, 225, choice["designKey"]])
+        effect = ghost["fatalCounterMastery"]
+        self.assertEqual(effect["missingHpDamageBonusMultiplier"], 1.5)
+        self.assertEqual(effect["baseDamageMultiplier"], 1)
+        self.assertTrue(all(effect["preserve"].values()))
+        self.assertEqual(effect["approvedTalentOffers"], [{"classId": 109, "tier": 35}])
+        self.assertTrue(ghost["rejectedTalent"]["naturalEffectUnchanged"])
+        self.assertEqual(archer["uniqueEffects"]["fatalCounter"], {
+            "id": 314, "usesCasterHpAtRelease": True, "hpCost": False, "availableAtAnyHp": True})
+        with self.assertRaisesRegex(ValueError, "invalid active specialization identity"):
+            recon.choice_source_ids({"kind": "active_skill_specialization", "designKey": "talent:bad"})
 
     def test_talent_range_rule_retires_long_shot_not_natural_passive(self):
         pending = [x for x in self.report["pendingTalentReviews"] if x["classId"] == 37]

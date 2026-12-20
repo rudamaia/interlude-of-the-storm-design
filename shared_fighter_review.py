@@ -82,46 +82,63 @@ def compile_review(root):
 
     progress = rules["reviewProgress"]
     proposal = progress["nextDecisionProposal"]
-    target = next((x for x in talent_reviews if x["classId"] == proposal["classId"]), None)
-    proposal_key = ("sourceOnlyCandidatesRequireEligibilityReview" if proposal.get("sourceOnlyReview")
-                    else "eligibleLegacyPassiveCandidates")
-    shared.require(target is not None, "next proposal target is not pending")
-    if proposal.get("activeSpecializationReview"):
-        cid, sid = proposal["classId"], proposal["sourceId"]
-        row = rows[cid]
-        chain = resolved[str(cid)]["chain"]
-        prior_talents = {x for ancestor in chain if ancestor in rows
-                         for x in rows[ancestor]["talents"]}
-        for approved_choice in ledger["approvedIndividualTalentReplacements"]:
-            if approved_choice["classId"] in chain:
-                prior_talents.update(recon.choice_source_ids(approved_choice["choice"]))
+    if proposal.get("reviewKind") == "active_range_review":
         archer = shared.read(root, "Shared/archer-design.json")
-        shared.require(
-            sid not in known_passives and sid not in prior_talents and (cid, sid) not in rejected and
-            any(k.startswith(f"{sid}:") for k in resolved[str(cid)]["skills"]) and
-            any(x["id"] == sid and x["key"] == proposal["linkedActiveBinding"] for x in row["skills"]) and
-            any(x["id"] == sid and cid in x["eligible"] for x in archer["sourceSkills"]) and
-            any(x["id"] == sid for x in archer["uniqueEffects"].values()) and
-            not any(p["state"] in ("excluded", "natural_only") for p in shared.active_policies(registry, sid, cid)) and
-            proposal["tier"] == row["level"] + 5 and
-            proposal["proposedDesignKey"].startswith("talent:") and
-            proposal["preserve"] == {"mpCost": True, "hpCost": True, "cooldown": True,
-                                      "range": True, "bowPredicate": True, "hpAtRelease": True,
-                                      "otherSkills": True, "lethalProbability": True} and
-            "proposedMpCostMultiplier" not in proposal and
-            proposal["damageProposalOptions"] == {
-                "A": {"missingHpDamageBonusMultiplier": 1.5, "baseDamageMultiplier": 1},
-                "B": {"missingHpDamageBonusMultiplier": 1.25, "baseDamageMultiplier": 1},
-                "C": {"totalSkillDamageMultiplier": 1.2}},
-            "active specialization proposal lacks eligible reviewed binding or valid scope")
+        review = archer["shared"]["snipeRangeReview"]
+        sid = proposal["sourceId"]
+        source_evidence = next(x["xml"] for x in type_evidence if x["id"] == sid)
+        shared.require(not pending and review["state"] == "review_required" and
+                       review["reviewDecision"] == proposal["proposedDecision"] and
+                       review["sourceId"] == sid and review["classIds"] == proposal["classIds"] and
+                       review["talentTier"] == proposal["tier"] and 267 in proposal["priorDecisions"] and
+                       re.search(r'stat="pAtkRange"\s+val="300"', source_evidence) is not None and
+                       review["priorApprovedRangeBonus"] == 300 and
+                       review["noAutomaticChange"] is True and
+                       all(any(s["id"] == sid and s["key"] == review["binding"] and s.get("talent") == sid
+                               for s in rows[cid]["skills"]) for cid in review["classIds"]) and
+                       sid in rows[review["classIds"][0]]["talents"],
+                       "Snipe review lacks a verified talent-gated active range conflict")
     else:
-        shared.require(recon.choice_source_ids(proposal).issubset(
-                       {c["sourceId"] for c in target[proposal_key]}),
-                       "next proposal no longer matches reviewed candidates")
-    if "alternativeSourceId" in proposal:
-        shared.require(any(c["sourceId"] == proposal["alternativeSourceId"]
-                           for c in target["eligibleLegacyPassiveCandidates"]),
-                       "alternative proposal no longer matches reviewed candidates")
+        target = next((x for x in talent_reviews if x["classId"] == proposal["classId"]), None)
+        proposal_key = ("sourceOnlyCandidatesRequireEligibilityReview" if proposal.get("sourceOnlyReview")
+                        else "eligibleLegacyPassiveCandidates")
+        shared.require(target is not None, "next proposal target is not pending")
+        if proposal.get("activeSpecializationReview"):
+            cid, sid = proposal["classId"], proposal["sourceId"]
+            row = rows[cid]
+            chain = resolved[str(cid)]["chain"]
+            prior_talents = {x for ancestor in chain if ancestor in rows
+                             for x in rows[ancestor]["talents"]}
+            for approved_choice in ledger["approvedIndividualTalentReplacements"]:
+                if approved_choice["classId"] in chain:
+                    prior_talents.update(recon.choice_source_ids(approved_choice["choice"]))
+            archer = shared.read(root, "Shared/archer-design.json")
+            shared.require(
+                sid not in known_passives and sid not in prior_talents and (cid, sid) not in rejected and
+                any(k.startswith(f"{sid}:") for k in resolved[str(cid)]["skills"]) and
+                any(x["id"] == sid and x["key"] == proposal["linkedActiveBinding"] for x in row["skills"]) and
+                any(x["id"] == sid and cid in x["eligible"] for x in archer["sourceSkills"]) and
+                any(x["id"] == sid for x in archer["uniqueEffects"].values()) and
+                not any(p["state"] in ("excluded", "natural_only") for p in shared.active_policies(registry, sid, cid)) and
+                proposal["tier"] == row["level"] + 5 and
+                proposal["proposedDesignKey"].startswith("talent:") and
+                proposal["preserve"] == {"mpCost": True, "hpCost": True, "cooldown": True,
+                                          "range": True, "bowPredicate": True, "hpAtRelease": True,
+                                          "otherSkills": True, "lethalProbability": True} and
+                "proposedMpCostMultiplier" not in proposal and
+                proposal["damageProposalOptions"] == {
+                    "A": {"missingHpDamageBonusMultiplier": 1.5, "baseDamageMultiplier": 1},
+                    "B": {"missingHpDamageBonusMultiplier": 1.25, "baseDamageMultiplier": 1},
+                    "C": {"totalSkillDamageMultiplier": 1.2}},
+                "active specialization proposal lacks eligible reviewed binding or valid scope")
+        else:
+            shared.require(recon.choice_source_ids(proposal).issubset(
+                           {c["sourceId"] for c in target[proposal_key]}),
+                           "next proposal no longer matches reviewed candidates")
+        if "alternativeSourceId" in proposal:
+            shared.require(any(c["sourceId"] == proposal["alternativeSourceId"]
+                               for c in target["eligibleLegacyPassiveCandidates"]),
+                           "alternative proposal no longer matches reviewed candidates")
     shared.require(proposal["status"] == "not approved" and proposal["replacement"] is None,
                    "proposal must not select an unapproved talent")
     rogue = shared.read(root, "Shared/rogue-design.json")
@@ -152,6 +169,7 @@ def compile_review(root):
                    "rogueInputConflictGroups": len(rogue["controlConflicts"]),
                    "advancedDefensiveVariantReviews": len(defense)},
         "talentReviews": talent_reviews,
+        "rejectedTalentProposals": list(rejected.values()),
         "rogueInputConflicts": rogue["controlConflicts"],
         "advancedDefensiveVariantReviews": defense,
         "lastApprovedDecision": progress["lastApprovedDecision"],
