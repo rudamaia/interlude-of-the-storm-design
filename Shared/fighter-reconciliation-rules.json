@@ -439,47 +439,65 @@
   ],
   "reviewProgress": {
     "lastApprovedDecision": {
-      "decision": 280,
-      "revision": 2,
-      "option": "A with owner amendment",
-      "sourceIds": [
-        256,
-        312,
-        197,
-        288,
-        322
-      ],
-      "unchangedSourceIds": [
-        340,
-        317
-      ],
-      "balancePending": true,
-      "canonicalRef": "global-design-rules.json#rules.passiveConversions"
+      "decision": 281,
+      "option": "A",
+      "sourceId": 256,
+      "canonicalRef": "global-design-rules.json#rules.passiveConversions.approvedMagnitudes.256",
+      "balancePending": true
     },
     "nextDecisionProposal": {
       "status": "not approved",
-      "proposedDecision": 281,
+      "proposedDecision": 282,
       "reviewKind": "passive_balance_review",
-      "sourceId": 256,
-      "name": "Accuracy",
+      "sourceId": 312,
+      "name": "Vicious Stance",
       "priorDecisions": [
-        171,
         279,
-        280
+        280,
+        281
       ],
-      "question": "Set the reduced permanent selected Accuracy bonus after removing all MP costs?",
-      "recommended": "A: +1 Accuracy (one-third of old +3 bonus; 66.7% reduction).",
-      "alternative": "B: +2 Accuracy (two-thirds of old +3; 33.3% reduction).",
-      "rationale": "Current reference hit model adds 2 percentage points per Accuracy point in its uncapped linear region; +1/+2 correspond to approximately +2/+4 points versus old +6. Permanent benefit warrants reduction; exact playtest balance remains pending.",
-      "oldMagnitude": 3,
+      "question": "How much of the previous rank-scaled flat physical basic critical damage should remain as a permanent selected passive?",
+      "recommended": "A: retain one-third of each legacy rank bonus (66.7% reduction).",
+      "alternative": "B: retain one-half of each legacy rank bonus (50% reduction).",
+      "rationale": "Basic critical damage is permanent without MP; retain existing effect scope and rank progression without introducing bonus critical chance, skill critical damage or a new damage multiplier. Illustrative old rank endpoints 35 and 609; one-third approximately 12 and 203, one-half approximately 18 and 305. Exact rank mapping and gameplay validation remain pending.",
+      "oldMagnitude": [
+        35,
+        48,
+        64,
+        84,
+        109,
+        139,
+        166,
+        196,
+        229,
+        266,
+        306,
+        349,
+        379,
+        410,
+        443,
+        475,
+        509,
+        542,
+        576,
+        609
+      ],
       "options": {
         "A": {
-          "accuracy": 1
+          "legacyRankBonusMultiplier": {
+            "numerator": 1,
+            "denominator": 3
+          }
         },
         "B": {
-          "accuracy": 2
+          "legacyRankBonusMultiplier": {
+            "numerator": 1,
+            "denominator": 2
+          }
         }
       },
+      "scope": "physical basic critical hits only",
+      "rounding": "nearest integer, half up",
       "requiresTalent": true,
       "activationMp": 0,
       "recurringMp": 0,

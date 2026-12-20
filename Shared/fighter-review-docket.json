@@ -39,6 +39,9 @@
     }
   ],
   "approvedGlobalToggleTalentPlan": {
+    "approvedMagnitudeRefs": {
+      "256": "global-design-rules.json#rules.passiveConversions.approvedMagnitudes.256"
+    },
     "bindings": {
       "256": null,
       "312": null
@@ -108,8 +111,16 @@
   "approvedPassiveConversions": {
     "actionSlot": null,
     "activationMp": 0,
+    "approvedMagnitudes": {
+      "256": {
+        "accuracy": 1,
+        "decision": 281,
+        "legacyAccuracy": 3,
+        "option": "A",
+        "requiresTalent": true
+      }
+    },
     "balancePending": [
-      256,
       312,
       197,
       288,
@@ -199,21 +210,10 @@
   },
   "lastApprovedDecision": {
     "balancePending": true,
-    "canonicalRef": "global-design-rules.json#rules.passiveConversions",
-    "decision": 280,
-    "option": "A with owner amendment",
-    "revision": 2,
-    "sourceIds": [
-      256,
-      312,
-      197,
-      288,
-      322
-    ],
-    "unchangedSourceIds": [
-      340,
-      317
-    ]
+    "canonicalRef": "global-design-rules.json#rules.passiveConversions.approvedMagnitudes.256",
+    "decision": 281,
+    "option": "A",
+    "sourceId": 256
   },
   "limitations": [
     "Candidate screening uses known passive type, source ancestry and reviewed weapon compatibility; source-only entries are separated from legacy passives. It is not exhaustive or approval.",
@@ -224,32 +224,61 @@
   ],
   "nextDecisionProposal": {
     "activationMp": 0,
-    "alternative": "B: +2 Accuracy (two-thirds of old +3; 33.3% reduction).",
+    "alternative": "B: retain one-half of each legacy rank bonus (50% reduction).",
     "binding": null,
-    "name": "Accuracy",
-    "oldMagnitude": 3,
+    "name": "Vicious Stance",
+    "oldMagnitude": [
+      35,
+      48,
+      64,
+      84,
+      109,
+      139,
+      166,
+      196,
+      229,
+      266,
+      306,
+      349,
+      379,
+      410,
+      443,
+      475,
+      509,
+      542,
+      576,
+      609
+    ],
     "options": {
       "A": {
-        "accuracy": 1
+        "legacyRankBonusMultiplier": {
+          "denominator": 3,
+          "numerator": 1
+        }
       },
       "B": {
-        "accuracy": 2
+        "legacyRankBonusMultiplier": {
+          "denominator": 2,
+          "numerator": 1
+        }
       }
     },
     "priorDecisions": [
-      171,
       279,
-      280
+      280,
+      281
     ],
-    "proposedDecision": 281,
-    "question": "Set the reduced permanent selected Accuracy bonus after removing all MP costs?",
-    "rationale": "Current reference hit model adds 2 percentage points per Accuracy point in its uncapped linear region; +1/+2 correspond to approximately +2/+4 points versus old +6. Permanent benefit warrants reduction; exact playtest balance remains pending.",
-    "recommended": "A: +1 Accuracy (one-third of old +3 bonus; 66.7% reduction).",
+    "proposedDecision": 282,
+    "question": "How much of the previous rank-scaled flat physical basic critical damage should remain as a permanent selected passive?",
+    "rationale": "Basic critical damage is permanent without MP; retain existing effect scope and rank progression without introducing bonus critical chance, skill critical damage or a new damage multiplier. Illustrative old rank endpoints 35 and 609; one-third approximately 12 and 203, one-half approximately 18 and 305. Exact rank mapping and gameplay validation remain pending.",
+    "recommended": "A: retain one-third of each legacy rank bonus (66.7% reduction).",
     "recurringMp": 0,
     "replacement": null,
     "requiresTalent": true,
     "reviewKind": "passive_balance_review",
-    "sourceId": 256,
+    "rounding": "nearest integer, half up",
+    "scope": "physical basic critical hits only",
+    "sourceId": 312,
     "status": "not approved"
   },
   "ownerCorrections": [
@@ -582,7 +611,6 @@
     ],
     "approvedDecision": 280,
     "balanceReviewPending": [
-      256,
       312,
       197,
       288,
@@ -590,10 +618,11 @@
     ],
     "candidates": [
       {
+        "approvedMagnitudeRef": "global-design-rules.json#rules.passiveConversions.approvedMagnitudes.256",
         "binding": "auxiliary 1",
         "category": "stat_modifier",
         "designAvailability": "selected talent; global tier-15 plan approved 279, migration pending",
-        "disposition": "passive conversion approved; magnitude pending",
+        "disposition": "passive conversion and magnitude approved",
         "effect": "+3 Accuracy",
         "mpCost": "1 activation; recurring coefficient 0.2 every 5s",
         "name": "Accuracy",
@@ -729,7 +758,7 @@
     ],
     "scope": "currently reviewed Human and Dark Fighter design; source operation typing incomplete for unreviewed trees",
     "sharedUniqueDirection": "Define common talent effects, tiers and eligibility once; class trees reference the shared definition and specify only actual unique differences. Exact third choice and affected tier replacements pending.",
-    "status": "conversion approved; individual significant nerfs unresolved",
+    "status": "conversion approved; Accuracy nerf approved; four individual significant nerfs unresolved",
     "unchangedIds": [
       340,
       317

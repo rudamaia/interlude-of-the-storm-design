@@ -22,9 +22,9 @@ class FighterReviewTests(unittest.TestCase):
                 self.assertFalse(forbidden & {s["sourceId"] for s in row[key]})
         self.assertNotIn(90, self.classes)
 
-    def test_280_approved_281_balance_not_selected(self):
+    def test_281_approved_282_balance_not_selected(self):
         approved = self.report["lastApprovedDecision"]
-        self.assertEqual((approved["decision"], approved["sourceIds"]), (280, [256,312,197,288,322]))
+        self.assertEqual((approved["decision"], approved["sourceId"]), (281,256))
         self.assertTrue(approved["balancePending"])
         global_plan = self.report["approvedGlobalToggleTalentPlan"]
         self.assertEqual(global_plan["eligibleRootClassIds"], [1,7,22,35,45])
@@ -34,19 +34,20 @@ class FighterReviewTests(unittest.TestCase):
         self.assertEqual(self.report["counts"]["pendingTierMigrationReviews"], 6)
         self.assertEqual(self.report["counts"]["pendingTierMigrationOfferReplacements"], 8)
         proposed = self.report["nextDecisionProposal"]
-        self.assertEqual((proposed["proposedDecision"], proposed["sourceId"]), (281,256))
+        self.assertEqual((proposed["proposedDecision"], proposed["sourceId"]), (282,312))
         self.assertEqual(proposed["reviewKind"], "passive_balance_review")
         self.assertEqual(proposed["status"], "not approved")
         self.assertIsNone(proposed["replacement"])
         self.assertTrue(proposed["requiresTalent"])
-        self.assertEqual(proposed["oldMagnitude"], 3)
-        self.assertEqual(proposed["options"], {"A":{"accuracy":1},"B":{"accuracy":2}})
+        self.assertEqual((proposed["oldMagnitude"][0], proposed["oldMagnitude"][-1]), (35,609))
+        self.assertEqual(proposed["options"], {"A":{"legacyRankBonusMultiplier":{"numerator":1,"denominator":3}},"B":{"legacyRankBonusMultiplier":{"numerator":1,"denominator":2}}})
         conversion = self.report["approvedPassiveConversions"]
         self.assertEqual(conversion["activationMp"], 0)
         self.assertEqual(conversion["recurringMp"], 0)
         self.assertIsNone(conversion["actionSlot"])
         self.assertEqual(conversion["keepUnchanged"], [340,317])
-        self.assertEqual(conversion["balancePending"], [256,312,197,288,322])
+        self.assertEqual(conversion["balancePending"], [312,197,288,322])
+        self.assertEqual(conversion["approvedMagnitudes"]["256"]["accuracy"], 1)
         inventory = self.report["toggleConversionInventory"]["candidates"]
         self.assertEqual({x["sourceId"] for x in inventory if x["category"] == "stat_modifier"}, {256,312,197,288,322})
         self.assertEqual({x["sourceId"] for x in inventory if x["category"] == "tactical_mode"}, {317,340})
@@ -102,7 +103,7 @@ class FighterReviewTests(unittest.TestCase):
         self.assertIn("not approved", rogue["reviewedOverrides"]["darkElf"]["proposalOnlyPair"]["status"])
         self.assertEqual(rogue["passiveTalentEffects"]["256"]["legacyToggleBaseline"]["recurringMpPerLevel"], .2)
         self.assertEqual(rogue["passiveTalentEffects"]["256"]["recurringMp"], 0)
-        self.assertIsNone(rogue["passiveTalentEffects"]["256"]["approvedMagnitude"])
+        self.assertEqual(rogue["passiveTalentEffects"]["256"]["approvedMagnitudeRef"], "global-design-rules.json#rules.passiveConversions.approvedMagnitudes.256")
         self.assertEqual(len(self.report["rogueInputConflicts"]), 0)
 
     def test_defensive_variant_review_is_not_global_exclusion(self):

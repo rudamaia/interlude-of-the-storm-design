@@ -239,7 +239,10 @@
       "operation": "selected_passive",
       "conversionDecision": 280,
       "preserveTalentAndAcquisitionPredicates": true,
-      "effectMagnitudesPendingIndividualNerfs": true
+      "effectMagnitudesPendingIndividualNerfs": true,
+      "approvedMagnitudeRefs": {
+        "256": "global-design-rules.json#rules.passiveConversions.approvedMagnitudes.256"
+      }
     },
     "passiveConversions": {
       "decision": 280,
@@ -280,12 +283,20 @@
       "noDynamicCompaction": true,
       "otherOperationTypesUnchanged": true,
       "balancePending": [
-        256,
         312,
         197,
         288,
         322
-      ]
+      ],
+      "approvedMagnitudes": {
+        "256": {
+          "decision": 281,
+          "option": "A",
+          "accuracy": 1,
+          "legacyAccuracy": 3,
+          "requiresTalent": true
+        }
+      }
     }
   },
   "pending": [

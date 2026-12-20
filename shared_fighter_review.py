@@ -174,21 +174,32 @@ def compile_review(root):
                    conversion["activationMp"] == conversion["recurringMp"] == 0 and conversion["actionSlot"] is None and
                    conversion["selectedTalentIds"] == [256,312,197] and conversion["naturalIds"] == [288,322] and
                    conversion["evolution"] == {"base":288,"successor":322,"stacking":False} and
-                   conversion["balancePending"] == conversion["sourceIds"] and
+                   set(conversion["balancePending"]) | {int(x) for x in conversion["approvedMagnitudes"]} == set(conversion["sourceIds"]) and
+                   not (set(conversion["balancePending"]) & {int(x) for x in conversion["approvedMagnitudes"]}) and
+                   conversion["balancePending"] == toggle_inventory["balanceReviewPending"] and
                    toggle_inventory["approvedConversionIds"] == conversion["sourceIds"] and
                    all(any(x["state"] == "passive_only" for x in shared.active_policies(registry,sid,1))
                        for sid in conversion["sourceIds"]) and
                    all(not any(x["state"] == "passive_only" for x in shared.active_policies(registry,sid,1))
                        for sid in conversion["keepUnchanged"]),
                    "approved passive conversion policy changed")
-    effect = rogue["passiveTalentEffects"]["256"]
+    accuracy = rogue["passiveTalentEffects"]["256"]
+    shared.require(conversion["approvedMagnitudes"]["256"] == {"decision":281,"option":"A","accuracy":1,"legacyAccuracy":3,"requiresTalent":True} and
+                   accuracy["approvedMagnitudeRef"] == pair["approvedMagnitudeRefs"]["256"] ==
+                   "global-design-rules.json#rules.passiveConversions.approvedMagnitudes.256" and
+                   accuracy["legacyToggleBaseline"]["accuracy"] == 3 and accuracy["requiresTalent"] and
+                   accuracy["activationMp"] == accuracy["recurringMp"] == 0 and accuracy["binding"] is None,
+                   "Accuracy approved balance or talent restriction changed")
     if proposal.get("reviewKind") == "passive_balance_review":
-        shared.require(proposal["sourceId"] == 256 and proposal["oldMagnitude"] == effect["legacyToggleBaseline"]["accuracy"] == 3 and
+        effect = rogue["passiveTalentEffects"]["312"]
+        shared.require(proposal["sourceId"] == 312 and proposal["oldMagnitude"] == effect["legacyToggleBaseline"]["criticalDamageFlat"] and
                        effect["approvedMagnitude"] is None and effect["requiresTalent"] and
                        proposal["requiresTalent"] and proposal["activationMp"] == proposal["recurringMp"] == 0 and
-                       proposal["binding"] is None and proposal["options"] == {"A":{"accuracy":1},"B":{"accuracy":2}} and
+                       proposal["binding"] is None and proposal["scope"] == effect["legacyToggleBaseline"]["scope"] + " only" and
+                       proposal["options"] == {"A":{"legacyRankBonusMultiplier":{"numerator":1,"denominator":3}},
+                                               "B":{"legacyRankBonusMultiplier":{"numerator":1,"denominator":2}}} and
                        progress["suspendedDecisionProposal"]["classId"] == 7,
-                       "Accuracy balance proposal must remain unapproved and preserve talent gating")
+                       "Vicious Stance balance proposal must remain unapproved and preserve talent gating")
     elif proposal.get("reviewKind") == "talent_pair_retained_choice":
         target = next(x for x in migration["pendingReviews"] if x["classId"] == proposal["classId"])
         shared.require(not pending and target["tier"] == proposal["tier"] == 15 and target["requiredOffers"] ==

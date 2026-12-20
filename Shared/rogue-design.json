@@ -312,8 +312,9 @@
         "35": 24
       },
       "kind": "passive",
-      "designStatus": "approved selected passive; balance and tier migration pending",
-      "rule": "Selected level-15 passive under 279/280; no MP or action slot; significant magnitude nerf pending"
+      "designStatus": "approved selected passive; tier migration pending",
+      "rule": "Selected level-15 passive under 279/280; no MP or action slot; magnitude approved by 281",
+      "approvedMagnitudeRef": "global-design-rules.json#rules.passiveConversions.approvedMagnitudes.256"
     },
     {
       "skillId": 312,
@@ -944,8 +945,9 @@
         "recurringMpPerLevel": 0.2,
         "sourceHandlerVerificationPending": true
       },
-      "approvedMagnitude": null,
-      "balanceStatus": "significant nerf pending individual review"
+      "balanceStatus": "approved by 281; tier migration and runtime pending",
+      "approvedMagnitudeRef": "global-design-rules.json#rules.passiveConversions.approvedMagnitudes.256",
+      "balanceDecision": 281
     },
     "312": {
       "decision": 280,
