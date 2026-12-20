@@ -551,7 +551,8 @@
           92,
           102,
           109
-        ]
+        ],
+        "name": "Soul of Sagittarius"
       },
       "413": {
         "firstSourceLevel": 60,
@@ -560,7 +561,8 @@
         ],
         "inheritedBy": [
           102
-        ]
+        ],
+        "name": "Rapid Fire"
       },
       "417": {
         "firstSourceLevel": 58,
@@ -571,8 +573,79 @@
         "inheritedBy": [
           92,
           109
-        ]
+        ],
+        "name": "Pain of Sagittarius"
       }
+    },
+    "sagittariusResourceReview": {
+      "decision": 300,
+      "option": "B",
+      "status": "approved; generator and class records migration pending",
+      "source": {
+        "repository": "Hl4p3x/L2JServer_C6_Interlude",
+        "revision": "f3d3b329657c0f031dab107e6d4ceb5ddad0bea6",
+        "directory": "dist/game/data/stats/skills/"
+      },
+      "classIds": [
+        9,
+        24,
+        37,
+        92,
+        102,
+        109
+      ],
+      "naturalPassives": [
+        {
+          "id": 303,
+          "name": "Soul of Sagittarius",
+          "stat": "maxMp",
+          "multipliers": [
+            1.1,
+            1.15,
+            1.2,
+            1.25
+          ],
+          "originalHpCost": [
+            185,
+            271,
+            316,
+            364
+          ],
+          "originalDurationSeconds": 1200,
+          "originalCooldownSeconds": 6,
+          "originalCastSeconds": 2,
+          "activationCost": 0
+        },
+        {
+          "id": 415,
+          "name": "Spirit of Sagittarius",
+          "stat": "PhysicalMpConsumeRate",
+          "multipliers": [
+            0.9,
+            0.8,
+            0.7
+          ],
+          "originalMpCost": [
+            27,
+            31,
+            34
+          ],
+          "originalDurationSeconds": 1200,
+          "originalCooldownSeconds": 180,
+          "originalCastSeconds": 2,
+          "activationCost": 0
+        }
+      ],
+      "preserveSourceRankEligibility": true,
+      "retainActive": [
+        417,
+        413
+      ],
+      "pendingReview": [
+        416
+      ],
+      "rationale": "Full nominal sustainable uptime; infrequent maintenance. Balance validation pending.",
+      "migrationPending": "Remove active bindings for 303 and 415 across all archer classes; add natural passives, verify source acquisition, reconcile wiki and tests. Do not alter Pain or Rapid Fire."
     }
   },
   "reviewedLayouts": {
@@ -666,7 +739,6 @@
     "bowProgression": {
       "decision": 298,
       "sharedBindings": {
-        "4": 303,
         "Q": 19,
         "D": {
           "tap": 417,
