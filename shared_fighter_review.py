@@ -148,13 +148,39 @@ def compile_review(root):
                    all(any(x["state"] == "excluded" and x["scope"] == "global"
                            for x in shared.active_policies(registry, 115, int(cid))) for cid in resolved),
                    "approved Rapid Shot must preserve global Power Break exclusion")
-    if proposal.get("reviewKind") == "rogue_toggle_availability_review":
-        shared.require(not pending and not rogue["controlConflicts"] and proposal["skillIds"] == [256] and
+    if proposal.get("reviewKind") == "rogue_talent_tier_review":
+        roots, branches = (7,35), (8,9,36,37)
+        offers = {str(cid): list(rows[cid]["talents"]) for cid in roots + branches}
+        # Use approved replacement records, not stale legacy offers.
+        for r in ledger["approvedIndividualTalentReplacements"]:
+            cid = str(r["classId"])
+            if cid in offers and r["legacyVacancyId"] in offers[cid]:
+                choice = r["choice"]
+                shared.require("sourceId" in choice, "compound choice requires individual review")
+                offers[cid][offers[cid].index(r["legacyVacancyId"])] = choice["sourceId"]
+        shared.require(not pending and not rogue["controlConflicts"] and proposal["skillIds"] == [256,312] and
+                       proposal["revision"] == 2 and
                        proposal["classIds"] == [7,8,9,93,92,35,36,37,108,109] and
                        proposal["preserveWarriorTalent"] and proposal["preserveEffectsAndCosts"] and
+                       proposal["preserveBindings"] == {"256":1,"312":2} and
+                       proposal["preserveOneChoicePerTier"] and proposal["noReplacementSelected"] and
+                       proposal["reviewedEffectiveTierOffers"] == offers and
                        rogue["approvedAuxiliaryBindings"]["availabilityReviewPending"] and
-                       all(any(k.startswith("256:") for k in resolved[str(cid)]["skills"]) for cid in proposal["classIds"]),
-                       "Accuracy availability proposal lacks verified source ancestry or alters prior talent")
+                       256 in rows[1]["talents"] and 312 in rows[2]["talents"] and
+                       all(any(k.startswith(f"{sid}:") for k in resolved[str(cid)]["skills"])
+                           for cid in proposal["classIds"] for sid in proposal["skillIds"]),
+                       "Rogue talent tier proposal lacks verified eligibility or approved prior offers")
+        for option in proposal["tierOptions"].values():
+            displaced = 0
+            for cid in roots + branches:
+                tier = rows[cid]["level"] + 5
+                wanted = {sid for sid,key in [(256,"accuracyTier"),(312,"viciousStanceTier")] if option[key] == tier}
+                current = set(offers[str(cid)])
+                # Count originally selected offers requiring replacement, including retiring earlier Vicious Stance.
+                displaced += max(len(wanted-current),len((current & {256,312})-wanted))
+            shared.require(option["displacedOfferCount"] == displaced and
+                           option["mutuallyExclusive"] == (option["accuracyTier"] == option["viciousStanceTier"]),
+                           "incorrect talent tier tradeoff")
     else:
         target = next((x for x in talent_reviews if x["classId"] == proposal["classId"]), None)
         proposal_key = ("sourceOnlyCandidatesRequireEligibilityReview" if proposal.get("sourceOnlyReview")

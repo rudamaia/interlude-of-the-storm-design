@@ -103,7 +103,7 @@
     "No automatic choice or playable export; preserve existing decisions until individual replacements are approved."
   ],
   "nextDecisionProposal": {
-    "alternative": "B: make Accuracy a selectable talent in Rogue/Assassin paths; review which existing talent slot to replace before granting it.",
+    "alternative": "B: both at level 15, mutually exclusive; retire Human level-25 Vicious Stance offers and review six replaced choices. C: both at level 25, mutually exclusive; preserve level-15 choices and review six replaced choices.",
     "classIds": [
       7,
       8,
@@ -116,25 +116,88 @@
       108,
       109
     ],
+    "noReplacementSelected": true,
+    "ownerDirection": "Both must be talent-gated; prior proposed natural access withdrawn before publication. No specific tier or replacement approved.",
+    "preserveBindings": {
+      "256": 1,
+      "312": 2
+    },
     "preserveEffectsAndCosts": true,
+    "preserveOneChoicePerTier": true,
     "preserveWarriorTalent": true,
     "priorDecisions": [
       171,
+      179,
+      234,
       256,
       275,
       276
     ],
     "proposedDecision": 279,
-    "question": "Should Accuracy be a natural toggle in Rogue and Assassin lineages rather than a selected talent?",
-    "rationale": "Shared skill inclusion was directed in 256, input approved in 275/276, but availability is unresolved. Natural access in these eligible dexterity-focused lineages avoids displacing reviewed talent choices. No automatic Elf approval or changes to Warrior.",
-    "recommended": "A: natural Accuracy toggle on auxiliary 1 in Rogue and Assassin and their eligible descendants; preserve existing +3 Accuracy, activation MP and upkeep; Warrior selected talent remains unchanged.",
+    "question": "At which talent milestones should Accuracy and Vicious Stance be offered in the reviewed Rogue and Assassin lineages?",
+    "rationale": "Owner withdrew natural Accuracy direction and requested both existing toggles as build choices. A matches Warrior Accuracy (15) and Gladiator/Human Rogue Vicious Stance (25), preserves more approved choices and allows combining them if selected at distinct tiers. B/C enable an exclusive accuracy-versus-critical-damage choice.",
+    "recommended": "A: Accuracy at level 15 in Rogue/Assassin; Vicious Stance at level 25 in the four second-profession branches. Retain existing Human Vicious Stance offers; four existing choices require replacement. A player may select both across tiers.",
     "replacement": null,
-    "reviewKind": "rogue_toggle_availability_review",
+    "reviewKind": "rogue_talent_tier_review",
+    "reviewedEffectiveTierOffers": {
+      "35": [
+        169,
+        198,
+        171
+      ],
+      "36": [
+        209,
+        193,
+        233
+      ],
+      "37": [
+        208,
+        193,
+        233
+      ],
+      "7": [
+        198,
+        137,
+        169
+      ],
+      "8": [
+        171,
+        356,
+        312
+      ],
+      "9": [
+        313,
+        312,
+        131
+      ]
+    },
+    "revision": 2,
     "skillIds": [
-      256
+      256,
+      312
     ],
     "sourceEligible": true,
-    "status": "not approved"
+    "status": "not approved",
+    "tierOptions": {
+      "A": {
+        "accuracyTier": 15,
+        "displacedOfferCount": 4,
+        "mutuallyExclusive": false,
+        "viciousStanceTier": 25
+      },
+      "B": {
+        "accuracyTier": 15,
+        "displacedOfferCount": 6,
+        "mutuallyExclusive": true,
+        "viciousStanceTier": 15
+      },
+      "C": {
+        "accuracyTier": 25,
+        "displacedOfferCount": 6,
+        "mutuallyExclusive": true,
+        "viciousStanceTier": 25
+      }
+    }
   },
   "ownerCorrections": [
     {
