@@ -931,3 +931,7 @@ Approved design, not a new balance proposal: 303 Soul of Sagittarius remains ori
 
 ### Decision 301 — Blessing of Sagittarius (416) uptime equivalence
 Approved conversion to a natural passive in source-eligible Human and Elf Archer lineages (9/24/92/102), never Dark Archer lineage (37/109). Preserve historical source rank levels 58/66/74 and original physical `pReuse` multipliers 0.90/0.80/0.70; original buff duration 1,200s, reuse 6s and cast 2s allow permanent manual uptime, so no automatic numerical nerf is justified by removing the button. Monitor real gameplay cooldown compression, interactions with other physical reuse sources and match-rank progression. No changes to unrelated skills, Pain, Rapid Fire or gameplay Unity. Original icon 416 is missing from the wiki assets and must be sourced from authorized originals.
+
+
+### Post-301 Archer short buff uptime audit (source evidence only)
+Pinned C6: Rapid Fire (413) 120s/180s, ×1.20 attack speed and −300 bow range; Dead Eye (414) 120s/180s, ×0.80 bow attack speed and increased P.Atk/accuracy/crit damage. Both have at least 60s downtime under original reuse, and should retain active timing in the current design. This is not an authorized numerical MOBA revision. Pain (417) is instant HP-to-MP conversion, not a sustainable buff. See `docs/design/archer-buff-uptime-audit.md`.
