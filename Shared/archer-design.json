@@ -495,6 +495,12 @@
       "decision": 276,
       "canonicalRef": "rogue-design.json#approvedAuxiliaryBindings.assassin",
       "preserveEffectsCostsAndEligibility": true
+    },
+    "firstProfessionRapidShot": {
+      "decision": 278,
+      "canonicalRef": "rogue-design.json#approvedRapidShot",
+      "preserveHawkeyeSagittariusD": true,
+      "specializedDescendantsUnchanged": true
     }
   },
   "reviewedLayouts": {

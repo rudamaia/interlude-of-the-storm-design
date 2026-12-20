@@ -42,7 +42,7 @@
     "advancedDefensiveVariantReviews": 3,
     "classesWithPendingTalents": 0,
     "pendingTalentIssues": 0,
-    "rogueInputConflictGroups": 1
+    "rogueInputConflictGroups": 0
   },
   "deferredUltimateReview": {
     "decision": 274,
@@ -83,18 +83,16 @@
     "status": "deferred_for_dedicated_review"
   },
   "lastApprovedDecision": {
-    "canonicalRef": "rogue-design.json#approvedMainBarBindings",
+    "canonicalRef": "rogue-design.json#approvedRapidShot",
     "classIds": [
       7,
       35
     ],
-    "decision": 277,
+    "decision": 278,
     "option": "A",
+    "revision": 2,
     "skillIds": [
-      16,
-      56,
-      96,
-      101
+      99
     ]
   },
   "limitations": [
@@ -105,42 +103,35 @@
     "No automatic choice or playable export; preserve existing decisions until individual replacements are approved."
   ],
   "nextDecisionProposal": {
-    "alternative": "B: keep D empty in both roots; Rapid Shot remains approved in Hawkeye/Sagittarius only.",
-    "balancePending": true,
+    "alternative": "B: make Accuracy a selectable talent in Rogue/Assassin paths; review which existing talent slot to replace before granting it.",
     "classIds": [
       7,
-      35
+      8,
+      9,
+      93,
+      92,
+      35,
+      36,
+      37,
+      108,
+      109
     ],
-    "noAutomaticDescendantOverrides": true,
-    "powerBreakExcludedGlobally": true,
+    "preserveEffectsAndCosts": true,
+    "preserveWarriorTalent": true,
     "priorDecisions": [
-      25,
-      254,
+      171,
       256,
-      277,
-      278
+      275,
+      276
     ],
-    "proposedBindings": {
-      "35": {
-        "D": {
-          "tap": 99
-        }
-      },
-      "7": {
-        "D": {
-          "tap": 99
-        }
-      }
-    },
-    "proposedDecision": 278,
-    "question": "Should bow-only Rapid Shot be available on the first-profession Rogue and Assassin D bar?",
-    "rationale": "Owner explicitly excluded Power Break globally; no longer any D conflict. Rapid Shot source eligibility verified in both roots, grant pending. Preserve existing descendant layouts.",
-    "recommended": "A: Rapid Shot on D tap in both roots when bow eligible; Assassin Power Break is globally excluded; Hold D empty.",
+    "proposedDecision": 279,
+    "question": "Should Accuracy be a natural toggle in Rogue and Assassin lineages rather than a selected talent?",
+    "rationale": "Shared skill inclusion was directed in 256, input approved in 275/276, but availability is unresolved. Natural access in these eligible dexterity-focused lineages avoids displacing reviewed talent choices. No automatic Elf approval or changes to Warrior.",
+    "recommended": "A: natural Accuracy toggle on auxiliary 1 in Rogue and Assassin and their eligible descendants; preserve existing +3 Accuracy, activation MP and upkeep; Warrior selected talent remains unchanged.",
     "replacement": null,
-    "reviewKind": "rogue_rapid_shot_review",
-    "revision": 2,
+    "reviewKind": "rogue_toggle_availability_review",
     "skillIds": [
-      99
+      256
     ],
     "sourceEligible": true,
     "status": "not approved"
@@ -295,9 +286,7 @@
       ],
       "slot": "Q/W",
       "status": "resolved"
-    }
-  ],
-  "rogueInputConflicts": [
+    },
     {
       "classes": [
         7,
@@ -309,13 +298,27 @@
         277,
         278
       ],
+      "resolution": {
+        "35": {
+          "D": {
+            "tap": 99
+          }
+        },
+        "7": {
+          "D": {
+            "tap": 99
+          }
+        }
+      },
+      "resolutionDecision": 278,
       "skillIds": [
         99
       ],
       "slot": "D",
-      "status": "Rapid Shot availability/binding pending; Power Break excluded globally, D otherwise vacant in both roots"
+      "status": "resolved"
     }
   ],
+  "rogueInputConflicts": [],
   "schemaVersion": 1,
   "status": "review docket; no new gameplay decisions or grants",
   "talentReviews": []

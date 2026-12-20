@@ -22,25 +22,25 @@ class FighterReviewTests(unittest.TestCase):
                 self.assertFalse(forbidden & {s["sourceId"] for s in row[key]})
         self.assertNotIn(90, self.classes)
 
-    def test_277_approved_278_not_selected(self):
+    def test_278_approved_279_not_selected(self):
         approved = self.report["lastApprovedDecision"]
-        self.assertEqual((approved["decision"], approved["classIds"], approved["skillIds"]), (277, [7,35], [16,56,96,101]))
+        self.assertEqual((approved["decision"], approved["classIds"], approved["skillIds"]), (278, [7,35], [99]))
         self.assertEqual(approved["option"], "A")
-        self.assertEqual(approved["canonicalRef"], "rogue-design.json#approvedMainBarBindings")
+        self.assertEqual(approved["canonicalRef"], "rogue-design.json#approvedRapidShot")
         proposed = self.report["nextDecisionProposal"]
-        self.assertEqual((proposed["proposedDecision"], proposed["skillIds"], proposed["classIds"]), (278, [99], [7,35]))
-        self.assertEqual(proposed["reviewKind"], "rogue_rapid_shot_review")
+        self.assertEqual((proposed["proposedDecision"], proposed["skillIds"], proposed["classIds"]), (279, [256], [7,8,9,93,92,35,36,37,108,109]))
+        self.assertEqual(proposed["reviewKind"], "rogue_toggle_availability_review")
         self.assertEqual(proposed["status"], "not approved")
         self.assertIsNone(proposed["replacement"])
-        self.assertTrue(proposed["balancePending"])
-        self.assertEqual(proposed["revision"], 2)
-        self.assertTrue(proposed["powerBreakExcludedGlobally"])
+        self.assertTrue(proposed["preserveWarriorTalent"])
+        self.assertTrue(proposed["preserveEffectsAndCosts"])
         self.assertEqual(self.report["ownerCorrections"][0]["sourceId"], 115)
-        self.assertEqual(proposed["proposedBindings"]["35"]["D"], {"tap":99})
         rogue = shared.read(shared.ROOT, "Shared/rogue-design.json")
+        self.assertEqual(rogue["approvedRapidShot"]["bindings"]["35"]["D"], {"tap":99})
+        self.assertTrue(rogue["approvedRapidShot"]["requiresBow"])
         self.assertNotIn("hold", rogue["approvedMainBarBindings"]["bindings"]["35"]["Q"])
         self.assertTrue(rogue["approvedMainBarBindings"]["independentCooldowns"])
-        self.assertEqual(len(self.report["resolvedRogueInputConflicts"]), 4)
+        self.assertEqual(len(self.report["resolvedRogueInputConflicts"]), 5)
         ultimate = self.report["deferredUltimateReview"]
         self.assertEqual(ultimate["status"], "deferred_for_dedicated_review")
         self.assertTrue(ultimate["preservePriorExclusions"])
@@ -84,7 +84,7 @@ class FighterReviewTests(unittest.TestCase):
         self.assertNotIn("requiredPair", rogue["reviewedOverrides"]["darkElf"])
         self.assertIn("not approved", rogue["reviewedOverrides"]["darkElf"]["proposalOnlyPair"]["status"])
         self.assertEqual(rogue["toggleEffects"]["256"]["recurringMpPerLevel"], .2)
-        self.assertEqual(len(self.report["rogueInputConflicts"]), 1)
+        self.assertEqual(len(self.report["rogueInputConflicts"]), 0)
 
     def test_defensive_variant_review_is_not_global_exclusion(self):
         rows = self.report["advancedDefensiveVariantReviews"]

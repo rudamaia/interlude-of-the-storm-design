@@ -94,8 +94,8 @@
         "35": 32
       },
       "kind": "active",
-      "designStatus": "partial",
-      "rule": "Approved Hawkeye buff; first-profession placement pending"
+      "designStatus": "approved in Human Rogue and Assassin; existing Human archer approval preserved",
+      "rule": "Natural bow-only D tap in first-profession roots per 278; specialized descendant kits unchanged"
     },
     {
       "skillId": 101,
@@ -610,7 +610,7 @@
     }
   ],
   "proposedSharedBindings": {
-    "status": "Q/W: approved 277 with Human-only Bleed; aux1/aux2 approved 275/276; D review pending",
+    "status": "Q/W approved 277, aux1/aux2 approved 275/276, D Rapid Shot approved 278; toggle availability and progression reviews pending",
     "Q": {
       "tap": 16,
       "hold": 96
@@ -683,25 +683,7 @@
       "sourceHandlerVerificationPending": true
     }
   },
-  "controlConflicts": [
-    {
-      "classes": [
-        7,
-        35
-      ],
-      "skillIds": [
-        99
-      ],
-      "slot": "D",
-      "decisions": [
-        25,
-        256,
-        277,
-        278
-      ],
-      "status": "Rapid Shot availability/binding pending; Power Break excluded globally, D otherwise vacant in both roots"
-    }
-  ],
+  "controlConflicts": [],
   "precedenceNotes": [
     "Decision 254 supersedes shared cooldown wording in class pages; no extra shared cooldown.",
     "Decision 226 does not approve a Dark Assassin D pair. Do not extend a racial lineage-specific binding by analogy.",
@@ -849,6 +831,36 @@
       ],
       "status": "resolved",
       "resolutionDecision": 277
+    },
+    {
+      "classes": [
+        7,
+        35
+      ],
+      "skillIds": [
+        99
+      ],
+      "slot": "D",
+      "decisions": [
+        25,
+        256,
+        277,
+        278
+      ],
+      "status": "resolved",
+      "resolutionDecision": 278,
+      "resolution": {
+        "7": {
+          "D": {
+            "tap": 99
+          }
+        },
+        "35": {
+          "D": {
+            "tap": 99
+          }
+        }
+      }
     }
   ],
   "approvedAuxiliaryBindings": {
@@ -939,5 +951,33 @@
     "preserveExistingED": true,
     "noAutomaticDescendantOverrides": true,
     "bleedAssassinNotApproved": true
+  },
+  "approvedRapidShot": {
+    "decision": 278,
+    "option": "A",
+    "revision": 2,
+    "classIds": [
+      7,
+      35
+    ],
+    "sourceId": 99,
+    "bindings": {
+      "7": {
+        "D": {
+          "tap": 99
+        }
+      },
+      "35": {
+        "D": {
+          "tap": 99
+        }
+      }
+    },
+    "requiresBow": true,
+    "naturalAcquisition": true,
+    "sourceAcquisitionPredicatesPreserved": true,
+    "holdDEmpty": true,
+    "noAutomaticDescendantOverrides": true,
+    "balanceValidationPending": true
   }
 }

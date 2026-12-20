@@ -119,8 +119,8 @@ def compile_review(root):
                        {"sourceId": 356, "classIds": [8,93], "auxiliary": 3, "requiresSelectedTalent": True},
                        {"sourceId": 131, "classIds": [9,92], "auxiliary": 3, "requiresSelectedTalent": True}] and
                    approved_aux["preserveEffectsCostsAndEligibility"] and
-                   len(rogue["resolvedControlConflicts"]) == 4 and
-                   [x["resolutionDecision"] for x in rogue["resolvedControlConflicts"]] == [275,275,276,277],
+                   len(rogue["resolvedControlConflicts"]) == 5 and
+                   [x["resolutionDecision"] for x in rogue["resolvedControlConflicts"]] == [275,275,276,277,278],
                    "approved Human and Assassin Rogue bindings not preserved")
     assassin = approved_aux["assassin"]
     shared.require(assassin["decision"] == 276 and assassin["classIds"] == [35,36,37,108,109] and
@@ -139,20 +139,22 @@ def compile_review(root):
                    all(any(k.startswith(f"{sid}:") for k in resolved[str(cid)]["skills"])
                        for cid, ids in [(7,[16,56,96,101]),(35,[16,56,101])] for sid in ids),
                    "approved Rogue Q/W input mapping changed")
-    if proposal.get("reviewKind") == "rogue_rapid_shot_review":
-        shared.require(not pending and proposal["classIds"] == [7,35] and proposal["skillIds"] == [99] and
-                       proposal["proposedBindings"] == {"7":{"D":{"tap":99}},"35":{"D":{"tap":99}}} and
-                       proposal["noAutomaticDescendantOverrides"] and proposal["balancePending"] and
-                       any(x["slot"] == "D" and x["classes"] == [7,35] for x in rogue["controlConflicts"]) and
-                       all(any(k.startswith("99:") for k in resolved[str(cid)]["skills"]) for cid in (7,35)) and
-                       proposal["powerBreakExcludedGlobally"] and proposal["revision"] == 2 and
-                       all(any(x["state"] == "excluded" and x["scope"] == "global"
-                               for x in shared.active_policies(registry, 115, int(cid))) for cid in resolved) and
-                       any(x["classId"] == 35 and x["skillId"] == 115 and x["legacyBinding"] == "D"
-                           for x in rules["excludedActiveSlots"]) and
-                       any(x["id"] == 115 and x["key"] == "D" for x in rows[35]["skills"]) and
-                       not any(x["key"] == "D" for x in rows[7]["skills"]),
-                       "Rapid Shot proposal lacks eligible source or existing D binding")
+    rapid = rogue["approvedRapidShot"]
+    shared.require(rapid["decision"] == 278 and rapid["revision"] == 2 and
+                   rapid["bindings"] == {"7":{"D":{"tap":99}},"35":{"D":{"tap":99}}} and
+                   rapid["requiresBow"] and rapid["naturalAcquisition"] and rapid["holdDEmpty"] and
+                   rapid["noAutomaticDescendantOverrides"] and
+                   all(any(k.startswith("99:") for k in resolved[str(cid)]["skills"]) for cid in (7,35)) and
+                   all(any(x["state"] == "excluded" and x["scope"] == "global"
+                           for x in shared.active_policies(registry, 115, int(cid))) for cid in resolved),
+                   "approved Rapid Shot must preserve global Power Break exclusion")
+    if proposal.get("reviewKind") == "rogue_toggle_availability_review":
+        shared.require(not pending and not rogue["controlConflicts"] and proposal["skillIds"] == [256] and
+                       proposal["classIds"] == [7,8,9,93,92,35,36,37,108,109] and
+                       proposal["preserveWarriorTalent"] and proposal["preserveEffectsAndCosts"] and
+                       rogue["approvedAuxiliaryBindings"]["availabilityReviewPending"] and
+                       all(any(k.startswith("256:") for k in resolved[str(cid)]["skills"]) for cid in proposal["classIds"]),
+                       "Accuracy availability proposal lacks verified source ancestry or alters prior talent")
     else:
         target = next((x for x in talent_reviews if x["classId"] == proposal["classId"]), None)
         proposal_key = ("sourceOnlyCandidatesRequireEligibilityReview" if proposal.get("sourceOnlyReview")
