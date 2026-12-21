@@ -17,8 +17,9 @@ class DesignQueryTests(unittest.TestCase):
         validate_clause_index(ROOT, cls.clauses)
 
     @classmethod
-    def query(cls, class_id):
-        return class_query(ROOT, cls.design, class_id, validated_clauses=cls.clauses)
+    def query(cls, class_id, selected_talent_ids=None):
+        return class_query(ROOT, cls.design, class_id, validated_clauses=cls.clauses,
+                           selected_talent_ids=selected_talent_ids)
 
     def test_query_returns_the_same_resolved_record_for_every_class(self):
         for cid, resolved in self.design['classes'].items():
@@ -139,25 +140,32 @@ class DesignQueryTests(unittest.TestCase):
                              for values in query['provenance']['resolvedFieldClauseRefs'].values()
                              for ref in values))
 
-    def test_judgment_composite_is_reported_unprojected_for_its_two_classes(self):
+    def test_judgment_composite_is_build_conditioned_and_authority_traced(self):
         for class_id in ('6', '91'):
-            clauses = self.query(class_id)['provenance']['unprojectedApprovalClauses']
-            judgment = [clause for clause in clauses if clause['decision'] == 194]
-            self.assertEqual(len(judgment), 1)
-            self.assertIn('selected-build state', judgment[0]['projectionNote'])
-        other = self.query('4')['provenance']['unprojectedApprovalClauses']
-        self.assertFalse(any(clause['decision'] == 194 for clause in other))
+            query = self.query(class_id)
+            self.assertEqual(query['build']['selectionStatus'], 'not_supplied')
+            self.assertEqual(query['build']['effects'], [])
+            selected = self.query(class_id, ['401'])
+            effect = next(effect for effect in selected['build']['effects'] if effect['decision'] == 194)
+            self.assertEqual(effect['sourceSkillIds'], [401, 92])
+            self.assertEqual(effect['effect']['durationSeconds'], 30)
+            refs = [ref for pointer, group in selected['provenance']['resolvedFieldClauseRefs'].items()
+                    if pointer.startswith('/buildEffects/') for ref in group]
+            self.assertIn(194, {ref['decision'] for ref in refs})
+        with self.assertRaisesRegex(ValueError, 'not offered'):
+            self.query('4', ['401'])
 
-    def test_esprit_authority_stays_unprojected_for_direct_and_inherited_offers(self):
-        expected = {'8': {195}, '92': {195}, '93': {195}, '36': {291}, '37': {291}}
+    def test_esprit_selection_resolves_shared_effect_and_authority(self):
+        expected = {'8': 195, '92': 195, '93': 195, '36': 291, '37': 291}
         for class_id, decisions in expected.items():
             with self.subTest(class_id=class_id):
-                clauses = self.query(class_id)['provenance']['unprojectedApprovalClauses']
-                self.assertEqual({item['decision'] for item in clauses if item['decision'] in (195, 291)}, decisions)
-        for class_id in expected:
-            refs = self.query(class_id)['provenance']['resolvedFieldClauseRefs']
-            self.assertFalse(any(item['decision'] in (195, 291)
-                                 for group in refs.values() for item in group))
+                query = self.query(class_id, ['171'])
+                effect = next(effect for effect in query['build']['effects'] if effect['sourceSkillIds'] == [171])
+                self.assertEqual(effect['decision'], decisions)
+                self.assertEqual(effect['specialization']['naturalContributionMultiplier'], 2)
+                refs = [ref for pointer, group in query['provenance']['resolvedFieldClauseRefs'].items()
+                        if pointer.startswith('/buildEffects/') for ref in group]
+                self.assertIn(decisions, {ref['decision'] for ref in refs})
 
     def test_unknown_class_is_not_guessed(self):
         with self.assertRaisesRegex(KeyError, 'Unknown class ID: 99999'):

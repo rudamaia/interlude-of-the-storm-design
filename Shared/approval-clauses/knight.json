@@ -7,7 +7,7 @@
       "id": "decision:194:judgment-composite-shield-stun",
       "decision": 194,
       "approvalKind": "owner_approved",
-      "historyHeading": "Decision 194 \u2014 Judgment critical damage suppression (owner approved)",
+      "historyHeading": "Decision 194 — Judgment critical damage suppression (owner approved)",
       "scope": {
         "classIds": [
           6,
@@ -44,8 +44,15 @@
         }
       ],
       "supersedes": [],
-      "resolvedOutputs": [],
-      "projectionNote": "Conditional composite effect on Shield Stun: cannot be attached to the class skill field without selected-build state."
+      "resolvedOutputs": [
+        {
+          "pointerPattern": "/buildEffects/*/sourceSkillIds/*",
+          "sourceSkillIds": [
+            401,
+            92
+          ]
+        }
+      ]
     }
   ]
 }

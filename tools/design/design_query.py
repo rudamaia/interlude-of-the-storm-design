@@ -8,7 +8,7 @@ from approval_clauses import (load_clause_index, matching_clause_refs,
 from design_resolver import read, resolve_design
 
 
-def class_query(root, design, class_id, validated_clauses=None):
+def class_query(root, design, class_id, validated_clauses=None, selected_talent_ids=None):
     """Return one resolved class with source locators and authority limits."""
     root = Path(root)
     cid = str(class_id)
@@ -18,6 +18,36 @@ def class_query(root, design, class_id, validated_clauses=None):
     if cid not in design['classes']:
         raise KeyError(f'Unknown class ID: {class_id}')
     resolved = design['classes'][cid]
+    available_talents = {talent for ancestor_id in resolved.get('ancestry', [cid])
+                         for talent in design['classes'][str(ancestor_id)].get('talents', [])}
+    if selected_talent_ids is None:
+        selected = None
+    else:
+        selected = [str(value) for value in selected_talent_ids]
+        if len(set(selected)) != len(selected):
+            raise ValueError('Selected talent IDs must not contain duplicates')
+        unknown = set(selected) - available_talents
+        if unknown:
+            raise ValueError(f'Talent choices are not offered in this class ancestry: {sorted(unknown)}')
+    build_effects = []
+    if selected is not None:
+        rogue = read(root, 'Shared/rogue-design.json')
+        if '171' in selected:
+            specialization = rogue['talentSpecializations']['esprit']
+            applicable = 291 if int(cid) in (36, 37) else 195
+            build_effects.append({
+                'kind': 'talent_specialization', 'decision': applicable,
+                'sourceSkillIds': [171], 'selected': True,
+                'specialization': specialization,
+            })
+        knight = read(root, 'Shared/knight-design.json')
+        judgment = knight['humanOverrides']['judgmentComposition']
+        if '401' in selected and int(cid) in judgment['classIds']:
+            build_effects.append({
+                'kind': 'skill_composite', 'decision': judgment['decision'],
+                'sourceSkillIds': [judgment['sourceSkillId'], judgment['hostSkillId']],
+                'selected': True, 'effect': judgment['effect'],
+            })
     reviewed_path = None
     for path in ('HumanFighter/classes.json', 'DarkFighter/classes.json'):
         if any(str(record['id']) == cid for record in read(root, path)):
@@ -46,10 +76,19 @@ def class_query(root, design, class_id, validated_clauses=None):
     for index, constraint in enumerate(resolved.get('selectionConstraints', [])):
         for source_index, source_id in enumerate(constraint.get('sourceSkillIds', [])):
             add_field_refs(f'/selectionConstraints/{index}/sourceSkillIds/{source_index}', source_id)
+    for index, effect in enumerate(build_effects):
+        for source_index, source_id in enumerate(effect.get('sourceSkillIds', [])):
+            add_field_refs(f'/buildEffects/{index}/sourceSkillIds/{source_index}', source_id)
     return {
         'schemaVersion': 1,
         'classId': int(cid),
         'resolved': resolved,
+        'build': {
+            'selectionStatus': 'not_supplied' if selected is None else 'provided',
+            'selectedTalentIds': selected,
+            'availableTalentIds': sorted(available_talents),
+            'effects': build_effects,
+        },
         'provenance': {
             'identity': {
                 'path': 'Shared/class-hierarchy.json',
@@ -65,7 +104,7 @@ def class_query(root, design, class_id, validated_clauses=None):
             'unprojectedApprovalClauses': unprojected_clause_refs(root, int(cid), design, validated_clauses),
             'limits': ('Clause refs are matched by class, source skill and declared resolved-output pointer. They remain navigational '
                        'evidence; mappings are explicit projections, not proof that every target field authorizes each value; '
-                       'this query does not certify implementation readiness.'),
+                       'build effects are conditional on supplied talent selections; this query does not certify implementation readiness.'),
         },
     }
 
@@ -73,11 +112,12 @@ def class_query(root, design, class_id, validated_clauses=None):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--class-id', type=int, required=True)
+    parser.add_argument('--selected-talent', type=str, action='append', default=None)
     parser.add_argument('--root', type=Path, default=Path(__file__).resolve().parents[2])
     args = parser.parse_args()
     design = resolve_design(args.root)
     try:
-        result = class_query(args.root, design, args.class_id)
+        result = class_query(args.root, design, args.class_id, selected_talent_ids=args.selected_talent)
     except KeyError as error:
         parser.error(str(error))
     print(json.dumps(result, ensure_ascii=False, indent=2))

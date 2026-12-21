@@ -25,7 +25,8 @@ class ApprovalClauseTests(unittest.TestCase):
     def test_unprojected_clause_requires_explicit_reason(self):
         document = load_clause_index(ROOT)
         clause = next(c for c in document['clauses'] if c['decision'] == 194)
-        clause.pop('projectionNote')
+        clause['resolvedOutputs'] = []
+        clause.pop('projectionNote', None)
         with self.assertRaisesRegex(ValueError, 'needs a projectionNote'):
             validate_clause_index(ROOT, document)
 
