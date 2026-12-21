@@ -33,7 +33,9 @@ for(const id of evalJS('Object.keys(C).filter(id=>C[id].reviewed)')){
 console.log('Wiki UI: 38 stages, no duplicated transition panels, icons, chronology, 20 weapon previews, class detail passed');
 assert(html.includes('Approved design')&&html.includes('Source</b>'));
 assert(evalJS('approvedEffect(256)')==='+2 Accuracy · 0 MP');
-assert(evalJS('approvedEffect(77,2)').includes('6 percent P.Atk'));
+assert(evalJS('approvedEffect(77,2)').includes('12 percent P.Atk'));
+assert(evalJS('approvedEffect(91,2)').includes('12 percent P.Def'));
+assert(evalJS('approvedEffect(99,2)').includes('12 percent physical attack speed'));
 assert(evalJS('sourceMetrics(1,1,"active")').includes('Power 431'));
 assert(evalJS('sourceMetrics(1,1,"active")').includes('CD 13s'));
 assert(evalJS('skillPage("1")').includes('Original values by rank'));
