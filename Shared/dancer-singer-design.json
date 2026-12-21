@@ -683,12 +683,21 @@
       "decisions": [
         212,
         213,
-        297
+        297,
+        304
       ],
       "pending": [
-        "insufficient MP handling",
         "exact progression"
-      ]
+      ],
+      "insufficientMPHandling": {
+        "decision": 304,
+        "stopBeforeFirstUnaffordableSegment": true,
+        "completedSegmentBuffsPersist": true,
+        "completedSegmentMpChargesPersist": true,
+        "unstartedSegmentMpCost": 0,
+        "unstartedSegmentEffectApplied": false,
+        "laterSegmentsAttempted": false
+      }
     },
     "groups": {
       "fighter": [
@@ -852,7 +861,7 @@
   },
   "pending": [
     "Verify Shadows numerical parameters and unresolved behavior before runtime",
-    "Audit source acquisition timing and group bindings",
+    "Map source song and dance acquisitions to match-level unlocks",
     "Runtime integration"
   ]
 }

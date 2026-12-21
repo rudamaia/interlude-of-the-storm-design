@@ -121,6 +121,33 @@ class DesignQueryTests(unittest.TestCase):
                         f'/slots/{index}/sequenceIds/{source_index}']
                     self.assertIn(297, {ref['decision'] for ref in refs})
 
+    def test_insufficient_mp_stops_shared_song_and_dance_sequences(self):
+        policy = json.loads((ROOT / 'Shared/dancer-singer-design.json').read_text())['approvedDarkElf']['sequence']
+        handling = policy['insufficientMPHandling']
+        self.assertEqual(handling['decision'], 304)
+        self.assertTrue(handling['stopBeforeFirstUnaffordableSegment'])
+        self.assertTrue(handling['completedSegmentBuffsPersist'])
+        self.assertTrue(handling['completedSegmentMpChargesPersist'])
+        self.assertEqual(handling['unstartedSegmentMpCost'], 0)
+        self.assertFalse(handling['unstartedSegmentEffectApplied'])
+        self.assertFalse(handling['laterSegmentsAttempted'])
+        self.assertNotIn('insufficient MP handling', policy['pending'])
+        for class_id in ('21', '34', '100', '107'):
+            query = self.query(class_id)
+            resolved = query['resolved']
+            groups = [slot for slot in resolved['slots']
+                      if slot.get('sequenceName') in {'songs', 'dances'}]
+            self.assertTrue(groups, class_id)
+            for slot in groups:
+                if slot['sequenceName'] == 'dances':
+                    self.assertEqual(slot['decision'], 213)
+                    self.assertIn(304, slot['sequenceDecisions'])
+                index = resolved['slots'].index(slot)
+                for source_index, _source_id in enumerate(slot['sequenceIds']):
+                    refs = query['provenance']['resolvedFieldClauseRefs'][
+                        f'/slots/{index}/sequenceIds/{source_index}']
+                    self.assertIn(304, {ref['decision'] for ref in refs}, class_id)
+
     def test_armor_eligibility_is_resolved_and_traced_for_all_classes(self):
         rule = json.loads((ROOT / 'Shared/global-design-rules.json').read_text())['rules']['armorEligibility']
         exceptions = set(rule['dualArmorExceptionClassIds'])

@@ -930,3 +930,7 @@ Verified the automatic GitHub Pages publish trigger on `push` to `main`; no manu
 ### Architecture and consistency maintenance — 21 December 2026
 
 The owner requested an architecture review to reduce contradictory data, repeated research and agent context costs. The [audit](../architecture/2026-12-21-consistency-audit.md) records the baseline and repairs to current data/wiki presentation under existing approvals. The [architecture plan](../architecture/design-data-architecture.md), [agent entry point](../maintenance/START-HERE.md), authority map and generated navigation index establish the initial maintenance foundation. Exact suppression pairs now have one data owner. This maintenance record assigns no new gameplay decision number, reopens no approved choice and does not claim that the target resolver or implementation export already exists.
+
+
+### Decision 304 — Insufficient MP during segmented song and dance sequences (owner approved option A)
+If the caster cannot pay for the next song or dance segment, stop before that segment. Preserve buffs and MP charges from completed segments; do not charge MP or apply an effect for the unaffordable, unstarted segment; do not attempt later segments. Applies to the shared segmented song/dance sequence under decisions 213 and 297.

@@ -264,7 +264,12 @@ def resolve_design(root):
                     eligible = sorted((sid for sid in members if sid in source_levels), key=source_levels.__getitem__)
                     if eligible:
                         slots.append({'key': key, 'label': label.removesuffix(' when learned'),
-                                      'sequenceIds': eligible, 'sequenceName': 'dances', 'decision': 294})
+                                      'sequenceIds': eligible, 'sequenceName': 'dances',
+                                      'decision': dancer['sequence']['decision'],
+                                      'sequenceDecisions': sorted(set(dancer['sequence']['decisions'] + [
+                                          dancer['auraEvolution']['historicalDecision'],
+                                          dancer['auraEvolution']['decision'],
+                                          dancer['sequence']['insufficientMPHandling']['decision']]))})
             # Reconcile individually approved owner designs superseded accidentally
             # by the delegated blanket fallback policy #292.
             if cid in ('1','2'):

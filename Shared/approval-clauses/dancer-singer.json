@@ -1,0 +1,89 @@
+{
+  "schemaVersion": 1,
+  "status": "shared-sequence-authority-clauses",
+  "scope": "Approved grouped song and dance sequence mechanics for the Swordsinger, Bladedancer and their third classes.",
+  "clauses": [
+    {
+      "id": "decision:304:stop-before-unaffordable-segment",
+      "decision": 304,
+      "approvalKind": "owner_approved",
+      "historyHeading": "Decision 304 — Insufficient MP during segmented song and dance sequences (owner approved option A)",
+      "scope": {
+        "classIds": [
+          21,
+          34,
+          100,
+          107
+        ],
+        "sourceSkillIds": [
+          264,
+          265,
+          266,
+          267,
+          268,
+          269,
+          270,
+          271,
+          272,
+          273,
+          274,
+          275,
+          276,
+          304,
+          306,
+          307,
+          308,
+          309,
+          310,
+          311,
+          349,
+          363,
+          364,
+          365
+        ]
+      },
+      "targets": [
+        {
+          "path": "Shared/dancer-singer-design.json",
+          "pointer": "/approvedDarkElf/sequence",
+          "fields": [
+            "/insufficientMPHandling",
+            "/decisions"
+          ]
+        }
+      ],
+      "supersedes": [],
+      "resolvedOutputs": [
+        {
+          "pointerPattern": "/slots/*/sequenceIds/*",
+          "sourceSkillIds": [
+            264,
+            265,
+            266,
+            267,
+            268,
+            269,
+            270,
+            271,
+            272,
+            273,
+            274,
+            275,
+            276,
+            304,
+            306,
+            307,
+            308,
+            309,
+            310,
+            311,
+            349,
+            363,
+            364,
+            365
+          ]
+        }
+      ]
+    }
+  ]
+}
