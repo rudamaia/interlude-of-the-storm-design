@@ -947,3 +947,7 @@ Decision 303 owner correction: Rapid Shot (99) retains original +8%/+12% bow att
 
 ### Post-303 fallback audit: source magnitude and operation restoration
 War Cry 78: +20/+25% P.Atk 60s/180s original active on Warrior and Gladiator (#24), unique Gladiator Lionheart follows War Cry rather than occupying a second E button; Duelist Master of Combat adaptation #14 remains. Reflect Damage 86: +10/+15/+20% reflecting eligible melee basic attacks, selected active 60s/90s on auxiliary 1 (#190), not halved or suppressed by generic Chant of Revenge family. Attack Aura 77 and Defense Aura 91: +8/+12% original rank magnitudes restored, with owner-confirmed nonstack only versus Might and Shield respectively (#202–203, #303). All unreviewed #292 tune entries require owner-provenance verification; no arbitrary global rebalance. See `Shared/self-buff-policy.json`.
+
+
+### Post-303 source-only fallback audit
+See `docs/design/self-buff-approval-audit.md` for the ten still-ungranted reduced #292 proposals, separate owner-approved numeric changes and source-group stacking verification. Conversion, rank magnitude and provider compatibility are distinct choices. Do not automatically apply a candidate's proposed magnitude because a similar support buff exists. Wiki deploy occurs automatically on `main` push after CI passes.

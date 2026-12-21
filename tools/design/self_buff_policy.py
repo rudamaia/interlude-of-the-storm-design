@@ -43,21 +43,19 @@ def validate(root=ROOT):
 # Exact owner-confirmed exclusion pairs, not generic family equivalence.
 APPROVED_SUPPRESSION_PAIRS = {(77, 1068), (91, 1040)}
 
-def fallback_state(eligible, active_provider_families, active_provider_ids=()):
-    """Resolve automatic effects without inferring suppression from matching stats.
+def fallback_state(eligible, active_provider_families=(), active_provider_ids=()):
+    """Source-aware design reference, not a Unity buff-stack implementation.
 
-    eligible entries: (source_id, family, strength). The existing family
-    argument remains for compatibility but has no authority to suppress.
-    Only actual delivered active provider source IDs authorize the two
-    owner-confirmed exclusions. This resolver is design-only, not Unity.
+    Eligible: (source_id, family, contribution). Preserve separate source
+    effects even if they modify the same attribute. Only the two exact
+    owner-confirmed source-provider pairs can suppress.
     """
     active_ids=set(active_provider_ids)
     result={}
     for sid,family,strength in eligible:
-        if any((sid,provider) in APPROVED_SUPPRESSION_PAIRS for provider in active_ids):
+        if any((sid,pid) in APPROVED_SUPPRESSION_PAIRS for pid in active_ids):
             continue
-        if family not in result or (strength,-sid)>(result[family][1],-result[family][0]):
-            result[family]=(sid,strength)
+        result[sid]={'family':family,'strength':strength}
     return result
 
 if __name__=='__main__':

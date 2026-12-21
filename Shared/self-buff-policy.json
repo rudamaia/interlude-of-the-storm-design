@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "decision": 292,
-  "status": "owner-directed global rule; numeric adaptations delegated; design only",
+  "status": "Post-303 corrected source-evidence audit: only explicit owner-approved conversions and exact stacking pairs are canonical; #292 other numbers remain proposals.",
   "sourceEvidence": {
     "repository": "Hl4p3x/L2JServer_C6_Interlude",
     "commit": "f3d3b329657c0f031dab107e6d4ceb5ddad0bea6",
@@ -26,7 +26,7 @@
   "rules": {
     "definition": "Audit categories are not proof of owner approval for all numerical changes or stacking interactions. Natural passive conversions preserve source effects unless separately authorized.",
     "suppression": "Only source-specific owner-confirmed pairs suppress: Attack Aura (77) with Might (1068), Defense Aura (91) with Shield (1040). No blanket effect-family suppressions. Rapid Shot (99) retains source +8/+12% and stacks with Haste (1086).",
-    "stacking": "Follow original source stacking unless the exact pair is owner-approved to suppress; strongest fallback family selection remains an internal audit, not blanket nonstacking with active provider effects.",
+    "stacking": "Preserve each eligible skill's independent source effect unless original XML stackType or an exact owner-approved exclusion explicitly warrants replacement. Merely changing the same stat does not imply exclusive slots. The design-only fallback_state resolver returns effects by source ID and never selects a single strongest entry on family name alone.",
     "acquisition": "Natural acquisition and chosen talents preserved; existing explicit exclusions stay. Class inheritance retains learned fallback even when a former active slot was replaced; predicates still apply. Source-only matches record design disposition and draft rank tuning, not a playable grant.",
     "costs": "No activation/upkeep MP, cast, duration, recast, action slot, mana/item cost or manual cancel for fallback; zero new slot compaction.",
     "balance": "Owner source preservation: Rapid Shot 99, Attack Aura 77 and Defense Aura 91 use original +8/+12% ranks; no unapproved half-strength reduction. Restore direct prior owner approvals for War Cry 78 active and Reflect Damage 86 active. Other #292 fallback magnitude adjustments remain under review.",
@@ -112,6 +112,52 @@
         "manualBuffConvertedToNaturalPassive": true,
         "explicitSuppressionProviderId": 1040
       }
+    },
+    "provenanceAudit": {
+      "completedFor": [
+        77,
+        78,
+        86,
+        91,
+        99,
+        197,
+        256,
+        312,
+        415,
+        416
+      ],
+      "directOwnerNumericalApprovals": [
+        197,
+        256,
+        312,
+        415,
+        416
+      ],
+      "sourceMagnitudesRestoredAfterDelegated292": [
+        77,
+        78,
+        86,
+        91,
+        99
+      ],
+      "sourceOnlyUnapprovedReductionProposals": [
+        72,
+        123,
+        196,
+        230,
+        422,
+        423,
+        424,
+        1001,
+        1047,
+        1283
+      ],
+      "sourceOnlyHistoricalEntriesWithLaterApproval": [
+        415,
+        416
+      ],
+      "notBlanketApprovedBy292": true,
+      "activeProviderSuppressionRequiresExactPair": true
     }
   },
   "families": {
@@ -1131,7 +1177,8 @@
         91
       ],
       "preserveSourceRankAndPredicates": true,
-      "gameplayValidationPending": true
+      "gameplayValidationPending": true,
+      "provenance": "Unapproved source-only #292 numeric proposal; source acquisition is evidence only. Do not grant or treat this reduced magnitude as an owner decision."
     },
     "77": {
       "sourceId": 77,
@@ -1195,7 +1242,8 @@
         109
       ],
       "suppression": "only active Might 1068",
-      "sourceMagnitudeRestored": true
+      "sourceMagnitudeRestored": true,
+      "provenance": "Source +8/12 restored; original owner directly approved natural active self-buff and later delegated conversion. Exact provider incompatibility confirmed by owner (#303), not blanket family stacking."
     },
     "91": {
       "sourceId": 91,
@@ -1259,7 +1307,8 @@
         109
       ],
       "suppression": "only active Shield 1040",
-      "sourceMagnitudeRestored": true
+      "sourceMagnitudeRestored": true,
+      "provenance": "Source +8/12 restored; original owner directly approved natural active self-buff and later delegated conversion. Exact provider incompatibility confirmed by owner (#303), not blanket family stacking."
     },
     "99": {
       "sourceId": 99,
@@ -1319,7 +1368,8 @@
         1086
       ],
       "decision": 303,
-      "source": "Reference/interlude-c6/skills/0000-0099.json"
+      "source": "Reference/interlude-c6/skills/0000-0099.json",
+      "provenance": "Owner correction #303: +8/12% Bow-only attack speed and coexistence with Haste. No original group overlap with Haste."
     },
     "123": {
       "sourceId": 123,
@@ -1356,7 +1406,8 @@
         102
       ],
       "preserveSourceRankAndPredicates": true,
-      "gameplayValidationPending": true
+      "gameplayValidationPending": true,
+      "provenance": "Unapproved source-only #292 numeric proposal; source acquisition is evidence only. Do not grant or treat this reduced magnitude as an owner decision."
     },
     "196": {
       "sourceId": 196,
@@ -1385,7 +1436,8 @@
         100
       ],
       "preserveSourceRankAndPredicates": true,
-      "gameplayValidationPending": true
+      "gameplayValidationPending": true,
+      "provenance": "Unapproved source-only #292 numeric proposal; source acquisition is evidence only. Do not grant or treat this reduced magnitude as an owner decision."
     },
     "197": {
       "sourceId": 197,
@@ -1412,7 +1464,9 @@
       "reviewedClassIds": [
         5,
         90
-      ]
+      ],
+      "provenance": "Passive conversion and numerical specialization have independent owner approvals #280 and #281-284. #292 family-wide provider suppression does NOT have specific stacking approval.",
+      "providerSuppressionApproved": false
     },
     "230": {
       "sourceId": 230,
@@ -1449,7 +1503,8 @@
         102
       ],
       "preserveSourceRankAndPredicates": true,
-      "gameplayValidationPending": true
+      "gameplayValidationPending": true,
+      "provenance": "Unapproved source-only #292 numeric proposal; source acquisition is evidence only. Do not grant or treat this reduced magnitude as an owner decision."
     },
     "256": {
       "sourceId": 256,
@@ -1508,7 +1563,9 @@
         93,
         108,
         109
-      ]
+      ],
+      "provenance": "Passive conversion and numerical specialization have independent owner approvals #280 and #281-284. #292 family-wide provider suppression does NOT have specific stacking approval.",
+      "providerSuppressionApproved": false
     },
     "312": {
       "sourceId": 312,
@@ -1567,14 +1624,16 @@
         93,
         108,
         109
-      ]
+      ],
+      "provenance": "Passive conversion and numerical specialization have independent owner approvals #280 and #281-284. #292 family-wide provider suppression does NOT have specific stacking approval.",
+      "providerSuppressionApproved": false
     },
     "415": {
       "sourceId": 415,
       "name": "Spirit of Sagittarius",
       "family": "physical_mp_cost",
       "designScope": "source_policy_only",
-      "operation": "fallback_passive",
+      "operation": "natural_passive",
       "activationMp": 0,
       "recurringMp": 0,
       "binding": null,
@@ -1582,9 +1641,9 @@
       "magnitude": {
         "unit": "percent physical skill MP cost reduction",
         "ranks": [
-          2,
-          4,
-          6
+          10,
+          20,
+          30
         ],
         "legacy": [
           10,
@@ -1618,14 +1677,21 @@
           0.8,
           0.7
         ]
-      }
+      },
+      "historical292ProposalPercent": [
+        2,
+        4,
+        6
+      ],
+      "provenance": "Approved by owner decision #300: natural passive at original 10/20/30% source magnitude. Legacy #292 reduced entries kept solely in historical292ProposalPercent; canonical class-specific eligibility stored in Shared/archer-design.json, not granted by this source-only audit.",
+      "notPlayablyGrantedFromThisPolicy": true
     },
     "416": {
       "sourceId": 416,
       "name": "Blessing of Sagittarius",
       "family": "physical_cooldown",
       "designScope": "source_policy_only",
-      "operation": "fallback_passive",
+      "operation": "natural_passive",
       "activationMp": 0,
       "recurringMp": 0,
       "binding": null,
@@ -1633,9 +1699,9 @@
       "magnitude": {
         "unit": "percent physical reuse reduction",
         "ranks": [
-          4,
-          6,
-          8
+          10,
+          20,
+          30
         ],
         "legacy": [
           10,
@@ -1679,7 +1745,14 @@
           37,
           109
         ]
-      }
+      },
+      "historical292ProposalPercent": [
+        4,
+        6,
+        8
+      ],
+      "provenance": "Approved by owner decision #301: natural passive at original 10/20/30% source magnitude. Legacy #292 reduced entries kept solely in historical292ProposalPercent; canonical class-specific eligibility stored in Shared/archer-design.json, not granted by this source-only audit.",
+      "notPlayablyGrantedFromThisPolicy": true
     },
     "422": {
       "sourceId": 422,
@@ -1716,7 +1789,8 @@
         118
       ],
       "preserveSourceRankAndPredicates": true,
-      "gameplayValidationPending": true
+      "gameplayValidationPending": true,
+      "provenance": "Unapproved source-only #292 numeric proposal; source acquisition is evidence only. Do not grant or treat this reduced magnitude as an owner decision."
     },
     "423": {
       "sourceId": 423,
@@ -1749,7 +1823,8 @@
         114
       ],
       "preserveSourceRankAndPredicates": true,
-      "gameplayValidationPending": true
+      "gameplayValidationPending": true,
+      "provenance": "Unapproved source-only #292 numeric proposal; source acquisition is evidence only. Do not grant or treat this reduced magnitude as an owner decision."
     },
     "424": {
       "sourceId": 424,
@@ -1803,7 +1878,8 @@
         118
       ],
       "preserveSourceRankAndPredicates": true,
-      "gameplayValidationPending": true
+      "gameplayValidationPending": true,
+      "provenance": "Unapproved source-only #292 numeric proposal; source acquisition is evidence only. Do not grant or treat this reduced magnitude as an owner decision."
     },
     "1001": {
       "sourceId": 1001,
@@ -1842,7 +1918,8 @@
         116
       ],
       "preserveSourceRankAndPredicates": true,
-      "gameplayValidationPending": true
+      "gameplayValidationPending": true,
+      "provenance": "Unapproved source-only #292 numeric proposal; source acquisition is evidence only. Do not grant or treat this reduced magnitude as an owner decision."
     },
     "1047": {
       "sourceId": 1047,
@@ -1876,7 +1953,8 @@
         103
       ],
       "preserveSourceRankAndPredicates": true,
-      "gameplayValidationPending": true
+      "gameplayValidationPending": true,
+      "provenance": "Unapproved source-only #292 numeric proposal; source acquisition is evidence only. Do not grant or treat this reduced magnitude as an owner decision."
     },
     "1283": {
       "sourceId": 1283,
@@ -1914,7 +1992,8 @@
         115
       ],
       "preserveSourceRankAndPredicates": true,
-      "gameplayValidationPending": true
+      "gameplayValidationPending": true,
+      "provenance": "Unapproved source-only #292 numeric proposal; source acquisition is evidence only. Do not grant or treat this reduced magnitude as an owner decision."
     }
   },
   "sourceInventory": [

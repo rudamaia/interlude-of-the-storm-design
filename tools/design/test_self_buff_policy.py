@@ -42,6 +42,28 @@ class SelfBuffPolicyTests(unittest.TestCase):
             if f['designScope']=='source_policy_only':self.assertNotIn('reviewedClassIds',f)
         for sid in ('256','312','197'):
             self.assertEqual(self.p['fallbacks'][sid]['gate'],'selected_talent')
+    def test_fallback_provenance_and_source_only_are_not_grants(self):
+        p=self.p
+        audit=p['rules']['provenanceAudit']
+        unapproved=set(audit['sourceOnlyUnapprovedReductionProposals'])
+        self.assertEqual(unapproved,{72,123,196,230,422,423,424,1001,1047,1283})
+        for sid in unapproved:
+            entry=p['fallbacks'][str(sid)]
+            self.assertEqual(entry['designScope'],'source_policy_only')
+            self.assertNotIn('reviewedClassIds',entry)
+            self.assertIn('Unapproved',entry['provenance'])
+        for sid,decision in [(415,300),(416,301)]:
+            entry=p['fallbacks'][str(sid)]
+            self.assertEqual(entry['operation'],'natural_passive')
+            self.assertEqual(entry['magnitude']['ranks'],[10,20,30])
+            self.assertEqual(entry['designScope'],'source_policy_only')
+            self.assertTrue(entry['notPlayablyGrantedFromThisPolicy'])
+            self.assertEqual(entry['historical292ProposalPercent'],[2,4,6] if sid==415 else [4,6,8])
+        for sid in (197,256,312):
+            entry=p['fallbacks'][str(sid)]
+            self.assertEqual(entry['gate'],'selected_talent')
+            self.assertFalse(entry['providerSuppressionApproved'])
+
     def test_direct_owner_decisions_override_delegated_fallbacks(self):
         inventory={row['sourceId']:row for row in self.p['sourceInventory']}
         for sid in (78,86):

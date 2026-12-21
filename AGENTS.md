@@ -26,3 +26,7 @@ The owner explicitly states that all project assets were purchased and belong to
 
 ## Owner-approved operation precedence — post-303 audit
 Never treat delegated #292 as authority to override individual owner-approved operations or magnitudes. Preserve War Cry owner #24 as 60s/180s active on Warrior/Gladiator (Duelist #14 Master of Combat separate), Reflect Damage #190 as selected auxiliary-1 active 60s/90s at 10/15/20% reflect, and Attack/Defense Aura #202/#203 original 8/12% even after manual-input removal. Exactly two nonstack pairs currently explicit: Attack Aura/Might, Defense Aura/Shield; Rapid Shot/Haste stacks at 8/12% source Rapid Shot ranks. Other delegated fallback tune values unresolved; do not silently ratify them.
+
+
+### Wiki publication and buff provenance
+`.github/workflows/pages.yml` automatically runs on pushes to `main`; do not manually dispatch for ordinary wiki updates. `docs/design/self-buff-approval-audit.md` is the current provenance table for the #292 audit. Reference resolver output is keyed by source ID, never by same affected stat/family as a mandatory nonstack rule. Only explicit owner-approved 77/1068 and 91/1040 suppressions exist; 99/1086 stacks. Preserve explicit 197/256/312 numerical tuning and full original #300/#301 415/416. No source-only fallback grants.
