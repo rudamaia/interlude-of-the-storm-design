@@ -89,6 +89,10 @@ def validate_clause_index(root=ROOT, document=None):
         if match:
             headings.setdefault(int(match.group(1)), []).append(line[4:])
             continue
+        match = re.match(r'^### Owner correction associated with decision (\d+) — (.+)$', line)
+        if match:
+            headings.setdefault(int(match.group(1)), []).append(line[4:])
+            continue
         match = re.match(r'^## (\d+) — (.+)$', line)
         if match:
             headings.setdefault(int(match.group(1)), []).append(match.group(0)[3:])

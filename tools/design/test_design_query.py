@@ -54,6 +54,17 @@ class DesignQueryTests(unittest.TestCase):
             self.assertNotIn(232, {clause['decision']
                                    for clause in query['provenance']['unprojectedApprovalClauses']})
 
+    def test_power_break_is_excluded_from_every_active_kit_and_traced_as_owner_correction(self):
+        for cid, resolved in self.design['classes'].items():
+            self.assertFalse(any(slot.get('id') == 115 for slot in resolved.get('slots', [])), cid)
+        query = self.query('35')
+        constraints = [item for item in query['resolved']['selectionConstraints'] if item['decision'] == 278]
+        self.assertEqual(len(constraints), 1)
+        refs = [ref for pointer, group in query['provenance']['resolvedFieldClauseRefs'].items()
+                if pointer.startswith('/selectionConstraints/') for ref in group]
+        correction = next(ref for ref in refs if ref['decision'] == 278)
+        self.assertEqual(correction['approvalKind'], 'owner_correction')
+
     def test_global_talent_uniqueness_is_enforced_and_projected(self):
         rules = json.loads((ROOT / 'Shared/global-design-rules.json').read_text())['rules']['talentUniqueness']
         families = rules['selectedEffectFamilies']

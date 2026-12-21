@@ -378,8 +378,9 @@ def resolve_design(root):
             if len(duplicate_offers) > 1:
                 raise ValueError(f'class {cid} offers repeated {family} talent specializations: '
                                  f'{sorted(duplicate_offers)}')
+    natural_only = globals_['naturalOnlyTalents']
+    power_break = globals_['powerBreakExclusion']
     for c in nodes.values():
-        natural_only = globals_['naturalOnlyTalents']
         c['selectionConstraints'] = [{
             'kind': 'excluded_talents',
             'decision': natural_only['decision'],
@@ -391,6 +392,12 @@ def resolve_design(root):
             'sourceSkillIds': sorted(family_source_ids),
             'effectFamilies': uniqueness['selectedEffectFamilies'],
             'naturalRanksExempt': uniqueness['naturalRanksExempt'],
+        }, {
+            'kind': 'excluded_active_skills',
+            'decision': power_break['decision'],
+            'sourceSkillIds': [power_break['sourceId']],
+            'ownerCorrection': power_break['ownerCorrection'],
+            'preserveSourceEvidence': power_break['preserveSourceEvidence'],
         }]
         if c['reviewed']:
             c['slots'] = [slot for slot in c['slots'] if slot.get('id') not in excluded_symbols]
@@ -400,6 +407,8 @@ def resolve_design(root):
         conflicting = forbidden_talent_ids.intersection(c.get('talents', []))
         if conflicting:
             raise ValueError(f'class {cid} selects natural-only talents: {sorted(conflicting)}')
+        if any(slot.get('id') == power_break['sourceId'] for slot in c.get('slots', [])):
+            raise ValueError(f'class {cid} binds globally excluded active skill {power_break["sourceId"]}')
     with (root/'fighter-gear.tsv').open() as f:
         gear=list(csv.DictReader(f,delimiter='\t'))
     return {'tattoos':read(root, 'Shared/tattoo-catalog.json'),'sourceStats':source_skill_stats(root),'gear':gear,'classes':nodes,'skills':skills,'policy':policy,'performanceCast':dancer['sequence'],'passiveConversions':globals_['passiveConversions'],'counts':{'classes':len(nodes),'reviewed':sum(c['reviewed'] for c in nodes.values()),'sourceSkills':len(source['skills'])},'decision':globals_['symbolExclusion']['decision']}
