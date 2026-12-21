@@ -3,7 +3,8 @@ import argparse
 import json
 from pathlib import Path
 
-from approval_clauses import load_clause_index, matching_clause_refs, validate_clause_index
+from approval_clauses import (load_clause_index, matching_clause_refs,
+                               unprojected_clause_refs, validate_clause_index)
 from design_resolver import read, resolve_design
 
 
@@ -58,6 +59,7 @@ def class_query(root, design, class_id, validated_clauses=None):
             },
             'reviewedClassInput': reviewed_path,
             'resolvedFieldClauseRefs': field_clause_refs,
+            'unprojectedApprovalClauses': unprojected_clause_refs(root, int(cid), design, validated_clauses),
             'limits': ('Clause refs are matched by class, source skill and declared resolved-output pointer. They remain navigational '
                        'evidence; mappings are explicit projections, not proof that every target field authorizes each value; '
                        'this query does not certify implementation readiness.'),

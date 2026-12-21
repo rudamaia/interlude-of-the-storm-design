@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 1,
+  "status": "pilot_authority_clauses",
+  "scope": "Approved Knight-lineage composite effect; the class query must report it as unprojected until build-conditioned effects are modeled.",
+  "clauses": [
+    {
+      "id": "decision:194:judgment-composite-shield-stun",
+      "decision": 194,
+      "approvalKind": "owner_approved",
+      "historyHeading": "Decision 194 \u2014 Judgment critical damage suppression (owner approved)",
+      "scope": {
+        "classIds": [
+          6,
+          91
+        ],
+        "sourceSkillIds": [
+          401,
+          92
+        ]
+      },
+      "targets": [
+        {
+          "path": "Shared/knight-design.json",
+          "pointer": "/humanOverrides/judgmentComposition",
+          "fields": [
+            "/decision",
+            "/sourceSkillId",
+            "/hostSkillId",
+            "/classIds",
+            "/requiresSelectedTalent",
+            "/effect/target",
+            "/effect/multipliersByRank",
+            "/effect/durationSeconds",
+            "/effect/replaces",
+            "/effect/noAdditionalDirectDamage",
+            "/effect/noAdditionalMpCost",
+            "/effect/noAdditionalSlot",
+            "/effect/sourceEffectPower",
+            "/effect/resistedBy",
+            "/pending",
+            "/projectionStatus",
+            "/projectionNote"
+          ]
+        }
+      ],
+      "supersedes": [],
+      "resolvedOutputs": [],
+      "projectionNote": "Conditional composite effect on Shield Stun: cannot be attached to the class skill field without selected-build state."
+    }
+  ]
+}

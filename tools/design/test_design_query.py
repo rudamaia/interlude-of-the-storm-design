@@ -100,6 +100,15 @@ class DesignQueryTests(unittest.TestCase):
                              for values in query['provenance']['resolvedFieldClauseRefs'].values()
                              for ref in values))
 
+    def test_judgment_composite_is_reported_unprojected_for_its_two_classes(self):
+        for class_id in ('6', '91'):
+            clauses = self.query(class_id)['provenance']['unprojectedApprovalClauses']
+            judgment = [clause for clause in clauses if clause['decision'] == 194]
+            self.assertEqual(len(judgment), 1)
+            self.assertIn('selected-build state', judgment[0]['projectionNote'])
+        other = self.query('4')['provenance']['unprojectedApprovalClauses']
+        self.assertFalse(any(clause['decision'] == 194 for clause in other))
+
     def test_unknown_class_is_not_guessed(self):
         with self.assertRaisesRegex(KeyError, 'Unknown class ID: 99999'):
             self.query('99999')

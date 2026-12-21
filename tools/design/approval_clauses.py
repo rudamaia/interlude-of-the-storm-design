@@ -125,6 +125,8 @@ def validate_clause_index(root=ROOT, document=None):
         if not isinstance(outputs, list):
             errors.append(f'{cid}: resolvedOutputs must be an explicit list')
             outputs = []
+        if not outputs and not isinstance(clause.get('projectionNote'), str):
+            errors.append(f'{cid}: an unprojected clause needs a projectionNote')
         allowed_output_patterns = {'/natural/*', '/talents/*', '/selectedPassiveTalents/*', '/slots/*/id'}
         for output in outputs:
             if not isinstance(output, dict) or output.get('pointerPattern') not in allowed_output_patterns:
@@ -180,6 +182,45 @@ def _pointer_pattern_matches(pattern, pointer):
     actual = pointer.strip('/').split('/')
     return len(parts) == len(actual) and all(expected == '*' or expected == value
                                                for expected, value in zip(parts, actual))
+
+
+def unprojected_clause_refs(root, class_id, design, document=None):
+    """List applicable clauses whose authority has no resolved field mapping yet."""
+    root = Path(root)
+    if document is None:
+        document = load_clause_index(root)
+        validate_clause_index(root, document)
+    cid = str(class_id)
+    resolved_class = design['classes'][cid]
+    acquired_ids = set()
+    for ancestor_id in resolved_class.get('ancestry', [cid]):
+        ancestor = design['classes'].get(str(ancestor_id), {})
+        for key in ('natural', 'talents', 'selectedPassiveTalents'):
+            acquired_ids.update(int(value) for value in ancestor.get(key, []) if str(value).isdigit())
+        for slot in ancestor.get('slots', []):
+            for key in ('id', 'talent'):
+                if str(slot.get(key, '')).isdigit():
+                    acquired_ids.add(int(slot[key]))
+    matches = []
+    for clause in document['clauses']:
+        if clause.get('resolvedOutputs'):
+            continue
+        scope = clause.get('scope', {})
+        class_ids = _scope_ids(root, scope, 'classIds')
+        skill_ids = _scope_ids(root, scope, 'sourceSkillIds')
+        if class_ids is None or int(cid) not in class_ids:
+            continue
+        if skill_ids is not None and not acquired_ids.intersection(skill_ids):
+            continue
+        matches.append({
+            'id': clause['id'], 'decision': clause['decision'],
+            'approvalKind': clause['approvalKind'],
+            'sourceSkillIds': sorted(skill_ids or []),
+            'targets': [{'path': target['path'], 'pointer': target['pointer'],
+                         'fields': target['fields']} for target in clause['targets']],
+            'projectionNote': clause['projectionNote'],
+        })
+    return matches
 
 
 def matching_clause_refs(root, class_id, source_skill_id, resolved_pointer=None, document=None):

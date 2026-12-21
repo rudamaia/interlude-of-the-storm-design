@@ -265,7 +265,8 @@
         }
       ],
       "supersedes": [],
-      "resolvedOutputs": []
+      "resolvedOutputs": [],
+      "projectionNote": "The source-restoration and stacking rule is a shared interaction policy; the class resolver does not yet model passive magnitude and provider-pair semantics as resolved output fields."
     }
   ]
 }

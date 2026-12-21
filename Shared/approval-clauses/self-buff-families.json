@@ -172,7 +172,8 @@
         }
       ],
       "supersedes": [],
-      "resolvedOutputs": []
+      "resolvedOutputs": [],
+      "projectionNote": "Exact provider suppression is an interaction policy, not a class slot or acquired-skill field in the current resolver."
     },
     {
       "id": "decision:190:reflect-damage-active-buff",

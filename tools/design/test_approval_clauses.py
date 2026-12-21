@@ -10,9 +10,9 @@ ROOT = Path(__file__).resolve().parents[2]
 class ApprovalClauseTests(unittest.TestCase):
     def test_archer_approval_clauses_resolve_and_do_not_conflict(self):
         result = validate_clause_index(ROOT)
-        self.assertEqual(result['validatedDecisions'], [190, 191, 193, 202, 203, 275, 292, 299, 300, 301, 302, 303])
-        self.assertEqual(result['clauses'], 14)
-        self.assertEqual(result['targets'], 18)
+        self.assertEqual(result['validatedDecisions'], [190, 191, 193, 194, 202, 203, 275, 292, 299, 300, 301, 302, 303])
+        self.assertEqual(result['clauses'], 15)
+        self.assertEqual(result['targets'], 19)
 
     def test_disjoint_skill_scopes_do_not_conflict(self):
         import json
@@ -20,7 +20,14 @@ class ApprovalClauseTests(unittest.TestCase):
         clauses = {clause['decision']: clause for clause in document['clauses']}
         clauses[300]['scope']['sourceSkillIds'] = [303, 415]
         clauses[301]['scope']['sourceSkillIds'] = [416]
-        self.assertEqual(validate_clause_index(ROOT, document)['clauses'], 14)
+        self.assertEqual(validate_clause_index(ROOT, document)['clauses'], 15)
+
+    def test_unprojected_clause_requires_explicit_reason(self):
+        document = load_clause_index(ROOT)
+        clause = next(c for c in document['clauses'] if c['decision'] == 194)
+        clause.pop('projectionNote')
+        with self.assertRaisesRegex(ValueError, 'needs a projectionNote'):
+            validate_clause_index(ROOT, document)
 
     def test_same_field_and_overlapping_scope_is_rejected(self):
         import json

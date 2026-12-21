@@ -806,6 +806,37 @@
         24
       ],
       "note": "Owner-approved active buff. Supersedes the permanent passive adaptation in decision 174."
+    },
+    "judgmentComposition": {
+      "decision": 194,
+      "sourceSkillId": 401,
+      "hostSkillId": 92,
+      "classIds": [
+        6,
+        91
+      ],
+      "requiresSelectedTalent": true,
+      "effect": {
+        "target": "enemy critical damage dealt to the affected ally",
+        "multipliersByRank": {
+          "1-5": 0.75,
+          "6-9": 0.7,
+          "10": 0.65
+        },
+        "durationSeconds": 30,
+        "replaces": "incoming critical vulnerability",
+        "noAdditionalDirectDamage": true,
+        "noAdditionalMpCost": true,
+        "noAdditionalSlot": true,
+        "sourceEffectPower": 40,
+        "resistedBy": "MEN"
+      },
+      "pending": [
+        "exact application formula",
+        "source-rank acquisition mapping"
+      ],
+      "projectionStatus": "not_resolved_by_class_query",
+      "projectionNote": "Conditional composite effect: applies Judgment only when the talent is selected; the current class resolver does not model build-conditioned effects on Shield Stun. Do not treat the host skill binding as carrying this effect unconditionally."
     }
   }
 }
