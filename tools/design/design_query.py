@@ -48,6 +48,25 @@ def class_query(root, design, class_id, validated_clauses=None, selected_talent_
                 'sourceSkillIds': [judgment['sourceSkillId'], judgment['hostSkillId']],
                 'selected': True, 'effect': judgment['effect'],
             })
+        if '313' in selected and int(cid) in (9, 92):
+            archer = read(root, 'Shared/archer-design.json')
+            snipe = archer['shared']['snipeRangeReview']
+            range_rule = read(root, 'Shared/global-design-rules.json')['rules']['talentRangeAmplification']
+            build_effects.append({
+                'kind': 'talent_range_constraint', 'decision': 273,
+                'sourceSkillIds': [313], 'selected': True,
+                'additionalAttackRange': range_rule['snipeAdditionalAttackRange'],
+                'additionalSkillCastRange': range_rule['snipeAdditionalSkillCastRange'],
+                'preserveNaturalRange': snipe['retainsNaturalArcherRange'],
+            })
+        if '431' in selected and int(cid) == 92:
+            archery = read(root, 'Shared/archer-design.json')['shared']['archerySpecialization']
+            build_effects.append({
+                'kind': 'talent_range_constraint', 'decision': 267,
+                'sourceSkillIds': [431], 'selected': True,
+                'additionalAttackRange': 0, 'additionalSkillCastRange': 0,
+                'naturalRangeContributionMultiplier': archery['naturalRangeContributionMultiplier'],
+            })
     reviewed_path = None
     for path in ('HumanFighter/classes.json', 'DarkFighter/classes.json'):
         if any(str(record['id']) == cid for record in read(root, path)):

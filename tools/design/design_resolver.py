@@ -381,6 +381,7 @@ def resolve_design(root):
     natural_only = globals_['naturalOnlyTalents']
     power_break = globals_['powerBreakExclusion']
     symbols = globals_['symbolExclusion']
+    range_rule = globals_['talentRangeAmplification']
     for c in nodes.values():
         c['selectionConstraints'] = [{
             'kind': 'excluded_talents',
@@ -404,6 +405,13 @@ def resolve_design(root):
             'decision': symbols['decision'],
             'sourceSkillIds': list(symbols['sourceIds']),
             'rule': symbols['rule'],
+        }, {
+            'kind': 'no_talent_range_amplification',
+            'decision': range_rule['decision'],
+            'sourceSkillIds': list(range_rule['reviewedTalentSourceIds']),
+            'preserveNaturalRange': range_rule['preserveNaturalRange'],
+            'extraAttackRangeFromTalentSpecialization': range_rule['extraAttackRangeFromTalentSpecialization'],
+            'extraSkillCastRangeFromTalentSpecialization': range_rule['extraSkillCastRangeFromTalentSpecialization'],
         }]
         if c['reviewed']:
             c['slots'] = [slot for slot in c['slots'] if slot.get('id') not in excluded_symbols]

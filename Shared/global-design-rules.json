@@ -125,6 +125,12 @@
     "talentRangeAmplification": {
       "decision": 267,
       "scope": "global",
+      "reviewedTalentSourceIds": [
+        113,
+        313,
+        431
+      ],
+      "reviewedScope": "Long Shot natural range, Snipe talent range and Sagittarius Archery natural range",
       "extraAttackRangeFromTalentSpecialization": false,
       "extraSkillCastRangeFromTalentSpecialization": false,
       "preserveNaturalRange": true,

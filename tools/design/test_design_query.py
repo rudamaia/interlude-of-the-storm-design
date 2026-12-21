@@ -75,6 +75,23 @@ class DesignQueryTests(unittest.TestCase):
         symbol = next(ref for ref in refs if ref['decision'] == 298)
         self.assertEqual(symbol['approvalKind'], 'owner_directed')
 
+    def test_range_rules_preserve_natural_range_and_trace_selected_snipe(self):
+        for cid, resolved in self.design['classes'].items():
+            rule = next(item for item in resolved['selectionConstraints'] if item['decision'] == 267)
+            self.assertEqual(rule['sourceSkillIds'], [113, 313, 431])
+        for class_id in ('9', '92'):
+            query = self.query(class_id, ['313'])
+            snipe = next(effect for effect in query['build']['effects'] if effect['sourceSkillIds'] == [313])
+            self.assertEqual((snipe['additionalAttackRange'], snipe['additionalSkillCastRange']), (0, 0))
+            self.assertTrue(snipe['preserveNaturalRange'])
+            refs = [ref for pointer, group in query['provenance']['resolvedFieldClauseRefs'].items()
+                    if pointer.startswith('/buildEffects/') for ref in group]
+            self.assertTrue({267, 273}.issubset({ref['decision'] for ref in refs}))
+        archery = self.query('92', ['431'])
+        effect = next(item for item in archery['build']['effects'] if item['sourceSkillIds'] == [431])
+        self.assertEqual(effect['additionalAttackRange'], 0)
+        self.assertEqual(effect['naturalRangeContributionMultiplier'], 1)
+
     def test_global_talent_uniqueness_is_enforced_and_projected(self):
         rules = json.loads((ROOT / 'Shared/global-design-rules.json').read_text())['rules']['talentUniqueness']
         families = rules['selectedEffectFamilies']
