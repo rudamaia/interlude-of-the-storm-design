@@ -1,0 +1,128 @@
+{
+  "schemaVersion": 1,
+  "status": "pilot_authority_clauses",
+  "scope": "Only owner-approved or delegated aura/self-buff clauses listed here; no unlisted fallback is authorized.",
+  "clauses": [
+    {
+      "id": "decision:202:attack-aura-owner-design",
+      "decision": 202,
+      "approvalKind": "owner_approved",
+      "historyHeading": "Decision 202 — Attack Aura natural active buff (owner approved)",
+      "scope": {
+        "sourceSkillIds": [
+          77
+        ],
+        "classIdsRef": {
+          "path": "Shared/self-buff-policy.json",
+          "pointer": "/fallbacks/77/sourceEligibleClassIds"
+        }
+      },
+      "targets": [
+        {
+          "path": "Shared/self-buff-policy.json",
+          "pointer": "/rules/explicitOwnerOperationRestoration/attackAura",
+          "fields": [
+            "/sourceId",
+            "/ownerDecision",
+            "/rankPercent"
+          ]
+        }
+      ],
+      "supersedes": []
+    },
+    {
+      "id": "decision:203:defense-aura-owner-design",
+      "decision": 203,
+      "approvalKind": "owner_approved",
+      "historyHeading": "Decision 203 — Defense Aura natural active buff (owner approved in principle)",
+      "scope": {
+        "sourceSkillIds": [
+          91
+        ],
+        "classIdsRef": {
+          "path": "Shared/self-buff-policy.json",
+          "pointer": "/fallbacks/91/sourceEligibleClassIds"
+        }
+      },
+      "targets": [
+        {
+          "path": "Shared/self-buff-policy.json",
+          "pointer": "/rules/explicitOwnerOperationRestoration/defenseAura",
+          "fields": [
+            "/sourceId",
+            "/ownerDecision",
+            "/rankPercent"
+          ]
+        }
+      ],
+      "supersedes": []
+    },
+    {
+      "id": "decision:292:approved-aura-passive-conversion",
+      "decision": 292,
+      "approvalKind": "owner_directed_delegated",
+      "historyHeading": "292 — Shared self-buff fallback families (owner-directed, details delegated)",
+      "scope": {
+        "sourceSkillIds": [
+          77,
+          91
+        ],
+        "classIdsRef": {
+          "path": "Shared/self-buff-policy.json",
+          "pointer": "/fallbacks/77/reviewedClassIds"
+        }
+      },
+      "targets": [
+        {
+          "path": "Shared/self-buff-policy.json",
+          "pointer": "/fallbacks/77",
+          "fields": [
+            "/operation",
+            "/activationMp",
+            "/recurringMp",
+            "/binding",
+            "/gate"
+          ]
+        },
+        {
+          "path": "Shared/self-buff-policy.json",
+          "pointer": "/fallbacks/91",
+          "fields": [
+            "/operation",
+            "/activationMp",
+            "/recurringMp",
+            "/binding",
+            "/gate"
+          ]
+        }
+      ],
+      "supersedes": []
+    },
+    {
+      "id": "decision:303:exact-aura-provider-pairs",
+      "decision": 303,
+      "approvalKind": "owner_correction",
+      "historyHeading": "Decision 303 — Owner correction: Rapid Shot and scope of non-stacking",
+      "scope": {
+        "sourceSkillIds": [
+          77,
+          91,
+          1040,
+          1068
+        ]
+      },
+      "targets": [
+        {
+          "path": "Shared/self-buff-policy.json",
+          "pointer": "/rules/suppressionPairPolicy",
+          "fields": [
+            "/approvedExactPairs",
+            "/requiresExactProviderId",
+            "/otherPairs"
+          ]
+        }
+      ],
+      "supersedes": []
+    }
+  ]
+}

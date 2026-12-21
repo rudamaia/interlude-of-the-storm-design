@@ -50,9 +50,9 @@
     },
     {
       "id": "approval_clause_pilot",
-      "paths": ["Shared/approval-clauses/archer.json"],
+      "paths": ["Shared/approval-clauses/*.json"],
       "role": "scoped_approval_clause_pilot",
-      "editPolicy": "This clause index covers only Archer decisions 299–303. Verify every target against its decision history and canonical design record. It does not resolve other decisions or field-level authority outside its listed targets.",
+      "editPolicy": "The clause pilot covers Archer decisions 299–303 plus Attack Aura/Defense Aura and their exact self-buff interactions under decisions 202, 203, 292 and 303. Verify every target against its decision history and canonical design record. It does not resolve other decisions or field-level authority outside its listed targets.",
       "validator": "tools/design/approval_clauses.py",
       "limitations": "Clause coverage is partial; no universal precedence, semantic resolver or implementation export is implied."
     },
@@ -98,10 +98,10 @@
   ],
   "taskRoutes": {
     "archer": ["Shared/approval-clauses/archer.json", "Shared/archer-design.json", "Shared/rogue-design.json", "Shared/elven-fighter-design.json", "Shared/global-design-rules.json"],
-    "stacking": ["Shared/self-buff-policy.json#/rules/suppressionPairPolicy", "docs/design/self-buff-approval-audit.md"],
+    "stacking": ["Shared/approval-clauses/self-buff-families.json", "Shared/self-buff-policy.json#/rules/suppressionPairPolicy", "docs/design/self-buff-approval-audit.md"],
     "talents": ["Shared/fighter-reconciliation-rules.json", "Shared/global-design-rules.json#/rules"],
     "source": ["Reference/interlude-c6/index.json", "Shared/source-acquisitions.json", "Shared/class-hierarchy.json"],
-    "architecture": ["Shared/approval-clauses/archer.json", "docs/architecture/design-data-architecture.md", "docs/architecture/2026-12-21-consistency-audit.md"]
+    "architecture": ["Shared/approval-clauses/archer.json", "Shared/approval-clauses/self-buff-families.json", "docs/architecture/design-data-architecture.md", "docs/architecture/2026-12-21-consistency-audit.md"]
   },
   "impactLimit": "Routes and generated references are conservative discovery aids. The complete semantic dependency graph remains a migration target."
 }

@@ -1,7 +1,9 @@
 import unittest
 from pathlib import Path
+import json
 
 from build_wiki import build_data
+from approval_clauses import load_clause_index, validate_clause_index
 from design_query import class_query
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -11,11 +13,17 @@ class DesignQueryTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.design = build_data()
+        cls.clauses = load_clause_index(ROOT)
+        validate_clause_index(ROOT, cls.clauses)
+
+    @classmethod
+    def query(cls, class_id):
+        return class_query(ROOT, cls.design, class_id, validated_clauses=cls.clauses)
 
     def test_query_returns_the_same_resolved_record_for_every_class(self):
         for cid, resolved in self.design['classes'].items():
             with self.subTest(class_id=cid):
-                query = class_query(ROOT, self.design, cid)
+                query = self.query(cid)
                 self.assertEqual(query['resolved'], resolved)
                 self.assertEqual(query['provenance']['identity']['jsonPointer'], f'/classes/{cid}')
                 self.assertEqual(query['provenance']['sourceAcquisition']['path'],
@@ -23,9 +31,22 @@ class DesignQueryTests(unittest.TestCase):
                 self.assertIn('does not authorize', query['provenance']['sourceAcquisition']['meaning'])
 
     def test_reviewed_input_locator_is_present_only_for_reviewed_classes(self):
-        self.assertIsNotNone(class_query(ROOT, self.design, '92')['provenance']['reviewedClassInput'])
-        self.assertIsNone(class_query(ROOT, self.design, '10')['provenance']['reviewedClassInput'])
+        self.assertIsNotNone(self.query('92')['provenance']['reviewedClassInput'])
+        self.assertIsNone(self.query('10')['provenance']['reviewedClassInput'])
+
+    def test_aura_fields_link_only_scope_matching_clause_records(self):
+        human = self.query('18')['provenance']['resolvedFieldClauseRefs']
+        human_auras = [refs for pointer, refs in human.items() if pointer.startswith('/natural/')
+                       and any(item['decision'] == 202 for item in refs)]
+        self.assertEqual(len(human_auras), 1)
+        self.assertEqual([item['decision'] for item in human_auras[0]], [202, 303])
+
+        dark = self.query('31')['provenance']['resolvedFieldClauseRefs']
+        dark_auras = [refs for pointer, refs in dark.items() if pointer.startswith('/natural/')
+                      and any(item['decision'] == 202 for item in refs)]
+        self.assertEqual(len(dark_auras), 1)
+        self.assertEqual([item['decision'] for item in dark_auras[0]], [202, 292, 303])
 
     def test_unknown_class_is_not_guessed(self):
         with self.assertRaisesRegex(KeyError, 'Unknown class ID: 99999'):
-            class_query(ROOT, self.design, '99999')
+            self.query('99999')

@@ -5,7 +5,7 @@ import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-CLAUSE_FILE = 'Shared/approval-clauses/archer.json'
+CLAUSE_DIR = 'Shared/approval-clauses'
 
 
 def pointer_get(value, pointer):
@@ -58,10 +58,24 @@ def _fields_overlap(left, right):
     return False
 
 
+def load_clause_index(root=ROOT):
+    root = Path(root)
+    files = sorted((root / CLAUSE_DIR).glob('*.json'))
+    if not files:
+        raise ValueError(f'No clause files found under {CLAUSE_DIR}')
+    clauses = []
+    for path in files:
+        document = json.loads(path.read_text(encoding='utf-8'))
+        if document.get('schemaVersion') != 1 or not isinstance(document.get('clauses'), list):
+            raise ValueError(f'Invalid clause file: {path.relative_to(root)}')
+        clauses.extend(document['clauses'])
+    return {'schemaVersion': 1, 'clauses': clauses}
+
+
 def validate_clause_index(root=ROOT, document=None):
     root = Path(root)
     if document is None:
-        document = json.loads((root / CLAUSE_FILE).read_text(encoding='utf-8'))
+        document = load_clause_index(root)
     errors = []
     if document.get('schemaVersion') != 1:
         errors.append('schemaVersion must be 1')
@@ -74,6 +88,10 @@ def validate_clause_index(root=ROOT, document=None):
         match = re.match(r'^### Decision (\d+) — (.+)$', line)
         if match:
             headings.setdefault(int(match.group(1)), []).append(line[4:])
+            continue
+        match = re.match(r'^## (\d+) — (.+)$', line)
+        if match:
+            headings.setdefault(int(match.group(1)), []).append(match.group(0)[3:])
     seen = set()
     flattened = []
     for clause in clauses:
@@ -88,10 +106,12 @@ def validate_clause_index(root=ROOT, document=None):
         elif clause['historyHeading'] not in headings.get(decision, []):
             errors.append(f'{cid}: history heading does not match decision {decision}')
         kind = clause.get('approvalKind')
-        if kind not in {'owner_approved', 'owner_correction'}:
+        if kind not in {'owner_approved', 'owner_correction', 'owner_directed_delegated'}:
             errors.append(f'{cid}: unsupported approvalKind')
         elif kind == 'owner_correction' and not re.search(r'owner correction', clause.get('historyHeading', ''), re.I):
             errors.append(f'{cid}: owner_correction does not match the history heading')
+        elif kind == 'owner_directed_delegated' and not re.search(r'owner-directed.*delegated', clause.get('historyHeading', ''), re.I):
+            errors.append(f'{cid}: owner_directed_delegated does not match the history heading')
         elif kind == 'owner_approved' and not re.search(r'owner[- ]approved|owner approved', clause.get('historyHeading', ''), re.I):
             errors.append(f'{cid}: owner_approved does not match the history heading')
         scope = clause.get('scope', {})
@@ -137,6 +157,35 @@ def validate_clause_index(root=ROOT, document=None):
     if errors:
         raise ValueError('\n'.join(errors))
     return {'clauses': len(clauses), 'targets': len(flattened), 'validatedDecisions': sorted({c['decision'] for c in clauses})}
+
+
+def matching_clause_refs(root, class_id, source_skill_id, document=None):
+    """Return clause references whose declared class and skill scopes match.
+
+    A match is a navigational link, not independent proof that every target
+    field authorizes the resolved value.
+    """
+    root = Path(root)
+    if document is None:
+        document = load_clause_index(root)
+        validate_clause_index(root, document)
+    matches = []
+    for clause in document['clauses']:
+        scope = clause.get('scope', {})
+        class_ids = _scope_ids(root, scope, 'classIds')
+        skill_ids = _scope_ids(root, scope, 'sourceSkillIds')
+        if class_ids is not None and class_id not in class_ids:
+            continue
+        if skill_ids is not None and source_skill_id not in skill_ids:
+            continue
+        matches.append({
+            'id': clause['id'],
+            'decision': clause['decision'],
+            'approvalKind': clause['approvalKind'],
+            'targets': [{'path': target['path'], 'pointer': target['pointer'],
+                         'fields': target['fields']} for target in clause['targets']],
+        })
+    return matches
 
 
 def main():

@@ -15,6 +15,7 @@ The owner explicitly excludes Unity integration here. Keep `HumanFighter/`, `Dar
 Run from this repository root:
 ```sh
 python3 tools/design/context_index.py --check
+python3 tools/design/approval_clauses.py --check
 python3 tools/design/shared_registry.py --check
 python3 tools/design/shared_fighter_reconciliation.py --check
 python3 tools/design/shared_fighter_review.py --check

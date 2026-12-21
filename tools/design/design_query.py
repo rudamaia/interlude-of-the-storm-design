@@ -3,13 +3,17 @@ import argparse
 import json
 from pathlib import Path
 
+from approval_clauses import load_clause_index, matching_clause_refs, validate_clause_index
 from design_resolver import read, resolve_design
 
 
-def class_query(root, design, class_id):
+def class_query(root, design, class_id, validated_clauses=None):
     """Return one resolved class with source locators and authority limits."""
     root = Path(root)
     cid = str(class_id)
+    if validated_clauses is None:
+        validated_clauses = load_clause_index(root)
+        validate_clause_index(root, validated_clauses)
     if cid not in design['classes']:
         raise KeyError(f'Unknown class ID: {class_id}')
     resolved = design['classes'][cid]
@@ -18,6 +22,26 @@ def class_query(root, design, class_id):
         if any(str(record['id']) == cid for record in read(root, path)):
             reviewed_path = path
             break
+    field_clause_refs = {}
+
+    def add_field_refs(pointer, value):
+        try:
+            source_id = int(value)
+        except (TypeError, ValueError):
+            return
+        refs = matching_clause_refs(root, int(cid), source_id, validated_clauses)
+        if refs:
+            field_clause_refs[pointer] = refs
+
+    for index, source_id in enumerate(resolved.get('natural', [])):
+        add_field_refs(f'/natural/{index}', source_id)
+    for index, source_id in enumerate(resolved.get('talents', [])):
+        add_field_refs(f'/talents/{index}', source_id)
+    for index, slot in enumerate(resolved.get('slots', [])):
+        if slot.get('id') is not None:
+            add_field_refs(f'/slots/{index}/id', slot['id'])
+    for index, source_id in enumerate(resolved.get('selectedPassiveTalents', [])):
+        add_field_refs(f'/selectedPassiveTalents/{index}', source_id)
     return {
         'schemaVersion': 1,
         'classId': int(cid),
@@ -33,8 +57,10 @@ def class_query(root, design, class_id):
                 'meaning': 'Original source evidence; it does not authorize a MOBA grant.',
             },
             'reviewedClassInput': reviewed_path,
-            'limits': ('Record-level locators only. This query does not resolve field-level '
-                       'approval clauses or certify implementation readiness.'),
+            'resolvedFieldClauseRefs': field_clause_refs,
+            'limits': ('Clause refs are matched by class and source-skill identity. They are navigational '
+                       'evidence, not proof that every target field authorizes each resolved value; '
+                       'this query does not certify implementation readiness.'),
         },
     }
 

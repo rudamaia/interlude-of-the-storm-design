@@ -25,12 +25,12 @@ For a connector-only session, use the routing table below and fetch the relevant
 | Current shared rules and exclusions | `Shared/global-design-rules.json` |
 | Archer shots, resources, selected Hawk Eye | `Shared/approval-clauses/archer.json` and `Shared/archer-design.json` |
 | Rogue / Assassin controls and Rapid Shot | `Shared/rogue-design.json` |
-| Buff provenance and exact stacking pairs | `Shared/self-buff-policy.json`, `docs/design/self-buff-approval-audit.md` |
+| Buff provenance and exact stacking pairs | `Shared/approval-clauses/self-buff-families.json`, `Shared/self-buff-policy.json`, `docs/design/self-buff-approval-audit.md` |
 | Talent reconciliation | `Shared/fighter-reconciliation-rules.json` |
 | Elf class overrides | `Shared/elven-fighter-design.json` |
 | Original skill identity/effects | `Reference/interlude-c6/index.json`, then the indicated skill shard |
 | Original acquisition and ancestry | `Shared/source-acquisitions.json`, `Shared/class-hierarchy.json` |
-| Why a design changed | Relevant section of `docs/history/decisions.md`; for the Archer 299–303 pilot, use `Shared/approval-clauses/archer.json` and run its validator |
+| Why a design changed | Relevant section of `docs/history/decisions.md`; for the Archer 299–303 and Aura/self-buff 202/203/292/303 pilots, use the matching file in `Shared/approval-clauses/` and run its validator |
 | Architecture and migration work | `docs/architecture/design-data-architecture.md` |
 
 ## Work and finish
@@ -40,6 +40,6 @@ For a connector-only session, use the routing table below and fetch the relevant
 3. Regenerate the navigation index with `python3 tools/design/context_index.py --write`. Run the checks in `tools/design/README.md`, including the wiki UI checks after building the site.
 4. Review the diff for accidental source-only grants, talent/natural confusion and historical prose leaking into current views. Commit through the GitHub connector with a checked expected branch head.
 
-The current architecture work adds navigation, freshness checks, targeted consistency fixes, a shared resolver pilot, and a bounded machine-readable clause index for Archer decisions 299–303. The clause validator covers that pilot and has overlap regressions. The clause index is not universal, and resolved class fields do not yet carry complete clause provenance. Broader field-level approval migration, complete semantic impact analysis and a certified implementation export remain **migration targets**, not completed capabilities. [The audit](../architecture/2026-12-21-consistency-audit.md) separates the observed problems from delivered fixes.
+The current architecture work adds navigation, freshness checks, targeted consistency fixes, a shared resolver pilot, and bounded machine-readable clause indexes for Archer decisions 299–303 and the Attack/Defense Aura family (202/203/292/303). The validator checks both pilots and has scoped-overlap regressions. The clause index is not universal, and resolved class fields do not yet carry complete clause provenance. Broader field-level approval migration, complete semantic impact analysis and a certified implementation export remain **migration targets**, not completed capabilities. [The audit](../architecture/2026-12-21-consistency-audit.md) separates the observed problems from delivered fixes.
 
 `handoff.md` preserves older session snapshots. Its historical “current” labels are not current state or authority over applicable approved records.

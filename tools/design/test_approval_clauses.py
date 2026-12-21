@@ -2,7 +2,7 @@ import copy
 import unittest
 from pathlib import Path
 
-from approval_clauses import CLAUSE_FILE, validate_clause_index
+from approval_clauses import load_clause_index, validate_clause_index
 
 ROOT = Path(__file__).resolve().parents[2]
 
@@ -10,25 +10,27 @@ ROOT = Path(__file__).resolve().parents[2]
 class ApprovalClauseTests(unittest.TestCase):
     def test_archer_approval_clauses_resolve_and_do_not_conflict(self):
         result = validate_clause_index(ROOT)
-        self.assertEqual(result['validatedDecisions'], [299, 300, 301, 302, 303])
-        self.assertGreater(result['targets'], result['clauses'])
+        self.assertEqual(result['validatedDecisions'], [202, 203, 292, 299, 300, 301, 302, 303])
+        self.assertEqual(result['clauses'], 9)
+        self.assertEqual(result['targets'], 14)
 
     def test_disjoint_skill_scopes_do_not_conflict(self):
         import json
-        document = json.loads((ROOT / CLAUSE_FILE).read_text())
+        document = load_clause_index(ROOT)
         clauses = {clause['decision']: clause for clause in document['clauses']}
         clauses[300]['scope']['sourceSkillIds'] = [303, 415]
         clauses[301]['scope']['sourceSkillIds'] = [416]
-        self.assertEqual(validate_clause_index(ROOT, document)['clauses'], 5)
+        self.assertEqual(validate_clause_index(ROOT, document)['clauses'], 9)
 
     def test_same_field_and_overlapping_scope_is_rejected(self):
         import json
-        document = json.loads((ROOT / CLAUSE_FILE).read_text())
-        duplicate = copy.deepcopy(document['clauses'][0])
+        document = load_clause_index(ROOT)
+        duplicate = copy.deepcopy(next(c for c in document['clauses'] if c['decision'] == 202))
         duplicate['id'] = 'decision:303:test-conflict'
         duplicate['decision'] = 303
         duplicate['historyHeading'] = 'Decision 303 — Owner correction: Rapid Shot and scope of non-stacking'
-        duplicate['scope'] = {'classIds': [9], 'sourceSkillIds': [19]}
+        duplicate['approvalKind'] = 'owner_correction'
+        duplicate['scope'] = {'classIds': [24], 'sourceSkillIds': [77]}
         document['clauses'].append(duplicate)
         with self.assertRaisesRegex(ValueError, 'conflicting clauses'):
             validate_clause_index(ROOT, document)
