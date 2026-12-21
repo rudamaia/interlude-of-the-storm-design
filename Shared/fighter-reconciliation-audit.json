@@ -218,32 +218,6 @@
     }
   ],
   "approvedTalentSets": {
-    "34": {
-      "choices": [
-        {
-          "name": "Dual Weapon Mastery",
-          "sourceId": 144
-        },
-        {
-          "designKey": "talent:martial-discipline",
-          "name": "Martial Discipline"
-        },
-        {
-          "designKey": "talent:arcane-ritual",
-          "name": "Arcane Ritual"
-        }
-      ],
-      "decisions": [
-        212,
-        231
-      ],
-      "pending": "numerical tuning of the two new specializations",
-      "retireLegacyIds": [
-        274,
-        310
-      ],
-      "tier": 25
-    },
     "106": {
       "choices": [
         {
@@ -298,6 +272,32 @@
         329
       ],
       "tier": 35
+    },
+    "34": {
+      "choices": [
+        {
+          "name": "Dual Weapon Mastery",
+          "sourceId": 144
+        },
+        {
+          "designKey": "talent:martial-discipline",
+          "name": "Martial Discipline"
+        },
+        {
+          "designKey": "talent:arcane-ritual",
+          "name": "Arcane Ritual"
+        }
+      ],
+      "decisions": [
+        212,
+        231
+      ],
+      "pending": "numerical tuning of the two new specializations",
+      "retireLegacyIds": [
+        274,
+        310
+      ],
+      "tier": 25
     }
   },
   "approvedTierAllocations": [
