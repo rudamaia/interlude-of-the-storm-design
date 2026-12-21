@@ -78,6 +78,28 @@ class DesignQueryTests(unittest.TestCase):
             self.assertEqual((slot['key'], slot['id']), ('3', 356))
             self.assertEqual([ref['decision'] for ref in refs], [191, 275])
 
+    def test_deflect_arrow_authority_maps_to_human_knight_active_slot(self):
+        for class_id in ('4', '5', '6', '90', '91'):
+            query = self.query(class_id)
+            mapped = [(pointer, refs) for pointer, refs in query['provenance']['resolvedFieldClauseRefs'].items()
+                      if pointer.startswith('/slots/') and any(ref['decision'] == 193 for ref in refs)]
+            self.assertEqual(len(mapped), 1)
+            pointer, refs = mapped[0]
+            slot = query['resolved']['slots'][int(pointer.split('/')[2])]
+            self.assertEqual((slot['key'], slot['id']), ('3', 112))
+            self.assertEqual([ref['decision'] for ref in refs], [193])
+        for class_id in ('19', '32', '99'):
+            query = self.query(class_id)
+            self.assertNotIn(193, {ref['decision'] for refs in query['provenance']['resolvedFieldClauseRefs'].values() for ref in refs})
+
+    def test_hawk_eye_is_only_projected_as_decision_302_selected_passive(self):
+        query = self.query('9')
+        refs = query['provenance']['resolvedFieldClauseRefs']['/selectedPassiveTalents/0']
+        self.assertEqual([ref['decision'] for ref in refs], [302])
+        self.assertFalse(any(ref.get('decision') in (192, 275)
+                             for values in query['provenance']['resolvedFieldClauseRefs'].values()
+                             for ref in values))
+
     def test_unknown_class_is_not_guessed(self):
         with self.assertRaisesRegex(KeyError, 'Unknown class ID: 99999'):
             self.query('99999')

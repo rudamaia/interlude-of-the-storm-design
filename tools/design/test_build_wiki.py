@@ -45,7 +45,7 @@ class WikiTests(unittest.TestCase):
 
     def test_elf_audit_bindings_and_shared_performance_rules(self):
         for cid, key, mode, sid in [
-            ('19', '3', 'tap', 112), ('21', 'W', 'hold', 112), ('22', 'Q', 'hold', 96),
+            ('22', 'Q', 'hold', 96),
             ('23', 'D', 'hold', 12), ('99', 'R', 'hold', 351),
             ('101', 'D', 'hold', 358), ('101', '4', 'tap', 355),
         ]:
@@ -229,6 +229,20 @@ class WikiTests(unittest.TestCase):
         self.assertEqual(stats['4']['2']['mp'],21)
         self.assertEqual(self.d['passiveConversions']['approvedMagnitudes']['256']['accuracy'],2)
         self.assertIn('effects',stats['141']['1'])
+
+    def test_deflect_arrow_is_selected_active_buff_only_in_approved_human_knight_lineage(self):
+        self.assertIn('lasts 60 seconds', self.d['skills']['112']['description']['HumanFighter'])
+        eligible = ('4', '5', '6', '90', '91')
+        for cid in eligible:
+            with self.subTest(class_id=cid):
+                slots = [slot for slot in self.c[cid]['slots'] if slot.get('id') == 112]
+                self.assertEqual(len(slots), 1)
+                self.assertEqual((slots[0]['key'], slots[0]['talent'], slots[0]['decision']), ('3', 112, 193))
+                self.assertTrue(slots[0]['requiresSelectedAncestorTalent'])
+                self.assertEqual(slots[0]['talentSelectionLineageClassId'], 4)
+        for cid in ('19', '20', '21', '32', '33', '34', '99', '100', '106', '107'):
+            with self.subTest(class_id=cid):
+                self.assertFalse(any(slot.get('id') == 112 for slot in self.c[cid]['slots']))
 
     def test_knight_power_strike_continuity(self):
         for cid in ('4','5'):

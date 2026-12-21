@@ -117,6 +117,23 @@ def apply_shared_archer_design(nodes, source, archer, slot_override):
         }
         c['bar'] = group_slots(slots)
 
+def apply_approved_deflect_arrow(nodes, design):
+    rule = design['humanOverrides']['deflectArrowActiveBuff']
+    eligible = {str(class_id) for class_id in rule['classIds']}
+    for cid, class_record in nodes.items():
+        slots = class_record.get('slots')
+        if slots is None:
+            continue
+        slots[:] = [slot for slot in slots if slot.get('id') != rule['sourceId']]
+        if cid in eligible:
+            slots.append({
+                'key': rule['binding'], 'id': rule['sourceId'], 'talent': rule['sourceId'],
+                'decision': rule['decision'], 'requiresSelectedAncestorTalent': True,
+                'talentSelectionLineageClassId': rule['sourceTalentClassId'],
+            })
+        class_record['bar'] = group_slots(slots)
+
+
 def resolve_design(root):
     root = Path(root)
     hierarchy = read(root, 'Shared/class-hierarchy.json')['classes']
@@ -336,6 +353,7 @@ def resolve_design(root):
         c['slots'] = slots
         c['bar'] = group_slots(slots)
     apply_shared_archer_design(nodes, source, archer, slot_override)
+    apply_approved_deflect_arrow(nodes, knight)
     excluded_symbols = set(globals_['symbolExclusion']['sourceIds'])
     for c in nodes.values():
         if c['reviewed']:

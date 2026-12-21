@@ -287,6 +287,54 @@
           ]
         }
       ]
+    },
+    {
+      "id": "decision:193:deflect-arrow-selected-active-buff",
+      "decision": 193,
+      "approvalKind": "owner_approved",
+      "historyHeading": "Decision 193 \u2014 Deflect Arrow active buff (owner approved)",
+      "scope": {
+        "classIds": [
+          4,
+          5,
+          6,
+          90,
+          91
+        ],
+        "sourceSkillIds": [
+          112
+        ]
+      },
+      "targets": [
+        {
+          "path": "Shared/knight-design.json",
+          "pointer": "/humanOverrides/deflectArrowActiveBuff",
+          "fields": [
+            "/sourceId",
+            "/sourceTalentClassId",
+            "/classIds",
+            "/binding",
+            "/requiresSelectedAncestorTalent",
+            "/durationSeconds",
+            "/reuseSeconds",
+            "/voluntaryCancel",
+            "/recurringMp",
+            "/bowVulnerabilityMultipliers",
+            "/activationMp",
+            "/sourceCastSeconds",
+            "/rankMappingMobaLevels"
+          ]
+        }
+      ],
+      "supersedes": [],
+      "resolvedOutputs": [
+        {
+          "pointerPattern": "/slots/*/id",
+          "sourceSkillIds": [
+            112
+          ]
+        }
+      ]
     }
   ]
 }

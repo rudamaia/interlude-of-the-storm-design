@@ -97,15 +97,16 @@ console.log('Neutral tree, compact passives, visible equipment, verified tattoos
 
 
 assert(!html.includes('>Free<')&&!html.includes('class="mini-key vacant"'));
-assert.equal(evalJS('compactKeys(C[4]).match(/class="mini-key"/g).length'),3);
-assert(!evalJS('compactKeys(C[4])').includes('mini-aux'));
-assert(!evalJS('renderBar(C[4])').includes('Auxiliary keys'));
+assert.equal(evalJS('compactKeys(C[4]).match(/class="mini-key"/g).length'),4);
+assert(evalJS('compactKeys(C[4])').includes('mini-aux'));
+assert(evalJS('renderBar(C[4])').includes('Auxiliary keys'));
+assert(evalJS('renderBar(C[4])').includes('Deflect Arrow'));
 assert(!evalJS('gearCards(C[92],"S")').includes('Imperial Crusader'));
 assert(evalJS('gearCards(C[88],"S")').includes('Imperial Crusader'));
 assert(evalJS('gearCards(C[90],"S")').includes('Imperial Crusader'));
 assert(evalJS('talentName(C[89],"talent:adaptive-armor-mastery:warrior")')==='Light Armor Mastery');
 assert(evalJS('talentName(C[88],"talent:adaptive-armor-mastery:warrior")')==='Armor Mastery (Light/Heavy)');
-console.log('Occupied-only bars, armor restrictions, and contextual shared talent passed');
+console.log('Approved auxiliary talent slot, armor restrictions, and contextual shared talent passed');
 
 // Progression layers resolve the same reviewed tree, without mixed content.
 for(const layer of [equipment,tattoos]){

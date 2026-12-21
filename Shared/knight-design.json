@@ -768,6 +768,44 @@
         91
       ],
       "rationale": "Dark Avenger and the third jobs need their existing four core actions; R remains reserved for third job. Do not add a new attack or change rank, power or cost."
+    },
+    "deflectArrowActiveBuff": {
+      "decision": 193,
+      "sourceId": 112,
+      "sourceTalentClassId": 4,
+      "classIds": [
+        4,
+        5,
+        6,
+        90,
+        91
+      ],
+      "binding": "3",
+      "requiresSelectedAncestorTalent": true,
+      "durationSeconds": 60,
+      "reuseSeconds": 90,
+      "voluntaryCancel": false,
+      "recurringMp": 0,
+      "bowVulnerabilityMultipliers": [
+        0.84,
+        0.76,
+        0.68,
+        0.6
+      ],
+      "activationMp": [
+        11,
+        14,
+        19,
+        22
+      ],
+      "sourceCastSeconds": 1.5,
+      "rankMappingMobaLevels": [
+        15,
+        16,
+        22,
+        24
+      ],
+      "note": "Owner-approved active buff. Supersedes the permanent passive adaptation in decision 174."
     }
   }
 }

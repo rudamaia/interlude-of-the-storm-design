@@ -24,7 +24,7 @@ id	description	target
 100	Strike an enemy with a blunt weapon to deal damage and stun them.	Enemy
 101	Fire an arrow that damages and stuns an enemy.	Enemy
 110	Root yourself to gain physical defense, magic defense and resistance to buff removal.	Self
-112	Permanently reduce damage taken from bow attacks.	Passive
+112	Temporarily reduce damage taken from bow attacks. The selected level-15 talent lasts 60 seconds, has a 90-second cooldown, cannot be canceled, and has no recurring MP cost.	Self
 113	Increase the range of your basic attacks with a bow.	Passive
 121	Temporarily increase maximum HP and heal up to the temporary cap. Only one maximum-HP bonus applies. Expiry restores your normal maximum and clamps current HP to it.	Self
 130	Battle Roar also grants temporary attack speed.	Passive
