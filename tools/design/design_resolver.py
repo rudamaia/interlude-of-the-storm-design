@@ -59,6 +59,64 @@ def source_skill_stats(root):
             if op not in effects: effects.append(op)
     return {sid:{rank:r for rank,r in ranks.items() if r} for sid,ranks in stats.items()}
 
+def slot_override(slots, bindings, decision, weapons=None):
+    for key,val in bindings.items():
+        slots[:] = [s for s in slots if s['key'] not in (key,'Hold '+key)]
+        for mode,name in (val.items() if isinstance(val,dict) else [('tap',val)]):
+            if name is None: continue
+            slot = {'key': ('Hold ' if mode=='hold' else '')+key, 'decision':decision}
+            if isinstance(name,int): slot['id']=name
+            else: slot['label']=name
+            if weapons and str(name) in weapons:
+                allowed = weapons[str(name)]
+                slot['weapons'] = [allowed] if isinstance(allowed, str) else list(allowed)
+            slots.append(slot)
+
+def apply_shared_archer_design(nodes, source, archer, slot_override):
+    # Resolve shared Archer controls after racial inheritance and legacy overlays.
+    shared_bow = archer['shared']['bowProgression']
+    for class_id in shared_bow['classIds']:
+        cid = str(class_id)
+        c = nodes[cid]
+        slots = c['slots']
+        excluded = {56, 19, 101, 343, 354, *shared_bow['excludedSourceIds']}
+        if class_id in (37, 109):
+            excluded.update(archer['darkOverrides']['excludedSourceIds'])
+            excluded.add(314)
+        slots[:] = [slot for slot in slots if slot.get('id') not in excluded]
+        third = class_id in (92, 102, 109)
+        bindings = {'Q': shared_bow['bindings']['Q'],
+                    'W': shared_bow['bindings']['W'] if third else shared_bow['bindings']['W']['tap']}
+        if class_id in (37, 109):
+            bindings['Q'] = {'tap': bindings['Q'], 'hold': 314}
+        if third:
+            tap_e = next((slot.get('id') for slot in slots if slot['key'] == 'E'), None)
+            bindings['E'] = {'tap': tap_e, **shared_bow['bindings']['E']}
+        slot_override(slots, bindings, 299, {str(sid): ['Bow'] for sid in (19, 101, 314, 343, 354)})
+        if class_id in (9, 92):
+            # Selected talent 131 has no repeatable auxiliary cast after #302.
+            slots[:] = [slot for slot in slots if slot.get('id') != 131]
+        # Decisions 300 and 301: original source rank eligibility, never a free grant to a
+        # source-ineligible class. Inherited acquisition is checked across ancestry.
+        resource = archer['shared']['resourcePassiveConversion']
+        assert class_id in resource['classIds']
+        acquired = {row[0] for ancestor in c['ancestry']
+                    for row in source['classes'].get(ancestor, [])}
+        for sid in resource['sourceIds']:
+            if sid in acquired and str(sid) not in c['natural']:
+                c['natural'].append(str(sid))
+        # Original active buttons are retired, not their source XML evidence.
+        # Leave Pain (417) and Rapid Fire (413) untouched, including unique slots.
+        # Blessing (416) is source-eligible only on Human/Elf Archer ancestry.
+        slots[:] = [slot for slot in slots if slot.get('id') not in resource['sourceIds']]
+        c['resourcePassiveRanks'] = {
+            str(sid): [(row[1], row[2], int(ancestor))
+                       for ancestor in c['ancestry']
+                       for row in source['classes'].get(ancestor, []) if row[0] == sid]
+            for sid in resource['sourceIds'] if sid in acquired
+        }
+        c['bar'] = group_slots(slots)
+
 def resolve_design(root):
     root = Path(root)
     hierarchy = read(root, 'Shared/class-hierarchy.json')['classes']
@@ -97,18 +155,6 @@ def resolve_design(root):
             parent = hierarchy[cid]['parent']
             cid = str(parent) if parent is not None else None
         return out
-    def slot_override(slots, bindings, decision, weapons=None):
-        for key,val in bindings.items():
-            slots[:] = [s for s in slots if s['key'] not in (key,'Hold '+key)]
-            for mode,name in (val.items() if isinstance(val,dict) else [('tap',val)]):
-                if name is None: continue
-                slot = {'key': ('Hold ' if mode=='hold' else '')+key, 'decision':decision}
-                if isinstance(name,int): slot['id']=name
-                else: slot['label']=name
-                if weapons and str(name) in weapons:
-                    allowed = weapons[str(name)]
-                    slot['weapons'] = [allowed] if isinstance(allowed, str) else list(allowed)
-                slots.append(slot)
     nodes = {}
     for cid, h in hierarchy.items():
         c = {**h, 'name':h['name'].replace('_',' ').title(), 'ancestry':chain(cid), 'sourceRows':source['classes'].get(cid, []), 'reviewed':cid in roster}
@@ -289,49 +335,7 @@ def resolve_design(root):
                                   'sequenceIds': sorted(members, key=source_levels.__getitem__), 'decision': decision})
         c['slots'] = slots
         c['bar'] = group_slots(slots)
-    # Resolve shared Archer controls after racial inheritance and legacy overlays.
-    shared_bow = archer['shared']['bowProgression']
-    for class_id in shared_bow['classIds']:
-        cid = str(class_id)
-        c = nodes[cid]
-        slots = c['slots']
-        excluded = {56, 19, 101, 343, 354, *shared_bow['excludedSourceIds']}
-        if class_id in (37, 109):
-            excluded.update(archer['darkOverrides']['excludedSourceIds'])
-            excluded.add(314)
-        slots[:] = [slot for slot in slots if slot.get('id') not in excluded]
-        third = class_id in (92, 102, 109)
-        bindings = {'Q': shared_bow['bindings']['Q'],
-                    'W': shared_bow['bindings']['W'] if third else shared_bow['bindings']['W']['tap']}
-        if class_id in (37, 109):
-            bindings['Q'] = {'tap': bindings['Q'], 'hold': 314}
-        if third:
-            tap_e = next((slot.get('id') for slot in slots if slot['key'] == 'E'), None)
-            bindings['E'] = {'tap': tap_e, **shared_bow['bindings']['E']}
-        slot_override(slots, bindings, 299, {str(sid): ['Bow'] for sid in (19, 101, 314, 343, 354)})
-        if class_id in (9, 92):
-            # Selected talent 131 has no repeatable auxiliary cast after #302.
-            slots[:] = [slot for slot in slots if slot.get('id') != 131]
-        # Decisions 300 and 301: original source rank eligibility, never a free grant to a
-        # source-ineligible class. Inherited acquisition is checked across ancestry.
-        resource = archer['shared']['resourcePassiveConversion']
-        assert class_id in resource['classIds']
-        acquired = {row[0] for ancestor in c['ancestry']
-                    for row in source['classes'].get(ancestor, [])}
-        for sid in resource['sourceIds']:
-            if sid in acquired and str(sid) not in c['natural']:
-                c['natural'].append(str(sid))
-        # Original active buttons are retired, not their source XML evidence.
-        # Leave Pain (417) and Rapid Fire (413) untouched, including unique slots.
-        # Blessing (416) is source-eligible only on Human/Elf Archer ancestry.
-        slots[:] = [slot for slot in slots if slot.get('id') not in resource['sourceIds']]
-        c['resourcePassiveRanks'] = {
-            str(sid): [(row[1], row[2], int(ancestor))
-                       for ancestor in c['ancestry']
-                       for row in source['classes'].get(ancestor, []) if row[0] == sid]
-            for sid in resource['sourceIds'] if sid in acquired
-        }
-        c['bar'] = group_slots(slots)
+    apply_shared_archer_design(nodes, source, archer, slot_override)
     excluded_symbols = set(globals_['symbolExclusion']['sourceIds'])
     for c in nodes.values():
         if c['reviewed']:
