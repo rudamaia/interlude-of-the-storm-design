@@ -125,6 +125,13 @@
             328,
             329
           ]
+        },
+        {
+          "pointerPattern": "/natural/*",
+          "sourceSkillIds": [
+            328,
+            329
+          ]
         }
       ]
     },

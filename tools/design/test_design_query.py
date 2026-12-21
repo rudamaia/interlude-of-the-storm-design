@@ -41,6 +41,28 @@ class DesignQueryTests(unittest.TestCase):
         self.assertIn('/slots/', '\n'.join(coverage['unmappedFieldPointers']))
         self.assertIn('does not infer approval', coverage['meaning'])
 
+    def test_decision_149_maps_natural_passives_only_in_its_human_lineage(self):
+        human_ids = ('0', '1', '2', '3', '4', '5', '6', '7', '8', '9', '88', '89', '90', '91', '92', '93')
+        for class_id in human_ids:
+            query = self.query(class_id)
+            refs = query['provenance']['resolvedFieldClauseRefs']
+            decisions = {ref['decision'] for pointer, group in refs.items()
+                         if pointer.startswith('/natural/') for ref in group}
+            self.assertIn(149, decisions, class_id)
+        dark = self.query('31')['provenance']['resolvedFieldClauseRefs']
+        self.assertNotIn(149, {ref['decision'] for pointer, group in dark.items()
+                               if pointer.startswith('/natural/') for ref in group})
+
+    def test_approved_natural_passive_rules_map_only_their_source_ids(self):
+        query = self.query('106')
+        refs = query['provenance']['resolvedFieldClauseRefs']
+        decisions_by_id = {}
+        for pointer, group in refs.items():
+            if pointer.startswith('/natural/'):
+                index = int(pointer.split('/')[-1])
+                decisions_by_id[query['resolved']['natural'][index]] = {ref['decision'] for ref in group}
+        self.assertIn(280, decisions_by_id['322'])
+
     def test_wisdom_and_health_are_natural_only_across_all_resolved_classes(self):
         forbidden = {'328', '329'}
         for cid, resolved in self.design['classes'].items():
