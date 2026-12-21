@@ -9,13 +9,13 @@ class SelfBuffPolicyTests(unittest.TestCase):
         self.assertEqual(self.p['counts']['selfAndTargetableCandidates'],89)
     def test_only_exact_approved_pairs_suppress(self):
         eligible=[(77,'physical_attack',12),(91,'physical_defense',12)]
-        both={'physical_attack':(77,12),'physical_defense':(91,12)}
+        both={77:{'family':'physical_attack','strength':12},
+              91:{'family':'physical_defense','strength':12}}
         self.assertEqual(fallback_state(eligible,set()),both)
         self.assertEqual(fallback_state(eligible,{'physical_attack','physical_defense'}),both)
-        self.assertEqual(fallback_state(eligible,set(),{1068}),{'physical_defense':(91,12)})
-        self.assertEqual(fallback_state(eligible,set(),{1040}),{'physical_attack':(77,12)})
+        self.assertEqual(fallback_state(eligible,set(),{1068}),{91:both[91]})
+        self.assertEqual(fallback_state(eligible,set(),{1040}),{77:both[77]})
         self.assertEqual(fallback_state(eligible,set(),{1068,1040}),{})
-        # Other pAtk/pDef providers are not silently approved for suppression.
         self.assertEqual(fallback_state(eligible,set(),{1007,1009}),both)
 
     def test_rapid_shot_original_strength_and_haste_stacking(self):
@@ -26,10 +26,16 @@ class SelfBuffPolicyTests(unittest.TestCase):
         self.assertTrue(rapid['preserveSourceRankAndPredicates'])
         self.assertEqual(fallback_state([(99,'physical_attack_speed',12)],
                                         {'physical_attack_speed'},{1086}),
-                         {'physical_attack_speed':(99,12)})
+                         {99:{'family':'physical_attack_speed','strength':12}})
 
-    def test_no_two_fallbacks_same_family(self):
-        self.assertEqual(fallback_state([(77,'physical_attack',6),(78,'physical_attack',7)],set()),{'physical_attack':(78,7)})
+    def test_shared_stat_does_not_imply_nonstack(self):
+        eligible=[(77,'physical_attack',8),(78,'physical_attack',20)]
+        self.assertEqual(fallback_state(eligible,set()),
+                         {77:{'family':'physical_attack','strength':8},
+                          78:{'family':'physical_attack','strength':20}})
+        self.assertEqual(fallback_state(eligible,set(),{1068}),
+                         {78:{'family':'physical_attack','strength':20}})
+
     def test_provider_mapping_might_and_haste(self):
         self.assertIn(1068,[r['sourceId'] for r in self.p['families']['physical_attack']['providers']])
         self.assertIn(1086,[r['sourceId'] for r in self.p['families']['physical_attack_speed']['providers']])
