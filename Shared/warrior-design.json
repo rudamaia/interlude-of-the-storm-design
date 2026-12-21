@@ -1265,7 +1265,7 @@
         "hold": "Sonic Focus"
       },
       "R": "Sonic Barrier",
-      "talents35": "Skill Mastery retained; Wisdom and Health replacements pending",
+      "talents35": "Skill Mastery, Dual Weapon Mastery, and adaptive Armor Mastery; Wisdom and Health are natural-only",
       "talents35Review": {
         "choices": [
           330,
@@ -1294,7 +1294,7 @@
       "E": "Provoke",
       "D": "Battle Roar",
       "R": "Earthquake",
-      "talents35": "Skill Mastery retained; Wisdom and Health replacements pending",
+      "talents35": "Skill Mastery, adaptive Armor Mastery, and Final Frenzy; Wisdom and Health are natural-only",
       "talents35Review": {
         "choices": [
           330,

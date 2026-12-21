@@ -359,6 +359,11 @@ def resolve_design(root):
         if c['reviewed']:
             c['slots'] = [slot for slot in c['slots'] if slot.get('id') not in excluded_symbols]
             c['bar'] = group_slots(c['slots'])
+    forbidden_talent_ids = {str(source_id) for source_id in globals_['naturalOnlyTalents']['sourceIds']}
+    for cid, c in nodes.items():
+        conflicting = forbidden_talent_ids.intersection(c.get('talents', []))
+        if conflicting:
+            raise ValueError(f'class {cid} selects natural-only talents: {sorted(conflicting)}')
     with (root/'fighter-gear.tsv').open() as f:
         gear=list(csv.DictReader(f,delimiter='\t'))
     return {'tattoos':read(root, 'Shared/tattoo-catalog.json'),'sourceStats':source_skill_stats(root),'gear':gear,'classes':nodes,'skills':skills,'policy':policy,'performanceCast':dancer['sequence'],'passiveConversions':globals_['passiveConversions'],'counts':{'classes':len(nodes),'reviewed':sum(c['reviewed'] for c in nodes.values()),'sourceSkills':len(source['skills'])},'decision':globals_['symbolExclusion']['decision']}

@@ -30,6 +30,16 @@ class DesignQueryTests(unittest.TestCase):
                                  'Shared/source-acquisitions.json')
                 self.assertIn('does not authorize', query['provenance']['sourceAcquisition']['meaning'])
 
+    def test_wisdom_and_health_are_natural_only_across_all_resolved_classes(self):
+        forbidden = {'328', '329'}
+        for cid, resolved in self.design['classes'].items():
+            with self.subTest(class_id=cid):
+                self.assertFalse(forbidden.intersection(resolved.get('talents', [])))
+        for cid in ('88', '89', '90', '91', '92', '93'):
+            self.assertEqual(len(self.design['classes'][cid]['talents']), 3)
+        self.assertIn('328', self.design['classes']['88']['natural'])
+        self.assertIn('329', self.design['classes']['88']['natural'])
+
     def test_reviewed_input_locator_is_present_only_for_reviewed_classes(self):
         self.assertIsNotNone(self.query('92')['provenance']['reviewedClassInput'])
         self.assertIsNone(self.query('10')['provenance']['reviewedClassInput'])

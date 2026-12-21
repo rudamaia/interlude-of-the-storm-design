@@ -28,6 +28,11 @@
         "Wisdom",
         "Health"
       ],
+      "sourceIds": [
+        328,
+        329
+      ],
+      "selectable": false,
       "preserveNatural": true
     },
     "talentUniqueness": {
