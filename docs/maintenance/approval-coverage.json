@@ -1,0 +1,1145 @@
+{
+  "schemaVersion": 1,
+  "purpose": "approval_clause_projection_coverage_not_approval_status",
+  "meaning": "A mapped field has at least one explicit clause projection. An unmapped field has no migrated clause projection; this does not infer approval, rejection or pending status.",
+  "summary": {
+    "classes": 89,
+    "resolvedFields": 2178,
+    "mappedFields": 1700,
+    "unmappedFields": 478,
+    "coveragePercent": 78.1
+  },
+  "classesById": [
+    {
+      "classId": 0,
+      "className": "Human Fighter",
+      "resolvedFieldCount": 21,
+      "mappedFieldCount": 16,
+      "unmappedFieldPointers": [
+        "/natural/0",
+        "/natural/1",
+        "/slots/0/id",
+        "/slots/1/id",
+        "/slots/2/id"
+      ]
+    },
+    {
+      "classId": 1,
+      "className": "Warrior",
+      "resolvedFieldCount": 31,
+      "mappedFieldCount": 16,
+      "unmappedFieldPointers": [
+        "/natural/0",
+        "/natural/1",
+        "/natural/2",
+        "/natural/3",
+        "/natural/4",
+        "/natural/5",
+        "/natural/6",
+        "/slots/0/id",
+        "/slots/1/id",
+        "/slots/2/id",
+        "/slots/3/id",
+        "/slots/4/id",
+        "/talents/0",
+        "/talents/1",
+        "/talents/2"
+      ]
+    },
+    {
+      "classId": 2,
+      "className": "Gladiator",
+      "resolvedFieldCount": 36,
+      "mappedFieldCount": 17,
+      "unmappedFieldPointers": [
+        "/natural/0",
+        "/natural/1",
+        "/natural/2",
+        "/natural/3",
+        "/natural/4",
+        "/natural/5",
+        "/natural/6",
+        "/natural/7",
+        "/natural/8",
+        "/natural/9",
+        "/slots/0/id",
+        "/slots/1/id",
+        "/slots/2/id",
+        "/slots/3/id",
+        "/slots/4/id",
+        "/slots/5/id",
+        "/talents/0",
+        "/talents/1",
+        "/talents/2"
+      ]
+    },
+    {
+      "classId": 3,
+      "className": "Warlord",
+      "resolvedFieldCount": 33,
+      "mappedFieldCount": 16,
+      "unmappedFieldPointers": [
+        "/natural/0",
+        "/natural/1",
+        "/natural/2",
+        "/natural/3",
+        "/natural/4",
+        "/natural/5",
+        "/natural/6",
+        "/natural/7",
+        "/slots/0/id",
+        "/slots/1/id",
+        "/slots/2/id",
+        "/slots/3/id",
+        "/slots/4/id",
+        "/slots/5/id",
+        "/talents/0",
+        "/talents/1",
+        "/talents/2"
+      ]
+    },
+    {
+      "classId": 4,
+      "className": "Human Knight",
+      "resolvedFieldCount": 31,
+      "mappedFieldCount": 17,
+      "unmappedFieldPointers": [
+        "/natural/0",
+        "/natural/1",
+        "/natural/2",
+        "/natural/3",
+        "/natural/4",
+        "/natural/5",
+        "/natural/6",
+        "/natural/7",
+        "/slots/0/id",
+        "/slots/1/id",
+        "/slots/2/id",
+        "/talents/0",
+        "/talents/1",
+        "/talents/2"
+      ]
+    },
+    {
+      "classId": 5,
+      "className": "Paladin",
+      "resolvedFieldCount": 34,
+      "mappedFieldCount": 17,
+      "unmappedFieldPointers": [
+        "/natural/0",
+        "/natural/1",
+        "/natural/2",
+        "/natural/3",
+        "/natural/4",
+        "/natural/5",
+        "/natural/6",
+        "/natural/7",
+        "/natural/8",
+        "/slots/0/id",
+        "/slots/1/id",
+        "/slots/2/id",
+        "/slots/3/id",
+        "/slots/4/id",
+        "/talents/0",
+        "/talents/1",
+        "/talents/2"
+      ]
+    },
+    {
+      "classId": 6,
+      "className": "Dark Avenger",
+      "resolvedFieldCount": 34,
+      "mappedFieldCount": 18,
+      "unmappedFieldPointers": [
+        "/natural/0",
+        "/natural/1",
+        "/natural/2",
+        "/natural/3",
+        "/natural/4",
+        "/natural/5",
+        "/natural/6",
+        "/natural/7",
+        "/natural/8",
+        "/slots/0/id",
+        "/slots/1/id",
+        "/slots/2/id",
+        "/slots/3/id",
+        "/talents/0",
+        "/talents/1",
+        "/talents/2"
+      ]
+    },
+    {
+      "classId": 7,
+      "className": "Rogue",
+      "resolvedFieldCount": 38,
+      "mappedFieldCount": 16,
+      "unmappedFieldPointers": [
+        "/natural/0",
+        "/natural/1",
+        "/natural/10",
+        "/natural/11",
+        "/natural/12",
+        "/natural/13",
+        "/natural/2",
+        "/natural/3",
+        "/natural/4",
+        "/natural/5",
+        "/natural/6",
+        "/natural/7",
+        "/natural/8",
+        "/natural/9",
+        "/slots/0/id",
+        "/slots/1/id",
+        "/slots/2/id",
+        "/slots/3/id",
+        "/slots/4/id",
+        "/talents/0",
+        "/talents/1",
+        "/talents/2"
+      ]
+    },
+    {
+      "classId": 8,
+      "className": "Treasure Hunter",
+      "resolvedFieldCount": 38,
+      "mappedFieldCount": 17,
+      "unmappedFieldPointers": [
+        "/natural/0",
+        "/natural/1",
+        "/natural/10",
+        "/natural/11",
+        "/natural/12",
+        "/natural/13",
+        "/natural/2",
+        "/natural/3",
+        "/natural/4",
+        "/natural/5",
+        "/natural/6",
+        "/natural/7",
+        "/natural/8",
+        "/natural/9",
+        "/slots/0/id",
+        "/slots/1/id",
+        "/slots/2/id",
+        "/slots/3/id",
+        "/talents/0",
+        "/talents/1",
+        "/talents/2"
+      ]
+    },
+    {
+      "classId": 9,
+      "className": "Hawkeye",
+      "resolvedFieldCount": 41,
+      "mappedFieldCount": 22,
+      "unmappedFieldPointers": [
+        "/natural/0",
+        "/natural/1",
+        "/natural/10",
+        "/natural/11",
+        "/natural/12",
+        "/natural/13",
+        "/natural/2",
+        "/natural/3",
+        "/natural/4",
+        "/natural/5",
+        "/natural/6",
+        "/natural/7",
+        "/natural/8",
+        "/natural/9",
+        "/slots/0/id",
+        "/slots/1/id",
+        "/talents/0",
+        "/talents/1",
+        "/talents/2"
+      ]
+    },
+    {
+      "classId": 10,
+      "className": "Mage",
+      "resolvedFieldCount": 15,
+      "mappedFieldCount": 15,
+      "unmappedFieldPointers": []
+    },
+    {
+      "classId": 11,
+      "className": "Wizard",
+      "resolvedFieldCount": 15,
+      "mappedFieldCount": 15,
+      "unmappedFieldPointers": []
+    },
+    {
+      "classId": 12,
+      "className": "Sorcerer",
+      "resolvedFieldCount": 15,
+      "mappedFieldCount": 15,
+      "unmappedFieldPointers": []
+    },
+    {
+      "classId": 13,
+      "className": "Necromancer",
+      "resolvedFieldCount": 15,
+      "mappedFieldCount": 15,
+      "unmappedFieldPointers": []
+    },
+    {
+      "classId": 14,
+      "className": "Warlock",
+      "resolvedFieldCount": 15,
+      "mappedFieldCount": 15,
+      "unmappedFieldPointers": []
+    },
+    {
+      "classId": 15,
+      "className": "Cleric",
+      "resolvedFieldCount": 15,
+      "mappedFieldCount": 15,
+      "unmappedFieldPointers": []
+    },
+    {
+      "classId": 16,
+      "className": "Bishop",
+      "resolvedFieldCount": 15,
+      "mappedFieldCount": 15,
+      "unmappedFieldPointers": []
+    },
+    {
+      "classId": 17,
+      "className": "Prophet",
+      "resolvedFieldCount": 15,
+      "mappedFieldCount": 15,
+      "unmappedFieldPointers": []
+    },
+    {
+      "classId": 18,
+      "className": "Elven Fighter",
+      "resolvedFieldCount": 24,
+      "mappedFieldCount": 24,
+      "unmappedFieldPointers": []
+    },
+    {
+      "classId": 19,
+      "className": "Elven Knight",
+      "resolvedFieldCount": 32,
+      "mappedFieldCount": 32,
+      "unmappedFieldPointers": []
+    },
+    {
+      "classId": 20,
+      "className": "Temple Knight",
+      "resolvedFieldCount": 37,
+      "mappedFieldCount": 37,
+      "unmappedFieldPointers": []
+    },
+    {
+      "classId": 21,
+      "className": "Swordsinger",
+      "resolvedFieldCount": 42,
+      "mappedFieldCount": 39,
+      "unmappedFieldPointers": [
+        "/talents/0",
+        "/talents/1",
+        "/talents/2"
+      ]
+    },
+    {
+      "classId": 22,
+      "className": "Elven Scout",
+      "resolvedFieldCount": 38,
+      "mappedFieldCount": 38,
+      "unmappedFieldPointers": []
+    },
+    {
+      "classId": 23,
+      "className": "Plains Walker",
+      "resolvedFieldCount": 36,
+      "mappedFieldCount": 36,
+      "unmappedFieldPointers": []
+    },
+    {
+      "classId": 24,
+      "className": "Silver Ranger",
+      "resolvedFieldCount": 39,
+      "mappedFieldCount": 39,
+      "unmappedFieldPointers": []
+    },
+    {
+      "classId": 25,
+      "className": "Elven Mage",
+      "resolvedFieldCount": 15,
+      "mappedFieldCount": 15,
+      "unmappedFieldPointers": []
+    },
+    {
+      "classId": 26,
+      "className": "Elven Wizard",
+      "resolvedFieldCount": 15,
+      "mappedFieldCount": 15,
+      "unmappedFieldPointers": []
+    },
+    {
+      "classId": 27,
+      "className": "Spellsinger",
+      "resolvedFieldCount": 15,
+      "mappedFieldCount": 15,
+      "unmappedFieldPointers": []
+    },
+    {
+      "classId": 28,
+      "className": "Elemental Summoner",
+      "resolvedFieldCount": 15,
+      "mappedFieldCount": 15,
+      "unmappedFieldPointers": []
+    },
+    {
+      "classId": 29,
+      "className": "Oracle",
+      "resolvedFieldCount": 15,
+      "mappedFieldCount": 15,
+      "unmappedFieldPointers": []
+    },
+    {
+      "classId": 30,
+      "className": "Elder",
+      "resolvedFieldCount": 15,
+      "mappedFieldCount": 15,
+      "unmappedFieldPointers": []
+    },
+    {
+      "classId": 31,
+      "className": "Dark Fighter",
+      "resolvedFieldCount": 25,
+      "mappedFieldCount": 18,
+      "unmappedFieldPointers": [
+        "/natural/0",
+        "/natural/1",
+        "/natural/2",
+        "/slots/0/id",
+        "/slots/1/id",
+        "/slots/2/id",
+        "/slots/3/id"
+      ]
+    },
+    {
+      "classId": 32,
+      "className": "Palus Knight",
+      "resolvedFieldCount": 32,
+      "mappedFieldCount": 18,
+      "unmappedFieldPointers": [
+        "/natural/0",
+        "/natural/1",
+        "/natural/2",
+        "/natural/3",
+        "/natural/4",
+        "/natural/5",
+        "/slots/0/id",
+        "/slots/1/id",
+        "/slots/2/id",
+        "/slots/3/id",
+        "/slots/4/id",
+        "/talents/0",
+        "/talents/1",
+        "/talents/2"
+      ]
+    },
+    {
+      "classId": 33,
+      "className": "Shillien Knight",
+      "resolvedFieldCount": 40,
+      "mappedFieldCount": 18,
+      "unmappedFieldPointers": [
+        "/natural/0",
+        "/natural/1",
+        "/natural/11",
+        "/natural/2",
+        "/natural/3",
+        "/natural/4",
+        "/natural/5",
+        "/natural/6",
+        "/natural/7",
+        "/natural/8",
+        "/slots/0/id",
+        "/slots/1/id",
+        "/slots/2/id",
+        "/slots/3/id",
+        "/slots/4/id",
+        "/slots/5/id",
+        "/slots/6/id",
+        "/slots/7/id",
+        "/slots/8/id",
+        "/talents/0",
+        "/talents/1",
+        "/talents/2"
+      ]
+    },
+    {
+      "classId": 34,
+      "className": "Bladedancer",
+      "resolvedFieldCount": 41,
+      "mappedFieldCount": 28,
+      "unmappedFieldPointers": [
+        "/natural/0",
+        "/natural/1",
+        "/natural/2",
+        "/natural/3",
+        "/slots/0/id",
+        "/slots/1/id",
+        "/slots/2/id",
+        "/slots/3/id",
+        "/slots/4/id",
+        "/slots/5/id",
+        "/talents/0",
+        "/talents/1",
+        "/talents/2"
+      ]
+    },
+    {
+      "classId": 35,
+      "className": "Assassin",
+      "resolvedFieldCount": 32,
+      "mappedFieldCount": 18,
+      "unmappedFieldPointers": [
+        "/natural/0",
+        "/natural/1",
+        "/natural/2",
+        "/natural/3",
+        "/natural/4",
+        "/natural/5",
+        "/natural/8",
+        "/slots/0/id",
+        "/slots/1/id",
+        "/slots/2/id",
+        "/slots/3/id",
+        "/talents/0",
+        "/talents/1",
+        "/talents/2"
+      ]
+    },
+    {
+      "classId": 36,
+      "className": "Abyss Walker",
+      "resolvedFieldCount": 34,
+      "mappedFieldCount": 18,
+      "unmappedFieldPointers": [
+        "/natural/0",
+        "/natural/1",
+        "/natural/2",
+        "/natural/3",
+        "/natural/4",
+        "/natural/5",
+        "/natural/6",
+        "/natural/9",
+        "/slots/0/id",
+        "/slots/1/id",
+        "/slots/2/id",
+        "/slots/3/id",
+        "/slots/4/id",
+        "/talents/0",
+        "/talents/1",
+        "/talents/2"
+      ]
+    },
+    {
+      "classId": 37,
+      "className": "Phantom Ranger",
+      "resolvedFieldCount": 36,
+      "mappedFieldCount": 23,
+      "unmappedFieldPointers": [
+        "/natural/0",
+        "/natural/1",
+        "/natural/2",
+        "/natural/3",
+        "/natural/4",
+        "/natural/5",
+        "/natural/6",
+        "/natural/9",
+        "/slots/0/id",
+        "/slots/1/id",
+        "/talents/0",
+        "/talents/1",
+        "/talents/2"
+      ]
+    },
+    {
+      "classId": 38,
+      "className": "Dark Mage",
+      "resolvedFieldCount": 15,
+      "mappedFieldCount": 15,
+      "unmappedFieldPointers": []
+    },
+    {
+      "classId": 39,
+      "className": "Dark Wizard",
+      "resolvedFieldCount": 15,
+      "mappedFieldCount": 15,
+      "unmappedFieldPointers": []
+    },
+    {
+      "classId": 40,
+      "className": "Spellhowler",
+      "resolvedFieldCount": 15,
+      "mappedFieldCount": 15,
+      "unmappedFieldPointers": []
+    },
+    {
+      "classId": 41,
+      "className": "Phantom Summoner",
+      "resolvedFieldCount": 15,
+      "mappedFieldCount": 15,
+      "unmappedFieldPointers": []
+    },
+    {
+      "classId": 42,
+      "className": "Shillien Oracle",
+      "resolvedFieldCount": 15,
+      "mappedFieldCount": 15,
+      "unmappedFieldPointers": []
+    },
+    {
+      "classId": 43,
+      "className": "Shillien Elder",
+      "resolvedFieldCount": 15,
+      "mappedFieldCount": 15,
+      "unmappedFieldPointers": []
+    },
+    {
+      "classId": 44,
+      "className": "Orc Fighter",
+      "resolvedFieldCount": 15,
+      "mappedFieldCount": 15,
+      "unmappedFieldPointers": []
+    },
+    {
+      "classId": 45,
+      "className": "Orc Raider",
+      "resolvedFieldCount": 15,
+      "mappedFieldCount": 15,
+      "unmappedFieldPointers": []
+    },
+    {
+      "classId": 46,
+      "className": "Destroyer",
+      "resolvedFieldCount": 15,
+      "mappedFieldCount": 15,
+      "unmappedFieldPointers": []
+    },
+    {
+      "classId": 47,
+      "className": "Orc Monk",
+      "resolvedFieldCount": 15,
+      "mappedFieldCount": 15,
+      "unmappedFieldPointers": []
+    },
+    {
+      "classId": 48,
+      "className": "Tyrant",
+      "resolvedFieldCount": 15,
+      "mappedFieldCount": 15,
+      "unmappedFieldPointers": []
+    },
+    {
+      "classId": 49,
+      "className": "Orc Mage",
+      "resolvedFieldCount": 15,
+      "mappedFieldCount": 15,
+      "unmappedFieldPointers": []
+    },
+    {
+      "classId": 50,
+      "className": "Orc Shaman",
+      "resolvedFieldCount": 15,
+      "mappedFieldCount": 15,
+      "unmappedFieldPointers": []
+    },
+    {
+      "classId": 51,
+      "className": "Overlord",
+      "resolvedFieldCount": 15,
+      "mappedFieldCount": 15,
+      "unmappedFieldPointers": []
+    },
+    {
+      "classId": 52,
+      "className": "Warcryer",
+      "resolvedFieldCount": 15,
+      "mappedFieldCount": 15,
+      "unmappedFieldPointers": []
+    },
+    {
+      "classId": 53,
+      "className": "Dwarven Fighter",
+      "resolvedFieldCount": 15,
+      "mappedFieldCount": 15,
+      "unmappedFieldPointers": []
+    },
+    {
+      "classId": 54,
+      "className": "Scavenger",
+      "resolvedFieldCount": 15,
+      "mappedFieldCount": 15,
+      "unmappedFieldPointers": []
+    },
+    {
+      "classId": 55,
+      "className": "Bounty Hunter",
+      "resolvedFieldCount": 15,
+      "mappedFieldCount": 15,
+      "unmappedFieldPointers": []
+    },
+    {
+      "classId": 56,
+      "className": "Artisan",
+      "resolvedFieldCount": 15,
+      "mappedFieldCount": 15,
+      "unmappedFieldPointers": []
+    },
+    {
+      "classId": 57,
+      "className": "Warsmith",
+      "resolvedFieldCount": 15,
+      "mappedFieldCount": 15,
+      "unmappedFieldPointers": []
+    },
+    {
+      "classId": 88,
+      "className": "Duelist",
+      "resolvedFieldCount": 42,
+      "mappedFieldCount": 17,
+      "unmappedFieldPointers": [
+        "/natural/0",
+        "/natural/1",
+        "/natural/10",
+        "/natural/11",
+        "/natural/12",
+        "/natural/13",
+        "/natural/2",
+        "/natural/3",
+        "/natural/4",
+        "/natural/5",
+        "/natural/6",
+        "/natural/7",
+        "/natural/8",
+        "/natural/9",
+        "/slots/0/id",
+        "/slots/1/id",
+        "/slots/2/id",
+        "/slots/3/id",
+        "/slots/4/id",
+        "/slots/5/id",
+        "/slots/6/id",
+        "/slots/7/id",
+        "/talents/0",
+        "/talents/1",
+        "/talents/2"
+      ]
+    },
+    {
+      "classId": 89,
+      "className": "Dreadnought",
+      "resolvedFieldCount": 38,
+      "mappedFieldCount": 16,
+      "unmappedFieldPointers": [
+        "/natural/0",
+        "/natural/1",
+        "/natural/10",
+        "/natural/11",
+        "/natural/2",
+        "/natural/3",
+        "/natural/4",
+        "/natural/5",
+        "/natural/6",
+        "/natural/7",
+        "/natural/8",
+        "/natural/9",
+        "/slots/0/id",
+        "/slots/1/id",
+        "/slots/2/id",
+        "/slots/3/id",
+        "/slots/4/id",
+        "/slots/5/id",
+        "/slots/6/id",
+        "/talents/0",
+        "/talents/1",
+        "/talents/2"
+      ]
+    },
+    {
+      "classId": 90,
+      "className": "Phoenix Knight",
+      "resolvedFieldCount": 39,
+      "mappedFieldCount": 17,
+      "unmappedFieldPointers": [
+        "/natural/0",
+        "/natural/1",
+        "/natural/10",
+        "/natural/11",
+        "/natural/2",
+        "/natural/3",
+        "/natural/4",
+        "/natural/5",
+        "/natural/6",
+        "/natural/7",
+        "/natural/8",
+        "/natural/9",
+        "/slots/0/id",
+        "/slots/1/id",
+        "/slots/2/id",
+        "/slots/3/id",
+        "/slots/4/id",
+        "/slots/5/id",
+        "/slots/6/id",
+        "/talents/0",
+        "/talents/1",
+        "/talents/2"
+      ]
+    },
+    {
+      "classId": 91,
+      "className": "Hell Knight",
+      "resolvedFieldCount": 39,
+      "mappedFieldCount": 18,
+      "unmappedFieldPointers": [
+        "/natural/0",
+        "/natural/1",
+        "/natural/10",
+        "/natural/11",
+        "/natural/2",
+        "/natural/3",
+        "/natural/4",
+        "/natural/5",
+        "/natural/6",
+        "/natural/7",
+        "/natural/8",
+        "/natural/9",
+        "/slots/0/id",
+        "/slots/1/id",
+        "/slots/2/id",
+        "/slots/3/id",
+        "/slots/4/id",
+        "/slots/5/id",
+        "/talents/0",
+        "/talents/1",
+        "/talents/2"
+      ]
+    },
+    {
+      "classId": 92,
+      "className": "Sagittarius",
+      "resolvedFieldCount": 45,
+      "mappedFieldCount": 23,
+      "unmappedFieldPointers": [
+        "/natural/0",
+        "/natural/1",
+        "/natural/10",
+        "/natural/11",
+        "/natural/12",
+        "/natural/13",
+        "/natural/14",
+        "/natural/15",
+        "/natural/16",
+        "/natural/2",
+        "/natural/3",
+        "/natural/4",
+        "/natural/5",
+        "/natural/6",
+        "/natural/7",
+        "/natural/8",
+        "/natural/9",
+        "/slots/0/id",
+        "/slots/1/id",
+        "/talents/0",
+        "/talents/1",
+        "/talents/2"
+      ]
+    },
+    {
+      "classId": 93,
+      "className": "Adventurer",
+      "resolvedFieldCount": 42,
+      "mappedFieldCount": 17,
+      "unmappedFieldPointers": [
+        "/natural/0",
+        "/natural/1",
+        "/natural/10",
+        "/natural/11",
+        "/natural/12",
+        "/natural/13",
+        "/natural/14",
+        "/natural/15",
+        "/natural/16",
+        "/natural/2",
+        "/natural/3",
+        "/natural/4",
+        "/natural/5",
+        "/natural/6",
+        "/natural/7",
+        "/natural/8",
+        "/natural/9",
+        "/slots/0/id",
+        "/slots/1/id",
+        "/slots/2/id",
+        "/slots/3/id",
+        "/slots/4/id",
+        "/talents/0",
+        "/talents/1",
+        "/talents/2"
+      ]
+    },
+    {
+      "classId": 94,
+      "className": "Archmage",
+      "resolvedFieldCount": 15,
+      "mappedFieldCount": 15,
+      "unmappedFieldPointers": []
+    },
+    {
+      "classId": 95,
+      "className": "Soultaker",
+      "resolvedFieldCount": 15,
+      "mappedFieldCount": 15,
+      "unmappedFieldPointers": []
+    },
+    {
+      "classId": 96,
+      "className": "Arcana Lord",
+      "resolvedFieldCount": 15,
+      "mappedFieldCount": 15,
+      "unmappedFieldPointers": []
+    },
+    {
+      "classId": 97,
+      "className": "Cardinal",
+      "resolvedFieldCount": 15,
+      "mappedFieldCount": 15,
+      "unmappedFieldPointers": []
+    },
+    {
+      "classId": 98,
+      "className": "Hierophant",
+      "resolvedFieldCount": 15,
+      "mappedFieldCount": 15,
+      "unmappedFieldPointers": []
+    },
+    {
+      "classId": 99,
+      "className": "Eva's Templar",
+      "resolvedFieldCount": 44,
+      "mappedFieldCount": 43,
+      "unmappedFieldPointers": [
+        "/talents/2"
+      ]
+    },
+    {
+      "classId": 100,
+      "className": "Sword Muse",
+      "resolvedFieldCount": 50,
+      "mappedFieldCount": 49,
+      "unmappedFieldPointers": [
+        "/talents/2"
+      ]
+    },
+    {
+      "classId": 101,
+      "className": "Wind Rider",
+      "resolvedFieldCount": 41,
+      "mappedFieldCount": 41,
+      "unmappedFieldPointers": []
+    },
+    {
+      "classId": 102,
+      "className": "Moonlight Sentinel",
+      "resolvedFieldCount": 45,
+      "mappedFieldCount": 45,
+      "unmappedFieldPointers": []
+    },
+    {
+      "classId": 103,
+      "className": "Mystic Muse",
+      "resolvedFieldCount": 15,
+      "mappedFieldCount": 15,
+      "unmappedFieldPointers": []
+    },
+    {
+      "classId": 104,
+      "className": "Elemental Master",
+      "resolvedFieldCount": 15,
+      "mappedFieldCount": 15,
+      "unmappedFieldPointers": []
+    },
+    {
+      "classId": 105,
+      "className": "Eva Saint",
+      "resolvedFieldCount": 15,
+      "mappedFieldCount": 15,
+      "unmappedFieldPointers": []
+    },
+    {
+      "classId": 106,
+      "className": "Shillien Templar",
+      "resolvedFieldCount": 42,
+      "mappedFieldCount": 18,
+      "unmappedFieldPointers": [
+        "/natural/0",
+        "/natural/1",
+        "/natural/12",
+        "/natural/2",
+        "/natural/3",
+        "/natural/4",
+        "/natural/5",
+        "/natural/6",
+        "/natural/7",
+        "/natural/8",
+        "/natural/9",
+        "/slots/0/id",
+        "/slots/1/id",
+        "/slots/2/id",
+        "/slots/3/id",
+        "/slots/4/id",
+        "/slots/5/id",
+        "/slots/6/id",
+        "/slots/7/id",
+        "/slots/8/id",
+        "/slots/9/id",
+        "/talents/0",
+        "/talents/1",
+        "/talents/2"
+      ]
+    },
+    {
+      "classId": 107,
+      "className": "Spectral Dancer",
+      "resolvedFieldCount": 45,
+      "mappedFieldCount": 29,
+      "unmappedFieldPointers": [
+        "/natural/0",
+        "/natural/1",
+        "/natural/2",
+        "/natural/3",
+        "/natural/4",
+        "/slots/0/id",
+        "/slots/1/id",
+        "/slots/2/id",
+        "/slots/3/id",
+        "/slots/4/id",
+        "/slots/5/id",
+        "/slots/6/id",
+        "/slots/7/id",
+        "/talents/0",
+        "/talents/1",
+        "/talents/2"
+      ]
+    },
+    {
+      "classId": 108,
+      "className": "Ghost Hunter",
+      "resolvedFieldCount": 36,
+      "mappedFieldCount": 18,
+      "unmappedFieldPointers": [
+        "/natural/0",
+        "/natural/1",
+        "/natural/10",
+        "/natural/2",
+        "/natural/3",
+        "/natural/4",
+        "/natural/5",
+        "/natural/6",
+        "/natural/7",
+        "/slots/0/id",
+        "/slots/1/id",
+        "/slots/2/id",
+        "/slots/3/id",
+        "/slots/4/id",
+        "/slots/5/id",
+        "/talents/0",
+        "/talents/1",
+        "/talents/2"
+      ]
+    },
+    {
+      "classId": 109,
+      "className": "Ghost Sentinel",
+      "resolvedFieldCount": 40,
+      "mappedFieldCount": 26,
+      "unmappedFieldPointers": [
+        "/natural/0",
+        "/natural/1",
+        "/natural/10",
+        "/natural/2",
+        "/natural/3",
+        "/natural/4",
+        "/natural/5",
+        "/natural/6",
+        "/natural/7",
+        "/slots/0/id",
+        "/slots/1/id",
+        "/talents/0",
+        "/talents/1",
+        "/talents/2"
+      ]
+    },
+    {
+      "classId": 110,
+      "className": "Storm Screamer",
+      "resolvedFieldCount": 15,
+      "mappedFieldCount": 15,
+      "unmappedFieldPointers": []
+    },
+    {
+      "classId": 111,
+      "className": "Spectral Master",
+      "resolvedFieldCount": 15,
+      "mappedFieldCount": 15,
+      "unmappedFieldPointers": []
+    },
+    {
+      "classId": 112,
+      "className": "Shillien Saint",
+      "resolvedFieldCount": 15,
+      "mappedFieldCount": 15,
+      "unmappedFieldPointers": []
+    },
+    {
+      "classId": 113,
+      "className": "Titan",
+      "resolvedFieldCount": 15,
+      "mappedFieldCount": 15,
+      "unmappedFieldPointers": []
+    },
+    {
+      "classId": 114,
+      "className": "Grand Khavatari",
+      "resolvedFieldCount": 15,
+      "mappedFieldCount": 15,
+      "unmappedFieldPointers": []
+    },
+    {
+      "classId": 115,
+      "className": "Dominator",
+      "resolvedFieldCount": 15,
+      "mappedFieldCount": 15,
+      "unmappedFieldPointers": []
+    },
+    {
+      "classId": 116,
+      "className": "Doomcryer",
+      "resolvedFieldCount": 15,
+      "mappedFieldCount": 15,
+      "unmappedFieldPointers": []
+    },
+    {
+      "classId": 117,
+      "className": "Fortune Seeker",
+      "resolvedFieldCount": 15,
+      "mappedFieldCount": 15,
+      "unmappedFieldPointers": []
+    },
+    {
+      "classId": 118,
+      "className": "Maestro",
+      "resolvedFieldCount": 15,
+      "mappedFieldCount": 15,
+      "unmappedFieldPointers": []
+    }
+  ]
+}

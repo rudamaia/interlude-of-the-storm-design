@@ -113,9 +113,10 @@ Preserve known-correct current output while extracting the resolver, with semant
 |---|---|---|
 | Skill identity/source map | Where are skill 416 and its original ranks? | A locator is not a grant. |
 | Class ancestry map | What does Ghost Sentinel inherit and where are its overrides? | Original ancestry is separate from approved kit composition. |
-| Decision-clause map | What fields did decision 303 authorize? | The first version locates headings; clause semantics require migration. |
+| Decision-clause map | What fields did decision 303 authorize? | Explicit projections are validated; unprojected approvals remain visible. |
 | Reverse dependency map | Which classes, views and tests can this change affect? | Discovered references are labeled; incomplete coverage must be visible. |
 | Pending-work map | Is this blocked by approval, research, values or level mapping? | Pending work is typed and tied to entities, not copied into every document. |
+| Approval coverage map | Which current class fields have explicit migrated projections? | Missing projection is not interpreted as missing approval. |
 | Editing/authority map | Which record should I edit, and what must be regenerated? | Navigation has no independent gameplay values. |
 
 The current `context_index.py` provides the first navigation layer: stable-ID lookups, original evidence locations, class and decision references, bounded responses and freshness checking. It deliberately does not claim complete semantic impact or resolved approval precedence.
@@ -124,7 +125,7 @@ Each index build must be reproducible from declared inputs, including the genera
 
 Use file paths and JSON Pointers for precise JSON locations. JSON Pointer is defined by [RFC 6901](https://www.rfc-editor.org/rfc/rfc6901). Markdown heading/line locators are tied to the input fingerprint and are navigation evidence, not durable clause identities.
 
-The class query reports which effective fields have a migrated clause projection and lists the unmapped pointers without inferring an approval state. The target context response should distinguish: current resolved facts, supporting approvals, original evidence, historical alternatives, unresolved items and likely affected consumers. Bound the default output; provide more detail explicitly. For an ambiguous request, expose the ambiguity instead of picking a skill by name.
+The class query reports which effective fields have a migrated clause projection and lists the unmapped pointers without inferring an approval state. `tools/design/approval_coverage.py` regenerates the repository-wide per-class coverage map and CI checks it for freshness. The target context response should distinguish: current resolved facts, supporting approvals, original evidence, historical alternatives, unresolved items and likely affected consumers. Bound the default output; provide more detail explicitly. For an ambiguous request, expose the ambiguity instead of picking a skill by name.
 
 ## 7. Maintenance protocol for agents
 
