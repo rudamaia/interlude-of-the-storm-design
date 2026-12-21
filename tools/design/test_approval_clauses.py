@@ -11,7 +11,7 @@ class ApprovalClauseTests(unittest.TestCase):
     def test_archer_approval_clauses_resolve_and_do_not_conflict(self):
         result = validate_clause_index(ROOT)
         self.assertEqual(result['validatedDecisions'], [202, 203, 292, 299, 300, 301, 302, 303])
-        self.assertEqual(result['clauses'], 9)
+        self.assertEqual(result['clauses'], 10)
         self.assertEqual(result['targets'], 14)
 
     def test_disjoint_skill_scopes_do_not_conflict(self):
@@ -20,7 +20,7 @@ class ApprovalClauseTests(unittest.TestCase):
         clauses = {clause['decision']: clause for clause in document['clauses']}
         clauses[300]['scope']['sourceSkillIds'] = [303, 415]
         clauses[301]['scope']['sourceSkillIds'] = [416]
-        self.assertEqual(validate_clause_index(ROOT, document)['clauses'], 9)
+        self.assertEqual(validate_clause_index(ROOT, document)['clauses'], 10)
 
     def test_same_field_and_overlapping_scope_is_rejected(self):
         import json

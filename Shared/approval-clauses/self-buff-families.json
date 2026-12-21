@@ -58,14 +58,13 @@
       "supersedes": []
     },
     {
-      "id": "decision:292:approved-aura-passive-conversion",
+      "id": "decision:292:attack-aura-passive-conversion",
       "decision": 292,
       "approvalKind": "owner_directed_delegated",
       "historyHeading": "292 — Shared self-buff fallback families (owner-directed, details delegated)",
       "scope": {
         "sourceSkillIds": [
-          77,
-          91
+          77
         ],
         "classIdsRef": {
           "path": "Shared/self-buff-policy.json",
@@ -83,7 +82,25 @@
             "/binding",
             "/gate"
           ]
-        },
+        }
+      ],
+      "supersedes": []
+    },
+    {
+      "id": "decision:292:defense-aura-passive-conversion",
+      "decision": 292,
+      "approvalKind": "owner_directed_delegated",
+      "historyHeading": "292 — Shared self-buff fallback families (owner-directed, details delegated)",
+      "scope": {
+        "sourceSkillIds": [
+          91
+        ],
+        "classIdsRef": {
+          "path": "Shared/self-buff-policy.json",
+          "pointer": "/fallbacks/91/reviewedClassIds"
+        }
+      },
+      "targets": [
         {
           "path": "Shared/self-buff-policy.json",
           "pointer": "/fallbacks/91",
