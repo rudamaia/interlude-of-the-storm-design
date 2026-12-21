@@ -18,6 +18,7 @@ class ApprovalCoverageTests(unittest.TestCase):
             'mappedFields': 1700,
             'unmappedFields': 478,
             'coveragePercent': 78.1,
+            'unmappedByFieldType': {'natural': 259, 'slots': 139, 'talents': 80},
         })
         self.assertIn('not infer approval', report['meaning'])
         self.assertEqual(len(report['classesById']), 89)

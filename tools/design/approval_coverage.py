@@ -1,5 +1,6 @@
 """Generate a per-class map of resolved fields with clause projections."""
 import argparse
+from collections import Counter
 import json
 from pathlib import Path
 
@@ -27,6 +28,10 @@ def render_report(root=ROOT):
         })
     total = sum(item['resolvedFieldCount'] for item in classes)
     mapped = sum(item['mappedFieldCount'] for item in classes)
+    unmapped_by_field_type = Counter(
+        pointer.strip('/').split('/')[0]
+        for item in classes for pointer in item['unmappedFieldPointers']
+    )
     report = {
         'schemaVersion': 1,
         'purpose': 'approval_clause_projection_coverage_not_approval_status',
@@ -37,6 +42,7 @@ def render_report(root=ROOT):
             'mappedFields': mapped,
             'unmappedFields': total - mapped,
             'coveragePercent': round(100 * mapped / total, 1) if total else 0.0,
+            'unmappedByFieldType': dict(sorted(unmapped_by_field_type.items())),
         },
         'classesById': sorted(classes, key=lambda item: item['classId']),
     }
