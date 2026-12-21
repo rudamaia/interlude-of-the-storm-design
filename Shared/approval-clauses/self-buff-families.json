@@ -214,6 +214,79 @@
           ]
         }
       ]
+    },
+    {
+      "id": "decision:191:focus-chance-active-buff",
+      "decision": 191,
+      "approvalKind": "owner_approved",
+      "historyHeading": "Decision 191 \u2014 Focus Chance active buff (owner approved)",
+      "scope": {
+        "classIds": [
+          8,
+          93
+        ],
+        "sourceSkillIds": [
+          356
+        ]
+      },
+      "targets": [
+        {
+          "path": "Shared/fighter-reconciliation-rules.json",
+          "pointer": "/approvedSourceAncestryExceptions/2",
+          "fields": [
+            "/classId",
+            "/skillId",
+            "/role",
+            "/decisions",
+            "/disposition"
+          ]
+        }
+      ],
+      "supersedes": [],
+      "resolvedOutputs": [
+        {
+          "pointerPattern": "/slots/*/id",
+          "sourceSkillIds": [
+            356
+          ]
+        }
+      ]
+    },
+    {
+      "id": "decision:275:focus-chance-auxiliary-three",
+      "decision": 275,
+      "approvalKind": "owner_approved",
+      "historyHeading": "Decision 275 \u2014 Shared Accuracy and Human Rogue auxiliary inputs (owner approved option A)",
+      "scope": {
+        "classIds": [
+          8,
+          93
+        ],
+        "sourceSkillIds": [
+          356
+        ]
+      },
+      "targets": [
+        {
+          "path": "Shared/rogue-design.json",
+          "pointer": "/approvedAuxiliaryBindings/classSpecificBuffs/0",
+          "fields": [
+            "/sourceId",
+            "/classIds",
+            "/auxiliary",
+            "/requiresSelectedTalent"
+          ]
+        }
+      ],
+      "supersedes": [],
+      "resolvedOutputs": [
+        {
+          "pointerPattern": "/slots/*/id",
+          "sourceSkillIds": [
+            356
+          ]
+        }
+      ]
     }
   ]
 }

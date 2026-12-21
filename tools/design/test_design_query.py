@@ -67,6 +67,17 @@ class DesignQueryTests(unittest.TestCase):
             self.assertEqual((slot['key'], slot['id']), ('1', 86))
             self.assertEqual([ref['decision'] for ref in refs], [190])
 
+    def test_focus_chance_retains_active_buff_and_uses_decision_275_slot(self):
+        for class_id in ('8', '93'):
+            query = self.query(class_id)
+            mapped = [(pointer, refs) for pointer, refs in query['provenance']['resolvedFieldClauseRefs'].items()
+                      if pointer.startswith('/slots/') and any(ref['decision'] == 191 for ref in refs)]
+            self.assertEqual(len(mapped), 1)
+            pointer, refs = mapped[0]
+            slot = query['resolved']['slots'][int(pointer.split('/')[2])]
+            self.assertEqual((slot['key'], slot['id']), ('3', 356))
+            self.assertEqual([ref['decision'] for ref in refs], [191, 275])
+
     def test_unknown_class_is_not_guessed(self):
         with self.assertRaisesRegex(KeyError, 'Unknown class ID: 99999'):
             self.query('99999')
