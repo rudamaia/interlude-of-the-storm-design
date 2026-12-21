@@ -356,6 +356,13 @@ def resolve_design(root):
     apply_approved_deflect_arrow(nodes, knight)
     excluded_symbols = set(globals_['symbolExclusion']['sourceIds'])
     for c in nodes.values():
+        natural_only = globals_['naturalOnlyTalents']
+        c['selectionConstraints'] = [{
+            'kind': 'excluded_talents',
+            'decision': natural_only['decision'],
+            'sourceSkillIds': list(natural_only['sourceIds']),
+            'preserveNatural': natural_only['preserveNatural'],
+        }]
         if c['reviewed']:
             c['slots'] = [slot for slot in c['slots'] if slot.get('id') not in excluded_symbols]
             c['bar'] = group_slots(c['slots'])

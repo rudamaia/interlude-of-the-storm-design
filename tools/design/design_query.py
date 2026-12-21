@@ -43,6 +43,9 @@ def class_query(root, design, class_id, validated_clauses=None):
             add_field_refs(f'/slots/{index}/id', slot['id'])
     for index, source_id in enumerate(resolved.get('selectedPassiveTalents', [])):
         add_field_refs(f'/selectedPassiveTalents/{index}', source_id)
+    for index, constraint in enumerate(resolved.get('selectionConstraints', [])):
+        for source_index, source_id in enumerate(constraint.get('sourceSkillIds', [])):
+            add_field_refs(f'/selectionConstraints/{index}/sourceSkillIds/{source_index}', source_id)
     return {
         'schemaVersion': 1,
         'classId': int(cid),

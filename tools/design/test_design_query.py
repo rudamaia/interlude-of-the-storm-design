@@ -40,6 +40,19 @@ class DesignQueryTests(unittest.TestCase):
         self.assertIn('328', self.design['classes']['88']['natural'])
         self.assertIn('329', self.design['classes']['88']['natural'])
 
+    def test_global_wisdom_health_exclusion_has_resolved_clause_provenance(self):
+        for class_id in ('10', '88', '93'):
+            query = self.query(class_id)
+            constraints = query['resolved'].get('selectionConstraints', [])
+            self.assertEqual(len(constraints), 1)
+            self.assertEqual(constraints[0]['decision'], 232)
+            self.assertEqual(constraints[0]['sourceSkillIds'], [328, 329])
+            refs = [ref for pointer, group in query['provenance']['resolvedFieldClauseRefs'].items()
+                    if pointer.startswith('/selectionConstraints/') for ref in group]
+            self.assertEqual({ref['decision'] for ref in refs}, {232})
+            self.assertNotIn(232, {clause['decision']
+                                   for clause in query['provenance']['unprojectedApprovalClauses']})
+
     def test_reviewed_input_locator_is_present_only_for_reviewed_classes(self):
         self.assertIsNotNone(self.query('92')['provenance']['reviewedClassInput'])
         self.assertIsNone(self.query('10')['provenance']['reviewedClassInput'])

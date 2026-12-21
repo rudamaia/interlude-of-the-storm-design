@@ -1,0 +1,132 @@
+{
+  "schemaVersion": 1,
+  "status": "global_rule_authority_clauses",
+  "scope": "Global design rules that resolve as explicit class constraints.",
+  "clauses": [
+    {
+      "id": "decision:232:global-natural-only-wisdom-health",
+      "decision": 232,
+      "approvalKind": "owner_approved",
+      "historyHeading": "Decision 232 — Wisdom and Health talent eligibility (owner approved, option B)",
+      "scope": {
+        "classIds": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40,
+          41,
+          42,
+          43,
+          44,
+          45,
+          46,
+          47,
+          48,
+          49,
+          50,
+          51,
+          52,
+          53,
+          54,
+          55,
+          56,
+          57,
+          88,
+          89,
+          90,
+          91,
+          92,
+          93,
+          94,
+          95,
+          96,
+          97,
+          98,
+          99,
+          100,
+          101,
+          102,
+          103,
+          104,
+          105,
+          106,
+          107,
+          108,
+          109,
+          110,
+          111,
+          112,
+          113,
+          114,
+          115,
+          116,
+          117,
+          118
+        ],
+        "sourceSkillIds": [
+          328,
+          329
+        ]
+      },
+      "targets": [
+        {
+          "path": "Shared/global-design-rules.json",
+          "pointer": "/rules/naturalOnlyTalents",
+          "fields": [
+            "/decision",
+            "/sourceIds",
+            "/selectable",
+            "/preserveNatural"
+          ]
+        }
+      ],
+      "supersedes": [],
+      "resolvedOutputs": [
+        {
+          "pointerPattern": "/selectionConstraints/*/sourceSkillIds/*",
+          "sourceSkillIds": [
+            328,
+            329
+          ]
+        }
+      ]
+    }
+  ]
+}
