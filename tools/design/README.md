@@ -28,4 +28,10 @@ The `fighter_*` reference calculators still represent historical numerical model
 
 ## Shared design resolver
 
-`tools/design/design_resolver.py` exposes `resolve_design(repository_root)`, which composes the current shared design records and original source evidence into stable class, skill, talent, binding, equipment and policy data. The wiki calls this module; `build_wiki.build_data()` remains a compatibility wrapper. This is the first extraction step, not yet a complete semantic resolver: some legacy composition and wiki-shaped fields remain, and provenance-aware conflict handling and consumer parity are still migration work.
+`tools/design/design_resolver.py` exposes `resolve_design(repository_root)`, which composes the current shared design records and original source evidence into class, skill, talent, binding, equipment and policy data. The wiki calls this module; `build_wiki.build_data()` remains a compatibility wrapper. A second, non-wiki consumer can query one class with `python3 tools/design/design_query.py --class-id 92`. It returns the same resolved class record plus source locators and an explicit warning that source eligibility is not approval.
+
+This is still a partial semantic resolver: legacy composition and wiki-shaped fields remain, and record-level locators do not establish field-level approval provenance. Conflict handling and approval-clause migration remain open.
+
+```sh
+python3 tools/design/design_query.py --class-id 92
+```
