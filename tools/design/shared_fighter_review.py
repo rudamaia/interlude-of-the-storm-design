@@ -117,7 +117,10 @@ def compile_review(root):
                    {"sourceId": 256, "auxiliary": None, "whenEligible": True, "conversionDecision":280} and
                    approved_aux["classSpecificBuffs"] == [
                        {"sourceId": 356, "classIds": [8,93], "auxiliary": 3, "requiresSelectedTalent": True},
-                       {"sourceId": 131, "classIds": [9,92], "auxiliary": 3, "requiresSelectedTalent": True}] and
+                       {"sourceId": 131, "classIds": [9,92], "auxiliary": None,
+                        "requiresSelectedTalent": True, "historicalAuxiliary": 3,
+                        "operation": "selected_talent_passive", "conversionDecision": 302,
+                        "preserveBothSourceEffectAndPenalty": True}] and
                    approved_aux["preserveEffectsCostsAndEligibility"] and
                    len(rogue["resolvedControlConflicts"]) == 5 and
                    [x["resolutionDecision"] for x in rogue["resolvedControlConflicts"]] == [275,275,276,277,278],
@@ -140,7 +143,7 @@ def compile_review(root):
                        for cid, ids in [(7,[16,56,96,101]),(35,[16,56,101])] for sid in ids),
                    "approved Rogue Q/W input mapping changed")
     rapid = rogue["approvedRapidShot"]
-    shared.require(rapid["decision"] == 278 and rapid["revision"] == 3 and rapid["conversionDecision"] == 292 and
+    shared.require(rapid["decision"] == 278 and rapid["revision"] == 3 and rapid["conversionDecision"] == 303 and rapid["sourceRankBonusesPercent"] == [8,12] and rapid["stacksWithHaste"] and
                    rapid["bindings"] == {"7":{"D":{}},"35":{"D":{}}} and
                    rapid["requiresBow"] and rapid["naturalAcquisition"] and rapid["holdDEmpty"] and
                    rapid["noAutomaticDescendantOverrides"] and
