@@ -355,6 +355,29 @@ def resolve_design(root):
     apply_shared_archer_design(nodes, source, archer, slot_override)
     apply_approved_deflect_arrow(nodes, knight)
     excluded_symbols = set(globals_['symbolExclusion']['sourceIds'])
+    uniqueness = globals_['talentUniqueness']
+    family_source_ids = {int(source_id)
+                         for members in uniqueness['selectedEffectFamilies'].values()
+                         for source_id in members}
+    for cid, c in nodes.items():
+        lineage_offers = {}
+        for ancestor_id in c.get('ancestry', [cid]):
+            for source_id in nodes[ancestor_id].get('talents', []):
+                if source_id.isdigit():
+                    lineage_offers.setdefault(source_id, []).append(ancestor_id)
+        repeated_identities = {source_id: offer_classes for source_id, offer_classes in lineage_offers.items()
+                               if len(offer_classes) > 1}
+        if repeated_identities:
+            raise ValueError(f'class {cid} repeats talent identities across its ancestry: '
+                             f'{repeated_identities}')
+        offered = {source_id for ancestor_id in c.get('ancestry', [cid])
+                   for source_id in nodes[ancestor_id].get('talents', [])
+                   if source_id.isdigit() and int(source_id) in family_source_ids}
+        for family, members in uniqueness['selectedEffectFamilies'].items():
+            duplicate_offers = offered.intersection(map(str, members))
+            if len(duplicate_offers) > 1:
+                raise ValueError(f'class {cid} offers repeated {family} talent specializations: '
+                                 f'{sorted(duplicate_offers)}')
     for c in nodes.values():
         natural_only = globals_['naturalOnlyTalents']
         c['selectionConstraints'] = [{
@@ -362,6 +385,12 @@ def resolve_design(root):
             'decision': natural_only['decision'],
             'sourceSkillIds': list(natural_only['sourceIds']),
             'preserveNatural': natural_only['preserveNatural'],
+        }, {
+            'kind': 'unique_talent_effect_family',
+            'decision': uniqueness['decision'],
+            'sourceSkillIds': sorted(family_source_ids),
+            'effectFamilies': uniqueness['selectedEffectFamilies'],
+            'naturalRanksExempt': uniqueness['naturalRanksExempt'],
         }]
         if c['reviewed']:
             c['slots'] = [slot for slot in c['slots'] if slot.get('id') not in excluded_symbols]

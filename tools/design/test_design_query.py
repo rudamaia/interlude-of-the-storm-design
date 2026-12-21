@@ -35,6 +35,8 @@ class DesignQueryTests(unittest.TestCase):
         for cid, resolved in self.design['classes'].items():
             with self.subTest(class_id=cid):
                 self.assertFalse(forbidden.intersection(resolved.get('talents', [])))
+                exclusion = next(item for item in resolved['selectionConstraints'] if item['decision'] == 232)
+                self.assertEqual(exclusion['sourceSkillIds'], [328, 329])
         for cid in ('88', '89', '90', '91', '92', '93'):
             self.assertEqual(len(self.design['classes'][cid]['talents']), 3)
         self.assertIn('328', self.design['classes']['88']['natural'])
@@ -43,15 +45,29 @@ class DesignQueryTests(unittest.TestCase):
     def test_global_wisdom_health_exclusion_has_resolved_clause_provenance(self):
         for class_id in ('10', '88', '93'):
             query = self.query(class_id)
-            constraints = query['resolved'].get('selectionConstraints', [])
-            self.assertEqual(len(constraints), 1)
-            self.assertEqual(constraints[0]['decision'], 232)
-            self.assertEqual(constraints[0]['sourceSkillIds'], [328, 329])
+            constraints = {item['decision']: item for item in query['resolved'].get('selectionConstraints', [])}
+            self.assertEqual(constraints[232]['sourceSkillIds'], [328, 329])
             refs = [ref for pointer, group in query['provenance']['resolvedFieldClauseRefs'].items()
                     if pointer.startswith('/selectionConstraints/') for ref in group]
-            self.assertEqual({ref['decision'] for ref in refs}, {232})
+            self.assertIn(232, {ref['decision'] for ref in refs})
             self.assertNotIn(232, {clause['decision']
                                    for clause in query['provenance']['unprojectedApprovalClauses']})
+
+    def test_global_talent_uniqueness_is_enforced_and_projected(self):
+        rules = json.loads((ROOT / 'Shared/global-design-rules.json').read_text())['rules']['talentUniqueness']
+        families = rules['selectedEffectFamilies']
+        for cid, resolved in self.design['classes'].items():
+            ancestry_offers = {source_id for ancestor in resolved['ancestry']
+                               for source_id in self.design['classes'][str(ancestor)].get('talents', [])}
+            for family, members in families.items():
+                self.assertLessEqual(len(ancestry_offers.intersection(map(str, members))), 1,
+                                     f'{cid} repeats talent family {family}')
+            constraint = next(item for item in resolved['selectionConstraints'] if item['decision'] == 234)
+            self.assertEqual(constraint['effectFamilies'], families)
+        query = self.query('36')
+        refs = [ref for pointer, group in query['provenance']['resolvedFieldClauseRefs'].items()
+                if pointer.startswith('/selectionConstraints/') for ref in group]
+        self.assertIn(234, {ref['decision'] for ref in refs})
 
     def test_reviewed_input_locator_is_present_only_for_reviewed_classes(self):
         self.assertIsNotNone(self.query('92')['provenance']['reviewedClassInput'])
