@@ -1,0 +1,154 @@
+"""Validate the migrated field-scoped Archer approval clause index."""
+import argparse
+import json
+import re
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+CLAUSE_FILE = 'Shared/approval-clauses/archer.json'
+
+
+def pointer_get(value, pointer):
+    if pointer == '':
+        return value
+    if not pointer.startswith('/'):
+        raise ValueError(f'Invalid JSON Pointer: {pointer}')
+    current = value
+    for raw in pointer[1:].split('/'):
+        if re.search(r'~(?![01])', raw):
+            raise ValueError(f'Invalid JSON Pointer escape: {pointer}')
+        part = raw.replace('~1', '/').replace('~0', '~')
+        if isinstance(current, list):
+            if not part.isdecimal() or (part.startswith('0') and part != '0'):
+                raise KeyError(pointer)
+            current = current[int(part)]
+        else:
+            current = current[part]
+    return current
+
+
+def _scope_ids(root, scope, dimension):
+    direct = scope.get(dimension)
+    ref = scope.get(dimension + 'Ref')
+    if direct is not None and ref is not None:
+        raise ValueError(f'Scope cannot define both {dimension} and {dimension}Ref')
+    if ref is None:
+        return None if direct is None else set(direct)
+    referenced = json.loads((root / ref['path']).read_text(encoding='utf-8'))
+    values = pointer_get(referenced, ref['pointer'])
+    if not isinstance(values, list) or any(type(value) is not int for value in values):
+        raise ValueError(f'{dimension} reference must resolve to an integer list: {ref}')
+    return set(values)
+
+
+def _scopes_overlap(left, right):
+    # Any explicit disjoint identity axis proves no semantic overlap.
+    for dimension in ('classIds', 'sourceSkillIds'):
+        a, b = left.get(dimension), right.get(dimension)
+        if a is not None and b is not None and not (a & b):
+            return False
+    return True
+
+
+def _fields_overlap(left, right):
+    for a in left:
+        for b in right:
+            if a == b or a.startswith(b.rstrip('/') + '/') or b.startswith(a.rstrip('/') + '/'):
+                return True
+    return False
+
+
+def validate_clause_index(root=ROOT, document=None):
+    root = Path(root)
+    if document is None:
+        document = json.loads((root / CLAUSE_FILE).read_text(encoding='utf-8'))
+    errors = []
+    if document.get('schemaVersion') != 1:
+        errors.append('schemaVersion must be 1')
+    clauses = document.get('clauses')
+    if not isinstance(clauses, list):
+        raise ValueError('clauses must be a list')
+    history = (root / 'docs/history/decisions.md').read_text(encoding='utf-8')
+    headings = {}
+    for line in history.splitlines():
+        match = re.match(r'^### Decision (\d+) — (.+)$', line)
+        if match:
+            headings.setdefault(int(match.group(1)), []).append(line[4:])
+    seen = set()
+    flattened = []
+    for clause in clauses:
+        cid = clause.get('id')
+        decision = clause.get('decision')
+        if not isinstance(cid, str) or not cid or cid in seen:
+            errors.append(f'missing or duplicate clause id: {cid}')
+            continue
+        seen.add(cid)
+        if type(decision) is not int or not clause.get('historyHeading'):
+            errors.append(f'{cid}: missing decision or history heading')
+        elif clause['historyHeading'] not in headings.get(decision, []):
+            errors.append(f'{cid}: history heading does not match decision {decision}')
+        kind = clause.get('approvalKind')
+        if kind not in {'owner_approved', 'owner_correction'}:
+            errors.append(f'{cid}: unsupported approvalKind')
+        elif kind == 'owner_correction' and not re.search(r'owner correction', clause.get('historyHeading', ''), re.I):
+            errors.append(f'{cid}: owner_correction does not match the history heading')
+        elif kind == 'owner_approved' and not re.search(r'owner[- ]approved|owner approved', clause.get('historyHeading', ''), re.I):
+            errors.append(f'{cid}: owner_approved does not match the history heading')
+        scope = clause.get('scope', {})
+        try:
+            class_ids = _scope_ids(root, scope, 'classIds')
+            skill_ids = _scope_ids(root, scope, 'sourceSkillIds')
+        except (KeyError, ValueError, TypeError) as error:
+            errors.append(f'{cid}: invalid scope: {error}')
+            class_ids, skill_ids = None, None
+        targets = clause.get('targets')
+        if not isinstance(targets, list) or not targets:
+            errors.append(f'{cid}: at least one target is required')
+            continue
+        for target in targets:
+            try:
+                data = json.loads((root / target['path']).read_text(encoding='utf-8'))
+                record = pointer_get(data, target['pointer'])
+                if not isinstance(record, (dict, list)):
+                    raise ValueError('target pointer must resolve to an object or array')
+                fields = target['fields']
+                if not isinstance(fields, list) or not fields:
+                    raise ValueError('target needs a non-empty fields list')
+                for field in fields:
+                    pointer_get(record, field)
+                flattened.append((cid, target['path'], target['pointer'], fields,
+                                  {'classIds': class_ids, 'sourceSkillIds': skill_ids},
+                                  set(clause.get('supersedes', []))))
+            except (KeyError, ValueError, TypeError) as error:
+                errors.append(f'{cid}: invalid target {target}: {error}')
+    for i, left in enumerate(flattened):
+        for right in flattened[i + 1:]:
+            if left[0] == right[0] or (left[1:3] != right[1:3]):
+                continue
+            if not _scopes_overlap(left[4], right[4]) or not _fields_overlap(left[3], right[3]):
+                continue
+            if right[0] not in left[5] and left[0] not in right[5]:
+                errors.append(f'conflicting clauses {left[0]} and {right[0]} overlap at {left[1]}#{left[2]}')
+    known_ids = {clause.get('id') for clause in clauses}
+    for clause in clauses:
+        unknown = set(clause.get('supersedes', [])) - known_ids
+        if unknown:
+            errors.append(f"{clause.get('id')}: unknown superseded clause IDs: {sorted(unknown)}")
+    if errors:
+        raise ValueError('\n'.join(errors))
+    return {'clauses': len(clauses), 'targets': len(flattened), 'validatedDecisions': sorted({c['decision'] for c in clauses})}
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--check', action='store_true', help='validate clauses and references')
+    args = parser.parse_args()
+    try:
+        result = validate_clause_index()
+    except (KeyError, ValueError, OSError) as error:
+        parser.error(str(error))
+    print(json.dumps(result, sort_keys=True))
+
+
+if __name__ == '__main__':
+    main()

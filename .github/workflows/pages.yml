@@ -18,6 +18,7 @@ jobs:
           python-version: '3.12'
       - run: python -m unittest discover -s tools/design -q
       - run: python tools/design/context_index.py --check
+      - run: python tools/design/approval_clauses.py --check
       - run: python tools/design/shared_registry.py --check
       - run: python tools/design/shared_fighter_reconciliation.py --check
       - run: python tools/design/shared_fighter_review.py --check

@@ -72,7 +72,7 @@ def role(path):
 
 def input_files(root):
     """Only repository design inputs; ignored builds/assets are not dependencies."""
-    patterns = ('*.md', '*.tsv', 'Shared/*.json', 'HumanFighter/*', 'DarkFighter/*',
+    patterns = ('*.md', '*.tsv', 'Shared/*.json', 'Shared/**/*.json', 'HumanFighter/*', 'DarkFighter/*',
                 'Reference/**/*.json', 'Reference/**/*.md', 'Reference/**/*.csv',
                 'Reference/**/*.tsv', 'Reference/**/*.xml', 'docs/**/*.md',
                 'docs/**/*.json', 'tools/design/*.py', 'tools/design/*.js',

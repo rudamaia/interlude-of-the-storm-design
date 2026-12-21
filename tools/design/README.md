@@ -4,6 +4,7 @@ Run from the repository root:
 
 ```sh
 python3 tools/design/context_index.py --check
+python3 tools/design/approval_clauses.py --check
 python3 tools/design/shared_registry.py --check
 python3 tools/design/shared_fighter_reconciliation.py --check
 python3 tools/design/shared_fighter_review.py --check
@@ -30,7 +31,7 @@ The `fighter_*` reference calculators still represent historical numerical model
 
 `tools/design/design_resolver.py` exposes `resolve_design(repository_root)`, which composes the current shared design records and original source evidence into class, skill, talent, binding, equipment and policy data. The wiki calls this module; `build_wiki.build_data()` remains a compatibility wrapper. The Archer composition pass is isolated as `apply_shared_archer_design(...)`; it retains the approved overlays and source-eligibility checks. A second, non-wiki consumer can query one class with `python3 tools/design/design_query.py --class-id 92`. It returns the same resolved class record plus source locators and an explicit warning that source eligibility is not approval.
 
-This is still a partial semantic resolver: legacy composition and wiki-shaped fields remain, and record-level locators do not establish field-level approval provenance. Conflict handling and approval-clause migration remain open.
+The clause pilot covers decisions 299–303 for the Archer records only. `approval_clauses.py --check` validates history-heading references, JSON Pointers, declared scopes and overlapping field conflicts. This is still a partial semantic resolver: legacy composition and wiki-shaped fields remain, and record-level locators do not establish field-level approval provenance. Conflict handling and approval-clause migration remain open.
 
 ```sh
 python3 tools/design/design_query.py --class-id 92

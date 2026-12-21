@@ -49,6 +49,14 @@
       "editPolicy": "Preserve decision scopes. An original audit finding may already have a reconciliation; inspect its disposition before calling it unresolved."
     },
     {
+      "id": "approval_clause_pilot",
+      "paths": ["Shared/approval-clauses/archer.json"],
+      "role": "scoped_approval_clause_pilot",
+      "editPolicy": "This clause index covers only Archer decisions 299–303. Verify every target against its decision history and canonical design record. It does not resolve other decisions or field-level authority outside its listed targets.",
+      "validator": "tools/design/approval_clauses.py",
+      "limitations": "Clause coverage is partial; no universal precedence, semantic resolver or implementation export is implied."
+    },
+    {
       "id": "legacy_inputs",
       "paths": ["HumanFighter/classes.json", "HumanFighter/skills.tsv", "HumanFighter/requirements.json", "DarkFighter/classes.json", "DarkFighter/skills.tsv", "DarkFighter/requirements.json", "PROGRESSION-TABLE.md"],
       "role": "legacy_input_with_historical_notes",
@@ -84,16 +92,16 @@
       "id": "presentation_and_reference_tools",
       "paths": ["tools/design/build_wiki.py", "wiki/*", "tools/design/fighter_*.py"],
       "role": "presentation_or_reference_calculation",
-      "editPolicy": "The existing wiki builder contains design resolution pending extraction into a shared module. Presentation changes must preserve approved semantics. Reference calculators are not gameplay authority.",
+      "editPolicy": "The wiki consumes the shared design resolver. Presentation changes must preserve approved semantics. Reference calculators are not gameplay authority.",
       "generated": ["_site/"]
     }
   ],
   "taskRoutes": {
-    "archer": ["Shared/archer-design.json", "Shared/rogue-design.json", "Shared/elven-fighter-design.json", "Shared/global-design-rules.json"],
+    "archer": ["Shared/approval-clauses/archer.json", "Shared/archer-design.json", "Shared/rogue-design.json", "Shared/elven-fighter-design.json", "Shared/global-design-rules.json"],
     "stacking": ["Shared/self-buff-policy.json#/rules/suppressionPairPolicy", "docs/design/self-buff-approval-audit.md"],
     "talents": ["Shared/fighter-reconciliation-rules.json", "Shared/global-design-rules.json#/rules"],
     "source": ["Reference/interlude-c6/index.json", "Shared/source-acquisitions.json", "Shared/class-hierarchy.json"],
-    "architecture": ["docs/architecture/design-data-architecture.md", "docs/architecture/2026-12-21-consistency-audit.md"]
+    "architecture": ["Shared/approval-clauses/archer.json", "docs/architecture/design-data-architecture.md", "docs/architecture/2026-12-21-consistency-audit.md"]
   },
   "impactLimit": "Routes and generated references are conservative discovery aids. The complete semantic dependency graph remains a migration target."
 }

@@ -1,0 +1,120 @@
+{
+  "schemaVersion": 1,
+  "status": "pilot_authority_clauses",
+  "scope": "Only the migrated Archer approvals listed here; this is not a repository-wide authority resolver.",
+  "clauses": [
+    {
+      "id": "decision:299:shared-archer-progression",
+      "decision": 299,
+      "approvalKind": "owner_correction",
+      "historyHeading": "Decision 299 — Shared Archer shot progression (owner correction)",
+      "scope": {
+        "classIds": [9, 24, 37, 92, 102, 109],
+        "sourceSkillIds": [19, 24, 56, 101, 314, 343, 354, 369]
+      },
+      "targets": [
+        {
+          "path": "Shared/archer-design.json",
+          "pointer": "/shared/bowProgression",
+          "fields": ["/classIds", "/bindings", "/evolution", "/thirdClassOnly", "/excludedSourceIds", "/independentCooldown"]
+        }
+      ],
+      "supersedes": []
+    },
+    {
+      "id": "decision:300:sagittarius-resource-conversion",
+      "decision": 300,
+      "approvalKind": "owner_approved",
+      "historyHeading": "Decision 300 — Archer resource passives (owner approved option B; canonical migration)",
+      "scope": {
+        "classIds": [9, 24, 37, 92, 102, 109],
+        "sourceSkillIds": [303, 415]
+      },
+      "targets": [
+        {
+          "path": "Shared/archer-design.json",
+          "pointer": "/shared/sagittariusResourceReview",
+          "fields": ["/decision", "/option", "/source", "/classIds", "/naturalPassives", "/preserveSourceRankEligibility", "/approvedOperation"]
+        },
+        {
+          "path": "Shared/archer-design.json",
+          "pointer": "/shared/resourcePassiveConversion",
+          "fields": ["/natural", "/noActivation", "/activationCost", "/preserveOriginalRanks"]
+        }
+      ],
+      "supersedes": []
+    },
+    {
+      "id": "decision:301:blessing-resource-conversion",
+      "decision": 301,
+      "approvalKind": "owner_approved",
+      "historyHeading": "Decision 301 — Blessing of Sagittarius uptime-equivalent passive (owner-approved)",
+      "scope": {
+        "classIds": [9, 24, 92, 102],
+        "sourceSkillIds": [416]
+      },
+      "targets": [
+        {
+          "path": "Shared/archer-design.json",
+          "pointer": "/shared/blessingOfSagittariusDecision301",
+          "fields": ["/decision", "/sourceId", "/sourceRankLevels", "/sourceClassIds", "/excludedClassIds", "/approvedEffect", "/operation", "/activationCost", "/manualInput", "/noFallbackDuplicate"]
+        },
+        {
+          "path": "Shared/archer-design.json",
+          "pointer": "/shared/resourcePassiveConversion",
+          "fields": ["/natural", "/noActivation", "/activationCost", "/preserveOriginalRanks"]
+        }
+      ],
+      "supersedes": []
+    },
+    {
+      "id": "decision:302:hawk-eye-selected-passive",
+      "decision": 302,
+      "approvalKind": "owner_approved",
+      "historyHeading": "Decision 302 — Hawk Eye selected-talent passive (owner approved)",
+      "scope": {
+        "classIds": [9, 92],
+        "sourceSkillIds": [131]
+      },
+      "targets": [
+        {
+          "path": "Shared/archer-design.json",
+          "pointer": "/shared/hawkEyeDecision302",
+          "fields": ["/decision", "/sourceId", "/classIds", "/sourceAcquiringClassId", "/sourceRankLevels", "/operation", "/talentChoiceId", "/approvedTalentTier", "/naturalWithoutSelection", "/activationCost", "/requiresManualInput", "/sourceEffect"]
+        }
+      ],
+      "supersedes": []
+    },
+    {
+      "id": "decision:303:rapid-shot-owner-correction",
+      "decision": 303,
+      "approvalKind": "owner_correction",
+      "historyHeading": "Decision 303 — Owner correction: Rapid Shot and scope of non-stacking",
+      "scope": {
+        "sourceSkillIds": [99],
+        "classIdsRef": {
+          "path": "Shared/self-buff-policy.json",
+          "pointer": "/fallbacks/99/sourceEligibleClassIds"
+        }
+      },
+      "targets": [
+        {
+          "path": "Shared/global-design-rules.json",
+          "pointer": "/rules/rapidShotSourceRestoration",
+          "fields": ["/decision", "/sourceId", "/rankPercent", "/bowRequired", "/operation", "/stacksWithHaste", "/doesNotReapproveOtherFallbackTuning"]
+        },
+        {
+          "path": "Shared/self-buff-policy.json",
+          "pointer": "/fallbacks/99",
+          "fields": ["/operation", "/magnitude/ranks", "/sourceEligibleClassIds", "/preserveSourceRankAndPredicates", "/suppression", "/stacksWithProviderIds", "/decision"]
+        },
+        {
+          "path": "Shared/rogue-design.json",
+          "pointer": "/approvedRapidShot",
+          "fields": ["/conversionDecision", "/sourceRankBonusesPercent", "/stacksWithHaste", "/ownerCorrectionDecision"]
+        }
+      ],
+      "supersedes": []
+    }
+  ]
+}
