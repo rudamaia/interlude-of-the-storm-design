@@ -144,7 +144,7 @@ Automatic maintenance means **agents regenerate and CI verifies on changes**. It
 
 | Gate | Must reject | Current delivery / remaining work |
 |---|---|---|
-| Shape and units | Missing required fields, invalid enum/type, ambiguous units | Existing heterogeneous validation remains; normalized JSON Schemas are a migration task. |
+| Shape and units | Missing required fields, invalid enum/type, ambiguous units | Versioned JSON Schema validation is implemented for approval clause files; normalized schemas for legacy class/design records remain a migration task. |
 | Identity and references | Unknown source/class IDs, broken pointers, duplicate identities, cyclic ancestry | Existing source checks plus navigation checks; complete clause-reference validation pending. |
 | Approval and scope | Source-only grant, unjustified supersession, delegated scope overreach | Existing targeted checks; generalized field-level enforcement pending. |
 | Shared behavior | Incorrect talent gate, illegal class grant, binding collision, duplicated evolving skill | Existing tests preserved; expand around each migrated family. |
@@ -153,7 +153,7 @@ Automatic maintenance means **agents regenerate and CI verifies on changes**. It
 | Freshness | Old index after input or generator change | Implemented by the generated navigation index and CI check. |
 | Export readiness | Unresolved approvals, units or MOBA acquisition mapped as if complete | No certified runtime export exists yet; define and enforce this gate before creating one. |
 
-Use [JSON Schema](https://json-schema.org/understanding-json-schema/reference/object) for structural validation of the new normalized records, including required fields and controlled properties. Schema validation alone cannot prove that an owner approved a gameplay change; semantic approval and inheritance checks remain explicit code.
+Use [JSON Schema](https://json-schema.org/understanding-json-schema/reference/object) for structural validation of the new normalized records, including required fields and controlled properties. The approval-clause files now use `Shared/approval-clauses/schema.json`, checked by `approval_clauses.py` and CI. Schema validation alone cannot prove that an owner approved a gameplay change; semantic approval and inheritance checks remain explicit code.
 
 ## 9. Migration sequence and acceptance criteria
 

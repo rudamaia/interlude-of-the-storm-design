@@ -2,12 +2,20 @@ import copy
 import unittest
 from pathlib import Path
 
-from approval_clauses import load_clause_index, validate_clause_index
+from approval_clauses import load_clause_index, validate_clause_file, validate_clause_index
 
 ROOT = Path(__file__).resolve().parents[2]
 
 
 class ApprovalClauseTests(unittest.TestCase):
+    def test_versioned_schema_rejects_unknown_clause_fields(self):
+        import json
+        schema = json.loads((ROOT / 'Shared/approval-clauses/schema.json').read_text())
+        document = json.loads((ROOT / 'Shared/approval-clauses/archer.json').read_text())
+        document['clauses'][0]['resolvedOutputs'][0]['silentDefault'] = True
+        with self.assertRaisesRegex(ValueError, 'schema validation failed'):
+            validate_clause_file(document, schema, 'archer.json')
+
     def test_archer_approval_clauses_resolve_and_do_not_conflict(self):
         result = validate_clause_index(ROOT)
         self.assertEqual(result['validatedDecisions'], [190, 191, 193, 194, 195, 202, 203, 232, 234, 267, 273, 275, 278, 291, 292, 294, 296, 297, 298, 299, 300, 301, 302, 303, 304])

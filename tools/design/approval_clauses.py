@@ -4,8 +4,23 @@ import json
 import re
 from pathlib import Path
 
+from jsonschema import Draft202012Validator
+
 ROOT = Path(__file__).resolve().parents[2]
 CLAUSE_DIR = 'Shared/approval-clauses'
+CLAUSE_SCHEMA = 'Shared/approval-clauses/schema.json'
+
+
+def validate_clause_file(document, schema, source='<memory>'):
+    validator = Draft202012Validator(schema)
+    errors = sorted(validator.iter_errors(document),
+                    key=lambda error: (tuple(str(part) for part in error.absolute_path), error.message))
+    if errors:
+        details = '; '.join(
+            f"{source}#{'/' + '/'.join(map(str, error.absolute_path)) if error.absolute_path else '/'}: {error.message}"
+            for error in errors
+        )
+        raise ValueError(f'Approval clause schema validation failed: {details}')
 
 
 def pointer_get(value, pointer):
@@ -60,14 +75,17 @@ def _fields_overlap(left, right):
 
 def load_clause_index(root=ROOT):
     root = Path(root)
+    schema = json.loads((root / CLAUSE_SCHEMA).read_text(encoding='utf-8'))
+    Draft202012Validator.check_schema(schema)
     files = sorted((root / CLAUSE_DIR).glob('*.json'))
     if not files:
         raise ValueError(f'No clause files found under {CLAUSE_DIR}')
     clauses = []
     for path in files:
+        if path.name == Path(CLAUSE_SCHEMA).name:
+            continue
         document = json.loads(path.read_text(encoding='utf-8'))
-        if document.get('schemaVersion') != 1 or not isinstance(document.get('clauses'), list):
-            raise ValueError(f'Invalid clause file: {path.relative_to(root)}')
+        validate_clause_file(document, schema, path.relative_to(root).as_posix())
         clauses.extend(document['clauses'])
     return {'schemaVersion': 1, 'clauses': clauses}
 

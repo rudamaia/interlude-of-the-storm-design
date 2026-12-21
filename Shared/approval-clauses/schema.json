@@ -1,0 +1,87 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://rudamaia.github.io/interlude-of-the-storm-design/schema/approval-clause-file-1.json",
+  "title": "Interlude of the Storm approval clause file",
+  "type": "object",
+  "required": ["schemaVersion", "status", "scope", "clauses"],
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "status": { "type": "string", "minLength": 1 },
+    "scope": { "type": "string", "minLength": 1 },
+    "clauses": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/clause" }
+    }
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "scopeReference": {
+      "type": "object",
+      "required": ["path", "pointer"],
+      "properties": {
+        "path": { "type": "string", "minLength": 1 },
+        "pointer": { "type": "string" }
+      },
+      "additionalProperties": false
+    },
+    "scope": {
+      "type": "object",
+      "properties": {
+        "classIds": { "type": "array", "items": { "type": "integer", "minimum": 0 }, "uniqueItems": true },
+        "classIdsRef": { "$ref": "#/$defs/scopeReference" },
+        "sourceSkillIds": { "type": "array", "items": { "type": "integer", "minimum": 0 }, "uniqueItems": true }
+      },
+      "additionalProperties": false,
+      "not": { "required": ["classIds", "classIdsRef"] }
+    },
+    "target": {
+      "type": "object",
+      "required": ["path", "pointer", "fields"],
+      "properties": {
+        "path": { "type": "string", "minLength": 1 },
+        "pointer": { "type": "string" },
+        "fields": { "type": "array", "items": { "type": "string", "minLength": 1 }, "minItems": 1, "uniqueItems": true }
+      },
+      "additionalProperties": false
+    },
+    "resolvedOutput": {
+      "type": "object",
+      "required": ["pointerPattern"],
+      "properties": {
+        "entityType": { "const": "resolved-class-field" },
+        "pointerPattern": {
+          "enum": ["/natural/*", "/talents/*", "/selectedPassiveTalents/*", "/armor/*", "/slots/*/id", "/slots/*/sequenceIds/*", "/selectionConstraints/*/sourceSkillIds/*", "/buildEffects/*/sourceSkillIds/*"]
+        },
+        "sourceSkillIds": { "type": "array", "items": { "type": "integer", "minimum": 0 }, "uniqueItems": true }
+      },
+      "oneOf": [
+        {
+          "required": ["sourceSkillIds"],
+          "properties": { "sourceSkillIds": { "minItems": 1 } },
+          "not": { "required": ["entityType"] }
+        },
+        {
+          "required": ["entityType"],
+          "properties": { "sourceSkillIds": { "maxItems": 0 } }
+        }
+      ],
+      "additionalProperties": false
+    },
+    "clause": {
+      "type": "object",
+      "required": ["id", "decision", "approvalKind", "historyHeading", "scope", "targets", "supersedes", "resolvedOutputs"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "decision": { "type": "integer", "minimum": 1 },
+        "approvalKind": { "enum": ["owner_approved", "owner_correction", "owner_directed", "owner_directed_delegated", "owner_delegated"] },
+        "historyHeading": { "type": "string", "minLength": 1 },
+        "scope": { "$ref": "#/$defs/scope" },
+        "targets": { "type": "array", "items": { "$ref": "#/$defs/target" }, "minItems": 1 },
+        "supersedes": { "type": "array", "items": { "type": "string", "minLength": 1 }, "uniqueItems": true },
+        "resolvedOutputs": { "type": "array", "items": { "$ref": "#/$defs/resolvedOutput" } },
+        "projectionNote": { "type": "string", "minLength": 1 }
+      },
+      "additionalProperties": false
+    }
+  }
+}

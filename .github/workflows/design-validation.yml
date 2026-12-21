@@ -18,6 +18,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '20'
+      - run: python -m pip install -r requirements-design.txt
       - run: python -m unittest discover -s tools/design -p 'test_*.py' -q
       - run: python tools/design/context_index.py --check
       - run: python tools/design/approval_clauses.py --check
