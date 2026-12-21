@@ -139,6 +139,18 @@ class DesignQueryTests(unittest.TestCase):
             else:
                 self.assertEqual(armor_refs, [], class_id)
 
+    def test_elven_progression_authority_maps_only_its_reviewed_class_lineage(self):
+        for class_id in ('18', '19', '20', '21', '22', '23', '24', '99', '100', '101', '102'):
+            query = self.query(class_id)
+            refs = [ref for values in query['provenance']['resolvedFieldClauseRefs'].values()
+                    for ref in values]
+            self.assertIn(296, {ref['decision'] for ref in refs}, class_id)
+        for class_id in ('31', '32', '34', '35', '36', '37', '107'):
+            query = self.query(class_id)
+            refs = [ref for values in query['provenance']['resolvedFieldClauseRefs'].values()
+                    for ref in values]
+            self.assertNotIn(296, {ref['decision'] for ref in refs}, class_id)
+
     def test_global_talent_uniqueness_is_enforced_and_projected(self):
         rules = json.loads((ROOT / 'Shared/global-design-rules.json').read_text())['rules']['talentUniqueness']
         families = rules['selectedEffectFamilies']
@@ -164,7 +176,7 @@ class DesignQueryTests(unittest.TestCase):
         human_auras = [refs for pointer, refs in human.items() if pointer.startswith('/natural/')
                        and any(item['decision'] == 202 for item in refs)]
         self.assertEqual(len(human_auras), 1)
-        self.assertEqual([item['decision'] for item in human_auras[0]], [202])
+        self.assertEqual({item['decision'] for item in human_auras[0]}, {202, 296})
 
         dark = self.query('31')['provenance']['resolvedFieldClauseRefs']
         dark_auras = [refs for pointer, refs in dark.items() if pointer.startswith('/natural/')
@@ -176,8 +188,10 @@ class DesignQueryTests(unittest.TestCase):
         refs = self.query('18')['provenance']['resolvedFieldClauseRefs']
         all_decisions = {item['decision'] for group in refs.values() for item in group}
         self.assertNotIn(303, all_decisions)
-        aura_refs = next(group for pointer, group in refs.items() if pointer.startswith('/natural/'))
-        self.assertEqual(aura_refs[0]['resolvedOutputs'],
+        aura_refs = next(group for pointer, group in refs.items()
+                         if pointer.startswith('/natural/') and any(item['decision'] == 202 for item in group))
+        aura_authority = next(ref for ref in aura_refs if ref['decision'] == 202)
+        self.assertEqual(aura_authority['resolvedOutputs'],
                          [{'pointerPattern': '/natural/*', 'sourceSkillIds': [77]}])
 
     def test_reflect_damage_clause_maps_only_the_selected_active_slot(self):
