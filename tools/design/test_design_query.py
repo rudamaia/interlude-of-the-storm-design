@@ -121,6 +121,24 @@ class DesignQueryTests(unittest.TestCase):
                         f'/slots/{index}/sequenceIds/{source_index}']
                     self.assertIn(297, {ref['decision'] for ref in refs})
 
+    def test_armor_eligibility_is_resolved_and_traced_for_all_classes(self):
+        rule = json.loads((ROOT / 'Shared/global-design-rules.json').read_text())['rules']['armorEligibility']
+        exceptions = set(rule['dualArmorExceptionClassIds'])
+        self.assertEqual(exceptions, {2, 88})
+        for class_id, resolved in self.design['classes'].items():
+            armor = set(resolved.get('armor', []))
+            if int(class_id) in exceptions:
+                self.assertEqual(armor, {'Light', 'Heavy'})
+            else:
+                self.assertLessEqual(len(armor), 1)
+            query = self.query(class_id)
+            armor_refs = [ref for pointer, refs in query['provenance']['resolvedFieldClauseRefs'].items()
+                          if pointer.startswith('/armor/') for ref in refs]
+            if armor:
+                self.assertIn(294, {ref['decision'] for ref in armor_refs}, class_id)
+            else:
+                self.assertEqual(armor_refs, [], class_id)
+
     def test_global_talent_uniqueness_is_enforced_and_projected(self):
         rules = json.loads((ROOT / 'Shared/global-design-rules.json').read_text())['rules']['talentUniqueness']
         families = rules['selectedEffectFamilies']

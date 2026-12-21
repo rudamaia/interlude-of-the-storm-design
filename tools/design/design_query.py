@@ -78,13 +78,15 @@ def class_query(root, design, class_id, validated_clauses=None, selected_talent_
         try:
             source_id = int(value)
         except (TypeError, ValueError):
-            return
+            source_id = None
         refs = matching_clause_refs(root, int(cid), source_id, pointer, validated_clauses)
         if refs:
             field_clause_refs[pointer] = refs
 
     for index, source_id in enumerate(resolved.get('natural', [])):
         add_field_refs(f'/natural/{index}', source_id)
+    for index, armor_type in enumerate(resolved.get('armor', [])):
+        add_field_refs(f'/armor/{index}', None)
     for index, source_id in enumerate(resolved.get('talents', [])):
         add_field_refs(f'/talents/{index}', source_id)
     for index, slot in enumerate(resolved.get('slots', [])):

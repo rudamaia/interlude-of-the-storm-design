@@ -1,4 +1,4 @@
-"""Validate the migrated field-scoped Archer approval clause index."""
+"""Validate the migrated field-scoped approval clause index."""
 import argparse
 import json
 import re
@@ -137,7 +137,7 @@ def validate_clause_index(root=ROOT, document=None):
             outputs = []
         if not outputs and not isinstance(clause.get('projectionNote'), str):
             errors.append(f'{cid}: an unprojected clause needs a projectionNote')
-        allowed_output_patterns = {'/natural/*', '/talents/*', '/selectedPassiveTalents/*',
+        allowed_output_patterns = {'/natural/*', '/talents/*', '/selectedPassiveTalents/*', '/armor/*',
                                    '/slots/*/id', '/slots/*/sequenceIds/*',
                                    '/selectionConstraints/*/sourceSkillIds/*',
                                    '/buildEffects/*/sourceSkillIds/*'}
@@ -146,7 +146,10 @@ def validate_clause_index(root=ROOT, document=None):
                 errors.append(f'{cid}: unsupported resolved output mapping: {output}')
                 continue
             mapped_ids = output.get('sourceSkillIds')
-            if not isinstance(mapped_ids, list) or not mapped_ids or any(type(x) is not int for x in mapped_ids):
+            if output.get('entityType') == 'resolved-class-field':
+                if mapped_ids not in (None, []) or class_ids is None:
+                    errors.append(f'{cid}: resolved-class-field mapping needs class scope and no sourceSkillIds')
+            elif not isinstance(mapped_ids, list) or not mapped_ids or any(type(x) is not int for x in mapped_ids):
                 errors.append(f'{cid}: output mapping needs integer sourceSkillIds')
             elif skill_ids is not None and not set(mapped_ids).issubset(skill_ids):
                 errors.append(f'{cid}: output mapping sourceSkillIds exceed clause scope')
@@ -256,7 +259,8 @@ def matching_clause_refs(root, class_id, source_skill_id, resolved_pointer=None,
         if skill_ids is not None and source_skill_id not in skill_ids:
             continue
         outputs = [output for output in clause.get('resolvedOutputs', [])
-                   if source_skill_id in output.get('sourceSkillIds', [])
+                   if (source_skill_id is None and output.get('entityType') == 'resolved-class-field'
+                       or source_skill_id in output.get('sourceSkillIds', []))
                    and (resolved_pointer is None or _pointer_pattern_matches(output['pointerPattern'], resolved_pointer))]
         if resolved_pointer is not None and not outputs:
             continue
