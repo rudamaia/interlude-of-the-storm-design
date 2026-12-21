@@ -7,13 +7,27 @@ class SelfBuffPolicyTests(unittest.TestCase):
     def test_all_source_ids_scanned(self):
         self.assertEqual(self.p['sourceEvidence']['sourceSkillIdsScanned'],602)
         self.assertEqual(self.p['counts']['selfAndTargetableCandidates'],89)
-    def test_auras_automatically_suppress_and_restore(self):
-        eligible=[(77,'physical_attack',6),(91,'physical_defense',6)]
-        self.assertEqual(fallback_state(eligible,set()),{'physical_attack':(77,6),'physical_defense':(91,6)})
-        self.assertEqual(fallback_state(eligible,{'physical_attack'}),{'physical_defense':(91,6)})
-        self.assertEqual(fallback_state(eligible,{'physical_attack','physical_defense'}),{})
-        self.assertEqual(fallback_state(eligible,{'physical_defense'}),{'physical_attack':(77,6)})
-        self.assertEqual(fallback_state(eligible,set()),{'physical_attack':(77,6),'physical_defense':(91,6)})
+    def test_only_exact_approved_pairs_suppress(self):
+        eligible=[(77,'physical_attack',12),(91,'physical_defense',12)]
+        both={'physical_attack':(77,12),'physical_defense':(91,12)}
+        self.assertEqual(fallback_state(eligible,set()),both)
+        self.assertEqual(fallback_state(eligible,{'physical_attack','physical_defense'}),both)
+        self.assertEqual(fallback_state(eligible,set(),{1068}),{'physical_defense':(91,12)})
+        self.assertEqual(fallback_state(eligible,set(),{1040}),{'physical_attack':(77,12)})
+        self.assertEqual(fallback_state(eligible,set(),{1068,1040}),{})
+        # Other pAtk/pDef providers are not silently approved for suppression.
+        self.assertEqual(fallback_state(eligible,set(),{1007,1009}),both)
+
+    def test_rapid_shot_original_strength_and_haste_stacking(self):
+        rapid=self.p['fallbacks']['99']
+        self.assertEqual(rapid['magnitude']['ranks'],[8,12])
+        self.assertEqual(rapid['operation'],'natural_passive')
+        self.assertEqual(rapid['suppression'],'none')
+        self.assertTrue(rapid['preserveSourceRankAndPredicates'])
+        self.assertEqual(fallback_state([(99,'physical_attack_speed',12)],
+                                        {'physical_attack_speed'},{1086}),
+                         {'physical_attack_speed':(99,12)})
+
     def test_no_two_fallbacks_same_family(self):
         self.assertEqual(fallback_state([(77,'physical_attack',6),(78,'physical_attack',7)],set()),{'physical_attack':(78,7)})
     def test_provider_mapping_might_and_haste(self):

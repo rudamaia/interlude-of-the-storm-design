@@ -939,3 +939,7 @@ Pinned C6: Rapid Fire (413) 120s/180s, ×1.20 attack speed and −300 bow range;
 
 ### Decision 302 — Hawk Eye uptime conversion
 Hawk Eye (131) is a **selected** level-25 Hawkeye talent, not an unconditional Archer passive. Original +6/+8/+10 Accuracy and −10% P.Def are permanently active only when selected, as its original 300s/10s duration/reuse already allowed continuous upkeep. Original ranks and source eligibility preserved; auxiliary cast removed. Audit the always-on defensive trade-off and selected-talent UI in subsequent gameplay validation. Original Rapid Shot 99 source effect +8%/+12% bow attack speed; existing approved fallback conversion uses +4%/+6% and remains unchanged (#292).
+
+
+### Decision 303 — Rapid Shot and buff suppression correction
+Decision 303 owner correction: Rapid Shot (99) retains original +8%/+12% bow attack speed and stacks with Haste (1086). Previous 4%/6% and Haste suppression were delegated #292 assumptions, not individually owner approved. Confirmed exact nonstack pairs: Attack Aura (77)/Might (1068), Defense Aura (91)/Shield (1040). Do not infer nonstack from sharing a stat. Other delegated #292 reductions and suppression pairs require provenance review, and are not ratified here. No Unity runtime changes. Audit remaining delegated #292 magnitude changes and provider exclusions before claiming owner approval. Corrected Rapid Shot baseline uses +8%/+12%, not +4%/+6%.

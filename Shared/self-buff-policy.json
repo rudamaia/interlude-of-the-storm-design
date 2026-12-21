@@ -24,13 +24,37 @@
     }
   },
   "rules": {
-    "definition": "A plain self-only stat buff equivalent to an externally applied support buff becomes a weaker, automatic fallback passive. A tactical/multi-effect/conditional burst or non-self-only provider remains active or its approved operation. Do not infer new grants from source eligibility.",
-    "suppression": "On successful application of a positive active provider component, immediately suppress matching fallback family on recipient, regardless of rank or caster identity. The passive remains learned/selected; recompute immediately upon expiry, dispel, replacement, death/respawn, eligibility or weapon changes. No MP, cooldown or recast to resume. Multiple providers keep suppression until the last eligible provider component is gone.",
-    "stacking": "Within each fallback family, apply only the strongest eligible fallback when no provider is active; compare actual modifier contribution at the same pre-fallback baseline for different operations. Never sum two fallback ranks or fallback with provider. No new rule for active-active provider stacking; genuine native masteries, unique active effects and ordinary natural specializations unchanged. Composite provider only suppresses positive corresponding components; negative tradeoff does not suppress. Multi-family fallback suppress components independently.",
+    "definition": "Audit categories are not proof of owner approval for all numerical changes or stacking interactions. Natural passive conversions preserve source effects unless separately authorized.",
+    "suppression": "Only source-specific owner-confirmed pairs suppress: Attack Aura (77) with Might (1068), Defense Aura (91) with Shield (1040). No blanket effect-family suppressions. Rapid Shot (99) retains source +8/+12% and stacks with Haste (1086).",
+    "stacking": "Follow original source stacking unless the exact pair is owner-approved to suppress; strongest fallback family selection remains an internal audit, not blanket nonstacking with active provider effects.",
     "acquisition": "Natural acquisition and chosen talents preserved; existing explicit exclusions stay. Class inheritance retains learned fallback even when a former active slot was replaced; predicates still apply. Source-only matches record design disposition and draft rank tuning, not a playable grant.",
     "costs": "No activation/upkeep MP, cast, duration, recast, action slot, mana/item cost or manual cancel for fallback; zero new slot compaction.",
-    "balance": "Percent values below source support equivalent when directly comparable. For different operations cap fallback below matched-level provider contribution using the same baseline, pending MOBA buffer tuning. Existing selected passive magnitudes retained. Numerical values are design baseline subject to actual playtest, not source retail.",
-    "providerReview": "Provider IDs are an explicit C6 source-backed semantic map, not new playable provider grants. Only an active buff actually delivered by approved support design suppresses. Future support classes extend the shared effect-family map, not class-specific copies."
+    "balance": "Original magnitudes are the default absent express approval. Decision 303 reverses delegated Rapid Shot 4/6 values to original 8/12. Other #292 reductions require individual provenance verification; no new numerical decisions made.",
+    "providerReview": "Provider IDs are an explicit C6 source-backed semantic map, not new playable provider grants. Only an active buff actually delivered by approved support design suppresses. Future support classes extend the shared effect-family map, not class-specific copies.",
+    "suppressionPairPolicy": {
+      "decision": 303,
+      "approvedExactPairs": [
+        {
+          "passive": 77,
+          "provider": 1068,
+          "names": "Attack Aura / Might"
+        },
+        {
+          "passive": 91,
+          "provider": 1040,
+          "names": "Defense Aura / Shield"
+        }
+      ],
+      "stackedPairs": [
+        {
+          "passive": 99,
+          "provider": 1086,
+          "names": "Rapid Shot + Haste"
+        }
+      ],
+      "otherPairs": "not specifically approved; require individual review",
+      "requiresExactProviderId": true
+    }
   },
   "families": {
     "physical_attack": {
@@ -1254,23 +1278,23 @@
       "name": "Rapid Shot",
       "family": "physical_attack_speed",
       "designScope": "approved_reviewed",
-      "operation": "fallback_passive",
+      "operation": "natural_passive",
       "activationMp": 0,
       "recurringMp": 0,
       "binding": null,
       "gate": "natural",
       "magnitude": {
-        "unit": "percent physical attack speed",
+        "unit": "percent bow physical attack speed",
         "ranks": [
-          4,
-          6
+          8,
+          12
         ],
         "legacy": [
           8,
           12
         ]
       },
-      "reason": "Weaker Haste; bow-only design predicate remains, so dagger-equipped paths receive no effect.",
+      "reason": "Owner correction 303: preserve original +8/+12% with Bow; do not suppress under Haste; earlier halving and anti-stack were delegated extrapolations.",
       "sourceEligibleClassIds": [
         7,
         8,
@@ -1301,7 +1325,13 @@
         93,
         108,
         109
-      ]
+      ],
+      "suppression": "none",
+      "stacksWithProviderIds": [
+        1086
+      ],
+      "decision": 303,
+      "source": "Reference/interlude-c6/skills/0000-0099.json"
     },
     "123": {
       "sourceId": 123,
@@ -2407,7 +2437,7 @@
         ]
       ],
       "disposition": "fallback",
-      "reason": "Weaker Haste; bow-only design predicate remains, so dagger-equipped paths receive no effect.",
+      "reason": "Historical audit category only. Decision 303 overrides 292: full original magnitude and Haste stacking.",
       "sourceEligibleClassIds": [
         7,
         8,

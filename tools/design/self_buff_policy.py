@@ -20,7 +20,7 @@ def validate(root=ROOT):
     require(set(inv)<=set(source), 'unknown candidate identity')
     for sid,f in p['fallbacks'].items():
         require(inv[sid]['disposition']=='fallback', 'fallback not an audited candidate')
-        require(f['sourceId']==int(sid) and f['operation']=='fallback_passive' and f['activationMp']==f['recurringMp']==0 and f['binding'] is None,
+        require(f['sourceId']==int(sid) and f['operation'] in ('fallback_passive','natural_passive') and f['activationMp']==f['recurringMp']==0 and f['binding'] is None,
                 'fallback operation/cost/input mismatch')
         families=f['family'] if isinstance(f['family'],list) else [f['family']]
         require(len(families)==len(set(families)) and set(families)<=set(p['families']), 'unknown family')
@@ -40,14 +40,21 @@ def validate(root=ROOT):
     require(p['counts']['selfAndTargetableCandidates']==len(inv) and p['counts']['uniqueRetained']==counts['retain_unique'], 'count drift')
     return p
 
-def fallback_state(eligible, active_provider_families):
-    """Pure reference: eligible entries = (source_id, family, comparable strength).
-    Only actual successful, currently positive active provider components are passed.
-    Return one strongest eligible fallback per unsuppressed family. No skill grant.
+# Exact owner-confirmed exclusion pairs, not generic family equivalence.
+APPROVED_SUPPRESSION_PAIRS = {(77, 1068), (91, 1040)}
+
+def fallback_state(eligible, active_provider_families, active_provider_ids=()):
+    """Resolve automatic effects without inferring suppression from matching stats.
+
+    eligible entries: (source_id, family, strength). The existing family
+    argument remains for compatibility but has no authority to suppress.
+    Only actual delivered active provider source IDs authorize the two
+    owner-confirmed exclusions. This resolver is design-only, not Unity.
     """
+    active_ids=set(active_provider_ids)
     result={}
     for sid,family,strength in eligible:
-        if family in active_provider_families:
+        if any((sid,provider) in APPROVED_SUPPRESSION_PAIRS for provider in active_ids):
             continue
         if family not in result or (strength,-sid)>(result[family][1],-result[family][0]):
             result[family]=(sid,strength)

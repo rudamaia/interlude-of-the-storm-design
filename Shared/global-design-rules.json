@@ -585,6 +585,19 @@
       "originalDurationSeconds": 300,
       "originalReuseSeconds": 10,
       "source": "Shared/archer-design.json#shared.hawkEyeDecision302"
+    },
+    "rapidShotSourceRestoration": {
+      "decision": 303,
+      "sourceId": 99,
+      "rankPercent": [
+        8,
+        12
+      ],
+      "bowRequired": true,
+      "operation": "natural_passive",
+      "stacksWithHaste": true,
+      "source": "Reference/interlude-c6/skills/0000-0099.json",
+      "doesNotReapproveOtherFallbackTuning": true
     }
   },
   "pending": [

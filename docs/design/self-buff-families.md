@@ -42,3 +42,7 @@ The source audit covers 602 skill identities, 89 self/non-passive or targetable 
 fallbacks, 63 retained distinct abilities, 3 exclusions, 3 targetable/non-self-only abilities.
 Source-only fallbacks have proposed magnitude policies, not approved playable acquisition.
 Future support-class reviews must tune the actual delivered buffs against these families.
+
+
+## Decision 303 supersedes blanket policy above
+Decision 303 owner correction: Rapid Shot (99) retains original +8%/+12% bow attack speed and stacks with Haste (1086). Previous 4%/6% and Haste suppression were delegated #292 assumptions, not individually owner approved. Confirmed exact nonstack pairs: Attack Aura (77)/Might (1068), Defense Aura (91)/Shield (1040). Do not infer nonstack from sharing a stat. Other delegated #292 reductions and suppression pairs require provenance review, and are not ratified here. No Unity runtime changes. The older table and statements above are historical and were over-broad; Rapid Shot's current values are the original +8%/+12%, never 4%/6%. Source IDs matter for exclusions, not merely matching buff families.

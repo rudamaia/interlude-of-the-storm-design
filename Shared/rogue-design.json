@@ -995,10 +995,16 @@
         }
       }
     },
-    "operation": "natural fallback passive",
-    "conversionDecision": 292,
+    "operation": "natural passive, original source magnitude, not suppressed by Haste",
+    "conversionDecision": 303,
     "canonicalRef": "self-buff-policy.json#fallbacks.99",
-    "inheritedByEligibleDescendants": true
+    "inheritedByEligibleDescendants": true,
+    "sourceRankBonusesPercent": [
+      8,
+      12
+    ],
+    "stacksWithHaste": true,
+    "ownerCorrectionDecision": 303
   },
   "approvedToggleTalentTierPlan": {
     "decision": 279,
