@@ -31,6 +31,16 @@ class DesignQueryTests(unittest.TestCase):
                                  'Shared/source-acquisitions.json')
                 self.assertIn('does not authorize', query['provenance']['sourceAcquisition']['meaning'])
 
+    def test_query_reports_partial_field_authority_coverage_without_guessing_status(self):
+        query = self.query('92')
+        coverage = query['provenance']['fieldCoverage']
+        self.assertEqual(coverage['status'], 'partial')
+        self.assertGreater(coverage['resolvedFieldCount'], 0)
+        self.assertEqual(coverage['resolvedFieldCount'],
+                         coverage['mappedFieldCount'] + len(coverage['unmappedFieldPointers']))
+        self.assertIn('/slots/', '\n'.join(coverage['unmappedFieldPointers']))
+        self.assertIn('does not infer approval', coverage['meaning'])
+
     def test_wisdom_and_health_are_natural_only_across_all_resolved_classes(self):
         forbidden = {'328', '329'}
         for cid, resolved in self.design['classes'].items():

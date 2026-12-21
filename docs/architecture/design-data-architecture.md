@@ -124,7 +124,7 @@ Each index build must be reproducible from declared inputs, including the genera
 
 Use file paths and JSON Pointers for precise JSON locations. JSON Pointer is defined by [RFC 6901](https://www.rfc-editor.org/rfc/rfc6901). Markdown heading/line locators are tied to the input fingerprint and are navigation evidence, not durable clause identities.
 
-The target context response should distinguish: current resolved facts, supporting approvals, original evidence, historical alternatives, unresolved items and likely affected consumers. Bound the default output; provide more detail explicitly. For an ambiguous request, expose the ambiguity instead of picking a skill by name.
+The class query reports which effective fields have a migrated clause projection and lists the unmapped pointers without inferring an approval state. The target context response should distinguish: current resolved facts, supporting approvals, original evidence, historical alternatives, unresolved items and likely affected consumers. Bound the default output; provide more detail explicitly. For an ambiguous request, expose the ambiguity instead of picking a skill by name.
 
 ## 7. Maintenance protocol for agents
 

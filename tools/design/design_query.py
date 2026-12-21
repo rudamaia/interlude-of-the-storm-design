@@ -73,8 +73,10 @@ def class_query(root, design, class_id, validated_clauses=None, selected_talent_
             reviewed_path = path
             break
     field_clause_refs = {}
+    resolved_field_pointers = []
 
     def add_field_refs(pointer, value):
+        resolved_field_pointers.append(pointer)
         try:
             source_id = int(value)
         except (TypeError, ValueError):
@@ -124,6 +126,14 @@ def class_query(root, design, class_id, validated_clauses=None, selected_talent_
             },
             'reviewedClassInput': reviewed_path,
             'resolvedFieldClauseRefs': field_clause_refs,
+            'fieldCoverage': {
+                'status': ('complete_for_query_fields'
+                           if len(field_clause_refs) == len(resolved_field_pointers) else 'partial'),
+                'resolvedFieldCount': len(resolved_field_pointers),
+                'mappedFieldCount': len(field_clause_refs),
+                'unmappedFieldPointers': sorted(set(resolved_field_pointers) - set(field_clause_refs)),
+                'meaning': ('Unmapped fields have no migrated approval-clause projection. This does not infer approval, rejection or pending status.'),
+            },
             'unprojectedApprovalClauses': unprojected_clause_refs(root, int(cid), design, validated_clauses),
             'limits': ('Clause refs are matched by class, source skill and declared resolved-output pointer. They remain navigational '
                        'evidence; mappings are explicit projections, not proof that every target field authorizes each value; '
