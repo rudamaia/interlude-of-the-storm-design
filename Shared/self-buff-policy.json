@@ -5066,11 +5066,13 @@
     "duelistWarCry": {
       "classId": 88,
       "sourceId": 430,
-      "removeAdaptedWarCryComponent": true,
+      "removeAdaptedWarCryComponent": false,
       "preserveNaturalMasterOfCombat": true,
       "inheritFallbackSourceId": null,
       "inheritedWarCryAction": false,
-      "reason": "Owner decision 14: Duelist Master of Combat incorporates prior War Cry offensive effects; no inherited new active E action."
+      "reason": "Owner decision 14: Duelist Master of Combat incorporates the previous War Cry offensive component after recalibration; do not duplicate E active War Cry or treat former #292 fallback as authoritative.",
+      "incorporateApprovedWarCryOffensiveComponent": true,
+      "numericalRecalibrationPending": true
     },
     "dancerAuraSlots": {
       "classIds": [

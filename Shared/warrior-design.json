@@ -1181,14 +1181,14 @@
     },
     "convertedSharedTalentRef": "global-design-rules.json#rules.accuracyViciousStanceTalentPair",
     "passiveConversionRef": "global-design-rules.json#rules.passiveConversions",
-    "warCryFallbackRef": "self-buff-policy.json#fallbacks.78"
+    "warCryActiveRef": "self-buff-policy.json#rules.explicitOwnerOperationRestoration.warCry"
   },
   "human": {
     "warrior": {
       "id": 1,
       "Q": "Power Smash / Wild Sweep contextual",
       "W": "Stun Attack",
-      "E": "vacant",
+      "E": "War Cry (timed active 60s/180s; source +20/+25% P.Atk)",
       "D": "Battle Roar",
       "talents15Ref": "global-design-rules.json#rules.accuracyViciousStanceTalentPair.sharedOfferSets.warriorLevel15"
     },
@@ -1196,7 +1196,7 @@
       "id": 2,
       "Q": "Triple Slash / Double Sonic Slash / Triple Sonic Slash by charges",
       "W": "Sonic Blaster",
-      "E": "Lionheart (only if selected)",
+      "E": "War Cry (timed active; selected Lionheart talent triggers from War Cry)",
       "D": "Sonic Focus",
       "weapon": "dual swords",
       "talents25": [
@@ -1220,10 +1220,6 @@
         "Polearm Mastery"
       ],
       "auxiliary": {
-        "decisions": [
-          182,
-          187
-        ],
         "1": {
           "skill": "Focus Attack",
           "id": 317,
@@ -1252,6 +1248,10 @@
             26
           ]
         },
+        "decisions": [
+          182,
+          187
+        ],
         "sharedHold": false,
         "freedMainBarSlot": "unassigned pending review",
         "inheritedLevel15SelectedPassives": "global-design-rules.json#rules.accuracyViciousStanceTalentPair.sharedOfferSets.warriorLevel15"
@@ -1279,7 +1279,13 @@
         ],
         "status": "all three choices approved; balance/generator/runtime pending"
       },
-      "warCryRef": "self-buff-policy.json#classOverrides.duelistWarCry"
+      "warCryRef": "self-buff-policy.json#classOverrides.duelistWarCry",
+      "warCryOffensiveComponentInMasterOfCombat": {
+        "decision": 14,
+        "preserve": true,
+        "recalibrationPending": true,
+        "activeWarCryAction": false
+      }
     },
     "dreadnought": {
       "id": 89,
