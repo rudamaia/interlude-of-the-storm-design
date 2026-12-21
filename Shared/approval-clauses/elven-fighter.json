@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "status": "owner-directed-elf-song-sequence-clause",
+  "scope": "Swordsinger and Sword Muse song groups; decision 297 explicitly applies the approved segmented dance-group rules to songs.",
+  "clauses": [
+    {
+      "id": "decision:297:elven-song-sequence",
+      "decision": 297,
+      "approvalKind": "owner_directed",
+      "historyHeading": "Decision 297 — Elf kit coverage and shared song rules",
+      "scope": {
+        "classIds": [21, 100],
+        "sourceSkillIds": [264, 265, 266, 267, 268, 269, 270, 304, 306, 308, 349, 363, 364]
+      },
+      "targets": [
+        {
+          "path": "Shared/elven-fighter-design.json",
+          "pointer": "/songGroups",
+          "fields": ["/classIds", "/castPolicy", "/bindings"]
+        }
+      ],
+      "supersedes": [],
+      "resolvedOutputs": [
+        {
+          "pointerPattern": "/slots/*/sequenceIds/*",
+          "sourceSkillIds": [264, 265, 266, 267, 268, 269, 270, 304, 306, 308, 349, 363, 364]
+        }
+      ]
+    }
+  ]
+}

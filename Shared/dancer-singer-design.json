@@ -852,7 +852,6 @@
   },
   "pending": [
     "Verify Shadows numerical parameters and unresolved behavior before runtime",
-    "Song grouping and shared sequence applicability not approved",
     "Audit source acquisition timing and group bindings",
     "Runtime integration"
   ]

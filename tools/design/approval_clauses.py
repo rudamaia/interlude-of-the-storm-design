@@ -138,7 +138,8 @@ def validate_clause_index(root=ROOT, document=None):
         if not outputs and not isinstance(clause.get('projectionNote'), str):
             errors.append(f'{cid}: an unprojected clause needs a projectionNote')
         allowed_output_patterns = {'/natural/*', '/talents/*', '/selectedPassiveTalents/*',
-                                   '/slots/*/id', '/selectionConstraints/*/sourceSkillIds/*',
+                                   '/slots/*/id', '/slots/*/sequenceIds/*',
+                                   '/selectionConstraints/*/sourceSkillIds/*',
                                    '/buildEffects/*/sourceSkillIds/*'}
         for output in outputs:
             if not isinstance(output, dict) or output.get('pointerPattern') not in allowed_output_patterns:

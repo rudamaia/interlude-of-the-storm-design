@@ -92,6 +92,35 @@ class DesignQueryTests(unittest.TestCase):
         self.assertEqual(effect['additionalAttackRange'], 0)
         self.assertEqual(effect['naturalRangeContributionMultiplier'], 1)
 
+    def test_elven_songs_follow_approved_shared_segment_sequence(self):
+        elf = json.loads((ROOT / 'Shared/elven-fighter-design.json').read_text())
+        dancer = json.loads((ROOT / 'Shared/dancer-singer-design.json').read_text())
+        groups = elf['songGroups']
+        sequence = dancer['approvedDarkElf']['sequence']
+        self.assertEqual(groups['classIds'], [21, 100])
+        self.assertIn(297, sequence['decisions'])
+        self.assertNotIn('Song grouping and shared sequence applicability not approved', dancer['pending'])
+        self.assertTrue(sequence['continuousSegmentedCast'])
+        self.assertTrue(sequence['applyAndChargeAtSegmentCompletion'])
+        self.assertTrue(sequence['cancelPreservesCompletedSegments'])
+        self.assertTrue(sequence['surchargeCountsActiveSupportSongsAndDances'])
+        self.assertTrue(sequence['innerRhythmPerSegment'])
+        expected = {
+            '21': {'1': [269], '2': [265, 304], '3': [267, 270, 264, 306, 308], '4': [268, 266]},
+            '100': {'1': [269, 364], '2': [265, 304, 349, 363], '3': [267, 270, 264, 306, 308], '4': [268, 266]},
+        }
+        for class_id, by_key in expected.items():
+            query = self.query(class_id)
+            slots = query['resolved']['slots']
+            mapped = [slot for slot in slots if slot.get('sequenceName') == 'songs']
+            self.assertEqual({slot['key']: slot['sequenceIds'] for slot in mapped}, by_key)
+            for slot in mapped:
+                index = slots.index(slot)
+                for source_index, source_id in enumerate(slot['sequenceIds']):
+                    refs = query['provenance']['resolvedFieldClauseRefs'][
+                        f'/slots/{index}/sequenceIds/{source_index}']
+                    self.assertIn(297, {ref['decision'] for ref in refs})
+
     def test_global_talent_uniqueness_is_enforced_and_projected(self):
         rules = json.loads((ROOT / 'Shared/global-design-rules.json').read_text())['rules']['talentUniqueness']
         families = rules['selectedEffectFamilies']
