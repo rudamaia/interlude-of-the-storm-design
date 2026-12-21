@@ -203,8 +203,25 @@ def build_data():
                     if eligible:
                         slots.append({'key': key, 'label': label.removesuffix(' when learned'),
                                       'sequenceIds': eligible, 'sequenceName': 'dances', 'decision': 294})
-            if cid=='2':
-                slots.append({'key':'E','id':287,'talent':287,'decision':294})
+            # Reconcile individually approved owner designs superseded accidentally
+            # by the delegated blanket fallback policy #292.
+            if cid in ('1','2'):
+                # #24: War Cry remains E as an active 60s/180s power window.
+                slot_override(slots, {'E':78}, 24)
+                if cid=='2':
+                    # Gladiator Lionheart remains a chosen talent and triggers
+                    # from War Cry; no duplicate E action or extra P.Atk.
+                    c['triggeredTalents']={'287':{'sourceId':287,'triggerSourceId':78,
+                        'durationSeconds':60,'internalReuseSeconds':900,'decision':24}}
+            if cid in ('6','91'):
+                # #190: selected Reflect Damage is a 60s/90s active buff,
+                # original 10/15/20% strength; no inherited extra talent offer.
+                slots[:] = [slot for slot in slots if slot.get('id') != 86]
+                slots.append({'key':'1','id':86,'talent':86,'decision':190,
+                              'requiresSelectedAncestorTalent':True})
+            if cid=='88':
+                # #14: Duelist retains Master of Combat instead of an extra E cast.
+                slots[:] = [slot for slot in slots if slot.get('id') != 78]
             for b in rogue['approvedAuxiliaryBindings']['classSpecificBuffs']:
                 if r['id'] in b['classIds'] and b.get('auxiliary') is not None:
                     slots.append({'key':str(b['auxiliary']),'id':b['sourceId'],'talent':b['sourceId'],'decision':275})

@@ -91,6 +91,25 @@ class WikiTests(unittest.TestCase):
             self.assertFalse(any('Polearm' in s['weapons'] for s in q['tap']))
         self.assertEqual([(s.get('minCharges',0),s.get('maxCharges')) for s in self.c['2']['bar'][0]['tap']],[(0,1),(2,2),(3,None)])
 
+    def test_direct_owner_war_cry_and_reflect_damage_precede_delegated_fallback(self):
+        for cid in ('1','2'):
+            c=self.c[cid]
+            self.assertEqual([s['id'] for s in c['bar'][2]['tap']], [78])
+            self.assertNotIn('78',c['fallbacks'])
+            self.assertNotIn('78',c['natural'])
+        warrior=self.c['1']
+        gladiator=self.c['2']
+        self.assertEqual(gladiator['triggeredTalents']['287']['triggerSourceId'],78)
+        self.assertFalse(any(s.get('id')==287 for s in gladiator['slots']))
+        self.assertFalse(any(s.get('id')==78 for s in self.c['88']['slots']))
+        for cid in ('6','91'):
+            c=self.c[cid]
+            self.assertNotIn('86',c['fallbacks'])
+            self.assertNotIn('86',c['natural'])
+            self.assertEqual([s['id'] for s in c['bar'][5]['tap']], [86])
+            self.assertEqual(c['bar'][5]['tap'][0]['talent'],86)
+            self.assertTrue(c['bar'][5]['tap'][0]['requiresSelectedAncestorTalent'])
+
     def test_approved_bindings_and_predicates(self):
         for cid in ('7','35'):
             q,w,*_=self.c[cid]['bar']

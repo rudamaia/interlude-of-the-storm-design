@@ -22,3 +22,7 @@ python3 tools/design/build_wiki.py --output _site
 
 ## Owner asset authorization and canonical client
 The owner explicitly states that all project assets were purchased and belong to them, and authorizes their use in this project, including skill and equipment icons in the published design wiki. Do not repeatedly ask for purchase confirmation. This records the owner's authorization, not an independent audit of third-party license terms. The canonical client and asset source is `rudamaia/l2moba`, the imported Fineage copy. `l2assets` is superseded and is not a dependency; do not clone or use it for new work. Prefer original icons from l2moba, deduplicated by source identity; use public database references only for missing icons. Wiki work remains documentation-only; do not modify Unity.
+
+
+## Owner-approved operation precedence — post-303 audit
+Never treat delegated #292 as authority to override individual owner-approved operations or magnitudes. Preserve War Cry owner #24 as 60s/180s active on Warrior/Gladiator (Duelist #14 Master of Combat separate), Reflect Damage #190 as selected auxiliary-1 active 60s/90s at 10/15/20% reflect, and Attack/Defense Aura #202/#203 original 8/12% even after manual-input removal. Exactly two nonstack pairs currently explicit: Attack Aura/Might, Defense Aura/Shield; Rapid Shot/Haste stacks at 8/12% source Rapid Shot ranks. Other delegated fallback tune values unresolved; do not silently ratify them.

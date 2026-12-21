@@ -40,8 +40,26 @@ class SelfBuffPolicyTests(unittest.TestCase):
     def test_source_only_no_grant_and_selected_talent_gates(self):
         for f in self.p['fallbacks'].values():
             if f['designScope']=='source_policy_only':self.assertNotIn('reviewedClassIds',f)
-        for sid in ('86','256','312','197'):
+        for sid in ('256','312','197'):
             self.assertEqual(self.p['fallbacks'][sid]['gate'],'selected_talent')
+    def test_direct_owner_decisions_override_delegated_fallbacks(self):
+        inventory={row['sourceId']:row for row in self.p['sourceInventory']}
+        for sid in (78,86):
+            self.assertNotIn(str(sid),self.p['fallbacks'])
+            self.assertEqual(inventory[sid]['disposition'],'retain_unique')
+        self.assertEqual(self.p['counts']['newReviewedFallbacks'],3)
+        self.assertEqual(self.p['counts']['uniqueRetained'],65)
+        for sid in ('77','91'):
+            self.assertEqual(self.p['fallbacks'][sid]['magnitude']['ranks'],[8,12])
+            self.assertTrue(self.p['fallbacks'][sid]['sourceMagnitudeRestored'])
+        policy=self.p['rules']['explicitOwnerOperationRestoration']
+        self.assertEqual(policy['warCry']['sourceRankPAtkMultiplier'],[1.2,1.25])
+        self.assertEqual(policy['warCry']['sourceDurationSeconds'],60)
+        self.assertEqual(policy['warCry']['sourceReuseSeconds'],180)
+        self.assertEqual(policy['reflectDamage']['originalRankPercent'],[10,15,20])
+        self.assertEqual((policy['reflectDamage']['durationSeconds'],
+                          policy['reflectDamage']['reuseSeconds']),(60,90))
+
     def test_lionheart_trigger_and_snipe(self):
         a=self.p['classOverrides'];l=a['gladiatorLionheart']
         self.assertTrue(l['onlyWhenSelected']);self.assertEqual((l['binding'],l['durationSeconds'],l['reuseSeconds']),('E',60,900))

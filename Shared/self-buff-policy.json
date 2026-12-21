@@ -29,7 +29,7 @@
     "stacking": "Follow original source stacking unless the exact pair is owner-approved to suppress; strongest fallback family selection remains an internal audit, not blanket nonstacking with active provider effects.",
     "acquisition": "Natural acquisition and chosen talents preserved; existing explicit exclusions stay. Class inheritance retains learned fallback even when a former active slot was replaced; predicates still apply. Source-only matches record design disposition and draft rank tuning, not a playable grant.",
     "costs": "No activation/upkeep MP, cast, duration, recast, action slot, mana/item cost or manual cancel for fallback; zero new slot compaction.",
-    "balance": "Original magnitudes are the default absent express approval. Decision 303 reverses delegated Rapid Shot 4/6 values to original 8/12. Other #292 reductions require individual provenance verification; no new numerical decisions made.",
+    "balance": "Owner source preservation: Rapid Shot 99, Attack Aura 77 and Defense Aura 91 use original +8/+12% ranks; no unapproved half-strength reduction. Restore direct prior owner approvals for War Cry 78 active and Reflect Damage 86 active. Other #292 fallback magnitude adjustments remain under review.",
     "providerReview": "Provider IDs are an explicit C6 source-backed semantic map, not new playable provider grants. Only an active buff actually delivered by approved support design suppresses. Future support classes extend the shared effect-family map, not class-specific copies.",
     "suppressionPairPolicy": {
       "decision": 303,
@@ -54,6 +54,64 @@
       ],
       "otherPairs": "not specifically approved; require individual review",
       "requiresExactProviderId": true
+    },
+    "explicitOwnerOperationRestoration": {
+      "review": "post-303 delegated-fallback audit",
+      "warCry": {
+        "sourceId": 78,
+        "ownerDecision": 24,
+        "sourceRankPAtkMultiplier": [
+          1.2,
+          1.25
+        ],
+        "sourceDurationSeconds": 60,
+        "sourceReuseSeconds": 180,
+        "activeClassIds": [
+          1,
+          2
+        ],
+        "specialDuelistDecision": 14,
+        "source": "Reference/interlude-c6/skills/0000-0099.json"
+      },
+      "reflectDamage": {
+        "sourceId": 86,
+        "ownerDecision": 190,
+        "originalRankPercent": [
+          10,
+          15,
+          20
+        ],
+        "durationSeconds": 60,
+        "reuseSeconds": 90,
+        "selectedTalent": true,
+        "activeClassIds": [
+          6,
+          91
+        ],
+        "auxiliaryKey": "1",
+        "originalCostPreserved": true
+      },
+      "note": "Direct individually approved owner decisions supersede delegated #292 fallback adjustments. Other source-only proposals remain unchanged pending review.",
+      "attackAura": {
+        "sourceId": 77,
+        "ownerDecision": 202,
+        "rankPercent": [
+          8,
+          12
+        ],
+        "manualBuffConvertedToNaturalPassive": true,
+        "explicitSuppressionProviderId": 1068
+      },
+      "defenseAura": {
+        "sourceId": 91,
+        "ownerDecision": 203,
+        "rankPercent": [
+          8,
+          12
+        ],
+        "manualBuffConvertedToNaturalPassive": true,
+        "explicitSuppressionProviderId": 1040
+      }
     }
   },
   "families": {
@@ -1088,15 +1146,15 @@
       "magnitude": {
         "unit": "percent P.Atk",
         "ranks": [
-          4,
-          6
+          8,
+          12
         ],
         "legacy": [
           8,
           12
         ]
       },
-      "reason": "The generic self aura is a weaker Might/Chant of Battle. Retain through dancer promotion; dance/chant suppresses only its P.Atk family.",
+      "reason": "Owner decision 202 restores source-original 8/12% Attack Aura, natural sustainable self-buff and explicit nonstack only with Might 1068. Delegated #292 half-strength not individually approved.",
       "sourceEligibleClassIds": [
         18,
         19,
@@ -1135,81 +1193,9 @@
         107,
         108,
         109
-      ]
-    },
-    "78": {
-      "sourceId": 78,
-      "name": "War Cry",
-      "family": "physical_attack",
-      "designScope": "approved_reviewed",
-      "operation": "fallback_passive",
-      "activationMp": 0,
-      "recurringMp": 0,
-      "binding": null,
-      "gate": "natural",
-      "magnitude": {
-        "unit": "percent P.Atk",
-        "ranks": [
-          5,
-          7
-        ],
-        "legacy": [
-          20,
-          25
-        ]
-      },
-      "reason": "Generic pure P.Atk bonus, formerly stronger and short-lived; reduced below source Might. Preserve inherited Warrior acquisition, remove adapted duplicate War Cry term from Master of Combat; unique Gladiator Lionheart trigger handled separately.",
-      "sourceEligibleClassIds": [
-        1,
-        2,
-        3,
-        88,
-        89
       ],
-      "preserveSourceRankAndPredicates": true,
-      "gameplayValidationPending": true,
-      "reviewedClassIds": [
-        1,
-        2,
-        3,
-        88,
-        89
-      ]
-    },
-    "86": {
-      "sourceId": 86,
-      "name": "Reflect Damage",
-      "family": "basic_attack_reflect",
-      "designScope": "approved_reviewed",
-      "operation": "fallback_passive",
-      "activationMp": 0,
-      "recurringMp": 0,
-      "binding": null,
-      "gate": "selected_talent",
-      "magnitude": {
-        "unit": "percent eligible melee basic damage reflected",
-        "ranks": [
-          5,
-          7.5,
-          10
-        ],
-        "legacy": [
-          10,
-          15,
-          20
-        ]
-      },
-      "reason": "Exact Chant of Revenge family; keep talent selection and melee-basic-only/no mitigation/no recursion.",
-      "sourceEligibleClassIds": [
-        6,
-        91
-      ],
-      "preserveSourceRankAndPredicates": true,
-      "gameplayValidationPending": true,
-      "reviewedClassIds": [
-        6,
-        91
-      ]
+      "suppression": "only active Might 1068",
+      "sourceMagnitudeRestored": true
     },
     "91": {
       "sourceId": 91,
@@ -1224,15 +1210,15 @@
       "magnitude": {
         "unit": "percent P.Def",
         "ranks": [
-          4,
-          6
+          8,
+          12
         ],
         "legacy": [
           8,
           12
         ]
       },
-      "reason": "Weaker Shield/Chant of Shielding; never stack with an active provider of the same family.",
+      "reason": "Owner decision 203 restores source-original 8/12% Defense Aura, natural sustainable self-buff and explicit nonstack only with Shield 1040. Delegated #292 half-strength not individually approved.",
       "sourceEligibleClassIds": [
         18,
         19,
@@ -1271,7 +1257,9 @@
         107,
         108,
         109
-      ]
+      ],
+      "suppression": "only active Shield 1040",
+      "sourceMagnitudeRestored": true
     },
     "99": {
       "sourceId": 99,
@@ -2124,8 +2112,8 @@
           "pAtks"
         ]
       ],
-      "disposition": "fallback",
-      "reason": "Generic pure P.Atk bonus, formerly stronger and short-lived; reduced below source Might. Preserve inherited Warrior acquisition, remove adapted duplicate War Cry term from Master of Combat; unique Gladiator Lionheart trigger handled separately.",
+      "disposition": "retain_unique",
+      "reason": "Earlier explicit owner decision takes precedence over delegated #292 weakening: War Cry owner decision 24 (Warrior/Gladiator timed active). Historical delegated numerical fallback preserved in audit commentary; do not treat as approved.",
       "sourceEligibleClassIds": [
         1,
         2,
@@ -2251,8 +2239,8 @@
           "DmgShield"
         ]
       ],
-      "disposition": "fallback",
-      "reason": "Exact Chant of Revenge family; keep talent selection and melee-basic-only/no mitigation/no recursion.",
+      "disposition": "retain_unique",
+      "reason": "Earlier explicit owner decision takes precedence over delegated #292 weakening: Reflect Damage owner decision 190 (Dark Avenger/Hell Knight selected timed active). Historical delegated numerical fallback preserved in audit commentary; do not treat as approved.",
       "sourceEligibleClassIds": [
         6,
         91
@@ -5068,18 +5056,21 @@
       "sourceId": 287,
       "onlyWhenSelected": true,
       "binding": "E",
-      "operation": "manual_unique_active",
+      "operation": "passive_selected_talent_triggered_by_war_cry",
       "durationSeconds": 60,
       "reuseSeconds": 900,
       "activationMp": 0,
-      "reason": "Old War Cry trigger is obsolete because War Cry is passive. Keep the original unique resistance window and inherited internal timer, no new P.Atk; E vacant without talent. Duelist retains Riposte entry trigger, others unchanged."
+      "reason": "Owner decision 24 restores War Cry active E; earlier selected Lionheart triggers from War Cry (not a second E button); retain 60-second duration and 900-second internal cooldown from owner earlier design.",
+      "triggerSourceId": 78
     },
     "duelistWarCry": {
       "classId": 88,
       "sourceId": 430,
       "removeAdaptedWarCryComponent": true,
       "preserveNaturalMasterOfCombat": true,
-      "inheritFallbackSourceId": 78
+      "inheritFallbackSourceId": null,
+      "inheritedWarCryAction": false,
+      "reason": "Owner decision 14: Duelist Master of Combat incorporates prior War Cry offensive effects; no inherited new active E action."
     },
     "dancerAuraSlots": {
       "classIds": [
@@ -5106,10 +5097,10 @@
   },
   "counts": {
     "selfAndTargetableCandidates": 89,
-    "newReviewedFallbacks": 5,
+    "newReviewedFallbacks": 3,
     "existingPassivesWithSuppression": 3,
     "sourceOnlyFallbacks": 12,
-    "uniqueRetained": 63,
+    "uniqueRetained": 65,
     "excluded": 3,
     "targetableNotSelfOnly": 3
   }
