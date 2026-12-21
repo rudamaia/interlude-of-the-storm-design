@@ -106,7 +106,7 @@ def validate_clause_index(root=ROOT, document=None):
         elif clause['historyHeading'] not in headings.get(decision, []):
             errors.append(f'{cid}: history heading does not match decision {decision}')
         kind = clause.get('approvalKind')
-        if kind not in {'owner_approved', 'owner_correction', 'owner_directed_delegated'}:
+        if kind not in {'owner_approved', 'owner_correction', 'owner_directed_delegated', 'owner_delegated'}:
             errors.append(f'{cid}: unsupported approvalKind')
         elif kind == 'owner_correction' and not re.search(r'owner correction', clause.get('historyHeading', ''), re.I):
             errors.append(f'{cid}: owner_correction does not match the history heading')
@@ -114,6 +114,8 @@ def validate_clause_index(root=ROOT, document=None):
             errors.append(f'{cid}: owner_directed_delegated does not match the history heading')
         elif kind == 'owner_approved' and not re.search(r'owner[- ]approved|owner approved', clause.get('historyHeading', ''), re.I):
             errors.append(f'{cid}: owner_approved does not match the history heading')
+        elif kind == 'owner_delegated' and not re.search(r'owner[- ]delegated|owner delegated', clause.get('historyHeading', ''), re.I):
+            errors.append(f'{cid}: owner_delegated does not match the history heading')
         scope = clause.get('scope', {})
         try:
             class_ids = _scope_ids(root, scope, 'classIds')

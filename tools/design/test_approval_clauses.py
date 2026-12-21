@@ -10,9 +10,9 @@ ROOT = Path(__file__).resolve().parents[2]
 class ApprovalClauseTests(unittest.TestCase):
     def test_archer_approval_clauses_resolve_and_do_not_conflict(self):
         result = validate_clause_index(ROOT)
-        self.assertEqual(result['validatedDecisions'], [190, 191, 193, 194, 202, 203, 275, 292, 299, 300, 301, 302, 303])
-        self.assertEqual(result['clauses'], 15)
-        self.assertEqual(result['targets'], 19)
+        self.assertEqual(result['validatedDecisions'], [190, 191, 193, 194, 195, 202, 203, 275, 291, 292, 299, 300, 301, 302, 303])
+        self.assertEqual(result['clauses'], 18)
+        self.assertEqual(result['targets'], 22)
 
     def test_disjoint_skill_scopes_do_not_conflict(self):
         import json
@@ -20,7 +20,7 @@ class ApprovalClauseTests(unittest.TestCase):
         clauses = {clause['decision']: clause for clause in document['clauses']}
         clauses[300]['scope']['sourceSkillIds'] = [303, 415]
         clauses[301]['scope']['sourceSkillIds'] = [416]
-        self.assertEqual(validate_clause_index(ROOT, document)['clauses'], 15)
+        self.assertEqual(validate_clause_index(ROOT, document)['clauses'], 18)
 
     def test_unprojected_clause_requires_explicit_reason(self):
         document = load_clause_index(ROOT)

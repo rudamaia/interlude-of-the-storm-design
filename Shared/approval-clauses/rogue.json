@@ -1,0 +1,102 @@
+{
+  "schemaVersion": 1,
+  "status": "pilot_authority_clauses",
+  "scope": "Esprit shared specialization and tier offers; selected-build output is not resolved by the current class query.",
+  "clauses": [
+    {
+      "id": "decision:195:esprit-direct-offers",
+      "decision": 195,
+      "approvalKind": "owner_approved",
+      "historyHeading": "Decision 195 \u2014 Esprit specialization (owner approved)",
+      "scope": {
+        "classIds": [
+          8,
+          92
+        ],
+        "sourceSkillIds": [
+          171
+        ]
+      },
+      "targets": [
+        {
+          "path": "Shared/rogue-design.json",
+          "pointer": "/talentSpecializations/esprit",
+          "fields": [
+            "/sourceId",
+            "/approvedTalentOffers/0",
+            "/approvedTalentOffers/3",
+            "/naturalContributionMultiplier",
+            "/stat",
+            "/legacyHpPer3Seconds",
+            "/legacyMpPer3Seconds",
+            "/preserveNaturalRanksAndPredicates",
+            "/requiresRunning",
+            "/balanceValidationPending"
+          ]
+        }
+      ],
+      "supersedes": [],
+      "resolvedOutputs": [],
+      "projectionNote": "The class records contain the offer and natural Esprit, but the query has no selected-build state to calculate the additional contribution only when Esprit is chosen."
+    },
+    {
+      "id": "decision:195:esprit-adventurer-inherited-offer",
+      "decision": 195,
+      "approvalKind": "owner_approved",
+      "historyHeading": "Decision 195 \u2014 Esprit specialization (owner approved)",
+      "scope": {
+        "classIds": [
+          93
+        ],
+        "sourceSkillIds": [
+          171
+        ]
+      },
+      "targets": [
+        {
+          "path": "Shared/rogue-design.json",
+          "pointer": "/talentSpecializations/esprit",
+          "fields": [
+            "/sourceId",
+            "/approvedTalentOffers/0",
+            "/naturalContributionMultiplier",
+            "/stat",
+            "/preserveNaturalRanksAndPredicates",
+            "/requiresRunning"
+          ]
+        }
+      ],
+      "supersedes": [],
+      "resolvedOutputs": [],
+      "projectionNote": "Adventurer inherits the Treasure Hunter level-25 offer, but this query does not materialize inherited selected-talent offers or selected-build effect state."
+    },
+    {
+      "id": "decision:291:esprit-dark-rogue-tier25-offers",
+      "decision": 291,
+      "approvalKind": "owner_delegated",
+      "historyHeading": "Decision 291 \u2014 Critical-damage effect-family collision (owner-delegated)",
+      "scope": {
+        "classIds": [
+          36,
+          37
+        ],
+        "sourceSkillIds": [
+          171
+        ]
+      },
+      "targets": [
+        {
+          "path": "Shared/rogue-design.json",
+          "pointer": "/talentSpecializations/esprit",
+          "fields": [
+            "/approvedTalentOffers/1",
+            "/approvedTalentOffers/2"
+          ]
+        }
+      ],
+      "supersedes": [],
+      "resolvedOutputs": [],
+      "projectionNote": "The approved tier-25 offers exist in the class records, but the query does not resolve the selected Esprit bonus as a build-conditioned effect."
+    }
+  ]
+}

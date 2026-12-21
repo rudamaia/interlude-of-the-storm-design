@@ -109,6 +109,17 @@ class DesignQueryTests(unittest.TestCase):
         other = self.query('4')['provenance']['unprojectedApprovalClauses']
         self.assertFalse(any(clause['decision'] == 194 for clause in other))
 
+    def test_esprit_authority_stays_unprojected_for_direct_and_inherited_offers(self):
+        expected = {'8': {195}, '92': {195}, '93': {195}, '36': {291}, '37': {291}}
+        for class_id, decisions in expected.items():
+            with self.subTest(class_id=class_id):
+                clauses = self.query(class_id)['provenance']['unprojectedApprovalClauses']
+                self.assertEqual({item['decision'] for item in clauses if item['decision'] in (195, 291)}, decisions)
+        for class_id in expected:
+            refs = self.query(class_id)['provenance']['resolvedFieldClauseRefs']
+            self.assertFalse(any(item['decision'] in (195, 291)
+                                 for group in refs.values() for item in group))
+
     def test_unknown_class_is_not_guessed(self):
         with self.assertRaisesRegex(KeyError, 'Unknown class ID: 99999'):
             self.query('99999')
