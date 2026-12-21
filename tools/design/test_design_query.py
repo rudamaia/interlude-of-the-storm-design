@@ -65,6 +65,16 @@ class DesignQueryTests(unittest.TestCase):
         correction = next(ref for ref in refs if ref['decision'] == 278)
         self.assertEqual(correction['approvalKind'], 'owner_correction')
 
+    def test_symbols_are_excluded_from_every_kit_and_traced_as_owner_direction(self):
+        symbols = {454, 455, 456, 457, 458, 459, 460}
+        for cid, resolved in self.design['classes'].items():
+            self.assertFalse(symbols.intersection(slot.get('id') for slot in resolved.get('slots', [])), cid)
+        query = self.query('92')
+        refs = [ref for pointer, group in query['provenance']['resolvedFieldClauseRefs'].items()
+                if pointer.startswith('/selectionConstraints/') for ref in group]
+        symbol = next(ref for ref in refs if ref['decision'] == 298)
+        self.assertEqual(symbol['approvalKind'], 'owner_directed')
+
     def test_global_talent_uniqueness_is_enforced_and_projected(self):
         rules = json.loads((ROOT / 'Shared/global-design-rules.json').read_text())['rules']['talentUniqueness']
         families = rules['selectedEffectFamilies']

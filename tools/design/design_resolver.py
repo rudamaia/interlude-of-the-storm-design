@@ -380,6 +380,7 @@ def resolve_design(root):
                                  f'{sorted(duplicate_offers)}')
     natural_only = globals_['naturalOnlyTalents']
     power_break = globals_['powerBreakExclusion']
+    symbols = globals_['symbolExclusion']
     for c in nodes.values():
         c['selectionConstraints'] = [{
             'kind': 'excluded_talents',
@@ -398,6 +399,11 @@ def resolve_design(root):
             'sourceSkillIds': [power_break['sourceId']],
             'ownerCorrection': power_break['ownerCorrection'],
             'preserveSourceEvidence': power_break['preserveSourceEvidence'],
+        }, {
+            'kind': 'excluded_active_skills',
+            'decision': symbols['decision'],
+            'sourceSkillIds': list(symbols['sourceIds']),
+            'rule': symbols['rule'],
         }]
         if c['reviewed']:
             c['slots'] = [slot for slot in c['slots'] if slot.get('id') not in excluded_symbols]
@@ -409,6 +415,9 @@ def resolve_design(root):
             raise ValueError(f'class {cid} selects natural-only talents: {sorted(conflicting)}')
         if any(slot.get('id') == power_break['sourceId'] for slot in c.get('slots', [])):
             raise ValueError(f'class {cid} binds globally excluded active skill {power_break["sourceId"]}')
+        symbol_slots = {slot.get('id') for slot in c.get('slots', [])}.intersection(symbols['sourceIds'])
+        if symbol_slots:
+            raise ValueError(f'class {cid} binds globally excluded Symbols: {sorted(symbol_slots)}')
     with (root/'fighter-gear.tsv').open() as f:
         gear=list(csv.DictReader(f,delimiter='\t'))
     return {'tattoos':read(root, 'Shared/tattoo-catalog.json'),'sourceStats':source_skill_stats(root),'gear':gear,'classes':nodes,'skills':skills,'policy':policy,'performanceCast':dancer['sequence'],'passiveConversions':globals_['passiveConversions'],'counts':{'classes':len(nodes),'reviewed':sum(c['reviewed'] for c in nodes.values()),'sourceSkills':len(source['skills'])},'decision':globals_['symbolExclusion']['decision']}
