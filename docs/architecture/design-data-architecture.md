@@ -120,7 +120,7 @@ Preserve known-correct current output while extracting the resolver, with semant
 
 The current `context_index.py` provides the first navigation layer: stable-ID lookups, original evidence locations, class and decision references, bounded responses and freshness checking. It deliberately does not claim complete semantic impact or resolved approval precedence.
 
-Each index build must be reproducible from declared inputs, including the generator. Store fingerprints without a changing timestamp or a self-referential final commit hash. Detect changed, added and removed inputs. A stale index should fail `--check` and queries rather than silently deliver outdated context. Use commit-pinned reads in connector-only sessions.
+Each index build must be reproducible from declared inputs, including the generator. A pull-request validation workflow runs the repository design checks and wiki build without publishing; the Pages workflow remains responsible for main-branch deployment. Store fingerprints without a changing timestamp or a self-referential final commit hash. Detect changed, added and removed inputs. A stale index should fail `--check` and queries rather than silently deliver outdated context. Use commit-pinned reads in connector-only sessions.
 
 Use file paths and JSON Pointers for precise JSON locations. JSON Pointer is defined by [RFC 6901](https://www.rfc-editor.org/rfc/rfc6901). Markdown heading/line locators are tied to the input fingerprint and are navigation evidence, not durable clause identities.
 

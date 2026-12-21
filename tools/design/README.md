@@ -25,6 +25,8 @@ python3 tools/design/context_index.py --impact Shared/rogue-design.json
 
 These queries locate existing evidence and design references; they do not resolve approval or authorize grants. They reject a stale index. After inspecting changes to indexed inputs, regenerate with `python3 tools/design/context_index.py --write`, then run the checks above. Commit the source changes and regenerated index together. See [the entry point](../../docs/maintenance/START-HERE.md) for routing and [the architecture plan](../../docs/architecture/design-data-architecture.md) for migration boundaries.
 
+Pull requests run the same design checks through `.github/workflows/design-validation.yml`; that workflow does not deploy Pages.
+
 The `fighter_*` reference calculators still represent historical numerical models, not an approved runtime implementation. The shared validators and wiki build consume the canonical records. Do not use a reference calculator to authorize a new grant.
 
 ## Shared design resolver
