@@ -1,5 +1,7 @@
 # Shared / Unique architecture
 
+Use [START-HERE](../docs/maintenance/START-HERE.md) and the [authority map](../docs/maintenance/authority-map.json) for targeted agent navigation. These files contain a mixture of source evidence, approved clauses, proposals and generated audits; a path under `Shared/` alone does not establish approval. The [architecture plan](../docs/architecture/design-data-architecture.md) defines the remaining normalization and resolver work.
+
 Decision 256 applies globally. Source acquisition records are evidence, not playable grants. Canonical definitions are keyed by original skill ID; class eligibility, rank acquisition, input bindings and talent selection are separate records. Shared definitions may be referenced by any eligible class, including partial racial intersections. Unique records are additions, exclusions or explicit overrides with decision references. Resolve ancestry first, then eligibility and approved overrides; never silently grant a source skill or duplicate an effect. Tap/Hold cooldowns are independent (254). Natural combat passives are automatic where eligible. Preserve historical decisions and flag conflicts rather than guessing.
 
 Migration status: all twelve family design records now exist. Their source coverage is not gameplay approval. Canonical identity and the first policy overlay are available through the validator below; legacy class rows still require reconciliation before playable export.
@@ -57,6 +59,6 @@ python3 tools/design/shared_fighter_review.py --check
 python3 -m unittest discover -s tools/design -p 'test_shared_*.py'
 ```
 
-## Decision 292 — Self-buff fallback families
+## Self-buff policy — decision 292 history with scoped owner corrections
 
-[Self-buff policy](self-buff-policy.json) is the single canonical source of matching families, provider source IDs, eligible ranks, suppressed passives and unique exceptions. The pinned 602-skill operation audit found 89 buff-like self/targetable candidates. Source-only decisions are not playable grants. Existing unique active mechanics, natural masteries and prior exclusions are preserved.
+[Self-buff policy](self-buff-policy.json) owns its exact interaction pairs and source audit; [the approval audit](../docs/design/self-buff-approval-audit.md) explains which earlier delegated assumptions were superseded. Do not infer suppression from a family or stat. Later approved Archer conversions retain their own scoped records. The pinned 602-skill operation audit found 89 buff-like self/targetable candidates. Source-only records are not playable grants. Existing unique active mechanics, natural masteries and prior exclusions are preserved.

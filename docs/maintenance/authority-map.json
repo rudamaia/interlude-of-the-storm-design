@@ -1,0 +1,99 @@
+{
+  "schemaVersion": 1,
+  "purpose": "Agent routing and editing responsibilities; not a design resolver or a grant registry.",
+  "entrypoint": "docs/maintenance/START-HERE.md",
+  "architecture": "docs/architecture/design-data-architecture.md",
+  "rules": [
+    "Reference source establishes original evidence, not approval for the MOBA.",
+    "Shared overlays contain both approved clauses and source/proposal sections. File location alone does not confer approval.",
+    "Use explicit scope and supersession; never use the highest decision number or file modification time as a universal winner.",
+    "Legacy input and historical prose remain evidence. Generated indexes and views have no independent design authority.",
+    "Natural acquisition, selected talent activation, source rank and MOBA milestone are distinct concepts.",
+    "If approved clauses conflict without an explicit resolution, report the exact conflict and preserve established approvals; do not invent a replacement."
+  ],
+  "areas": [
+    {
+      "id": "pinned_source",
+      "paths": ["Reference/interlude-c6/index.json", "Reference/interlude-c6/skills/*.json", "Reference/fighter/*"],
+      "role": "source_evidence",
+      "editPolicy": "Preserve original data and provenance. A different source revision is an explicit source migration, not a design edit.",
+      "limitations": "Pinned L2J server evidence is not independent proof of official retail behavior. Older fighter extracts have their own coverage and provenance."
+    },
+    {
+      "id": "source_eligibility",
+      "paths": ["Shared/source-acquisitions.json", "Shared/class-hierarchy.json"],
+      "role": "source_evidence",
+      "editPolicy": "Change only with source evidence; never add an approved MOBA grant here.",
+      "derived": ["Shared/resolved-source-trees.json", "Shared/resolved-archetype-matrices.json"]
+    },
+    {
+      "id": "shared_design",
+      "paths": ["Shared/*-design.json", "Shared/global-design-rules.json", "Shared/skill-policy-overrides.json", "Shared/toggle-review.json", "Shared/tattoo-catalog.json"],
+      "role": "mixed_design_records",
+      "editPolicy": "Read the specific field's decision, scope and status. Edit approved design only within existing authorization; retain source-only and proposed sections as such.",
+      "limitations": "These heterogeneous records are not yet a normalized field-level approval registry."
+    },
+    {
+      "id": "buff_policy",
+      "paths": ["Shared/self-buff-policy.json"],
+      "role": "mixed_design_and_source_audit",
+      "editPolicy": "Use rules/suppressionPairPolicy for exact interactions. Retain historical fallback entries without granting them. Later Archer conversions are owned by the Archer overlay.",
+      "explanation": "docs/design/self-buff-approval-audit.md",
+      "consumers": ["tools/design/self_buff_policy.py", "tools/design/build_wiki.py", "wiki/app.js"]
+    },
+    {
+      "id": "reconciliation",
+      "paths": ["Shared/fighter-reconciliation-rules.json"],
+      "role": "scoped_approved_dispositions",
+      "generatedAudits": ["Shared/registry-audit.json", "Shared/fighter-reconciliation-audit.json", "Shared/fighter-review-docket.json"],
+      "editPolicy": "Preserve decision scopes. An original audit finding may already have a reconciliation; inspect its disposition before calling it unresolved."
+    },
+    {
+      "id": "legacy_inputs",
+      "paths": ["HumanFighter/classes.json", "HumanFighter/skills.tsv", "HumanFighter/requirements.json", "DarkFighter/classes.json", "DarkFighter/skills.tsv", "DarkFighter/requirements.json", "PROGRESSION-TABLE.md"],
+      "role": "legacy_input_with_historical_notes",
+      "editPolicy": "Preserve stable paths and historical generator sections for the separate implementation agent. Current approved overlays take precedence within their explicit scope."
+    },
+    {
+      "id": "decision_evidence",
+      "paths": ["docs/history/decisions.md"],
+      "role": "approval_history",
+      "editPolicy": "Preserve historical approvals and explicit revisions. Maintenance records must not pretend to be new owner decisions.",
+      "limitations": "Heading lookup locates evidence; it does not establish machine-readable clause authority or supersession."
+    },
+    {
+      "id": "explanatory_documents",
+      "paths": ["docs/design/*.md", "docs/balance/*.md", "HumanFighter/*.md", "DarkFighter/*.md", "docs/research/*.md"],
+      "role": "explanation_and_history",
+      "editPolicy": "Read the relevant sections. Preserve rationales, qualify historical material and link to owning records instead of copying current numeric rules repeatedly."
+    },
+    {
+      "id": "agent_navigation",
+      "paths": ["AGENTS.md", "docs/maintenance/START-HERE.md", "docs/maintenance/authority-map.json", "docs/maintenance/path-map.json"],
+      "role": "routing_contract",
+      "generated": ["docs/maintenance/agent-index.json"],
+      "editPolicy": "Update routes when responsibilities or paths change; regenerate the index. Do not store new gameplay decisions in navigation files."
+    },
+    {
+      "id": "historical_handoff",
+      "paths": ["docs/maintenance/handoff.md"],
+      "role": "session_history",
+      "editPolicy": "Keep old snapshots as evidence; START-HERE is the routine entry point. Historical current-checkpoint labels do not establish precedence."
+    },
+    {
+      "id": "presentation_and_reference_tools",
+      "paths": ["tools/design/build_wiki.py", "wiki/*", "tools/design/fighter_*.py"],
+      "role": "presentation_or_reference_calculation",
+      "editPolicy": "The existing wiki builder contains design resolution pending extraction into a shared module. Presentation changes must preserve approved semantics. Reference calculators are not gameplay authority.",
+      "generated": ["_site/"]
+    }
+  ],
+  "taskRoutes": {
+    "archer": ["Shared/archer-design.json", "Shared/rogue-design.json", "Shared/elven-fighter-design.json", "Shared/global-design-rules.json"],
+    "stacking": ["Shared/self-buff-policy.json#/rules/suppressionPairPolicy", "docs/design/self-buff-approval-audit.md"],
+    "talents": ["Shared/fighter-reconciliation-rules.json", "Shared/global-design-rules.json#/rules"],
+    "source": ["Reference/interlude-c6/index.json", "Shared/source-acquisitions.json", "Shared/class-hierarchy.json"],
+    "architecture": ["docs/architecture/design-data-architecture.md", "docs/architecture/2026-12-21-consistency-audit.md"]
+  },
+  "impactLimit": "Routes and generated references are conservative discovery aids. The complete semantic dependency graph remains a migration target."
+}

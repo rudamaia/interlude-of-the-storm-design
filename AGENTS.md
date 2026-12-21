@@ -1,6 +1,10 @@
 # Design continuation contract
 
-This repository is the source of truth for design **only**, not Unity implementation. Read the latest [decisions](docs/history/decisions.md), [principles](docs/design/principles.md), [handoff](docs/maintenance/handoff.md), [Human Fighter](docs/design/human-fighter.md), [Dark Fighter](docs/design/dark-fighter.md), [progression](PROGRESSION-TABLE.md) and [balance backlog](docs/balance/backlog.md). User discussion may be in Portuguese. All repository-authored documentation, data labels, identifiers, descriptions, UI copy, issue templates and new decision records must be in English. Preserve original external source evidence and stable identifiers. Latest approved decisions supersede historical prose and legacy generator inputs. Never infer a playable grant from source eligibility, or infer approval from a candidate.
+This repository is the source of truth for design **only**, not Unity implementation. Start with [START-HERE](docs/maintenance/START-HERE.md) and the [authority map](docs/maintenance/authority-map.json), then query the task's skill, class, decision and likely consumers. Read the relevant records and approval clauses; the complete historical handoff and all class documents are not mandatory startup context. User discussion may be in Portuguese. All repository-authored documentation, data labels, identifiers, descriptions, UI copy, issue templates and new decision records must be in English. Preserve original external source evidence and stable identifiers. Apply approved decisions within their explicit scope and supersession; the highest decision number is not a universal winner. Never infer a playable grant from source eligibility, or infer approval from a candidate.
+
+## Agent navigation and consistency
+
+`python3 tools/design/context_index.py --check` verifies the generated navigation cache. Use `--skill ID`, `--class ID`, `--decision ID` or `--impact PATH` for bounded locators; these are references, not a complete semantic resolver or approval proof. Regenerate with `--write` after changing indexed inputs. Edit the owning record, then regenerate derived views. Do not add independently maintained gameplay values to indexes or handoffs. Preserve source/approved/proposed/historical distinctions and inspect reconciled dispositions before reopening an old audit finding. See the [architecture plan](docs/architecture/design-data-architecture.md) for the remaining resolver and clause-migration work.
 
 ## Shared / Unique
 Define skill identity, effect families, acquisition policy and talent definitions once in `Shared/`. Prefer inheritance and references; write only unique class overrides. Preserve source IDs and rank evidence. Decisions 280/292 are historical delegated baseline; owner correction #303 supersedes generic family suppression and Rapid Shot reduction. Preserve original Rapid Shot +8/+12% and stacking with Haste. Only exact Attack Aura/Might and Defense Aura/Shield nonstack pairs are confirmed. Never infer a nerf or buff-slot exclusion from equal affected stats. Review source evidence before claiming equivalence. Update decision history, affected records, balance backlog and handoff together.
@@ -10,12 +14,14 @@ The owner explicitly excludes Unity integration here. Keep `HumanFighter/`, `Dar
 
 Run from this repository root:
 ```sh
+python3 tools/design/context_index.py --check
 python3 tools/design/shared_registry.py --check
 python3 tools/design/shared_fighter_reconciliation.py --check
 python3 tools/design/shared_fighter_review.py --check
 python3 tools/design/self_buff_policy.py
 python3 -m unittest discover -s tools/design -p 'test_*.py'
 python3 tools/design/build_wiki.py --output _site
+node tools/design/test_wiki_ui.js
 ```
 
 `wiki/` contains the site shell, not a separate design database. The build resolves canonical records into a read-only site. Generated `_site/` is ignored. See `docs/maintenance/path-map.json` for moved files. Preserve history; no unapproved runtime changes.

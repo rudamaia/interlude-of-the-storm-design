@@ -1,5 +1,7 @@
 # Full progression matrix
 
+**Historical matrix with chronological overlay notes.** Use [START-HERE](docs/maintenance/START-HERE.md) and the scoped Shared records for current design. The “current override” labels below were written at different checkpoints and are not universal precedence. Generator-delimited rows remain preserved for the separate implementation agent.
+
 **Current override #298:** [Hawkeye and Sagittarius use the current archer layout](docs/design/human-fighter.md). Planted Symbols are excluded globally. The historical generator rows below preserve the legacy snapshot.
 
 **Current override #294:** Only Gladiator/Duelist can choose Light or Heavy. Former dual-permission classes are Light-only; existing Heavy-only tanks remain Heavy-only. See Shared/global-design-rules.json#rules.armorEligibility for the canonical current rule, including Dreadnought talent eligibility. Historical gear rows remain source evidence.

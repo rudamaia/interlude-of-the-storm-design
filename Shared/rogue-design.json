@@ -91,8 +91,8 @@
         "35": 32
       },
       "kind": "passive",
-      "designStatus": "approved fallback passive under 292",
-      "rule": "Bow-only passive, no MP/input; suppressed by Haste-family active provider.",
+      "designStatus": "approved natural passive under owner correction 303",
+      "rule": "Bow-only natural passive at original +8/+12% ranks, no MP/input; stacks with Haste (1086).",
       "canonicalRef": "self-buff-policy.json#fallbacks.99"
     },
     {

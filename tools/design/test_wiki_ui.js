@@ -66,7 +66,7 @@ for(const id of evalJS('Object.keys(C).filter(id=>C[id].reviewed)')){
  assert(evalJS('stageChanges(C['+id+']).newPassives.length+stageChanges(C['+id+']).inheritedPassives.length===new Set(C['+id+'].natural).size'));
 }
 assert(evalJS('classPage(C[1])').includes('Require talent selection'));
-assert(evalJS('classPage(C[1])').includes('Shared fallbacks'));
+assert(evalJS('classPage(C[1])').includes('Shared passives'));
 assert(!html.includes('Removed or changed')&&!html.includes('Added or changed'));
 const nodes=[{dataset:{branchClass:'1'}},{dataset:{branchClass:'4'}},{dataset:{branchClass:'7'}}];
 let focused=false;
@@ -146,3 +146,36 @@ assert(evalJS('activeTab()')==='equipment'&&evalJS('classHref(C[7])')==='#class/
 sandbox.location.hash='#classes/tattoos';
 assert(evalJS('activeTab()')==='tattoos');
 console.log('Separated progression tabs, default compact skill view, English copy, deep links and preserved gear eligibility passed');
+
+// Historical fallback audits must not hide later approved natural passives.
+const passiveSection=id=>evalJS('classPage(C['+id+'],"skills")').match(/<section id="class-passives"[\s\S]*?<\/section>/)[0];
+for(const cid of [9,24,37,92,102,109]){
+ const section=passiveSection(cid);
+ for(const sid of [303,415])assert(section.includes('href="#skill/'+sid+'"'),cid+' omits natural '+sid);
+ assert.equal(section.includes('href="#skill/416"'),![37,109].includes(cid));
+}
+for(const sid of [415,416]){
+ const page=evalJS('skillPage("'+sid+'")');
+ assert(page.includes('Natural passive · reviewed design'));
+ assert(!page.includes('no approved grant')&&!page.includes('Source policy · no grant'));
+ assert(evalJS('approvedEffect('+sid+',2)').startsWith('20 '));
+}
+assert(evalJS('skillPage("72")').includes('Source policy · no grant'));
+assert(evalJS('skillPage("72")').includes('no approved grant'));
+assert.equal(evalJS('approvedEffect(72,1)'),null);
+const buffsPage=evalJS('buffs()');
+assert(buffsPage.includes('Current stacking rules')&&buffsPage.includes('Confirmed suppression pairs'));
+assert(buffsPage.includes('href="#skill/77">Attack Aura</a> is suppressed only by active <a href="#skill/1068">Might</a>'));
+assert(buffsPage.includes('href="#skill/91">Defense Aura</a> is suppressed only by active <a href="#skill/1040">Shield</a>'));
+assert(buffsPage.includes('href="#skill/99">Rapid Shot</a> stacks with <a href="#skill/1086">Haste</a>'));
+assert(!buffsPage.includes('Best eligible fallback applies')&&!buffsPage.includes('Suppresses matching effect family'));
+assert(evalJS('skillPage("99")').includes('Stacks with Haste (1086).'));
+assert(!evalJS('skillPage("99")').includes('Suppressed only by Haste'));
+assert(evalJS('skillPage("197")').includes('Other provider interactions require individual review.'));
+for(const sid of [313,354]){
+ const page=evalJS('skillPage("'+sid+'")');
+ assert(page.includes('historical legacy description')&&page.includes('may contain superseded inputs, effects or stacking rules'));
+ assert(!page.includes('· reference description'));
+}
+assert(evalJS('skillPage("303")').includes('Historical source audit'));
+console.log('Current stacking pairs, resource passive visibility, source-only scope and historical-description precedence passed');

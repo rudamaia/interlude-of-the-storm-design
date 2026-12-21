@@ -7,10 +7,43 @@ ROOT = Path(__file__).resolve().parents[2]
 def load(root=ROOT):
     return json.loads((root/'Shared/self-buff-policy.json').read_text())
 
-def validate(root=ROOT):
-    p=load(root)
+def suppression_pairs(policy, source_skill_ids):
+    """Validate and read exact exclusions from the canonical policy data.
+
+    Matching an effect family never establishes exclusion. Explicit stacking
+    and suppression records must be disjoint and use known source identities.
+    """
+    pair_policy=policy['rules']['suppressionPairPolicy']
+    if pair_policy.get('requiresExactProviderId') is not True:
+        raise ValueError('suppression requires exact provider identity')
+    known={str(sid) for sid in source_skill_ids}
+    groups={}
+    for field in ('approvedExactPairs','stackedPairs'):
+        rows=pair_policy.get(field)
+        if not isinstance(rows,list):
+            raise ValueError(f'invalid suppression pair list: {field}')
+        pairs=set()
+        for row in rows:
+            if not isinstance(row,dict):
+                raise ValueError(f'invalid suppression pair record: {field}')
+            passive,provider=row.get('passive'),row.get('provider')
+            if any(type(sid) is not int or str(sid) not in known
+                   for sid in (passive,provider)):
+                raise ValueError(f'unknown or invalid suppression pair source ID: {field}')
+            pair=(passive,provider)
+            if pair in pairs:
+                raise ValueError(f'duplicate suppression pair: {field}: {pair}')
+            pairs.add(pair)
+        groups[field]=pairs
+    if groups['approvedExactPairs'] & groups['stackedPairs']:
+        raise ValueError('pair cannot be both suppressed and stacked')
+    return groups['approvedExactPairs']
+
+def validate(root=ROOT, *, policy=None):
+    p=load(root) if policy is None else policy
     source=json.loads((root/'Shared/source-acquisitions.json').read_text())['skills']
     resolved=json.loads((root/'Shared/resolved-source-trees.json').read_text())['classes']
+    suppression_pairs(p,source)
     def require(ok,msg):
         if not ok: raise ValueError(msg)
     require(p['sourceEvidence']['coverageComplete'] and
@@ -40,20 +73,24 @@ def validate(root=ROOT):
     require(p['counts']['selfAndTargetableCandidates']==len(inv) and p['counts']['uniqueRetained']==counts['retain_unique'], 'count drift')
     return p
 
-# Exact owner-confirmed exclusion pairs, not generic family equivalence.
-APPROVED_SUPPRESSION_PAIRS = {(77, 1068), (91, 1040)}
-
-def fallback_state(eligible, active_provider_families=(), active_provider_ids=()):
+def fallback_state(eligible, active_provider_families=(), active_provider_ids=(), *, policy=None):
     """Source-aware design reference, not a Unity buff-stack implementation.
 
     Eligible: (source_id, family, contribution). Preserve separate source
-    effects even if they modify the same attribute. Only the two exact
-    owner-confirmed source-provider pairs can suppress.
+    effects even if they modify the same attribute. Only exact source-provider
+    pairs in the canonical policy can suppress. Family arguments remain
+    accepted for compatibility and cannot establish a suppression.
+
+    Optional policy injection supports isolated validation tests; it does not
+    approve a policy change or modify repository data.
     """
+    p=load() if policy is None else policy
+    source=json.loads((ROOT/'Shared/source-acquisitions.json').read_text())['skills']
+    approved_pairs=suppression_pairs(p,source)
     active_ids=set(active_provider_ids)
     result={}
     for sid,family,strength in eligible:
-        if any((sid,pid) in APPROVED_SUPPRESSION_PAIRS for pid in active_ids):
+        if any((sid,pid) in approved_pairs for pid in active_ids):
             continue
         result[sid]={'family':family,'strength':strength}
     return result

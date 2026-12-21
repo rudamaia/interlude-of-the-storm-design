@@ -11,6 +11,9 @@ const skillLink=(id,extra='')=>'<a '+(extra?'class="'+extra+'" ':'')+'href="#ski
 const classLink=(c,tab=activeTab())=>'<a href="'+classHref(c,tab)+'">'+e(c.name)+'</a>';
 const status=c=>'<span class="tag '+(c.reviewed?'ok':'warn')+'">'+(c.reviewed?'Reviewed design':'Source only · unreviewed')+'</span>';
 const sorted=Object.values(C).sort((a,b)=>a.name.localeCompare(b.name));
+const resolvedNaturalClasses=id=>sorted.filter(c=>c.reviewed&&c.natural.includes(String(id)));
+// Historical audit membership cannot override a later resolved class design.
+const laterNaturalDesign=id=>Boolean(P.fallbacks[String(id)]?.notPlayablyGrantedFromThisPolicy&&resolvedNaturalClasses(id).length);
 const children=id=>sorted.filter(c=>c.parent===id);
 const current=()=>decodeURIComponent(location.hash.slice(1)||'classes').split('/');
 const progressionTabs={skills:'Skills & talents',equipment:'Equipment',tattoos:'Tattoos'};
@@ -61,7 +64,7 @@ function approvedEffect(id,rank){
   if(v.flatPDefRanks)return '+'+range(v.flatPDefRanks)+' P.Def · ×'+numberFormat(v.shieldBlockChanceMultiplier)+' block chance';
   if(v.additionalShieldDefenseEndpoints)return '+'+v.additionalShieldDefenseEndpoints.map(numberFormat).join('–')+' additional shield defense · upgrades Guard Stance';
  }
- if(f&&f.designScope==='approved_reviewed'){
+ if(f&&(f.designScope==='approved_reviewed'||laterNaturalDesign(id))){
   const m=f.magnitude;
   if(m.ranks)return range(m.ranks)+' '+m.unit+' · 0 MP';
   return magnitude(f)+' · 0 MP';
@@ -215,7 +218,7 @@ function timelineStage(c){
   start.active.push(timelineCard('active',s.label??name(s.id),slotMeta(s)+acquisition,s.id,c.level,undefined,s.sequenceIds?.[0]??s.id));
  }
  for(const id of newPassives){
-  start.passive.push(timelineCard('passive',name(id),(P.fallbacks[id]?'Fallback · 0 MP · no key':'Natural · no key')+(sourceRankLevel(c,id)!=null?' · Source Lv '+sourceRankLevel(c,id):''),id,c.level));
+  start.passive.push(timelineCard('passive',name(id),(c.fallbacks.includes(String(id))?'Shared passive · 0 MP · no key':'Natural · no key')+(sourceRankLevel(c,id)!=null?' · Source Lv '+sourceRankLevel(c,id):''),id,c.level));
  }
  for(const row of rankEvents(c)){
   event(row.lv).ranks.push({...row,html:timelineCard(row.kind,name(row.id)+' · rank '+row.rank,'Original acquisition · Source Lv '+row.source,row.id,row.lv,row.rank)});
@@ -258,7 +261,7 @@ function overview(tab='skills'){
  }
  return html+'</div>';
 }
-function pills(ids){return '<div class="pills">'+ids.map(id=>skillLink(id,'pill'+(P.fallbacks[id]?' fallback':''))).join('')+'</div>'}
+function pills(ids){return '<div class="pills">'+ids.map(id=>skillLink(id,'pill'+(P.fallbacks[id]&&!laterNaturalDesign(id)?' fallback':''))).join('')+'</div>'}
 function rankTable(rows){
  const grouped={};
  for(const [id,rank,level] of rows){const k=id+'|'+level;(grouped[k]??={id,level,ranks:[]}).ranks.push(rank)}
@@ -303,11 +306,11 @@ function classPage(c,tab='skills'){
   html+='<section id="class-talents" class="class-section"><h2>Build talents</h2><div class="talent-route">';
   for(const k of c.ancestry){const a=cls(k);if(a.level===1)continue;html+='<div class="talent-tier"><span>Lv '+a.tier+' · '+e(a.name)+'</span><small>Choose one option</small><div class="talent-options">'+a.talents.map(id=>'<div class="talent-option">'+icon(id)+'<a href="#skill/'+encodeURIComponent(id)+'">'+e(talentName(a,id))+'</a>'+(talentMeta(a,id)?'<small>'+e(talentMeta(a,id))+'</small>':cardMetrics(id,'talent'))+'</div>').join('')+'</div></div>'}
   html+='</div></section>';
-  html+='<section id="class-passives" class="class-section"><h2>Natural passives</h2><p>Class passive records, including reconciled natural fallbacks. Source acquisition does not imply an automatic grant.</p>'+pills([...new Set(c.natural)].filter(id=>!P.fallbacks[id]));
+  html+='<section id="class-passives" class="class-section"><h2>Natural passives</h2><p>Resolved class passive records. Source acquisition does not imply an automatic grant.</p>'+pills([...new Set(c.natural)].filter(id=>!c.fallbacks.includes(id)));
   if(c.fallbacks.length){
    const natural=c.fallbacks.filter(id=>P.fallbacks[id]?.gate==='natural'), selected=c.fallbacks.filter(id=>P.fallbacks[id]?.gate!=='natural');
-   html+='<h3>Shared fallbacks</h3><p>Zero MP and no input; suppressed by equivalent active buffs. Equipment and rank conditions still apply.</p>'+
-   (natural.length?'<h4>Natural</h4>'+pills(natural):'')+(selected.length?'<h4>Require talent selection</h4>'+pills(selected):'')+'<p><a href="#buffs">View suppression families →</a></p>';
+   html+='<h3>Shared passives</h3><p>Zero MP and no input. Only explicitly approved skill/provider pairs suppress a passive; equipment, talent and rank conditions still apply.</p>'+
+   (natural.length?'<h4>Natural</h4>'+pills(natural):'')+(selected.length?'<h4>Require talent selection</h4>'+pills(selected):'')+'<p><a href="#buffs">View approved stacking rules →</a></p>';
   }
   html+='</section>';
   if(next.length)html+='<h2>Next classes</h2><div class="pills">'+next.map(a=>'<a class="pill" href="#class/'+a.id+'">'+e(a.name)+'</a>').join('')+'</div>';
@@ -317,7 +320,15 @@ function classPage(c,tab='skills'){
  for(const k of c.ancestry){const a=cls(k);html+='<details class="family" '+(a.id===c.id?'open':'')+'><summary>'+e(a.name)+' · '+a.sourceRows.length+' records</summary>'+rankTable(a.sourceRows)+'</details>'}
  return html;
 }
-const scopes={approved_reviewed:'Converted · reviewed design',already_passive_suppression_only:'Existing passive · suppression',source_policy_only:'Source policy · no grant'};
+const scopes={approved_reviewed:'Converted · reviewed design',already_passive_suppression_only:'Selected passive · reviewed design',source_policy_only:'Source policy · no grant'};
+const policyScope=id=>laterNaturalDesign(id)?'Natural passive · reviewed design':scopes[P.fallbacks[id]?.designScope];
+function stackingSummary(id){
+ const policy=P.rules.suppressionPairPolicy;
+ const suppressed=policy.approvedExactPairs.filter(pair=>String(pair.passive)===String(id));
+ const stacked=policy.stackedPairs.filter(pair=>String(pair.passive)===String(id));
+ return [...suppressed.map(pair=>'Suppressed only by '+name(pair.provider)+' ('+pair.provider+').'),
+         ...stacked.map(pair=>'Stacks with '+name(pair.provider)+' ('+pair.provider+').')].join(' ')||'Other provider interactions require individual review.';
+}
 function magnitude(f){
  const m=f.magnitude;
  if(m.canonicalRef){
@@ -329,11 +340,12 @@ function magnitude(f){
  return m.ranks?m.ranks.join(' / ')+' · '+m.unit:m.rankMultiplier?'×'+m.rankMultiplier+' of original ranks · '+m.unit:m.stunRanks?'Stun '+m.stunRanks.join(' / ')+'%; Sleep '+m.sleepRanks.join(' / ')+'%':JSON.stringify(m);
 }
 function buffs(){
- let html=hero('Shared buffs','A passive fallback does not stack with its equivalent active buff.','<a class="button" href="'+REPO+'/blob/main/docs/design/self-buff-families.md">Specification ↗</a>','#292 · Global rule');
- html+='<div class="stats"><div class="stat"><strong>5</strong><span>Reviewed new conversions</span></div><div class="stat"><strong>3</strong><span>Passives with suppression</span></div><div class="stat"><strong>12</strong><span>Classified for future review</span></div></div><h2>How it works</h2><div class="progress"><div class="step"><span class="tag ok">01</span><strong>No active buff</strong><small>Best eligible fallback applies.</small></div><div class="step"><span class="tag blue">02</span><strong>Equivalent buff received</strong><small>Suppresses matching effect family.</small></div><div class="step"><span class="tag ok">03</span><strong>Last buff removed</strong><small>Fallback resumes automatically.</small></div></div><h2>Conversions and effect families</h2><div class="table-scroll"><table><thead><tr><th>Self buff</th><th>Magnitude</th><th>Family / providers</th><th>Scope</th></tr></thead><tbody>';
+ const pairs=P.rules.suppressionPairPolicy;
+ let html=hero('Shared buffs','Only explicitly approved skill/provider pairs suppress a passive. Shared stats do not establish a nonstack rule.','<a class="button" href="'+REPO+'/blob/main/docs/design/self-buff-families.md">Specification ↗</a>','#'+pairs.decision+' · Current stacking rules');
+ html+='<div class="stats"><div class="stat"><strong>'+P.counts.newReviewedFallbacks+'</strong><span>Reviewed policy conversions</span></div><div class="stat"><strong>'+pairs.approvedExactPairs.length+'</strong><span>Confirmed suppression pairs</span></div><div class="stat"><strong>'+P.rules.provenanceAudit.sourceOnlyUnapprovedReductionProposals.length+'</strong><span>Unapproved reduction proposals</span></div></div><h2>Approved interactions</h2><ul>'+pairs.approvedExactPairs.map(pair=>'<li>'+skillLink(pair.passive)+' is suppressed only by active '+skillLink(pair.provider)+'.</li>').join('')+pairs.stackedPairs.map(pair=>'<li>'+skillLink(pair.passive)+' stacks with '+skillLink(pair.provider)+'.</li>').join('')+'</ul><p>When a confirmed suppressing buff expires, the eligible passive resumes. Other interactions require individual source and approval review; no strongest-effect selection follows from a shared family.</p><h2>Conversions and source audit</h2><p>Provider references below are source evidence. They do not add suppression pairs or grant a source-only skill.</p><div class="table-scroll"><table><thead><tr><th>Self buff</th><th>Magnitude</th><th>Source family / provider references</th><th>Current scope / stacking</th></tr></thead><tbody>';
  for(const [id,f] of Object.entries(P.fallbacks).sort((a,b)=>Object.keys(scopes).indexOf(a[1].designScope)-Object.keys(scopes).indexOf(b[1].designScope))){
  const fs=(Array.isArray(f.family)?f.family:(f.families||[f.family])).filter(Boolean);
- html+='<tr><td>'+skillLink(id)+'<br><small>'+e(f.gate)+'</small></td><td>'+e(magnitude(f))+'</td><td>'+fs.map(k=>e(P.families[k]?.label??k)+'<br><small>'+ (P.families[k]?.providers??[]).map(p=>skillLink(p.sourceId)).join(' · ')+'</small>').join('<br>')+'</td><td><span class="tag '+(f.designScope==='source_policy_only'?'warn':'ok')+'">'+e(scopes[f.designScope])+'</span></td></tr>';
+ html+='<tr><td>'+skillLink(id)+'<br><small>'+e(f.gate)+'</small></td><td>'+e(magnitude(f))+(f.designScope==='source_policy_only'&&!laterNaturalDesign(id)?'<br><small>Unapproved proposal</small>':'')+'</td><td>'+fs.map(k=>e(P.families[k]?.label??k)+'<br><small>'+ (P.families[k]?.providers??[]).map(p=>skillLink(p.sourceId)).join(' · ')+'</small>').join('<br>')+'</td><td><span class="tag '+(f.designScope==='source_policy_only'&&!laterNaturalDesign(id)?'warn':'ok')+'">'+e(policyScope(id))+'</span><br><small>'+e(stackingSummary(id))+'</small></td></tr>';
  }
  html+='</tbody></table></div><h2>Full audit</h2><p>'+P.counts.selfAndTargetableCandidates+' source candidates; no automatic new grants.</p><div class="table-scroll"><table><thead><tr><th>Skill</th><th>Disposition</th><th>Rationale</th></tr></thead><tbody>'+P.sourceInventory.map(v=>'<tr><td>'+skillLink(v.sourceId)+'</td><td>'+e(({fallback:'Fallback',retain_unique:'Preserve identity',excluded:'Excluded',targetable_not_self_only:'External target'})[v.disposition]||v.disposition)+'</td><td>'+e(v.reason)+'</td></tr>').join('')+'</tbody></table></div>';
  return html;
@@ -344,10 +356,13 @@ function skillPage(id){
  const directly=sorted.filter(c=>c.sourceRows.some(r=>String(r[0])===id));
  const talents=sorted.filter(c=>c.reviewed&&c.talents.includes(id));
  const actions=sorted.filter(c=>c.reviewed&&c.slots.some(s=>String(s.id)===id));
- const natural=sorted.filter(c=>c.reviewed&&c.natural.includes(id));
+ const natural=resolvedNaturalClasses(id);
  let html=hero(s.name,'Identity '+id+' · definition shared across classes.',suggestion('Skill: '+s.name,'Skill '+id+' — '+s.name+'\nSuggested change:\nRationale:'),'Skill');
- if(f)html+='<div class="panel"><span class="tag '+(f.designScope==='source_policy_only'?'warn':'ok')+'">'+e(scopes[f.designScope])+'</span><h2>'+e(magnitude(f))+'</h2><p>'+e(f.reason)+'</p><p>Gate: '+e(f.gate)+(f.designScope==='source_policy_only'?' · no approved grant':' · 0 MP · no action')+'.</p><a href="#buffs">Family and providers</a></div>';
- else if(inv)html+='<div class="note">'+e(inv.reason)+'</div>';
+ if(f){
+  const currentNatural=laterNaturalDesign(id), sourceOnly=f.designScope==='source_policy_only'&&!currentNatural;
+  html+='<div class="panel"><span class="tag '+(sourceOnly?'warn':'ok')+'">'+e(policyScope(id))+'</span><h2>'+e(magnitude(f))+'</h2><p>'+e(currentNatural?f.provenance:f.reason)+'</p><p>Gate: '+e(f.gate)+(sourceOnly?' · no approved grant':' · 0 MP · no action')+'.</p><p>'+e(stackingSummary(id))+'</p><a href="#buffs">Stacking rules and source audit</a></div>';
+ }
+ else if(inv)html+='<details class="family"><summary>Historical source audit</summary><p>This source classification may predate approved adaptations. Current approved design and resolved class records take precedence.</p><p>'+e(inv.reason)+'</p></details>';
  const approved=approvedEffect(id);
  if(approved&&!f)html+='<div class="panel"><span class="tag ok">Approved design</span><p>'+e(approved)+'</p></div>';
  const ranks=D.sourceStats?.[id]??{};
@@ -355,7 +370,7 @@ function skillPage(id){
   html+='<h2>Original values by rank</h2><p>C6 reference; power is not final damage. Does not override conversions, approved adjustments or match balance.</p><div class="table-scroll"><table><thead><tr><th>Rank</th><th>Power / MP / cooldown</th><th>Stat operations</th></tr></thead><tbody>'+Object.keys(ranks).map(rank=>'<tr><td>'+e(rank)+'</td><td>'+e(sourceMetrics(id,rank,'active')||'—')+'</td><td>'+e(sourceMetrics(id,rank,'passive')||'—')+'</td></tr>').join('')+'</tbody></table></div>';
  }
  if(s.design)html+='<div class="panel"><h3>Design specialization</h3><p>'+e(s.design.canonicalRef||s.design.kind||'Shared talent recorded in reconciliations.')+'</p>'+talents.filter(c=>c.talentArmorVariants?.[id]).map(c=>'<p>'+e(c.name)+' · '+e(talentMeta(c,id))+'</p>').join('')+'</div>';
- for(const [k,desc] of Object.entries(s.description||{}))html+='<h2>'+e(k)+' · reference description</h2><p>'+e(desc)+'</p>';
+ for(const [k,desc] of Object.entries(s.description||{}))html+='<details class="family"><summary>'+e(k)+' · historical legacy description</summary><p>Historical record; may contain superseded inputs, effects or stacking rules. Current approved design and resolved class records take precedence.</p><p>'+e(desc)+'</p></details>';
  function links(title,arr){return '<h2>'+title+'</h2>'+(arr.length?'<div class="pills">'+arr.map(c=>'<a class="pill" href="#class/'+c.id+'">'+e(c.name)+'</a>').join('')+'</div>':'<p>No records in this category.</p>')}
  html+=links('Reviewed talent choices',talents)+links('Reference skill bar',actions)+links('Recorded natural passives',natural)+links('Direct source acquisition',directly);
  return html;
@@ -367,7 +382,7 @@ function renderSkillList(){
  const result=document.querySelector('#skillResults'), input=document.querySelector('#skillSearch');if(!result||!input)return;
  const q=input.value.trim().toLowerCase();
  const items=Object.entries(S).filter(([id,s])=>(id+' '+s.name+' '+(s.aliases||[]).join(' ')).toLowerCase().includes(q)).sort((a,b)=>a[1].name.localeCompare(b[1].name));
- result.innerHTML='<p>'+items.length+' identities</p><div class="table-scroll"><table><thead><tr><th>ID</th><th>Skill</th><th>Design rule</th></tr></thead><tbody>'+items.map(([id,s])=>'<tr><td>'+e(id)+'</td><td>'+skillLink(id)+'</td><td>'+e(P.fallbacks[id]?scopes[P.fallbacks[id].designScope]:s.design?'Design specialization':'See class and acquisition')+'</td></tr>').join('')+'</tbody></table></div>';
+ result.innerHTML='<p>'+items.length+' identities</p><div class="table-scroll"><table><thead><tr><th>ID</th><th>Skill</th><th>Design rule</th></tr></thead><tbody>'+items.map(([id,s])=>'<tr><td>'+e(id)+'</td><td>'+skillLink(id)+'</td><td>'+e(P.fallbacks[id]?policyScope(id):s.design?'Design specialization':'See class and acquisition')+'</td></tr>').join('')+'</tbody></table></div>';
 }
 function rules(){
  return hero('Rules and decisions','Shared architecture, history and technical references.')+'<div class="race-grid">'+[

@@ -1,4 +1,6 @@
 import unittest
+from copy import deepcopy
+from unittest.mock import patch
 from self_buff_policy import validate,fallback_state
 
 class SelfBuffPolicyTests(unittest.TestCase):
@@ -17,6 +19,53 @@ class SelfBuffPolicyTests(unittest.TestCase):
         self.assertEqual(fallback_state(eligible,set(),{1040}),{77:both[77]})
         self.assertEqual(fallback_state(eligible,set(),{1068,1040}),{})
         self.assertEqual(fallback_state(eligible,set(),{1007,1009}),both)
+
+    def test_reference_resolver_reads_canonical_pair_data(self):
+        # Synthetic in-memory mutation only: no change to approved #303 data.
+        policy=deepcopy(self.p)
+        pairs=policy['rules']['suppressionPairPolicy']['approvedExactPairs']
+        pairs[:]=[p for p in pairs if p['passive']!=77]
+        eligible=[(77,'physical_attack',12),(91,'physical_defense',12)]
+        with patch('self_buff_policy.load',return_value=policy):
+            self.assertEqual(fallback_state(eligible,active_provider_ids={1068,1040}),
+                             {77:{'family':'physical_attack','strength':12}})
+        self.assertEqual(len(self.p['rules']['suppressionPairPolicy']['approvedExactPairs']),2)
+        self.assertEqual(fallback_state(eligible,active_provider_ids={1068,1040}),{})
+
+    def test_pair_policy_requires_exact_provider_identity(self):
+        policy=deepcopy(self.p)
+        policy['rules']['suppressionPairPolicy']['requiresExactProviderId']=False
+        with self.assertRaisesRegex(ValueError,'exact provider identity'):
+            validate(policy=policy)
+        with self.assertRaisesRegex(ValueError,'exact provider identity'):
+            fallback_state([],policy=policy)
+
+    def test_pair_policy_rejects_unknown_source_ids(self):
+        for field in ('approvedExactPairs','stackedPairs'):
+            for role in ('passive','provider'):
+                with self.subTest(field=field,role=role):
+                    policy=deepcopy(self.p)
+                    policy['rules']['suppressionPairPolicy'][field][0][role]=1000000
+                    with self.assertRaisesRegex(ValueError,'source ID'):
+                        validate(policy=policy)
+
+    def test_pair_policy_rejects_duplicate_pairs(self):
+        for field in ('approvedExactPairs','stackedPairs'):
+            with self.subTest(field=field):
+                policy=deepcopy(self.p)
+                pairs=policy['rules']['suppressionPairPolicy'][field]
+                pairs.append(deepcopy(pairs[0]))
+                with self.assertRaisesRegex(ValueError,'duplicate suppression pair'):
+                    validate(policy=policy)
+
+    def test_pair_policy_rejects_suppression_and_stacking_of_same_pair(self):
+        policy=deepcopy(self.p)
+        pairs=policy['rules']['suppressionPairPolicy']
+        pairs['stackedPairs'].append(deepcopy(pairs['approvedExactPairs'][0]))
+        with self.assertRaisesRegex(ValueError,'both suppressed and stacked'):
+            validate(policy=policy)
+        with self.assertRaisesRegex(ValueError,'both suppressed and stacked'):
+            fallback_state([(77,'physical_attack',12)],active_provider_ids={1068},policy=policy)
 
     def test_rapid_shot_original_strength_and_haste_stacking(self):
         rapid=self.p['fallbacks']['99']

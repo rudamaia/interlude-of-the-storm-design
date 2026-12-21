@@ -1,6 +1,13 @@
-# Self-buff families — decision 292
+# Self-buff policy — current design and historical rationale
 
-[Canonical policy and complete source audit](../../Shared/self-buff-policy.json)
+For current magnitudes, operation types, class/talent gates and approval provenance, read the [current approval audit](self-buff-approval-audit.md) and [owning policy](../../Shared/self-buff-policy.json). Exact interactions are defined in `rules/suppressionPairPolicy`; a shared family or affected stat does not establish suppression. Later Archer conversions are scoped in `Shared/archer-design.json`. Source-only proposals remain unapproved.
+
+The original decision-292 explanation below is retained as historical evidence. Its generic reductions, provider exclusions, counts and some active/passive descriptions were superseded. It is not a current specification.
+
+<details>
+<summary>Historical delegated decision-292 policy — superseded in the scopes described below</summary>
+
+## Original decision-292 rationale
 
 A generic self-only buff with an equivalent support buff becomes a weaker automatic fallback.
 It consumes no MP and has no action binding. When an active allied/provider buff successfully
@@ -42,6 +49,8 @@ The source audit covers 602 skill identities, 89 self/non-passive or targetable 
 fallbacks, 63 retained distinct abilities, 3 exclusions, 3 targetable/non-self-only abilities.
 Source-only fallbacks have proposed magnitude policies, not approved playable acquisition.
 Future support-class reviews must tune the actual delivered buffs against these families.
+
+</details>
 
 
 ## Decision 303 supersedes blanket policy above

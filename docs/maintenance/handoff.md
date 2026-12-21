@@ -1,4 +1,8 @@
-# Resume here
+# Historical handoff snapshots
+
+**Routine entry point:** [START-HERE](START-HERE.md). This file preserves chronological session evidence. Older “current checkpoint” and “current override” labels below describe their recorded moment, not a precedence rule. Use the generated entity index and applicable scoped approval records for present work.
+
+**Architecture maintenance, 21 December 2026:** navigation and freshness checks, exact-pair policy consumption and current data/wiki consistency corrections are documented in the [audit](../architecture/2026-12-21-consistency-audit.md). The [architecture plan](../architecture/design-data-architecture.md) defines the remaining clause migration and shared-resolver stages. No new gameplay decision or Unity implementation is implied.
 
 **Current override #294:** Only Gladiator/Duelist can choose Light or Heavy. Former dual-permission classes are Light-only; existing Heavy-only tanks remain Heavy-only. See Shared/global-design-rules.json#rules.armorEligibility for the canonical current rule, including Dreadnought talent eligibility. Historical gear rows remain source evidence.
 
