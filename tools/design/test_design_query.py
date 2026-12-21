@@ -55,6 +55,18 @@ class DesignQueryTests(unittest.TestCase):
         self.assertEqual(aura_refs[0]['resolvedOutputs'],
                          [{'pointerPattern': '/natural/*', 'sourceSkillIds': [77]}])
 
+    def test_reflect_damage_clause_maps_only_the_selected_active_slot(self):
+        for class_id in ('6', '91'):
+            query = self.query(class_id)
+            mapped = [(pointer, refs) for pointer, refs in query['provenance']['resolvedFieldClauseRefs'].items()
+                      if pointer.startswith('/slots/') and any(ref['decision'] == 190 for ref in refs)]
+            self.assertEqual(len(mapped), 1)
+            pointer, refs = mapped[0]
+            slot_index = int(pointer.split('/')[2])
+            slot = query['resolved']['slots'][slot_index]
+            self.assertEqual((slot['key'], slot['id']), ('1', 86))
+            self.assertEqual([ref['decision'] for ref in refs], [190])
+
     def test_unknown_class_is_not_guessed(self):
         with self.assertRaisesRegex(KeyError, 'Unknown class ID: 99999'):
             self.query('99999')

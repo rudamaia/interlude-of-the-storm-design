@@ -173,6 +173,47 @@
       ],
       "supersedes": [],
       "resolvedOutputs": []
+    },
+    {
+      "id": "decision:190:reflect-damage-active-buff",
+      "decision": 190,
+      "approvalKind": "owner_approved",
+      "historyHeading": "Decision 190 \u2014 Reflect Damage active buff (owner approved)",
+      "scope": {
+        "classIds": [
+          6,
+          91
+        ],
+        "sourceSkillIds": [
+          86
+        ]
+      },
+      "targets": [
+        {
+          "path": "Shared/self-buff-policy.json",
+          "pointer": "/rules/explicitOwnerOperationRestoration/reflectDamage",
+          "fields": [
+            "/sourceId",
+            "/ownerDecision",
+            "/originalRankPercent",
+            "/durationSeconds",
+            "/reuseSeconds",
+            "/selectedTalent",
+            "/activeClassIds",
+            "/auxiliaryKey",
+            "/originalCostPreserved"
+          ]
+        }
+      ],
+      "supersedes": [],
+      "resolvedOutputs": [
+        {
+          "pointerPattern": "/slots/*/id",
+          "sourceSkillIds": [
+            86
+          ]
+        }
+      ]
     }
   ]
 }
