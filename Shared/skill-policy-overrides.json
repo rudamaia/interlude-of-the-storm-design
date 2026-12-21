@@ -2,6 +2,16 @@
   "schemaVersion": 1,
   "status": "partial approved policy references; never playable grants",
   "overrides": {
+    "72": [
+      {
+        "scope": "global",
+        "state": "passive_only",
+        "decisions": [
+          292
+        ],
+        "ref": "self-buff-policy.json#fallbacks.72"
+      }
+    ],
     "77": [
       {
         "scope": [
@@ -23,6 +33,32 @@
         "ref": "self-buff-policy.json#fallbacks.77"
       }
     ],
+    "78": [
+      {
+        "scope": [
+          1,
+          2
+        ],
+        "state": "approved_policy_reference",
+        "decisions": [
+          24
+        ],
+        "ref": "self-buff-policy.json#rules.explicitOwnerOperationRestoration.warCry"
+      }
+    ],
+    "86": [
+      {
+        "scope": [
+          6,
+          91
+        ],
+        "state": "approved_policy_reference",
+        "decisions": [
+          190
+        ],
+        "ref": "self-buff-policy.json#rules.explicitOwnerOperationRestoration.reflectDamage"
+      }
+    ],
     "91": [
       {
         "scope": [
@@ -42,6 +78,16 @@
           292
         ],
         "ref": "self-buff-policy.json#fallbacks.91"
+      }
+    ],
+    "99": [
+      {
+        "scope": "global",
+        "state": "passive_only",
+        "decisions": [
+          292
+        ],
+        "ref": "self-buff-policy.json#fallbacks.99"
       }
     ],
     "110": [
@@ -74,6 +120,27 @@
         "ref": "global-design-rules.json#rules.talentRangeAmplification"
       }
     ],
+    "115": [
+      {
+        "scope": "global",
+        "state": "excluded",
+        "decisions": [
+          251,
+          278
+        ],
+        "ref": "global-design-rules.json#rules.powerBreakExclusion"
+      }
+    ],
+    "123": [
+      {
+        "scope": "global",
+        "state": "passive_only",
+        "decisions": [
+          292
+        ],
+        "ref": "self-buff-policy.json#fallbacks.123"
+      }
+    ],
     "130": [
       {
         "scope": [
@@ -86,6 +153,23 @@
           187
         ],
         "ref": "warrior-design.json#human.warlord.auxiliary"
+      }
+    ],
+    "137": [
+      {
+        "scope": [
+          8,
+          9,
+          93,
+          92
+        ],
+        "state": "approved_policy_reference",
+        "decisions": [
+          176,
+          289,
+          290
+        ],
+        "ref": "rogue-design.json#talentSpecializations.criticalChance"
       }
     ],
     "144": [
@@ -129,6 +213,22 @@
         "ref": "global-design-rules.json#rules.restingRecoveryExclusion"
       }
     ],
+    "171": [
+      {
+        "scope": [
+          8,
+          36,
+          37,
+          92
+        ],
+        "state": "approved_policy_reference",
+        "decisions": [
+          195,
+          291
+        ],
+        "ref": "rogue-design.json#talentSpecializations.esprit"
+      }
+    ],
     "193": [
       {
         "scope": [
@@ -144,6 +244,34 @@
           291
         ],
         "ref": "rogue-design.json#talentSpecializations.criticalPower"
+      }
+    ],
+    "196": [
+      {
+        "scope": "global",
+        "state": "passive_only",
+        "decisions": [
+          292
+        ],
+        "ref": "self-buff-policy.json#fallbacks.196"
+      }
+    ],
+    "197": [
+      {
+        "scope": "global",
+        "state": "passive_only",
+        "decisions": [
+          280
+        ],
+        "ref": "global-design-rules.json#rules.passiveConversions"
+      },
+      {
+        "scope": "global",
+        "state": "passive_only",
+        "decisions": [
+          292
+        ],
+        "ref": "self-buff-policy.json#fallbacks.197"
       }
     ],
     "209": [
@@ -200,6 +328,16 @@
         "ref": "warrior-design.json#sharedRules.adaptiveArmorMasterySpecialization"
       }
     ],
+    "230": [
+      {
+        "scope": "global",
+        "state": "passive_only",
+        "decisions": [
+          292
+        ],
+        "ref": "self-buff-policy.json#fallbacks.230"
+      }
+    ],
     "231": [
       {
         "scope": [
@@ -214,6 +352,56 @@
         "ref": "warrior-design.json#sharedRules.adaptiveArmorMasterySpecialization"
       }
     ],
+    "256": [
+      {
+        "scope": [
+          1,
+          2,
+          3,
+          7,
+          8,
+          9,
+          22,
+          23,
+          24,
+          35,
+          36,
+          37,
+          45,
+          46,
+          88,
+          89,
+          92,
+          93,
+          101,
+          102,
+          108,
+          109,
+          113
+        ],
+        "state": "approved_policy_reference",
+        "decisions": [
+          279
+        ],
+        "ref": "global-design-rules.json#rules.accuracyViciousStanceTalentPair"
+      },
+      {
+        "scope": "global",
+        "state": "passive_only",
+        "decisions": [
+          280
+        ],
+        "ref": "global-design-rules.json#rules.passiveConversions"
+      },
+      {
+        "scope": "global",
+        "state": "passive_only",
+        "decisions": [
+          292
+        ],
+        "ref": "self-buff-policy.json#fallbacks.256"
+      }
+    ],
     "277": [
       {
         "scope": [
@@ -225,6 +413,16 @@
           216
         ],
         "ref": "dancer-singer-design.json#approvedDarkElf.excluded"
+      }
+    ],
+    "288": [
+      {
+        "scope": "global",
+        "state": "passive_only",
+        "decisions": [
+          280
+        ],
+        "ref": "global-design-rules.json#rules.passiveConversions"
       }
     ],
     "290": [
@@ -256,6 +454,56 @@
         "ref": "fighter-starter-design.json#naturalDarkFighter.294"
       }
     ],
+    "312": [
+      {
+        "scope": [
+          1,
+          2,
+          3,
+          7,
+          8,
+          9,
+          22,
+          23,
+          24,
+          35,
+          36,
+          37,
+          45,
+          46,
+          88,
+          89,
+          92,
+          93,
+          101,
+          102,
+          108,
+          109,
+          113
+        ],
+        "state": "approved_policy_reference",
+        "decisions": [
+          279
+        ],
+        "ref": "global-design-rules.json#rules.accuracyViciousStanceTalentPair"
+      },
+      {
+        "scope": "global",
+        "state": "passive_only",
+        "decisions": [
+          280
+        ],
+        "ref": "global-design-rules.json#rules.passiveConversions"
+      },
+      {
+        "scope": "global",
+        "state": "passive_only",
+        "decisions": [
+          292
+        ],
+        "ref": "self-buff-policy.json#fallbacks.312"
+      }
+    ],
     "317": [
       {
         "scope": [
@@ -268,6 +516,16 @@
           187
         ],
         "ref": "warrior-design.json#human.warlord.auxiliary"
+      }
+    ],
+    "322": [
+      {
+        "scope": "global",
+        "state": "passive_only",
+        "decisions": [
+          280
+        ],
+        "ref": "global-design-rules.json#rules.passiveConversions"
       }
     ],
     "328": [
@@ -349,6 +607,56 @@
         "ref": "global-design-rules.json#rules.defensiveExclusions"
       }
     ],
+    "415": [
+      {
+        "scope": "global",
+        "state": "passive_only",
+        "decisions": [
+          292
+        ],
+        "ref": "self-buff-policy.json#fallbacks.415"
+      }
+    ],
+    "416": [
+      {
+        "scope": "global",
+        "state": "passive_only",
+        "decisions": [
+          292
+        ],
+        "ref": "self-buff-policy.json#fallbacks.416"
+      }
+    ],
+    "422": [
+      {
+        "scope": "global",
+        "state": "passive_only",
+        "decisions": [
+          292
+        ],
+        "ref": "self-buff-policy.json#fallbacks.422"
+      }
+    ],
+    "423": [
+      {
+        "scope": "global",
+        "state": "passive_only",
+        "decisions": [
+          292
+        ],
+        "ref": "self-buff-policy.json#fallbacks.423"
+      }
+    ],
+    "424": [
+      {
+        "scope": "global",
+        "state": "passive_only",
+        "decisions": [
+          292
+        ],
+        "ref": "self-buff-policy.json#fallbacks.424"
+      }
+    ],
     "429": [
       {
         "scope": [
@@ -389,298 +697,6 @@
         "ref": "dagger-design.json#shared.assassinationSpecialization"
       }
     ],
-    "115": [
-      {
-        "scope": "global",
-        "state": "excluded",
-        "decisions": [
-          251,
-          278
-        ],
-        "ref": "global-design-rules.json#rules.powerBreakExclusion"
-      }
-    ],
-    "256": [
-      {
-        "scope": [
-          1,
-          2,
-          3,
-          7,
-          8,
-          9,
-          22,
-          23,
-          24,
-          35,
-          36,
-          37,
-          45,
-          46,
-          88,
-          89,
-          92,
-          93,
-          101,
-          102,
-          108,
-          109,
-          113
-        ],
-        "state": "approved_policy_reference",
-        "decisions": [
-          279
-        ],
-        "ref": "global-design-rules.json#rules.accuracyViciousStanceTalentPair"
-      },
-      {
-        "scope": "global",
-        "state": "passive_only",
-        "decisions": [
-          280
-        ],
-        "ref": "global-design-rules.json#rules.passiveConversions"
-      },
-      {
-        "scope": "global",
-        "state": "passive_only",
-        "decisions": [
-          292
-        ],
-        "ref": "self-buff-policy.json#fallbacks.256"
-      }
-    ],
-    "312": [
-      {
-        "scope": [
-          1,
-          2,
-          3,
-          7,
-          8,
-          9,
-          22,
-          23,
-          24,
-          35,
-          36,
-          37,
-          45,
-          46,
-          88,
-          89,
-          92,
-          93,
-          101,
-          102,
-          108,
-          109,
-          113
-        ],
-        "state": "approved_policy_reference",
-        "decisions": [
-          279
-        ],
-        "ref": "global-design-rules.json#rules.accuracyViciousStanceTalentPair"
-      },
-      {
-        "scope": "global",
-        "state": "passive_only",
-        "decisions": [
-          280
-        ],
-        "ref": "global-design-rules.json#rules.passiveConversions"
-      },
-      {
-        "scope": "global",
-        "state": "passive_only",
-        "decisions": [
-          292
-        ],
-        "ref": "self-buff-policy.json#fallbacks.312"
-      }
-    ],
-    "197": [
-      {
-        "scope": "global",
-        "state": "passive_only",
-        "decisions": [
-          280
-        ],
-        "ref": "global-design-rules.json#rules.passiveConversions"
-      },
-      {
-        "scope": "global",
-        "state": "passive_only",
-        "decisions": [
-          292
-        ],
-        "ref": "self-buff-policy.json#fallbacks.197"
-      }
-    ],
-    "288": [
-      {
-        "scope": "global",
-        "state": "passive_only",
-        "decisions": [
-          280
-        ],
-        "ref": "global-design-rules.json#rules.passiveConversions"
-      }
-    ],
-    "322": [
-      {
-        "scope": "global",
-        "state": "passive_only",
-        "decisions": [
-          280
-        ],
-        "ref": "global-design-rules.json#rules.passiveConversions"
-      }
-    ],
-    "137": [
-      {
-        "scope": [
-          8,
-          9,
-          93,
-          92
-        ],
-        "state": "approved_policy_reference",
-        "decisions": [
-          176,
-          289,
-          290
-        ],
-        "ref": "rogue-design.json#talentSpecializations.criticalChance"
-      }
-    ],
-    "171": [
-      {
-        "scope": [
-          8,
-          36,
-          37,
-          92
-        ],
-        "state": "approved_policy_reference",
-        "decisions": [
-          195,
-          291
-        ],
-        "ref": "rogue-design.json#talentSpecializations.esprit"
-      }
-    ],
-    "78": [
-      {
-        "scope": "global",
-        "state": "passive_only",
-        "decisions": [
-          292
-        ],
-        "ref": "self-buff-policy.json#fallbacks.78"
-      }
-    ],
-    "99": [
-      {
-        "scope": "global",
-        "state": "passive_only",
-        "decisions": [
-          292
-        ],
-        "ref": "self-buff-policy.json#fallbacks.99"
-      }
-    ],
-    "86": [
-      {
-        "scope": "global",
-        "state": "passive_only",
-        "decisions": [
-          292
-        ],
-        "ref": "self-buff-policy.json#fallbacks.86"
-      }
-    ],
-    "72": [
-      {
-        "scope": "global",
-        "state": "passive_only",
-        "decisions": [
-          292
-        ],
-        "ref": "self-buff-policy.json#fallbacks.72"
-      }
-    ],
-    "123": [
-      {
-        "scope": "global",
-        "state": "passive_only",
-        "decisions": [
-          292
-        ],
-        "ref": "self-buff-policy.json#fallbacks.123"
-      }
-    ],
-    "230": [
-      {
-        "scope": "global",
-        "state": "passive_only",
-        "decisions": [
-          292
-        ],
-        "ref": "self-buff-policy.json#fallbacks.230"
-      }
-    ],
-    "196": [
-      {
-        "scope": "global",
-        "state": "passive_only",
-        "decisions": [
-          292
-        ],
-        "ref": "self-buff-policy.json#fallbacks.196"
-      }
-    ],
-    "415": [
-      {
-        "scope": "global",
-        "state": "passive_only",
-        "decisions": [
-          292
-        ],
-        "ref": "self-buff-policy.json#fallbacks.415"
-      }
-    ],
-    "416": [
-      {
-        "scope": "global",
-        "state": "passive_only",
-        "decisions": [
-          292
-        ],
-        "ref": "self-buff-policy.json#fallbacks.416"
-      }
-    ],
-    "423": [
-      {
-        "scope": "global",
-        "state": "passive_only",
-        "decisions": [
-          292
-        ],
-        "ref": "self-buff-policy.json#fallbacks.423"
-      }
-    ],
-    "1047": [
-      {
-        "scope": "global",
-        "state": "passive_only",
-        "decisions": [
-          292
-        ],
-        "ref": "self-buff-policy.json#fallbacks.1047"
-      }
-    ],
     "1001": [
       {
         "scope": "global",
@@ -691,24 +707,14 @@
         "ref": "self-buff-policy.json#fallbacks.1001"
       }
     ],
-    "422": [
+    "1047": [
       {
         "scope": "global",
         "state": "passive_only",
         "decisions": [
           292
         ],
-        "ref": "self-buff-policy.json#fallbacks.422"
-      }
-    ],
-    "424": [
-      {
-        "scope": "global",
-        "state": "passive_only",
-        "decisions": [
-          292
-        ],
-        "ref": "self-buff-policy.json#fallbacks.424"
+        "ref": "self-buff-policy.json#fallbacks.1047"
       }
     ],
     "1283": [

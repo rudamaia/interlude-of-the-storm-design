@@ -66,7 +66,8 @@ class WikiTests(unittest.TestCase):
                 self.assertNotIn(str(s.get('id')),c['fallbacks'])
             for i in c['fallbacks']:
                 self.assertNotEqual(self.d['policy']['fallbacks'][i]['designScope'],'source_policy_only')
-        self.assertTrue(any(s.get('id')==287 and s.get('talent')==287 for s in self.c['2']['slots']))
+        self.assertEqual(self.c['2']['triggeredTalents']['287']['triggerSourceId'],78)
+        self.assertFalse(any(s.get('id')==287 for s in self.c['2']['slots']))
         self.assertTrue(any(s.get('key')=='Hold D' and s.get('id')==313 for s in self.c['9']['slots']))
 
     def test_references(self):
