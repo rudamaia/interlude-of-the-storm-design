@@ -178,4 +178,4 @@ JSON in Git provides reviewable changes and existing tooling compatibility. Pyth
 
 Measure success through working outcomes: small context packets, stale-index detection, complete provenance for migrated fields, zero unexplained semantic differences, and a shared change reflected in every affected view. Do not report a speculative token-savings percentage or call all historical findings current defects.
 
-The next architectural implementation stage is the Archer pilot and shared resolver extraction. The current foundation makes that work discoverable and testable while preserving established owner decisions.
+The Archer pilot is complete. A first shared resolver extraction now lives in `tools/design/design_resolver.py` and the wiki consumes it. The extracted resolver preserves the prior 89-class output exactly at this step. Stage 2 remains in progress: the module still carries legacy composition logic and wiki-shaped fields, and field-level provenance, conflict reporting, and semantic parity for additional consumers are not complete. Continue by separating the Archer pilot contracts and making the wiki a projection without introducing new gameplay decisions.

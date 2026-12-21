@@ -25,3 +25,7 @@ python3 tools/design/context_index.py --impact Shared/rogue-design.json
 These queries locate existing evidence and design references; they do not resolve approval or authorize grants. They reject a stale index. After inspecting changes to indexed inputs, regenerate with `python3 tools/design/context_index.py --write`, then run the checks above. Commit the source changes and regenerated index together. See [the entry point](../../docs/maintenance/START-HERE.md) for routing and [the architecture plan](../../docs/architecture/design-data-architecture.md) for migration boundaries.
 
 The `fighter_*` reference calculators still represent historical numerical models, not an approved runtime implementation. The shared validators and wiki build consume the canonical records. Do not use a reference calculator to authorize a new grant.
+
+## Shared design resolver
+
+`tools/design/design_resolver.py` exposes `resolve_design(repository_root)`, which composes the current shared design records and original source evidence into stable class, skill, talent, binding, equipment and policy data. The wiki calls this module; `build_wiki.build_data()` remains a compatibility wrapper. This is the first extraction step, not yet a complete semantic resolver: some legacy composition and wiki-shaped fields remain, and provenance-aware conflict handling and consumer parity are still migration work.
