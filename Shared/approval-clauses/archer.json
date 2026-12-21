@@ -7,7 +7,7 @@
       "id": "decision:299:shared-archer-progression",
       "decision": 299,
       "approvalKind": "owner_correction",
-      "historyHeading": "Decision 299 — Shared Archer shot progression (owner correction)",
+      "historyHeading": "Decision 299 \u2014 Shared Archer shot progression (owner correction)",
       "scope": {
         "classIds": [
           9,
@@ -42,13 +42,28 @@
           ]
         }
       ],
-      "supersedes": []
+      "supersedes": [],
+      "resolvedOutputs": [
+        {
+          "pointerPattern": "/slots/*/id",
+          "sourceSkillIds": [
+            19,
+            24,
+            56,
+            101,
+            314,
+            343,
+            354,
+            369
+          ]
+        }
+      ]
     },
     {
       "id": "decision:300:sagittarius-resource-conversion",
       "decision": 300,
       "approvalKind": "owner_approved",
-      "historyHeading": "Decision 300 — Archer resource passives (owner approved option B; canonical migration)",
+      "historyHeading": "Decision 300 \u2014 Archer resource passives (owner approved option B; canonical migration)",
       "scope": {
         "classIds": [
           9,
@@ -88,13 +103,22 @@
           ]
         }
       ],
-      "supersedes": []
+      "supersedes": [],
+      "resolvedOutputs": [
+        {
+          "pointerPattern": "/natural/*",
+          "sourceSkillIds": [
+            303,
+            415
+          ]
+        }
+      ]
     },
     {
       "id": "decision:301:blessing-resource-conversion",
       "decision": 301,
       "approvalKind": "owner_approved",
-      "historyHeading": "Decision 301 — Blessing of Sagittarius uptime-equivalent passive (owner-approved)",
+      "historyHeading": "Decision 301 \u2014 Blessing of Sagittarius uptime-equivalent passive (owner-approved)",
       "scope": {
         "classIds": [
           9,
@@ -134,13 +158,21 @@
           ]
         }
       ],
-      "supersedes": []
+      "supersedes": [],
+      "resolvedOutputs": [
+        {
+          "pointerPattern": "/natural/*",
+          "sourceSkillIds": [
+            416
+          ]
+        }
+      ]
     },
     {
       "id": "decision:302:hawk-eye-selected-passive",
       "decision": 302,
       "approvalKind": "owner_approved",
-      "historyHeading": "Decision 302 — Hawk Eye selected-talent passive (owner approved)",
+      "historyHeading": "Decision 302 \u2014 Hawk Eye selected-talent passive (owner approved)",
       "scope": {
         "classIds": [
           9,
@@ -170,13 +202,21 @@
           ]
         }
       ],
-      "supersedes": []
+      "supersedes": [],
+      "resolvedOutputs": [
+        {
+          "pointerPattern": "/selectedPassiveTalents/*",
+          "sourceSkillIds": [
+            131
+          ]
+        }
+      ]
     },
     {
       "id": "decision:303:rapid-shot-owner-correction",
       "decision": 303,
       "approvalKind": "owner_correction",
-      "historyHeading": "Decision 303 — Owner correction: Rapid Shot and scope of non-stacking",
+      "historyHeading": "Decision 303 \u2014 Owner correction: Rapid Shot and scope of non-stacking",
       "scope": {
         "sourceSkillIds": [
           99
@@ -224,7 +264,8 @@
           ]
         }
       ],
-      "supersedes": []
+      "supersedes": [],
+      "resolvedOutputs": []
     }
   ]
 }

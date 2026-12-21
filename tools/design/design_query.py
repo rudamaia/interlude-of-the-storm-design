@@ -29,7 +29,7 @@ def class_query(root, design, class_id, validated_clauses=None):
             source_id = int(value)
         except (TypeError, ValueError):
             return
-        refs = matching_clause_refs(root, int(cid), source_id, validated_clauses)
+        refs = matching_clause_refs(root, int(cid), source_id, pointer, validated_clauses)
         if refs:
             field_clause_refs[pointer] = refs
 
@@ -58,8 +58,8 @@ def class_query(root, design, class_id, validated_clauses=None):
             },
             'reviewedClassInput': reviewed_path,
             'resolvedFieldClauseRefs': field_clause_refs,
-            'limits': ('Clause refs are matched by class and source-skill identity. They are navigational '
-                       'evidence, not proof that every target field authorizes each resolved value; '
+            'limits': ('Clause refs are matched by class, source skill and declared resolved-output pointer. They remain navigational '
+                       'evidence; mappings are explicit projections, not proof that every target field authorizes each value; '
                        'this query does not certify implementation readiness.'),
         },
     }

@@ -39,13 +39,21 @@ class DesignQueryTests(unittest.TestCase):
         human_auras = [refs for pointer, refs in human.items() if pointer.startswith('/natural/')
                        and any(item['decision'] == 202 for item in refs)]
         self.assertEqual(len(human_auras), 1)
-        self.assertEqual([item['decision'] for item in human_auras[0]], [202, 303])
+        self.assertEqual([item['decision'] for item in human_auras[0]], [202])
 
         dark = self.query('31')['provenance']['resolvedFieldClauseRefs']
         dark_auras = [refs for pointer, refs in dark.items() if pointer.startswith('/natural/')
                       and any(item['decision'] == 202 for item in refs)]
         self.assertEqual(len(dark_auras), 1)
-        self.assertEqual([item['decision'] for item in dark_auras[0]], [202, 292, 303])
+        self.assertEqual([item['decision'] for item in dark_auras[0]], [202, 292])
+
+    def test_clause_refs_require_an_explicit_output_projection(self):
+        refs = self.query('18')['provenance']['resolvedFieldClauseRefs']
+        all_decisions = {item['decision'] for group in refs.values() for item in group}
+        self.assertNotIn(303, all_decisions)
+        aura_refs = next(group for pointer, group in refs.items() if pointer.startswith('/natural/'))
+        self.assertEqual(aura_refs[0]['resolvedOutputs'],
+                         [{'pointerPattern': '/natural/*', 'sourceSkillIds': [77]}])
 
     def test_unknown_class_is_not_guessed(self):
         with self.assertRaisesRegex(KeyError, 'Unknown class ID: 99999'):

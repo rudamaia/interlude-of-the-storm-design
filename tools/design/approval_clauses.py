@@ -121,6 +121,20 @@ def validate_clause_index(root=ROOT, document=None):
         except (KeyError, ValueError, TypeError) as error:
             errors.append(f'{cid}: invalid scope: {error}')
             class_ids, skill_ids = None, None
+        outputs = clause.get('resolvedOutputs')
+        if not isinstance(outputs, list):
+            errors.append(f'{cid}: resolvedOutputs must be an explicit list')
+            outputs = []
+        allowed_output_patterns = {'/natural/*', '/talents/*', '/selectedPassiveTalents/*', '/slots/*/id'}
+        for output in outputs:
+            if not isinstance(output, dict) or output.get('pointerPattern') not in allowed_output_patterns:
+                errors.append(f'{cid}: unsupported resolved output mapping: {output}')
+                continue
+            mapped_ids = output.get('sourceSkillIds')
+            if not isinstance(mapped_ids, list) or not mapped_ids or any(type(x) is not int for x in mapped_ids):
+                errors.append(f'{cid}: output mapping needs integer sourceSkillIds')
+            elif skill_ids is not None and not set(mapped_ids).issubset(skill_ids):
+                errors.append(f'{cid}: output mapping sourceSkillIds exceed clause scope')
         targets = clause.get('targets')
         if not isinstance(targets, list) or not targets:
             errors.append(f'{cid}: at least one target is required')
@@ -159,7 +173,16 @@ def validate_clause_index(root=ROOT, document=None):
     return {'clauses': len(clauses), 'targets': len(flattened), 'validatedDecisions': sorted({c['decision'] for c in clauses})}
 
 
-def matching_clause_refs(root, class_id, source_skill_id, document=None):
+
+
+def _pointer_pattern_matches(pattern, pointer):
+    parts = pattern.strip('/').split('/')
+    actual = pointer.strip('/').split('/')
+    return len(parts) == len(actual) and all(expected == '*' or expected == value
+                                               for expected, value in zip(parts, actual))
+
+
+def matching_clause_refs(root, class_id, source_skill_id, resolved_pointer=None, document=None):
     """Return clause references whose declared class and skill scopes match.
 
     A match is a navigational link, not independent proof that every target
@@ -178,10 +201,16 @@ def matching_clause_refs(root, class_id, source_skill_id, document=None):
             continue
         if skill_ids is not None and source_skill_id not in skill_ids:
             continue
+        outputs = [output for output in clause.get('resolvedOutputs', [])
+                   if source_skill_id in output.get('sourceSkillIds', [])
+                   and (resolved_pointer is None or _pointer_pattern_matches(output['pointerPattern'], resolved_pointer))]
+        if resolved_pointer is not None and not outputs:
+            continue
         matches.append({
             'id': clause['id'],
             'decision': clause['decision'],
             'approvalKind': clause['approvalKind'],
+            'resolvedOutputs': outputs,
             'targets': [{'path': target['path'], 'pointer': target['pointer'],
                          'fields': target['fields']} for target in clause['targets']],
         })

@@ -7,7 +7,7 @@
       "id": "decision:202:attack-aura-owner-design",
       "decision": 202,
       "approvalKind": "owner_approved",
-      "historyHeading": "Decision 202 — Attack Aura natural active buff (owner approved)",
+      "historyHeading": "Decision 202 \u2014 Attack Aura natural active buff (owner approved)",
       "scope": {
         "sourceSkillIds": [
           77
@@ -28,13 +28,21 @@
           ]
         }
       ],
-      "supersedes": []
+      "supersedes": [],
+      "resolvedOutputs": [
+        {
+          "pointerPattern": "/natural/*",
+          "sourceSkillIds": [
+            77
+          ]
+        }
+      ]
     },
     {
       "id": "decision:203:defense-aura-owner-design",
       "decision": 203,
       "approvalKind": "owner_approved",
-      "historyHeading": "Decision 203 — Defense Aura natural active buff (owner approved in principle)",
+      "historyHeading": "Decision 203 \u2014 Defense Aura natural active buff (owner approved in principle)",
       "scope": {
         "sourceSkillIds": [
           91
@@ -55,13 +63,21 @@
           ]
         }
       ],
-      "supersedes": []
+      "supersedes": [],
+      "resolvedOutputs": [
+        {
+          "pointerPattern": "/natural/*",
+          "sourceSkillIds": [
+            91
+          ]
+        }
+      ]
     },
     {
       "id": "decision:292:attack-aura-passive-conversion",
       "decision": 292,
       "approvalKind": "owner_directed_delegated",
-      "historyHeading": "292 — Shared self-buff fallback families (owner-directed, details delegated)",
+      "historyHeading": "292 \u2014 Shared self-buff fallback families (owner-directed, details delegated)",
       "scope": {
         "sourceSkillIds": [
           77
@@ -84,13 +100,21 @@
           ]
         }
       ],
-      "supersedes": []
+      "supersedes": [],
+      "resolvedOutputs": [
+        {
+          "pointerPattern": "/natural/*",
+          "sourceSkillIds": [
+            77
+          ]
+        }
+      ]
     },
     {
       "id": "decision:292:defense-aura-passive-conversion",
       "decision": 292,
       "approvalKind": "owner_directed_delegated",
-      "historyHeading": "292 — Shared self-buff fallback families (owner-directed, details delegated)",
+      "historyHeading": "292 \u2014 Shared self-buff fallback families (owner-directed, details delegated)",
       "scope": {
         "sourceSkillIds": [
           91
@@ -113,13 +137,21 @@
           ]
         }
       ],
-      "supersedes": []
+      "supersedes": [],
+      "resolvedOutputs": [
+        {
+          "pointerPattern": "/natural/*",
+          "sourceSkillIds": [
+            91
+          ]
+        }
+      ]
     },
     {
       "id": "decision:303:exact-aura-provider-pairs",
       "decision": 303,
       "approvalKind": "owner_correction",
-      "historyHeading": "Decision 303 — Owner correction: Rapid Shot and scope of non-stacking",
+      "historyHeading": "Decision 303 \u2014 Owner correction: Rapid Shot and scope of non-stacking",
       "scope": {
         "sourceSkillIds": [
           77,
@@ -139,7 +171,8 @@
           ]
         }
       ],
-      "supersedes": []
+      "supersedes": [],
+      "resolvedOutputs": []
     }
   ]
 }
