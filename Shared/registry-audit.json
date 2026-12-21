@@ -2,7 +2,7 @@
   "counts": {
     "directSourceRows": 13798,
     "findingsByKind": {
-      "legacy_policy_conflict": 46,
+      "legacy_policy_conflict": 44,
       "outside_source_ancestry_review": 6,
       "repeated_legacy_talent_id": 3
     },
@@ -56,19 +56,6 @@
       "role": "talent",
       "roster": "HumanFighter/classes.json",
       "skillId": 211
-    },
-    {
-      "classId": 1,
-      "decisions": [
-        292
-      ],
-      "kind": "legacy_policy_conflict",
-      "names": [
-        "War Cry"
-      ],
-      "role": "active",
-      "roster": "HumanFighter/classes.json",
-      "skillId": 78
     },
     {
       "classId": 1,
@@ -153,19 +140,6 @@
       ],
       "roster": "HumanFighter/classes.json",
       "skillId": 198
-    },
-    {
-      "classId": 2,
-      "decisions": [
-        292
-      ],
-      "kind": "legacy_policy_conflict",
-      "names": [
-        "War Cry"
-      ],
-      "role": "active",
-      "roster": "HumanFighter/classes.json",
-      "skillId": 78
     },
     {
       "classId": 2,
