@@ -1,6 +1,7 @@
 import json
 import unittest
 from pathlib import Path
+from jsonschema import Draft202012Validator, ValidationError
 
 from design_contract import render_contract
 
@@ -24,6 +25,13 @@ class DesignContractTests(unittest.TestCase):
         self.assertTrue(any(fields['unmapped'] for fields in contract['classFieldAuthority'].values()))
         self.assertTrue(all(fields['mapped'] or fields['unmapped']
                             for fields in contract['classFieldAuthority'].values()))
+
+    def test_contract_schema_rejects_unsupported_resolved_cooldown_policy(self):
+        contract = json.loads(render_contract(ROOT))
+        schema = json.loads((ROOT / 'Shared/schemas/design-contract.schema.json').read_text(encoding='utf-8'))
+        contract['resolvedDesign']['classes']['33']['slotInteractions'][0]['cooldownPolicy'] = 'shared'
+        with self.assertRaises(ValidationError):
+            Draft202012Validator(schema).validate(contract)
 
 
 if __name__ == '__main__':

@@ -73,6 +73,45 @@
     "blockers": { "type": "array", "minItems": 1, "items": { "type": "string", "minLength": 1 } },
     "canonicalInputs": { "type": "array", "minItems": 1, "items": { "type": "string", "minLength": 1 }, "uniqueItems": true },
     "compatibilityPaths": { "type": "array", "minItems": 1, "items": { "type": "string", "minLength": 1 }, "uniqueItems": true },
-    "resolvedDesign": { "type": "object", "required": ["classes"], "properties": { "classes": { "type": "object" } } }
+    "resolvedDesign": {
+      "type": "object",
+      "required": ["classes"],
+      "properties": {
+        "classes": {
+          "type": "object",
+          "propertyNames": { "pattern": "^[0-9]+$" },
+          "additionalProperties": { "$ref": "#/$defs/resolvedClass" }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "resolvedClass": {
+      "type": "object",
+      "required": ["id", "name", "parent", "ancestry", "reviewed"],
+      "properties": {
+        "id": { "type": "integer", "minimum": 0 },
+        "name": { "type": "string", "minLength": 1 },
+        "parent": { "type": ["integer", "null"], "minimum": 0 },
+        "ancestry": { "type": "array", "minItems": 1, "items": { "type": "string", "pattern": "^[0-9]+$" } },
+        "reviewed": { "type": "boolean" },
+        "slots": { "type": "array", "items": { "type": "object" } },
+        "slotInteractions": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["key", "tapSkillId", "holdSkillId", "cooldownPolicy", "decision"],
+            "properties": {
+              "key": { "type": "string", "pattern": "^(Q|W|E|D|R)$" },
+              "tapSkillId": { "type": ["integer", "null"], "minimum": 0 },
+              "holdSkillId": { "type": ["integer", "null"], "minimum": 0 },
+              "cooldownPolicy": { "const": "independent" },
+              "decision": { "const": 254 }
+            }
+          }
+        }
+      }
+    }
   }
 }
