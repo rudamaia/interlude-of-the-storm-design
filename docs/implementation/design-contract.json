@@ -12,13 +12,13 @@
   "coverage": {
     "classes": 89,
     "resolvedFields": 2235,
-    "mappedFields": 2077,
-    "unmappedFields": 158,
-    "coveragePercent": 92.9,
+    "mappedFields": 2080,
+    "unmappedFields": 155,
+    "coveragePercent": 93.1,
     "unmappedByFieldType": {
       "natural": 77,
       "slots": 78,
-      "talents": 3
+      "talents": 0
     }
   },
   "validatedSourceRecords": {
@@ -44718,6 +44718,30 @@
             ]
           }
         ],
+        "/talents/2": [
+          {
+            "id": "decision:208:shillien-knight-final-fortress",
+            "decision": 208,
+            "approvalKind": "owner_delegated",
+            "resolvedOutputs": [
+              {
+                "pointerPattern": "/talents/*",
+                "sourceSkillIds": [
+                  291
+                ]
+              }
+            ],
+            "targets": [
+              {
+                "path": "DarkFighter/classes.json",
+                "pointer": "/3",
+                "fields": [
+                  "/talents"
+                ]
+              }
+            ]
+          }
+        ],
         "/slots/2/id": [
           {
             "id": "decision:244:shillien-hex-and-poison",
@@ -45479,8 +45503,7 @@
         "/natural/7",
         "/natural/8",
         "/slots/0/id",
-        "/slots/1/id",
-        "/talents/2"
+        "/slots/1/id"
       ]
     },
     "34": {
@@ -47960,6 +47983,32 @@
             ]
           }
         ],
+        "/talents/2": [
+          {
+            "id": "decision:291:abyss-walker-light-armor-mastery-offer",
+            "decision": 291,
+            "approvalKind": "owner_delegated",
+            "resolvedOutputs": [
+              {
+                "pointerPattern": "/talents/*",
+                "sourceSkillIds": [
+                  233
+                ]
+              }
+            ],
+            "targets": [
+              {
+                "path": "Shared/fighter-reconciliation-rules.json",
+                "pointer": "/approvedTierMigrationPlan/additionalEffectFamilyReviews/0",
+                "fields": [
+                  "/approvedOffers",
+                  "/preserveNaturalPassives",
+                  "/state"
+                ]
+              }
+            ]
+          }
+        ],
         "/talentOffers/0/sourceSkillId": [
           {
             "id": "decision:291:esprit-dark-rogue-tier25-offers",
@@ -48499,8 +48548,7 @@
         "/slots/1/id",
         "/slots/2/id",
         "/slots/3/id",
-        "/slots/4/id",
-        "/talents/2"
+        "/slots/4/id"
       ]
     },
     "37": {
@@ -48766,6 +48814,32 @@
                 "fields": [
                   "/approvedTalentOffers/1",
                   "/approvedTalentOffers/2"
+                ]
+              }
+            ]
+          }
+        ],
+        "/talents/2": [
+          {
+            "id": "decision:291:phantom-ranger-light-armor-mastery-offer",
+            "decision": 291,
+            "approvalKind": "owner_delegated",
+            "resolvedOutputs": [
+              {
+                "pointerPattern": "/talents/*",
+                "sourceSkillIds": [
+                  233
+                ]
+              }
+            ],
+            "targets": [
+              {
+                "path": "Shared/fighter-reconciliation-rules.json",
+                "pointer": "/approvedTierMigrationPlan/additionalEffectFamilyReviews/1",
+                "fields": [
+                  "/approvedOffers",
+                  "/preserveNaturalPassives",
+                  "/state"
                 ]
               }
             ]
@@ -49437,8 +49511,7 @@
         "/natural/6",
         "/natural/9",
         "/slots/0/id",
-        "/slots/1/id",
-        "/talents/2"
+        "/slots/1/id"
       ]
     },
     "38": {

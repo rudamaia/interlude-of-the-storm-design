@@ -3,13 +3,13 @@
   "purpose": "reverse_semantic_impact_map_for_approval_clause_projections",
   "meaning": "Affected classes and fields are the class-query projections that matched a clause scope, source identity, and resolved output pointer. This map is navigational evidence, not a runtime dependency graph or proof that every target field authorizes every value.",
   "summary": {
-    "clauses": 93,
-    "projectedClauses": 89,
+    "clauses": 96,
+    "projectedClauses": 92,
     "unprojectedClauses": 0,
     "policyOnlyClauses": 3,
     "supersededClauses": 1,
     "affectedClasses": 89,
-    "resolvedClassFieldLinks": 2212
+    "resolvedClassFieldLinks": 2215
   },
   "clauses": [
     {
@@ -1380,6 +1380,30 @@
           "classId": 36,
           "resolvedFieldPointers": [
             "/talents/0"
+          ]
+        }
+      ]
+    },
+    {
+      "clauseId": "decision:208:shillien-knight-final-fortress",
+      "decision": 208,
+      "approvalKind": "owner_delegated",
+      "targets": [
+        {
+          "path": "DarkFighter/classes.json",
+          "pointer": "/3",
+          "fields": [
+            "/talents"
+          ]
+        }
+      ],
+      "projectionStatus": "projected",
+      "supersededBy": [],
+      "affectedClasses": [
+        {
+          "classId": 33,
+          "resolvedFieldPointers": [
+            "/talents/2"
           ]
         }
       ]
@@ -5647,6 +5671,32 @@
       ]
     },
     {
+      "clauseId": "decision:291:abyss-walker-light-armor-mastery-offer",
+      "decision": 291,
+      "approvalKind": "owner_delegated",
+      "targets": [
+        {
+          "path": "Shared/fighter-reconciliation-rules.json",
+          "pointer": "/approvedTierMigrationPlan/additionalEffectFamilyReviews/0",
+          "fields": [
+            "/approvedOffers",
+            "/preserveNaturalPassives",
+            "/state"
+          ]
+        }
+      ],
+      "projectionStatus": "projected",
+      "supersededBy": [],
+      "affectedClasses": [
+        {
+          "classId": 36,
+          "resolvedFieldPointers": [
+            "/talents/2"
+          ]
+        }
+      ]
+    },
+    {
       "clauseId": "decision:291:esprit-dark-rogue-tier25-offers",
       "decision": 291,
       "approvalKind": "owner_delegated",
@@ -5675,6 +5725,32 @@
           "resolvedFieldPointers": [
             "/talentOffers/0/sourceSkillId",
             "/talents/1"
+          ]
+        }
+      ]
+    },
+    {
+      "clauseId": "decision:291:phantom-ranger-light-armor-mastery-offer",
+      "decision": 291,
+      "approvalKind": "owner_delegated",
+      "targets": [
+        {
+          "path": "Shared/fighter-reconciliation-rules.json",
+          "pointer": "/approvedTierMigrationPlan/additionalEffectFamilyReviews/1",
+          "fields": [
+            "/approvedOffers",
+            "/preserveNaturalPassives",
+            "/state"
+          ]
+        }
+      ],
+      "projectionStatus": "projected",
+      "supersededBy": [],
+      "affectedClasses": [
+        {
+          "classId": 37,
+          "resolvedFieldPointers": [
+            "/talents/2"
           ]
         }
       ]

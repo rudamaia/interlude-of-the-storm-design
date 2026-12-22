@@ -12,7 +12,7 @@ class SemanticImpactTests(unittest.TestCase):
         rendered = render_report(ROOT)
         self.assertEqual(rendered, (ROOT / OUTPUT).read_text(encoding='utf-8'))
         report = json.loads(rendered)
-        self.assertEqual(report['summary']['clauses'], 93)
+        self.assertEqual(report['summary']['clauses'], 96)
         self.assertEqual(report['summary']['affectedClasses'], 89)
         by_id = {clause['clauseId']: clause for clause in report['clauses']}
         focus_mind = by_id['decision:173:knight-focus-mind-talent']
@@ -35,6 +35,19 @@ class SemanticImpactTests(unittest.TestCase):
             'classId': 93,
             'resolvedFieldPointers': ['/talentOffers/0/sourceSkillId'],
         }])
+        shillien_final_fortress = by_id['decision:208:shillien-knight-final-fortress']
+        self.assertEqual(shillien_final_fortress['affectedClasses'], [{
+            'classId': 33,
+            'resolvedFieldPointers': ['/talents/2'],
+        }])
+        for clause_id, class_id in (
+            ('decision:291:abyss-walker-light-armor-mastery-offer', 36),
+            ('decision:291:phantom-ranger-light-armor-mastery-offer', 37),
+        ):
+            self.assertEqual(by_id[clause_id]['affectedClasses'], [{
+                'classId': class_id,
+                'resolvedFieldPointers': ['/talents/2'],
+            }])
         elf_songs = by_id['decision:297:elven-song-sequence']
         self.assertTrue(all(item['classId'] in (21, 100) for item in elf_songs['affectedClasses']))
         self.assertEqual(by_id['decision:268:phantom-ranger-critical-power']['projectionStatus'], 'superseded')

@@ -5,13 +5,12 @@
   "summary": {
     "classes": 89,
     "resolvedFields": 2235,
-    "mappedFields": 2077,
-    "unmappedFields": 158,
-    "coveragePercent": 92.9,
+    "mappedFields": 2080,
+    "unmappedFields": 155,
+    "coveragePercent": 93.1,
     "unmappedByFieldType": {
       "natural": 77,
-      "slots": 78,
-      "talents": 3
+      "slots": 78
     }
   },
   "classesById": [
@@ -293,7 +292,7 @@
       "classId": 33,
       "className": "Shillien Knight",
       "resolvedFieldCount": 44,
-      "mappedFieldCount": 32,
+      "mappedFieldCount": 33,
       "unmappedFieldPointers": [
         "/natural/0",
         "/natural/1",
@@ -305,8 +304,7 @@
         "/natural/7",
         "/natural/8",
         "/slots/0/id",
-        "/slots/1/id",
-        "/talents/2"
+        "/slots/1/id"
       ]
     },
     {
@@ -344,7 +342,7 @@
       "classId": 36,
       "className": "Abyss Walker",
       "resolvedFieldCount": 36,
-      "mappedFieldCount": 22,
+      "mappedFieldCount": 23,
       "unmappedFieldPointers": [
         "/natural/0",
         "/natural/1",
@@ -358,15 +356,14 @@
         "/slots/1/id",
         "/slots/2/id",
         "/slots/3/id",
-        "/slots/4/id",
-        "/talents/2"
+        "/slots/4/id"
       ]
     },
     {
       "classId": 37,
       "className": "Phantom Ranger",
       "resolvedFieldCount": 39,
-      "mappedFieldCount": 28,
+      "mappedFieldCount": 29,
       "unmappedFieldPointers": [
         "/natural/0",
         "/natural/1",
@@ -377,8 +374,7 @@
         "/natural/6",
         "/natural/9",
         "/slots/0/id",
-        "/slots/1/id",
-        "/talents/2"
+        "/slots/1/id"
       ]
     },
     {

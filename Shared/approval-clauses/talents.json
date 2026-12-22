@@ -875,6 +875,106 @@
           ]
         }
       ]
+    },
+    {
+      "id": "decision:291:abyss-walker-light-armor-mastery-offer",
+      "decision": 291,
+      "approvalKind": "owner_delegated",
+      "historyHeading": "Decision 291 — Critical-damage effect-family collision (owner-delegated)",
+      "scope": {
+        "classIds": [
+          36
+        ],
+        "sourceSkillIds": [
+          233
+        ]
+      },
+      "targets": [
+        {
+          "path": "Shared/fighter-reconciliation-rules.json",
+          "pointer": "/approvedTierMigrationPlan/additionalEffectFamilyReviews/0",
+          "fields": [
+            "/approvedOffers",
+            "/preserveNaturalPassives",
+            "/state"
+          ]
+        }
+      ],
+      "supersedes": [],
+      "resolvedOutputs": [
+        {
+          "pointerPattern": "/talents/*",
+          "sourceSkillIds": [
+            233
+          ]
+        }
+      ]
+    },
+    {
+      "id": "decision:291:phantom-ranger-light-armor-mastery-offer",
+      "decision": 291,
+      "approvalKind": "owner_delegated",
+      "historyHeading": "Decision 291 — Critical-damage effect-family collision (owner-delegated)",
+      "scope": {
+        "classIds": [
+          37
+        ],
+        "sourceSkillIds": [
+          233
+        ]
+      },
+      "targets": [
+        {
+          "path": "Shared/fighter-reconciliation-rules.json",
+          "pointer": "/approvedTierMigrationPlan/additionalEffectFamilyReviews/1",
+          "fields": [
+            "/approvedOffers",
+            "/preserveNaturalPassives",
+            "/state"
+          ]
+        }
+      ],
+      "supersedes": [],
+      "resolvedOutputs": [
+        {
+          "pointerPattern": "/talents/*",
+          "sourceSkillIds": [
+            233
+          ]
+        }
+      ]
+    },
+    {
+      "id": "decision:208:shillien-knight-final-fortress",
+      "decision": 208,
+      "approvalKind": "owner_delegated",
+      "historyHeading": "Decision 208 — Dark Fighter shared skills and delegated talent audit (owner delegated, 2026-12-18)",
+      "scope": {
+        "classIds": [
+          33
+        ],
+        "sourceSkillIds": [
+          291
+        ]
+      },
+      "targets": [
+        {
+          "path": "DarkFighter/classes.json",
+          "pointer": "/3",
+          "fields": [
+            "/talents"
+          ]
+        }
+      ],
+      "supersedes": [],
+      "resolvedOutputs": [
+        {
+          "pointerPattern": "/talents/*",
+          "sourceSkillIds": [
+            291
+          ]
+        }
+      ]
     }
   ]
 }
