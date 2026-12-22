@@ -7,7 +7,9 @@ import shutil
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-from design_resolver import read as read_design, resolve_design
+from approval_clauses import load_clause_index, validate_clause_index
+from design_query import class_query
+from design_resolver import group_slots, read as read_design, resolve_design
 
 def read(path):
     """Compatibility helper for existing wiki tests and callers."""
@@ -16,6 +18,26 @@ def read(path):
 def build_data():
     """Compatibility wrapper; consumers should use the shared resolver directly."""
     return resolve_design(ROOT)
+
+def add_binding_review_status(data):
+    """Keep unprojected action identities visible without publishing controls."""
+    clauses = load_clause_index(ROOT)
+    validate_clause_index(ROOT, clauses)
+    for class_id, record in data['classes'].items():
+        if not record['reviewed']:
+            continue
+        query = class_query(ROOT, data, class_id, validated_clauses=clauses)
+        unmapped = query['provenance']['fieldCoverage']['unmappedFieldPointers']
+        indexes = {int(pointer.split('/')[2]) for pointer in unmapped if pointer.startswith('/slots/')}
+        if not indexes:
+            continue
+        record['unmappedBindingSkillIds'] = list(dict.fromkeys(
+            skill_id for index in sorted(indexes)
+            for skill_id in (record['slots'][index].get('sequenceIds') or [record['slots'][index]['id']])
+        ))
+        record['slots'] = [slot for index, slot in enumerate(record['slots']) if index not in indexes]
+        record['bar'] = group_slots(record['slots'])
+
 
 def load_icon_assets():
     assets=ROOT/'wiki/assets'
@@ -39,6 +61,7 @@ def main():
     for name in ('styles.css','app.js'):
         shutil.copyfile(ROOT/'wiki'/name,a.output/name)
     data=build_data()
+    add_binding_review_status(data)
     data['icons']={}
     for kind, images in load_icon_assets().items():
         dest=a.output/'icons'/kind

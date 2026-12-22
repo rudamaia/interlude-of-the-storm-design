@@ -90,7 +90,14 @@ def load_clause_index(root=ROOT):
             continue
         document = json.loads(path.read_text(encoding='utf-8'))
         validate_clause_file(document, schema, path.relative_to(root).as_posix())
-        clauses.extend(document['clauses'])
+        for clause in document['clauses']:
+            for output in clause['resolvedOutputs']:
+                if output.pop('sourceSkillIdsFromScope', False):
+                    ids = clause['scope'].get('sourceSkillIds')
+                    if not ids:
+                        raise ValueError(f"{clause['id']}: output reference needs explicit scope.sourceSkillIds")
+                    output['sourceSkillIds'] = list(ids)
+            clauses.append(clause)
     return {'schemaVersion': 1, 'clauses': clauses}
 
 

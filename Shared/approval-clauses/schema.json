@@ -53,24 +53,29 @@
         "pointerPattern": {
           "enum": ["/natural/*", "/talents/*", "/talentOffers/*/sourceSkillId", "/selectedPassiveTalents/*", "/armor/*", "/slots/*/id", "/slots/*/sequenceIds/*", "/slotInteractions/*/cooldownPolicy", "/selectionConstraints/*/sourceSkillIds/*", "/buildEffects/*/sourceSkillIds/*"]
         },
+        "sourceSkillIdsFromScope": { "const": true },
         "sourceSkillIds": { "type": "array", "items": { "type": "integer", "minimum": 0 }, "uniqueItems": true },
         "designTalentIds": { "type": "array", "items": { "type": "string", "pattern": "^talent:[a-z0-9-]+(:[a-z0-9-]+)*$" }, "uniqueItems": true }
       },
       "oneOf": [
         {
+          "required": ["sourceSkillIdsFromScope"],
+          "not": { "anyOf": [{ "required": ["sourceSkillIds"] }, { "required": ["entityType"] }, { "required": ["designTalentIds"] }] }
+        },
+        {
           "required": ["sourceSkillIds"],
           "properties": { "sourceSkillIds": { "minItems": 1 } },
-          "not": { "anyOf": [{ "required": ["entityType"] }, { "required": ["designTalentIds"] }] }
+          "not": { "anyOf": [{ "required": ["entityType"] }, { "required": ["designTalentIds"] }, { "required": ["sourceSkillIdsFromScope"] }] }
         },
         {
           "required": ["entityType", "designTalentIds"],
           "properties": { "entityType": { "const": "design-talent" }, "designTalentIds": { "minItems": 1 } },
-          "not": { "required": ["sourceSkillIds"] }
+          "not": { "anyOf": [{ "required": ["sourceSkillIds"] }, { "required": ["sourceSkillIdsFromScope"] }] }
         },
         {
           "required": ["entityType"],
           "properties": { "entityType": { "const": "resolved-class-field" } },
-          "not": { "anyOf": [{ "required": ["sourceSkillIds"] }, { "required": ["designTalentIds"] }] }
+          "not": { "anyOf": [{ "required": ["sourceSkillIds"] }, { "required": ["designTalentIds"] }, { "required": ["sourceSkillIdsFromScope"] }] }
         }
       ],
       "additionalProperties": false

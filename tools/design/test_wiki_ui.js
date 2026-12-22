@@ -23,6 +23,11 @@ for(const id of [0,31,7,35]){
   if(id===0&&weapon==='Dagger'){assert(bar.includes('Mortal Blow'));assert(!bar.includes('Power Strike'))}
  }
 }
+assert.deepStrictEqual(Array.from(evalJS('C[31].unmappedBindingSkillIds')),[3,16,56,70]);
+assert(evalJS('compactBar(C[31])').includes('Bindings require review'));
+assert.equal(evalJS('C[31].slots.filter(s=>C[31].unmappedBindingSkillIds.includes(s.id)).length'),0);
+assert(!evalJS('renderBar(C[31])').includes('Drain Health'));
+assert(evalJS('renderBar(C[7],"Dagger")').includes('Bleed'));
 const detail=evalJS('classPage(C[88])');
 assert.equal((detail.match(/class="timeline-stage"/g)||[]).length,4);
 assert(detail.includes('classBar'));

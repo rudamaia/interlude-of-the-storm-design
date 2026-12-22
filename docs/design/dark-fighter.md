@@ -22,6 +22,8 @@ Use the [Palus Knight kits](../../DarkFighter/PALUS-KNIGHT.md) or [Assassin kits
 
 ## Level 1 · Dark Fighter (31)
 
+Decision 239 approves the starter action identities and leaves their exact bindings open. The layout below comes from the current compatibility roster. The generated progression and wiki list these action identities with their binding status.
+
 A weapon changes the opening attack. It never chooses the first job for you. A one-handed sword, blunt or greatsword gives **Q Power Strike (3)**. A dagger gives **Q Mortal Blow (16)**. A bow gives **Q Power Shot (56)**. A polearm relies on its multi-target basic and leaves Q empty. A shield is optional only with a one-handed sword or blunt.
 
 Every setup has **W Drain Health (70)**, a targeted dark spell that restores HP to its caster from damage dealt. Resolve resistance first. No HP returns on a failed hit, against an immune target or from overkill damage. Cap the heal at missing HP. The shot toggle uses the magical channel once for the cast. The returned HP consumes no second charge. E, D and R start empty.

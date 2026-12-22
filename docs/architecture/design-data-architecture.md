@@ -49,6 +49,8 @@ Use `skill_source.py audit --tables` when relying on a specific original value. 
 
 Use `--compact` for class queries when field pointers and clause IDs are sufficient. Drop the flag for complete clause projections and source rows. Skill queries with a class ID report source acquisition alongside the resolved presence for that class.
 
+When a clause projects its full inline source skill scope, set `sourceSkillIdsFromScope` on that output. Keep explicit ID lists for subsets. The loader expands references before building the existing class query and contract formats.
+
 ## Implementation handoff v2
 
 [Design contract](../implementation/design-contract.json) · [Schema](../../Shared/schemas/design-contract.schema.json) · [Coverage and open pointers](../maintenance/approval-coverage.json) · [Impact by clause](../maintenance/semantic-impact.json)

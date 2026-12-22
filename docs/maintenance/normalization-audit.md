@@ -9,6 +9,10 @@ The comparison uses the resolved design from commit `295d2f6` as its baseline. R
 | Elf Fighter and Knight | Use the Elf Knight ancestor for class 99's cubic list. Separate Knight overlays continue to own their decision-scoped bindings. |
 | Fighter starters, Rogue, Dagger, Dancer and Singer | Keep the current component owners. Similar eligibility and offer sets may have different authorization. Legacy rosters remain compatibility inputs. |
 
+## Final review scope
+
+The implemented trees are Human Fighter (16 reviewed stages), Dark Elf Fighter (11) and Elf Fighter (11). Use the [implementation contract](../implementation/design-contract.json) for exact ancestry, class deltas and field authority. The published wiki lists action identities with unprojected bindings separately from the key bar. For the current starter case, compare decision 239 with the [compatibility layout](../design/dark-fighter.md).
+
 ## Evidence and owner decisions
 
 - Dark Fighter starter bindings remain unresolved under decision 239.

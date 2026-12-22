@@ -183,8 +183,11 @@ function compactKeys(c,weapon=''){
  return (main?'<div class="mini-bar">'+main+'</div>':'')+(aux?'<div class="mini-bar mini-aux">'+aux+'</div>':'');
 }
 function compactBar(c, heading='<strong>Skill bar</strong>'){
+ const bindingReview=c.unmappedBindingSkillIds?.length
+  ?'<div class="note">Bindings require review. '+pills(c.unmappedBindingSkillIds)+'</div>':'';
+
  const selector=c.weapons.length>1?'<label class="stage-weapon-label">Weapon <select data-stage-weapon="'+c.id+'"><option value="">All</option>'+c.weapons.map(w=>'<option value="'+e(w)+'">'+e(w)+'</option>').join('')+'</select></label>':'';
- return '<div class="stage-kit"><div class="stage-kit-head">'+heading+selector+'</div><div class="compact-keys">'+compactKeys(c)+'</div><details class="stage-bar-full"><summary>Keys and conditions</summary><div class="stage-bar-detail">'+renderBar(c)+'</div></details></div>';
+ return '<div class="stage-kit"><div class="stage-kit-head">'+heading+selector+'</div>'+bindingReview+'<div class="compact-keys">'+compactKeys(c)+'</div><details class="stage-bar-full"><summary>Keys and conditions</summary><div class="stage-bar-detail">'+renderBar(c)+'</div></details></div>';
 }
 function talentName(c,id){
  const profiles=c.talentArmorVariants?.[id];
