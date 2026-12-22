@@ -31,13 +31,60 @@ def validate_core_source_records(root):
             errors.append(f'class-hierarchy class key {class_key} does not match embedded id {record["id"]}')
         if record['parent'] is not None and str(record['parent']) not in hierarchy:
             errors.append(f'class-hierarchy class {class_key} has unknown parent {record["parent"]}')
+    for class_key in hierarchy:
+        seen = set()
+        current = class_key
+        while current in hierarchy:
+            if current in seen:
+                errors.append(f'class-hierarchy ancestry cycle includes class {current}')
+                break
+            seen.add(current)
+            parent = hierarchy[current]['parent']
+            if parent is None:
+                break
+            current = str(parent)
     for class_key, rows in source['classes'].items():
         if class_key not in hierarchy:
             errors.append(f'source-acquisitions class {class_key} is absent from class-hierarchy')
         for row_index, row in enumerate(rows):
             if str(row[0]) not in source['skills']:
                 errors.append(f'source-acquisitions class {class_key} row {row_index} has unknown skill {row[0]}')
+    rosters = []
+    roster_ids = set()
+    roster_count = 0
+    roster_schema = json.loads((root / 'Shared/schemas/legacy-class-roster.schema.json').read_text(encoding='utf-8'))
+    Draft202012Validator.check_schema(roster_schema)
+    roster_validator = Draft202012Validator(roster_schema)
+    for roster_path in ('HumanFighter/classes.json', 'DarkFighter/classes.json'):
+        data = json.loads((root / roster_path).read_text(encoding='utf-8'))
+        for error in roster_validator.iter_errors(data):
+            location = '/'.join(str(part) for part in error.absolute_path)
+            errors.append(f'{roster_path}#{location}: {error.message}')
+        rosters.append((roster_path, data))
     if errors:
         raise ValueError('\n'.join(sorted(errors)))
-    return {'classes': len(hierarchy), 'acquisitionClasses': len(source['classes']),
+    source_ids = set(source['skills'])
+    for roster_path, data in rosters:
+        for record in data:
+            class_key = str(record['id'])
+            roster_count += 1
+            if class_key in roster_ids:
+                errors.append(f'{roster_path}: duplicate reviewed class id {class_key}')
+            roster_ids.add(class_key)
+            if class_key not in hierarchy:
+                errors.append(f'{roster_path}: class {class_key} is absent from class-hierarchy')
+                continue
+            normalized_parent = None if record['parent'] in (-1, None) else record['parent']
+            if normalized_parent != hierarchy[class_key]['parent']:
+                errors.append(f'{roster_path}: class {class_key} parent differs from class-hierarchy')
+            for field in ('passives', 'talents'):
+                for skill_id in record[field]:
+                    if str(skill_id) not in source_ids:
+                        errors.append(f'{roster_path}: class {class_key} {field} has unknown skill {skill_id}')
+            for slot_index, slot in enumerate(record['skills']):
+                if str(slot['id']) not in source_ids:
+                    errors.append(f'{roster_path}: class {class_key} slot {slot_index} has unknown skill {slot["id"]}')
+    if errors:
+        raise ValueError('\n'.join(sorted(errors)))
+    return {'classes': len(hierarchy), 'acquisitionClasses': len(source['classes']), 'rosterClasses': roster_count,
             'sourceSkillIds': len(source['skills'])}

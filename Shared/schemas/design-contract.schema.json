@@ -62,10 +62,11 @@
     "validatedSourceRecords": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["classes", "acquisitionClasses", "sourceSkillIds"],
+      "required": ["classes", "acquisitionClasses", "rosterClasses", "sourceSkillIds"],
       "properties": {
         "classes": { "type": "integer", "minimum": 1 },
         "acquisitionClasses": { "type": "integer", "minimum": 1 },
+        "rosterClasses": { "type": "integer", "minimum": 1 },
         "sourceSkillIds": { "type": "integer", "minimum": 1 }
       }
     },

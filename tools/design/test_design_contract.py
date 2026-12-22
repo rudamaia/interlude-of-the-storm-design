@@ -15,7 +15,7 @@ class DesignContractTests(unittest.TestCase):
         self.assertEqual(contract['schemaVersion'], 1)
         self.assertEqual(contract['coverage']['classes'], 89)
         self.assertEqual(contract['validatedSourceRecords'], {
-            'classes': 89, 'acquisitionClasses': 89, 'sourceSkillIds': 602,
+            'classes': 89, 'acquisitionClasses': 89, 'rosterClasses': 27, 'sourceSkillIds': 602,
         })
         self.assertEqual(len(contract['resolvedDesign']['classes']), 89)
         self.assertEqual(contract['readiness']['approvalProjection'], 'partial')

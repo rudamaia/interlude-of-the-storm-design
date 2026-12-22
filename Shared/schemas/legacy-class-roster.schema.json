@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://rudamaia.github.io/interlude-of-the-storm-design/schemas/legacy-class-roster.schema.json",
+  "title": "Legacy reviewed class roster input",
+  "type": "array",
+  "minItems": 1,
+  "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": ["id", "parent", "level", "name", "weapons", "armor", "shield", "skills", "passives", "talents"],
+    "properties": {
+      "id": { "type": "integer", "minimum": 0 },
+      "parent": { "type": ["integer", "null"], "minimum": -1 },
+      "level": { "type": "integer", "minimum": 1 },
+      "name": { "type": "string", "minLength": 1 },
+      "weapons": { "type": "array", "uniqueItems": true, "items": { "$ref": "#/$defs/weapon" } },
+      "armor": { "type": "array", "uniqueItems": true, "items": { "enum": ["Light", "Heavy"] } },
+      "shield": { "enum": ["none", "optional", "required"] },
+      "skills": { "type": "array", "items": { "$ref": "#/$defs/slot" } },
+      "passives": { "type": "array", "uniqueItems": true, "items": { "type": "integer", "minimum": 0 } },
+      "talents": { "type": "array", "uniqueItems": true, "items": { "type": "integer", "minimum": 0 } }
+    }
+  },
+  "$defs": {
+    "weapon": { "enum": ["Sword", "Blunt", "Greatsword", "Polearm", "Dagger", "Bow", "Dual"] },
+    "slot": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["key", "id"],
+      "properties": {
+        "key": { "type": "string", "pattern": "^(Hold )?(Q|W|E|D|R)$" },
+        "id": { "type": "integer", "minimum": 0 },
+        "talent": { "type": "integer", "minimum": 0 },
+        "weapons": { "type": "array", "uniqueItems": true, "items": { "$ref": "#/$defs/weapon" } },
+        "minCharges": { "type": "integer", "minimum": 0 },
+        "maxCharges": { "type": "integer", "minimum": 0 }
+      }
+    }
+  }
+}
