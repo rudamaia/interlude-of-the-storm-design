@@ -760,6 +760,50 @@
           ]
         }
       ]
+    },
+    {
+      "id": "decision:188:majesty-timed-buff",
+      "decision": 188,
+      "approvalKind": "owner_approved",
+      "historyHeading": "Decision 188 — Majesty timed commitment (owner approved)",
+      "scope": {
+        "classIds": [
+          5
+        ],
+        "sourceSkillIds": [
+          82
+        ]
+      },
+      "targets": [
+        {
+          "path": "Shared/knight-design.json",
+          "pointer": "/shared/majestyBuff",
+          "fields": [
+            "/sourceId",
+            "/decisions",
+            "/approvedTalentClasses",
+            "/durationSeconds",
+            "/cooldownSeconds",
+            "/cooldownStarts",
+            "/voluntaryCancel",
+            "/recurringMp",
+            "/pDefPercent",
+            "/pAtkPercent",
+            "/noEvasionPenalty",
+            "/activationMp",
+            "/approvedMobaRankLevels"
+          ]
+        }
+      ],
+      "supersedes": [],
+      "resolvedOutputs": [
+        {
+          "pointerPattern": "/talents/*",
+          "sourceSkillIds": [
+            82
+          ]
+        }
+      ]
     }
   ]
 }

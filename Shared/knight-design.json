@@ -668,6 +668,49 @@
       "tracksHighestEligibleNaturalRank": true,
       "continuousInCombatAndOutOfCombat": true,
       "baseRecoveryUnchanged": true
+    },
+    "majestyBuff": {
+      "sourceId": 82,
+      "decisions": [
+        185,
+        188
+      ],
+      "approvedTalentClasses": [
+        5,
+        90
+      ],
+      "durationSeconds": 30,
+      "cooldownSeconds": 60,
+      "cooldownStarts": "activation",
+      "voluntaryCancel": false,
+      "recurringMp": false,
+      "pDefPercent": [
+        7,
+        11,
+        15
+      ],
+      "pAtkPercent": [
+        -7,
+        -11,
+        -15
+      ],
+      "noEvasionPenalty": true,
+      "activationMp": [
+        10,
+        18,
+        27
+      ],
+      "approvedMobaRankLevels": [
+        {
+          "rank": 2,
+          "level": 25
+        },
+        {
+          "rank": 3,
+          "level": 27
+        }
+      ],
+      "balanceStatus": "approved design; gameplay and runtime validation pending"
     }
   },
   "darkOverrides": {

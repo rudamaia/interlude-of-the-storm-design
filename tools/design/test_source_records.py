@@ -72,6 +72,25 @@ class SourceRecordTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, 'knight-design.json.*rankValuesPer3Seconds'):
                 validate_core_source_records(root)
 
+    def test_scoped_knight_overlay_schema_rejects_changed_majesty_cooldown(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            for relative in ('Shared/class-hierarchy.json', 'Shared/source-acquisitions.json',
+                             'Shared/schemas/class-hierarchy.schema.json',
+                             'Shared/schemas/source-acquisitions.schema.json',
+                             'Shared/schemas/legacy-class-roster.schema.json',
+                             'Shared/schemas/knight-design.schema.json', 'Shared/knight-design.json',
+                             'HumanFighter/classes.json', 'DarkFighter/classes.json'):
+                target = root / relative
+                target.parent.mkdir(parents=True, exist_ok=True)
+                target.write_bytes((ROOT / relative).read_bytes())
+            design_path = root / 'Shared/knight-design.json'
+            design = json.loads(design_path.read_text(encoding='utf-8'))
+            design['shared']['majestyBuff']['cooldownSeconds'] = 61
+            design_path.write_text(json.dumps(design), encoding='utf-8')
+            with self.assertRaisesRegex(ValueError, 'knight-design.json.*cooldownSeconds'):
+                validate_core_source_records(root)
+
 
 if __name__ == '__main__':
     unittest.main()

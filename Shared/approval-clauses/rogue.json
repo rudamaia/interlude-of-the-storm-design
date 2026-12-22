@@ -190,7 +190,9 @@
           ]
         }
       ],
-      "supersedes": [],
+      "supersedes": [
+        "decision:268:phantom-ranger-critical-power"
+      ],
       "resolvedOutputs": [
         {
           "pointerPattern": "/buildEffects/*/sourceSkillIds/*",

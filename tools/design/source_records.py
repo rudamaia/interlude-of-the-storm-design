@@ -27,7 +27,7 @@ def validate_core_source_records(root):
 
     hierarchy = loaded['Shared/class-hierarchy.json']['classes']
     source = loaded['Shared/source-acquisitions.json']
-    focus_mind = loaded['Shared/knight-design.json']['shared']['focusMindTalent']
+    knight_shared = loaded['Shared/knight-design.json']['shared']
     for class_key, record in hierarchy.items():
         if record['id'] != int(class_key):
             errors.append(f'class-hierarchy class key {class_key} does not match embedded id {record["id"]}')
@@ -51,11 +51,13 @@ def validate_core_source_records(root):
         for row_index, row in enumerate(rows):
             if str(row[0]) not in source['skills']:
                 errors.append(f'source-acquisitions class {class_key} row {row_index} has unknown skill {row[0]}')
-    if str(focus_mind['sourceId']) not in source['skills']:
-        errors.append(f"knight-design focusMindTalent has unknown source skill {focus_mind['sourceId']}")
-    for class_id in focus_mind['approvedTalentClasses']:
-        if str(class_id) not in hierarchy:
-            errors.append(f'knight-design focusMindTalent has unknown class {class_id}')
+    for overlay_key in ('focusMindTalent', 'majestyBuff'):
+        overlay = knight_shared[overlay_key]
+        if str(overlay['sourceId']) not in source['skills']:
+            errors.append(f"knight-design {overlay_key} has unknown source skill {overlay['sourceId']}")
+        for class_id in overlay['approvedTalentClasses']:
+            if str(class_id) not in hierarchy:
+                errors.append(f'knight-design {overlay_key} has unknown class {class_id}')
     rosters = []
     roster_ids = set()
     roster_count = 0

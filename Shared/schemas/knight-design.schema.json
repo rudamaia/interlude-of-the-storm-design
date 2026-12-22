@@ -4,38 +4,184 @@
   "title": "Scoped validation for migrated Knight talent specializations",
   "description": "Validates the currently normalized Focus Mind specialization only; other historical Knight overlay branches remain in staged migration.",
   "type": "object",
-  "required": ["shared"],
+  "required": [
+    "shared"
+  ],
   "properties": {
     "shared": {
       "type": "object",
-      "required": ["focusMindTalent"],
+      "required": [
+        "focusMindTalent",
+        "majestyBuff"
+      ],
       "properties": {
         "focusMindTalent": {
           "type": "object",
           "additionalProperties": false,
           "required": [
-            "sourceId", "decision", "approvedTalentClasses", "tier",
-            "naturalContributionMultiplier", "stat", "rankValuesPer3Seconds",
-            "rank1AtSelection", "naturalAcquisitionLevels",
-            "preserveNaturalAcquisition", "tracksHighestEligibleNaturalRank",
-            "continuousInCombatAndOutOfCombat", "baseRecoveryUnchanged"
+            "sourceId",
+            "decision",
+            "approvedTalentClasses",
+            "tier",
+            "naturalContributionMultiplier",
+            "stat",
+            "rankValuesPer3Seconds",
+            "rank1AtSelection",
+            "naturalAcquisitionLevels",
+            "preserveNaturalAcquisition",
+            "tracksHighestEligibleNaturalRank",
+            "continuousInCombatAndOutOfCombat",
+            "baseRecoveryUnchanged"
           ],
           "properties": {
-            "sourceId": { "const": 191 },
-            "decision": { "const": 173 },
-            "approvedTalentClasses": { "const": [4, 5, 6] },
-            "tier": { "const": 15 },
-            "naturalContributionMultiplier": { "const": 2 },
-            "stat": { "const": "flat MP regeneration contribution" },
-            "rankValuesPer3Seconds": {
-              "const": [1.1, 1.5, 1.9, 2.3, 2.7, 3.1]
+            "sourceId": {
+              "const": 191
             },
-            "rank1AtSelection": { "const": true },
-            "naturalAcquisitionLevels": { "const": [36, 43, 49, 55, 64, 72] },
-            "preserveNaturalAcquisition": { "const": true },
-            "tracksHighestEligibleNaturalRank": { "const": true },
-            "continuousInCombatAndOutOfCombat": { "const": true },
-            "baseRecoveryUnchanged": { "const": true }
+            "decision": {
+              "const": 173
+            },
+            "approvedTalentClasses": {
+              "const": [
+                4,
+                5,
+                6
+              ]
+            },
+            "tier": {
+              "const": 15
+            },
+            "naturalContributionMultiplier": {
+              "const": 2
+            },
+            "stat": {
+              "const": "flat MP regeneration contribution"
+            },
+            "rankValuesPer3Seconds": {
+              "const": [
+                1.1,
+                1.5,
+                1.9,
+                2.3,
+                2.7,
+                3.1
+              ]
+            },
+            "rank1AtSelection": {
+              "const": true
+            },
+            "naturalAcquisitionLevels": {
+              "const": [
+                36,
+                43,
+                49,
+                55,
+                64,
+                72
+              ]
+            },
+            "preserveNaturalAcquisition": {
+              "const": true
+            },
+            "tracksHighestEligibleNaturalRank": {
+              "const": true
+            },
+            "continuousInCombatAndOutOfCombat": {
+              "const": true
+            },
+            "baseRecoveryUnchanged": {
+              "const": true
+            }
+          }
+        },
+        "majestyBuff": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "sourceId",
+            "decisions",
+            "approvedTalentClasses",
+            "durationSeconds",
+            "cooldownSeconds",
+            "cooldownStarts",
+            "voluntaryCancel",
+            "recurringMp",
+            "pDefPercent",
+            "pAtkPercent",
+            "noEvasionPenalty",
+            "activationMp",
+            "approvedMobaRankLevels",
+            "balanceStatus"
+          ],
+          "properties": {
+            "sourceId": {
+              "const": 82
+            },
+            "decisions": {
+              "const": [
+                185,
+                188
+              ]
+            },
+            "approvedTalentClasses": {
+              "const": [
+                5,
+                90
+              ]
+            },
+            "durationSeconds": {
+              "const": 30
+            },
+            "cooldownSeconds": {
+              "const": 60
+            },
+            "cooldownStarts": {
+              "const": "activation"
+            },
+            "voluntaryCancel": {
+              "const": false
+            },
+            "recurringMp": {
+              "const": false
+            },
+            "pDefPercent": {
+              "const": [
+                7,
+                11,
+                15
+              ]
+            },
+            "pAtkPercent": {
+              "const": [
+                -7,
+                -11,
+                -15
+              ]
+            },
+            "noEvasionPenalty": {
+              "const": true
+            },
+            "activationMp": {
+              "const": [
+                10,
+                18,
+                27
+              ]
+            },
+            "approvedMobaRankLevels": {
+              "const": [
+                {
+                  "rank": 2,
+                  "level": 25
+                },
+                {
+                  "rank": 3,
+                  "level": 27
+                }
+              ]
+            },
+            "balanceStatus": {
+              "const": "approved design; gameplay and runtime validation pending"
+            }
           }
         }
       },
