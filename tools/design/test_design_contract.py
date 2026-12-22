@@ -1,14 +1,17 @@
+import json
 import unittest
 from pathlib import Path
 
-from design_contract import build_contract
+from design_contract import render_contract
 
 ROOT = Path(__file__).resolve().parents[2]
 
 
 class DesignContractTests(unittest.TestCase):
     def test_handoff_contains_resolved_design_and_explicit_blockers(self):
-        contract = build_contract(ROOT)
+        rendered = render_contract(ROOT)
+        self.assertEqual(rendered, (ROOT / 'docs/implementation/design-contract.json').read_text(encoding='utf-8'))
+        contract = json.loads(rendered)
         self.assertEqual(contract['schemaVersion'], 1)
         self.assertEqual(contract['coverage']['classes'], 89)
         self.assertEqual(len(contract['resolvedDesign']['classes']), 89)

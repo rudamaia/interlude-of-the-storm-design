@@ -23,7 +23,6 @@ jobs:
       - run: python tools/design/context_index.py --check
       - run: python tools/design/approval_clauses.py --check
       - run: python tools/design/approval_coverage.py --check
-      - run: python tools/design/design_contract.py --check
       - run: python tools/design/shared_registry.py --check
       - run: python tools/design/shared_fighter_reconciliation.py --check
       - run: python tools/design/shared_fighter_review.py --check
