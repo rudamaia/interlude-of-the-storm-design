@@ -173,6 +173,12 @@ Do not automatically convert hundreds of historical decisions in one pass. Use e
 
 `docs/implementation/design-contract.json` now provides a versioned handoff with the resolved design, field-to-clause links, a coverage summary, unresolved field pointers, canonical input paths and preserved legacy compatibility paths. Its schema and freshness are checked in CI. Hierarchy, acquisition and roster schemas and cross-file identity checks run on every resolver call. It explicitly reports `runtimeExportable: false`; remaining authority projections, schemas for family-specific legacy overlays, runtime identity mappings and runtime validation are not certified by this artifact.
 
+### Current continuation checkpoint — 22 December 2026
+
+The family migration now has 88 validated approval clauses over 100 canonical targets. They project 2,068 of 2,230 resolved class fields across all 89 classes (92.7%): 77 natural passive pointers, 78 active slot pointers and 7 talent pointers remain unmapped. New projections cover approved Warlord Polearm Mastery, Knight Shield Mastery and Focus Mind, class-gated Reflect Damage and Judgment talent identities, and explicit Knight, Rogue, Archer, Bladedancer and Spectral Dancer offers. The generated coverage contract still distinguishes missing projection from missing or rejected approval.
+
+Stage 3 is not complete. Remaining source-only fields need a decision-scoped authority projection before they can be claimed as migrated; heterogeneous family overlays still lack normalized schemas, general field-level authority enforcement remains targeted, and a complete semantic impact map has not yet been delivered. Stage 5 has a versioned non-runtime design contract with all 89 resolved classes, canonical input paths, clause references and unresolved pointers. Runtime ID mappings and runtime validation are still outside that contract, so runtime export remains false. The full Stage 3 acceptance gate is zero unexplained differences for each migrated scope, with the existing 89-class resolver parity preserved.
+
 ## 10. Keep the system proportionate
 
 The audited snapshot contains 207 tracked files, 89 source classes, 602 acquisition skill IDs and 2,684 extracted XML skill elements. Those are different coverage measures. They do not justify an external database or multiple services by themselves.

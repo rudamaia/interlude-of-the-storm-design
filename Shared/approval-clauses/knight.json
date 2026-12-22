@@ -360,6 +360,12 @@
             401,
             92
           ]
+        },
+        {
+          "pointerPattern": "/talents/*",
+          "sourceSkillIds": [
+            401
+          ]
         }
       ]
     },
@@ -636,6 +642,121 @@
           "pointerPattern": "/talents/*",
           "sourceSkillIds": [
             147
+          ]
+        }
+      ]
+    },
+    {
+      "id": "decision:172:knight-shield-mastery-talent",
+      "decision": 172,
+      "approvalKind": "owner_approved",
+      "historyHeading": "Decision 172 — Shield Mastery talent (owner approved)",
+      "scope": {
+        "classIds": [
+          4
+        ],
+        "sourceSkillIds": [
+          153
+        ]
+      },
+      "targets": [
+        {
+          "path": "Shared/knight-design.json",
+          "pointer": "/shared/shieldMasteryTalent",
+          "fields": [
+            "/sourceId",
+            "/decisions",
+            "/rootClassId",
+            "/tier",
+            "/inheritSelection",
+            "/preserveNaturalRanks",
+            "/specialization"
+          ]
+        }
+      ],
+      "supersedes": [],
+      "resolvedOutputs": [
+        {
+          "pointerPattern": "/talents/*",
+          "sourceSkillIds": [
+            153
+          ]
+        }
+      ]
+    },
+    {
+      "id": "decision:173:knight-focus-mind-talent",
+      "decision": 173,
+      "approvalKind": "owner_approved",
+      "historyHeading": "Decision 173 — Focus Mind (owner approved)",
+      "scope": {
+        "classIds": [
+          4,
+          5,
+          6
+        ],
+        "sourceSkillIds": [
+          191
+        ]
+      },
+      "targets": [
+        {
+          "path": "Shared/knight-design.json",
+          "pointer": "/shared/focusMindTalent",
+          "fields": [
+            "/sourceId",
+            "/decision",
+            "/approvedTalentClasses",
+            "/tier",
+            "/naturalContributionMultiplier",
+            "/stat",
+            "/rankValuesPer3Seconds",
+            "/rank1AtSelection",
+            "/naturalAcquisitionLevels",
+            "/preserveNaturalAcquisition",
+            "/tracksHighestEligibleNaturalRank",
+            "/baseRecoveryUnchanged"
+          ]
+        }
+      ],
+      "supersedes": [],
+      "resolvedOutputs": [
+        {
+          "pointerPattern": "/talents/*",
+          "sourceSkillIds": [
+            191
+          ]
+        }
+      ]
+    },
+    {
+      "id": "decision:151:warlord-polearm-mastery-talent",
+      "decision": 151,
+      "approvalKind": "owner_approved",
+      "historyHeading": "Decision 151 — Polearm Mastery specialization (owner approved)",
+      "scope": {
+        "classIds": [
+          3
+        ],
+        "sourceSkillIds": [
+          216
+        ]
+      },
+      "targets": [
+        {
+          "path": "Shared/warrior-design.json",
+          "pointer": "/human/warlord",
+          "fields": [
+            "/talents25"
+          ]
+        }
+      ],
+      "supersedes": [],
+      "resolvedOutputs": [
+        {
+          "pointerPattern": "/talents/*",
+          "sourceSkillIds": [
+            216
           ]
         }
       ]

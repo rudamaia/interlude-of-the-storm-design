@@ -635,7 +635,40 @@
     "auraFallbackRefs": [
       "self-buff-policy.json#fallbacks.77",
       "self-buff-policy.json#fallbacks.91"
-    ]
+    ],
+    "focusMindTalent": {
+      "sourceId": 191,
+      "decision": 173,
+      "approvedTalentClasses": [
+        4,
+        5,
+        6
+      ],
+      "tier": 15,
+      "naturalContributionMultiplier": 2,
+      "stat": "flat MP regeneration contribution",
+      "rankValuesPer3Seconds": [
+        1.1,
+        1.5,
+        1.9,
+        2.3,
+        2.7,
+        3.1
+      ],
+      "rank1AtSelection": true,
+      "naturalAcquisitionLevels": [
+        36,
+        43,
+        49,
+        55,
+        64,
+        72
+      ],
+      "preserveNaturalAcquisition": true,
+      "tracksHighestEligibleNaturalRank": true,
+      "continuousInCombatAndOutOfCombat": true,
+      "baseRecoveryUnchanged": true
+    }
   },
   "darkOverrides": {
     "palus": {

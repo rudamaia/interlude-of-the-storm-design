@@ -7,7 +7,7 @@
       "id": "decision:202:attack-aura-owner-design",
       "decision": 202,
       "approvalKind": "owner_approved",
-      "historyHeading": "Decision 202 \u2014 Attack Aura natural active buff (owner approved)",
+      "historyHeading": "Decision 202 — Attack Aura natural active buff (owner approved)",
       "scope": {
         "sourceSkillIds": [
           77
@@ -42,7 +42,7 @@
       "id": "decision:203:defense-aura-owner-design",
       "decision": 203,
       "approvalKind": "owner_approved",
-      "historyHeading": "Decision 203 \u2014 Defense Aura natural active buff (owner approved in principle)",
+      "historyHeading": "Decision 203 — Defense Aura natural active buff (owner approved in principle)",
       "scope": {
         "sourceSkillIds": [
           91
@@ -77,7 +77,7 @@
       "id": "decision:292:attack-aura-passive-conversion",
       "decision": 292,
       "approvalKind": "owner_directed_delegated",
-      "historyHeading": "292 \u2014 Shared self-buff fallback families (owner-directed, details delegated)",
+      "historyHeading": "292 — Shared self-buff fallback families (owner-directed, details delegated)",
       "scope": {
         "sourceSkillIds": [
           77
@@ -114,7 +114,7 @@
       "id": "decision:292:defense-aura-passive-conversion",
       "decision": 292,
       "approvalKind": "owner_directed_delegated",
-      "historyHeading": "292 \u2014 Shared self-buff fallback families (owner-directed, details delegated)",
+      "historyHeading": "292 — Shared self-buff fallback families (owner-directed, details delegated)",
       "scope": {
         "sourceSkillIds": [
           91
@@ -151,7 +151,7 @@
       "id": "decision:303:exact-aura-provider-pairs",
       "decision": 303,
       "approvalKind": "owner_correction",
-      "historyHeading": "Decision 303 \u2014 Owner correction: Rapid Shot and scope of non-stacking",
+      "historyHeading": "Decision 303 — Owner correction: Rapid Shot and scope of non-stacking",
       "scope": {
         "sourceSkillIds": [
           77,
@@ -179,7 +179,7 @@
       "id": "decision:190:reflect-damage-active-buff",
       "decision": 190,
       "approvalKind": "owner_approved",
-      "historyHeading": "Decision 190 \u2014 Reflect Damage active buff (owner approved)",
+      "historyHeading": "Decision 190 — Reflect Damage active buff (owner approved)",
       "scope": {
         "classIds": [
           6,
@@ -213,6 +213,12 @@
           "sourceSkillIds": [
             86
           ]
+        },
+        {
+          "pointerPattern": "/talents/*",
+          "sourceSkillIds": [
+            86
+          ]
         }
       ]
     },
@@ -220,7 +226,7 @@
       "id": "decision:191:focus-chance-active-buff",
       "decision": 191,
       "approvalKind": "owner_approved",
-      "historyHeading": "Decision 191 \u2014 Focus Chance active buff (owner approved)",
+      "historyHeading": "Decision 191 — Focus Chance active buff (owner approved)",
       "scope": {
         "classIds": [
           8,
@@ -257,7 +263,7 @@
       "id": "decision:275:focus-chance-auxiliary-three",
       "decision": 275,
       "approvalKind": "owner_approved",
-      "historyHeading": "Decision 275 \u2014 Shared Accuracy and Human Rogue auxiliary inputs (owner approved option A)",
+      "historyHeading": "Decision 275 — Shared Accuracy and Human Rogue auxiliary inputs (owner approved option A)",
       "scope": {
         "classIds": [
           8,
@@ -293,7 +299,7 @@
       "id": "decision:193:deflect-arrow-selected-active-buff",
       "decision": 193,
       "approvalKind": "owner_approved",
-      "historyHeading": "Decision 193 \u2014 Deflect Arrow active buff (owner approved)",
+      "historyHeading": "Decision 193 — Deflect Arrow active buff (owner approved)",
       "scope": {
         "classIds": [
           4,
@@ -337,7 +343,9 @@
         },
         {
           "pointerPattern": "/talents/*",
-          "sourceSkillIds": [112]
+          "sourceSkillIds": [
+            112
+          ]
         }
       ]
     }

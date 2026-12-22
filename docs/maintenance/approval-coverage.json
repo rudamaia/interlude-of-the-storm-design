@@ -5,13 +5,13 @@
   "summary": {
     "classes": 89,
     "resolvedFields": 2230,
-    "mappedFields": 2063,
-    "unmappedFields": 167,
-    "coveragePercent": 92.5,
+    "mappedFields": 2068,
+    "unmappedFields": 162,
+    "coveragePercent": 92.7,
     "unmappedByFieldType": {
       "natural": 77,
       "slots": 78,
-      "talents": 12
+      "talents": 7
     }
   },
   "classesById": [
@@ -54,23 +54,19 @@
       "classId": 3,
       "className": "Warlord",
       "resolvedFieldCount": 33,
-      "mappedFieldCount": 29,
+      "mappedFieldCount": 30,
       "unmappedFieldPointers": [
         "/slots/0/id",
         "/slots/1/id",
-        "/slots/2/id",
-        "/talents/2"
+        "/slots/2/id"
       ]
     },
     {
       "classId": 4,
       "className": "Human Knight",
       "resolvedFieldCount": 31,
-      "mappedFieldCount": 29,
-      "unmappedFieldPointers": [
-        "/talents/0",
-        "/talents/1"
-      ]
+      "mappedFieldCount": 31,
+      "unmappedFieldPointers": []
     },
     {
       "classId": 5,
@@ -87,14 +83,12 @@
       "classId": 6,
       "className": "Dark Avenger",
       "resolvedFieldCount": 34,
-      "mappedFieldCount": 27,
+      "mappedFieldCount": 29,
       "unmappedFieldPointers": [
         "/slots/0/id",
         "/slots/1/id",
         "/slots/2/id",
         "/slots/3/id",
-        "/talents/0",
-        "/talents/1",
         "/talents/2"
       ]
     },

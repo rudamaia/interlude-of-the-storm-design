@@ -12,13 +12,13 @@
   "coverage": {
     "classes": 89,
     "resolvedFields": 2230,
-    "mappedFields": 2063,
-    "unmappedFields": 167,
-    "coveragePercent": 92.5,
+    "mappedFields": 2068,
+    "unmappedFields": 162,
+    "coveragePercent": 92.7,
     "unmappedByFieldType": {
       "natural": 77,
       "slots": 78,
-      "talents": 12
+      "talents": 7
     }
   },
   "validatedSourceRecords": {
@@ -3979,6 +3979,30 @@
             ]
           }
         ],
+        "/talents/2": [
+          {
+            "id": "decision:151:warlord-polearm-mastery-talent",
+            "decision": 151,
+            "approvalKind": "owner_approved",
+            "resolvedOutputs": [
+              {
+                "pointerPattern": "/talents/*",
+                "sourceSkillIds": [
+                  216
+                ]
+              }
+            ],
+            "targets": [
+              {
+                "path": "Shared/warrior-design.json",
+                "pointer": "/human/warlord",
+                "fields": [
+                  "/talents25"
+                ]
+              }
+            ]
+          }
+        ],
         "/slots/3/id": [
           {
             "id": "decision:34:battle-roar-active-classes",
@@ -4541,8 +4565,7 @@
       "unmapped": [
         "/slots/0/id",
         "/slots/1/id",
-        "/slots/2/id",
-        "/talents/2"
+        "/slots/2/id"
       ]
     },
     "4": {
@@ -5111,6 +5134,71 @@
                   "/adaptiveArmorTalent",
                   "/transition",
                   "/sourceDataPreserved"
+                ]
+              }
+            ]
+          }
+        ],
+        "/talents/0": [
+          {
+            "id": "decision:172:knight-shield-mastery-talent",
+            "decision": 172,
+            "approvalKind": "owner_approved",
+            "resolvedOutputs": [
+              {
+                "pointerPattern": "/talents/*",
+                "sourceSkillIds": [
+                  153
+                ]
+              }
+            ],
+            "targets": [
+              {
+                "path": "Shared/knight-design.json",
+                "pointer": "/shared/shieldMasteryTalent",
+                "fields": [
+                  "/sourceId",
+                  "/decisions",
+                  "/rootClassId",
+                  "/tier",
+                  "/inheritSelection",
+                  "/preserveNaturalRanks",
+                  "/specialization"
+                ]
+              }
+            ]
+          }
+        ],
+        "/talents/1": [
+          {
+            "id": "decision:173:knight-focus-mind-talent",
+            "decision": 173,
+            "approvalKind": "owner_approved",
+            "resolvedOutputs": [
+              {
+                "pointerPattern": "/talents/*",
+                "sourceSkillIds": [
+                  191
+                ]
+              }
+            ],
+            "targets": [
+              {
+                "path": "Shared/knight-design.json",
+                "pointer": "/shared/focusMindTalent",
+                "fields": [
+                  "/sourceId",
+                  "/decision",
+                  "/approvedTalentClasses",
+                  "/tier",
+                  "/naturalContributionMultiplier",
+                  "/stat",
+                  "/rankValuesPer3Seconds",
+                  "/rank1AtSelection",
+                  "/naturalAcquisitionLevels",
+                  "/preserveNaturalAcquisition",
+                  "/tracksHighestEligibleNaturalRank",
+                  "/baseRecoveryUnchanged"
                 ]
               }
             ]
@@ -5766,10 +5854,7 @@
           }
         ]
       },
-      "unmapped": [
-        "/talents/0",
-        "/talents/1"
-      ]
+      "unmapped": []
     },
     "5": {
       "mapped": {
@@ -7767,6 +7852,78 @@
             ]
           }
         ],
+        "/talents/0": [
+          {
+            "id": "decision:190:reflect-damage-active-buff",
+            "decision": 190,
+            "approvalKind": "owner_approved",
+            "resolvedOutputs": [
+              {
+                "pointerPattern": "/talents/*",
+                "sourceSkillIds": [
+                  86
+                ]
+              }
+            ],
+            "targets": [
+              {
+                "path": "Shared/self-buff-policy.json",
+                "pointer": "/rules/explicitOwnerOperationRestoration/reflectDamage",
+                "fields": [
+                  "/sourceId",
+                  "/ownerDecision",
+                  "/originalRankPercent",
+                  "/durationSeconds",
+                  "/reuseSeconds",
+                  "/selectedTalent",
+                  "/activeClassIds",
+                  "/auxiliaryKey",
+                  "/originalCostPreserved"
+                ]
+              }
+            ]
+          }
+        ],
+        "/talents/1": [
+          {
+            "id": "decision:194:judgment-composite-shield-stun",
+            "decision": 194,
+            "approvalKind": "owner_approved",
+            "resolvedOutputs": [
+              {
+                "pointerPattern": "/talents/*",
+                "sourceSkillIds": [
+                  401
+                ]
+              }
+            ],
+            "targets": [
+              {
+                "path": "Shared/knight-design.json",
+                "pointer": "/humanOverrides/judgmentComposition",
+                "fields": [
+                  "/decision",
+                  "/sourceSkillId",
+                  "/hostSkillId",
+                  "/classIds",
+                  "/requiresSelectedTalent",
+                  "/effect/target",
+                  "/effect/multipliersByRank",
+                  "/effect/durationSeconds",
+                  "/effect/replaces",
+                  "/effect/noAdditionalDirectDamage",
+                  "/effect/noAdditionalMpCost",
+                  "/effect/noAdditionalSlot",
+                  "/effect/sourceEffectPower",
+                  "/effect/resistedBy",
+                  "/pending",
+                  "/projectionStatus",
+                  "/projectionNote"
+                ]
+              }
+            ]
+          }
+        ],
         "/slots/4/id": [
           {
             "id": "decision:190:reflect-damage-active-buff",
@@ -8319,8 +8476,6 @@
         "/slots/1/id",
         "/slots/2/id",
         "/slots/3/id",
-        "/talents/0",
-        "/talents/1",
         "/talents/2"
       ]
     },
