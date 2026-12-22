@@ -5,13 +5,13 @@
   "summary": {
     "classes": 89,
     "resolvedFields": 2230,
-    "mappedFields": 2036,
-    "unmappedFields": 194,
-    "coveragePercent": 91.3,
+    "mappedFields": 2063,
+    "unmappedFields": 167,
+    "coveragePercent": 92.5,
     "unmappedByFieldType": {
       "natural": 77,
       "slots": 78,
-      "talents": 39
+      "talents": 12
     }
   },
   "classesById": [
@@ -304,7 +304,7 @@
       "classId": 33,
       "className": "Shillien Knight",
       "resolvedFieldCount": 44,
-      "mappedFieldCount": 30,
+      "mappedFieldCount": 32,
       "unmappedFieldPointers": [
         "/natural/0",
         "/natural/1",
@@ -317,8 +317,6 @@
         "/natural/8",
         "/slots/0/id",
         "/slots/1/id",
-        "/talents/0",
-        "/talents/1",
         "/talents/2"
       ]
     },
@@ -326,7 +324,7 @@
       "classId": 34,
       "className": "Bladedancer",
       "resolvedFieldCount": 43,
-      "mappedFieldCount": 33,
+      "mappedFieldCount": 36,
       "unmappedFieldPointers": [
         "/natural/0",
         "/natural/1",
@@ -334,10 +332,7 @@
         "/natural/3",
         "/slots/0/id",
         "/slots/1/id",
-        "/slots/2/id",
-        "/talents/0",
-        "/talents/1",
-        "/talents/2"
+        "/slots/2/id"
       ]
     },
     {
@@ -360,7 +355,7 @@
       "classId": 36,
       "className": "Abyss Walker",
       "resolvedFieldCount": 35,
-      "mappedFieldCount": 19,
+      "mappedFieldCount": 21,
       "unmappedFieldPointers": [
         "/natural/0",
         "/natural/1",
@@ -375,8 +370,6 @@
         "/slots/2/id",
         "/slots/3/id",
         "/slots/4/id",
-        "/talents/0",
-        "/talents/1",
         "/talents/2"
       ]
     },
@@ -384,7 +377,7 @@
       "classId": 37,
       "className": "Phantom Ranger",
       "resolvedFieldCount": 38,
-      "mappedFieldCount": 25,
+      "mappedFieldCount": 27,
       "unmappedFieldPointers": [
         "/natural/0",
         "/natural/1",
@@ -396,8 +389,6 @@
         "/natural/9",
         "/slots/0/id",
         "/slots/1/id",
-        "/talents/0",
-        "/talents/1",
         "/talents/2"
       ]
     },
@@ -545,7 +536,7 @@
       "classId": 88,
       "className": "Duelist",
       "resolvedFieldCount": 43,
-      "mappedFieldCount": 35,
+      "mappedFieldCount": 36,
       "unmappedFieldPointers": [
         "/slots/0/id",
         "/slots/1/id",
@@ -553,24 +544,21 @@
         "/slots/3/id",
         "/slots/5/id",
         "/slots/6/id",
-        "/slots/7/id",
-        "/talents/1"
+        "/slots/7/id"
       ]
     },
     {
       "classId": 89,
       "className": "Dreadnought",
       "resolvedFieldCount": 38,
-      "mappedFieldCount": 37,
-      "unmappedFieldPointers": [
-        "/talents/2"
-      ]
+      "mappedFieldCount": 38,
+      "unmappedFieldPointers": []
     },
     {
       "classId": 90,
       "className": "Phoenix Knight",
       "resolvedFieldCount": 41,
-      "mappedFieldCount": 31,
+      "mappedFieldCount": 34,
       "unmappedFieldPointers": [
         "/slots/0/id",
         "/slots/1/id",
@@ -578,54 +566,44 @@
         "/slots/3/id",
         "/slots/4/id",
         "/slots/5/id",
-        "/slots/6/id",
-        "/talents/0",
-        "/talents/1",
-        "/talents/2"
+        "/slots/6/id"
       ]
     },
     {
       "classId": 91,
       "className": "Hell Knight",
       "resolvedFieldCount": 40,
-      "mappedFieldCount": 31,
+      "mappedFieldCount": 34,
       "unmappedFieldPointers": [
         "/slots/0/id",
         "/slots/1/id",
         "/slots/2/id",
         "/slots/3/id",
         "/slots/4/id",
-        "/slots/5/id",
-        "/talents/0",
-        "/talents/1",
-        "/talents/2"
+        "/slots/5/id"
       ]
     },
     {
       "classId": 92,
       "className": "Sagittarius",
       "resolvedFieldCount": 47,
-      "mappedFieldCount": 44,
+      "mappedFieldCount": 46,
       "unmappedFieldPointers": [
-        "/natural/16",
-        "/talents/1",
-        "/talents/2"
+        "/natural/16"
       ]
     },
     {
       "classId": 93,
       "className": "Adventurer",
       "resolvedFieldCount": 42,
-      "mappedFieldCount": 34,
+      "mappedFieldCount": 36,
       "unmappedFieldPointers": [
         "/natural/16",
         "/slots/0/id",
         "/slots/1/id",
         "/slots/2/id",
         "/slots/3/id",
-        "/slots/4/id",
-        "/talents/1",
-        "/talents/2"
+        "/slots/4/id"
       ]
     },
     {
@@ -716,7 +694,7 @@
       "classId": 106,
       "className": "Shillien Templar",
       "resolvedFieldCount": 47,
-      "mappedFieldCount": 32,
+      "mappedFieldCount": 35,
       "unmappedFieldPointers": [
         "/natural/0",
         "/natural/1",
@@ -729,17 +707,14 @@
         "/natural/8",
         "/natural/9",
         "/slots/2/id",
-        "/slots/3/id",
-        "/talents/0",
-        "/talents/1",
-        "/talents/2"
+        "/slots/3/id"
       ]
     },
     {
       "classId": 107,
       "className": "Spectral Dancer",
       "resolvedFieldCount": 48,
-      "mappedFieldCount": 37,
+      "mappedFieldCount": 40,
       "unmappedFieldPointers": [
         "/natural/0",
         "/natural/1",
@@ -748,10 +723,7 @@
         "/natural/4",
         "/slots/0/id",
         "/slots/1/id",
-        "/slots/2/id",
-        "/talents/0",
-        "/talents/1",
-        "/talents/2"
+        "/slots/2/id"
       ]
     },
     {

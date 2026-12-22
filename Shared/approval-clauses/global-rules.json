@@ -661,6 +661,12 @@
             313,
             431
           ]
+        },
+        {
+          "pointerPattern": "/talents/*",
+          "sourceSkillIds": [
+            431
+          ]
         }
       ]
     },
@@ -796,16 +802,22 @@
           "pointer": "/classes"
         }
       },
-      "targets": [{
-        "path": "Shared/dancer-singer-design.json",
-        "pointer": "/approvedDarkElf",
-        "fields": ["/tapHoldIndependent"]
-      }],
+      "targets": [
+        {
+          "path": "Shared/dancer-singer-design.json",
+          "pointer": "/approvedDarkElf",
+          "fields": [
+            "/tapHoldIndependent"
+          ]
+        }
+      ],
       "supersedes": [],
-      "resolvedOutputs": [{
-        "pointerPattern": "/slotInteractions/*/cooldownPolicy",
-        "entityType": "resolved-class-field"
-      }]
+      "resolvedOutputs": [
+        {
+          "pointerPattern": "/slotInteractions/*/cooldownPolicy",
+          "entityType": "resolved-class-field"
+        }
+      ]
     }
   ]
 }

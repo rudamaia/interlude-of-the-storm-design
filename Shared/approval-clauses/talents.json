@@ -516,6 +516,365 @@
           ]
         }
       ]
+    },
+    {
+      "id": "decision:231:bladedancer-tier25-offers",
+      "decision": 231,
+      "approvalKind": "owner_approved",
+      "historyHeading": "Decision 231 — Bladedancer level-25 individual builds (owner approved, options B and C)",
+      "scope": {
+        "classIds": [
+          34
+        ],
+        "sourceSkillIds": [
+          144
+        ],
+        "designTalentIds": [
+          "talent:martial-discipline",
+          "talent:arcane-ritual"
+        ]
+      },
+      "targets": [
+        {
+          "path": "Shared/fighter-reconciliation-rules.json",
+          "pointer": "/approvedTalentSets/34",
+          "fields": [
+            "/tier",
+            "/decisions",
+            "/choices"
+          ]
+        },
+        {
+          "path": "Shared/warrior-design.json",
+          "pointer": "/sharedRules/dualWeaponMasterySpecialization",
+          "fields": [
+            "/sourceId",
+            "/decisions",
+            "/approvedTalentOffers"
+          ]
+        },
+        {
+          "path": "Shared/dancer-singer-design.json",
+          "pointer": "/approvedDarkElf/talentEffects/martialDiscipline",
+          "fields": [
+            "/decision",
+            "/personal",
+            "/values"
+          ]
+        },
+        {
+          "path": "Shared/dancer-singer-design.json",
+          "pointer": "/approvedDarkElf/talentEffects/arcaneRitual",
+          "fields": [
+            "/decision",
+            "/personal",
+            "/values"
+          ]
+        }
+      ],
+      "supersedes": [],
+      "resolvedOutputs": [
+        {
+          "pointerPattern": "/talents/*",
+          "sourceSkillIds": [
+            144
+          ]
+        },
+        {
+          "entityType": "design-talent",
+          "pointerPattern": "/talents/*",
+          "designTalentIds": [
+            "talent:martial-discipline",
+            "talent:arcane-ritual"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "decision:235:spectral-dancer-tier35-identity",
+      "decision": 235,
+      "approvalKind": "owner_approved",
+      "historyHeading": "Decision 235 — Spectral Dancer talent identity (owner approved, option C)",
+      "scope": {
+        "classIds": [
+          107
+        ],
+        "sourceSkillIds": [
+          428
+        ]
+      },
+      "targets": [
+        {
+          "path": "Shared/fighter-reconciliation-rules.json",
+          "pointer": "/approvedTalentSets/107",
+          "fields": [
+            "/tier",
+            "/decisions",
+            "/choices"
+          ]
+        }
+      ],
+      "supersedes": [],
+      "resolvedOutputs": [
+        {
+          "pointerPattern": "/talents/*",
+          "sourceSkillIds": [
+            428
+          ]
+        }
+      ]
+    },
+    {
+      "id": "decision:237:spectral-dancer-blade-discipline",
+      "decision": 237,
+      "approvalKind": "owner_approved",
+      "historyHeading": "Decision 237 — Blade Discipline (owner approved, option A)",
+      "scope": {
+        "classIds": [
+          107
+        ],
+        "designTalentIds": [
+          "talent:blade-discipline"
+        ]
+      },
+      "targets": [
+        {
+          "path": "Shared/dancer-singer-design.json",
+          "pointer": "/approvedDarkElf/talentEffects/bladeDiscipline",
+          "fields": [
+            "/decision",
+            "/dualSwordAttackSpeedPercent"
+          ]
+        }
+      ],
+      "supersedes": [],
+      "resolvedOutputs": [
+        {
+          "entityType": "design-talent",
+          "pointerPattern": "/talents/*",
+          "designTalentIds": [
+            "talent:blade-discipline"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "decision:238:spectral-dancer-vampiric-blade",
+      "decision": 238,
+      "approvalKind": "owner_approved",
+      "historyHeading": "Decision 238 — Vampiric Blade (owner approved, option A renamed)",
+      "scope": {
+        "classIds": [
+          107
+        ],
+        "designTalentIds": [
+          "talent:vampiric-blade"
+        ]
+      },
+      "targets": [
+        {
+          "path": "Shared/dancer-singer-design.json",
+          "pointer": "/approvedDarkElf/talentEffects/vampiricBlade",
+          "fields": [
+            "/decision",
+            "/meleeBasicLifestealPercent",
+            "/stacksWithDanceOfVampire",
+            "/personalOnly"
+          ]
+        }
+      ],
+      "supersedes": [],
+      "resolvedOutputs": [
+        {
+          "entityType": "design-talent",
+          "pointerPattern": "/talents/*",
+          "designTalentIds": [
+            "talent:vampiric-blade"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "decision:253:shillien-templar-namespaced-talent-offers",
+      "decision": 253,
+      "approvalKind": "owner_approved",
+      "historyHeading": "Decision 253 — Shillien Templar level 35 talents (owner approved, option A)",
+      "scope": {
+        "classIds": [
+          106
+        ],
+        "designTalentIds": [
+          "talent:cubic-mastery",
+          "talent:life-leech-mastery"
+        ]
+      },
+      "targets": [
+        {
+          "path": "Shared/fighter-reconciliation-rules.json",
+          "pointer": "/approvedTalentSets/106",
+          "fields": [
+            "/tier",
+            "/decisions",
+            "/choices"
+          ]
+        }
+      ],
+      "supersedes": [],
+      "resolvedOutputs": [
+        {
+          "entityType": "design-talent",
+          "pointerPattern": "/talents/*",
+          "designTalentIds": [
+            "talent:cubic-mastery",
+            "talent:life-leech-mastery"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "decision:208:shillien-knight-shield-mastery",
+      "decision": 208,
+      "approvalKind": "owner_delegated",
+      "historyHeading": "Decision 208 — Dark Fighter shared skills and delegated talent audit (owner delegated, 2026-12-18)",
+      "scope": {
+        "classIds": [
+          33
+        ],
+        "sourceSkillIds": [
+          153
+        ]
+      },
+      "targets": [
+        {
+          "path": "Shared/knight-design.json",
+          "pointer": "/shared/shieldMasteryTalent",
+          "fields": [
+            "/sourceId",
+            "/decisions",
+            "/rootClassId",
+            "/tier",
+            "/inheritSelection"
+          ]
+        }
+      ],
+      "supersedes": [],
+      "resolvedOutputs": [
+        {
+          "pointerPattern": "/talents/*",
+          "sourceSkillIds": [
+            153
+          ]
+        }
+      ]
+    },
+    {
+      "id": "decision:208:shillien-knight-sword-blunt-mastery",
+      "decision": 208,
+      "approvalKind": "owner_delegated",
+      "historyHeading": "Decision 208 — Dark Fighter shared skills and delegated talent audit (owner delegated, 2026-12-18)",
+      "scope": {
+        "classIds": [
+          33
+        ],
+        "sourceSkillIds": [
+          217
+        ]
+      },
+      "targets": [
+        {
+          "path": "Shared/knight-design.json",
+          "pointer": "/shared/swordBluntMasterySpecialization",
+          "fields": [
+            "/sourceId",
+            "/decisions",
+            "/approvedTalentOffers",
+            "/naturalContributionMultiplier",
+            "/weapons",
+            "/preserveNaturalRanks"
+          ]
+        }
+      ],
+      "supersedes": [],
+      "resolvedOutputs": [
+        {
+          "pointerPattern": "/talents/*",
+          "sourceSkillIds": [
+            217
+          ]
+        }
+      ]
+    },
+    {
+      "id": "decision:208:abyss-walker-dagger-mastery",
+      "decision": 208,
+      "approvalKind": "owner_delegated",
+      "historyHeading": "Decision 208 — Dark Fighter shared skills and delegated talent audit (owner delegated, 2026-12-18)",
+      "scope": {
+        "classIds": [
+          36
+        ],
+        "sourceSkillIds": [
+          209
+        ]
+      },
+      "targets": [
+        {
+          "path": "Shared/rogue-design.json",
+          "pointer": "/talentSpecializations/daggerMastery",
+          "fields": [
+            "/sourceId",
+            "/decisions",
+            "/approvedTalentOffers",
+            "/naturalContributionMultiplier",
+            "/weapons",
+            "/preserveNaturalRanks"
+          ]
+        }
+      ],
+      "supersedes": [],
+      "resolvedOutputs": [
+        {
+          "pointerPattern": "/talents/*",
+          "sourceSkillIds": [
+            209
+          ]
+        }
+      ]
+    },
+    {
+      "id": "decision:210:phantom-ranger-bow-mastery",
+      "decision": 210,
+      "approvalKind": "owner_approved",
+      "historyHeading": "Decision 210 — Bow Mastery specialization (owner approved)",
+      "scope": {
+        "classIds": [
+          37
+        ],
+        "sourceSkillIds": [
+          208
+        ]
+      },
+      "targets": [
+        {
+          "path": "Shared/archer-design.json",
+          "pointer": "/shared/bowMastery",
+          "fields": [
+            "/id",
+            "/decision",
+            "/talentMultiplier",
+            "/scope"
+          ]
+        }
+      ],
+      "supersedes": [],
+      "resolvedOutputs": [
+        {
+          "pointerPattern": "/talents/*",
+          "sourceSkillIds": [
+            208
+          ]
+        }
+      ]
     }
   ]
 }

@@ -9,19 +9,44 @@
       "approvalKind": "owner_approved",
       "historyHeading": "Decision 277 — Rogue and Assassin shared weapon attack inputs (owner approved option A)",
       "scope": {
-        "classIds": [7, 35],
-        "sourceSkillIds": [16, 56, 101]
+        "classIds": [
+          7,
+          35
+        ],
+        "sourceSkillIds": [
+          16,
+          56,
+          101
+        ]
       },
-      "targets": [{
-        "path": "Shared/rogue-design.json",
-        "pointer": "/approvedMainBarBindings",
-        "fields": ["/decision", "/classIds", "/bindings", "/weapons", "/independentCooldowns", "/acquisitionPredicatesPreserved", "/preserveExistingED", "/noAutomaticDescendantOverrides", "/bleedAssassinNotApproved"]
-      }],
+      "targets": [
+        {
+          "path": "Shared/rogue-design.json",
+          "pointer": "/approvedMainBarBindings",
+          "fields": [
+            "/decision",
+            "/classIds",
+            "/bindings",
+            "/weapons",
+            "/independentCooldowns",
+            "/acquisitionPredicatesPreserved",
+            "/preserveExistingED",
+            "/noAutomaticDescendantOverrides",
+            "/bleedAssassinNotApproved"
+          ]
+        }
+      ],
       "supersedes": [],
-      "resolvedOutputs": [{
-        "pointerPattern": "/slots/*/id",
-        "sourceSkillIds": [16, 56, 101]
-      }]
+      "resolvedOutputs": [
+        {
+          "pointerPattern": "/slots/*/id",
+          "sourceSkillIds": [
+            16,
+            56,
+            101
+          ]
+        }
+      ]
     },
     {
       "id": "decision:277:human-rogue-bleed-hold-q",
@@ -29,19 +54,32 @@
       "approvalKind": "owner_approved",
       "historyHeading": "Decision 277 — Rogue and Assassin shared weapon attack inputs (owner approved option A)",
       "scope": {
-        "classIds": [7],
-        "sourceSkillIds": [96]
+        "classIds": [
+          7
+        ],
+        "sourceSkillIds": [
+          96
+        ]
       },
-      "targets": [{
-        "path": "Shared/rogue-design.json",
-        "pointer": "/approvedMainBarBindings",
-        "fields": ["/bindings/7/Q/hold", "/bleedAssassinNotApproved"]
-      }],
+      "targets": [
+        {
+          "path": "Shared/rogue-design.json",
+          "pointer": "/approvedMainBarBindings",
+          "fields": [
+            "/bindings/7/Q/hold",
+            "/bleedAssassinNotApproved"
+          ]
+        }
+      ],
       "supersedes": [],
-      "resolvedOutputs": [{
-        "pointerPattern": "/slots/*/id",
-        "sourceSkillIds": [96]
-      }]
+      "resolvedOutputs": [
+        {
+          "pointerPattern": "/slots/*/id",
+          "sourceSkillIds": [
+            96
+          ]
+        }
+      ]
     },
     {
       "id": "decision:195:esprit-direct-offers",
@@ -79,6 +117,12 @@
       "resolvedOutputs": [
         {
           "pointerPattern": "/buildEffects/*/sourceSkillIds/*",
+          "sourceSkillIds": [
+            171
+          ]
+        },
+        {
+          "pointerPattern": "/talents/*",
           "sourceSkillIds": [
             171
           ]
@@ -152,6 +196,130 @@
           "pointerPattern": "/buildEffects/*/sourceSkillIds/*",
           "sourceSkillIds": [
             171
+          ]
+        },
+        {
+          "pointerPattern": "/talents/*",
+          "sourceSkillIds": [
+            171
+          ]
+        }
+      ]
+    },
+    {
+      "id": "decision:263:duelist-dual-weapon-mastery",
+      "decision": 263,
+      "approvalKind": "owner_approved",
+      "historyHeading": "Decision 263 — Duelist Dual Weapon Mastery (owner approved, option A)",
+      "scope": {
+        "classIds": [
+          88
+        ],
+        "sourceSkillIds": [
+          144
+        ]
+      },
+      "targets": [
+        {
+          "path": "Shared/warrior-design.json",
+          "pointer": "/sharedRules/dualWeaponMasterySpecialization",
+          "fields": [
+            "/sourceId",
+            "/decisions"
+          ]
+        }
+      ],
+      "supersedes": [],
+      "resolvedOutputs": [
+        {
+          "pointerPattern": "/talents/*",
+          "sourceSkillIds": [
+            144
+          ]
+        }
+      ]
+    },
+    {
+      "id": "decision:268:phantom-ranger-critical-power",
+      "decision": 268,
+      "approvalKind": "owner_approved",
+      "historyHeading": "Decision 268 — Phantom Ranger Critical Power (owner approved, option A)",
+      "scope": {
+        "classIds": [
+          37
+        ],
+        "sourceSkillIds": [
+          193
+        ]
+      },
+      "targets": [
+        {
+          "path": "Shared/rogue-design.json",
+          "pointer": "/talentSpecializations/criticalPower",
+          "fields": [
+            "/sourceId",
+            "/decisions",
+            "/naturalContributionMultiplier",
+            "/preserveNaturalRanksAndPredicates",
+            "/historicalTalentOffers",
+            "/supersededDecision"
+          ]
+        }
+      ],
+      "supersedes": [],
+      "resolvedOutputs": [
+        {
+          "pointerPattern": "/talents/*",
+          "sourceSkillIds": [
+            193
+          ]
+        }
+      ]
+    },
+    {
+      "id": "decision:269:adventurer-dagger-mastery",
+      "decision": 269,
+      "approvalKind": "owner_approved",
+      "historyHeading": "Decision 269 — Adventurer Dagger Mastery (owner approved, option A)",
+      "scope": {
+        "classIds": [
+          93
+        ],
+        "sourceSkillIds": [
+          209,
+          225
+        ]
+      },
+      "targets": [
+        {
+          "path": "Shared/rogue-design.json",
+          "pointer": "/talentSpecializations/daggerMastery",
+          "fields": [
+            "/sourceId",
+            "/decisions",
+            "/approvedTalentOffers",
+            "/naturalContributionMultiplier",
+            "/weapons",
+            "/preserveNaturalRanks"
+          ]
+        },
+        {
+          "path": "Shared/dagger-design.json",
+          "pointer": "/reviewedOverrides/human/93/talents35Review",
+          "fields": [
+            "/choices",
+            "/decisions",
+            "/status"
+          ]
+        }
+      ],
+      "supersedes": [],
+      "resolvedOutputs": [
+        {
+          "pointerPattern": "/talents/*",
+          "sourceSkillIds": [
+            209,
+            225
           ]
         }
       ]

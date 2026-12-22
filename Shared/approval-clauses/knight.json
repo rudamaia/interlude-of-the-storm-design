@@ -9,25 +9,41 @@
       "approvalKind": "owner_approved",
       "historyHeading": "Decision 241 — Palus Knight level 15 talents (owner approved, option B)",
       "scope": {
-        "classIds": [32],
-        "sourceSkillIds": [147, 191, 232]
+        "classIds": [
+          32
+        ],
+        "sourceSkillIds": [
+          147,
+          191,
+          232
+        ]
       },
       "targets": [
         {
           "path": "Shared/knight-design.json",
           "pointer": "/darkOverrides/palus",
-          "fields": ["/talents15"]
+          "fields": [
+            "/talents15"
+          ]
         }
       ],
       "supersedes": [],
       "resolvedOutputs": [
         {
           "pointerPattern": "/natural/*",
-          "sourceSkillIds": [147, 191, 232]
+          "sourceSkillIds": [
+            147,
+            191,
+            232
+          ]
         },
         {
           "pointerPattern": "/talents/*",
-          "sourceSkillIds": [147, 191, 232]
+          "sourceSkillIds": [
+            147,
+            191,
+            232
+          ]
         }
       ]
     },
@@ -37,19 +53,40 @@
       "approvalKind": "owner_approved",
       "historyHeading": "Decision 240 — Palus Knight active kit (owner approved, option A)",
       "scope": {
-        "classIds": [32],
-        "sourceSkillIds": [28, 70, 105, 129, 223]
+        "classIds": [
+          32
+        ],
+        "sourceSkillIds": [
+          28,
+          70,
+          105,
+          129,
+          223
+        ]
       },
-      "targets": [{
-        "path": "Shared/knight-design.json",
-        "pointer": "/darkOverrides/palus",
-        "fields": ["/decision", "/bindings"]
-      }],
+      "targets": [
+        {
+          "path": "Shared/knight-design.json",
+          "pointer": "/darkOverrides/palus",
+          "fields": [
+            "/decision",
+            "/bindings"
+          ]
+        }
+      ],
       "supersedes": [],
-      "resolvedOutputs": [{
-        "pointerPattern": "/slots/*/id",
-        "sourceSkillIds": [28, 70, 105, 129, 223]
-      }]
+      "resolvedOutputs": [
+        {
+          "pointerPattern": "/slots/*/id",
+          "sourceSkillIds": [
+            28,
+            70,
+            105,
+            129,
+            223
+          ]
+        }
+      ]
     },
     {
       "id": "decision:242:shillien-knight-life-leech",
@@ -57,19 +94,36 @@
       "approvalKind": "owner_approved",
       "historyHeading": "Decision 242 — Shillien Knight Life Leech (owner approved, option A)",
       "scope": {
-        "classIds": [33, 106],
-        "sourceSkillIds": [105, 289]
+        "classIds": [
+          33,
+          106
+        ],
+        "sourceSkillIds": [
+          105,
+          289
+        ]
       },
-      "targets": [{
-        "path": "Shared/knight-design.json",
-        "pointer": "/darkOverrides/shillien",
-        "fields": ["/decisions", "/bindings/D/tap", "/bindings/D/hold"]
-      }],
+      "targets": [
+        {
+          "path": "Shared/knight-design.json",
+          "pointer": "/darkOverrides/shillien",
+          "fields": [
+            "/decisions",
+            "/bindings/D/tap",
+            "/bindings/D/hold"
+          ]
+        }
+      ],
       "supersedes": [],
-      "resolvedOutputs": [{
-        "pointerPattern": "/slots/*/id",
-        "sourceSkillIds": [105, 289]
-      }]
+      "resolvedOutputs": [
+        {
+          "pointerPattern": "/slots/*/id",
+          "sourceSkillIds": [
+            105,
+            289
+          ]
+        }
+      ]
     },
     {
       "id": "decision:244:shillien-hex-and-poison",
@@ -77,19 +131,35 @@
       "approvalKind": "owner_approved",
       "historyHeading": "Decision 244 — Shillien Knight Hex and Poison (owner approved, option A)",
       "scope": {
-        "classIds": [33, 106],
-        "sourceSkillIds": [122, 129]
+        "classIds": [
+          33,
+          106
+        ],
+        "sourceSkillIds": [
+          122,
+          129
+        ]
       },
-      "targets": [{
-        "path": "Shared/knight-design.json",
-        "pointer": "/darkOverrides/shillien",
-        "fields": ["/decisions", "/bindings/W"]
-      }],
+      "targets": [
+        {
+          "path": "Shared/knight-design.json",
+          "pointer": "/darkOverrides/shillien",
+          "fields": [
+            "/decisions",
+            "/bindings/W"
+          ]
+        }
+      ],
       "supersedes": [],
-      "resolvedOutputs": [{
-        "pointerPattern": "/slots/*/id",
-        "sourceSkillIds": [122, 129]
-      }]
+      "resolvedOutputs": [
+        {
+          "pointerPattern": "/slots/*/id",
+          "sourceSkillIds": [
+            122,
+            129
+          ]
+        }
+      ]
     },
     {
       "id": "decision:245:shillien-judgment-replaces-sting",
@@ -97,19 +167,34 @@
       "approvalKind": "owner_approved",
       "historyHeading": "Decision 245 — Judgment and Sting fusion (owner approved, option D)",
       "scope": {
-        "classIds": [33, 106],
-        "sourceSkillIds": [401, 223]
+        "classIds": [
+          33,
+          106
+        ],
+        "sourceSkillIds": [
+          401,
+          223
+        ]
       },
-      "targets": [{
-        "path": "Shared/knight-design.json",
-        "pointer": "/darkOverrides/shillien",
-        "fields": ["/decisions", "/bindings/E"]
-      }],
+      "targets": [
+        {
+          "path": "Shared/knight-design.json",
+          "pointer": "/darkOverrides/shillien",
+          "fields": [
+            "/decisions",
+            "/bindings/E"
+          ]
+        }
+      ],
       "supersedes": [],
-      "resolvedOutputs": [{
-        "pointerPattern": "/slots/*/id",
-        "sourceSkillIds": [401]
-      }]
+      "resolvedOutputs": [
+        {
+          "pointerPattern": "/slots/*/id",
+          "sourceSkillIds": [
+            401
+          ]
+        }
+      ]
     },
     {
       "id": "decision:246:shillien-arrest-and-lightning-strike",
@@ -117,19 +202,35 @@
       "approvalKind": "owner_approved",
       "historyHeading": "Decision 246 — Arrest and Lightning Strike (owner approved, option C)",
       "scope": {
-        "classIds": [33, 106],
-        "sourceSkillIds": [402, 279]
+        "classIds": [
+          33,
+          106
+        ],
+        "sourceSkillIds": [
+          402,
+          279
+        ]
       },
-      "targets": [{
-        "path": "Shared/knight-design.json",
-        "pointer": "/darkOverrides/shillien",
-        "fields": ["/decisions", "/bindings/R"]
-      }],
+      "targets": [
+        {
+          "path": "Shared/knight-design.json",
+          "pointer": "/darkOverrides/shillien",
+          "fields": [
+            "/decisions",
+            "/bindings/R"
+          ]
+        }
+      ],
       "supersedes": [],
-      "resolvedOutputs": [{
-        "pointerPattern": "/slots/*/id",
-        "sourceSkillIds": [402, 279]
-      }]
+      "resolvedOutputs": [
+        {
+          "pointerPattern": "/slots/*/id",
+          "sourceSkillIds": [
+            402,
+            279
+          ]
+        }
+      ]
     },
     {
       "id": "decision:252:shillien-templar-shield-bash",
@@ -137,19 +238,33 @@
       "approvalKind": "owner_approved",
       "historyHeading": "Decision 252 — Shillien Templar Shield Bash (owner approved, option A)",
       "scope": {
-        "classIds": [106],
-        "sourceSkillIds": [352, 401]
+        "classIds": [
+          106
+        ],
+        "sourceSkillIds": [
+          352,
+          401
+        ]
       },
-      "targets": [{
-        "path": "Shared/knight-design.json",
-        "pointer": "/darkOverrides/templar",
-        "fields": ["/decision", "/E"]
-      }],
+      "targets": [
+        {
+          "path": "Shared/knight-design.json",
+          "pointer": "/darkOverrides/templar",
+          "fields": [
+            "/decision",
+            "/E"
+          ]
+        }
+      ],
       "supersedes": [],
-      "resolvedOutputs": [{
-        "pointerPattern": "/slots/*/id",
-        "sourceSkillIds": [352]
-      }]
+      "resolvedOutputs": [
+        {
+          "pointerPattern": "/slots/*/id",
+          "sourceSkillIds": [
+            352
+          ]
+        }
+      ]
     },
     {
       "id": "decision:293:human-knight-power-strike-continuity",
@@ -244,6 +359,283 @@
           "sourceSkillIds": [
             401,
             92
+          ]
+        }
+      ]
+    },
+    {
+      "id": "decision:253:shillien-templar-knighthood",
+      "decision": 253,
+      "approvalKind": "owner_approved",
+      "historyHeading": "Decision 253 — Shillien Templar level 35 talents (owner approved, option A)",
+      "scope": {
+        "classIds": [
+          106
+        ],
+        "sourceSkillIds": [
+          429
+        ]
+      },
+      "targets": [
+        {
+          "path": "Shared/knight-design.json",
+          "pointer": "/shared/knighthoodSpecialization",
+          "fields": [
+            "/sourceId",
+            "/approvedTalentClasses",
+            "/tier",
+            "/decisions"
+          ]
+        }
+      ],
+      "supersedes": [],
+      "resolvedOutputs": [
+        {
+          "pointerPattern": "/talents/*",
+          "sourceSkillIds": [
+            429
+          ]
+        }
+      ]
+    },
+    {
+      "id": "decision:258:phoenix-knight-knighthood",
+      "decision": 258,
+      "approvalKind": "owner_approved",
+      "historyHeading": "Decision 258 — Phoenix Knight Knighthood (owner approved, option A)",
+      "scope": {
+        "classIds": [
+          90
+        ],
+        "sourceSkillIds": [
+          429
+        ]
+      },
+      "targets": [
+        {
+          "path": "Shared/knight-design.json",
+          "pointer": "/shared/knighthoodSpecialization",
+          "fields": [
+            "/sourceId",
+            "/approvedTalentClasses",
+            "/tier",
+            "/decisions"
+          ]
+        }
+      ],
+      "supersedes": [],
+      "resolvedOutputs": [
+        {
+          "pointerPattern": "/talents/*",
+          "sourceSkillIds": [
+            429
+          ]
+        }
+      ]
+    },
+    {
+      "id": "decision:259:phoenix-knight-magic-resistance",
+      "decision": 259,
+      "approvalKind": "owner_approved",
+      "historyHeading": "Decision 259 — Phoenix Knight Magic Resistance (owner approved, option A)",
+      "scope": {
+        "classIds": [
+          90
+        ],
+        "sourceSkillIds": [
+          147
+        ]
+      },
+      "targets": [
+        {
+          "path": "Shared/knight-design.json",
+          "pointer": "/shared/magicResistanceSpecialization",
+          "fields": [
+            "/sourceId",
+            "/decisions",
+            "/approvedTalentOffers"
+          ]
+        }
+      ],
+      "supersedes": [],
+      "resolvedOutputs": [
+        {
+          "pointerPattern": "/talents/*",
+          "sourceSkillIds": [
+            147
+          ]
+        }
+      ]
+    },
+    {
+      "id": "decision:260:phoenix-knight-sword-blunt-mastery",
+      "decision": 260,
+      "approvalKind": "owner_approved",
+      "historyHeading": "Decision 260 — Phoenix Knight Sword Blunt Mastery (owner approved, option A)",
+      "scope": {
+        "classIds": [
+          90
+        ],
+        "sourceSkillIds": [
+          217
+        ]
+      },
+      "targets": [
+        {
+          "path": "Shared/knight-design.json",
+          "pointer": "/shared/swordBluntMasterySpecialization",
+          "fields": [
+            "/sourceId",
+            "/decisions",
+            "/approvedTalentOffers"
+          ]
+        }
+      ],
+      "supersedes": [],
+      "resolvedOutputs": [
+        {
+          "pointerPattern": "/talents/*",
+          "sourceSkillIds": [
+            217
+          ]
+        }
+      ]
+    },
+    {
+      "id": "decision:261:hell-knight-knighthood",
+      "decision": 261,
+      "approvalKind": "owner_approved",
+      "historyHeading": "Decision 261 — Hell Knight Knighthood (owner approved, option A)",
+      "scope": {
+        "classIds": [
+          91
+        ],
+        "sourceSkillIds": [
+          429
+        ]
+      },
+      "targets": [
+        {
+          "path": "Shared/knight-design.json",
+          "pointer": "/shared/knighthoodSpecialization",
+          "fields": [
+            "/sourceId",
+            "/approvedTalentClasses",
+            "/tier",
+            "/decisions"
+          ]
+        }
+      ],
+      "supersedes": [],
+      "resolvedOutputs": [
+        {
+          "pointerPattern": "/talents/*",
+          "sourceSkillIds": [
+            429
+          ]
+        }
+      ]
+    },
+    {
+      "id": "decision:262:hell-knight-sword-blunt-mastery",
+      "decision": 262,
+      "approvalKind": "owner_approved",
+      "historyHeading": "Decision 262 — Hell Knight Sword Blunt Mastery (owner approved, option A)",
+      "scope": {
+        "classIds": [
+          91
+        ],
+        "sourceSkillIds": [
+          217
+        ]
+      },
+      "targets": [
+        {
+          "path": "Shared/knight-design.json",
+          "pointer": "/shared/swordBluntMasterySpecialization",
+          "fields": [
+            "/sourceId",
+            "/decisions",
+            "/approvedTalentOffers"
+          ]
+        }
+      ],
+      "supersedes": [],
+      "resolvedOutputs": [
+        {
+          "pointerPattern": "/talents/*",
+          "sourceSkillIds": [
+            217
+          ]
+        }
+      ]
+    },
+    {
+      "id": "decision:266:dreadnought-final-frenzy",
+      "decision": 266,
+      "approvalKind": "owner_approved",
+      "historyHeading": "Decision 266 — Dreadnought Final Frenzy (owner approved, option A)",
+      "scope": {
+        "classIds": [
+          89
+        ],
+        "sourceSkillIds": [
+          290
+        ]
+      },
+      "targets": [
+        {
+          "path": "Shared/warrior-design.json",
+          "pointer": "/sharedRules/finalFrenzySpecialization",
+          "fields": [
+            "/sourceId",
+            "/decisions",
+            "/approvedTalentOffers",
+            "/preserveExistingProgressiveCurveAndThreshold",
+            "/preserveNaturalRanks"
+          ]
+        }
+      ],
+      "supersedes": [],
+      "resolvedOutputs": [
+        {
+          "pointerPattern": "/talents/*",
+          "sourceSkillIds": [
+            290
+          ]
+        }
+      ]
+    },
+    {
+      "id": "decision:200:hell-knight-magic-resistance",
+      "decision": 200,
+      "approvalKind": "owner_approved",
+      "historyHeading": "Decision 200 — Magic Resistance specialization (owner approved)",
+      "scope": {
+        "classIds": [
+          91
+        ],
+        "sourceSkillIds": [
+          147
+        ]
+      },
+      "targets": [
+        {
+          "path": "Shared/knight-design.json",
+          "pointer": "/shared/magicResistanceSpecialization",
+          "fields": [
+            "/sourceId",
+            "/decisions",
+            "/approvedTalentOffers"
+          ]
+        }
+      ],
+      "supersedes": [],
+      "resolvedOutputs": [
+        {
+          "pointerPattern": "/talents/*",
+          "sourceSkillIds": [
+            147
           ]
         }
       ]
