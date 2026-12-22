@@ -32,7 +32,7 @@ class DesignQueryTests(unittest.TestCase):
                 self.assertIn('does not authorize', query['provenance']['sourceAcquisition']['meaning'])
 
     def test_query_reports_partial_field_authority_coverage_without_guessing_status(self):
-        query = self.query('92')
+        query = self.query('35')
         coverage = query['provenance']['fieldCoverage']
         self.assertEqual(coverage['status'], 'partial')
         self.assertGreater(coverage['resolvedFieldCount'], 0)
@@ -300,6 +300,24 @@ class DesignQueryTests(unittest.TestCase):
         aura_authority = next(ref for ref in aura_refs if ref['decision'] == 202)
         self.assertEqual(aura_authority['resolvedOutputs'],
                          [{'pointerPattern': '/natural/*', 'sourceSkillIds': [77]}])
+
+    def test_decision_303_maps_rapid_shot_as_natural_only_in_eligible_classes(self):
+        eligible_ids = ('7', '8', '9', '35', '36', '37', '92', '93', '108', '109')
+        for class_id in eligible_ids:
+            query = self.query(class_id)
+            refs = query['provenance']['resolvedFieldClauseRefs']
+            natural_pointer = next(pointer for pointer, skill_id in
+                                   ((f'/natural/{index}', value) for index, value in
+                                   enumerate(query['resolved']['natural'])) if int(skill_id) == 99)
+            decision_refs = refs[natural_pointer]
+            rapid_shot = next(ref for ref in decision_refs if ref['decision'] == 303)
+            self.assertEqual(rapid_shot['resolvedOutputs'],
+                             [{'pointerPattern': '/natural/*', 'sourceSkillIds': [99]}])
+
+        for class_id in ('0', '31', '18', '32'):
+            refs = self.query(class_id)['provenance']['resolvedFieldClauseRefs']
+            self.assertNotIn(303, {ref['decision'] for pointer, group in refs.items()
+                                   if pointer.startswith('/natural/') for ref in group})
 
     def test_reflect_damage_clause_maps_only_the_selected_active_slot(self):
         for class_id in ('6', '91'):

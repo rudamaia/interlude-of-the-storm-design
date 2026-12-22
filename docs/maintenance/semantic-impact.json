@@ -3,15 +3,157 @@
   "purpose": "reverse_semantic_impact_map_for_approval_clause_projections",
   "meaning": "Affected classes and fields are the class-query projections that matched a clause scope, source identity, and resolved output pointer. This map is navigational evidence, not a runtime dependency graph or proof that every target field authorizes every value.",
   "summary": {
-    "clauses": 96,
-    "projectedClauses": 92,
+    "clauses": 101,
+    "projectedClauses": 98,
     "unprojectedClauses": 0,
-    "policyOnlyClauses": 3,
+    "policyOnlyClauses": 2,
     "supersededClauses": 1,
     "affectedClasses": 89,
-    "resolvedClassFieldLinks": 2215
+    "resolvedClassFieldLinks": 2247
   },
   "clauses": [
+    {
+      "clauseId": "decision:5:warrior-active-kit",
+      "decision": 5,
+      "approvalKind": "owner_approved",
+      "targets": [
+        {
+          "path": "Shared/warrior-design.json",
+          "pointer": "/human/warrior",
+          "fields": [
+            "/Q",
+            "/W"
+          ]
+        }
+      ],
+      "projectionStatus": "projected",
+      "supersededBy": [],
+      "affectedClasses": [
+        {
+          "classId": 1,
+          "resolvedFieldPointers": [
+            "/slots/0/id",
+            "/slots/1/id",
+            "/slots/2/id"
+          ]
+        }
+      ]
+    },
+    {
+      "clauseId": "decision:6:gladiator-active-kit",
+      "decision": 6,
+      "approvalKind": "owner_approved",
+      "targets": [
+        {
+          "path": "Shared/warrior-design.json",
+          "pointer": "/human/gladiator",
+          "fields": [
+            "/Q",
+            "/W",
+            "/D"
+          ]
+        }
+      ],
+      "projectionStatus": "projected",
+      "supersededBy": [],
+      "affectedClasses": [
+        {
+          "classId": 2,
+          "resolvedFieldPointers": [
+            "/slots/0/id",
+            "/slots/1/id",
+            "/slots/2/id",
+            "/slots/3/id",
+            "/slots/4/id"
+          ]
+        }
+      ]
+    },
+    {
+      "clauseId": "decision:7:warlord-active-kit",
+      "decision": 7,
+      "approvalKind": "owner_approved",
+      "targets": [
+        {
+          "path": "Shared/warrior-design.json",
+          "pointer": "/human/warlord",
+          "fields": [
+            "/Q",
+            "/W",
+            "/E"
+          ]
+        }
+      ],
+      "projectionStatus": "projected",
+      "supersededBy": [],
+      "affectedClasses": [
+        {
+          "classId": 3,
+          "resolvedFieldPointers": [
+            "/slots/0/id",
+            "/slots/1/id",
+            "/slots/2/id"
+          ]
+        }
+      ]
+    },
+    {
+      "clauseId": "decision:9:dark-avenger-active-kit",
+      "decision": 9,
+      "approvalKind": "owner_approved",
+      "targets": [
+        {
+          "path": "HumanFighter/classes.json",
+          "pointer": "/6",
+          "fields": [
+            "/skills"
+          ]
+        }
+      ],
+      "projectionStatus": "projected",
+      "supersededBy": [],
+      "affectedClasses": [
+        {
+          "classId": 6,
+          "resolvedFieldPointers": [
+            "/slots/0/id",
+            "/slots/1/id",
+            "/slots/2/id",
+            "/slots/3/id"
+          ]
+        }
+      ]
+    },
+    {
+      "clauseId": "decision:10:treasure-hunter-active-kit",
+      "decision": 10,
+      "approvalKind": "owner_approved",
+      "targets": [
+        {
+          "path": "Shared/dagger-design.json",
+          "pointer": "/reviewedOverrides/human/8",
+          "fields": [
+            "/Q",
+            "/W",
+            "/E",
+            "/D"
+          ]
+        }
+      ],
+      "projectionStatus": "projected",
+      "supersededBy": [],
+      "affectedClasses": [
+        {
+          "classId": 8,
+          "resolvedFieldPointers": [
+            "/slots/0/id",
+            "/slots/1/id",
+            "/slots/2/id",
+            "/slots/3/id"
+          ]
+        }
+      ]
+    },
     {
       "clauseId": "decision:14:duelist-riposte-stance-slot",
       "decision": 14,
@@ -8056,10 +8198,89 @@
           ]
         }
       ],
-      "projectionStatus": "policy_only",
+      "projectionStatus": "projected",
       "supersededBy": [],
-      "affectedClasses": [],
-      "projectionNote": "The source-restoration and stacking rule is a shared interaction policy; the class resolver does not yet model passive magnitude and provider-pair semantics as resolved output fields."
+      "affectedClasses": [
+        {
+          "classId": 7,
+          "resolvedFieldPointers": [
+            "/natural/13"
+          ]
+        },
+        {
+          "classId": 8,
+          "resolvedFieldPointers": [
+            "/natural/13"
+          ]
+        },
+        {
+          "classId": 9,
+          "resolvedFieldPointers": [
+            "/natural/13"
+          ]
+        },
+        {
+          "classId": 22,
+          "resolvedFieldPointers": [
+            "/natural/6"
+          ]
+        },
+        {
+          "classId": 24,
+          "resolvedFieldPointers": [
+            "/natural/5"
+          ]
+        },
+        {
+          "classId": 35,
+          "resolvedFieldPointers": [
+            "/natural/8"
+          ]
+        },
+        {
+          "classId": 36,
+          "resolvedFieldPointers": [
+            "/natural/9"
+          ]
+        },
+        {
+          "classId": 37,
+          "resolvedFieldPointers": [
+            "/natural/9"
+          ]
+        },
+        {
+          "classId": 92,
+          "resolvedFieldPointers": [
+            "/natural/16"
+          ]
+        },
+        {
+          "classId": 93,
+          "resolvedFieldPointers": [
+            "/natural/16"
+          ]
+        },
+        {
+          "classId": 102,
+          "resolvedFieldPointers": [
+            "/natural/5"
+          ]
+        },
+        {
+          "classId": 108,
+          "resolvedFieldPointers": [
+            "/natural/10"
+          ]
+        },
+        {
+          "classId": 109,
+          "resolvedFieldPointers": [
+            "/natural/10"
+          ]
+        }
+      ],
+      "projectionNote": "Projects Rapid Shot's approved natural passive identity to eligible class natural-skill fields. Passive magnitude and exact provider-pair semantics remain shared interaction policy rather than class-field outputs."
     },
     {
       "clauseId": "decision:304:stop-before-unaffordable-segment",

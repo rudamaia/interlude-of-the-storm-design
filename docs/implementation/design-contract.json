@@ -12,12 +12,12 @@
   "coverage": {
     "classes": 89,
     "resolvedFields": 2235,
-    "mappedFields": 2080,
-    "unmappedFields": 155,
-    "coveragePercent": 93.1,
+    "mappedFields": 2109,
+    "unmappedFields": 126,
+    "coveragePercent": 94.4,
     "unmappedByFieldType": {
-      "natural": 77,
-      "slots": 78,
+      "natural": 67,
+      "slots": 59,
       "talents": 0
     }
   },
@@ -1385,6 +1385,87 @@
             ]
           }
         ],
+        "/slots/0/id": [
+          {
+            "id": "decision:5:warrior-active-kit",
+            "decision": 5,
+            "approvalKind": "owner_approved",
+            "resolvedOutputs": [
+              {
+                "pointerPattern": "/slots/*/id",
+                "sourceSkillIds": [
+                  255,
+                  245,
+                  100
+                ]
+              }
+            ],
+            "targets": [
+              {
+                "path": "Shared/warrior-design.json",
+                "pointer": "/human/warrior",
+                "fields": [
+                  "/Q",
+                  "/W"
+                ]
+              }
+            ]
+          }
+        ],
+        "/slots/1/id": [
+          {
+            "id": "decision:5:warrior-active-kit",
+            "decision": 5,
+            "approvalKind": "owner_approved",
+            "resolvedOutputs": [
+              {
+                "pointerPattern": "/slots/*/id",
+                "sourceSkillIds": [
+                  255,
+                  245,
+                  100
+                ]
+              }
+            ],
+            "targets": [
+              {
+                "path": "Shared/warrior-design.json",
+                "pointer": "/human/warrior",
+                "fields": [
+                  "/Q",
+                  "/W"
+                ]
+              }
+            ]
+          }
+        ],
+        "/slots/2/id": [
+          {
+            "id": "decision:5:warrior-active-kit",
+            "decision": 5,
+            "approvalKind": "owner_approved",
+            "resolvedOutputs": [
+              {
+                "pointerPattern": "/slots/*/id",
+                "sourceSkillIds": [
+                  255,
+                  245,
+                  100
+                ]
+              }
+            ],
+            "targets": [
+              {
+                "path": "Shared/warrior-design.json",
+                "pointer": "/human/warrior",
+                "fields": [
+                  "/Q",
+                  "/W"
+                ]
+              }
+            ]
+          }
+        ],
         "/slots/3/id": [
           {
             "id": "decision:34:battle-roar-active-classes",
@@ -1915,11 +1996,7 @@
           }
         ]
       },
-      "unmapped": [
-        "/slots/0/id",
-        "/slots/1/id",
-        "/slots/2/id"
-      ]
+      "unmapped": []
     },
     "2": {
       "mapped": {
@@ -2802,6 +2879,156 @@
             ]
           }
         ],
+        "/slots/0/id": [
+          {
+            "id": "decision:6:gladiator-active-kit",
+            "decision": 6,
+            "approvalKind": "owner_approved",
+            "resolvedOutputs": [
+              {
+                "pointerPattern": "/slots/*/id",
+                "sourceSkillIds": [
+                  1,
+                  5,
+                  261,
+                  6,
+                  8
+                ]
+              }
+            ],
+            "targets": [
+              {
+                "path": "Shared/warrior-design.json",
+                "pointer": "/human/gladiator",
+                "fields": [
+                  "/Q",
+                  "/W",
+                  "/D"
+                ]
+              }
+            ]
+          }
+        ],
+        "/slots/1/id": [
+          {
+            "id": "decision:6:gladiator-active-kit",
+            "decision": 6,
+            "approvalKind": "owner_approved",
+            "resolvedOutputs": [
+              {
+                "pointerPattern": "/slots/*/id",
+                "sourceSkillIds": [
+                  1,
+                  5,
+                  261,
+                  6,
+                  8
+                ]
+              }
+            ],
+            "targets": [
+              {
+                "path": "Shared/warrior-design.json",
+                "pointer": "/human/gladiator",
+                "fields": [
+                  "/Q",
+                  "/W",
+                  "/D"
+                ]
+              }
+            ]
+          }
+        ],
+        "/slots/2/id": [
+          {
+            "id": "decision:6:gladiator-active-kit",
+            "decision": 6,
+            "approvalKind": "owner_approved",
+            "resolvedOutputs": [
+              {
+                "pointerPattern": "/slots/*/id",
+                "sourceSkillIds": [
+                  1,
+                  5,
+                  261,
+                  6,
+                  8
+                ]
+              }
+            ],
+            "targets": [
+              {
+                "path": "Shared/warrior-design.json",
+                "pointer": "/human/gladiator",
+                "fields": [
+                  "/Q",
+                  "/W",
+                  "/D"
+                ]
+              }
+            ]
+          }
+        ],
+        "/slots/3/id": [
+          {
+            "id": "decision:6:gladiator-active-kit",
+            "decision": 6,
+            "approvalKind": "owner_approved",
+            "resolvedOutputs": [
+              {
+                "pointerPattern": "/slots/*/id",
+                "sourceSkillIds": [
+                  1,
+                  5,
+                  261,
+                  6,
+                  8
+                ]
+              }
+            ],
+            "targets": [
+              {
+                "path": "Shared/warrior-design.json",
+                "pointer": "/human/gladiator",
+                "fields": [
+                  "/Q",
+                  "/W",
+                  "/D"
+                ]
+              }
+            ]
+          }
+        ],
+        "/slots/4/id": [
+          {
+            "id": "decision:6:gladiator-active-kit",
+            "decision": 6,
+            "approvalKind": "owner_approved",
+            "resolvedOutputs": [
+              {
+                "pointerPattern": "/slots/*/id",
+                "sourceSkillIds": [
+                  1,
+                  5,
+                  261,
+                  6,
+                  8
+                ]
+              }
+            ],
+            "targets": [
+              {
+                "path": "Shared/warrior-design.json",
+                "pointer": "/human/gladiator",
+                "fields": [
+                  "/Q",
+                  "/W",
+                  "/D"
+                ]
+              }
+            ]
+          }
+        ],
         "/slots/5/id": [
           {
             "id": "decision:24:warrior-gladiator-war-cry-slot",
@@ -3306,13 +3533,7 @@
           }
         ]
       },
-      "unmapped": [
-        "/slots/0/id",
-        "/slots/1/id",
-        "/slots/2/id",
-        "/slots/3/id",
-        "/slots/4/id"
-      ]
+      "unmapped": []
     },
     "3": {
       "mapped": {
@@ -4003,6 +4224,90 @@
             ]
           }
         ],
+        "/slots/0/id": [
+          {
+            "id": "decision:7:warlord-active-kit",
+            "decision": 7,
+            "approvalKind": "owner_approved",
+            "resolvedOutputs": [
+              {
+                "pointerPattern": "/slots/*/id",
+                "sourceSkillIds": [
+                  36,
+                  48,
+                  286
+                ]
+              }
+            ],
+            "targets": [
+              {
+                "path": "Shared/warrior-design.json",
+                "pointer": "/human/warlord",
+                "fields": [
+                  "/Q",
+                  "/W",
+                  "/E"
+                ]
+              }
+            ]
+          }
+        ],
+        "/slots/1/id": [
+          {
+            "id": "decision:7:warlord-active-kit",
+            "decision": 7,
+            "approvalKind": "owner_approved",
+            "resolvedOutputs": [
+              {
+                "pointerPattern": "/slots/*/id",
+                "sourceSkillIds": [
+                  36,
+                  48,
+                  286
+                ]
+              }
+            ],
+            "targets": [
+              {
+                "path": "Shared/warrior-design.json",
+                "pointer": "/human/warlord",
+                "fields": [
+                  "/Q",
+                  "/W",
+                  "/E"
+                ]
+              }
+            ]
+          }
+        ],
+        "/slots/2/id": [
+          {
+            "id": "decision:7:warlord-active-kit",
+            "decision": 7,
+            "approvalKind": "owner_approved",
+            "resolvedOutputs": [
+              {
+                "pointerPattern": "/slots/*/id",
+                "sourceSkillIds": [
+                  36,
+                  48,
+                  286
+                ]
+              }
+            ],
+            "targets": [
+              {
+                "path": "Shared/warrior-design.json",
+                "pointer": "/human/warlord",
+                "fields": [
+                  "/Q",
+                  "/W",
+                  "/E"
+                ]
+              }
+            ]
+          }
+        ],
         "/slots/3/id": [
           {
             "id": "decision:34:battle-roar-active-classes",
@@ -4562,11 +4867,7 @@
           }
         ]
       },
-      "unmapped": [
-        "/slots/0/id",
-        "/slots/1/id",
-        "/slots/2/id"
-      ]
+      "unmapped": []
     },
     "4": {
       "mapped": {
@@ -8059,6 +8360,114 @@
             ]
           }
         ],
+        "/slots/0/id": [
+          {
+            "id": "decision:9:dark-avenger-active-kit",
+            "decision": 9,
+            "approvalKind": "owner_approved",
+            "resolvedOutputs": [
+              {
+                "pointerPattern": "/slots/*/id",
+                "sourceSkillIds": [
+                  28,
+                  92,
+                  70,
+                  283
+                ]
+              }
+            ],
+            "targets": [
+              {
+                "path": "HumanFighter/classes.json",
+                "pointer": "/6",
+                "fields": [
+                  "/skills"
+                ]
+              }
+            ]
+          }
+        ],
+        "/slots/1/id": [
+          {
+            "id": "decision:9:dark-avenger-active-kit",
+            "decision": 9,
+            "approvalKind": "owner_approved",
+            "resolvedOutputs": [
+              {
+                "pointerPattern": "/slots/*/id",
+                "sourceSkillIds": [
+                  28,
+                  92,
+                  70,
+                  283
+                ]
+              }
+            ],
+            "targets": [
+              {
+                "path": "HumanFighter/classes.json",
+                "pointer": "/6",
+                "fields": [
+                  "/skills"
+                ]
+              }
+            ]
+          }
+        ],
+        "/slots/2/id": [
+          {
+            "id": "decision:9:dark-avenger-active-kit",
+            "decision": 9,
+            "approvalKind": "owner_approved",
+            "resolvedOutputs": [
+              {
+                "pointerPattern": "/slots/*/id",
+                "sourceSkillIds": [
+                  28,
+                  92,
+                  70,
+                  283
+                ]
+              }
+            ],
+            "targets": [
+              {
+                "path": "HumanFighter/classes.json",
+                "pointer": "/6",
+                "fields": [
+                  "/skills"
+                ]
+              }
+            ]
+          }
+        ],
+        "/slots/3/id": [
+          {
+            "id": "decision:9:dark-avenger-active-kit",
+            "decision": 9,
+            "approvalKind": "owner_approved",
+            "resolvedOutputs": [
+              {
+                "pointerPattern": "/slots/*/id",
+                "sourceSkillIds": [
+                  28,
+                  92,
+                  70,
+                  283
+                ]
+              }
+            ],
+            "targets": [
+              {
+                "path": "HumanFighter/classes.json",
+                "pointer": "/6",
+                "fields": [
+                  "/skills"
+                ]
+              }
+            ]
+          }
+        ],
         "/slots/4/id": [
           {
             "id": "decision:190:reflect-damage-active-buff",
@@ -8606,12 +9015,7 @@
           }
         ]
       },
-      "unmapped": [
-        "/slots/0/id",
-        "/slots/1/id",
-        "/slots/2/id",
-        "/slots/3/id"
-      ]
+      "unmapped": []
     },
     "7": {
       "mapped": {
@@ -9564,6 +9968,59 @@
             ]
           }
         ],
+        "/natural/13": [
+          {
+            "id": "decision:303:rapid-shot-owner-correction",
+            "decision": 303,
+            "approvalKind": "owner_correction",
+            "resolvedOutputs": [
+              {
+                "pointerPattern": "/natural/*",
+                "sourceSkillIds": [
+                  99
+                ]
+              }
+            ],
+            "targets": [
+              {
+                "path": "Shared/global-design-rules.json",
+                "pointer": "/rules/rapidShotSourceRestoration",
+                "fields": [
+                  "/decision",
+                  "/sourceId",
+                  "/rankPercent",
+                  "/bowRequired",
+                  "/operation",
+                  "/stacksWithHaste",
+                  "/doesNotReapproveOtherFallbackTuning"
+                ]
+              },
+              {
+                "path": "Shared/self-buff-policy.json",
+                "pointer": "/fallbacks/99",
+                "fields": [
+                  "/operation",
+                  "/magnitude/ranks",
+                  "/sourceEligibleClassIds",
+                  "/preserveSourceRankAndPredicates",
+                  "/suppression",
+                  "/stacksWithProviderIds",
+                  "/decision"
+                ]
+              },
+              {
+                "path": "Shared/rogue-design.json",
+                "pointer": "/approvedRapidShot",
+                "fields": [
+                  "/conversionDecision",
+                  "/sourceRankBonusesPercent",
+                  "/stacksWithHaste",
+                  "/ownerCorrectionDecision"
+                ]
+              }
+            ]
+          }
+        ],
         "/armor/0": [
           {
             "id": "decision:294:global-armor-eligibility",
@@ -10398,7 +10855,6 @@
         ]
       },
       "unmapped": [
-        "/natural/13",
         "/slots/0/id"
       ]
     },
@@ -11353,6 +11809,59 @@
             ]
           }
         ],
+        "/natural/13": [
+          {
+            "id": "decision:303:rapid-shot-owner-correction",
+            "decision": 303,
+            "approvalKind": "owner_correction",
+            "resolvedOutputs": [
+              {
+                "pointerPattern": "/natural/*",
+                "sourceSkillIds": [
+                  99
+                ]
+              }
+            ],
+            "targets": [
+              {
+                "path": "Shared/global-design-rules.json",
+                "pointer": "/rules/rapidShotSourceRestoration",
+                "fields": [
+                  "/decision",
+                  "/sourceId",
+                  "/rankPercent",
+                  "/bowRequired",
+                  "/operation",
+                  "/stacksWithHaste",
+                  "/doesNotReapproveOtherFallbackTuning"
+                ]
+              },
+              {
+                "path": "Shared/self-buff-policy.json",
+                "pointer": "/fallbacks/99",
+                "fields": [
+                  "/operation",
+                  "/magnitude/ranks",
+                  "/sourceEligibleClassIds",
+                  "/preserveSourceRankAndPredicates",
+                  "/suppression",
+                  "/stacksWithProviderIds",
+                  "/decision"
+                ]
+              },
+              {
+                "path": "Shared/rogue-design.json",
+                "pointer": "/approvedRapidShot",
+                "fields": [
+                  "/conversionDecision",
+                  "/sourceRankBonusesPercent",
+                  "/stacksWithHaste",
+                  "/ownerCorrectionDecision"
+                ]
+              }
+            ]
+          }
+        ],
         "/armor/0": [
           {
             "id": "decision:294:global-armor-eligibility",
@@ -11533,6 +12042,126 @@
                   "/preserveNaturalRanksAndPredicates",
                   "/requiresRunning",
                   "/balanceValidationPending"
+                ]
+              }
+            ]
+          }
+        ],
+        "/slots/0/id": [
+          {
+            "id": "decision:10:treasure-hunter-active-kit",
+            "decision": 10,
+            "approvalKind": "owner_approved",
+            "resolvedOutputs": [
+              {
+                "pointerPattern": "/slots/*/id",
+                "sourceSkillIds": [
+                  263,
+                  30,
+                  4,
+                  11
+                ]
+              }
+            ],
+            "targets": [
+              {
+                "path": "Shared/dagger-design.json",
+                "pointer": "/reviewedOverrides/human/8",
+                "fields": [
+                  "/Q",
+                  "/W",
+                  "/E",
+                  "/D"
+                ]
+              }
+            ]
+          }
+        ],
+        "/slots/1/id": [
+          {
+            "id": "decision:10:treasure-hunter-active-kit",
+            "decision": 10,
+            "approvalKind": "owner_approved",
+            "resolvedOutputs": [
+              {
+                "pointerPattern": "/slots/*/id",
+                "sourceSkillIds": [
+                  263,
+                  30,
+                  4,
+                  11
+                ]
+              }
+            ],
+            "targets": [
+              {
+                "path": "Shared/dagger-design.json",
+                "pointer": "/reviewedOverrides/human/8",
+                "fields": [
+                  "/Q",
+                  "/W",
+                  "/E",
+                  "/D"
+                ]
+              }
+            ]
+          }
+        ],
+        "/slots/2/id": [
+          {
+            "id": "decision:10:treasure-hunter-active-kit",
+            "decision": 10,
+            "approvalKind": "owner_approved",
+            "resolvedOutputs": [
+              {
+                "pointerPattern": "/slots/*/id",
+                "sourceSkillIds": [
+                  263,
+                  30,
+                  4,
+                  11
+                ]
+              }
+            ],
+            "targets": [
+              {
+                "path": "Shared/dagger-design.json",
+                "pointer": "/reviewedOverrides/human/8",
+                "fields": [
+                  "/Q",
+                  "/W",
+                  "/E",
+                  "/D"
+                ]
+              }
+            ]
+          }
+        ],
+        "/slots/3/id": [
+          {
+            "id": "decision:10:treasure-hunter-active-kit",
+            "decision": 10,
+            "approvalKind": "owner_approved",
+            "resolvedOutputs": [
+              {
+                "pointerPattern": "/slots/*/id",
+                "sourceSkillIds": [
+                  263,
+                  30,
+                  4,
+                  11
+                ]
+              }
+            ],
+            "targets": [
+              {
+                "path": "Shared/dagger-design.json",
+                "pointer": "/reviewedOverrides/human/8",
+                "fields": [
+                  "/Q",
+                  "/W",
+                  "/E",
+                  "/D"
                 ]
               }
             ]
@@ -12070,13 +12699,7 @@
           }
         ]
       },
-      "unmapped": [
-        "/natural/13",
-        "/slots/0/id",
-        "/slots/1/id",
-        "/slots/2/id",
-        "/slots/3/id"
-      ]
+      "unmapped": []
     },
     "9": {
       "mapped": {
@@ -13024,6 +13647,59 @@
                   "/13/passives",
                   "/14/passives",
                   "/15/passives"
+                ]
+              }
+            ]
+          }
+        ],
+        "/natural/13": [
+          {
+            "id": "decision:303:rapid-shot-owner-correction",
+            "decision": 303,
+            "approvalKind": "owner_correction",
+            "resolvedOutputs": [
+              {
+                "pointerPattern": "/natural/*",
+                "sourceSkillIds": [
+                  99
+                ]
+              }
+            ],
+            "targets": [
+              {
+                "path": "Shared/global-design-rules.json",
+                "pointer": "/rules/rapidShotSourceRestoration",
+                "fields": [
+                  "/decision",
+                  "/sourceId",
+                  "/rankPercent",
+                  "/bowRequired",
+                  "/operation",
+                  "/stacksWithHaste",
+                  "/doesNotReapproveOtherFallbackTuning"
+                ]
+              },
+              {
+                "path": "Shared/self-buff-policy.json",
+                "pointer": "/fallbacks/99",
+                "fields": [
+                  "/operation",
+                  "/magnitude/ranks",
+                  "/sourceEligibleClassIds",
+                  "/preserveSourceRankAndPredicates",
+                  "/suppression",
+                  "/stacksWithProviderIds",
+                  "/decision"
+                ]
+              },
+              {
+                "path": "Shared/rogue-design.json",
+                "pointer": "/approvedRapidShot",
+                "fields": [
+                  "/conversionDecision",
+                  "/sourceRankBonusesPercent",
+                  "/stacksWithHaste",
+                  "/ownerCorrectionDecision"
                 ]
               }
             ]
@@ -14014,9 +14690,7 @@
           }
         ]
       },
-      "unmapped": [
-        "/natural/13"
-      ]
+      "unmapped": []
     },
     "10": {
       "mapped": {
@@ -30535,6 +31209,57 @@
         ],
         "/natural/6": [
           {
+            "id": "decision:303:rapid-shot-owner-correction",
+            "decision": 303,
+            "approvalKind": "owner_correction",
+            "resolvedOutputs": [
+              {
+                "pointerPattern": "/natural/*",
+                "sourceSkillIds": [
+                  99
+                ]
+              }
+            ],
+            "targets": [
+              {
+                "path": "Shared/global-design-rules.json",
+                "pointer": "/rules/rapidShotSourceRestoration",
+                "fields": [
+                  "/decision",
+                  "/sourceId",
+                  "/rankPercent",
+                  "/bowRequired",
+                  "/operation",
+                  "/stacksWithHaste",
+                  "/doesNotReapproveOtherFallbackTuning"
+                ]
+              },
+              {
+                "path": "Shared/self-buff-policy.json",
+                "pointer": "/fallbacks/99",
+                "fields": [
+                  "/operation",
+                  "/magnitude/ranks",
+                  "/sourceEligibleClassIds",
+                  "/preserveSourceRankAndPredicates",
+                  "/suppression",
+                  "/stacksWithProviderIds",
+                  "/decision"
+                ]
+              },
+              {
+                "path": "Shared/rogue-design.json",
+                "pointer": "/approvedRapidShot",
+                "fields": [
+                  "/conversionDecision",
+                  "/sourceRankBonusesPercent",
+                  "/stacksWithHaste",
+                  "/ownerCorrectionDecision"
+                ]
+              }
+            ]
+          },
+          {
             "id": "decision:296:elven-fighter-progression",
             "decision": 296,
             "approvalKind": "owner_delegated",
@@ -36968,6 +37693,57 @@
           }
         ],
         "/natural/5": [
+          {
+            "id": "decision:303:rapid-shot-owner-correction",
+            "decision": 303,
+            "approvalKind": "owner_correction",
+            "resolvedOutputs": [
+              {
+                "pointerPattern": "/natural/*",
+                "sourceSkillIds": [
+                  99
+                ]
+              }
+            ],
+            "targets": [
+              {
+                "path": "Shared/global-design-rules.json",
+                "pointer": "/rules/rapidShotSourceRestoration",
+                "fields": [
+                  "/decision",
+                  "/sourceId",
+                  "/rankPercent",
+                  "/bowRequired",
+                  "/operation",
+                  "/stacksWithHaste",
+                  "/doesNotReapproveOtherFallbackTuning"
+                ]
+              },
+              {
+                "path": "Shared/self-buff-policy.json",
+                "pointer": "/fallbacks/99",
+                "fields": [
+                  "/operation",
+                  "/magnitude/ranks",
+                  "/sourceEligibleClassIds",
+                  "/preserveSourceRankAndPredicates",
+                  "/suppression",
+                  "/stacksWithProviderIds",
+                  "/decision"
+                ]
+              },
+              {
+                "path": "Shared/rogue-design.json",
+                "pointer": "/approvedRapidShot",
+                "fields": [
+                  "/conversionDecision",
+                  "/sourceRankBonusesPercent",
+                  "/stacksWithHaste",
+                  "/ownerCorrectionDecision"
+                ]
+              }
+            ]
+          },
           {
             "id": "decision:296:elven-fighter-progression",
             "decision": 296,
@@ -46998,6 +47774,59 @@
             ]
           }
         ],
+        "/natural/8": [
+          {
+            "id": "decision:303:rapid-shot-owner-correction",
+            "decision": 303,
+            "approvalKind": "owner_correction",
+            "resolvedOutputs": [
+              {
+                "pointerPattern": "/natural/*",
+                "sourceSkillIds": [
+                  99
+                ]
+              }
+            ],
+            "targets": [
+              {
+                "path": "Shared/global-design-rules.json",
+                "pointer": "/rules/rapidShotSourceRestoration",
+                "fields": [
+                  "/decision",
+                  "/sourceId",
+                  "/rankPercent",
+                  "/bowRequired",
+                  "/operation",
+                  "/stacksWithHaste",
+                  "/doesNotReapproveOtherFallbackTuning"
+                ]
+              },
+              {
+                "path": "Shared/self-buff-policy.json",
+                "pointer": "/fallbacks/99",
+                "fields": [
+                  "/operation",
+                  "/magnitude/ranks",
+                  "/sourceEligibleClassIds",
+                  "/preserveSourceRankAndPredicates",
+                  "/suppression",
+                  "/stacksWithProviderIds",
+                  "/decision"
+                ]
+              },
+              {
+                "path": "Shared/rogue-design.json",
+                "pointer": "/approvedRapidShot",
+                "fields": [
+                  "/conversionDecision",
+                  "/sourceRankBonusesPercent",
+                  "/stacksWithHaste",
+                  "/ownerCorrectionDecision"
+                ]
+              }
+            ]
+          }
+        ],
         "/armor/0": [
           {
             "id": "decision:294:global-armor-eligibility",
@@ -47791,7 +48620,6 @@
         "/natural/3",
         "/natural/4",
         "/natural/5",
-        "/natural/8",
         "/slots/0/id"
       ]
     },
@@ -47896,6 +48724,59 @@
                   "/recurringMp",
                   "/binding",
                   "/gate"
+                ]
+              }
+            ]
+          }
+        ],
+        "/natural/9": [
+          {
+            "id": "decision:303:rapid-shot-owner-correction",
+            "decision": 303,
+            "approvalKind": "owner_correction",
+            "resolvedOutputs": [
+              {
+                "pointerPattern": "/natural/*",
+                "sourceSkillIds": [
+                  99
+                ]
+              }
+            ],
+            "targets": [
+              {
+                "path": "Shared/global-design-rules.json",
+                "pointer": "/rules/rapidShotSourceRestoration",
+                "fields": [
+                  "/decision",
+                  "/sourceId",
+                  "/rankPercent",
+                  "/bowRequired",
+                  "/operation",
+                  "/stacksWithHaste",
+                  "/doesNotReapproveOtherFallbackTuning"
+                ]
+              },
+              {
+                "path": "Shared/self-buff-policy.json",
+                "pointer": "/fallbacks/99",
+                "fields": [
+                  "/operation",
+                  "/magnitude/ranks",
+                  "/sourceEligibleClassIds",
+                  "/preserveSourceRankAndPredicates",
+                  "/suppression",
+                  "/stacksWithProviderIds",
+                  "/decision"
+                ]
+              },
+              {
+                "path": "Shared/rogue-design.json",
+                "pointer": "/approvedRapidShot",
+                "fields": [
+                  "/conversionDecision",
+                  "/sourceRankBonusesPercent",
+                  "/stacksWithHaste",
+                  "/ownerCorrectionDecision"
                 ]
               }
             ]
@@ -48543,7 +49424,6 @@
         "/natural/4",
         "/natural/5",
         "/natural/6",
-        "/natural/9",
         "/slots/0/id",
         "/slots/1/id",
         "/slots/2/id",
@@ -48652,6 +49532,59 @@
                   "/recurringMp",
                   "/binding",
                   "/gate"
+                ]
+              }
+            ]
+          }
+        ],
+        "/natural/9": [
+          {
+            "id": "decision:303:rapid-shot-owner-correction",
+            "decision": 303,
+            "approvalKind": "owner_correction",
+            "resolvedOutputs": [
+              {
+                "pointerPattern": "/natural/*",
+                "sourceSkillIds": [
+                  99
+                ]
+              }
+            ],
+            "targets": [
+              {
+                "path": "Shared/global-design-rules.json",
+                "pointer": "/rules/rapidShotSourceRestoration",
+                "fields": [
+                  "/decision",
+                  "/sourceId",
+                  "/rankPercent",
+                  "/bowRequired",
+                  "/operation",
+                  "/stacksWithHaste",
+                  "/doesNotReapproveOtherFallbackTuning"
+                ]
+              },
+              {
+                "path": "Shared/self-buff-policy.json",
+                "pointer": "/fallbacks/99",
+                "fields": [
+                  "/operation",
+                  "/magnitude/ranks",
+                  "/sourceEligibleClassIds",
+                  "/preserveSourceRankAndPredicates",
+                  "/suppression",
+                  "/stacksWithProviderIds",
+                  "/decision"
+                ]
+              },
+              {
+                "path": "Shared/rogue-design.json",
+                "pointer": "/approvedRapidShot",
+                "fields": [
+                  "/conversionDecision",
+                  "/sourceRankBonusesPercent",
+                  "/stacksWithHaste",
+                  "/ownerCorrectionDecision"
                 ]
               }
             ]
@@ -49509,7 +50442,6 @@
         "/natural/4",
         "/natural/5",
         "/natural/6",
-        "/natural/9",
         "/slots/0/id",
         "/slots/1/id"
       ]
@@ -66996,6 +67928,59 @@
             ]
           }
         ],
+        "/natural/16": [
+          {
+            "id": "decision:303:rapid-shot-owner-correction",
+            "decision": 303,
+            "approvalKind": "owner_correction",
+            "resolvedOutputs": [
+              {
+                "pointerPattern": "/natural/*",
+                "sourceSkillIds": [
+                  99
+                ]
+              }
+            ],
+            "targets": [
+              {
+                "path": "Shared/global-design-rules.json",
+                "pointer": "/rules/rapidShotSourceRestoration",
+                "fields": [
+                  "/decision",
+                  "/sourceId",
+                  "/rankPercent",
+                  "/bowRequired",
+                  "/operation",
+                  "/stacksWithHaste",
+                  "/doesNotReapproveOtherFallbackTuning"
+                ]
+              },
+              {
+                "path": "Shared/self-buff-policy.json",
+                "pointer": "/fallbacks/99",
+                "fields": [
+                  "/operation",
+                  "/magnitude/ranks",
+                  "/sourceEligibleClassIds",
+                  "/preserveSourceRankAndPredicates",
+                  "/suppression",
+                  "/stacksWithProviderIds",
+                  "/decision"
+                ]
+              },
+              {
+                "path": "Shared/rogue-design.json",
+                "pointer": "/approvedRapidShot",
+                "fields": [
+                  "/conversionDecision",
+                  "/sourceRankBonusesPercent",
+                  "/stacksWithHaste",
+                  "/ownerCorrectionDecision"
+                ]
+              }
+            ]
+          }
+        ],
         "/natural/17": [
           {
             "id": "decision:300:sagittarius-resource-conversion",
@@ -68016,9 +69001,7 @@
           }
         ]
       },
-      "unmapped": [
-        "/natural/16"
-      ]
+      "unmapped": []
     },
     "93": {
       "mapped": {
@@ -69216,6 +70199,59 @@
             ]
           }
         ],
+        "/natural/16": [
+          {
+            "id": "decision:303:rapid-shot-owner-correction",
+            "decision": 303,
+            "approvalKind": "owner_correction",
+            "resolvedOutputs": [
+              {
+                "pointerPattern": "/natural/*",
+                "sourceSkillIds": [
+                  99
+                ]
+              }
+            ],
+            "targets": [
+              {
+                "path": "Shared/global-design-rules.json",
+                "pointer": "/rules/rapidShotSourceRestoration",
+                "fields": [
+                  "/decision",
+                  "/sourceId",
+                  "/rankPercent",
+                  "/bowRequired",
+                  "/operation",
+                  "/stacksWithHaste",
+                  "/doesNotReapproveOtherFallbackTuning"
+                ]
+              },
+              {
+                "path": "Shared/self-buff-policy.json",
+                "pointer": "/fallbacks/99",
+                "fields": [
+                  "/operation",
+                  "/magnitude/ranks",
+                  "/sourceEligibleClassIds",
+                  "/preserveSourceRankAndPredicates",
+                  "/suppression",
+                  "/stacksWithProviderIds",
+                  "/decision"
+                ]
+              },
+              {
+                "path": "Shared/rogue-design.json",
+                "pointer": "/approvedRapidShot",
+                "fields": [
+                  "/conversionDecision",
+                  "/sourceRankBonusesPercent",
+                  "/stacksWithHaste",
+                  "/ownerCorrectionDecision"
+                ]
+              }
+            ]
+          }
+        ],
         "/armor/0": [
           {
             "id": "decision:294:global-armor-eligibility",
@@ -69923,7 +70959,6 @@
         ]
       },
       "unmapped": [
-        "/natural/16",
         "/slots/0/id",
         "/slots/1/id",
         "/slots/2/id",
@@ -86887,6 +87922,57 @@
         ],
         "/natural/5": [
           {
+            "id": "decision:303:rapid-shot-owner-correction",
+            "decision": 303,
+            "approvalKind": "owner_correction",
+            "resolvedOutputs": [
+              {
+                "pointerPattern": "/natural/*",
+                "sourceSkillIds": [
+                  99
+                ]
+              }
+            ],
+            "targets": [
+              {
+                "path": "Shared/global-design-rules.json",
+                "pointer": "/rules/rapidShotSourceRestoration",
+                "fields": [
+                  "/decision",
+                  "/sourceId",
+                  "/rankPercent",
+                  "/bowRequired",
+                  "/operation",
+                  "/stacksWithHaste",
+                  "/doesNotReapproveOtherFallbackTuning"
+                ]
+              },
+              {
+                "path": "Shared/self-buff-policy.json",
+                "pointer": "/fallbacks/99",
+                "fields": [
+                  "/operation",
+                  "/magnitude/ranks",
+                  "/sourceEligibleClassIds",
+                  "/preserveSourceRankAndPredicates",
+                  "/suppression",
+                  "/stacksWithProviderIds",
+                  "/decision"
+                ]
+              },
+              {
+                "path": "Shared/rogue-design.json",
+                "pointer": "/approvedRapidShot",
+                "fields": [
+                  "/conversionDecision",
+                  "/sourceRankBonusesPercent",
+                  "/stacksWithHaste",
+                  "/ownerCorrectionDecision"
+                ]
+              }
+            ]
+          },
+          {
             "id": "decision:296:elven-fighter-progression",
             "decision": 296,
             "approvalKind": "owner_delegated",
@@ -94890,6 +95976,59 @@
             ]
           }
         ],
+        "/natural/10": [
+          {
+            "id": "decision:303:rapid-shot-owner-correction",
+            "decision": 303,
+            "approvalKind": "owner_correction",
+            "resolvedOutputs": [
+              {
+                "pointerPattern": "/natural/*",
+                "sourceSkillIds": [
+                  99
+                ]
+              }
+            ],
+            "targets": [
+              {
+                "path": "Shared/global-design-rules.json",
+                "pointer": "/rules/rapidShotSourceRestoration",
+                "fields": [
+                  "/decision",
+                  "/sourceId",
+                  "/rankPercent",
+                  "/bowRequired",
+                  "/operation",
+                  "/stacksWithHaste",
+                  "/doesNotReapproveOtherFallbackTuning"
+                ]
+              },
+              {
+                "path": "Shared/self-buff-policy.json",
+                "pointer": "/fallbacks/99",
+                "fields": [
+                  "/operation",
+                  "/magnitude/ranks",
+                  "/sourceEligibleClassIds",
+                  "/preserveSourceRankAndPredicates",
+                  "/suppression",
+                  "/stacksWithProviderIds",
+                  "/decision"
+                ]
+              },
+              {
+                "path": "Shared/rogue-design.json",
+                "pointer": "/approvedRapidShot",
+                "fields": [
+                  "/conversionDecision",
+                  "/sourceRankBonusesPercent",
+                  "/stacksWithHaste",
+                  "/ownerCorrectionDecision"
+                ]
+              }
+            ]
+          }
+        ],
         "/armor/0": [
           {
             "id": "decision:294:global-armor-eligibility",
@@ -95506,7 +96645,6 @@
       "unmapped": [
         "/natural/0",
         "/natural/1",
-        "/natural/10",
         "/natural/2",
         "/natural/3",
         "/natural/4",
@@ -95622,6 +96760,59 @@
                   "/recurringMp",
                   "/binding",
                   "/gate"
+                ]
+              }
+            ]
+          }
+        ],
+        "/natural/10": [
+          {
+            "id": "decision:303:rapid-shot-owner-correction",
+            "decision": 303,
+            "approvalKind": "owner_correction",
+            "resolvedOutputs": [
+              {
+                "pointerPattern": "/natural/*",
+                "sourceSkillIds": [
+                  99
+                ]
+              }
+            ],
+            "targets": [
+              {
+                "path": "Shared/global-design-rules.json",
+                "pointer": "/rules/rapidShotSourceRestoration",
+                "fields": [
+                  "/decision",
+                  "/sourceId",
+                  "/rankPercent",
+                  "/bowRequired",
+                  "/operation",
+                  "/stacksWithHaste",
+                  "/doesNotReapproveOtherFallbackTuning"
+                ]
+              },
+              {
+                "path": "Shared/self-buff-policy.json",
+                "pointer": "/fallbacks/99",
+                "fields": [
+                  "/operation",
+                  "/magnitude/ranks",
+                  "/sourceEligibleClassIds",
+                  "/preserveSourceRankAndPredicates",
+                  "/suppression",
+                  "/stacksWithProviderIds",
+                  "/decision"
+                ]
+              },
+              {
+                "path": "Shared/rogue-design.json",
+                "pointer": "/approvedRapidShot",
+                "fields": [
+                  "/conversionDecision",
+                  "/sourceRankBonusesPercent",
+                  "/stacksWithHaste",
+                  "/ownerCorrectionDecision"
                 ]
               }
             ]
@@ -96582,7 +97773,6 @@
       "unmapped": [
         "/natural/0",
         "/natural/1",
-        "/natural/10",
         "/natural/2",
         "/natural/3",
         "/natural/4",
@@ -100963,6 +102153,7 @@
     "Shared/schemas/source-acquisitions.schema.json",
     "Shared/schemas/knight-design.schema.json",
     "Shared/schemas/fighter-reconciliation.schema.json",
+    "Shared/schemas/elven-fighter-design.schema.json",
     "Shared/schemas/legacy-class-roster.schema.json",
     "HumanFighter/classes.json",
     "DarkFighter/classes.json"

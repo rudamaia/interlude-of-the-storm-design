@@ -1,0 +1,107 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://rudamaia.github.io/interlude-of-the-storm-design/schemas/elven-fighter-design.schema.json",
+  "title": "Elf Fighter progression and song groups",
+  "description": "Validates the normalized Elf and Elven Fighter overlay approved under decisions 296 and 297.",
+  "type": "object",
+  "required": ["decision", "classes", "songGroups"],
+  "properties": {
+    "decision": { "const": 297 },
+    "classes": {
+      "type": "object",
+      "propertyNames": { "enum": ["18", "19", "20", "21", "22", "23", "24", "99", "100", "101", "102"] },
+      "minProperties": 11,
+      "additionalProperties": { "$ref": "#/$defs/classOverlay" }
+    },
+    "songGroups": {
+      "type": "object",
+      "required": ["classIds", "castPolicy", "bindings"],
+      "properties": {
+        "classIds": { "const": [21, 100] },
+        "castPolicy": { "const": "dancer-singer-design.json#approvedDarkElf.sequence" },
+        "bindings": {
+          "type": "object",
+          "required": ["1", "2", "3", "4"],
+          "propertyNames": { "enum": ["1", "2", "3", "4"] },
+          "additionalProperties": {
+            "type": "object",
+            "required": ["label", "members"],
+            "properties": {
+              "label": { "type": "string", "minLength": 1 },
+              "members": { "type": "array", "minItems": 1, "uniqueItems": true, "items": { "type": "integer", "minimum": 1 } }
+            },
+            "additionalProperties": false
+          }
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": true,
+  "$defs": {
+    "skillRef": {
+      "oneOf": [
+        { "type": "integer", "minimum": 0 },
+        { "type": "null" }
+      ]
+    },
+    "binding": {
+      "oneOf": [
+        { "$ref": "#/$defs/skillRef" },
+        {
+          "type": "object",
+          "minProperties": 1,
+          "properties": {
+            "tap": { "type": "integer", "minimum": 0 },
+            "hold": { "type": "integer", "minimum": 0 }
+          },
+          "additionalProperties": false
+        }
+      ]
+    },
+    "talent": {
+      "oneOf": [
+        { "type": "integer", "minimum": 0 },
+        { "type": "string", "pattern": "^talent:[a-z0-9-]+(:[a-z0-9-]+)*$" },
+        {
+          "type": "object",
+          "required": ["designKey", "name", "kind"],
+          "properties": {
+            "designKey": { "type": "string", "pattern": "^talent:[a-z0-9-]+(:[a-z0-9-]+)*$" },
+            "name": { "type": "string", "minLength": 1 },
+            "kind": { "type": "string", "minLength": 1 }
+          },
+          "additionalProperties": true
+        }
+      ]
+    },
+    "classOverlay": {
+      "type": "object",
+      "required": ["level", "kitFrom", "bindings"],
+      "properties": {
+        "level": { "type": "integer", "minimum": 1 },
+        "kitFrom": { "type": "integer", "minimum": 0 },
+        "name": { "type": "string", "minLength": 1 },
+        "naturalFrom": { "type": "integer", "minimum": 0 },
+        "talentsFrom": { "type": "integer", "minimum": 0 },
+        "auxFrom": { "type": "integer", "minimum": 0 },
+        "bindings": {
+          "type": "object",
+          "propertyNames": { "pattern": "^(1|2|3|4|Q|W|E|D|R)$" },
+          "additionalProperties": { "$ref": "#/$defs/binding" }
+        },
+        "selectedActions": { "type": "array", "uniqueItems": true, "items": { "type": "integer", "minimum": 0 } },
+        "removeNatural": { "$ref": "#/$defs/skillIds" },
+        "addNatural": { "$ref": "#/$defs/skillIds" },
+        "talents": { "type": "array", "items": { "$ref": "#/$defs/talent" } },
+        "cubics": { "$ref": "#/$defs/skillIds" },
+        "weapons": { "type": "array", "items": { "type": "string", "minLength": 1 }, "uniqueItems": true },
+        "armor": { "type": "array", "items": { "type": "string", "minLength": 1 }, "uniqueItems": true },
+        "shield": { "type": "string", "enum": ["optional", "required", "none"] },
+        "weaponsBySkill": { "type": "object", "propertyNames": { "pattern": "^[0-9]+$" }, "additionalProperties": { "type": "array", "items": { "type": "string", "minLength": 1 }, "uniqueItems": true } }
+      },
+      "additionalProperties": false
+    },
+    "skillIds": { "type": "array", "uniqueItems": true, "items": { "type": "integer", "minimum": 0 } }
+  }
+}

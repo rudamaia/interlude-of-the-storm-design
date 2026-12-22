@@ -5,12 +5,12 @@
   "summary": {
     "classes": 89,
     "resolvedFields": 2235,
-    "mappedFields": 2080,
-    "unmappedFields": 155,
-    "coveragePercent": 93.1,
+    "mappedFields": 2109,
+    "unmappedFields": 126,
+    "coveragePercent": 94.4,
     "unmappedByFieldType": {
-      "natural": 77,
-      "slots": 78
+      "natural": 67,
+      "slots": 59
     }
   },
   "classesById": [
@@ -29,36 +29,22 @@
       "classId": 1,
       "className": "Warrior",
       "resolvedFieldCount": 31,
-      "mappedFieldCount": 28,
-      "unmappedFieldPointers": [
-        "/slots/0/id",
-        "/slots/1/id",
-        "/slots/2/id"
-      ]
+      "mappedFieldCount": 31,
+      "unmappedFieldPointers": []
     },
     {
       "classId": 2,
       "className": "Gladiator",
       "resolvedFieldCount": 36,
-      "mappedFieldCount": 31,
-      "unmappedFieldPointers": [
-        "/slots/0/id",
-        "/slots/1/id",
-        "/slots/2/id",
-        "/slots/3/id",
-        "/slots/4/id"
-      ]
+      "mappedFieldCount": 36,
+      "unmappedFieldPointers": []
     },
     {
       "classId": 3,
       "className": "Warlord",
       "resolvedFieldCount": 33,
-      "mappedFieldCount": 30,
-      "unmappedFieldPointers": [
-        "/slots/0/id",
-        "/slots/1/id",
-        "/slots/2/id"
-      ]
+      "mappedFieldCount": 33,
+      "unmappedFieldPointers": []
     },
     {
       "classId": 4,
@@ -78,21 +64,15 @@
       "classId": 6,
       "className": "Dark Avenger",
       "resolvedFieldCount": 34,
-      "mappedFieldCount": 30,
-      "unmappedFieldPointers": [
-        "/slots/0/id",
-        "/slots/1/id",
-        "/slots/2/id",
-        "/slots/3/id"
-      ]
+      "mappedFieldCount": 34,
+      "unmappedFieldPointers": []
     },
     {
       "classId": 7,
       "className": "Rogue",
       "resolvedFieldCount": 40,
-      "mappedFieldCount": 38,
+      "mappedFieldCount": 39,
       "unmappedFieldPointers": [
-        "/natural/13",
         "/slots/0/id"
       ]
     },
@@ -100,23 +80,15 @@
       "classId": 8,
       "className": "Treasure Hunter",
       "resolvedFieldCount": 39,
-      "mappedFieldCount": 34,
-      "unmappedFieldPointers": [
-        "/natural/13",
-        "/slots/0/id",
-        "/slots/1/id",
-        "/slots/2/id",
-        "/slots/3/id"
-      ]
+      "mappedFieldCount": 39,
+      "unmappedFieldPointers": []
     },
     {
       "classId": 9,
       "className": "Hawkeye",
       "resolvedFieldCount": 42,
-      "mappedFieldCount": 41,
-      "unmappedFieldPointers": [
-        "/natural/13"
-      ]
+      "mappedFieldCount": 42,
+      "unmappedFieldPointers": []
     },
     {
       "classId": 10,
@@ -326,7 +298,7 @@
       "classId": 35,
       "className": "Assassin",
       "resolvedFieldCount": 33,
-      "mappedFieldCount": 25,
+      "mappedFieldCount": 26,
       "unmappedFieldPointers": [
         "/natural/0",
         "/natural/1",
@@ -334,7 +306,6 @@
         "/natural/3",
         "/natural/4",
         "/natural/5",
-        "/natural/8",
         "/slots/0/id"
       ]
     },
@@ -342,7 +313,7 @@
       "classId": 36,
       "className": "Abyss Walker",
       "resolvedFieldCount": 36,
-      "mappedFieldCount": 23,
+      "mappedFieldCount": 24,
       "unmappedFieldPointers": [
         "/natural/0",
         "/natural/1",
@@ -351,7 +322,6 @@
         "/natural/4",
         "/natural/5",
         "/natural/6",
-        "/natural/9",
         "/slots/0/id",
         "/slots/1/id",
         "/slots/2/id",
@@ -363,7 +333,7 @@
       "classId": 37,
       "className": "Phantom Ranger",
       "resolvedFieldCount": 39,
-      "mappedFieldCount": 29,
+      "mappedFieldCount": 30,
       "unmappedFieldPointers": [
         "/natural/0",
         "/natural/1",
@@ -372,7 +342,6 @@
         "/natural/4",
         "/natural/5",
         "/natural/6",
-        "/natural/9",
         "/slots/0/id",
         "/slots/1/id"
       ]
@@ -572,18 +541,15 @@
       "classId": 92,
       "className": "Sagittarius",
       "resolvedFieldCount": 48,
-      "mappedFieldCount": 47,
-      "unmappedFieldPointers": [
-        "/natural/16"
-      ]
+      "mappedFieldCount": 48,
+      "unmappedFieldPointers": []
     },
     {
       "classId": 93,
       "className": "Adventurer",
       "resolvedFieldCount": 43,
-      "mappedFieldCount": 37,
+      "mappedFieldCount": 38,
       "unmappedFieldPointers": [
-        "/natural/16",
         "/slots/0/id",
         "/slots/1/id",
         "/slots/2/id",
@@ -715,11 +681,10 @@
       "classId": 108,
       "className": "Ghost Hunter",
       "resolvedFieldCount": 37,
-      "mappedFieldCount": 22,
+      "mappedFieldCount": 23,
       "unmappedFieldPointers": [
         "/natural/0",
         "/natural/1",
-        "/natural/10",
         "/natural/2",
         "/natural/3",
         "/natural/4",
@@ -738,11 +703,10 @@
       "classId": 109,
       "className": "Ghost Sentinel",
       "resolvedFieldCount": 43,
-      "mappedFieldCount": 32,
+      "mappedFieldCount": 33,
       "unmappedFieldPointers": [
         "/natural/0",
         "/natural/1",
-        "/natural/10",
         "/natural/2",
         "/natural/3",
         "/natural/4",

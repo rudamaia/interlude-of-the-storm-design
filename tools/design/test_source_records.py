@@ -23,6 +23,7 @@ class SourceRecordTests(unittest.TestCase):
                              'Shared/schemas/source-acquisitions.schema.json',
                              'Shared/schemas/knight-design.schema.json', 'Shared/knight-design.json',
                              'Shared/schemas/fighter-reconciliation.schema.json', 'Shared/fighter-reconciliation-rules.json',
+                             'Shared/schemas/elven-fighter-design.schema.json', 'Shared/elven-fighter-design.json',
                              'Shared/schemas/legacy-class-roster.schema.json',
                              'HumanFighter/classes.json', 'DarkFighter/classes.json'):
                 target = root / relative
@@ -43,6 +44,7 @@ class SourceRecordTests(unittest.TestCase):
                              'Shared/schemas/source-acquisitions.schema.json',
                              'Shared/schemas/knight-design.schema.json', 'Shared/knight-design.json',
                              'Shared/schemas/fighter-reconciliation.schema.json', 'Shared/fighter-reconciliation-rules.json',
+                             'Shared/schemas/elven-fighter-design.schema.json', 'Shared/elven-fighter-design.json',
                              'Shared/schemas/legacy-class-roster.schema.json',
                              'HumanFighter/classes.json', 'DarkFighter/classes.json'):
                 target = root / relative
@@ -64,6 +66,7 @@ class SourceRecordTests(unittest.TestCase):
                              'Shared/schemas/legacy-class-roster.schema.json',
                              'Shared/schemas/knight-design.schema.json', 'Shared/knight-design.json',
                              'Shared/schemas/fighter-reconciliation.schema.json', 'Shared/fighter-reconciliation-rules.json',
+                             'Shared/schemas/elven-fighter-design.schema.json', 'Shared/elven-fighter-design.json',
                              'HumanFighter/classes.json', 'DarkFighter/classes.json'):
                 target = root / relative
                 target.parent.mkdir(parents=True, exist_ok=True)
@@ -85,6 +88,7 @@ class SourceRecordTests(unittest.TestCase):
                              'Shared/schemas/knight-design.schema.json', 'Shared/knight-design.json',
                              'Shared/schemas/fighter-reconciliation.schema.json',
                              'Shared/fighter-reconciliation-rules.json',
+                             'Shared/schemas/elven-fighter-design.schema.json', 'Shared/elven-fighter-design.json',
                              'HumanFighter/classes.json', 'DarkFighter/classes.json'):
                 target = root / relative
                 target.parent.mkdir(parents=True, exist_ok=True)
@@ -105,6 +109,7 @@ class SourceRecordTests(unittest.TestCase):
                              'Shared/schemas/legacy-class-roster.schema.json',
                              'Shared/schemas/knight-design.schema.json', 'Shared/knight-design.json',
                              'Shared/schemas/fighter-reconciliation.schema.json', 'Shared/fighter-reconciliation-rules.json',
+                             'Shared/schemas/elven-fighter-design.schema.json', 'Shared/elven-fighter-design.json',
                              'HumanFighter/classes.json', 'DarkFighter/classes.json'):
                 target = root / relative
                 target.parent.mkdir(parents=True, exist_ok=True)

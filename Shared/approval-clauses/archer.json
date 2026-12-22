@@ -310,8 +310,13 @@
         }
       ],
       "supersedes": [],
-      "resolvedOutputs": [],
-      "projectionNote": "The source-restoration and stacking rule is a shared interaction policy; the class resolver does not yet model passive magnitude and provider-pair semantics as resolved output fields."
+      "resolvedOutputs": [
+        {
+          "pointerPattern": "/natural/*",
+          "sourceSkillIds": [99]
+        }
+      ],
+      "projectionNote": "Projects Rapid Shot's approved natural passive identity to eligible class natural-skill fields. Passive magnitude and exact provider-pair semantics remain shared interaction policy rather than class-field outputs."
     },
     {
       "id": "decision:273:snipe-no-extra-range",

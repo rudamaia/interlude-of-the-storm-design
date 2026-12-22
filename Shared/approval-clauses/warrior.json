@@ -100,6 +100,126 @@
       ]
     },
     {
+      "id": "decision:5:warrior-active-kit",
+      "decision": 5,
+      "approvalKind": "owner_approved",
+      "historyHeading": "5. Warrior Power Strike -> Power Smash accepted even if mechanically same fixed-damage attack; sound/visual identity matters. Wild Sweep for polearm, Stun Attack for blunt. Lose Mortal Blow/Power Shot when switching to Warrior. Knight Hate becomes PvP taunt with forced basic attacks and approach if out of range; PvE aggro. Rogue retains dagger/bow branches until second job. First-job detailed talents and kits not finalized.",
+      "scope": {
+        "classIds": [1],
+        "sourceSkillIds": [255, 245, 100]
+      },
+      "targets": [
+        {
+          "path": "Shared/warrior-design.json",
+          "pointer": "/human/warrior",
+          "fields": ["/Q", "/W"]
+        }
+      ],
+      "supersedes": [],
+      "resolvedOutputs": [
+        {
+          "pointerPattern": "/slots/*/id",
+          "sourceSkillIds": [255, 245, 100]
+        }
+      ]
+    },
+    {
+      "id": "decision:6:gladiator-active-kit",
+      "decision": 6,
+      "approvalKind": "owner_approved",
+      "historyHeading": "6. Gladiator: preserve manual Sonic Focus charges, not auto regen. Rejected AoE Sonic Storm/Buster because Warlord owns AoE identity; rejected blunt Stun Attack on duals. Consolidate Triple Slash/Double Sonic Slash/Triple Sonic Slash in Q by charges (0–1/2/3+). Sonic Blaster ranged; War Cry active; Sonic Focus D. Rejected redundant separate melee buttons. Dual swords mandatory at second job; remove irrelevant weapon masteries. Light/heavy armor both valid, matching mastery. Final Frenzy automatic. Talents Sonic Move (Focus triggers speed), Vicious Stance (basic crit damage, no mana drain), Lionheart (War Cry triggers control resistance). War Cry removed from talent list.",
+      "scope": {
+        "classIds": [2],
+        "sourceSkillIds": [1, 5, 261, 6, 8]
+      },
+      "targets": [
+        {
+          "path": "Shared/warrior-design.json",
+          "pointer": "/human/gladiator",
+          "fields": ["/Q", "/W", "/D"]
+        }
+      ],
+      "supersedes": [],
+      "resolvedOutputs": [
+        {
+          "pointerPattern": "/slots/*/id",
+          "sourceSkillIds": [1, 5, 261, 6, 8]
+        }
+      ]
+    },
+    {
+      "id": "decision:7:warlord-active-kit",
+      "decision": 7,
+      "approvalKind": "owner_approved",
+      "historyHeading": "7. Warlord: Whirlwind, Thunder Storm, Provoke, Battle Roar. Rejected physical pull on Provoke after examining original aggro; PvE aggro, PvP reduced polearm resistance inspired by later chronicle. Focus Attack talent deliberately sacrifices basic AoE for single-target PvP adaptation; Thrill Fight and Lionheart other talents, exact triggers pending.",
+      "scope": {
+        "classIds": [3],
+        "sourceSkillIds": [36, 48, 286]
+      },
+      "targets": [
+        {
+          "path": "Shared/warrior-design.json",
+          "pointer": "/human/warlord",
+          "fields": ["/Q", "/W", "/E"]
+        }
+      ],
+      "supersedes": [],
+      "resolvedOutputs": [
+        {
+          "pointerPattern": "/slots/*/id",
+          "sourceSkillIds": [36, 48, 286]
+        }
+      ]
+    },
+    {
+      "id": "decision:9:dark-avenger-active-kit",
+      "decision": 9,
+      "approvalKind": "owner_approved",
+      "historyHeading": "9. Dark Avenger: Hate, Shield Stun, Drain Health, Summon Dark Panther (iconic). Reflect Damage permanent selected melee basic reflect, not ranged or skills. Judgment adds crit vulnerability to Shield Stun. Lionheart tied to Hate, same control-resistance concept as Gladiator. Discard invented Dark Avenger's Expertise and erroneous Final Frenzy.",
+      "scope": {
+        "classIds": [6],
+        "sourceSkillIds": [28, 92, 70, 283]
+      },
+      "targets": [
+        {
+          "path": "HumanFighter/classes.json",
+          "pointer": "/6",
+          "fields": ["/skills"]
+        }
+      ],
+      "supersedes": [],
+      "resolvedOutputs": [
+        {
+          "pointerPattern": "/slots/*/id",
+          "sourceSkillIds": [28, 92, 70, 283]
+        }
+      ]
+    },
+    {
+      "id": "decision:10:treasure-hunter-active-kit",
+      "decision": 10,
+      "approvalKind": "owner_approved",
+      "historyHeading": "10. Treasure Hunter: rejected bow at second job. Dagger mandatory; heavy armor allowed but no light mastery bonus. Deadly Blow, Backstab (rear positioning), Dash, Trick (interrupt current attack and lose target). Remove erroneous Final Frenzy. Talents Esprit (running regen even in combat), Focus Chance (flank/rear blow success, frontal penalty), Vicious Stance (basic crit damage only). Focus Chance original acquisition stage needs verification; approved MOBA placement is 25.",
+      "scope": {
+        "classIds": [8],
+        "sourceSkillIds": [263, 30, 4, 11]
+      },
+      "targets": [
+        {
+          "path": "Shared/dagger-design.json",
+          "pointer": "/reviewedOverrides/human/8",
+          "fields": ["/Q", "/W", "/E", "/D"]
+        }
+      ],
+      "supersedes": [],
+      "resolvedOutputs": [
+        {
+          "pointerPattern": "/slots/*/id",
+          "sourceSkillIds": [263, 30, 4, 11]
+        }
+      ]
+    },
+    {
       "id": "decision:34:battle-roar-active-classes",
       "decision": 34,
       "approvalKind": "owner_approved",

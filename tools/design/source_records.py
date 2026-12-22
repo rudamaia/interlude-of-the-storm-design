@@ -12,6 +12,7 @@ def validate_core_source_records(root):
         ('Shared/source-acquisitions.json', 'Shared/schemas/source-acquisitions.schema.json'),
         ('Shared/knight-design.json', 'Shared/schemas/knight-design.schema.json'),
         ('Shared/fighter-reconciliation-rules.json', 'Shared/schemas/fighter-reconciliation.schema.json'),
+        ('Shared/elven-fighter-design.json', 'Shared/schemas/elven-fighter-design.schema.json'),
     )
     loaded = {}
     errors = []
@@ -30,6 +31,7 @@ def validate_core_source_records(root):
     source = loaded['Shared/source-acquisitions.json']
     knight_shared = loaded['Shared/knight-design.json']['shared']
     reconciliation = loaded['Shared/fighter-reconciliation-rules.json']
+    elf_design = loaded['Shared/elven-fighter-design.json']
     for class_key, record in hierarchy.items():
         if record['id'] != int(class_key):
             errors.append(f'class-hierarchy class key {class_key} does not match embedded id {record["id"]}')
@@ -72,6 +74,39 @@ def validate_core_source_records(root):
         choice = replacement['choice']
         if 'sourceId' in choice and str(choice['sourceId']) not in source['skills']:
             errors.append(f'fighter-reconciliation replacement {index} has unknown source skill {choice["sourceId"]}')
+    source_ids = set(source['skills'])
+    elf_classes = elf_design['classes']
+    for class_key, overlay in elf_classes.items():
+        if class_key not in hierarchy:
+            errors.append(f'elven-fighter-design class {class_key} is absent from class-hierarchy')
+        for field in ('kitFrom', 'naturalFrom', 'talentsFrom', 'auxFrom'):
+            parent_id = overlay.get(field)
+            if parent_id is not None and str(parent_id) not in hierarchy:
+                errors.append(f'elven-fighter-design class {class_key} {field} references unknown class {parent_id}')
+        skill_ids = []
+        for field in ('removeNatural', 'addNatural', 'selectedActions', 'cubics'):
+            skill_ids.extend(overlay.get(field, []))
+        for binding in overlay.get('bindings', {}).values():
+            if isinstance(binding, int):
+                skill_ids.append(binding)
+            elif isinstance(binding, dict):
+                skill_ids.extend(binding.values())
+        for talent in overlay.get('talents', []):
+            if isinstance(talent, int):
+                skill_ids.append(talent)
+        for skill_id in skill_ids:
+            if str(skill_id) not in source_ids:
+                errors.append(f'elven-fighter-design class {class_key} references unknown source skill {skill_id}')
+        for skill_key in overlay.get('weaponsBySkill', {}):
+            if skill_key not in source_ids:
+                errors.append(f'elven-fighter-design class {class_key} weapon predicate references unknown source skill {skill_key}')
+    for class_id in elf_design['songGroups']['classIds']:
+        if str(class_id) not in elf_classes:
+            errors.append(f'elven-fighter-design song group class {class_id} has no class overlay')
+    for group_key, group in elf_design['songGroups']['bindings'].items():
+        for skill_id in group['members']:
+            if str(skill_id) not in source_ids:
+                errors.append(f'elven-fighter-design song group {group_key} references unknown source skill {skill_id}')
     rosters = []
     roster_ids = set()
     roster_count = 0
@@ -86,7 +121,6 @@ def validate_core_source_records(root):
         rosters.append((roster_path, data))
     if errors:
         raise ValueError('\n'.join(sorted(errors)))
-    source_ids = set(source['skills'])
     for roster_path, data in rosters:
         for record in data:
             class_key = str(record['id'])
