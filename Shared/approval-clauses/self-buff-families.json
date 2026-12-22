@@ -24,7 +24,7 @@
           "fields": [
             "/sourceId",
             "/ownerDecision",
-            "/rankPercent"
+            "/rankPercentRef"
           ]
         }
       ],
@@ -59,7 +59,7 @@
           "fields": [
             "/sourceId",
             "/ownerDecision",
-            "/rankPercent"
+            "/rankPercentRef"
           ]
         }
       ],

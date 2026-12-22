@@ -8,6 +8,8 @@ from jsonschema import Draft202012Validator
 
 from approval_clauses import load_clause_index, validate_clause_index
 from design_query import class_query
+from progression_timeline import progression_timeline
+from skill_source import SkillSourceCatalog
 from design_resolver import resolve_design
 from source_records import validate_core_source_records
 
@@ -25,7 +27,15 @@ def build_contract(root=ROOT):
     design = resolve_design(root)
     clauses = load_clause_index(root)
     validate_clause_index(root, clauses)
+    catalog = SkillSourceCatalog(root)
+    audit = catalog.audit()
+    if audit['status'] != 'ok':
+        raise ValueError(f"Unresolved C6 source data: {audit['counts']}. Run skill_source.py audit.")
     fields = {}
+    stages = {}
+    # A target is stored once; projected fields contain only scoped clause IDs.
+    authority = {clause['id']: {k: v for k, v in clause.items() if k != 'id'}
+                 for clause in clauses['clauses']}
     resolved_count = 0
     mapped_count = 0
     unmapped_count = 0
@@ -34,7 +44,23 @@ def build_contract(root=ROOT):
         query = class_query(root, design, class_id, validated_clauses=clauses)
         mapped = query['provenance']['resolvedFieldClauseRefs']
         unmapped = query['provenance']['fieldCoverage']['unmappedFieldPointers']
-        fields[class_id] = {'mapped': mapped, 'unmapped': unmapped}
+        fields[class_id] = {
+            'mapped': {path: [ref['id'] for ref in refs] for path, refs in mapped.items()},
+            'unmapped': unmapped,
+        }
+        record = design['classes'][class_id]
+        if record['reviewed']:
+            # Export each milestone once. A class's ancestry orders the stages.
+            timeline = progression_timeline(design, class_id)['stages']
+            stage = timeline[-1]
+            stages[class_id] = {key: stage[key] for key in (
+                'reviewedClassMilestone', 'selectionTier', 'naturalAdded', 'naturalRemoved',
+                'talentOffers', 'evolutions')}
+            previous = design['classes'][str(timeline[-2]['classId'])] if len(timeline) > 1 else {}
+            for op, owner in [('slotsAdded', record), ('slotsRemoved', previous)]:
+                stages[class_id][op] = [f"/classes/{owner['id']}/slots/{owner['slots'].index(slot)}"
+                                        for slot in stage[op]]
+            stages[class_id]['unresolvedFields'] = unmapped
         resolved_count += query['provenance']['fieldCoverage']['resolvedFieldCount']
         mapped_count += len(mapped)
         unmapped_count += len(unmapped)
@@ -55,7 +81,10 @@ def build_contract(root=ROOT):
     }
     design_hash = hashlib.sha256(canonical_json(design).encode('utf-8')).hexdigest()
     return {
-        'schemaVersion': 1,
+        'schemaVersion': 2,
+        'clauseIndex': authority,
+        'sourceAudit': audit,
+        'progressionStages': stages,
         'contractId': 'interlude-of-the-storm-design',
         'readiness': {
             'designResolution': 'resolved',
@@ -76,14 +105,14 @@ def build_contract(root=ROOT):
         'canonicalInputs': [
             'Reference/interlude-c6/index.json', 'Reference/interlude-c6/skills/*.json',
             'Reference/fighter/*', 'Shared/source-acquisitions.json', 'Shared/class-hierarchy.json',
-            'Shared/*-design.json', 'Shared/global-design-rules.json',
+            'Shared/*-design.json', 'Shared/global-design-rules.json', 'Shared/fighter-composition.json',
             'Shared/skill-policy-overrides.json', 'Shared/fighter-reconciliation-rules.json',
             'Shared/self-buff-policy.json', 'Shared/tattoo-catalog.json',
             'Shared/approval-clauses/*.json',
             'Shared/schemas/class-hierarchy.schema.json',
             'Shared/schemas/source-acquisitions.schema.json',
             'Shared/schemas/knight-design.schema.json',
-            'Shared/schemas/fighter-reconciliation.schema.json',
+            'Shared/schemas/fighter-reconciliation.schema.json', 'Shared/schemas/fighter-composition.schema.json',
             'Shared/schemas/elven-fighter-design.schema.json',
             'Shared/schemas/legacy-class-roster.schema.json',
             'Shared/schemas/*-design.schema.json',
@@ -92,6 +121,7 @@ def build_contract(root=ROOT):
             'Shared/schemas/skill-policy-overrides.schema.json',
             'Shared/schemas/tattoo-catalog.schema.json',
             'HumanFighter/classes.json', 'DarkFighter/classes.json',
+            'HumanFighter/skills.tsv', 'DarkFighter/skills.tsv', 'fighter-gear.tsv',
         ],
         'compatibilityPaths': [
             'HumanFighter/', 'DarkFighter/', 'fighter-gear.tsv', 'PROGRESSION-TABLE.md',

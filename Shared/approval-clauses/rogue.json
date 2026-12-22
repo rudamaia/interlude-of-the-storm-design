@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "status": "pilot_authority_clauses",
-  "scope": "Esprit shared specialization and tier offers; selected-build output is not resolved by the current class query.",
+  "scope": "Shared Rogue controls, scoped Bleed extension, Esprit specialization and tier offers.",
   "clauses": [
     {
       "id": "decision:277:rogue-assassin-shared-weapon-inputs",
@@ -22,17 +22,16 @@
       "targets": [
         {
           "path": "Shared/rogue-design.json",
-          "pointer": "/approvedMainBarBindings",
+          "pointer": "/sharedControls",
           "fields": [
             "/decision",
-            "/classIds",
-            "/bindings",
+            "/baseBindings",
             "/weapons",
             "/independentCooldowns",
             "/acquisitionPredicatesPreserved",
             "/preserveExistingED",
             "/noAutomaticDescendantOverrides",
-            "/bleedAssassinNotApproved"
+            "/classIds"
           ]
         }
       ],
@@ -64,10 +63,13 @@
       "targets": [
         {
           "path": "Shared/rogue-design.json",
-          "pointer": "/approvedMainBarBindings",
+          "pointer": "/sharedControls/extensions/bleedHoldQ",
           "fields": [
-            "/bindings/7/Q/hold",
-            "/bleedAssassinNotApproved"
+            "/key",
+            "/mode",
+            "/skillId",
+            "/eligibleClassIds",
+            "/decisionByClass/7"
           ]
         }
       ],

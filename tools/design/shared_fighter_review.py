@@ -5,6 +5,7 @@ from collections import defaultdict
 from pathlib import Path
 
 import shared_registry as shared
+from offer_sets import resolve_offer_sets
 import shared_fighter_reconciliation as recon
 
 ROOT = shared.ROOT
@@ -132,18 +133,11 @@ def compile_review(root):
                    assassin["preserveEffectsCostsAndEligibility"] and
                    shared.read(root, "Shared/fighter-starter-design.json")["naturalDarkFighter"]["77"]["auxiliary"] is None,
                    "Assassin auxiliary override conflicts with starter binding")
-    main_bar = rogue["approvedMainBarBindings"]
-    shared.require(main_bar["decision"] == 277 and main_bar["classIds"] == [7,35] and
-                   main_bar["bindings"] == {"7":{"Q":{"tap":16,"hold":96},"W":{"tap":56,"hold":101}},
-                                             "35":{"Q":{"tap":16},"W":{"tap":56,"hold":101}}} and
-                   main_bar["independentCooldowns"] and main_bar["acquisitionPredicatesPreserved"] and
-                   main_bar["preserveExistingED"] and main_bar["noAutomaticDescendantOverrides"] and
-                   main_bar["bleedAssassinNotApproved"] and
-                   all(any(k.startswith(f"{sid}:") for k in resolved[str(cid)]["skills"])
-                       for cid, ids in [(7,[16,56,96,101]),(35,[16,56,101])] for sid in ids),
-                   "approved Rogue Q/W input mapping changed")
+    from rogue_controls import validate_rogue_controls
+    validate_rogue_controls(rogue, shared.read(root, "Shared/source-acquisitions.json"),
+                            shared.read(root, "Shared/elven-fighter-design.json"))
     rapid = rogue["approvedRapidShot"]
-    shared.require(rapid["decision"] == 278 and rapid["revision"] == 3 and rapid["conversionDecision"] == 303 and rapid["sourceRankBonusesPercent"] == [8,12] and rapid["stacksWithHaste"] and
+    shared.require(rapid["decision"] == 278 and rapid["revision"] == 3 and rapid["conversionDecision"] == 303 and rapid["canonicalRef"] == "self-buff-policy.json#fallbacks.99" and
                    rapid["bindings"] == {"7":{"D":{}},"35":{"D":{}}} and
                    rapid["requiresBow"] and rapid["naturalAcquisition"] and rapid["holdDEmpty"] and
                    rapid["noAutomaticDescendantOverrides"] and
@@ -152,7 +146,8 @@ def compile_review(root):
                            for x in shared.active_policies(registry, 115, int(cid))) for cid in resolved),
                    "approved Rapid Shot must preserve global Power Break exclusion")
     pair = shared.read(root, "Shared/global-design-rules.json")["rules"]["accuracyViciousStanceTalentPair"]
-    migration = rules["approvedTierMigrationPlan"]
+    migration = resolve_offer_sets(rules["approvedTierMigrationPlan"],
+                                   shared.read(root, "Shared/global-design-rules.json")["rules"])
     eligible = {int(cid) for cid, node in resolved.items()
                 if all(any(k.startswith(f"{sid}:") for k in node["skills"]) for sid in (256,312))}
     roots = {cid for cid in eligible if not (set(resolved[str(cid)]["chain"][:-1]) & eligible)}

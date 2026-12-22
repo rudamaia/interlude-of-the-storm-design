@@ -4,7 +4,7 @@ Use [START-HERE](../docs/maintenance/START-HERE.md) and the [authority map](../d
 
 Decision 256 applies globally. Source acquisition records are evidence, not playable grants. Canonical definitions are keyed by original skill ID; class eligibility, rank acquisition, input bindings and talent selection are separate records. Shared definitions may be referenced by any eligible class, including partial racial intersections. Unique records are additions, exclusions or explicit overrides with decision references. Resolve ancestry first, then eligibility and approved overrides; never silently grant a source skill or duplicate an effect. Tap/Hold cooldowns are independent (254). Natural combat passives are automatic where eligible. Preserve historical decisions and flag conflicts rather than guessing.
 
-Migration status: all thirteen family design records now have versioned structural schemas and are checked by the shared resolver validator. Their source coverage is not gameplay approval. The current [progression matrix](../PROGRESSION-TABLE.md) is generated from resolver output; the previous mixed historical snapshot is archived at [progression-table-legacy.md](../docs/history/progression-table-legacy.md). Legacy class rows still require reconciliation before runtime export.
+Use [fighter composition](fighter-composition.json) for reusable kit components and the [architecture guide](../docs/architecture/design-data-architecture.md) to choose where a change belongs.
 
 ## Current registries
 

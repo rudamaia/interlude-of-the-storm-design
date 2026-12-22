@@ -15,6 +15,22 @@ class SourceRecordTests(unittest.TestCase):
             'classes': 89, 'acquisitionClasses': 89, 'rosterClasses': 27, 'sourceSkillIds': 602,
         })
 
+    def test_discovered_family_schema_is_applied_to_matching_json(self):
+        from unittest.mock import patch
+        read_text = Path.read_text
+
+        def incomplete_rogue(path, *args, **kwargs):
+            raw = read_text(path, *args, **kwargs)
+            if path.name != 'rogue-design.json':
+                return raw
+            data = json.loads(raw)
+            del data['sharedControls']
+            return json.dumps(data)
+
+        with patch.object(Path, 'read_text', incomplete_rogue):
+            with self.assertRaisesRegex(ValueError, 'rogue-design.json.*sharedControls'):
+                validate_core_source_records(ROOT)
+
     def test_rejects_embedded_class_id_that_differs_from_its_identity_key(self):
         with tempfile.TemporaryDirectory() as temp:
             root = Path(temp)

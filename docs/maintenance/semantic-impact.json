@@ -3,13 +3,13 @@
   "purpose": "reverse_semantic_impact_map_for_approval_clause_projections",
   "meaning": "Affected classes and fields are the class-query projections that matched a clause scope, source identity, and resolved output pointer. This map is navigational evidence, not a runtime dependency graph or proof that every target field authorizes every value.",
   "summary": {
-    "clauses": 108,
-    "projectedClauses": 105,
+    "clauses": 109,
+    "projectedClauses": 106,
     "unprojectedClauses": 0,
     "policyOnlyClauses": 2,
     "supersededClauses": 1,
     "affectedClasses": 89,
-    "resolvedClassFieldLinks": 2380
+    "resolvedClassFieldLinks": 2382
   },
   "clauses": [
     {
@@ -1651,7 +1651,7 @@
           "fields": [
             "/sourceId",
             "/ownerDecision",
-            "/rankPercent"
+            "/rankPercentRef"
           ]
         }
       ],
@@ -1803,7 +1803,7 @@
           "fields": [
             "/sourceId",
             "/ownerDecision",
-            "/rankPercent"
+            "/rankPercentRef"
           ]
         }
       ],
@@ -3717,7 +3717,9 @@
           "fields": [
             "/decisions",
             "/bindings/D/tap",
-            "/bindings/D/hold"
+            "/bindings/D/hold",
+            "/bindingDecisions/D",
+            "/evolutions/1"
           ]
         }
       ],
@@ -3750,7 +3752,8 @@
           "pointer": "/darkOverrides/shillien",
           "fields": [
             "/decisions",
-            "/bindings/W"
+            "/bindings/W",
+            "/bindingDecisions/W"
           ]
         }
       ],
@@ -3783,7 +3786,9 @@
           "pointer": "/darkOverrides/shillien",
           "fields": [
             "/decisions",
-            "/bindings/E"
+            "/bindings/E",
+            "/bindingDecisions/E",
+            "/evolutions/0"
           ]
         }
       ],
@@ -3814,7 +3819,8 @@
           "pointer": "/darkOverrides/shillien",
           "fields": [
             "/decisions",
-            "/bindings/R"
+            "/bindings/R",
+            "/bindingDecisions/R"
           ]
         }
       ],
@@ -3847,7 +3853,10 @@
           "pointer": "/darkOverrides/templar",
           "fields": [
             "/decision",
-            "/E"
+            "/E",
+            "/inheritFrom",
+            "/inheritKeys",
+            "/primaryDecisionRef"
           ]
         }
       ],
@@ -5291,10 +5300,13 @@
       "targets": [
         {
           "path": "Shared/rogue-design.json",
-          "pointer": "/approvedMainBarBindings",
+          "pointer": "/sharedControls/extensions/bleedHoldQ",
           "fields": [
-            "/bindings/7/Q/hold",
-            "/bleedAssassinNotApproved"
+            "/key",
+            "/mode",
+            "/skillId",
+            "/eligibleClassIds",
+            "/decisionByClass/7"
           ]
         }
       ],
@@ -5316,17 +5328,16 @@
       "targets": [
         {
           "path": "Shared/rogue-design.json",
-          "pointer": "/approvedMainBarBindings",
+          "pointer": "/sharedControls",
           "fields": [
             "/decision",
-            "/classIds",
-            "/bindings",
+            "/baseBindings",
             "/weapons",
             "/independentCooldowns",
             "/acquisitionPredicatesPreserved",
             "/preserveExistingED",
             "/noAutomaticDescendantOverrides",
-            "/bleedAssassinNotApproved"
+            "/classIds"
           ]
         }
       ],
@@ -6084,7 +6095,7 @@
           "fields": [
             "/classId",
             "/tier",
-            "/approvedOffers",
+            "/canonicalOfferSetRef",
             "/retireOfferIds",
             "/state",
             "/preserveNaturalPassives"
@@ -6115,7 +6126,7 @@
           "fields": [
             "/classId",
             "/tier",
-            "/approvedOffers",
+            "/canonicalOfferSetRef",
             "/retireOfferIds",
             "/state",
             "/preserveNaturalPassives"
@@ -6146,7 +6157,7 @@
           "fields": [
             "/classId",
             "/tier",
-            "/approvedOffers",
+            "/canonicalOfferSetRef",
             "/retireOfferIds",
             "/state",
             "/preserveNaturalPassives"
@@ -6534,7 +6545,8 @@
             "/bindings",
             "/weaponRequirement",
             "/retireAtClassIds",
-            "/rationale"
+            "/rationale",
+            "/classOverrides"
           ]
         }
       ],
@@ -7154,6 +7166,34 @@
             "/talents/0",
             "/talents/1",
             "/talents/2"
+          ]
+        }
+      ]
+    },
+    {
+      "clauseId": "decision:297:elf-rogue-bleed-q-hold",
+      "decision": 297,
+      "approvalKind": "owner_directed",
+      "targets": [
+        {
+          "path": "Shared/elven-fighter-design.json",
+          "pointer": "/classes/22/rogueControlDelta",
+          "fields": [
+            "/decision",
+            "/classId",
+            "/extensionRef",
+            "/slotOrder"
+          ]
+        }
+      ],
+      "projectionStatus": "projected",
+      "supersededBy": [],
+      "affectedClasses": [
+        {
+          "classId": 22,
+          "resolvedFieldPointers": [
+            "/slots/4/id",
+            "/slots/5/id"
           ]
         }
       ]
@@ -8306,13 +8346,10 @@
           "path": "Shared/archer-design.json",
           "pointer": "/humanOverrides/bowProgression",
           "fields": [
+            "/classIds",
             "/decision",
-            "/sharedBindings/Q",
             "/sharedBindings/D",
-            "/selectedActions",
-            "/overrides/9/W",
-            "/overrides/92/W",
-            "/overrides/92/E"
+            "/selectedActions"
           ]
         }
       ],
@@ -8345,11 +8382,16 @@
           "pointer": "/shared/bowProgression",
           "fields": [
             "/classIds",
+            "/decision",
             "/bindings",
             "/evolution",
             "/thirdClassOnly",
+            "/thirdProfessionClassIds",
+            "/darkHoldQ",
             "/excludedSourceIds",
-            "/independentCooldown"
+            "/independentCooldown",
+            "/weaponRequirement",
+            "/weaponGatedActionIds"
           ]
         }
       ],
@@ -8612,13 +8654,8 @@
           "path": "Shared/global-design-rules.json",
           "pointer": "/rules/rapidShotSourceRestoration",
           "fields": [
-            "/decision",
-            "/sourceId",
-            "/rankPercent",
-            "/bowRequired",
-            "/operation",
-            "/stacksWithHaste",
-            "/doesNotReapproveOtherFallbackTuning"
+            "/canonicalRef",
+            "/bowRequired"
           ]
         },
         {
@@ -8626,7 +8663,7 @@
           "pointer": "/fallbacks/99",
           "fields": [
             "/operation",
-            "/magnitude/ranks",
+            "/magnitude/inherit",
             "/sourceEligibleClassIds",
             "/preserveSourceRankAndPredicates",
             "/suppression",
@@ -8639,8 +8676,7 @@
           "pointer": "/approvedRapidShot",
           "fields": [
             "/conversionDecision",
-            "/sourceRankBonusesPercent",
-            "/stacksWithHaste",
+            "/canonicalRef",
             "/ownerCorrectionDecision"
           ]
         }

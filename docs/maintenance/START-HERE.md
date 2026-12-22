@@ -9,6 +9,8 @@ Use [the authority map](authority-map.json) to choose an editable record and dis
 From the repository root:
 
 ```sh
+python3 tools/design/skill_query.py --skill-id 96 --class-id 7 --rank 1
+python3 tools/design/design_query.py --class-id 106 --include-timeline
 python3 tools/design/context_index.py --check
 python3 tools/design/context_index.py --skill 99
 python3 tools/design/context_index.py --class 92
@@ -22,6 +24,7 @@ For a connector-only session, use the routing table below and fetch the relevant
 
 | Question | First read |
 |---|---|
+| Shared kits, equipment and offer groups | `Shared/fighter-composition.json` |
 | Current shared rules and exclusions | `Shared/global-design-rules.json` |
 | Archer shots, resources, selected Hawk Eye | `Shared/approval-clauses/archer.json` and `Shared/archer-design.json` |
 | Rogue / Assassin controls and Rapid Shot | `Shared/rogue-design.json` |
@@ -30,7 +33,7 @@ For a connector-only session, use the routing table below and fetch the relevant
 | Elf class overrides | `Shared/elven-fighter-design.json` |
 | Original skill identity/effects | `Reference/interlude-c6/index.json`, then the indicated skill shard |
 | Original acquisition and ancestry | `Shared/source-acquisitions.json`, `Shared/class-hierarchy.json` |
-| Why a design changed | Relevant section of `docs/history/decisions.md`; for the Archer 299–303 and Aura/self-buff 202/203/292/303 pilots, use the matching file in `Shared/approval-clauses/` and run its validator |
+| Why a design changed | Matching `Shared/approval-clauses/` records and `docs/history/decisions.md` |
 | Architecture and migration work | `docs/architecture/design-data-architecture.md` |
 
 ## Work and finish
@@ -44,8 +47,6 @@ For a connector-only session, use the routing table below and fetch the relevant
 
 The owner chose a single-branch workflow. `main` is the only working and publication branch; no project pull requests are used. Main-push validation and Pages deployment are the integration path. The PR validation workflow file is retained but is not part of the project's workflow.
 
-The design architecture provides navigation, freshness checks, a shared resolver, scoped authority projections and versioned schemas for family and policy records. One hundred and eight clauses over 128 targets cover natural passive inheritance/conversions, approved active slots, reviewed talent offers, global selection constraints, armor eligibility, Elf progression/songs, cooldown interactions and build-conditioned effects. Mapped Human Fighter and Dark Fighter kit fields carry scoped approval provenance, including the owner-delegated Dark Fighter descendants. Decision 303 projects Rapid Shot's natural passive identity only to its source-eligible classes. The generated projection map reports 2,231 of 2,235 fields mapped across 89 classes (99.8%); the four unmapped pointers are Dark Fighter starter action identities. The coverage report ties them to decision 239, which leaves their exact bindings subject to Human binding reconciliation. They are explicit unresolved authority fields, not silent gaps. The [semantic impact map](semantic-impact.json) links clauses to resolved class fields and marks policy-only and superseded clauses; the Adventurer Esprit offer is explicit as a tier-25 offer inherited from Treasure Hunter. Lineage 2 acquisition evidence establishes where Esprit exists in the source tree; decision 195 establishes the approved talent offers and their levels. The non-wiki class query and wiki consume the same resolved records. The [progression matrix](../../PROGRESSION-TABLE.md) is generated from that resolver, lists reviewed rows and separates source-only class identities; CI checks its freshness. The previous table is preserved as a labeled historical snapshot. The design contract lists the four unresolved bindings and keeps runtime export disabled pending implementation mappings and runtime validation. See the [architecture plan](../architecture/design-data-architecture.md) and [audit](../architecture/2026-12-21-consistency-audit.md) for the boundaries and evidence.
-
-The versioned [implementation design contract](../implementation/design-contract.json) contains the resolved snapshot, field-to-clause links, open field pointers and preserved compatibility paths. It is schema-checked in CI and explicitly marked non-exportable for runtime until approval coverage and runtime mappings/validation are complete.
+See the [composition diagram and contract v2 guide](../architecture/design-data-architecture.md) for source limits, class deltas and implementation pointers. Use [generated coverage](approval-coverage.json) for current gaps.
 
 `handoff.md` preserves older session snapshots. Its historical “current” labels are not current state or authority over applicable approved records.

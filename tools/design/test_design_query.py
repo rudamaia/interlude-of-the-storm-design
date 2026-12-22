@@ -467,6 +467,35 @@ class DesignQueryTests(unittest.TestCase):
                         if pointer.startswith('/buildEffects/') for ref in group]
                 self.assertIn(decisions, {ref['decision'] for ref in refs})
 
+    def test_talent_selection_allows_at_most_one_choice_per_ancestry_tier(self):
+        with self.assertRaisesRegex(ValueError, 'one talent.*per selection tier'):
+            self.query('92', ['330', '431'])
+        with self.assertRaisesRegex(ValueError, 'duplicates'):
+            self.query('92', ['330', '330'])
+        with self.assertRaisesRegex(ValueError, 'not offered'):
+            self.query('92', ['999999'])
+
+    def test_query_can_include_compact_progression_timeline(self):
+        query = class_query(ROOT, self.design, '92', validated_clauses=self.clauses,
+                            include_timeline=True)
+        timeline = query['progressionTimeline']
+        self.assertEqual(timeline['classId'], 92)
+        self.assertEqual([stage['classId'] for stage in timeline['stages']], [0, 7, 9, 92])
+        self.assertTrue(all('slotsAdded' in stage and 'naturalAdded' in stage
+                            for stage in timeline['stages']))
+        self.assertTrue(all('choices' in group for stage in timeline['stages']
+                            for group in stage['talentOffers']))
+        for stage in timeline['stages']:
+            for acquisition in stage['sourceAcquisitions']:
+                self.assertTrue(acquisition['sourceRowRefs'])
+                self.assertEqual(len(acquisition['ranks']), len(acquisition['sourceRowRefs']))
+                for rank, ref in zip(acquisition['ranks'], acquisition['sourceRowRefs']):
+                    _, owner, index = ref.rsplit('/', 2)
+                    self.assertEqual(owner, str(stage['classId']))
+                    row = self.design['classes'][owner]['sourceRows'][int(index)]
+                    self.assertEqual(row[:3], [int(acquisition['skillId']), rank, acquisition['sourceLevel']])
+        self.assertNotIn('mobaUnlockLevel', str(timeline))
+
     def test_unknown_class_is_not_guessed(self):
         with self.assertRaisesRegex(KeyError, 'Unknown class ID: 99999'):
             self.query('99999')

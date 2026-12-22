@@ -6,9 +6,10 @@ from pathlib import Path
 from approval_clauses import (load_clause_index, matching_clause_refs,
                                unprojected_clause_refs, validate_clause_index)
 from design_resolver import read, resolve_design
+from progression_timeline import progression_timeline
 
 
-def class_query(root, design, class_id, validated_clauses=None, selected_talent_ids=None):
+def class_query(root, design, class_id, validated_clauses=None, selected_talent_ids=None, include_timeline=False):
     """Return one resolved class with source locators and authority limits."""
     root = Path(root)
     cid = str(class_id)
@@ -18,8 +19,17 @@ def class_query(root, design, class_id, validated_clauses=None, selected_talent_
     if cid not in design['classes']:
         raise KeyError(f'Unknown class ID: {class_id}')
     resolved = design['classes'][cid]
-    available_talents = {talent for ancestor_id in resolved.get('ancestry', [cid])
-                         for talent in design['classes'][str(ancestor_id)].get('talents', [])}
+    talent_tiers = {}
+    offer_decisions = {}
+    for ancestor_id in resolved.get('ancestry', [cid]):
+        ancestor = design['classes'][str(ancestor_id)]
+        tier = ancestor.get('tier')
+        for talent in ancestor.get('talents', []):
+            talent_tiers.setdefault(str(talent), set()).add(tier)
+        for offer in ancestor.get('talentOffers', []):
+            offer_decisions[offer['sourceSkillId']] = offer['decision']
+            talent_tiers.setdefault(str(offer['sourceSkillId']), set()).add(offer['tier'])
+    available_talents = set(talent_tiers)
     if selected_talent_ids is None:
         selected = None
     else:
@@ -29,41 +39,51 @@ def class_query(root, design, class_id, validated_clauses=None, selected_talent_
         unknown = set(selected) - available_talents
         if unknown:
             raise ValueError(f'Talent choices are not offered in this class ancestry: {sorted(unknown)}')
+        selected_tiers = {}
+        for talent_id in selected:
+            for tier in talent_tiers[talent_id]:
+                selected_tiers.setdefault(tier, []).append(talent_id)
+        conflicts = {tier: ids for tier, ids in selected_tiers.items() if len(ids) > 1}
+        if conflicts:
+            detail = ', '.join(f'tier {tier}: {sorted(ids)}' for tier, ids in
+                            sorted(conflicts.items(), key=lambda pair: (pair[0] is None, pair[0] or 0)))
+            raise ValueError(f'At most one talent may be selected per selection tier across class ancestry ({detail})')
     build_effects = []
     if selected is not None:
         rogue = read(root, 'Shared/rogue-design.json')
-        if '171' in selected:
-            specialization = rogue['talentSpecializations']['esprit']
-            applicable = 291 if int(cid) in (36, 37) else 195
+        specialization = rogue['talentSpecializations']['esprit']
+        if str(specialization['sourceId']) in selected:
+            applicable = offer_decisions.get(specialization['sourceId'], specialization['decisions'][0])
             build_effects.append({
                 'kind': 'talent_specialization', 'decision': applicable,
-                'sourceSkillIds': [171], 'selected': True,
+                'sourceSkillIds': [specialization['sourceId']], 'selected': True,
                 'specialization': specialization,
             })
         knight = read(root, 'Shared/knight-design.json')
         judgment = knight['humanOverrides']['judgmentComposition']
-        if '401' in selected and int(cid) in judgment['classIds']:
+        if str(judgment['sourceSkillId']) in selected and int(cid) in judgment['classIds']:
             build_effects.append({
                 'kind': 'skill_composite', 'decision': judgment['decision'],
                 'sourceSkillIds': [judgment['sourceSkillId'], judgment['hostSkillId']],
                 'selected': True, 'effect': judgment['effect'],
             })
-        if '313' in selected and int(cid) in (9, 92):
-            archer = read(root, 'Shared/archer-design.json')
-            snipe = archer['shared']['snipeRangeReview']
+        archer = read(root, 'Shared/archer-design.json')['shared']
+        snipe = archer['snipeRangeReview']
+        if str(snipe['sourceId']) in selected and int(cid) in snipe['classIds']:
             range_rule = read(root, 'Shared/global-design-rules.json')['rules']['talentRangeAmplification']
             build_effects.append({
-                'kind': 'talent_range_constraint', 'decision': 273,
-                'sourceSkillIds': [313], 'selected': True,
+                'kind': 'talent_range_constraint', 'decision': snipe['approvedDecision'],
+                'sourceSkillIds': [snipe['sourceId']], 'selected': True,
                 'additionalAttackRange': range_rule['snipeAdditionalAttackRange'],
                 'additionalSkillCastRange': range_rule['snipeAdditionalSkillCastRange'],
                 'preserveNaturalRange': snipe['retainsNaturalArcherRange'],
             })
-        if '431' in selected and int(cid) == 92:
-            archery = read(root, 'Shared/archer-design.json')['shared']['archerySpecialization']
+        archery = archer['archerySpecialization']
+        if str(archery['sourceId']) in selected and any(
+                entry['classId'] == int(cid) for entry in archery['approvedTalentOffers']):
             build_effects.append({
-                'kind': 'talent_range_constraint', 'decision': 267,
-                'sourceSkillIds': [431], 'selected': True,
+                'kind': 'talent_range_constraint', 'decision': archery['decision'],
+                'sourceSkillIds': [archery['sourceId']], 'selected': True,
                 'additionalAttackRange': 0, 'additionalSkillCastRange': 0,
                 'naturalRangeContributionMultiplier': archery['naturalRangeContributionMultiplier'],
             })
@@ -109,7 +129,7 @@ def class_query(root, design, class_id, validated_clauses=None, selected_talent_
     for index, effect in enumerate(build_effects):
         for source_index, source_id in enumerate(effect.get('sourceSkillIds', [])):
             add_field_refs(f'/buildEffects/{index}/sourceSkillIds/{source_index}', source_id)
-    return {
+    result = {
         'schemaVersion': 1,
         'classId': int(cid),
         'resolved': resolved,
@@ -117,6 +137,8 @@ def class_query(root, design, class_id, validated_clauses=None, selected_talent_
             'selectionStatus': 'not_supplied' if selected is None else 'provided',
             'selectedTalentIds': selected,
             'availableTalentIds': sorted(available_talents),
+            'availableTalentTiers': {talent_id: sorted((tier for tier in tiers if tier is not None))
+                                     for talent_id, tiers in sorted(talent_tiers.items())},
             'effects': build_effects,
         },
         'provenance': {
@@ -145,18 +167,24 @@ def class_query(root, design, class_id, validated_clauses=None, selected_talent_
                        'build effects are conditional on supplied talent selections; this query does not certify implementation readiness.'),
         },
     }
+    if include_timeline:
+        result['progressionTimeline'] = (progression_timeline(design, cid)
+                                        if resolved.get('reviewed') else None)
+    return result
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--class-id', type=int, required=True)
     parser.add_argument('--selected-talent', type=str, action='append', default=None)
+    parser.add_argument('--include-timeline', action='store_true')
     parser.add_argument('--root', type=Path, default=Path(__file__).resolve().parents[2])
     args = parser.parse_args()
     design = resolve_design(args.root)
     try:
-        result = class_query(args.root, design, args.class_id, selected_talent_ids=args.selected_talent)
-    except KeyError as error:
+        result = class_query(args.root, design, args.class_id, selected_talent_ids=args.selected_talent,
+                             include_timeline=args.include_timeline)
+    except (KeyError, ValueError) as error:
         parser.error(str(error))
     print(json.dumps(result, ensure_ascii=False, indent=2))
 

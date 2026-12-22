@@ -13,7 +13,20 @@ class DesignContractTests(unittest.TestCase):
         rendered = render_contract(ROOT)
         self.assertEqual(rendered, (ROOT / 'docs/implementation/design-contract.json').read_text(encoding='utf-8'))
         contract = json.loads(rendered)
-        self.assertEqual(contract['schemaVersion'], 1)
+        self.assertEqual(contract['schemaVersion'], 2)
+        audit = contract['sourceAudit']
+        self.assertEqual(audit['counts']['matchedRows'], audit['counts']['acquisitionRows'])
+        self.assertEqual(audit['counts']['uniqueSkillIds'], 602)
+        classes = contract['resolvedDesign']['classes']
+        self.assertEqual(set(contract['progressionStages']), {k for k, v in classes.items() if v['reviewed']})
+        for class_id, stage in contract['progressionStages'].items():
+            for pointer in stage['slotsAdded'] + stage['slotsRemoved']:
+                _, _, owner, _, index = pointer.split('/')
+                ancestry = [cid for cid in classes[class_id]['ancestry'] if classes[cid]['reviewed']]
+                self.assertEqual(owner, class_id if pointer in stage['slotsAdded'] else ancestry[-2])
+                self.assertIn('key', classes[owner]['slots'][int(index)])
+            for refs in contract['classFieldAuthority'][class_id]['mapped'].values():
+                self.assertTrue(set(refs) <= contract['clauseIndex'].keys())
         self.assertEqual(contract['coverage']['classes'], 89)
         self.assertEqual(contract['validatedSourceRecords'], {
             'classes': 89, 'acquisitionClasses': 89, 'rosterClasses': 27, 'sourceSkillIds': 602,

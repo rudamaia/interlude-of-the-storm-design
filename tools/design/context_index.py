@@ -27,14 +27,14 @@ SKILL_SINGLE = {'skillId', 'sourceId', 'sourceSkillId', 'linkedActiveSourceId',
 SKILL_LIST = {'skillIds', 'sourceIds', 'componentSourceIds', 'retireOfferIds',
               'retireLegacyIds', 'naturalIds', 'selectedTalentIds',
               'approvedConversionIds', 'unchangedIds', 'excludedSourceIds',
-              'stacksWithProviderIds', 'thirdClassOnly'}
+              'stacksWithProviderIds', 'thirdClassOnly', 'excludedNaturalIds', 'singleWeaponActions', 'sourceSkillIds'}
 CLASS_SINGLE = {'classId', 'earlierClassId', 'retainedClassId', 'rootClassId',
                 'sourceAcquiringClassId', 'classExcluded'}
 CLASS_LIST = {'classIds', 'eligible', 'sourceEligibleClassIds', 'approvedClasses',
               'acquiringClassIds', 'reviewedClassIds', 'excludedClassIds',
               'eligibleRootClassIds', 'activeClassIds', 'sourceClassIds',
               'sourceAcquiringClassIds', 'approvedTalentClasses',
-              'retireAtClassIds', 'dualArmorExceptionClassIds'}
+              'retireAtClassIds', 'dualArmorExceptionClassIds', 'eligibleClassIds'}
 SKILL_MAPS = {'fallbacks', 'overrides', 'naturalDarkFighter'}
 EXPLICIT_PATH = re.compile(
     r'(?:Shared|Reference|tools|docs|HumanFighter|DarkFighter|wiki|\.github)/'
@@ -57,7 +57,9 @@ def role(path):
     if path.startswith('Reference/') or path in (
             'Shared/source-acquisitions.json', 'Shared/class-hierarchy.json'):
         return 'source_evidence'
-    if path.startswith(('HumanFighter/', 'DarkFighter/')) or path == 'PROGRESSION-TABLE.md':
+    if path in ('PROGRESSION-TABLE.md', 'docs/implementation/design-contract.json'):
+        return 'generated_design_view'
+    if path.startswith(('HumanFighter/', 'DarkFighter/')):
         return 'legacy_design_input'
     if path.startswith('Shared/'):
         return 'derived_audit' if Path(path).name in GENERATED_SHARED else 'design_reference'
@@ -241,6 +243,18 @@ def make_index(root=ROOT):
         if path == 'Shared/elven-fighter-design.json':
             for cid in data['classes']:
                 classes[cid]['refs'].append([path_ids[path], '/classes/' + pointer_part(cid)])
+        if path == 'Shared/fighter-composition.json':
+            for cid in data['rosterTemplates']:
+                classes[cid]['refs'].append([path_ids[path], '/rosterTemplates/' + cid])
+            for name, model in data['templates'].items():
+                base = '/templates/' + pointer_part(name)
+                for i, slot in enumerate(model.get('slots', [])):
+                    skill(slot['id'])['refs'].append([path_ids[path], f'{base}/slots/{i}/id'])
+                for i, sid in enumerate(model.get('natural', [])):
+                    skill(sid)['refs'].append([path_ids[path], f'{base}/natural/{i}'])
+            for name, ids in data['naturalGroups'].items():
+                for i, sid in enumerate(ids):
+                    skill(sid)['refs'].append([path_ids[path], f'/naturalGroups/{pointer_part(name)}/{i}'])
         class_paths = set()
         for namespace, entity_id, pointer in typed_references(data):
             if namespace == 'skill':

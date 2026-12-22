@@ -934,3 +934,7 @@ The owner requested an architecture review to reduce contradictory data, repeate
 
 ### Decision 304 — Insufficient MP during segmented song and dance sequences (owner approved option A)
 If the caster cannot pay for the next song or dance segment, stop before that segment. Preserve buffs and MP charges from completed segments; do not charge MP or apply an effect for the unaffordable, unstarted segment; do not attempt later segments. Applies to the shared segmented song/dance sequence under decisions 213 and 297.
+
+### Design tooling maintenance — shared composition and contract v2
+
+The [architecture guide](../architecture/design-data-architecture.md) records how existing decisions are composed and traced. This migration adds no gameplay approval.

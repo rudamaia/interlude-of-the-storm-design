@@ -1254,7 +1254,11 @@
         ],
         "sharedHold": false,
         "freedMainBarSlot": "unassigned pending review",
-        "inheritedLevel15SelectedPassives": "global-design-rules.json#rules.accuracyViciousStanceTalentPair.sharedOfferSets.warriorLevel15"
+        "inheritedLevel15SelectedPassives": "global-design-rules.json#rules.accuracyViciousStanceTalentPair.sharedOfferSets.warriorLevel15",
+        "classIds": [
+          3,
+          89
+        ]
       }
     },
     "duelist": {

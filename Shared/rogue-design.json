@@ -11,307 +11,111 @@
   "shared": [
     {
       "skillId": 16,
-      "name": "Mortal Blow",
-      "eligible": [
-        7,
-        22,
-        35
-      ],
-      "firstLevel": {
-        "7": 20,
-        "22": 20,
-        "35": 20
-      },
       "kind": "active",
       "designStatus": "approved",
       "rule": "Weapon-dependent dagger blow"
     },
     {
       "skillId": 27,
-      "name": "Unlock",
-      "eligible": [
-        7,
-        22,
-        35
-      ],
-      "firstLevel": {
-        "7": 20,
-        "22": 20,
-        "35": 20
-      },
       "kind": "active",
       "designStatus": "review",
       "rule": "Unlock applicability"
     },
     {
       "skillId": 56,
-      "name": "Power Shot",
-      "eligible": [
-        7,
-        22,
-        35
-      ],
-      "firstLevel": {
-        "7": 20,
-        "22": 20,
-        "35": 20
-      },
       "kind": "active",
       "designStatus": "approved",
       "rule": "Bow attack"
     },
     {
       "skillId": 96,
-      "name": "Bleed",
-      "eligible": [
-        7,
-        22,
-        35
-      ],
-      "firstLevel": {
-        "7": 24,
-        "22": 24,
-        "35": 24
-      },
       "kind": "active",
-      "designStatus": "approved for Human Rogue only",
-      "rule": "Natural Bleed on Hold Q (277); Assassin/Elf not approved"
+      "designStatus": "approved in scoped extension",
+      "rule": "Use the extension for playable grants. Eligibility is source evidence only.",
+      "canonicalRef": "rogue-design.json#sharedControls.extensions.bleedHoldQ"
     },
     {
       "skillId": 99,
-      "name": "Rapid Shot",
-      "eligible": [
-        7,
-        22,
-        35
-      ],
-      "firstLevel": {
-        "7": 32,
-        "22": 32,
-        "35": 32
-      },
       "kind": "passive",
       "designStatus": "approved natural passive under owner correction 303",
-      "rule": "Bow-only natural passive at original +8/+12% ranks, no MP/input; stacks with Haste (1086).",
+      "rule": "Use the canonical fallback for the operation, ranks and stacking policy.",
       "canonicalRef": "self-buff-policy.json#fallbacks.99"
     },
     {
       "skillId": 101,
-      "name": "Stun Shot",
-      "eligible": [
-        7,
-        22,
-        35
-      ],
-      "firstLevel": {
-        "7": 36,
-        "22": 36,
-        "35": 36
-      },
       "kind": "active",
       "designStatus": "approved",
-      "rule": "Natural Stunning Shot on Hold W for Human Rogue and Assassin (277)"
+      "rule": "Shared Hold W control",
+      "canonicalRef": "rogue-design.json#sharedControls.baseBindings.W.hold"
     },
     {
       "skillId": 111,
-      "name": "Ultimate Evasion",
-      "eligible": [
-        7,
-        22,
-        35
-      ],
-      "firstLevel": {
-        "7": 28,
-        "22": 28,
-        "35": 28
-      },
       "kind": "active",
       "designStatus": "excluded",
       "rule": "Decision 230"
     },
     {
       "skillId": 113,
-      "name": "Long Shot",
-      "eligible": [
-        7,
-        22,
-        35
-      ],
-      "firstLevel": {
-        "7": 20,
-        "22": 20,
-        "35": 20
-      },
       "kind": "passive",
       "designStatus": "approved",
       "rule": "Natural bow range; decision 209"
     },
     {
       "skillId": 169,
-      "name": "Quick Step",
-      "eligible": [
-        7,
-        22,
-        35
-      ],
-      "firstLevel": {
-        "7": 28,
-        "22": 28,
-        "35": 28
-      },
       "kind": "passive",
       "designStatus": "approved",
       "rule": "Natural movement speed; specialization doubles contribution where approved"
     },
     {
       "skillId": 171,
-      "name": "Esprit",
-      "eligible": [
-        7,
-        22,
-        35
-      ],
-      "firstLevel": {
-        "7": 36,
-        "22": 36,
-        "35": 36
-      },
       "kind": "passive",
       "designStatus": "approved",
       "rule": "Running recovery; talent eligibility varies"
     },
     {
       "skillId": 173,
-      "name": "Acrobatics",
-      "eligible": [
-        7,
-        22,
-        35
-      ],
-      "firstLevel": {
-        "7": 20,
-        "22": 20,
-        "35": 20
-      },
       "kind": "passive",
       "designStatus": "review",
       "rule": "Fall damage applicability"
     },
     {
       "skillId": 195,
-      "name": "Breath Boost",
-      "eligible": [
-        7,
-        22,
-        35
-      ],
-      "firstLevel": {
-        "7": 20,
-        "22": 20,
-        "35": 20
-      },
       "kind": "passive",
       "designStatus": "review",
       "rule": "Breath mechanic applicability"
     },
     {
       "skillId": 198,
-      "name": "Boost Evasion",
-      "eligible": [
-        7,
-        22,
-        35
-      ],
-      "firstLevel": {
-        "7": 24,
-        "22": 24,
-        "35": 24
-      },
       "kind": "passive",
       "designStatus": "approved",
       "rule": "Natural evasion; specialization doubles contribution where approved"
     },
     {
       "skillId": 208,
-      "name": "Bow Mastery",
-      "eligible": [
-        7,
-        22,
-        35
-      ],
-      "firstLevel": {
-        "7": 20,
-        "22": 20,
-        "35": 20
-      },
       "kind": "passive",
       "designStatus": "approved",
       "rule": "Bow P.Atk; specialization doubles contribution where approved"
     },
     {
       "skillId": 209,
-      "name": "Dagger Mastery",
-      "eligible": [
-        7,
-        22,
-        35
-      ],
-      "firstLevel": {
-        "7": 20,
-        "22": 20,
-        "35": 20
-      },
       "kind": "passive",
       "designStatus": "approved",
       "rule": "Dagger P.Atk; specialization doubles contribution where approved"
     },
     {
       "skillId": 225,
-      "name": "Acrobatic Move",
-      "eligible": [
-        7,
-        22,
-        35
-      ],
-      "firstLevel": {
-        "7": 28,
-        "22": 28,
-        "35": 28
-      },
       "kind": "passive",
       "designStatus": "approved",
       "rule": "Running evasion; talent eligibility varies"
     },
     {
       "skillId": 233,
-      "name": "Light Armor Mastery",
-      "eligible": [
-        7,
-        22,
-        35
-      ],
-      "firstLevel": {
-        "7": 20,
-        "22": 20,
-        "35": 20
-      },
       "kind": "passive",
       "designStatus": "approved",
       "rule": "Light armor P.Def and evasion; talent doubles P.Def only"
     },
     {
       "skillId": 256,
-      "name": "Accuracy",
-      "eligible": [
-        7,
-        22,
-        35
-      ],
-      "firstLevel": {
-        "7": 24,
-        "22": 24,
-        "35": 24
-      },
       "kind": "passive",
       "designStatus": "approved selected passive; reviewed tier migration and balance approved",
       "rule": "Selected level-15 passive under 279/280; no MP or action slot; consolidated magnitude in global-design-rules.",
@@ -319,17 +123,6 @@
     },
     {
       "skillId": 312,
-      "name": "Vicious Stance",
-      "eligible": [
-        7,
-        22,
-        35
-      ],
-      "firstLevel": {
-        "7": 20,
-        "22": 20,
-        "35": 20
-      },
       "kind": "passive",
       "designStatus": "approved selected passive; reviewed tier migration and balance approved",
       "rule": "Selected level-15 passive under 279/280; no MP or action slot; consolidated magnitude in global-design-rules.",
@@ -338,209 +131,12 @@
   ],
   "partialAndUnique": [
     {
-      "skillId": 4,
-      "name": "Dash",
-      "eligible": [
-        7
-      ],
-      "firstLevel": {
-        "7": 20
-      }
-    },
-    {
-      "skillId": 137,
-      "name": "Critical Chance",
-      "eligible": [
-        7,
-        22
-      ],
-      "firstLevel": {
-        "7": 28,
-        "22": 32
-      }
-    },
-    {
-      "skillId": 148,
-      "name": "Vital Force",
-      "eligible": [
-        7
-      ],
-      "firstLevel": {
-        "7": 24
-      }
-    },
-    {
-      "skillId": 168,
-      "name": "Boost Attack Speed",
-      "eligible": [
-        7
-      ],
-      "firstLevel": {
-        "7": 36
-      }
-    },
-    {
-      "skillId": 193,
-      "name": "Critical Power",
-      "eligible": [
-        7,
-        35
-      ],
-      "firstLevel": {
-        "7": 24,
-        "35": 24
-      }
-    },
-    {
-      "skillId": 15,
-      "name": "Charm",
-      "eligible": [
-        22
-      ],
-      "firstLevel": {
-        "22": 20
-      }
-    },
-    {
-      "skillId": 21,
-      "name": "Poison Recovery",
-      "eligible": [
-        22
-      ],
-      "firstLevel": {
-        "22": 24
-      }
-    },
-    {
-      "skillId": 58,
-      "name": "Elemental Heal",
-      "eligible": [
-        22
-      ],
-      "firstLevel": {
-        "22": 20
-      }
-    },
-    {
-      "skillId": 61,
-      "name": "Cure Bleeding",
-      "eligible": [
-        22
-      ],
-      "firstLevel": {
-        "22": 24
-      }
-    },
-    {
-      "skillId": 77,
-      "name": "Attack Aura",
-      "eligible": [
-        22,
-        35
-      ],
-      "firstLevel": {
-        "22": 28,
-        "35": 28
-      }
-    },
-    {
-      "skillId": 91,
-      "name": "Defense Aura",
-      "eligible": [
-        22,
-        35
-      ],
-      "firstLevel": {
-        "22": 20,
-        "35": 20
-      }
-    },
-    {
-      "skillId": 102,
-      "name": "Entangle",
-      "eligible": [
-        22
-      ],
-      "firstLevel": {
-        "22": 36
-      }
-    },
-    {
-      "skillId": 230,
-      "name": "Sprint",
-      "eligible": [
-        22
-      ],
-      "firstLevel": {
-        "22": 32
-      }
-    },
-    {
-      "skillId": 2,
-      "name": "Confusion",
-      "eligible": [
-        35
-      ],
-      "firstLevel": {
-        "35": 24
-      }
-    },
-    {
-      "skillId": 70,
-      "name": "Drain Health",
-      "eligible": [
-        35
-      ],
-      "firstLevel": {
-        "35": 20
-      }
-    },
-    {
-      "skillId": 105,
-      "name": "Freezing Strike",
-      "eligible": [
-        35
-      ],
-      "firstLevel": {
-        "35": 36
-      }
-    },
-    {
       "skillId": 115,
-      "name": "Power Break",
-      "eligible": [
-        35
-      ],
-      "firstLevel": {
-        "35": 32
-      },
       "designStatus": "excluded globally",
       "decision": 278
-    },
-    {
-      "skillId": 129,
-      "name": "Poison",
-      "eligible": [
-        35
-      ],
-      "firstLevel": {
-        "35": 20
-      }
-    },
-    {
-      "skillId": 223,
-      "name": "Sting",
-      "eligible": [
-        35
-      ],
-      "firstLevel": {
-        "35": 24
-      }
     }
   ],
   "unresolved": [
-    "Shared active slot layout",
-    "Elf design approval",
     "Verify source XML and runtime formulas"
   ],
   "inheritedSource": "Shared/resolved-source-trees.json",
@@ -556,7 +152,7 @@
         256,
         312
       ],
-      "mainBarRef": "rogue-design.json#approvedMainBarBindings.bindings.7",
+      "mainBarRef": "rogue-design.json#sharedControls",
       "talentOfferSetRef": "global-design-rules.json#rules.accuracyViciousStanceTalentPair.sharedOfferSets.rogueLevel15"
     },
     "darkElf": {
@@ -577,26 +173,16 @@
         "status": "not approved for Assassin; 226 pertains only to Bladedancer/Spectral Dancer; 240 pertains to Palus Knight"
       },
       "auxiliaryBindingsRef": "rogue-design.json#approvedAuxiliaryBindings.assassin",
-      "mainBarRef": "rogue-design.json#approvedMainBarBindings.bindings.35",
+      "mainBarRef": "rogue-design.json#sharedControls",
       "talentOfferSetRef": "global-design-rules.json#rules.accuracyViciousStanceTalentPair.sharedOfferSets.rogueLevel15"
     },
     "elf": {
       "classId": 22,
-      "status": "source eligibility only; design not approved"
+      "status": "Reviewed class delta in elven-fighter-design.json#classes.22",
+      "mainBarRef": "rogue-design.json#sharedControls"
     }
   },
   "talentConflicts": [],
-  "proposedSharedBindings": {
-    "status": "Q/W/D approved; shared toggle inputs retired under 280; reviewed tier migration complete",
-    "Q": {
-      "tap": 16,
-      "hold": 96
-    },
-    "W": {
-      "tap": 56,
-      "hold": 101
-    }
-  },
   "controlConflicts": [],
   "precedenceNotes": [
     "Decision 254 supersedes shared cooldown wording in class pages; no extra shared cooldown.",
@@ -927,45 +513,6 @@
     "availabilityReviewStatus": "selected passive pair; balance and reviewed tier migration approved; runtime pending",
     "hawkEyePassiveDecision": 302
   },
-  "approvedMainBarBindings": {
-    "decision": 277,
-    "classIds": [
-      7,
-      35
-    ],
-    "bindings": {
-      "7": {
-        "Q": {
-          "tap": 16,
-          "hold": 96
-        },
-        "W": {
-          "tap": 56,
-          "hold": 101
-        }
-      },
-      "35": {
-        "Q": {
-          "tap": 16
-        },
-        "W": {
-          "tap": 56,
-          "hold": 101
-        }
-      }
-    },
-    "weapons": {
-      "16": "Dagger",
-      "56": "Bow",
-      "96": "Dagger",
-      "101": "Bow"
-    },
-    "independentCooldowns": true,
-    "acquisitionPredicatesPreserved": true,
-    "preserveExistingED": true,
-    "noAutomaticDescendantOverrides": true,
-    "bleedAssassinNotApproved": true
-  },
   "approvedRapidShot": {
     "decision": 278,
     "option": "A",
@@ -1005,11 +552,6 @@
     "conversionDecision": 303,
     "canonicalRef": "self-buff-policy.json#fallbacks.99",
     "inheritedByEligibleDescendants": true,
-    "sourceRankBonusesPercent": [
-      8,
-      12
-    ],
-    "stacksWithHaste": true,
     "ownerCorrectionDecision": 303
   },
   "approvedToggleTalentTierPlan": {
@@ -1109,6 +651,48 @@
       "approvedMagnitudeRef": "global-design-rules.json#rules.passiveConversions.approvedMagnitudes.312",
       "balanceDecision": 284,
       "suppressionRef": "self-buff-policy.json#fallbacks.312"
+    }
+  },
+  "sharedControls": {
+    "decision": 277,
+    "classIds": [
+      7,
+      22,
+      35
+    ],
+    "baseBindings": {
+      "Q": {
+        "tap": 16
+      },
+      "W": {
+        "tap": 56,
+        "hold": 101
+      }
+    },
+    "weapons": {
+      "16": "Dagger",
+      "56": "Bow",
+      "96": "Dagger",
+      "101": "Bow"
+    },
+    "independentCooldowns": true,
+    "acquisitionPredicatesPreserved": true,
+    "preserveExistingED": true,
+    "noAutomaticDescendantOverrides": true,
+    "extensions": {
+      "bleedHoldQ": {
+        "key": "Q",
+        "mode": "hold",
+        "skillId": 96,
+        "eligibleClassIds": [
+          7,
+          22
+        ],
+        "decisionByClass": {
+          "7": 277,
+          "22": 297
+        }
+      }
     }
   }
 }

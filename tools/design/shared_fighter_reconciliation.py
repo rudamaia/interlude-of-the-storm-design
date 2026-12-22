@@ -4,6 +4,7 @@ from collections import Counter
 from pathlib import Path
 
 import shared_registry as shared
+from offer_sets import resolve_offer_sets
 
 ROOT = shared.ROOT
 OUTPUT = Path("Shared/fighter-reconciliation-audit.json")
@@ -51,7 +52,10 @@ def compile_reconciliation(root):
     replacements = {(r["classId"], r["legacyVacancyId"]): r for r in replacements_list}
     shared.require(len(replacements) == len(replacements_list), "duplicate replacement vacancy")
     seen = set()
-    migrated_offers = {x["classId"]: x["approvedOffers"] for x in rules["approvedTierMigrationPlan"].get("approvedReviews", []) + rules["approvedTierMigrationPlan"].get("additionalEffectFamilyReviews", [])}
+    plan = resolve_offer_sets(rules["approvedTierMigrationPlan"],
+                              shared.read(root, "Shared/global-design-rules.json")["rules"])
+    migrated_offers = {item["classId"]: item["approvedOffers"]
+                       for item in plan["approvedReviews"] + plan["additionalEffectFamilyReviews"]}
     for (cid, old), r in replacements.items():
         choice = r["choice"]
         ids = choice_source_ids(choice)

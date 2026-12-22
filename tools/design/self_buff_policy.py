@@ -2,10 +2,67 @@
 from pathlib import Path
 import json
 from collections import Counter
+from decimal import Decimal, InvalidOperation
+import xml.etree.ElementTree as ET
+from skill_source import SkillSourceCatalog
 ROOT = Path(__file__).resolve().parents[2]
 
 def load(root=ROOT):
-    return json.loads((root/'Shared/self-buff-policy.json').read_text())
+    root=Path(root)
+    policy=json.loads((root/'Shared/self-buff-policy.json').read_text())
+    inherited=[(sid,entry) for sid,entry in policy.get('fallbacks',{}).items()
+               if isinstance(entry.get('magnitude'),dict) and 'inherit' in entry['magnitude']]
+    if not inherited:
+        return policy
+    catalog=SkillSourceCatalog(root)
+    for fallback_id,entry in inherited:
+        magnitude=entry['magnitude']
+        inherit=magnitude['inherit']
+        source_id=inherit.get('sourceId')
+        if str(source_id) != fallback_id:
+            raise ValueError(f'Fallback {fallback_id} cannot inherit ranks from a different skill')
+        source=catalog.get(source_id)
+        xml_source=catalog.get_xml(source_id)
+        if source.get('status') != 'found' or xml_source.get('status') != 'found':
+            raise ValueError(f'Fallback {fallback_id} inherited source ID {source_id} is missing or ambiguous')
+        try:
+            node=ET.fromstring(xml_source['xml'])
+        except ET.ParseError as exc:
+            raise ValueError(f'Fallback {fallback_id} source XML is invalid') from exc
+        xml_levels=node.attrib.get('levels')
+        if xml_levels != str(source['levels']):
+            raise ValueError(f'Fallback {fallback_id} source level count differs between XML and catalog')
+        table=inherit.get('table')
+        tables=[element for element in node.iter('table') if element.attrib.get('name')==table]
+        if len(tables) != 1:
+            raise ValueError(f'Fallback {fallback_id} source table {table!r} must occur exactly once in active XML')
+        raw=(tables[0].text or '').split()
+        catalog_raw=source['tables'].get(table)
+        if not raw or raw != catalog_raw:
+            raise ValueError(f'Fallback {fallback_id} source table is missing, commented out, or differs from extracted XML')
+        if len(raw) != int(xml_levels):
+            raise ValueError(f'Fallback {fallback_id} source table length differs from source skill levels')
+        if inherit.get('transform') != 'multiplierToPercentBonus':
+            raise ValueError(f'Fallback {fallback_id} has an unsupported source transform')
+        ranks=[]
+        try:
+            for value in raw:
+                bonus=(Decimal(value)-Decimal(1))*Decimal(100)
+                if bonus != bonus.to_integral_value():
+                    raise ValueError(f'Fallback {fallback_id} multiplier {value!r} does not yield a whole percent bonus')
+                ranks.append(int(bonus))
+        except InvalidOperation as exc:
+            raise ValueError(f'Fallback {fallback_id} source table contains a nonnumeric multiplier') from exc
+        magnitude.pop('inherit')
+        magnitude['ranks']=ranks
+        magnitude['legacy']=list(ranks)
+    for operation in policy['rules']['explicitOwnerOperationRestoration'].values():
+        if isinstance(operation, dict) and 'rankPercentRef' in operation:
+            sid = str(operation['sourceId'])
+            if operation.pop('rankPercentRef') != f'#/fallbacks/{sid}/magnitude':
+                raise ValueError(f'Invalid magnitude reference for {sid}')
+            operation['rankPercent'] = policy['fallbacks'][sid]['magnitude']['ranks']
+    return policy
 
 def suppression_pairs(policy, source_skill_ids):
     """Validate and read exact exclusions from the canonical policy data.

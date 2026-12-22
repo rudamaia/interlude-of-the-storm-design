@@ -538,7 +538,30 @@
       "excludedSourceIds": [
         24
       ],
-      "independentCooldown": true
+      "independentCooldown": true,
+      "decision": 299,
+      "thirdProfessionClassIds": [
+        92,
+        102,
+        109
+      ],
+      "darkHoldQ": {
+        "classIds": [
+          37,
+          109
+        ],
+        "abilityRef": "#uniqueEffects.fatalCounter"
+      },
+      "weaponRequirement": "Bow",
+      "weaponGatedActionIds": [
+        19,
+        24,
+        101,
+        313,
+        314,
+        343,
+        354
+      ]
     },
     "resourceSourceEligibility": {
       "303": {
@@ -960,7 +983,6 @@
     "bowProgression": {
       "decision": 298,
       "sharedBindings": {
-        "Q": 19,
         "D": {
           "tap": 417,
           "hold": 313
@@ -969,20 +991,10 @@
       "selectedActions": [
         313
       ],
-      "overrides": {
-        "9": {
-          "W": 101
-        },
-        "92": {
-          "W": {
-            "tap": 101,
-            "hold": 343
-          },
-          "E": {
-            "hold": 354
-          }
-        }
-      }
+      "classIds": [
+        9,
+        92
+      ]
     }
   },
   "darkOverrides": {

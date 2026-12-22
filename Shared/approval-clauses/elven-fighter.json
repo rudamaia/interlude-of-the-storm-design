@@ -669,6 +669,43 @@
           ]
         }
       ]
+    },
+    {
+      "id": "decision:297:elf-rogue-bleed-q-hold",
+      "decision": 297,
+      "approvalKind": "owner_directed",
+      "historyHeading": "Decision 297 — Elf kit coverage and shared song rules",
+      "scope": {
+        "classIds": [
+          22
+        ],
+        "sourceSkillIds": [
+          16,
+          96
+        ]
+      },
+      "targets": [
+        {
+          "path": "Shared/elven-fighter-design.json",
+          "pointer": "/classes/22/rogueControlDelta",
+          "fields": [
+            "/decision",
+            "/classId",
+            "/extensionRef",
+            "/slotOrder"
+          ]
+        }
+      ],
+      "supersedes": [],
+      "resolvedOutputs": [
+        {
+          "pointerPattern": "/slots/*/id",
+          "sourceSkillIds": [
+            16,
+            96
+          ]
+        }
+      ]
     }
   ]
 }

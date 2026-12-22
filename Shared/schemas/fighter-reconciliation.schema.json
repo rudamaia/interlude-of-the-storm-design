@@ -71,11 +71,13 @@
           "type": "array",
           "items": {
             "type": "object",
-            "required": ["classId", "tier", "state", "approvedOffers", "decision", "preserveNaturalPassives"],
+            "required": ["classId", "tier", "state", "decision", "preserveNaturalPassives"],
+            "oneOf": [{"required": ["approvedOffers"]}, {"required": ["canonicalOfferSetRef"]}],
             "properties": {
               "classId": { "type": "integer", "minimum": 0 },
               "tier": { "type": "integer", "minimum": 1 },
               "state": { "const": "approved" },
+              "canonicalOfferSetRef": { "type": "string", "minLength": 1 },
               "approvedOffers": { "type": "array", "items": { "type": "integer", "minimum": 0 }, "uniqueItems": true },
               "decision": { "type": "integer", "minimum": 1 },
               "preserveNaturalPassives": { "type": "boolean" }

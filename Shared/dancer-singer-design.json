@@ -701,23 +701,23 @@
     },
     "groups": {
       "fighter": [
-        "Dance of Fury",
-        "Dance of Fire",
-        "Dance of Warrior",
-        "Dance of Inspiration"
+        275,
+        274,
+        271,
+        272
       ],
       "sustain": [
-        "Dance of Vampire"
+        310
       ],
       "mage": [
-        "Dance of Concentration",
-        "Dance of Mystic",
-        "Dance of Siren"
+        276,
+        273,
+        365
       ],
       "defense": [
-        "Dance of Protection",
-        "Dance of Earth Guard",
-        "Dance of Aqua Guard"
+        311,
+        309,
+        307
       ]
     },
     "excluded": [
@@ -737,19 +737,19 @@
       "canonicalRef": "self-buff-policy.json#classOverrides.dancerAuraSlots"
     },
     "layout": {
-      "Q": "Arrest",
-      "W": "Hex",
+      "Q": 402,
+      "W": 122,
       "E": {
-        "tap": "Sting",
-        "hold": "Demonic Blade Dance + Poison"
+        "tap": 223,
+        "hold": 408
       },
       "D": {
-        "tap": "Freezing Strike",
-        "hold": "Drain Health"
+        "tap": 105,
+        "hold": 70
       },
       "R": {
-        "tap": "Dance of Medusa",
-        "hold": "Dance of Shadows"
+        "tap": 367,
+        "hold": 366
       }
     },
     "talents": {
@@ -857,6 +857,16 @@
         "overlapping casts",
         "numeric validation"
       ]
+    },
+    "groupKeys": {
+      "1": "fighter",
+      "2": "sustain",
+      "3": "mage",
+      "4": "defense"
+    },
+    "displayLabels": {
+      "408": "Demonic Blade Dance + Poison",
+      "366": "Dance of Shadows"
     }
   },
   "pending": [

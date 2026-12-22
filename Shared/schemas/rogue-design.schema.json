@@ -47,463 +47,57 @@
         "shared": {
           "type": "array",
           "items": {
-            "anyOf": [
-              {
-                "type": "object",
-                "properties": {
-                  "skillId": {
-                    "type": "integer"
-                  },
-                  "name": {
-                    "type": "string"
-                  },
-                  "eligible": {
-                    "type": "array",
-                    "items": {
-                      "type": "integer"
-                    }
-                  },
-                  "firstLevel": {
-                    "type": "object",
-                    "properties": {
-                      "7": {
-                        "type": "integer"
-                      },
-                      "22": {
-                        "type": "integer"
-                      },
-                      "35": {
-                        "type": "integer"
-                      }
-                    },
-                    "required": [
-                      "7",
-                      "22",
-                      "35"
-                    ],
-                    "additionalProperties": false
-                  },
-                  "kind": {
-                    "type": "string"
-                  },
-                  "designStatus": {
-                    "type": "string"
-                  },
-                  "rule": {
-                    "type": "string"
-                  }
-                },
-                "required": [
-                  "skillId",
-                  "name",
-                  "eligible",
-                  "firstLevel",
-                  "kind",
-                  "designStatus",
-                  "rule"
-                ],
-                "additionalProperties": false
+            "type": "object",
+            "properties": {
+              "skillId": {
+                "type": "integer"
               },
-              {
-                "type": "object",
-                "properties": {
-                  "skillId": {
-                    "type": "integer"
-                  },
-                  "name": {
-                    "type": "string"
-                  },
-                  "eligible": {
-                    "type": "array",
-                    "items": {
-                      "type": "integer"
-                    }
-                  },
-                  "firstLevel": {
-                    "type": "object",
-                    "properties": {
-                      "7": {
-                        "type": "integer"
-                      },
-                      "22": {
-                        "type": "integer"
-                      },
-                      "35": {
-                        "type": "integer"
-                      }
-                    },
-                    "required": [
-                      "7",
-                      "22",
-                      "35"
-                    ],
-                    "additionalProperties": false
-                  },
-                  "kind": {
-                    "type": "string"
-                  },
-                  "designStatus": {
-                    "type": "string"
-                  },
-                  "rule": {
-                    "type": "string"
-                  },
-                  "canonicalRef": {
-                    "type": "string"
-                  }
-                },
-                "required": [
-                  "skillId",
-                  "name",
-                  "eligible",
-                  "firstLevel",
-                  "kind",
-                  "designStatus",
-                  "rule",
-                  "canonicalRef"
-                ],
-                "additionalProperties": false
+              "kind": {
+                "type": "string"
               },
-              {
-                "type": "object",
-                "properties": {
-                  "skillId": {
-                    "type": "integer"
-                  },
-                  "name": {
-                    "type": "string"
-                  },
-                  "eligible": {
-                    "type": "array",
-                    "items": {
-                      "type": "integer"
-                    }
-                  },
-                  "firstLevel": {
-                    "type": "object",
-                    "properties": {
-                      "7": {
-                        "type": "integer"
-                      },
-                      "22": {
-                        "type": "integer"
-                      },
-                      "35": {
-                        "type": "integer"
-                      }
-                    },
-                    "required": [
-                      "7",
-                      "22",
-                      "35"
-                    ],
-                    "additionalProperties": false
-                  },
-                  "kind": {
-                    "type": "string"
-                  },
-                  "designStatus": {
-                    "type": "string"
-                  },
-                  "rule": {
-                    "type": "string"
-                  },
-                  "approvedMagnitudeRef": {
-                    "type": "string"
-                  }
-                },
-                "required": [
-                  "skillId",
-                  "name",
-                  "eligible",
-                  "firstLevel",
-                  "kind",
-                  "designStatus",
-                  "rule",
-                  "approvedMagnitudeRef"
-                ],
-                "additionalProperties": false
+              "designStatus": {
+                "type": "string"
+              },
+              "rule": {
+                "type": "string"
+              },
+              "canonicalRef": {
+                "type": "string"
+              },
+              "approvedMagnitudeRef": {
+                "type": "string"
               }
-            ]
+            },
+            "required": [
+              "skillId",
+              "kind",
+              "designStatus",
+              "rule"
+            ],
+            "additionalProperties": false
           }
         },
         "partialAndUnique": {
           "type": "array",
           "items": {
-            "anyOf": [
-              {
-                "type": "object",
-                "properties": {
-                  "skillId": {
-                    "type": "integer"
-                  },
-                  "name": {
-                    "type": "string"
-                  },
-                  "eligible": {
-                    "type": "array",
-                    "items": {
-                      "type": "integer"
-                    }
-                  },
-                  "firstLevel": {
-                    "type": "object",
-                    "properties": {
-                      "7": {
-                        "type": "integer"
-                      }
-                    },
-                    "required": [
-                      "7"
-                    ],
-                    "additionalProperties": false
-                  }
-                },
-                "required": [
-                  "skillId",
-                  "name",
-                  "eligible",
-                  "firstLevel"
-                ],
-                "additionalProperties": false
+            "type": "object",
+            "properties": {
+              "skillId": {
+                "type": "integer"
               },
-              {
-                "type": "object",
-                "properties": {
-                  "skillId": {
-                    "type": "integer"
-                  },
-                  "name": {
-                    "type": "string"
-                  },
-                  "eligible": {
-                    "type": "array",
-                    "items": {
-                      "type": "integer"
-                    }
-                  },
-                  "firstLevel": {
-                    "type": "object",
-                    "properties": {
-                      "7": {
-                        "type": "integer"
-                      },
-                      "22": {
-                        "type": "integer"
-                      }
-                    },
-                    "required": [
-                      "7",
-                      "22"
-                    ],
-                    "additionalProperties": false
-                  }
-                },
-                "required": [
-                  "skillId",
-                  "name",
-                  "eligible",
-                  "firstLevel"
-                ],
-                "additionalProperties": false
+              "designStatus": {
+                "type": "string"
               },
-              {
-                "type": "object",
-                "properties": {
-                  "skillId": {
-                    "type": "integer"
-                  },
-                  "name": {
-                    "type": "string"
-                  },
-                  "eligible": {
-                    "type": "array",
-                    "items": {
-                      "type": "integer"
-                    }
-                  },
-                  "firstLevel": {
-                    "type": "object",
-                    "properties": {
-                      "7": {
-                        "type": "integer"
-                      },
-                      "35": {
-                        "type": "integer"
-                      }
-                    },
-                    "required": [
-                      "7",
-                      "35"
-                    ],
-                    "additionalProperties": false
-                  }
-                },
-                "required": [
-                  "skillId",
-                  "name",
-                  "eligible",
-                  "firstLevel"
-                ],
-                "additionalProperties": false
-              },
-              {
-                "type": "object",
-                "properties": {
-                  "skillId": {
-                    "type": "integer"
-                  },
-                  "name": {
-                    "type": "string"
-                  },
-                  "eligible": {
-                    "type": "array",
-                    "items": {
-                      "type": "integer"
-                    }
-                  },
-                  "firstLevel": {
-                    "type": "object",
-                    "properties": {
-                      "22": {
-                        "type": "integer"
-                      }
-                    },
-                    "required": [
-                      "22"
-                    ],
-                    "additionalProperties": false
-                  }
-                },
-                "required": [
-                  "skillId",
-                  "name",
-                  "eligible",
-                  "firstLevel"
-                ],
-                "additionalProperties": false
-              },
-              {
-                "type": "object",
-                "properties": {
-                  "skillId": {
-                    "type": "integer"
-                  },
-                  "name": {
-                    "type": "string"
-                  },
-                  "eligible": {
-                    "type": "array",
-                    "items": {
-                      "type": "integer"
-                    }
-                  },
-                  "firstLevel": {
-                    "type": "object",
-                    "properties": {
-                      "22": {
-                        "type": "integer"
-                      },
-                      "35": {
-                        "type": "integer"
-                      }
-                    },
-                    "required": [
-                      "22",
-                      "35"
-                    ],
-                    "additionalProperties": false
-                  }
-                },
-                "required": [
-                  "skillId",
-                  "name",
-                  "eligible",
-                  "firstLevel"
-                ],
-                "additionalProperties": false
-              },
-              {
-                "type": "object",
-                "properties": {
-                  "skillId": {
-                    "type": "integer"
-                  },
-                  "name": {
-                    "type": "string"
-                  },
-                  "eligible": {
-                    "type": "array",
-                    "items": {
-                      "type": "integer"
-                    }
-                  },
-                  "firstLevel": {
-                    "type": "object",
-                    "properties": {
-                      "35": {
-                        "type": "integer"
-                      }
-                    },
-                    "required": [
-                      "35"
-                    ],
-                    "additionalProperties": false
-                  }
-                },
-                "required": [
-                  "skillId",
-                  "name",
-                  "eligible",
-                  "firstLevel"
-                ],
-                "additionalProperties": false
-              },
-              {
-                "type": "object",
-                "properties": {
-                  "skillId": {
-                    "type": "integer"
-                  },
-                  "name": {
-                    "type": "string"
-                  },
-                  "eligible": {
-                    "type": "array",
-                    "items": {
-                      "type": "integer"
-                    }
-                  },
-                  "firstLevel": {
-                    "type": "object",
-                    "properties": {
-                      "35": {
-                        "type": "integer"
-                      }
-                    },
-                    "required": [
-                      "35"
-                    ],
-                    "additionalProperties": false
-                  },
-                  "designStatus": {
-                    "type": "string"
-                  },
-                  "decision": {
-                    "type": "integer"
-                  }
-                },
-                "required": [
-                  "skillId",
-                  "name",
-                  "eligible",
-                  "firstLevel",
-                  "designStatus",
-                  "decision"
-                ],
-                "additionalProperties": false
+              "decision": {
+                "type": "integer"
               }
-            ]
+            },
+            "required": [
+              "skillId",
+              "designStatus",
+              "decision"
+            ],
+            "additionalProperties": false
           }
         },
         "unresolved": {
@@ -629,11 +223,15 @@
                 },
                 "status": {
                   "type": "string"
+                },
+                "mainBarRef": {
+                  "type": "string"
                 }
               },
               "required": [
                 "classId",
-                "status"
+                "status",
+                "mainBarRef"
               ],
               "additionalProperties": false
             }
@@ -647,52 +245,6 @@
         },
         "talentConflicts": {
           "type": "array"
-        },
-        "proposedSharedBindings": {
-          "type": "object",
-          "properties": {
-            "status": {
-              "type": "string"
-            },
-            "Q": {
-              "type": "object",
-              "properties": {
-                "tap": {
-                  "type": "integer"
-                },
-                "hold": {
-                  "type": "integer"
-                }
-              },
-              "required": [
-                "tap",
-                "hold"
-              ],
-              "additionalProperties": false
-            },
-            "W": {
-              "type": "object",
-              "properties": {
-                "tap": {
-                  "type": "integer"
-                },
-                "hold": {
-                  "type": "integer"
-                }
-              },
-              "required": [
-                "tap",
-                "hold"
-              ],
-              "additionalProperties": false
-            }
-          },
-          "required": [
-            "status",
-            "Q",
-            "W"
-          ],
-          "additionalProperties": false
         },
         "controlConflicts": {
           "type": "array"
@@ -1578,161 +1130,6 @@
           ],
           "additionalProperties": false
         },
-        "approvedMainBarBindings": {
-          "type": "object",
-          "properties": {
-            "decision": {
-              "type": "integer"
-            },
-            "classIds": {
-              "type": "array",
-              "items": {
-                "type": "integer"
-              }
-            },
-            "bindings": {
-              "type": "object",
-              "properties": {
-                "7": {
-                  "type": "object",
-                  "properties": {
-                    "Q": {
-                      "type": "object",
-                      "properties": {
-                        "tap": {
-                          "type": "integer"
-                        },
-                        "hold": {
-                          "type": "integer"
-                        }
-                      },
-                      "required": [
-                        "tap",
-                        "hold"
-                      ],
-                      "additionalProperties": false
-                    },
-                    "W": {
-                      "type": "object",
-                      "properties": {
-                        "tap": {
-                          "type": "integer"
-                        },
-                        "hold": {
-                          "type": "integer"
-                        }
-                      },
-                      "required": [
-                        "tap",
-                        "hold"
-                      ],
-                      "additionalProperties": false
-                    }
-                  },
-                  "required": [
-                    "Q",
-                    "W"
-                  ],
-                  "additionalProperties": false
-                },
-                "35": {
-                  "type": "object",
-                  "properties": {
-                    "Q": {
-                      "type": "object",
-                      "properties": {
-                        "tap": {
-                          "type": "integer"
-                        }
-                      },
-                      "required": [
-                        "tap"
-                      ],
-                      "additionalProperties": false
-                    },
-                    "W": {
-                      "type": "object",
-                      "properties": {
-                        "tap": {
-                          "type": "integer"
-                        },
-                        "hold": {
-                          "type": "integer"
-                        }
-                      },
-                      "required": [
-                        "tap",
-                        "hold"
-                      ],
-                      "additionalProperties": false
-                    }
-                  },
-                  "required": [
-                    "Q",
-                    "W"
-                  ],
-                  "additionalProperties": false
-                }
-              },
-              "required": [
-                "7",
-                "35"
-              ],
-              "additionalProperties": false
-            },
-            "weapons": {
-              "type": "object",
-              "properties": {
-                "16": {
-                  "type": "string"
-                },
-                "56": {
-                  "type": "string"
-                },
-                "96": {
-                  "type": "string"
-                },
-                "101": {
-                  "type": "string"
-                }
-              },
-              "required": [
-                "16",
-                "56",
-                "96",
-                "101"
-              ],
-              "additionalProperties": false
-            },
-            "independentCooldowns": {
-              "type": "boolean"
-            },
-            "acquisitionPredicatesPreserved": {
-              "type": "boolean"
-            },
-            "preserveExistingED": {
-              "type": "boolean"
-            },
-            "noAutomaticDescendantOverrides": {
-              "type": "boolean"
-            },
-            "bleedAssassinNotApproved": {
-              "type": "boolean"
-            }
-          },
-          "required": [
-            "decision",
-            "classIds",
-            "bindings",
-            "weapons",
-            "independentCooldowns",
-            "acquisitionPredicatesPreserved",
-            "preserveExistingED",
-            "noAutomaticDescendantOverrides",
-            "bleedAssassinNotApproved"
-          ],
-          "additionalProperties": false
-        },
         "approvedRapidShot": {
           "type": "object",
           "properties": {
@@ -1876,15 +1273,6 @@
             "inheritedByEligibleDescendants": {
               "type": "boolean"
             },
-            "sourceRankBonusesPercent": {
-              "type": "array",
-              "items": {
-                "type": "integer"
-              }
-            },
-            "stacksWithHaste": {
-              "type": "boolean"
-            },
             "ownerCorrectionDecision": {
               "type": "integer"
             }
@@ -1907,8 +1295,6 @@
             "conversionDecision",
             "canonicalRef",
             "inheritedByEligibleDescendants",
-            "sourceRankBonusesPercent",
-            "stacksWithHaste",
             "ownerCorrectionDecision"
           ],
           "additionalProperties": false
@@ -2141,6 +1527,143 @@
             "312"
           ],
           "additionalProperties": false
+        },
+        "sharedControls": {
+          "type": "object",
+          "required": [
+            "decision",
+            "classIds",
+            "baseBindings",
+            "weapons",
+            "independentCooldowns",
+            "acquisitionPredicatesPreserved",
+            "preserveExistingED",
+            "noAutomaticDescendantOverrides",
+            "extensions"
+          ],
+          "properties": {
+            "decision": {
+              "const": 277
+            },
+            "classIds": {
+              "const": [
+                7,
+                22,
+                35
+              ]
+            },
+            "baseBindings": {
+              "type": "object",
+              "required": [
+                "Q",
+                "W"
+              ],
+              "properties": {
+                "Q": {
+                  "const": {
+                    "tap": 16
+                  }
+                },
+                "W": {
+                  "const": {
+                    "tap": 56,
+                    "hold": 101
+                  }
+                }
+              },
+              "additionalProperties": false
+            },
+            "weapons": {
+              "type": "object",
+              "required": [
+                "16",
+                "56",
+                "96",
+                "101"
+              ],
+              "properties": {
+                "16": {
+                  "const": "Dagger"
+                },
+                "56": {
+                  "const": "Bow"
+                },
+                "96": {
+                  "const": "Dagger"
+                },
+                "101": {
+                  "const": "Bow"
+                }
+              },
+              "additionalProperties": false
+            },
+            "independentCooldowns": {
+              "const": true
+            },
+            "acquisitionPredicatesPreserved": {
+              "const": true
+            },
+            "preserveExistingED": {
+              "const": true
+            },
+            "noAutomaticDescendantOverrides": {
+              "const": true
+            },
+            "extensions": {
+              "type": "object",
+              "required": [
+                "bleedHoldQ"
+              ],
+              "properties": {
+                "bleedHoldQ": {
+                  "type": "object",
+                  "required": [
+                    "key",
+                    "mode",
+                    "skillId",
+                    "eligibleClassIds",
+                    "decisionByClass"
+                  ],
+                  "properties": {
+                    "key": {
+                      "const": "Q"
+                    },
+                    "mode": {
+                      "const": "hold"
+                    },
+                    "skillId": {
+                      "const": 96
+                    },
+                    "eligibleClassIds": {
+                      "const": [
+                        7,
+                        22
+                      ]
+                    },
+                    "decisionByClass": {
+                      "type": "object",
+                      "required": [
+                        "7",
+                        "22"
+                      ],
+                      "properties": {
+                        "7": {
+                          "const": 277
+                        },
+                        "22": {
+                          "const": 297
+                        }
+                      },
+                      "additionalProperties": false
+                    }
+                  },
+                  "additionalProperties": false
+                }
+              },
+              "additionalProperties": false
+            }
+          },
+          "additionalProperties": false
         }
       },
       "required": [
@@ -2154,13 +1677,12 @@
         "inheritedSource",
         "reviewedOverrides",
         "talentConflicts",
-        "proposedSharedBindings",
         "controlConflicts",
         "precedenceNotes",
         "talentSpecializations",
         "resolvedControlConflicts",
         "approvedAuxiliaryBindings",
-        "approvedMainBarBindings",
+        "sharedControls",
         "approvedRapidShot",
         "approvedToggleTalentTierPlan",
         "passiveTalentEffects"

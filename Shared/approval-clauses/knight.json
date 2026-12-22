@@ -110,7 +110,9 @@
           "fields": [
             "/decisions",
             "/bindings/D/tap",
-            "/bindings/D/hold"
+            "/bindings/D/hold",
+            "/bindingDecisions/D",
+            "/evolutions/1"
           ]
         }
       ],
@@ -146,7 +148,8 @@
           "pointer": "/darkOverrides/shillien",
           "fields": [
             "/decisions",
-            "/bindings/W"
+            "/bindings/W",
+            "/bindingDecisions/W"
           ]
         }
       ],
@@ -182,7 +185,9 @@
           "pointer": "/darkOverrides/shillien",
           "fields": [
             "/decisions",
-            "/bindings/E"
+            "/bindings/E",
+            "/bindingDecisions/E",
+            "/evolutions/0"
           ]
         }
       ],
@@ -217,7 +222,8 @@
           "pointer": "/darkOverrides/shillien",
           "fields": [
             "/decisions",
-            "/bindings/R"
+            "/bindings/R",
+            "/bindingDecisions/R"
           ]
         }
       ],
@@ -252,7 +258,10 @@
           "pointer": "/darkOverrides/templar",
           "fields": [
             "/decision",
-            "/E"
+            "/E",
+            "/inheritFrom",
+            "/inheritKeys",
+            "/primaryDecisionRef"
           ]
         }
       ],
@@ -294,7 +303,8 @@
             "/bindings",
             "/weaponRequirement",
             "/retireAtClassIds",
-            "/rationale"
+            "/rationale",
+            "/classOverrides"
           ]
         }
       ],

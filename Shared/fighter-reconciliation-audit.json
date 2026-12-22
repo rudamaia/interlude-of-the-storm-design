@@ -373,11 +373,6 @@
     ],
     "approvedReviews": [
       {
-        "approvedOffers": [
-          256,
-          312,
-          169
-        ],
         "canonicalOfferSetRef": "global-design-rules.json#rules.accuracyViciousStanceTalentPair.sharedOfferSets.rogueLevel15",
         "chooseRetainedCount": 1,
         "classId": 7,
@@ -402,11 +397,6 @@
         "tier": 15
       },
       {
-        "approvedOffers": [
-          256,
-          312,
-          169
-        ],
         "canonicalOfferSetRef": "global-design-rules.json#rules.accuracyViciousStanceTalentPair.sharedOfferSets.rogueLevel15",
         "chooseRetainedCount": 1,
         "classId": 35,
@@ -431,11 +421,6 @@
         "tier": 15
       },
       {
-        "approvedOffers": [
-          256,
-          312,
-          211
-        ],
         "canonicalOfferSetRef": "global-design-rules.json#rules.accuracyViciousStanceTalentPair.sharedOfferSets.warriorLevel15",
         "chooseRetainedCount": 1,
         "classId": 1,

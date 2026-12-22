@@ -568,6 +568,43 @@
                 },
                 "independentCooldown": {
                   "type": "boolean"
+                },
+                "decision": {
+                  "type": "integer"
+                },
+                "thirdProfessionClassIds": {
+                  "type": "array",
+                  "items": {
+                    "type": "integer"
+                  }
+                },
+                "darkHoldQ": {
+                  "type": "object",
+                  "properties": {
+                    "classIds": {
+                      "type": "array",
+                      "items": {
+                        "type": "integer"
+                      }
+                    },
+                    "abilityRef": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "classIds",
+                    "abilityRef"
+                  ],
+                  "additionalProperties": false
+                },
+                "weaponRequirement": {
+                  "type": "string"
+                },
+                "weaponGatedActionIds": {
+                  "type": "array",
+                  "items": {
+                    "type": "integer"
+                  }
                 }
               },
               "required": [
@@ -576,7 +613,12 @@
                 "evolution",
                 "thirdClassOnly",
                 "excludedSourceIds",
-                "independentCooldown"
+                "independentCooldown",
+                "decision",
+                "thirdProfessionClassIds",
+                "darkHoldQ",
+                "weaponRequirement",
+                "weaponGatedActionIds"
               ],
               "additionalProperties": false
             },
@@ -1697,9 +1739,6 @@
                 "sharedBindings": {
                   "type": "object",
                   "properties": {
-                    "Q": {
-                      "type": "integer"
-                    },
                     "D": {
                       "type": "object",
                       "properties": {
@@ -1718,7 +1757,6 @@
                     }
                   },
                   "required": [
-                    "Q",
                     "D"
                   ],
                   "additionalProperties": false
@@ -1729,72 +1767,18 @@
                     "type": "integer"
                   }
                 },
-                "overrides": {
-                  "type": "object",
-                  "properties": {
-                    "9": {
-                      "type": "object",
-                      "properties": {
-                        "W": {
-                          "type": "integer"
-                        }
-                      },
-                      "required": [
-                        "W"
-                      ],
-                      "additionalProperties": false
-                    },
-                    "92": {
-                      "type": "object",
-                      "properties": {
-                        "W": {
-                          "type": "object",
-                          "properties": {
-                            "tap": {
-                              "type": "integer"
-                            },
-                            "hold": {
-                              "type": "integer"
-                            }
-                          },
-                          "required": [
-                            "tap",
-                            "hold"
-                          ],
-                          "additionalProperties": false
-                        },
-                        "E": {
-                          "type": "object",
-                          "properties": {
-                            "hold": {
-                              "type": "integer"
-                            }
-                          },
-                          "required": [
-                            "hold"
-                          ],
-                          "additionalProperties": false
-                        }
-                      },
-                      "required": [
-                        "W",
-                        "E"
-                      ],
-                      "additionalProperties": false
-                    }
-                  },
-                  "required": [
-                    "9",
-                    "92"
-                  ],
-                  "additionalProperties": false
+                "classIds": {
+                  "type": "array",
+                  "items": {
+                    "type": "integer"
+                  }
                 }
               },
               "required": [
+                "classIds",
                 "decision",
                 "sharedBindings",
-                "selectedActions",
-                "overrides"
+                "selectedActions"
               ],
               "additionalProperties": false
             }

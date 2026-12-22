@@ -1,6 +1,59 @@
-# Design data architecture and migration plan
+# Design data architecture
 
-**Date:** 21 December 2026. **Scope:** design documentation and its tooling, not Unity implementation. **Status:** design-side migration complete. All family overlays have versioned structural schemas, resolver consumers use shared output, the current progression matrix and wiki views are generated from that resolver, and the implementation contract records mapped authority and explicit gaps. Runtime implementation mapping and validation remain outside this repository. This document creates no new gameplay approval and does not ratify historical proposals.
+## Editing and reading the current design
+
+Start with one skill or class. Use the [authority map](../maintenance/authority-map.json) for ownership and the [tooling guide](../../tools/design/README.md) for regeneration and checks.
+
+```sh
+python3 tools/design/skill_query.py --skill-id 96 --class-id 7 --rank 1
+python3 tools/design/design_query.py --class-id 106 --include-timeline
+python3 tools/design/skill_source.py audit
+```
+
+```mermaid
+flowchart TD
+  C6["Pinned C6 XML and rank tables"] --> S["Skill ID and source rank"]
+  A["Acquisitions and ancestry"] --> S
+  S -->|explicit inheritance| P["Shared policy and scoped design changes"]
+  T["Shared kit templates and named offer sets"] --> R["Resolve each reviewed class"]
+  P --> R
+  L["Previous stage of this lineage"] -->|selected components| R
+  D["Class differences and approved evolutions"] --> R
+  R --> Q["Class, skill and progression queries"]
+  R --> W["Wiki and progression table"]
+  R --> H["Design contract v2"]
+  S -->|evidence| Q
+  S -->|coverage and digests| H
+  B["Scoped approval clauses"] --> Q
+  B -->|field references| H
+```
+
+| Edit once | Owner | How consumers use it |
+|---|---|---|
+| Original identity and ranks | `Reference/interlude-c6/` | Keep XML intact. Use a numeric ID and a 1-based rank. The catalog reports ambiguous or missing evidence. |
+| Original eligibility | `Shared/source-acquisitions.json` and `Shared/class-hierarchy.json` | Follow direct rows through ancestry. Preserve the original level and SP separately from MOBA milestones. |
+| Adaptation of an effect | Relevant `Shared/*-design.json` or `Shared/self-buff-policy.json` | Reference the original skill and record the approved differences. For an unchanged multiplier, `magnitude.inherit` names the source table and transformation. The loader checks the active XML and materializes the ranks. |
+| Shared equipment, abilities and offers | [Fighter composition](../../Shared/fighter-composition.json) and the referenced family records | Import the component needed by a class. A whole kit can come only from an earlier stage of its own ancestry. Older rosters still supply fields outside the templates. |
+| Class-specific behavior | Family bindings, extensions, reconciliation and Elf overrides | Apply a scoped delta. A binding replaces both gestures on a key unless the component explicitly extends it. Alternatives on one gesture require disjoint equipment or charge conditions. |
+| Why a field applies | `Shared/approval-clauses/` and decision history | Use the explicit field, source and class scopes. Follow supersession before editing an owner. |
+
+For example, follow `rogue-design.json#sharedControls` to the base gestures, weapon requirements and `extensions.bleedHoldQ`. The extension names the classes and decisions that grant it. The original acquisition table also lists Assassin. Acquisition alone cannot activate the extension. Compare the first query above with class 22 or 35.
+
+The catalog audit checks IDs and rank bounds for the acquisitions present in this repository. It cannot establish the completeness of the original game, authenticate retail behavior, or verify every historic server extract and database citation. The skill query preserves raw XML names and values for selected cost, power, range and timing fields. Missing fields imply no default. Legacy Fighter extracts remain separate evidence. Only explicitly modeled inheritance reads through to an effective MOBA value.
+
+## Implementation handoff v2
+
+[Design contract](../implementation/design-contract.json) · [Schema](../../Shared/schemas/design-contract.schema.json) · [Coverage and open pointers](../maintenance/approval-coverage.json) · [Impact by clause](../maintenance/semantic-impact.json)
+
+1. Check `schemaVersion` and `readiness`. A source-only class has no reviewed stage. Unity entity mapping and runtime validation remain separate work.
+2. Read `resolvedDesign.classes[id].ancestry` in order and look up each reviewed ID in `progressionStages`. Each stage appears once. Added and removed slot pointers are relative to `resolvedDesign`. Removals refer to the previous reviewed stage. Inspect its authority as well.
+3. Read class milestones separately from talent selection tiers. A null tier means this stage offers no choices. The timeline query adds original acquisition row references and tracks continued ranks. A slot change alone establishes no skill evolution.
+4. **Breaking change from v1.** `classFieldAuthority[id].mapped[path]` now holds clause IDs. Dereference each ID in `clauseIndex` to obtain its scope and targets. The field path is relative to the class. Keep unmapped fields unresolved, including the starter bindings under decision 239.
+5. Use `designHashSha256` for the canonical JSON of `resolvedDesign` only. Compare `sourceAudit.provenance` for the manifest, shard and acquisition digests. Rebuild the contract to check changes to authority or progression metadata.
+
+## Original architecture plan and rationale
+
+The following plan records the migration goals and baseline. The editing routes and v2 interface above describe the current implementation.
 
 ## Outcome
 
@@ -18,18 +71,6 @@ The [baseline audit](2026-12-21-consistency-audit.md) records concrete evidence 
 | Approved design | What has the owner approved for this adaptation? | Scoped definitions, grants, talents, bindings, overrides and decision clauses | Approval applies to particular fields and eligible classes. Proposals remain separate. |
 | Resolved design | What is the effective design for this class, stage and selection? | Deterministic shared resolver | Produce values together with provenance, exclusions and unresolved dependencies. Never silently resolve incompatible approvals. |
 | Projections | How do people, agents and implementation consumers inspect it? | Generated wiki data, indexes, documentation and versioned handoff | No independent game rules in a renderer or a generated index. |
-
-```mermaid
-flowchart TD
-  E["Pinned source evidence"] --> R["Shared design resolver"]
-  A["Approval clauses and scopes"] --> D["Canonical design records"]
-  D --> R
-  R --> W["Wiki and current documentation"]
-  R --> I["Agent queries and impact maps"]
-  R --> X["Implementation contract"]
-```
-
-This diagram is the target. Today `build_wiki.py` performs much of the resolution itself, and the new navigation index locates existing records rather than implementing this resolver.
 
 The pinned C6 server source is reproducible reference evidence. It is not, by itself, proof that every behavior exactly matches official retail. Record source confidence separately from owner approval.
 
@@ -172,12 +213,6 @@ The Archer pilot must include positive and negative cases: Power Shot evolves in
 Do not automatically convert hundreds of historical decisions in one pass. Use explicit migration coverage so partial progress cannot be mistaken for global consistency.
 
 `docs/implementation/design-contract.json` provides a versioned handoff with the resolved design, field-to-clause links, a coverage summary, unresolved field pointers, canonical input paths and preserved legacy compatibility paths. Its schema and freshness are checked in CI. All family and policy schemas plus cross-file identity checks run on every resolver call. `PROGRESSION-TABLE.md` is generated by `tools/design/progression_docs.py` from the same resolver; its freshness regression runs in the main-push test suite. The former matrix is archived under `docs/history/`. The contract explicitly reports `runtimeExportable: false`; runtime identity mappings and runtime validation are not certified by this artifact.
-
-### Migration completion record — 22 December 2026
-
-The family migration now has 108 validated approval clauses over 128 canonical targets. They project 2,231 of 2,235 resolved class fields (including five typed talent-offer pointers) across all 89 classes (99.8%): only four active slot identity pointers remain unmapped, all on the Dark Fighter starter. Decisions 2, 5, 6, 7, 9, 10, 14, delegated third-job decisions 17–19 and 25 project their exact Human Fighter fields. Decision 94 projects the delegated Dark Fighter descendant kits and natural passives; the four starter action identities remain explicitly unmapped under decision 239 until Human binding reconciliation. decision 303 projects Rapid Shot's natural passive identity only to its source-eligible classes. New projections cover approved Warlord Polearm Mastery, Knight Shield Mastery and Focus Mind, class-gated Reflect Damage and Judgment talent identities, and explicit Knight, Rogue, Archer, Bladedancer and Spectral Dancer offers. The generated coverage contract distinguishes missing projection from missing or rejected approval. The resolver now carries Esprit offers with tier and inherited-from lineage, so the Adventurer offer at tier 25 is directly projectable and selectable by the non-wiki class query. A versioned schema and cross-file reference validator now cover Elf class overlays and song groups under decisions 296/297.
-
-Stage 3 is complete for the current resolved model. The coverage generator accounts for 2,231 of 2,235 class-field projections and explicitly ties all four remaining pointers to decision 239's unresolved Human binding reconciliation. Source-only candidates in other family records remain evidence and do not enter resolved playable grants. Schema and cross-reference checks cover all family and policy records; approval clauses retain exact decision, target, output and scope links. The reverse semantic impact map is navigational authority evidence, not a runtime dependency graph. Stage 5's versioned contract includes all 89 resolved classes, canonical input paths, clause references, compatibility paths and unresolved pointers. Runtime IDs and runtime validation remain outside the design contract, so runtime export remains false. Resolver parity and existing gameplay decisions are preserved.
 
 ## 10. Keep the system proportionate
 

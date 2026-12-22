@@ -552,6 +552,13 @@
                     },
                     "inheritedLevel15SelectedPassives": {
                       "type": "string"
+                    },
+                    "classIds": {
+                      "type": "array",
+                      "uniqueItems": true,
+                      "items": {
+                        "type": "integer"
+                      }
                     }
                   },
                   "required": [
@@ -560,7 +567,8 @@
                     "decisions",
                     "sharedHold",
                     "freedMainBarSlot",
-                    "inheritedLevel15SelectedPassives"
+                    "inheritedLevel15SelectedPassives",
+                    "classIds"
                   ],
                   "additionalProperties": false
                 }

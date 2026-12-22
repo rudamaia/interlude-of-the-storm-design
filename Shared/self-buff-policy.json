@@ -95,22 +95,16 @@
       "attackAura": {
         "sourceId": 77,
         "ownerDecision": 202,
-        "rankPercent": [
-          8,
-          12
-        ],
         "manualBuffConvertedToNaturalPassive": true,
-        "explicitSuppressionProviderId": 1068
+        "explicitSuppressionProviderId": 1068,
+        "rankPercentRef": "#/fallbacks/77/magnitude"
       },
       "defenseAura": {
         "sourceId": 91,
         "ownerDecision": 203,
-        "rankPercent": [
-          8,
-          12
-        ],
         "manualBuffConvertedToNaturalPassive": true,
-        "explicitSuppressionProviderId": 1040
+        "explicitSuppressionProviderId": 1040,
+        "rankPercentRef": "#/fallbacks/91/magnitude"
       }
     },
     "provenanceAudit": {
@@ -1192,14 +1186,11 @@
       "gate": "natural",
       "magnitude": {
         "unit": "percent P.Atk",
-        "ranks": [
-          8,
-          12
-        ],
-        "legacy": [
-          8,
-          12
-        ]
+        "inherit": {
+          "sourceId": 77,
+          "table": "#rate",
+          "transform": "multiplierToPercentBonus"
+        }
       },
       "reason": "Owner decision 202 restores source-original 8/12% Attack Aura, natural sustainable self-buff and explicit nonstack only with Might 1068. Delegated #292 half-strength not individually approved.",
       "sourceEligibleClassIds": [
@@ -1257,14 +1248,11 @@
       "gate": "natural",
       "magnitude": {
         "unit": "percent P.Def",
-        "ranks": [
-          8,
-          12
-        ],
-        "legacy": [
-          8,
-          12
-        ]
+        "inherit": {
+          "sourceId": 91,
+          "table": "#rate",
+          "transform": "multiplierToPercentBonus"
+        }
       },
       "reason": "Owner decision 203 restores source-original 8/12% Defense Aura, natural sustainable self-buff and explicit nonstack only with Shield 1040. Delegated #292 half-strength not individually approved.",
       "sourceEligibleClassIds": [
@@ -1322,14 +1310,11 @@
       "gate": "natural",
       "magnitude": {
         "unit": "percent bow physical attack speed",
-        "ranks": [
-          8,
-          12
-        ],
-        "legacy": [
-          8,
-          12
-        ]
+        "inherit": {
+          "sourceId": 99,
+          "table": "#rate",
+          "transform": "multiplierToPercentBonus"
+        }
       },
       "reason": "Owner correction 303: preserve original +8/+12% with Bow; do not suppress under Haste; earlier halving and anti-stack were delegated extrapolations.",
       "sourceEligibleClassIds": [

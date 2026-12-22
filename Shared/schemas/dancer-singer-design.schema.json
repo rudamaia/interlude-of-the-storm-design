@@ -210,25 +210,29 @@
                 "fighter": {
                   "type": "array",
                   "items": {
-                    "type": "string"
+                    "type": "integer",
+                    "minimum": 1
                   }
                 },
                 "sustain": {
                   "type": "array",
                   "items": {
-                    "type": "string"
+                    "type": "integer",
+                    "minimum": 1
                   }
                 },
                 "mage": {
                   "type": "array",
                   "items": {
-                    "type": "string"
+                    "type": "integer",
+                    "minimum": 1
                   }
                 },
                 "defense": {
                   "type": "array",
                   "items": {
-                    "type": "string"
+                    "type": "integer",
+                    "minimum": 1
                   }
                 }
               },
@@ -303,19 +307,19 @@
               "type": "object",
               "properties": {
                 "Q": {
-                  "type": "string"
+                  "type": "integer"
                 },
                 "W": {
-                  "type": "string"
+                  "type": "integer"
                 },
                 "E": {
                   "type": "object",
                   "properties": {
                     "tap": {
-                      "type": "string"
+                      "type": "integer"
                     },
                     "hold": {
-                      "type": "string"
+                      "type": "integer"
                     }
                   },
                   "required": [
@@ -328,10 +332,10 @@
                   "type": "object",
                   "properties": {
                     "tap": {
-                      "type": "string"
+                      "type": "integer"
                     },
                     "hold": {
-                      "type": "string"
+                      "type": "integer"
                     }
                   },
                   "required": [
@@ -344,10 +348,10 @@
                   "type": "object",
                   "properties": {
                     "tap": {
-                      "type": "string"
+                      "type": "integer"
                     },
                     "hold": {
-                      "type": "string"
+                      "type": "integer"
                     }
                   },
                   "required": [
@@ -621,6 +625,18 @@
                 "pending"
               ],
               "additionalProperties": false
+            },
+            "groupKeys": {
+              "type": "object",
+              "additionalProperties": {
+                "type": "string"
+              }
+            },
+            "displayLabels": {
+              "type": "object",
+              "additionalProperties": {
+                "type": "string"
+              }
             }
           },
           "required": [
@@ -632,7 +648,9 @@
             "talents",
             "talentEffects",
             "tapHoldIndependent",
-            "shadows"
+            "shadows",
+            "groupKeys",
+            "displayLabels"
           ],
           "additionalProperties": false
         },

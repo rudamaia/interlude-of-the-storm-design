@@ -6,6 +6,12 @@ import csv
 import json
 from pathlib import Path
 from source_records import validate_core_source_records
+from binding_components import slot_override, apply_knight_controls, validate_slots
+from offer_sets import resolve_offer_sets
+from fighter_templates import with_template, lineage_base, offer_group, replaced_talents
+from self_buff_policy import load as load_buff_policy
+from rogue_controls import apply_rogue_controls
+from archer_controls import apply_shared_archer_design, apply_human_bow
 
 MAIN_KEYS = ('Q', 'W', 'E', 'D', 'R')
 AUX_KEYS = ('1', '2', '3', '4')
@@ -60,64 +66,6 @@ def source_skill_stats(root):
             if op not in effects: effects.append(op)
     return {sid:{rank:r for rank,r in ranks.items() if r} for sid,ranks in stats.items()}
 
-def slot_override(slots, bindings, decision, weapons=None):
-    for key,val in bindings.items():
-        slots[:] = [s for s in slots if s['key'] not in (key,'Hold '+key)]
-        for mode,name in (val.items() if isinstance(val,dict) else [('tap',val)]):
-            if name is None: continue
-            slot = {'key': ('Hold ' if mode=='hold' else '')+key, 'decision':decision}
-            if isinstance(name,int): slot['id']=name
-            else: slot['label']=name
-            if weapons and str(name) in weapons:
-                allowed = weapons[str(name)]
-                slot['weapons'] = [allowed] if isinstance(allowed, str) else list(allowed)
-            slots.append(slot)
-
-def apply_shared_archer_design(nodes, source, archer, slot_override):
-    # Resolve shared Archer controls after racial inheritance and legacy overlays.
-    shared_bow = archer['shared']['bowProgression']
-    for class_id in shared_bow['classIds']:
-        cid = str(class_id)
-        c = nodes[cid]
-        slots = c['slots']
-        excluded = {56, 19, 101, 343, 354, *shared_bow['excludedSourceIds']}
-        if class_id in (37, 109):
-            excluded.update(archer['darkOverrides']['excludedSourceIds'])
-            excluded.add(314)
-        slots[:] = [slot for slot in slots if slot.get('id') not in excluded]
-        third = class_id in (92, 102, 109)
-        bindings = {'Q': shared_bow['bindings']['Q'],
-                    'W': shared_bow['bindings']['W'] if third else shared_bow['bindings']['W']['tap']}
-        if class_id in (37, 109):
-            bindings['Q'] = {'tap': bindings['Q'], 'hold': 314}
-        if third:
-            tap_e = next((slot.get('id') for slot in slots if slot['key'] == 'E'), None)
-            bindings['E'] = {'tap': tap_e, **shared_bow['bindings']['E']}
-        slot_override(slots, bindings, 299, {str(sid): ['Bow'] for sid in (19, 101, 314, 343, 354)})
-        if class_id in (9, 92):
-            # Selected talent 131 has no repeatable auxiliary cast after #302.
-            slots[:] = [slot for slot in slots if slot.get('id') != 131]
-        # Decisions 300 and 301: original source rank eligibility, never a free grant to a
-        # source-ineligible class. Inherited acquisition is checked across ancestry.
-        resource = archer['shared']['resourcePassiveConversion']
-        assert class_id in resource['classIds']
-        acquired = {row[0] for ancestor in c['ancestry']
-                    for row in source['classes'].get(ancestor, [])}
-        for sid in resource['sourceIds']:
-            if sid in acquired and str(sid) not in c['natural']:
-                c['natural'].append(str(sid))
-        # Original active buttons are retired, not their source XML evidence.
-        # Leave Pain (417) and Rapid Fire (413) untouched, including unique slots.
-        # Blessing (416) is source-eligible only on Human/Elf Archer ancestry.
-        slots[:] = [slot for slot in slots if slot.get('id') not in resource['sourceIds']]
-        c['resourcePassiveRanks'] = {
-            str(sid): [(row[1], row[2], int(ancestor))
-                       for ancestor in c['ancestry']
-                       for row in source['classes'].get(ancestor, []) if row[0] == sid]
-            for sid in resource['sourceIds'] if sid in acquired
-        }
-        c['bar'] = group_slots(slots)
-
 def apply_approved_deflect_arrow(nodes, design):
     rule = design['humanOverrides']['deflectArrowActiveBuff']
     eligible = {str(class_id) for class_id in rule['classIds']}
@@ -135,7 +83,7 @@ def apply_approved_deflect_arrow(nodes, design):
         class_record['bar'] = group_slots(slots)
 
 
-def apply_tap_hold_cooldown_policy(nodes):
+def apply_tap_hold_cooldown_policy(nodes, rule):
     """Materialize global decision 254 for actual paired tap/hold bindings."""
     for class_record in nodes.values():
         slots = class_record.get('slots', [])
@@ -154,7 +102,7 @@ def apply_tap_hold_cooldown_policy(nodes):
                 'tapSkillId': tap.get('id'),
                 'holdSkillId': hold.get('id'),
                 'cooldownPolicy': 'independent',
-                'decision': 254,
+                'decision': rule['decision'],
             })
         class_record['slotInteractions'] = interactions
 
@@ -165,12 +113,21 @@ def resolve_design(root):
     hierarchy = read(root, 'Shared/class-hierarchy.json')['classes']
     source = read(root, 'Shared/source-acquisitions.json')
     rules = read(root, 'Shared/fighter-reconciliation-rules.json')
-    policy = read(root, 'Shared/self-buff-policy.json')
+    policy = load_buff_policy(root)
     globals_ = read(root, 'Shared/global-design-rules.json')['rules']
     rogue = read(root, 'Shared/rogue-design.json')
     knight = read(root, 'Shared/knight-design.json')
     archer = read(root, 'Shared/archer-design.json')
-    human_bow = archer['humanOverrides']['bowProgression']
+    migration_plan = resolve_offer_sets(rules['approvedTierMigrationPlan'], globals_)
+    warlord = read(root, 'Shared/warrior-design.json')['human']['warlord']['auxiliary']
+    restored = policy['rules']['explicitOwnerOperationRestoration']
+    war_cry = restored['warCry']
+    reflect = restored['reflectDamage']
+    trigger = policy['classOverrides']['gladiatorLionheart']
+    guard = knight['shared']['guardStance']
+    fortress = knight['shared']['shieldFortress']
+    guards = (guard['id'], fortress['id'])
+    composition = read(root, 'Shared/fighter-composition.json')
     dancer = read(root, 'Shared/dancer-singer-design.json')['approvedDarkElf']
     elf_design = read(root, 'Shared/elven-fighter-design.json')
     roster = {}
@@ -182,8 +139,6 @@ def resolve_design(root):
             for r in csv.DictReader(f, delimiter='\t'):
                 descriptions.setdefault(r['id'], {})[directory] = r['description']
     skills = {k: {'name': v['names'][0], 'aliases': v['names'][1:], 'description': descriptions.get(k, {})} for k,v in source['skills'].items()}
-    dance_id_by_name = {skill['name']: int(sid) for sid, skill in skills.items() if skill['name'].startswith('Dance of ')}
-    dance_group_keys = {'1': 'fighter', '2': 'sustain', '3': 'mage', '4': 'defense'}
     def choice(value):
         if isinstance(value, int):
             return str(value)
@@ -199,21 +154,19 @@ def resolve_design(root):
             cid = str(parent) if parent is not None else None
         return out
     nodes = {}
-    for cid, h in hierarchy.items():
+    # Resolve ancestors first, regardless of object order in the input file.
+    for cid, h in sorted(hierarchy.items(), key=lambda item: len(chain(item[0]))):
         c = {**h, 'name':h['name'].replace('_',' ').title(), 'ancestry':chain(cid), 'sourceRows':source['classes'].get(cid, []), 'reviewed':cid in roster}
         if cid in roster:
-            r=roster[cid]
+            r = with_template(roster[cid], composition)
             c.update({k:r[k] for k in ['name','level','weapons','armor','shield']})
             armor_rule=globals_['armorEligibility']
             if {'Light','Heavy'} <= set(c['armor']) and r['id'] not in armor_rule['dualArmorExceptionClassIds']:
                 c['armor']=[a for a in c['armor'] if a!='Heavy']
-            talents = [choice(i) for i in r['talents']] if r['level']>1 else []
+            talents = [str(i) for i in replaced_talents(r, rules, choice)] if r['level']>1 else []
             if cid in rules['approvedTalentSets']:
                 talents = [choice(i) for i in rules['approvedTalentSets'][cid]['choices']]
-            for replacement in rules['approvedIndividualTalentReplacements']:
-                if replacement['classId']==r['id'] and str(replacement['legacyVacancyId']) in talents:
-                    talents[talents.index(str(replacement['legacyVacancyId']))]=choice(replacement['choice'])
-            for migration in rules['approvedTierMigrationPlan']['approvedReviews']+rules['approvedTierMigrationPlan']['additionalEffectFamilyReviews']:
+            for migration in migration_plan['approvedReviews'] + migration_plan['additionalEffectFamilyReviews']:
                 if migration['classId']==r['id']:
                     talents=[choice(i) for i in migration['approvedOffers']]
             c['talents']=talents
@@ -222,11 +175,11 @@ def resolve_design(root):
                 c['talentArmorVariants']={specialization['designKey']:specialization['variantsByClass'][cid]}
 
             c['tier']=r['level']+5 if r['level']>1 else 5
-            c['natural']=[str(x) for x in r['passives'] if x not in {194,173,195,418,239,1320,1405,*globals_['restingRecoveryExclusion']['ids']}]
-            if cid in ('31','32','33','34','35','36','37','106','107','108','109'):
-                c['natural']=list(dict.fromkeys(c['natural']+['294']))
-            if cid in ('35','36','37','108','109'):
-                c['natural']=list(dict.fromkeys(c['natural']+['193','113']))
+            excluded = set(composition['excludedNaturalIds']) | set(globals_['restingRecoveryExclusion']['ids'])
+            c['natural'] = [str(sid) for sid in r['passives'] if sid not in excluded]
+            for addition in composition['naturalByLineage']:
+                if str(addition['rootClassId']) in c['ancestry']:
+                    c['natural'] = list(dict.fromkeys(c['natural'] + list(map(str, addition['sourceIds']))))
             incompatible={str(i) for a,ids in armor_rule['incompatibleNaturalMasteries'].items() if a not in c['armor'] for i in ids}
             c['natural']=[i for i in c['natural'] if i not in incompatible]
             # No new grants from source-only matching. Selected fallbacks are represented in talents.
@@ -238,55 +191,30 @@ def resolve_design(root):
             exclude |= {a['skillId'] for a in rules['excludedActiveSlots'] if a['classId']==r['id']}
             # Also remove globally excluded source IDs even in legacy slots.
             slots=[s for s in slots if s['id'] not in exclude]
-            continuity=knight['humanOverrides']['powerStrikeContinuity']
-            if cid in continuity['bindings']:
-                slot_override(slots,continuity['bindings'][cid],continuity['decision'])
+            apply_knight_controls(c, slots, knight, nodes, skills)
+            if r['id'] in rogue['sharedControls']['classIds']:
+                apply_rogue_controls({'slots': slots}, cid, rogue, source, elf_design)
+            if r['id'] in warlord['classIds']:
+                for index, decision in enumerate(warlord['decisions'], 1):
+                    action = warlord[str(index)]
+                    item = {'key': str(index), 'id': action['id'], 'decision': decision}
+                    if action['type'].startswith('selected'):
+                        item['talent'] = action['id']
+                    slots.append(item)
+            apply_human_bow(slots, r['id'], archer, slot_override)
+            if r['id'] in policy['classOverrides']['dancerAuraSlots']['classIds']:
+                layout = dict(dancer['layout'])
+                if r['id'] not in dancer['shadows']['scope']:
+                    layout.pop('R', None)
+                slot_override(slots, layout, globals_['tapHold']['decision'])
                 for slot in slots:
-                    if slot.get('id')==3:
-                        slot['weapons']=continuity['weaponRequirement']['3']
-            if cid in ('7','35'):
-                slot_override(slots,rogue['approvedMainBarBindings']['bindings'][cid],277,rogue['approvedMainBarBindings']['weapons'])
-            if cid in ('32','33','106'):
-                for key in ['palus','shillien','templar']:
-                    item=knight['darkOverrides'][key]
-                    if item['classId']==r['id']:
-                        slot_override(slots,item.get('bindings',{'E':item.get('E')}),item.get('decision',251))
-            if cid=='33':
-                for s in slots:
-                    if s['key'] in ('W','Hold W'): s['decision']=244
-                    elif s['key']=='E': s.update(decision=245,id=401,label='Judgment (evolui Sting)')
-                    elif s['key'] in ('D','Hold D'): s['decision']=242
-                    elif s['key'] in ('R','Hold R'): s['decision']=246
-            if cid=='106':
-                # W/D inherit approved SK evolutions; R explicitly applies to both (#246).
-                slot_override(slots,{'Q':{'tap':28,'hold':18},'W':{'tap':122,'hold':129},
-                                     'D':{'tap':105,'hold':289},'R':{'tap':402,'hold':279}},246)
-                # Cite the specific decisions instead of attributing all inherited slots to #246.
-                for s in slots:
-                    if s['key']=='Q': s['decision']=240
-                    elif s['key']=='Hold Q': s.pop('decision',None)
-                    elif s['key'] in ('W','Hold W'): s['decision']=244
-                    elif s['key'] in ('D','Hold D'): s['decision']=242
-            if cid in ('3','89'):
-                # Approved auxiliary inputs; not retired or auto-compacted by #280.
-                slots.extend([{'key':'1','id':317,'decision':182},
-                              {'key':'2','id':130,'talent':130,'decision':187}])
-            if cid in ('9','92'):
-                bindings = {**human_bow['sharedBindings'], **human_bow['overrides'][cid]}
-                bow_attacks = {str(sid): ['Bow'] for sid in (19,24,101,313,343,354)}
-                slot_override(slots, bindings, human_bow['decision'], bow_attacks)
-                for slot in slots:
-                    if slot.get('id') in human_bow['selectedActions']:
-                        slot['talent'] = slot['id']
-            if cid in ('34','107'):
-                layout=dict(dancer['layout'])
-                if cid=='34':
-                    layout.pop('R',None)
-                slot_override(slots,layout,254)
+                    if slot['key'].removeprefix('Hold ') in layout:
+                        sid = str(slot['id'])
+                        slot['label'] = dancer['displayLabels'].get(sid, skills[sid]['name'])
                 source_levels = {sid: level for ancestor in c['ancestry']
                                  for sid, _, level, *_ in source['classes'].get(ancestor, [])}
                 for key, label in dancer['auraEvolution']['auxiliary'].items():
-                    members = [dance_id_by_name[name] for name in dancer['groups'][dance_group_keys[key]]]
+                    members = dancer['groups'][dancer['groupKeys'][key]]
                     eligible = sorted((sid for sid in members if sid in source_levels), key=source_levels.__getitem__)
                     if eligible:
                         slots.append({'key': key, 'label': label.removesuffix(' when learned'),
@@ -296,82 +224,66 @@ def resolve_design(root):
                                           dancer['auraEvolution']['historicalDecision'],
                                           dancer['auraEvolution']['decision'],
                                           dancer['sequence']['insufficientMPHandling']['decision']]))})
-            # Reconcile individually approved owner designs superseded accidentally
-            # by the delegated blanket fallback policy #292.
-            if cid in ('1','2'):
-                # #24: War Cry remains E as an active 60s/180s power window.
-                slot_override(slots, {'E':78}, 24)
-                if cid=='2':
-                    # Gladiator Lionheart remains a chosen talent and triggers
-                    # from War Cry; no duplicate E action or extra P.Atk.
-                    c['triggeredTalents']={'287':{'sourceId':287,'triggerSourceId':78,
-                        'durationSeconds':60,'internalReuseSeconds':900,'decision':24}}
-            if cid in ('6','91'):
-                # #190: selected Reflect Damage is a 60s/90s active buff,
-                # original 10/15/20% strength; no inherited extra talent offer.
-                slots[:] = [slot for slot in slots if slot.get('id') != 86]
-                slots.append({'key':'1','id':86,'talent':86,'decision':190,
-                              'requiresSelectedAncestorTalent':True})
-            if cid=='88':
-                # #14: Duelist retains Master of Combat instead of an extra E cast.
-                slots[:] = [slot for slot in slots if slot.get('id') != 78]
+            if r['id'] in war_cry['activeClassIds']:
+                slot_override(slots, {trigger['binding']: war_cry['sourceId']}, war_cry['ownerDecision'])
+                if r['id'] == trigger['classId']:
+                    if trigger['triggerSourceId'] != war_cry['sourceId']:
+                        raise ValueError('Selected trigger does not match its host action')
+                    c['triggeredTalents'] = {str(trigger['sourceId']): {
+                        'sourceId': trigger['sourceId'], 'triggerSourceId': trigger['triggerSourceId'],
+                        'durationSeconds': trigger['durationSeconds'], 'internalReuseSeconds': trigger['reuseSeconds'],
+                        'decision': war_cry['ownerDecision']}}
+            if r['id'] in reflect['activeClassIds']:
+                sid = reflect['sourceId']
+                slots[:] = [slot for slot in slots if slot.get('id') != sid]
+                slots.append({'key': reflect['auxiliaryKey'], 'id': sid, 'talent': sid,
+                              'decision': reflect['ownerDecision'],
+                              'requiresSelectedAncestorTalent': reflect['selectedTalent']})
+            evolution = policy['classOverrides']['duelistWarCry']
+            if r['id'] == evolution['classId'] and not evolution['inheritedWarCryAction']:
+                slots[:] = [slot for slot in slots if slot.get('id') != war_cry['sourceId']]
             for b in rogue['approvedAuxiliaryBindings']['classSpecificBuffs']:
                 if r['id'] in b['classIds'] and b.get('auxiliary') is not None:
-                    slots.append({'key':str(b['auxiliary']),'id':b['sourceId'],'talent':b['sourceId'],'decision':275})
-            # Decision 302: Hawk Eye remains a level-25 talent choice; it is a
-            # passive only *when selected*. Never add 131 to unconditional natural.
-            if cid in ('9','92') and '131' in c['talents']:
-                c['selectedPassiveTalents'] = [131]
-            # Only previously present natural defense conversions, plus inherited approved guard.
-            eligible_guard = {sid for a in c['ancestry'] for sid, *_ in source['classes'].get(a, []) if sid in (288,322)}
-            if 4 in [int(a) for a in c['ancestry']]:
-                eligible_guard.add(288)  # approved Human Knight ancestry exception
-            c['natural']=[i for i in c['natural'] if i not in ('288','322')]
-            if eligible_guard:
-                c['natural'].append(str(max(eligible_guard)))
-            # Links resolve to the shared identity where the approved label is exact.
-            # Composite abilities retain a descriptive label instead of inventing source IDs.
-            ids_by_name = {}
-            for sid, skill in skills.items():
-                ids_by_name.setdefault(skill['name'].casefold(), []).append(sid)
-            for slot in slots:
-                if 'label' in slot:
-                    matches=ids_by_name.get(slot['label'].casefold(), [])
-                    if len(matches)==1 and matches[0].isdigit():
-                        slot['id']=int(matches[0])
-            for slot in slots:
-                if slot.get('label')=='Demonic Blade Dance + Poison': slot['id']=408
-                if slot.get('label')=='Dance of Shadows': slot['id']=366
+                    slots.append({'key':str(b['auxiliary']),'id':b['sourceId'],'talent':b['sourceId'],'decision':rogue['approvedAuxiliaryBindings']['decision']})
+            eligible = {sid for ancestor in c['ancestry']
+                        for sid, *_ in source['classes'].get(ancestor, []) if sid in guards}
+            for entry in guard['acquisition']:
+                if 'mobaLevel' in entry and str(entry['root']) in c['ancestry'] and c['level'] >= entry['mobaLevel']:
+                    eligible.add(guard['id'])
+            c['natural'] = [sid for sid in c['natural'] if sid not in set(map(str, guards))]
+            if eligible:
+                c['natural'].append(str(fortress['id'] if fortress['id'] in eligible else guard['id']))
             c['slots']=slots
             c['bar']=group_slots(slots)
         nodes[cid]=c
     elf_classes = elf_design['classes']
     for cid, design in sorted(elf_classes.items(), key=lambda item: item[1]['level']):
         c = nodes[cid]
-        baseline = nodes[str(design['kitFrom'])]
-        natural = nodes[str(design['naturalFrom'])] if 'naturalFrom' in design else nodes[str(c['parent'])]
+        baseline, natural = lineage_base(design, c, nodes, composition)
         decision = elf_design['decision']
         c.update({key: design.get(key, baseline[key]) for key in ('weapons', 'armor', 'shield')})
         level = design['level']
         c.update(reviewed=True, level=level, tier=level+5 if level > 1 else 5,
                  name=design.get('name', c['name']), cubics=design.get('cubics', []))
         removed = set(map(str, design.get('removeNatural', [])))
-        c['natural'] = list(dict.fromkeys([sid for sid in natural['natural'] if sid not in removed]
+        c['natural'] = list(dict.fromkeys([sid for sid in natural if sid not in removed]
                                          + list(map(str, design.get('addNatural', [])))))
         c['fallbacks'] = [sid for sid in c['natural'] if sid in policy['fallbacks']]
         c['talents'] = [value if isinstance(value, str) else choice(value) for value in design.get('talents', [])]
-        if 'talentsFrom' in design:
-            c['talents'] = nodes[str(design['talentsFrom'])]['talents'].copy()
-        slots = [dict(slot) for slot in baseline['slots'] if 'sequenceIds' not in slot]
+        if 'offerGroup' in design:
+            c['talents'] = offer_group(design['offerGroup'], composition, globals_, migration_plan, roster, rules)
+        slots = [dict(slot) for slot in baseline.get('slots', []) if 'sequenceIds' not in slot]
         if 'auxFrom' in design:
             slots.extend(dict(slot) for slot in nodes[str(design['auxFrom'])]['slots'] if slot['key'] in AUX_KEYS)
-        weapon_gate = {str(value): c['weapons'] for value in (12, 19, 24, 30, 263, 321, 343, 344, 354, 355, 369, 413, 446)
+        weapon_gate = {str(value): c['weapons'] for value in composition['singleWeaponActions']
                        if len(c['weapons']) == 1}
         weapon_gate.update(design.get('weaponsBySkill', {}))
         slot_override(slots, design['bindings'], decision, weapon_gate)
         for slot in slots:
             if slot.get('id') in design.get('selectedActions', []):
                 slot['talent'] = slot['id']
+        if c['id'] in rogue['sharedControls']['classIds']:
+            apply_rogue_controls({'slots': slots}, cid, rogue, source, elf_design)
         groups = elf_design['songGroups']
         if c['id'] in groups['classIds']:
             source_levels = {sid: source_level for ancestor in c['ancestry']
@@ -457,14 +369,20 @@ def resolve_design(root):
         symbol_slots = {slot.get('id') for slot in c.get('slots', [])}.intersection(symbols['sourceIds'])
         if symbol_slots:
             raise ValueError(f'class {cid} binds globally excluded Symbols: {sorted(symbol_slots)}')
-    apply_tap_hold_cooldown_policy(nodes)
-    esprit = read(root, 'Shared/rogue-design.json')['talentSpecializations']['esprit']
+    for c in nodes.values():
+        validate_slots(c, skills)
+    apply_tap_hold_cooldown_policy(nodes, globals_['tapHold'])
+    esprit = rogue['talentSpecializations']['esprit']
+    decisions = {review['classId']: review['decision']
+                 for review in migration_plan['additionalEffectFamilyReviews']
+                 if review['canonicalSpecializationRef'] == 'rogue-design.json#talentSpecializations.esprit'
+                 and esprit['sourceId'] in review['approvedOffers']}
     for class_key, class_record in nodes.items():
         class_record['talentOffers'] = []
         for offer in esprit['approvedTalentOffers']:
             if offer['classId'] != int(class_key):
                 continue
-            offer_decision = offer.get('decision', 291 if int(class_key) in (36, 37) else 195)
+            offer_decision = offer.get('decision', decisions.get(int(class_key), esprit['decisions'][0]))
             resolved_offer = {
                 'sourceSkillId': esprit['sourceId'],
                 'tier': offer['tier'],

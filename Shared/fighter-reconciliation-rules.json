@@ -495,11 +495,6 @@
         "chooseRetainedCount": 1,
         "replacedOfferCount": 2,
         "state": "approved",
-        "approvedOffers": [
-          256,
-          312,
-          169
-        ],
         "decision": 285,
         "rationale": "Mobility vs accuracy vs basic-attack critical damage; retire only selectable evasion and critical chance.",
         "retireOfferIds": [
@@ -524,11 +519,6 @@
         "chooseRetainedCount": 1,
         "replacedOfferCount": 2,
         "state": "approved",
-        "approvedOffers": [
-          256,
-          312,
-          169
-        ],
         "decision": 286,
         "rationale": "Exact shared Rogue offer set; preserve natural Esprit and evasion.",
         "retireOfferIds": [
@@ -553,11 +543,6 @@
         "chooseRetainedCount": 1,
         "replacedOfferCount": 1,
         "state": "approved",
-        "approvedOffers": [
-          256,
-          312,
-          211
-        ],
         "decision": 287,
         "rationale": "Retain burst survivability instead of low-impact regeneration; natural Fast HP Recovery remains.",
         "retireOfferIds": [

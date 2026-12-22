@@ -1,5 +1,7 @@
 # Deferred quantitative work
 
+Check [source evidence and current coverage](../architecture/design-data-architecture.md) before tuning. Original rank coverage does not resolve pending balance decisions or the starter bindings under decision 239.
+
 **Reading this backlog:** it retains chronological proposals and review notes, including superseded values. Resolve current scope through [START-HERE](../maintenance/START-HERE.md), the owning Shared records and applicable approval clauses. The separate [architecture migration plan](../architecture/design-data-architecture.md) owns the data-consistency work; it does not authorize numerical retuning or turn historical candidates into grants.
 
 **#292 balance backlog:** validate uptime and opportunity costs of fallback ranks versus actual active-paired buffer effects, including overlapping provider removal, equipment predicates and selected talent value. The canonical policy is [self-buff families](../design/self-buff-families.md).

@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "excludedNaturalIds": [194, 173, 195, 418, 239, 1320, 1405],
+  "naturalByLineage": [
+    {"rootClassId": 31, "sourceIds": [294]},
+    {"rootClassId": 35, "sourceIds": [193, 113]}
+  ],
+  "singleWeaponActions": [12, 19, 24, 30, 263, 321, 343, 344, 354, 355, 369, 413, 446],
+  "naturalGroups": {
+    "auraPair": [77, 91],
+    "scout": [113],
+    "rapidShot": [99]
+  },
+  "templates": {
+    "fighter": {
+      "weapons": ["Sword", "Blunt", "Greatsword", "Polearm", "Dagger", "Bow"],
+      "armor": ["Light"], "shield": "optional",
+      "natural": [141, 142],
+      "slots": [
+        {"key": "Q", "id": 3, "weapons": ["Sword", "Blunt", "Greatsword"]},
+        {"key": "Q", "id": 16, "weapons": ["Dagger"]},
+        {"key": "Q", "id": 56, "weapons": ["Bow"]}
+      ]
+    },
+    "knight": {
+      "weapons": ["Sword", "Blunt"], "armor": ["Heavy"], "shield": "required",
+      "natural": [147, 153, 191, 217, 232]
+    },
+    "rogue": {
+      "weapons": ["Dagger", "Bow"], "armor": ["Light"], "shield": "none",
+      "natural": [208, 209, 233]
+    },
+    "dagger": {
+      "weapons": ["Dagger"], "armor": ["Light"], "shield": "none",
+      "slots": [
+        {"key": "Q", "id": 263, "weapons": ["Dagger"]},
+        {"key": "W", "id": 30, "weapons": ["Dagger"]}
+      ]
+    },
+    "archer": {
+      "weapons": ["Bow"], "armor": ["Light"], "shield": "none"
+    }
+  },
+  "rosterTemplates": {
+    "0": "fighter", "31": "fighter", "32": "knight", "35": "rogue",
+    "36": "dagger", "37": "archer"
+  },
+  "offerGroups": {
+    "rogue15": {"sharedOfferSet": "rogueLevel15"},
+    "dagger25": {"reviewClassId": 36},
+    "archer25": {"reviewClassId": 37},
+    "dagger35": {"reconciledRosterClassId": 108}
+  }
+}

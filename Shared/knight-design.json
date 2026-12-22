@@ -784,12 +784,12 @@
       "classId": 32,
       "decision": 240,
       "bindings": {
-        "Q": "Aggression",
-        "W": "Poison",
-        "E": "Sting",
+        "Q": 28,
+        "W": 129,
+        "E": 223,
         "D": {
-          "tap": "Freezing Strike",
-          "hold": "Drain Health"
+          "tap": 105,
+          "hold": 70
         }
       },
       "talents15": [
@@ -810,17 +810,17 @@
       ],
       "bindings": {
         "W": {
-          "tap": "Hex",
-          "hold": "Poison"
+          "tap": 122,
+          "hold": 129
         },
-        "E": "Judgment evolves Sting",
+        "E": 401,
         "D": {
-          "tap": "Freezing Strike",
-          "hold": "Life Leech"
+          "tap": 105,
+          "hold": 289
         },
         "R": {
-          "tap": "Arrest",
-          "hold": "Lightning Strike"
+          "tap": 402,
+          "hold": 279
         }
       },
       "exclusions": [
@@ -828,19 +828,46 @@
         115,
         103,
         450
+      ],
+      "bindingDecisions": {
+        "W": 244,
+        "E": 245,
+        "D": 242,
+        "R": 246
+      },
+      "evolutions": [
+        {
+          "fromSkillId": 223,
+          "binding": "E",
+          "mode": "tap",
+          "component": "bleed",
+          "directDamageEvents": 1
+        },
+        {
+          "fromSkillId": 70,
+          "binding": "D",
+          "mode": "hold"
+        }
       ]
     },
     "templar": {
       "classId": 106,
       "decision": 252,
       "E": {
-        "tap": "Judgment",
-        "hold": "Shield Bash"
-      }
+        "tapFrom": "shillien",
+        "hold": 352
+      },
+      "inheritFrom": "shillien",
+      "inheritKeys": [
+        "Q",
+        "W",
+        "D",
+        "R"
+      ],
+      "primaryDecisionRef": "palus"
     }
   },
   "pending": [
-    "Elf design not approved",
     "Exact source effect verification and runtime integration",
     "Talent replacement audit",
     "Vengeance deferred to global ultimate review; Phoenix Knight D and Hell Knight R evaluated separately"
@@ -882,21 +909,10 @@
       "decision": 293,
       "scope": "Human Knight and Paladin; reuse base Power Strike until the four core slots are needed",
       "bindings": {
-        "4": {
-          "Q": 3,
-          "W": 28,
-          "E": 92,
-          "D": null
-        },
-        "5": {
-          "Q": 3,
-          "W": 28,
-          "E": 92,
-          "D": {
-            "tap": 262,
-            "hold": 69
-          }
-        }
+        "Q": 3,
+        "W": 28,
+        "E": 92,
+        "D": null
       },
       "weaponRequirement": {
         "3": [
@@ -909,7 +925,16 @@
         90,
         91
       ],
-      "rationale": "Dark Avenger and the third jobs need their existing four core actions; R remains reserved for third job. Do not add a new attack or change rank, power or cost."
+      "rationale": "Dark Avenger and the third jobs need their existing four core actions; R remains reserved for third job. Do not add a new attack or change rank, power or cost.",
+      "classOverrides": {
+        "4": {},
+        "5": {
+          "D": {
+            "tap": 262,
+            "hold": 69
+          }
+        }
+      }
     },
     "deflectArrowActiveBuff": {
       "decision": 193,

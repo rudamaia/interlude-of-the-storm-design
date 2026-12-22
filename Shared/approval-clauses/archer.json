@@ -23,13 +23,10 @@
           "path": "Shared/archer-design.json",
           "pointer": "/humanOverrides/bowProgression",
           "fields": [
+            "/classIds",
             "/decision",
-            "/sharedBindings/Q",
             "/sharedBindings/D",
-            "/selectedActions",
-            "/overrides/9/W",
-            "/overrides/92/W",
-            "/overrides/92/E"
+            "/selectedActions"
           ]
         }
       ],
@@ -75,11 +72,16 @@
           "pointer": "/shared/bowProgression",
           "fields": [
             "/classIds",
+            "/decision",
             "/bindings",
             "/evolution",
             "/thirdClassOnly",
+            "/thirdProfessionClassIds",
+            "/darkHoldQ",
             "/excludedSourceIds",
-            "/independentCooldown"
+            "/independentCooldown",
+            "/weaponRequirement",
+            "/weaponGatedActionIds"
           ]
         }
       ],
@@ -276,13 +278,8 @@
           "path": "Shared/global-design-rules.json",
           "pointer": "/rules/rapidShotSourceRestoration",
           "fields": [
-            "/decision",
-            "/sourceId",
-            "/rankPercent",
-            "/bowRequired",
-            "/operation",
-            "/stacksWithHaste",
-            "/doesNotReapproveOtherFallbackTuning"
+            "/canonicalRef",
+            "/bowRequired"
           ]
         },
         {
@@ -290,7 +287,7 @@
           "pointer": "/fallbacks/99",
           "fields": [
             "/operation",
-            "/magnitude/ranks",
+            "/magnitude/inherit",
             "/sourceEligibleClassIds",
             "/preserveSourceRankAndPredicates",
             "/suppression",
@@ -303,8 +300,7 @@
           "pointer": "/approvedRapidShot",
           "fields": [
             "/conversionDecision",
-            "/sourceRankBonusesPercent",
-            "/stacksWithHaste",
+            "/canonicalRef",
             "/ownerCorrectionDecision"
           ]
         }

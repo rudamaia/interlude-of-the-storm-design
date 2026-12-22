@@ -1506,43 +1506,29 @@
             "rapidShotSourceRestoration": {
               "type": "object",
               "properties": {
-                "decision": {
-                  "type": "integer"
-                },
-                "sourceId": {
-                  "type": "integer"
-                },
-                "rankPercent": {
-                  "type": "array",
-                  "items": {
-                    "type": "integer"
-                  }
+                "canonicalRef": {
+                  "type": "object",
+                  "properties": {
+                    "path": {
+                      "const": "Shared/self-buff-policy.json"
+                    },
+                    "pointer": {
+                      "const": "/fallbacks/99/magnitude/inherit"
+                    }
+                  },
+                  "required": [
+                    "path",
+                    "pointer"
+                  ],
+                  "additionalProperties": false
                 },
                 "bowRequired": {
-                  "type": "boolean"
-                },
-                "operation": {
-                  "type": "string"
-                },
-                "stacksWithHaste": {
-                  "type": "boolean"
-                },
-                "source": {
-                  "type": "string"
-                },
-                "doesNotReapproveOtherFallbackTuning": {
                   "type": "boolean"
                 }
               },
               "required": [
-                "decision",
-                "sourceId",
-                "rankPercent",
-                "bowRequired",
-                "operation",
-                "stacksWithHaste",
-                "source",
-                "doesNotReapproveOtherFallbackTuning"
+                "canonicalRef",
+                "bowRequired"
               ],
               "additionalProperties": false
             }

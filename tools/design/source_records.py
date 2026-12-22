@@ -30,14 +30,15 @@ def validate_core_source_records(root):
     # can add a family without adding another special-case resolver branch.
     schema_dir = root / 'Shared/schemas'
     for schema_file in sorted(schema_dir.glob('*-design.schema.json')) + [
+            schema_dir / 'fighter-composition.schema.json',
             schema_dir / 'global-design-rules.schema.json',
             schema_dir / 'self-buff-policy.schema.json',
             schema_dir / 'skill-policy-overrides.schema.json',
             schema_dir / 'tattoo-catalog.schema.json']:
         if not schema_file.exists():
             continue
-        record_file = root / 'Shared' / schema_file.name.removesuffix('.schema.json')
-        if not record_file.exists():
+        record_file = root / 'Shared' / (schema_file.name.removesuffix('.schema.json') + '.json')
+        if record_file.relative_to(root).as_posix() in loaded or not record_file.exists():
             continue
         data = json.loads(record_file.read_text(encoding='utf-8'))
         schema = json.loads(schema_file.read_text(encoding='utf-8'))
@@ -201,5 +202,8 @@ def validate_core_source_records(root):
                     errors.append(f'{roster_path}: class {class_key} slot {slot_index} has unknown skill {slot["id"]}')
     if errors:
         raise ValueError('\n'.join(sorted(errors)))
+    if 'Shared/fighter-composition.json' in loaded:
+        from fighter_templates import validate_composition
+        validate_composition(loaded['Shared/fighter-composition.json'], source, hierarchy, roster_ids, elf_classes)
     return {'classes': len(hierarchy), 'acquisitionClasses': len(source['classes']), 'rosterClasses': roster_count,
             'sourceSkillIds': len(source['skills'])}

@@ -1,7 +1,12 @@
 import unittest
 from copy import deepcopy
+import json
+import tempfile
+from pathlib import Path
 from unittest.mock import patch
-from self_buff_policy import validate,fallback_state
+from self_buff_policy import validate,fallback_state,load
+
+ROOT=Path(__file__).resolve().parents[2]
 
 class SelfBuffPolicyTests(unittest.TestCase):
     @classmethod
@@ -70,12 +75,51 @@ class SelfBuffPolicyTests(unittest.TestCase):
     def test_rapid_shot_original_strength_and_haste_stacking(self):
         rapid=self.p['fallbacks']['99']
         self.assertEqual(rapid['magnitude']['ranks'],[8,12])
+        self.assertEqual(rapid['magnitude']['legacy'],[8,12])
         self.assertEqual(rapid['operation'],'natural_passive')
         self.assertEqual(rapid['suppression'],'none')
         self.assertTrue(rapid['preserveSourceRankAndPredicates'])
         self.assertEqual(fallback_state([(99,'physical_attack_speed',12)],
                                         {'physical_attack_speed'},{1086}),
                          {99:{'family':'physical_attack_speed','strength':12}})
+
+    def _rapid_source_fixture(self, xml_change=None):
+        temp=tempfile.TemporaryDirectory()
+        root=Path(temp.name)
+        for relative in ('Shared/self-buff-policy.json','Shared/source-acquisitions.json'):
+            target=root/relative;target.parent.mkdir(parents=True,exist_ok=True)
+            target.write_bytes((ROOT/relative).read_bytes())
+        shard='Reference/interlude-c6/skills/0000-0099.json'
+        manifest_path='Reference/interlude-c6/index.json'
+        for relative in (shard,manifest_path):
+            target=root/relative;target.parent.mkdir(parents=True,exist_ok=True)
+            target.write_bytes((ROOT/relative).read_bytes())
+        manifest=json.loads((root/manifest_path).read_text())
+        manifest['files']=[row for row in manifest['files'] if row['path']==shard]
+        (root/manifest_path).write_text(json.dumps(manifest))
+        shard_path=root/shard;payload=json.loads(shard_path.read_text())
+        rapid=next(row for row in payload['skills'] if row['id']==99)
+        if xml_change:
+            rapid['xml']=xml_change(rapid['xml'])
+        shard_path.write_text(json.dumps(payload))
+        return temp,root
+
+    def test_rapid_shot_inheritance_checks_original_xml_table_shape(self):
+        changes=(
+            ('missing',lambda xml:xml.replace('<table name="#rate">1.08 1.12</table>','')),
+            ('commented',lambda xml:xml.replace('<table name="#rate">1.08 1.12</table>','<!-- <table name="#rate">1.08 1.12</table> -->')),
+            ('duplicate',lambda xml:xml.replace('</skill>','<table name="#rate">1.08 1.12</table></skill>')),
+            ('levels',lambda xml:xml.replace('levels="2"','levels="3"')),
+            ('table length',lambda xml:xml.replace('<table name="#rate">1.08 1.12</table>','<table name="#rate">1.08</table>')),
+        )
+        for label,change in changes:
+            with self.subTest(label=label):
+                temp,root=self._rapid_source_fixture(change)
+                try:
+                    with self.assertRaises(ValueError):
+                        load(root)
+                finally:
+                    temp.cleanup()
 
     def test_shared_stat_does_not_imply_nonstack(self):
         eligible=[(77,'physical_attack',8),(78,'physical_attack',20)]

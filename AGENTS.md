@@ -4,7 +4,7 @@ This repository is the source of truth for design **only**, not Unity implementa
 
 ## Agent navigation and consistency
 
-`python3 tools/design/context_index.py --check` verifies the generated navigation cache. Use `--skill ID`, `--class ID`, `--decision ID` or `--impact PATH` for bounded locators; these are references, not a complete semantic resolver or approval proof. Regenerate with `--write` after changing indexed inputs. Edit the owning record, then regenerate derived views. Do not add independently maintained gameplay values to indexes or handoffs. Preserve source/approved/proposed/historical distinctions and inspect reconciled dispositions before reopening an old audit finding. See the [architecture plan](docs/architecture/design-data-architecture.md) for the remaining resolver and clause-migration work.
+`python3 tools/design/context_index.py --check` verifies the generated navigation cache. Use `--skill ID`, `--class ID`, `--decision ID` or `--impact PATH` for bounded locators; these are references, not a complete semantic resolver or approval proof. Regenerate with `--write` after changing indexed inputs. Edit the owning record, then regenerate derived views. Do not add independently maintained gameplay values to indexes or handoffs. Preserve source/approved/proposed/historical distinctions and inspect reconciled dispositions before reopening an old audit finding. Use `python3 tools/design/skill_query.py --skill-id ID --class-id CLASS --rank RANK` for a focused comparison or `design_query.py --class-id CLASS --include-timeline` for progression. See the [component and contract guide](docs/architecture/design-data-architecture.md).
 
 ## Shared / Unique
 Define skill identity, effect families, acquisition policy and talent definitions once in `Shared/`. Prefer inheritance and references; write only unique class overrides. Preserve source IDs and rank evidence. Decisions 280/292 are historical delegated baseline; owner correction #303 supersedes generic family suppression and Rapid Shot reduction. Preserve original Rapid Shot +8/+12% and stacking with Haste. Only exact Attack Aura/Might and Defense Aura/Shield nonstack pairs are confirmed. Never infer a nerf or buff-slot exclusion from equal affected stats. Review source evidence before claiming equivalence. Update decision history, affected records, balance backlog and handoff together.
@@ -19,6 +19,9 @@ Run from this repository root:
 ```sh
 python3 tools/design/context_index.py --check
 python3 tools/design/approval_clauses.py --check
+python3 tools/design/approval_coverage.py --check
+python3 tools/design/semantic_impact.py --check
+python3 tools/design/design_contract.py --check
 python3 tools/design/shared_registry.py --check
 python3 tools/design/shared_fighter_reconciliation.py --check
 python3 tools/design/shared_fighter_review.py --check

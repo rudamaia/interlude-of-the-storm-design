@@ -308,25 +308,22 @@
                     "ownerDecision": {
                       "type": "integer"
                     },
-                    "rankPercent": {
-                      "type": "array",
-                      "items": {
-                        "type": "integer"
-                      }
-                    },
                     "manualBuffConvertedToNaturalPassive": {
                       "type": "boolean"
                     },
                     "explicitSuppressionProviderId": {
                       "type": "integer"
+                    },
+                    "rankPercentRef": {
+                      "const": "#/fallbacks/77/magnitude"
                     }
                   },
                   "required": [
                     "sourceId",
                     "ownerDecision",
-                    "rankPercent",
                     "manualBuffConvertedToNaturalPassive",
-                    "explicitSuppressionProviderId"
+                    "explicitSuppressionProviderId",
+                    "rankPercentRef"
                   ],
                   "additionalProperties": false
                 },
@@ -339,25 +336,22 @@
                     "ownerDecision": {
                       "type": "integer"
                     },
-                    "rankPercent": {
-                      "type": "array",
-                      "items": {
-                        "type": "integer"
-                      }
-                    },
                     "manualBuffConvertedToNaturalPassive": {
                       "type": "boolean"
                     },
                     "explicitSuppressionProviderId": {
                       "type": "integer"
+                    },
+                    "rankPercentRef": {
+                      "const": "#/fallbacks/91/magnitude"
                     }
                   },
                   "required": [
                     "sourceId",
                     "ownerDecision",
-                    "rankPercent",
                     "manualBuffConvertedToNaturalPassive",
-                    "explicitSuppressionProviderId"
+                    "explicitSuppressionProviderId",
+                    "rankPercentRef"
                   ],
                   "additionalProperties": false
                 }
@@ -1566,30 +1560,7 @@
                   "type": "string"
                 },
                 "magnitude": {
-                  "type": "object",
-                  "properties": {
-                    "unit": {
-                      "type": "string"
-                    },
-                    "ranks": {
-                      "type": "array",
-                      "items": {
-                        "type": "integer"
-                      }
-                    },
-                    "legacy": {
-                      "type": "array",
-                      "items": {
-                        "type": "integer"
-                      }
-                    }
-                  },
-                  "required": [
-                    "unit",
-                    "ranks",
-                    "legacy"
-                  ],
-                  "additionalProperties": false
+                  "$ref": "#/$defs/sourcePercentMagnitude"
                 },
                 "reason": {
                   "type": "string"
@@ -1675,30 +1646,7 @@
                   "type": "string"
                 },
                 "magnitude": {
-                  "type": "object",
-                  "properties": {
-                    "unit": {
-                      "type": "string"
-                    },
-                    "ranks": {
-                      "type": "array",
-                      "items": {
-                        "type": "integer"
-                      }
-                    },
-                    "legacy": {
-                      "type": "array",
-                      "items": {
-                        "type": "integer"
-                      }
-                    }
-                  },
-                  "required": [
-                    "unit",
-                    "ranks",
-                    "legacy"
-                  ],
-                  "additionalProperties": false
+                  "$ref": "#/$defs/sourcePercentMagnitude"
                 },
                 "reason": {
                   "type": "string"
@@ -1784,30 +1732,7 @@
                   "type": "string"
                 },
                 "magnitude": {
-                  "type": "object",
-                  "properties": {
-                    "unit": {
-                      "type": "string"
-                    },
-                    "ranks": {
-                      "type": "array",
-                      "items": {
-                        "type": "integer"
-                      }
-                    },
-                    "legacy": {
-                      "type": "array",
-                      "items": {
-                        "type": "integer"
-                      }
-                    }
-                  },
-                  "required": [
-                    "unit",
-                    "ranks",
-                    "legacy"
-                  ],
-                  "additionalProperties": false
+                  "$ref": "#/$defs/sourcePercentMagnitude"
                 },
                 "reason": {
                   "type": "string"
@@ -3852,6 +3777,39 @@
         "sourceInventory",
         "classOverrides",
         "counts"
+      ],
+      "additionalProperties": false
+    },
+    "sourcePercentMagnitude": {
+      "type": "object",
+      "properties": {
+        "unit": {
+          "type": "string"
+        },
+        "inherit": {
+          "type": "object",
+          "properties": {
+            "sourceId": {
+              "type": "integer"
+            },
+            "table": {
+              "type": "string"
+            },
+            "transform": {
+              "const": "multiplierToPercentBonus"
+            }
+          },
+          "required": [
+            "sourceId",
+            "table",
+            "transform"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "unit",
+        "inherit"
       ],
       "additionalProperties": false
     }

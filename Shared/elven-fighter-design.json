@@ -3,18 +3,16 @@
   "classes": {
     "18": {
       "level": 1,
-      "kitFrom": 31,
       "bindings": {
         "W": 58
       },
-      "naturalFrom": 31,
-      "removeNatural": [
-        294
+      "template": "fighter",
+      "naturalGroups": [
+        "auraPair"
       ]
     },
     "19": {
       "level": 10,
-      "kitFrom": 32,
       "bindings": {
         "1": 21,
         "2": 61,
@@ -27,14 +25,14 @@
       "selectedActions": [
         112
       ],
-      "naturalFrom": 32,
-      "removeNatural": [
-        294
-      ],
       "talents": [
         147,
         191,
         112
+      ],
+      "template": "knight",
+      "naturalGroups": [
+        "auraPair"
       ]
     },
     "20": {
@@ -114,41 +112,43 @@
     },
     "22": {
       "level": 10,
-      "kitFrom": 35,
       "bindings": {
         "1": 21,
         "2": 61,
-        "Q": {
-          "tap": 16,
-          "hold": 96
-        },
         "E": 102,
         "D": 58
       },
-      "weaponsBySkill": {
-        "16": [
-          "Dagger"
-        ],
-        "96": [
-          "Dagger"
-        ]
-      },
-      "naturalFrom": 35,
-      "removeNatural": [
-        193,
-        294
-      ],
       "addNatural": [
         137,
         169,
         171,
         198
       ],
-      "talentsFrom": 35
+      "rogueControlDelta": {
+        "decision": 297,
+        "classId": 22,
+        "extensionRef": "rogue-design.json#sharedControls.extensions.bleedHoldQ",
+        "slotOrder": [
+          "W",
+          "Hold W",
+          "1",
+          "2",
+          "Q",
+          "Hold Q",
+          "E",
+          "D"
+        ]
+      },
+      "template": "rogue",
+      "naturalGroups": [
+        "scout",
+        "auraPair",
+        "rapidShot"
+      ],
+      "offerGroup": "rogue15"
     },
     "23": {
       "level": 20,
-      "kitFrom": 36,
       "bindings": {
         "3": 453,
         "D": {
@@ -167,27 +167,26 @@
         113,
         208
       ],
-      "talentsFrom": 36
+      "template": "dagger",
+      "offerGroup": "dagger25"
     },
     "24": {
       "level": 20,
-      "kitFrom": 37,
       "bindings": {
         "3": 303,
-        "W": 101,
         "E": 102,
         "D": {
           "tap": 58,
           "hold": 413
-        },
-        "Q": 19
+        }
       },
       "auxFrom": 22,
       "naturalFrom": 22,
       "removeNatural": [
         209
       ],
-      "talentsFrom": 37
+      "template": "archer",
+      "offerGroup": "archer25"
     },
     "99": {
       "level": 30,
@@ -266,20 +265,13 @@
         328,
         432
       ],
-      "talentsFrom": 108
+      "offerGroup": "dagger35"
     },
     "102": {
       "level": 30,
       "kitFrom": 24,
       "bindings": {
-        "W": {
-          "tap": 101,
-          "hold": 343
-        },
-        "E": {
-          "tap": 102,
-          "hold": 354
-        },
+        "E": 102,
         "R": 369
       },
       "addNatural": [

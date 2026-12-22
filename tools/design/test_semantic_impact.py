@@ -12,7 +12,7 @@ class SemanticImpactTests(unittest.TestCase):
         rendered = render_report(ROOT)
         self.assertEqual(rendered, (ROOT / OUTPUT).read_text(encoding='utf-8'))
         report = json.loads(rendered)
-        self.assertEqual(report['summary']['clauses'], 108)
+        self.assertEqual(report['summary']['clauses'], 109)
         self.assertEqual(report['summary']['affectedClasses'], 89)
         by_id = {clause['clauseId']: clause for clause in report['clauses']}
         focus_mind = by_id['decision:173:knight-focus-mind-talent']
