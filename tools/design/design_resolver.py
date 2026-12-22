@@ -5,6 +5,7 @@ This module resolves design records only; it does not certify runtime readiness.
 import csv
 import json
 from pathlib import Path
+from source_records import validate_core_source_records
 
 MAIN_KEYS = ('Q', 'W', 'E', 'D', 'R')
 AUX_KEYS = ('1', '2', '3', '4')
@@ -136,6 +137,7 @@ def apply_approved_deflect_arrow(nodes, design):
 
 def resolve_design(root):
     root = Path(root)
+    validate_core_source_records(root)
     hierarchy = read(root, 'Shared/class-hierarchy.json')['classes']
     source = read(root, 'Shared/source-acquisitions.json')
     rules = read(root, 'Shared/fighter-reconciliation-rules.json')

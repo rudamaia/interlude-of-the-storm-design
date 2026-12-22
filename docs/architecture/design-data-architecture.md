@@ -145,7 +145,7 @@ Automatic maintenance means **agents regenerate and CI verifies on changes**. It
 
 | Gate | Must reject | Current delivery / remaining work |
 |---|---|---|
-| Shape and units | Missing required fields, invalid enum/type, ambiguous units | Versioned JSON Schema validation is implemented for approval clause files; normalized schemas for legacy class/design records remain a migration task. |
+| Shape and units | Missing required fields, invalid enum/type, ambiguous units | Versioned schemas now validate approval clauses, class hierarchy and source acquisitions; heterogeneous family overlays still need normalized schemas. |
 | Identity and references | Unknown source/class IDs, broken pointers, duplicate identities, cyclic ancestry | Existing source checks plus navigation checks; complete clause-reference validation pending. |
 | Approval and scope | Source-only grant, unjustified supersession, delegated scope overreach | Existing targeted checks; generalized field-level enforcement pending. |
 | Shared behavior | Incorrect talent gate, illegal class grant, binding collision, duplicated evolving skill | Existing tests preserved; expand around each migrated family. |
@@ -154,7 +154,7 @@ Automatic maintenance means **agents regenerate and CI verifies on changes**. It
 | Freshness | Old index after input or generator change | Implemented by the generated navigation index and CI check. |
 | Export readiness | Unresolved approvals, units or MOBA acquisition mapped as if complete | No certified runtime export exists yet; define and enforce this gate before creating one. |
 
-Use [JSON Schema](https://json-schema.org/understanding-json-schema/reference/object) for structural validation of the new normalized records, including required fields and controlled properties. The approval-clause files now use `Shared/approval-clauses/schema.json`, checked by `approval_clauses.py` and CI. Schema validation alone cannot prove that an owner approved a gameplay change; semantic approval and inheritance checks remain explicit code.
+Use [JSON Schema](https://json-schema.org/understanding-json-schema/reference/object) for structural validation of normalized records, including required fields and controlled properties. Approval clauses use `Shared/approval-clauses/schema.json`; `Shared/class-hierarchy.json` and `Shared/source-acquisitions.json` use schemas under `Shared/schemas/`, and the resolver also checks their cross-file identities. Schema validation alone cannot prove that an owner approved a gameplay change; semantic approval and inheritance checks remain explicit code.
 
 ## 9. Migration sequence and acceptance criteria
 
@@ -171,7 +171,7 @@ The Archer pilot must include positive and negative cases: Power Shot evolves in
 
 Do not automatically convert hundreds of historical decisions in one pass. Use explicit migration coverage so partial progress cannot be mistaken for global consistency.
 
-`docs/implementation/design-contract.json` now provides a versioned handoff with the resolved design, field-to-clause links, a coverage summary, unresolved field pointers, canonical input paths and preserved legacy compatibility paths. Its schema and freshness are checked in CI. It explicitly reports `runtimeExportable: false`; the remaining authority projections, runtime identity mappings and runtime validation are not certified by this artifact.
+`docs/implementation/design-contract.json` now provides a versioned handoff with the resolved design, field-to-clause links, a coverage summary, unresolved field pointers, canonical input paths and preserved legacy compatibility paths. Its schema and freshness are checked in CI. The shared hierarchy/acquisition input schemas and cross-file identity checks are also applied on every resolver run. It explicitly reports `runtimeExportable: false`; remaining authority projections, schemas for family-specific legacy overlays, runtime identity mappings and runtime validation are not certified by this artifact.
 
 ## 10. Keep the system proportionate
 

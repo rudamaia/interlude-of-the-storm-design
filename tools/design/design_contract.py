@@ -9,6 +9,7 @@ from jsonschema import Draft202012Validator
 from approval_clauses import load_clause_index, validate_clause_index
 from design_query import class_query
 from design_resolver import resolve_design
+from source_records import validate_core_source_records
 
 ROOT = Path(__file__).resolve().parents[2]
 OUTPUT = Path('docs/implementation/design-contract.json')
@@ -65,6 +66,7 @@ def build_contract(root=ROOT):
         },
         'designHashSha256': design_hash,
         'coverage': summary,
+        'validatedSourceRecords': validate_core_source_records(root),
         'classFieldAuthority': fields,
         'blockers': [
             'Some resolved fields have no migrated approval-clause projection.',
@@ -78,6 +80,8 @@ def build_contract(root=ROOT):
             'Shared/skill-policy-overrides.json', 'Shared/fighter-reconciliation-rules.json',
             'Shared/self-buff-policy.json', 'Shared/tattoo-catalog.json',
             'Shared/approval-clauses/*.json',
+            'Shared/schemas/class-hierarchy.schema.json',
+            'Shared/schemas/source-acquisitions.schema.json',
         ],
         'compatibilityPaths': [
             'HumanFighter/', 'DarkFighter/', 'fighter-gear.tsv', 'PROGRESSION-TABLE.md',

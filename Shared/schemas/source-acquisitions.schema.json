@@ -1,0 +1,48 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://rudamaia.github.io/interlude-of-the-storm-design/schemas/source-acquisitions.schema.json",
+  "title": "Pinned direct source skill acquisition rows",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["source", "scope", "columns", "skills", "classes"],
+  "properties": {
+    "source": { "type": "string", "minLength": 1 },
+    "scope": { "type": "string", "minLength": 1 },
+    "columns": {
+      "const": ["skillId", "rank", "sourceLevel", "sp"]
+    },
+    "skills": {
+      "type": "object",
+      "minProperties": 1,
+      "propertyNames": { "pattern": "^[0-9]+$" },
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["names"],
+        "properties": {
+          "names": { "type": "array", "minItems": 1, "items": { "type": "string", "minLength": 1 } }
+        }
+      }
+    },
+    "classes": {
+      "type": "object",
+      "minProperties": 1,
+      "propertyNames": { "pattern": "^[0-9]+$" },
+      "additionalProperties": {
+        "type": "array",
+        "items": {
+          "type": "array",
+          "minItems": 4,
+          "maxItems": 4,
+          "prefixItems": [
+            { "type": "integer", "minimum": 0 },
+            { "type": "integer", "minimum": 1 },
+            { "type": "integer", "minimum": 1 },
+            { "type": "integer", "minimum": 0 }
+          ],
+          "items": false
+        }
+      }
+    }
+  }
+}

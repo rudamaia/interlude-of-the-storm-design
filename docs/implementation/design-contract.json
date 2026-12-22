@@ -21,6 +21,11 @@
       "talents": 55
     }
   },
+  "validatedSourceRecords": {
+    "classes": 89,
+    "acquisitionClasses": 89,
+    "sourceSkillIds": 602
+  },
   "classFieldAuthority": {
     "0": {
       "mapped": {
@@ -97581,7 +97586,9 @@
     "Shared/fighter-reconciliation-rules.json",
     "Shared/self-buff-policy.json",
     "Shared/tattoo-catalog.json",
-    "Shared/approval-clauses/*.json"
+    "Shared/approval-clauses/*.json",
+    "Shared/schemas/class-hierarchy.schema.json",
+    "Shared/schemas/source-acquisitions.schema.json"
   ],
   "compatibilityPaths": [
     "HumanFighter/",

@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://rudamaia.github.io/interlude-of-the-storm-design/schemas/class-hierarchy.schema.json",
+  "title": "Pinned source class hierarchy",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["source", "classes"],
+  "properties": {
+    "source": { "type": "string", "minLength": 1 },
+    "classes": {
+      "type": "object",
+      "minProperties": 1,
+      "propertyNames": { "pattern": "^[0-9]+$" },
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["name", "id", "mage", "summoner", "race", "parent"],
+        "properties": {
+          "name": { "type": "string", "minLength": 1 },
+          "id": { "type": "integer", "minimum": 0 },
+          "mage": { "type": "boolean" },
+          "summoner": { "type": "boolean" },
+          "race": { "type": "string", "minLength": 1 },
+          "parent": { "type": ["integer", "null"], "minimum": 0 }
+        }
+      }
+    }
+  }
+}

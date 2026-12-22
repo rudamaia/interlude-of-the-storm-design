@@ -44,3 +44,5 @@ python3 tools/design/design_query.py --class-id 92
 ```
 
 `design_contract.py --write` generates [`design-contract.json`](../../docs/implementation/design-contract.json), a versioned handoff containing resolved design data, per-field clause links, coverage, canonical inputs and compatibility paths. CI validates its schema and freshness. It remains non-exportable for runtime while authority projection is partial and runtime identity mappings and validation are absent.
+
+`design_resolver.resolve_design()` validates the pinned `Shared/class-hierarchy.json` and `Shared/source-acquisitions.json` against versioned schemas before composition. It also checks class identity keys, parent references, source-class references and acquisition skill IDs. This covers the shared source inputs; the family-specific legacy design overlays remain a staged schema-migration task.
