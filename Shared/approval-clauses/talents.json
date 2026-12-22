@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "status": "migrated_shared_talent_offer_authority",
+  "scope": "Shared talent identity and explicit class-offer decisions",
+  "clauses": [
+    {
+      "id": "decision:196:skill-mastery-offers",
+      "decision": 196,
+      "approvalKind": "owner_approved",
+      "historyHeading": "Decision 196 — Skill Mastery specialization (owner approved)",
+      "scope": {
+        "classIds": [88, 89, 93, 92],
+        "sourceSkillIds": [330]
+      },
+      "targets": [
+        {
+          "path": "Shared/warrior-design.json",
+          "pointer": "/human",
+          "fields": ["/duelist/talents35Review/choices", "/dreadnought/talents35Review/choices"]
+        },
+        {
+          "path": "Shared/dagger-design.json",
+          "pointer": "/reviewedOverrides/human/93",
+          "fields": ["/talents35Review/choices"]
+        },
+        {
+          "path": "Shared/archer-design.json",
+          "pointer": "/humanOverrides/sagittarius",
+          "fields": ["/talents35Review/choices"]
+        }
+      ],
+      "supersedes": [],
+      "resolvedOutputs": [
+        {
+          "pointerPattern": "/talents/*",
+          "sourceSkillIds": [330]
+        }
+      ]
+    }
+  ]
+}

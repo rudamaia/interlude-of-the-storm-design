@@ -70,7 +70,10 @@ class DesignQueryTests(unittest.TestCase):
             self.assertIn(241, mapped_ids[source_id])
 
     def test_explicit_talent_offer_clauses_map_only_scoped_offers(self):
-        expectations = {'3': {26, 187}, '4': {193}, '32': {241}, '9': {273, 302}}
+        expectations = {
+            '3': {26, 187}, '4': {193}, '32': {241}, '9': {273, 302},
+            '88': {196}, '89': {196}, '93': {196}, '92': {196},
+        }
         for class_id, expected in expectations.items():
             query = self.query(class_id)
             decisions = {ref['decision']

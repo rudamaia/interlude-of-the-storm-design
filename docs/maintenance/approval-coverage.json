@@ -5,13 +5,13 @@
   "summary": {
     "classes": 89,
     "resolvedFields": 2178,
-    "mappedFields": 1949,
-    "unmappedFields": 229,
-    "coveragePercent": 89.5,
+    "mappedFields": 1953,
+    "unmappedFields": 225,
+    "coveragePercent": 89.7,
     "unmappedByFieldType": {
       "natural": 77,
       "slots": 80,
-      "talents": 72
+      "talents": 68
     }
   },
   "classesById": [
@@ -566,7 +566,7 @@
       "classId": 88,
       "className": "Duelist",
       "resolvedFieldCount": 42,
-      "mappedFieldCount": 32,
+      "mappedFieldCount": 33,
       "unmappedFieldPointers": [
         "/slots/0/id",
         "/slots/1/id",
@@ -575,7 +575,6 @@
         "/slots/5/id",
         "/slots/6/id",
         "/slots/7/id",
-        "/talents/0",
         "/talents/1",
         "/talents/2"
       ]
@@ -584,9 +583,8 @@
       "classId": 89,
       "className": "Dreadnought",
       "resolvedFieldCount": 38,
-      "mappedFieldCount": 35,
+      "mappedFieldCount": 36,
       "unmappedFieldPointers": [
-        "/talents/0",
         "/talents/1",
         "/talents/2"
       ]
@@ -630,10 +628,9 @@
       "classId": 92,
       "className": "Sagittarius",
       "resolvedFieldCount": 45,
-      "mappedFieldCount": 41,
+      "mappedFieldCount": 42,
       "unmappedFieldPointers": [
         "/natural/16",
-        "/talents/0",
         "/talents/1",
         "/talents/2"
       ]
@@ -642,7 +639,7 @@
       "classId": 93,
       "className": "Adventurer",
       "resolvedFieldCount": 42,
-      "mappedFieldCount": 33,
+      "mappedFieldCount": 34,
       "unmappedFieldPointers": [
         "/natural/16",
         "/slots/0/id",
@@ -650,7 +647,6 @@
         "/slots/2/id",
         "/slots/3/id",
         "/slots/4/id",
-        "/talents/0",
         "/talents/1",
         "/talents/2"
       ]
