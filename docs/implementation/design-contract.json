@@ -8,13 +8,13 @@
     "runtimeValidation": "not_run",
     "runtimeExportable": false
   },
-  "designHashSha256": "f92c22cc6192129473858e4c0cb87cb868358e7793a9a4b131ffb1fd8bbb2e4b",
+  "designHashSha256": "b8770a3df5a04c4f59a13a303bd468350f7b832017d99d768bb6e4b748baf77f",
   "coverage": {
     "classes": 89,
-    "resolvedFields": 2178,
-    "mappedFields": 1968,
+    "resolvedFields": 2230,
+    "mappedFields": 2020,
     "unmappedFields": 210,
-    "coveragePercent": 90.4,
+    "coveragePercent": 90.6,
     "unmappedByFieldType": {
       "natural": 77,
       "slots": 78,
@@ -6374,6 +6374,28 @@
             ]
           }
         ],
+        "/slotInteractions/0/cooldownPolicy": [
+          {
+            "id": "decision:254:independent-tap-hold-cooldowns",
+            "decision": 254,
+            "approvalKind": "owner_correction",
+            "resolvedOutputs": [
+              {
+                "pointerPattern": "/slotInteractions/*/cooldownPolicy",
+                "entityType": "resolved-class-field"
+              }
+            ],
+            "targets": [
+              {
+                "path": "Shared/dancer-singer-design.json",
+                "pointer": "/approvedDarkElf",
+                "fields": [
+                  "/tapHoldIndependent"
+                ]
+              }
+            ]
+          }
+        ],
         "/selectionConstraints/0/sourceSkillIds/0": [
           {
             "id": "decision:232:global-natural-only-wisdom-health",
@@ -9161,6 +9183,50 @@
                   "/preserveExistingED",
                   "/noAutomaticDescendantOverrides",
                   "/bleedAssassinNotApproved"
+                ]
+              }
+            ]
+          }
+        ],
+        "/slotInteractions/0/cooldownPolicy": [
+          {
+            "id": "decision:254:independent-tap-hold-cooldowns",
+            "decision": 254,
+            "approvalKind": "owner_correction",
+            "resolvedOutputs": [
+              {
+                "pointerPattern": "/slotInteractions/*/cooldownPolicy",
+                "entityType": "resolved-class-field"
+              }
+            ],
+            "targets": [
+              {
+                "path": "Shared/dancer-singer-design.json",
+                "pointer": "/approvedDarkElf",
+                "fields": [
+                  "/tapHoldIndependent"
+                ]
+              }
+            ]
+          }
+        ],
+        "/slotInteractions/1/cooldownPolicy": [
+          {
+            "id": "decision:254:independent-tap-hold-cooldowns",
+            "decision": 254,
+            "approvalKind": "owner_correction",
+            "resolvedOutputs": [
+              {
+                "pointerPattern": "/slotInteractions/*/cooldownPolicy",
+                "entityType": "resolved-class-field"
+              }
+            ],
+            "targets": [
+              {
+                "path": "Shared/dancer-singer-design.json",
+                "pointer": "/approvedDarkElf",
+                "fields": [
+                  "/tapHoldIndependent"
                 ]
               }
             ]
@@ -12481,6 +12547,28 @@
                   "/thirdClassOnly",
                   "/excludedSourceIds",
                   "/independentCooldown"
+                ]
+              }
+            ]
+          }
+        ],
+        "/slotInteractions/0/cooldownPolicy": [
+          {
+            "id": "decision:254:independent-tap-hold-cooldowns",
+            "decision": 254,
+            "approvalKind": "owner_correction",
+            "resolvedOutputs": [
+              {
+                "pointerPattern": "/slotInteractions/*/cooldownPolicy",
+                "entityType": "resolved-class-field"
+              }
+            ],
+            "targets": [
+              {
+                "path": "Shared/dancer-singer-design.json",
+                "pointer": "/approvedDarkElf",
+                "fields": [
+                  "/tapHoldIndependent"
                 ]
               }
             ]
@@ -23763,6 +23851,28 @@
             ]
           }
         ],
+        "/slotInteractions/0/cooldownPolicy": [
+          {
+            "id": "decision:254:independent-tap-hold-cooldowns",
+            "decision": 254,
+            "approvalKind": "owner_correction",
+            "resolvedOutputs": [
+              {
+                "pointerPattern": "/slotInteractions/*/cooldownPolicy",
+                "entityType": "resolved-class-field"
+              }
+            ],
+            "targets": [
+              {
+                "path": "Shared/dancer-singer-design.json",
+                "pointer": "/approvedDarkElf",
+                "fields": [
+                  "/tapHoldIndependent"
+                ]
+              }
+            ]
+          }
+        ],
         "/selectionConstraints/0/sourceSkillIds/0": [
           {
             "id": "decision:232:global-natural-only-wisdom-health",
@@ -28167,6 +28277,50 @@
             ]
           }
         ],
+        "/slotInteractions/0/cooldownPolicy": [
+          {
+            "id": "decision:254:independent-tap-hold-cooldowns",
+            "decision": 254,
+            "approvalKind": "owner_correction",
+            "resolvedOutputs": [
+              {
+                "pointerPattern": "/slotInteractions/*/cooldownPolicy",
+                "entityType": "resolved-class-field"
+              }
+            ],
+            "targets": [
+              {
+                "path": "Shared/dancer-singer-design.json",
+                "pointer": "/approvedDarkElf",
+                "fields": [
+                  "/tapHoldIndependent"
+                ]
+              }
+            ]
+          }
+        ],
+        "/slotInteractions/1/cooldownPolicy": [
+          {
+            "id": "decision:254:independent-tap-hold-cooldowns",
+            "decision": 254,
+            "approvalKind": "owner_correction",
+            "resolvedOutputs": [
+              {
+                "pointerPattern": "/slotInteractions/*/cooldownPolicy",
+                "entityType": "resolved-class-field"
+              }
+            ],
+            "targets": [
+              {
+                "path": "Shared/dancer-singer-design.json",
+                "pointer": "/approvedDarkElf",
+                "fields": [
+                  "/tapHoldIndependent"
+                ]
+              }
+            ]
+          }
+        ],
         "/selectionConstraints/0/sourceSkillIds/0": [
           {
             "id": "decision:232:global-natural-only-wisdom-health",
@@ -31498,6 +31652,50 @@
             ]
           }
         ],
+        "/slotInteractions/0/cooldownPolicy": [
+          {
+            "id": "decision:254:independent-tap-hold-cooldowns",
+            "decision": 254,
+            "approvalKind": "owner_correction",
+            "resolvedOutputs": [
+              {
+                "pointerPattern": "/slotInteractions/*/cooldownPolicy",
+                "entityType": "resolved-class-field"
+              }
+            ],
+            "targets": [
+              {
+                "path": "Shared/dancer-singer-design.json",
+                "pointer": "/approvedDarkElf",
+                "fields": [
+                  "/tapHoldIndependent"
+                ]
+              }
+            ]
+          }
+        ],
+        "/slotInteractions/1/cooldownPolicy": [
+          {
+            "id": "decision:254:independent-tap-hold-cooldowns",
+            "decision": 254,
+            "approvalKind": "owner_correction",
+            "resolvedOutputs": [
+              {
+                "pointerPattern": "/slotInteractions/*/cooldownPolicy",
+                "entityType": "resolved-class-field"
+              }
+            ],
+            "targets": [
+              {
+                "path": "Shared/dancer-singer-design.json",
+                "pointer": "/approvedDarkElf",
+                "fields": [
+                  "/tapHoldIndependent"
+                ]
+              }
+            ]
+          }
+        ],
         "/selectionConstraints/0/sourceSkillIds/0": [
           {
             "id": "decision:232:global-natural-only-wisdom-health",
@@ -34572,6 +34770,50 @@
                 "fields": [
                   "/classIds",
                   "/bindings"
+                ]
+              }
+            ]
+          }
+        ],
+        "/slotInteractions/0/cooldownPolicy": [
+          {
+            "id": "decision:254:independent-tap-hold-cooldowns",
+            "decision": 254,
+            "approvalKind": "owner_correction",
+            "resolvedOutputs": [
+              {
+                "pointerPattern": "/slotInteractions/*/cooldownPolicy",
+                "entityType": "resolved-class-field"
+              }
+            ],
+            "targets": [
+              {
+                "path": "Shared/dancer-singer-design.json",
+                "pointer": "/approvedDarkElf",
+                "fields": [
+                  "/tapHoldIndependent"
+                ]
+              }
+            ]
+          }
+        ],
+        "/slotInteractions/1/cooldownPolicy": [
+          {
+            "id": "decision:254:independent-tap-hold-cooldowns",
+            "decision": 254,
+            "approvalKind": "owner_correction",
+            "resolvedOutputs": [
+              {
+                "pointerPattern": "/slotInteractions/*/cooldownPolicy",
+                "entityType": "resolved-class-field"
+              }
+            ],
+            "targets": [
+              {
+                "path": "Shared/dancer-singer-design.json",
+                "pointer": "/approvedDarkElf",
+                "fields": [
+                  "/tapHoldIndependent"
                 ]
               }
             ]
@@ -38216,6 +38458,28 @@
                 "fields": [
                   "/classIds",
                   "/bindings"
+                ]
+              }
+            ]
+          }
+        ],
+        "/slotInteractions/0/cooldownPolicy": [
+          {
+            "id": "decision:254:independent-tap-hold-cooldowns",
+            "decision": 254,
+            "approvalKind": "owner_correction",
+            "resolvedOutputs": [
+              {
+                "pointerPattern": "/slotInteractions/*/cooldownPolicy",
+                "entityType": "resolved-class-field"
+              }
+            ],
+            "targets": [
+              {
+                "path": "Shared/dancer-singer-design.json",
+                "pointer": "/approvedDarkElf",
+                "fields": [
+                  "/tapHoldIndependent"
                 ]
               }
             ]
@@ -42739,6 +43003,28 @@
             ]
           }
         ],
+        "/slotInteractions/0/cooldownPolicy": [
+          {
+            "id": "decision:254:independent-tap-hold-cooldowns",
+            "decision": 254,
+            "approvalKind": "owner_correction",
+            "resolvedOutputs": [
+              {
+                "pointerPattern": "/slotInteractions/*/cooldownPolicy",
+                "entityType": "resolved-class-field"
+              }
+            ],
+            "targets": [
+              {
+                "path": "Shared/dancer-singer-design.json",
+                "pointer": "/approvedDarkElf",
+                "fields": [
+                  "/tapHoldIndependent"
+                ]
+              }
+            ]
+          }
+        ],
         "/selectionConstraints/0/sourceSkillIds/0": [
           {
             "id": "decision:232:global-natural-only-wisdom-health",
@@ -43566,6 +43852,94 @@
                 "fields": [
                   "/decisions",
                   "/bindings/R"
+                ]
+              }
+            ]
+          }
+        ],
+        "/slotInteractions/0/cooldownPolicy": [
+          {
+            "id": "decision:254:independent-tap-hold-cooldowns",
+            "decision": 254,
+            "approvalKind": "owner_correction",
+            "resolvedOutputs": [
+              {
+                "pointerPattern": "/slotInteractions/*/cooldownPolicy",
+                "entityType": "resolved-class-field"
+              }
+            ],
+            "targets": [
+              {
+                "path": "Shared/dancer-singer-design.json",
+                "pointer": "/approvedDarkElf",
+                "fields": [
+                  "/tapHoldIndependent"
+                ]
+              }
+            ]
+          }
+        ],
+        "/slotInteractions/1/cooldownPolicy": [
+          {
+            "id": "decision:254:independent-tap-hold-cooldowns",
+            "decision": 254,
+            "approvalKind": "owner_correction",
+            "resolvedOutputs": [
+              {
+                "pointerPattern": "/slotInteractions/*/cooldownPolicy",
+                "entityType": "resolved-class-field"
+              }
+            ],
+            "targets": [
+              {
+                "path": "Shared/dancer-singer-design.json",
+                "pointer": "/approvedDarkElf",
+                "fields": [
+                  "/tapHoldIndependent"
+                ]
+              }
+            ]
+          }
+        ],
+        "/slotInteractions/2/cooldownPolicy": [
+          {
+            "id": "decision:254:independent-tap-hold-cooldowns",
+            "decision": 254,
+            "approvalKind": "owner_correction",
+            "resolvedOutputs": [
+              {
+                "pointerPattern": "/slotInteractions/*/cooldownPolicy",
+                "entityType": "resolved-class-field"
+              }
+            ],
+            "targets": [
+              {
+                "path": "Shared/dancer-singer-design.json",
+                "pointer": "/approvedDarkElf",
+                "fields": [
+                  "/tapHoldIndependent"
+                ]
+              }
+            ]
+          }
+        ],
+        "/slotInteractions/3/cooldownPolicy": [
+          {
+            "id": "decision:254:independent-tap-hold-cooldowns",
+            "decision": 254,
+            "approvalKind": "owner_correction",
+            "resolvedOutputs": [
+              {
+                "pointerPattern": "/slotInteractions/*/cooldownPolicy",
+                "entityType": "resolved-class-field"
+              }
+            ],
+            "targets": [
+              {
+                "path": "Shared/dancer-singer-design.json",
+                "pointer": "/approvedDarkElf",
+                "fields": [
+                  "/tapHoldIndependent"
                 ]
               }
             ]
@@ -44757,6 +45131,50 @@
             ]
           }
         ],
+        "/slotInteractions/0/cooldownPolicy": [
+          {
+            "id": "decision:254:independent-tap-hold-cooldowns",
+            "decision": 254,
+            "approvalKind": "owner_correction",
+            "resolvedOutputs": [
+              {
+                "pointerPattern": "/slotInteractions/*/cooldownPolicy",
+                "entityType": "resolved-class-field"
+              }
+            ],
+            "targets": [
+              {
+                "path": "Shared/dancer-singer-design.json",
+                "pointer": "/approvedDarkElf",
+                "fields": [
+                  "/tapHoldIndependent"
+                ]
+              }
+            ]
+          }
+        ],
+        "/slotInteractions/1/cooldownPolicy": [
+          {
+            "id": "decision:254:independent-tap-hold-cooldowns",
+            "decision": 254,
+            "approvalKind": "owner_correction",
+            "resolvedOutputs": [
+              {
+                "pointerPattern": "/slotInteractions/*/cooldownPolicy",
+                "entityType": "resolved-class-field"
+              }
+            ],
+            "targets": [
+              {
+                "path": "Shared/dancer-singer-design.json",
+                "pointer": "/approvedDarkElf",
+                "fields": [
+                  "/tapHoldIndependent"
+                ]
+              }
+            ]
+          }
+        ],
         "/selectionConstraints/0/sourceSkillIds/0": [
           {
             "id": "decision:232:global-natural-only-wisdom-health",
@@ -45485,6 +45903,28 @@
             ]
           }
         ],
+        "/slotInteractions/0/cooldownPolicy": [
+          {
+            "id": "decision:254:independent-tap-hold-cooldowns",
+            "decision": 254,
+            "approvalKind": "owner_correction",
+            "resolvedOutputs": [
+              {
+                "pointerPattern": "/slotInteractions/*/cooldownPolicy",
+                "entityType": "resolved-class-field"
+              }
+            ],
+            "targets": [
+              {
+                "path": "Shared/dancer-singer-design.json",
+                "pointer": "/approvedDarkElf",
+                "fields": [
+                  "/tapHoldIndependent"
+                ]
+              }
+            ]
+          }
+        ],
         "/selectionConstraints/0/sourceSkillIds/0": [
           {
             "id": "decision:232:global-natural-only-wisdom-health",
@@ -46107,6 +46547,28 @@
                   "/adaptiveArmorTalent",
                   "/transition",
                   "/sourceDataPreserved"
+                ]
+              }
+            ]
+          }
+        ],
+        "/slotInteractions/0/cooldownPolicy": [
+          {
+            "id": "decision:254:independent-tap-hold-cooldowns",
+            "decision": 254,
+            "approvalKind": "owner_correction",
+            "resolvedOutputs": [
+              {
+                "pointerPattern": "/slotInteractions/*/cooldownPolicy",
+                "entityType": "resolved-class-field"
+              }
+            ],
+            "targets": [
+              {
+                "path": "Shared/dancer-singer-design.json",
+                "pointer": "/approvedDarkElf",
+                "fields": [
+                  "/tapHoldIndependent"
                 ]
               }
             ]
@@ -46929,6 +47391,50 @@
                   "/thirdClassOnly",
                   "/excludedSourceIds",
                   "/independentCooldown"
+                ]
+              }
+            ]
+          }
+        ],
+        "/slotInteractions/0/cooldownPolicy": [
+          {
+            "id": "decision:254:independent-tap-hold-cooldowns",
+            "decision": 254,
+            "approvalKind": "owner_correction",
+            "resolvedOutputs": [
+              {
+                "pointerPattern": "/slotInteractions/*/cooldownPolicy",
+                "entityType": "resolved-class-field"
+              }
+            ],
+            "targets": [
+              {
+                "path": "Shared/dancer-singer-design.json",
+                "pointer": "/approvedDarkElf",
+                "fields": [
+                  "/tapHoldIndependent"
+                ]
+              }
+            ]
+          }
+        ],
+        "/slotInteractions/1/cooldownPolicy": [
+          {
+            "id": "decision:254:independent-tap-hold-cooldowns",
+            "decision": 254,
+            "approvalKind": "owner_correction",
+            "resolvedOutputs": [
+              {
+                "pointerPattern": "/slotInteractions/*/cooldownPolicy",
+                "entityType": "resolved-class-field"
+              }
+            ],
+            "targets": [
+              {
+                "path": "Shared/dancer-singer-design.json",
+                "pointer": "/approvedDarkElf",
+                "fields": [
+                  "/tapHoldIndependent"
                 ]
               }
             ]
@@ -58311,6 +58817,28 @@
             ]
           }
         ],
+        "/slotInteractions/0/cooldownPolicy": [
+          {
+            "id": "decision:254:independent-tap-hold-cooldowns",
+            "decision": 254,
+            "approvalKind": "owner_correction",
+            "resolvedOutputs": [
+              {
+                "pointerPattern": "/slotInteractions/*/cooldownPolicy",
+                "entityType": "resolved-class-field"
+              }
+            ],
+            "targets": [
+              {
+                "path": "Shared/dancer-singer-design.json",
+                "pointer": "/approvedDarkElf",
+                "fields": [
+                  "/tapHoldIndependent"
+                ]
+              }
+            ]
+          }
+        ],
         "/selectionConstraints/0/sourceSkillIds/0": [
           {
             "id": "decision:232:global-natural-only-wisdom-health",
@@ -61459,6 +61987,50 @@
             ]
           }
         ],
+        "/slotInteractions/0/cooldownPolicy": [
+          {
+            "id": "decision:254:independent-tap-hold-cooldowns",
+            "decision": 254,
+            "approvalKind": "owner_correction",
+            "resolvedOutputs": [
+              {
+                "pointerPattern": "/slotInteractions/*/cooldownPolicy",
+                "entityType": "resolved-class-field"
+              }
+            ],
+            "targets": [
+              {
+                "path": "Shared/dancer-singer-design.json",
+                "pointer": "/approvedDarkElf",
+                "fields": [
+                  "/tapHoldIndependent"
+                ]
+              }
+            ]
+          }
+        ],
+        "/slotInteractions/1/cooldownPolicy": [
+          {
+            "id": "decision:254:independent-tap-hold-cooldowns",
+            "decision": 254,
+            "approvalKind": "owner_correction",
+            "resolvedOutputs": [
+              {
+                "pointerPattern": "/slotInteractions/*/cooldownPolicy",
+                "entityType": "resolved-class-field"
+              }
+            ],
+            "targets": [
+              {
+                "path": "Shared/dancer-singer-design.json",
+                "pointer": "/approvedDarkElf",
+                "fields": [
+                  "/tapHoldIndependent"
+                ]
+              }
+            ]
+          }
+        ],
         "/selectionConstraints/0/sourceSkillIds/0": [
           {
             "id": "decision:232:global-natural-only-wisdom-health",
@@ -62929,6 +63501,28 @@
                   "/activationMp",
                   "/sourceCastSeconds",
                   "/rankMappingMobaLevels"
+                ]
+              }
+            ]
+          }
+        ],
+        "/slotInteractions/0/cooldownPolicy": [
+          {
+            "id": "decision:254:independent-tap-hold-cooldowns",
+            "decision": 254,
+            "approvalKind": "owner_correction",
+            "resolvedOutputs": [
+              {
+                "pointerPattern": "/slotInteractions/*/cooldownPolicy",
+                "entityType": "resolved-class-field"
+              }
+            ],
+            "targets": [
+              {
+                "path": "Shared/dancer-singer-design.json",
+                "pointer": "/approvedDarkElf",
+                "fields": [
+                  "/tapHoldIndependent"
                 ]
               }
             ]
@@ -65014,6 +65608,50 @@
                   "/thirdClassOnly",
                   "/excludedSourceIds",
                   "/independentCooldown"
+                ]
+              }
+            ]
+          }
+        ],
+        "/slotInteractions/0/cooldownPolicy": [
+          {
+            "id": "decision:254:independent-tap-hold-cooldowns",
+            "decision": 254,
+            "approvalKind": "owner_correction",
+            "resolvedOutputs": [
+              {
+                "pointerPattern": "/slotInteractions/*/cooldownPolicy",
+                "entityType": "resolved-class-field"
+              }
+            ],
+            "targets": [
+              {
+                "path": "Shared/dancer-singer-design.json",
+                "pointer": "/approvedDarkElf",
+                "fields": [
+                  "/tapHoldIndependent"
+                ]
+              }
+            ]
+          }
+        ],
+        "/slotInteractions/1/cooldownPolicy": [
+          {
+            "id": "decision:254:independent-tap-hold-cooldowns",
+            "decision": 254,
+            "approvalKind": "owner_correction",
+            "resolvedOutputs": [
+              {
+                "pointerPattern": "/slotInteractions/*/cooldownPolicy",
+                "entityType": "resolved-class-field"
+              }
+            ],
+            "targets": [
+              {
+                "path": "Shared/dancer-singer-design.json",
+                "pointer": "/approvedDarkElf",
+                "fields": [
+                  "/tapHoldIndependent"
                 ]
               }
             ]
@@ -73334,6 +73972,72 @@
             ]
           }
         ],
+        "/slotInteractions/0/cooldownPolicy": [
+          {
+            "id": "decision:254:independent-tap-hold-cooldowns",
+            "decision": 254,
+            "approvalKind": "owner_correction",
+            "resolvedOutputs": [
+              {
+                "pointerPattern": "/slotInteractions/*/cooldownPolicy",
+                "entityType": "resolved-class-field"
+              }
+            ],
+            "targets": [
+              {
+                "path": "Shared/dancer-singer-design.json",
+                "pointer": "/approvedDarkElf",
+                "fields": [
+                  "/tapHoldIndependent"
+                ]
+              }
+            ]
+          }
+        ],
+        "/slotInteractions/1/cooldownPolicy": [
+          {
+            "id": "decision:254:independent-tap-hold-cooldowns",
+            "decision": 254,
+            "approvalKind": "owner_correction",
+            "resolvedOutputs": [
+              {
+                "pointerPattern": "/slotInteractions/*/cooldownPolicy",
+                "entityType": "resolved-class-field"
+              }
+            ],
+            "targets": [
+              {
+                "path": "Shared/dancer-singer-design.json",
+                "pointer": "/approvedDarkElf",
+                "fields": [
+                  "/tapHoldIndependent"
+                ]
+              }
+            ]
+          }
+        ],
+        "/slotInteractions/2/cooldownPolicy": [
+          {
+            "id": "decision:254:independent-tap-hold-cooldowns",
+            "decision": 254,
+            "approvalKind": "owner_correction",
+            "resolvedOutputs": [
+              {
+                "pointerPattern": "/slotInteractions/*/cooldownPolicy",
+                "entityType": "resolved-class-field"
+              }
+            ],
+            "targets": [
+              {
+                "path": "Shared/dancer-singer-design.json",
+                "pointer": "/approvedDarkElf",
+                "fields": [
+                  "/tapHoldIndependent"
+                ]
+              }
+            ]
+          }
+        ],
         "/selectionConstraints/0/sourceSkillIds/0": [
           {
             "id": "decision:232:global-natural-only-wisdom-health",
@@ -79192,6 +79896,72 @@
             ]
           }
         ],
+        "/slotInteractions/0/cooldownPolicy": [
+          {
+            "id": "decision:254:independent-tap-hold-cooldowns",
+            "decision": 254,
+            "approvalKind": "owner_correction",
+            "resolvedOutputs": [
+              {
+                "pointerPattern": "/slotInteractions/*/cooldownPolicy",
+                "entityType": "resolved-class-field"
+              }
+            ],
+            "targets": [
+              {
+                "path": "Shared/dancer-singer-design.json",
+                "pointer": "/approvedDarkElf",
+                "fields": [
+                  "/tapHoldIndependent"
+                ]
+              }
+            ]
+          }
+        ],
+        "/slotInteractions/1/cooldownPolicy": [
+          {
+            "id": "decision:254:independent-tap-hold-cooldowns",
+            "decision": 254,
+            "approvalKind": "owner_correction",
+            "resolvedOutputs": [
+              {
+                "pointerPattern": "/slotInteractions/*/cooldownPolicy",
+                "entityType": "resolved-class-field"
+              }
+            ],
+            "targets": [
+              {
+                "path": "Shared/dancer-singer-design.json",
+                "pointer": "/approvedDarkElf",
+                "fields": [
+                  "/tapHoldIndependent"
+                ]
+              }
+            ]
+          }
+        ],
+        "/slotInteractions/2/cooldownPolicy": [
+          {
+            "id": "decision:254:independent-tap-hold-cooldowns",
+            "decision": 254,
+            "approvalKind": "owner_correction",
+            "resolvedOutputs": [
+              {
+                "pointerPattern": "/slotInteractions/*/cooldownPolicy",
+                "entityType": "resolved-class-field"
+              }
+            ],
+            "targets": [
+              {
+                "path": "Shared/dancer-singer-design.json",
+                "pointer": "/approvedDarkElf",
+                "fields": [
+                  "/tapHoldIndependent"
+                ]
+              }
+            ]
+          }
+        ],
         "/selectionConstraints/0/sourceSkillIds/0": [
           {
             "id": "decision:232:global-natural-only-wisdom-health",
@@ -82922,6 +83692,50 @@
                 "fields": [
                   "/classIds",
                   "/bindings"
+                ]
+              }
+            ]
+          }
+        ],
+        "/slotInteractions/0/cooldownPolicy": [
+          {
+            "id": "decision:254:independent-tap-hold-cooldowns",
+            "decision": 254,
+            "approvalKind": "owner_correction",
+            "resolvedOutputs": [
+              {
+                "pointerPattern": "/slotInteractions/*/cooldownPolicy",
+                "entityType": "resolved-class-field"
+              }
+            ],
+            "targets": [
+              {
+                "path": "Shared/dancer-singer-design.json",
+                "pointer": "/approvedDarkElf",
+                "fields": [
+                  "/tapHoldIndependent"
+                ]
+              }
+            ]
+          }
+        ],
+        "/slotInteractions/1/cooldownPolicy": [
+          {
+            "id": "decision:254:independent-tap-hold-cooldowns",
+            "decision": 254,
+            "approvalKind": "owner_correction",
+            "resolvedOutputs": [
+              {
+                "pointerPattern": "/slotInteractions/*/cooldownPolicy",
+                "entityType": "resolved-class-field"
+              }
+            ],
+            "targets": [
+              {
+                "path": "Shared/dancer-singer-design.json",
+                "pointer": "/approvedDarkElf",
+                "fields": [
+                  "/tapHoldIndependent"
                 ]
               }
             ]
@@ -87455,6 +88269,72 @@
             ]
           }
         ],
+        "/slotInteractions/0/cooldownPolicy": [
+          {
+            "id": "decision:254:independent-tap-hold-cooldowns",
+            "decision": 254,
+            "approvalKind": "owner_correction",
+            "resolvedOutputs": [
+              {
+                "pointerPattern": "/slotInteractions/*/cooldownPolicy",
+                "entityType": "resolved-class-field"
+              }
+            ],
+            "targets": [
+              {
+                "path": "Shared/dancer-singer-design.json",
+                "pointer": "/approvedDarkElf",
+                "fields": [
+                  "/tapHoldIndependent"
+                ]
+              }
+            ]
+          }
+        ],
+        "/slotInteractions/1/cooldownPolicy": [
+          {
+            "id": "decision:254:independent-tap-hold-cooldowns",
+            "decision": 254,
+            "approvalKind": "owner_correction",
+            "resolvedOutputs": [
+              {
+                "pointerPattern": "/slotInteractions/*/cooldownPolicy",
+                "entityType": "resolved-class-field"
+              }
+            ],
+            "targets": [
+              {
+                "path": "Shared/dancer-singer-design.json",
+                "pointer": "/approvedDarkElf",
+                "fields": [
+                  "/tapHoldIndependent"
+                ]
+              }
+            ]
+          }
+        ],
+        "/slotInteractions/2/cooldownPolicy": [
+          {
+            "id": "decision:254:independent-tap-hold-cooldowns",
+            "decision": 254,
+            "approvalKind": "owner_correction",
+            "resolvedOutputs": [
+              {
+                "pointerPattern": "/slotInteractions/*/cooldownPolicy",
+                "entityType": "resolved-class-field"
+              }
+            ],
+            "targets": [
+              {
+                "path": "Shared/dancer-singer-design.json",
+                "pointer": "/approvedDarkElf",
+                "fields": [
+                  "/tapHoldIndependent"
+                ]
+              }
+            ]
+          }
+        ],
         "/selectionConstraints/0/sourceSkillIds/0": [
           {
             "id": "decision:232:global-natural-only-wisdom-health",
@@ -89757,6 +90637,116 @@
             ]
           }
         ],
+        "/slotInteractions/0/cooldownPolicy": [
+          {
+            "id": "decision:254:independent-tap-hold-cooldowns",
+            "decision": 254,
+            "approvalKind": "owner_correction",
+            "resolvedOutputs": [
+              {
+                "pointerPattern": "/slotInteractions/*/cooldownPolicy",
+                "entityType": "resolved-class-field"
+              }
+            ],
+            "targets": [
+              {
+                "path": "Shared/dancer-singer-design.json",
+                "pointer": "/approvedDarkElf",
+                "fields": [
+                  "/tapHoldIndependent"
+                ]
+              }
+            ]
+          }
+        ],
+        "/slotInteractions/1/cooldownPolicy": [
+          {
+            "id": "decision:254:independent-tap-hold-cooldowns",
+            "decision": 254,
+            "approvalKind": "owner_correction",
+            "resolvedOutputs": [
+              {
+                "pointerPattern": "/slotInteractions/*/cooldownPolicy",
+                "entityType": "resolved-class-field"
+              }
+            ],
+            "targets": [
+              {
+                "path": "Shared/dancer-singer-design.json",
+                "pointer": "/approvedDarkElf",
+                "fields": [
+                  "/tapHoldIndependent"
+                ]
+              }
+            ]
+          }
+        ],
+        "/slotInteractions/2/cooldownPolicy": [
+          {
+            "id": "decision:254:independent-tap-hold-cooldowns",
+            "decision": 254,
+            "approvalKind": "owner_correction",
+            "resolvedOutputs": [
+              {
+                "pointerPattern": "/slotInteractions/*/cooldownPolicy",
+                "entityType": "resolved-class-field"
+              }
+            ],
+            "targets": [
+              {
+                "path": "Shared/dancer-singer-design.json",
+                "pointer": "/approvedDarkElf",
+                "fields": [
+                  "/tapHoldIndependent"
+                ]
+              }
+            ]
+          }
+        ],
+        "/slotInteractions/3/cooldownPolicy": [
+          {
+            "id": "decision:254:independent-tap-hold-cooldowns",
+            "decision": 254,
+            "approvalKind": "owner_correction",
+            "resolvedOutputs": [
+              {
+                "pointerPattern": "/slotInteractions/*/cooldownPolicy",
+                "entityType": "resolved-class-field"
+              }
+            ],
+            "targets": [
+              {
+                "path": "Shared/dancer-singer-design.json",
+                "pointer": "/approvedDarkElf",
+                "fields": [
+                  "/tapHoldIndependent"
+                ]
+              }
+            ]
+          }
+        ],
+        "/slotInteractions/4/cooldownPolicy": [
+          {
+            "id": "decision:254:independent-tap-hold-cooldowns",
+            "decision": 254,
+            "approvalKind": "owner_correction",
+            "resolvedOutputs": [
+              {
+                "pointerPattern": "/slotInteractions/*/cooldownPolicy",
+                "entityType": "resolved-class-field"
+              }
+            ],
+            "targets": [
+              {
+                "path": "Shared/dancer-singer-design.json",
+                "pointer": "/approvedDarkElf",
+                "fields": [
+                  "/tapHoldIndependent"
+                ]
+              }
+            ]
+          }
+        ],
         "/selectionConstraints/0/sourceSkillIds/0": [
           {
             "id": "decision:232:global-natural-only-wisdom-health",
@@ -91064,6 +92054,72 @@
             ]
           }
         ],
+        "/slotInteractions/0/cooldownPolicy": [
+          {
+            "id": "decision:254:independent-tap-hold-cooldowns",
+            "decision": 254,
+            "approvalKind": "owner_correction",
+            "resolvedOutputs": [
+              {
+                "pointerPattern": "/slotInteractions/*/cooldownPolicy",
+                "entityType": "resolved-class-field"
+              }
+            ],
+            "targets": [
+              {
+                "path": "Shared/dancer-singer-design.json",
+                "pointer": "/approvedDarkElf",
+                "fields": [
+                  "/tapHoldIndependent"
+                ]
+              }
+            ]
+          }
+        ],
+        "/slotInteractions/1/cooldownPolicy": [
+          {
+            "id": "decision:254:independent-tap-hold-cooldowns",
+            "decision": 254,
+            "approvalKind": "owner_correction",
+            "resolvedOutputs": [
+              {
+                "pointerPattern": "/slotInteractions/*/cooldownPolicy",
+                "entityType": "resolved-class-field"
+              }
+            ],
+            "targets": [
+              {
+                "path": "Shared/dancer-singer-design.json",
+                "pointer": "/approvedDarkElf",
+                "fields": [
+                  "/tapHoldIndependent"
+                ]
+              }
+            ]
+          }
+        ],
+        "/slotInteractions/2/cooldownPolicy": [
+          {
+            "id": "decision:254:independent-tap-hold-cooldowns",
+            "decision": 254,
+            "approvalKind": "owner_correction",
+            "resolvedOutputs": [
+              {
+                "pointerPattern": "/slotInteractions/*/cooldownPolicy",
+                "entityType": "resolved-class-field"
+              }
+            ],
+            "targets": [
+              {
+                "path": "Shared/dancer-singer-design.json",
+                "pointer": "/approvedDarkElf",
+                "fields": [
+                  "/tapHoldIndependent"
+                ]
+              }
+            ]
+          }
+        ],
         "/selectionConstraints/0/sourceSkillIds/0": [
           {
             "id": "decision:232:global-natural-only-wisdom-health",
@@ -91770,6 +92826,28 @@
                   "/choices",
                   "/decisions",
                   "/status"
+                ]
+              }
+            ]
+          }
+        ],
+        "/slotInteractions/0/cooldownPolicy": [
+          {
+            "id": "decision:254:independent-tap-hold-cooldowns",
+            "decision": 254,
+            "approvalKind": "owner_correction",
+            "resolvedOutputs": [
+              {
+                "pointerPattern": "/slotInteractions/*/cooldownPolicy",
+                "entityType": "resolved-class-field"
+              }
+            ],
+            "targets": [
+              {
+                "path": "Shared/dancer-singer-design.json",
+                "pointer": "/approvedDarkElf",
+                "fields": [
+                  "/tapHoldIndependent"
                 ]
               }
             ]
@@ -92780,6 +93858,72 @@
                   "/thirdClassOnly",
                   "/excludedSourceIds",
                   "/independentCooldown"
+                ]
+              }
+            ]
+          }
+        ],
+        "/slotInteractions/0/cooldownPolicy": [
+          {
+            "id": "decision:254:independent-tap-hold-cooldowns",
+            "decision": 254,
+            "approvalKind": "owner_correction",
+            "resolvedOutputs": [
+              {
+                "pointerPattern": "/slotInteractions/*/cooldownPolicy",
+                "entityType": "resolved-class-field"
+              }
+            ],
+            "targets": [
+              {
+                "path": "Shared/dancer-singer-design.json",
+                "pointer": "/approvedDarkElf",
+                "fields": [
+                  "/tapHoldIndependent"
+                ]
+              }
+            ]
+          }
+        ],
+        "/slotInteractions/1/cooldownPolicy": [
+          {
+            "id": "decision:254:independent-tap-hold-cooldowns",
+            "decision": 254,
+            "approvalKind": "owner_correction",
+            "resolvedOutputs": [
+              {
+                "pointerPattern": "/slotInteractions/*/cooldownPolicy",
+                "entityType": "resolved-class-field"
+              }
+            ],
+            "targets": [
+              {
+                "path": "Shared/dancer-singer-design.json",
+                "pointer": "/approvedDarkElf",
+                "fields": [
+                  "/tapHoldIndependent"
+                ]
+              }
+            ]
+          }
+        ],
+        "/slotInteractions/2/cooldownPolicy": [
+          {
+            "id": "decision:254:independent-tap-hold-cooldowns",
+            "decision": 254,
+            "approvalKind": "owner_correction",
+            "resolvedOutputs": [
+              {
+                "pointerPattern": "/slotInteractions/*/cooldownPolicy",
+                "entityType": "resolved-class-field"
+              }
+            ],
+            "targets": [
+              {
+                "path": "Shared/dancer-singer-design.json",
+                "pointer": "/approvedDarkElf",
+                "fields": [
+                  "/tapHoldIndependent"
                 ]
               }
             ]
@@ -119925,7 +121069,8 @@
             "extraAttackRangeFromTalentSpecialization": false,
             "extraSkillCastRangeFromTalentSpecialization": false
           }
-        ]
+        ],
+        "slotInteractions": []
       },
       "1": {
         "name": "Warrior",
@@ -120772,7 +121917,8 @@
             "extraAttackRangeFromTalentSpecialization": false,
             "extraSkillCastRangeFromTalentSpecialization": false
           }
-        ]
+        ],
+        "slotInteractions": []
       },
       "2": {
         "name": "Gladiator",
@@ -123814,7 +124960,8 @@
             "extraAttackRangeFromTalentSpecialization": false,
             "extraSkillCastRangeFromTalentSpecialization": false
           }
-        ]
+        ],
+        "slotInteractions": []
       },
       "3": {
         "name": "Warlord",
@@ -125774,7 +126921,8 @@
             "extraAttackRangeFromTalentSpecialization": false,
             "extraSkillCastRangeFromTalentSpecialization": false
           }
-        ]
+        ],
+        "slotInteractions": []
       },
       "4": {
         "name": "Human Knight",
@@ -126541,7 +127689,8 @@
             "extraAttackRangeFromTalentSpecialization": false,
             "extraSkillCastRangeFromTalentSpecialization": false
           }
-        ]
+        ],
+        "slotInteractions": []
       },
       "5": {
         "name": "Paladin",
@@ -129176,6 +130325,15 @@
             "extraAttackRangeFromTalentSpecialization": false,
             "extraSkillCastRangeFromTalentSpecialization": false
           }
+        ],
+        "slotInteractions": [
+          {
+            "key": "D",
+            "tapSkillId": 262,
+            "holdSkillId": 69,
+            "cooldownPolicy": "independent",
+            "decision": 254
+          }
         ]
       },
       "6": {
@@ -131689,7 +132847,8 @@
             "extraAttackRangeFromTalentSpecialization": false,
             "extraSkillCastRangeFromTalentSpecialization": false
           }
-        ]
+        ],
+        "slotInteractions": []
       },
       "7": {
         "name": "Rogue",
@@ -132496,6 +133655,22 @@
             "preserveNaturalRange": true,
             "extraAttackRangeFromTalentSpecialization": false,
             "extraSkillCastRangeFromTalentSpecialization": false
+          }
+        ],
+        "slotInteractions": [
+          {
+            "key": "Q",
+            "tapSkillId": 16,
+            "holdSkillId": 96,
+            "cooldownPolicy": "independent",
+            "decision": 254
+          },
+          {
+            "key": "W",
+            "tapSkillId": 56,
+            "holdSkillId": 101,
+            "cooldownPolicy": "independent",
+            "decision": 254
           }
         ]
       },
@@ -134381,7 +135556,8 @@
             "extraAttackRangeFromTalentSpecialization": false,
             "extraSkillCastRangeFromTalentSpecialization": false
           }
-        ]
+        ],
+        "slotInteractions": []
       },
       "9": {
         "name": "Hawkeye",
@@ -136140,6 +137316,15 @@
             "extraAttackRangeFromTalentSpecialization": false,
             "extraSkillCastRangeFromTalentSpecialization": false
           }
+        ],
+        "slotInteractions": [
+          {
+            "key": "D",
+            "tapSkillId": 417,
+            "holdSkillId": 313,
+            "cooldownPolicy": "independent",
+            "decision": 254
+          }
         ]
       },
       "10": {
@@ -136551,7 +137736,8 @@
             "extraAttackRangeFromTalentSpecialization": false,
             "extraSkillCastRangeFromTalentSpecialization": false
           }
-        ]
+        ],
+        "slotInteractions": []
       },
       "11": {
         "name": "Wizard",
@@ -137359,7 +138545,8 @@
             "extraAttackRangeFromTalentSpecialization": false,
             "extraSkillCastRangeFromTalentSpecialization": false
           }
-        ]
+        ],
+        "slotInteractions": []
       },
       "12": {
         "name": "Sorcerer",
@@ -139650,7 +140837,8 @@
             "extraAttackRangeFromTalentSpecialization": false,
             "extraSkillCastRangeFromTalentSpecialization": false
           }
-        ]
+        ],
+        "slotInteractions": []
       },
       "13": {
         "name": "Necromancer",
@@ -142403,7 +143591,8 @@
             "extraAttackRangeFromTalentSpecialization": false,
             "extraSkillCastRangeFromTalentSpecialization": false
           }
-        ]
+        ],
+        "slotInteractions": []
       },
       "14": {
         "name": "Warlock",
@@ -144508,7 +145697,8 @@
             "extraAttackRangeFromTalentSpecialization": false,
             "extraSkillCastRangeFromTalentSpecialization": false
           }
-        ]
+        ],
+        "slotInteractions": []
       },
       "15": {
         "name": "Cleric",
@@ -145304,7 +146494,8 @@
             "extraAttackRangeFromTalentSpecialization": false,
             "extraSkillCastRangeFromTalentSpecialization": false
           }
-        ]
+        ],
+        "slotInteractions": []
       },
       "16": {
         "name": "Bishop",
@@ -148333,7 +149524,8 @@
             "extraAttackRangeFromTalentSpecialization": false,
             "extraSkillCastRangeFromTalentSpecialization": false
           }
-        ]
+        ],
+        "slotInteractions": []
       },
       "17": {
         "name": "Prophet",
@@ -150324,7 +151516,8 @@
             "extraAttackRangeFromTalentSpecialization": false,
             "extraSkillCastRangeFromTalentSpecialization": false
           }
-        ]
+        ],
+        "slotInteractions": []
       },
       "18": {
         "name": "Elven Fighter",
@@ -150868,7 +152061,8 @@
             "extraAttackRangeFromTalentSpecialization": false,
             "extraSkillCastRangeFromTalentSpecialization": false
           }
-        ]
+        ],
+        "slotInteractions": []
       },
       "19": {
         "name": "Elven Knight",
@@ -151634,7 +152828,8 @@
             "extraAttackRangeFromTalentSpecialization": false,
             "extraSkillCastRangeFromTalentSpecialization": false
           }
-        ]
+        ],
+        "slotInteractions": []
       },
       "20": {
         "name": "Temple Knight",
@@ -154082,6 +155277,15 @@
             "extraAttackRangeFromTalentSpecialization": false,
             "extraSkillCastRangeFromTalentSpecialization": false
           }
+        ],
+        "slotInteractions": [
+          {
+            "key": "W",
+            "tapSkillId": 28,
+            "holdSkillId": 18,
+            "cooldownPolicy": "independent",
+            "decision": 254
+          }
         ]
       },
       "21": {
@@ -155681,6 +156885,22 @@
             "extraAttackRangeFromTalentSpecialization": false,
             "extraSkillCastRangeFromTalentSpecialization": false
           }
+        ],
+        "slotInteractions": [
+          {
+            "key": "Q",
+            "tapSkillId": 402,
+            "holdSkillId": 21,
+            "cooldownPolicy": "independent",
+            "decision": 254
+          },
+          {
+            "key": "D",
+            "tapSkillId": 58,
+            "holdSkillId": 61,
+            "cooldownPolicy": "independent",
+            "decision": 254
+          }
         ]
       },
       "22": {
@@ -156701,6 +157921,22 @@
             "preserveNaturalRange": true,
             "extraAttackRangeFromTalentSpecialization": false,
             "extraSkillCastRangeFromTalentSpecialization": false
+          }
+        ],
+        "slotInteractions": [
+          {
+            "key": "W",
+            "tapSkillId": 56,
+            "holdSkillId": 101,
+            "cooldownPolicy": "independent",
+            "decision": 254
+          },
+          {
+            "key": "Q",
+            "tapSkillId": 16,
+            "holdSkillId": 96,
+            "cooldownPolicy": "independent",
+            "decision": 254
           }
         ]
       },
@@ -159004,6 +160240,22 @@
             "extraAttackRangeFromTalentSpecialization": false,
             "extraSkillCastRangeFromTalentSpecialization": false
           }
+        ],
+        "slotInteractions": [
+          {
+            "key": "D",
+            "tapSkillId": 58,
+            "holdSkillId": 12,
+            "cooldownPolicy": "independent",
+            "decision": 254
+          },
+          {
+            "key": "E",
+            "tapSkillId": 321,
+            "holdSkillId": 412,
+            "cooldownPolicy": "independent",
+            "decision": 254
+          }
         ]
       },
       "24": {
@@ -161268,6 +162520,15 @@
             "extraAttackRangeFromTalentSpecialization": false,
             "extraSkillCastRangeFromTalentSpecialization": false
           }
+        ],
+        "slotInteractions": [
+          {
+            "key": "D",
+            "tapSkillId": 58,
+            "holdSkillId": 413,
+            "cooldownPolicy": "independent",
+            "decision": 254
+          }
         ]
       },
       "25": {
@@ -161667,7 +162928,8 @@
             "extraAttackRangeFromTalentSpecialization": false,
             "extraSkillCastRangeFromTalentSpecialization": false
           }
-        ]
+        ],
+        "slotInteractions": []
       },
       "26": {
         "name": "Elven Wizard",
@@ -162433,7 +163695,8 @@
             "extraAttackRangeFromTalentSpecialization": false,
             "extraSkillCastRangeFromTalentSpecialization": false
           }
-        ]
+        ],
+        "slotInteractions": []
       },
       "27": {
         "name": "Spellsinger",
@@ -165054,7 +166317,8 @@
             "extraAttackRangeFromTalentSpecialization": false,
             "extraSkillCastRangeFromTalentSpecialization": false
           }
-        ]
+        ],
+        "slotInteractions": []
       },
       "28": {
         "name": "Elemental Summoner",
@@ -167189,7 +168453,8 @@
             "extraAttackRangeFromTalentSpecialization": false,
             "extraSkillCastRangeFromTalentSpecialization": false
           }
-        ]
+        ],
+        "slotInteractions": []
       },
       "29": {
         "name": "Oracle",
@@ -168015,7 +169280,8 @@
             "extraAttackRangeFromTalentSpecialization": false,
             "extraSkillCastRangeFromTalentSpecialization": false
           }
-        ]
+        ],
+        "slotInteractions": []
       },
       "30": {
         "name": "Elder",
@@ -170612,7 +171878,8 @@
             "extraAttackRangeFromTalentSpecialization": false,
             "extraSkillCastRangeFromTalentSpecialization": false
           }
-        ]
+        ],
+        "slotInteractions": []
       },
       "31": {
         "name": "Dark Fighter",
@@ -171154,7 +172421,8 @@
             "extraAttackRangeFromTalentSpecialization": false,
             "extraSkillCastRangeFromTalentSpecialization": false
           }
-        ]
+        ],
+        "slotInteractions": []
       },
       "32": {
         "name": "Palus Knight",
@@ -171924,6 +173192,15 @@
             "preserveNaturalRange": true,
             "extraAttackRangeFromTalentSpecialization": false,
             "extraSkillCastRangeFromTalentSpecialization": false
+          }
+        ],
+        "slotInteractions": [
+          {
+            "key": "D",
+            "tapSkillId": 105,
+            "holdSkillId": 70,
+            "cooldownPolicy": "independent",
+            "decision": 254
           }
         ]
       },
@@ -174839,6 +176116,36 @@
             "extraAttackRangeFromTalentSpecialization": false,
             "extraSkillCastRangeFromTalentSpecialization": false
           }
+        ],
+        "slotInteractions": [
+          {
+            "key": "Q",
+            "tapSkillId": 28,
+            "holdSkillId": 18,
+            "cooldownPolicy": "independent",
+            "decision": 254
+          },
+          {
+            "key": "W",
+            "tapSkillId": 122,
+            "holdSkillId": 129,
+            "cooldownPolicy": "independent",
+            "decision": 254
+          },
+          {
+            "key": "D",
+            "tapSkillId": 105,
+            "holdSkillId": 289,
+            "cooldownPolicy": "independent",
+            "decision": 254
+          },
+          {
+            "key": "R",
+            "tapSkillId": 402,
+            "holdSkillId": 279,
+            "cooldownPolicy": "independent",
+            "decision": 254
+          }
         ]
       },
       "34": {
@@ -176781,6 +178088,22 @@
             "extraAttackRangeFromTalentSpecialization": false,
             "extraSkillCastRangeFromTalentSpecialization": false
           }
+        ],
+        "slotInteractions": [
+          {
+            "key": "E",
+            "tapSkillId": 223,
+            "holdSkillId": 408,
+            "cooldownPolicy": "independent",
+            "decision": 254
+          },
+          {
+            "key": "D",
+            "tapSkillId": 105,
+            "holdSkillId": 70,
+            "cooldownPolicy": "independent",
+            "decision": 254
+          }
         ]
       },
       "35": {
@@ -177768,6 +179091,15 @@
             "preserveNaturalRange": true,
             "extraAttackRangeFromTalentSpecialization": false,
             "extraSkillCastRangeFromTalentSpecialization": false
+          }
+        ],
+        "slotInteractions": [
+          {
+            "key": "W",
+            "tapSkillId": 56,
+            "holdSkillId": 101,
+            "cooldownPolicy": "independent",
+            "decision": 254
           }
         ]
       },
@@ -180385,6 +181717,15 @@
             "extraAttackRangeFromTalentSpecialization": false,
             "extraSkillCastRangeFromTalentSpecialization": false
           }
+        ],
+        "slotInteractions": [
+          {
+            "key": "D",
+            "tapSkillId": 122,
+            "holdSkillId": 11,
+            "cooldownPolicy": "independent",
+            "decision": 254
+          }
         ]
       },
       "37": {
@@ -182828,6 +184169,22 @@
             "extraAttackRangeFromTalentSpecialization": false,
             "extraSkillCastRangeFromTalentSpecialization": false
           }
+        ],
+        "slotInteractions": [
+          {
+            "key": "D",
+            "tapSkillId": 122,
+            "holdSkillId": 414,
+            "cooldownPolicy": "independent",
+            "decision": 254
+          },
+          {
+            "key": "Q",
+            "tapSkillId": 19,
+            "holdSkillId": 314,
+            "cooldownPolicy": "independent",
+            "decision": 254
+          }
         ]
       },
       "38": {
@@ -183239,7 +184596,8 @@
             "extraAttackRangeFromTalentSpecialization": false,
             "extraSkillCastRangeFromTalentSpecialization": false
           }
-        ]
+        ],
+        "slotInteractions": []
       },
       "39": {
         "name": "Dark Wizard",
@@ -184041,7 +185399,8 @@
             "extraAttackRangeFromTalentSpecialization": false,
             "extraSkillCastRangeFromTalentSpecialization": false
           }
-        ]
+        ],
+        "slotInteractions": []
       },
       "40": {
         "name": "Spellhowler",
@@ -186620,7 +187979,8 @@
             "extraAttackRangeFromTalentSpecialization": false,
             "extraSkillCastRangeFromTalentSpecialization": false
           }
-        ]
+        ],
+        "slotInteractions": []
       },
       "41": {
         "name": "Phantom Summoner",
@@ -188755,7 +190115,8 @@
             "extraAttackRangeFromTalentSpecialization": false,
             "extraSkillCastRangeFromTalentSpecialization": false
           }
-        ]
+        ],
+        "slotInteractions": []
       },
       "42": {
         "name": "Shillien Oracle",
@@ -189575,7 +190936,8 @@
             "extraAttackRangeFromTalentSpecialization": false,
             "extraSkillCastRangeFromTalentSpecialization": false
           }
-        ]
+        ],
+        "slotInteractions": []
       },
       "43": {
         "name": "Shillien Elder",
@@ -191668,7 +193030,8 @@
             "extraAttackRangeFromTalentSpecialization": false,
             "extraSkillCastRangeFromTalentSpecialization": false
           }
-        ]
+        ],
+        "slotInteractions": []
       },
       "44": {
         "name": "Orc Fighter",
@@ -192013,7 +193376,8 @@
             "extraAttackRangeFromTalentSpecialization": false,
             "extraSkillCastRangeFromTalentSpecialization": false
           }
-        ]
+        ],
+        "slotInteractions": []
       },
       "45": {
         "name": "Orc Raider",
@@ -192755,7 +194119,8 @@
             "extraAttackRangeFromTalentSpecialization": false,
             "extraSkillCastRangeFromTalentSpecialization": false
           }
-        ]
+        ],
+        "slotInteractions": []
       },
       "46": {
         "name": "Destroyer",
@@ -195004,7 +196369,8 @@
             "extraAttackRangeFromTalentSpecialization": false,
             "extraSkillCastRangeFromTalentSpecialization": false
           }
-        ]
+        ],
+        "slotInteractions": []
       },
       "47": {
         "name": "Orc Monk",
@@ -195524,7 +196890,8 @@
             "extraAttackRangeFromTalentSpecialization": false,
             "extraSkillCastRangeFromTalentSpecialization": false
           }
-        ]
+        ],
+        "slotInteractions": []
       },
       "48": {
         "name": "Tyrant",
@@ -197575,7 +198942,8 @@
             "extraAttackRangeFromTalentSpecialization": false,
             "extraSkillCastRangeFromTalentSpecialization": false
           }
-        ]
+        ],
+        "slotInteractions": []
       },
       "49": {
         "name": "Orc Mage",
@@ -197938,7 +199306,8 @@
             "extraAttackRangeFromTalentSpecialization": false,
             "extraSkillCastRangeFromTalentSpecialization": false
           }
-        ]
+        ],
+        "slotInteractions": []
       },
       "50": {
         "name": "Orc Shaman",
@@ -198632,7 +200001,8 @@
             "extraAttackRangeFromTalentSpecialization": false,
             "extraSkillCastRangeFromTalentSpecialization": false
           }
-        ]
+        ],
+        "slotInteractions": []
       },
       "51": {
         "name": "Overlord",
@@ -201277,7 +202647,8 @@
             "extraAttackRangeFromTalentSpecialization": false,
             "extraSkillCastRangeFromTalentSpecialization": false
           }
-        ]
+        ],
+        "slotInteractions": []
       },
       "52": {
         "name": "Warcryer",
@@ -203436,7 +204807,8 @@
             "extraAttackRangeFromTalentSpecialization": false,
             "extraSkillCastRangeFromTalentSpecialization": false
           }
-        ]
+        ],
+        "slotInteractions": []
       },
       "53": {
         "name": "Dwarven Fighter",
@@ -203679,7 +205051,8 @@
             "extraAttackRangeFromTalentSpecialization": false,
             "extraSkillCastRangeFromTalentSpecialization": false
           }
-        ]
+        ],
+        "slotInteractions": []
       },
       "54": {
         "name": "Scavenger",
@@ -204271,7 +205644,8 @@
             "extraAttackRangeFromTalentSpecialization": false,
             "extraSkillCastRangeFromTalentSpecialization": false
           }
-        ]
+        ],
+        "slotInteractions": []
       },
       "55": {
         "name": "Bounty Hunter",
@@ -206010,7 +207384,8 @@
             "extraAttackRangeFromTalentSpecialization": false,
             "extraSkillCastRangeFromTalentSpecialization": false
           }
-        ]
+        ],
+        "slotInteractions": []
       },
       "56": {
         "name": "Artisan",
@@ -206608,7 +207983,8 @@
             "extraAttackRangeFromTalentSpecialization": false,
             "extraSkillCastRangeFromTalentSpecialization": false
           }
-        ]
+        ],
+        "slotInteractions": []
       },
       "57": {
         "name": "Warsmith",
@@ -208401,7 +209777,8 @@
             "extraAttackRangeFromTalentSpecialization": false,
             "extraSkillCastRangeFromTalentSpecialization": false
           }
-        ]
+        ],
+        "slotInteractions": []
       },
       "88": {
         "name": "Duelist",
@@ -208731,6 +210108,15 @@
             "extraAttackRangeFromTalentSpecialization": false,
             "extraSkillCastRangeFromTalentSpecialization": false
           }
+        ],
+        "slotInteractions": [
+          {
+            "key": "D",
+            "tapSkillId": 8,
+            "holdSkillId": 345,
+            "cooldownPolicy": "independent",
+            "decision": 254
+          }
         ]
       },
       "89": {
@@ -209048,7 +210434,8 @@
             "extraAttackRangeFromTalentSpecialization": false,
             "extraSkillCastRangeFromTalentSpecialization": false
           }
-        ]
+        ],
+        "slotInteractions": []
       },
       "90": {
         "name": "Phoenix Knight",
@@ -209364,6 +210751,22 @@
             "preserveNaturalRange": true,
             "extraAttackRangeFromTalentSpecialization": false,
             "extraSkillCastRangeFromTalentSpecialization": false
+          }
+        ],
+        "slotInteractions": [
+          {
+            "key": "W",
+            "tapSkillId": 92,
+            "holdSkillId": 353,
+            "cooldownPolicy": "independent",
+            "decision": 254
+          },
+          {
+            "key": "E",
+            "tapSkillId": 262,
+            "holdSkillId": 341,
+            "cooldownPolicy": "independent",
+            "decision": 254
           }
         ]
       },
@@ -209685,6 +211088,15 @@
             "preserveNaturalRange": true,
             "extraAttackRangeFromTalentSpecialization": false,
             "extraSkillCastRangeFromTalentSpecialization": false
+          }
+        ],
+        "slotInteractions": [
+          {
+            "key": "W",
+            "tapSkillId": 92,
+            "holdSkillId": 353,
+            "cooldownPolicy": "independent",
+            "decision": 254
           }
         ]
       },
@@ -210070,6 +211482,22 @@
             "extraAttackRangeFromTalentSpecialization": false,
             "extraSkillCastRangeFromTalentSpecialization": false
           }
+        ],
+        "slotInteractions": [
+          {
+            "key": "D",
+            "tapSkillId": 417,
+            "holdSkillId": 313,
+            "cooldownPolicy": "independent",
+            "decision": 254
+          },
+          {
+            "key": "W",
+            "tapSkillId": 101,
+            "holdSkillId": 343,
+            "cooldownPolicy": "independent",
+            "decision": 254
+          }
         ]
       },
       "93": {
@@ -210371,7 +211799,8 @@
             "extraAttackRangeFromTalentSpecialization": false,
             "extraSkillCastRangeFromTalentSpecialization": false
           }
-        ]
+        ],
+        "slotInteractions": []
       },
       "94": {
         "name": "Archmage",
@@ -210509,7 +211938,8 @@
             "extraAttackRangeFromTalentSpecialization": false,
             "extraSkillCastRangeFromTalentSpecialization": false
           }
-        ]
+        ],
+        "slotInteractions": []
       },
       "95": {
         "name": "Soultaker",
@@ -210677,7 +212107,8 @@
             "extraAttackRangeFromTalentSpecialization": false,
             "extraSkillCastRangeFromTalentSpecialization": false
           }
-        ]
+        ],
+        "slotInteractions": []
       },
       "96": {
         "name": "Arcana Lord",
@@ -210833,7 +212264,8 @@
             "extraAttackRangeFromTalentSpecialization": false,
             "extraSkillCastRangeFromTalentSpecialization": false
           }
-        ]
+        ],
+        "slotInteractions": []
       },
       "97": {
         "name": "Cardinal",
@@ -211007,7 +212439,8 @@
             "extraAttackRangeFromTalentSpecialization": false,
             "extraSkillCastRangeFromTalentSpecialization": false
           }
-        ]
+        ],
+        "slotInteractions": []
       },
       "98": {
         "name": "Hierophant",
@@ -211169,7 +212602,8 @@
             "extraAttackRangeFromTalentSpecialization": false,
             "extraSkillCastRangeFromTalentSpecialization": false
           }
-        ]
+        ],
+        "slotInteractions": []
       },
       "99": {
         "name": "Eva's Templar",
@@ -211518,6 +212952,29 @@
             "preserveNaturalRange": true,
             "extraAttackRangeFromTalentSpecialization": false,
             "extraSkillCastRangeFromTalentSpecialization": false
+          }
+        ],
+        "slotInteractions": [
+          {
+            "key": "W",
+            "tapSkillId": 28,
+            "holdSkillId": 18,
+            "cooldownPolicy": "independent",
+            "decision": 254
+          },
+          {
+            "key": "E",
+            "tapSkillId": 102,
+            "holdSkillId": 352,
+            "cooldownPolicy": "independent",
+            "decision": 254
+          },
+          {
+            "key": "R",
+            "tapSkillId": 341,
+            "holdSkillId": 351,
+            "cooldownPolicy": "independent",
+            "decision": 254
           }
         ]
       },
@@ -211926,6 +213383,29 @@
             "extraAttackRangeFromTalentSpecialization": false,
             "extraSkillCastRangeFromTalentSpecialization": false
           }
+        ],
+        "slotInteractions": [
+          {
+            "key": "Q",
+            "tapSkillId": 402,
+            "holdSkillId": 21,
+            "cooldownPolicy": "independent",
+            "decision": 254
+          },
+          {
+            "key": "D",
+            "tapSkillId": 58,
+            "holdSkillId": 61,
+            "cooldownPolicy": "independent",
+            "decision": 254
+          },
+          {
+            "key": "E",
+            "tapSkillId": 98,
+            "holdSkillId": 407,
+            "cooldownPolicy": "independent",
+            "decision": 254
+          }
         ]
       },
       "101": {
@@ -212311,6 +213791,22 @@
             "preserveNaturalRange": true,
             "extraAttackRangeFromTalentSpecialization": false,
             "extraSkillCastRangeFromTalentSpecialization": false
+          }
+        ],
+        "slotInteractions": [
+          {
+            "key": "E",
+            "tapSkillId": 321,
+            "holdSkillId": 412,
+            "cooldownPolicy": "independent",
+            "decision": 254
+          },
+          {
+            "key": "D",
+            "tapSkillId": 58,
+            "holdSkillId": 358,
+            "cooldownPolicy": "independent",
+            "decision": 254
           }
         ]
       },
@@ -212747,6 +214243,29 @@
             "extraAttackRangeFromTalentSpecialization": false,
             "extraSkillCastRangeFromTalentSpecialization": false
           }
+        ],
+        "slotInteractions": [
+          {
+            "key": "D",
+            "tapSkillId": 58,
+            "holdSkillId": 413,
+            "cooldownPolicy": "independent",
+            "decision": 254
+          },
+          {
+            "key": "W",
+            "tapSkillId": 101,
+            "holdSkillId": 343,
+            "cooldownPolicy": "independent",
+            "decision": 254
+          },
+          {
+            "key": "E",
+            "tapSkillId": 102,
+            "holdSkillId": 354,
+            "cooldownPolicy": "independent",
+            "decision": 254
+          }
         ]
       },
       "103": {
@@ -212891,7 +214410,8 @@
             "extraAttackRangeFromTalentSpecialization": false,
             "extraSkillCastRangeFromTalentSpecialization": false
           }
-        ]
+        ],
+        "slotInteractions": []
       },
       "104": {
         "name": "Elemental Master",
@@ -213041,7 +214561,8 @@
             "extraAttackRangeFromTalentSpecialization": false,
             "extraSkillCastRangeFromTalentSpecialization": false
           }
-        ]
+        ],
+        "slotInteractions": []
       },
       "105": {
         "name": "Eva Saint",
@@ -213197,7 +214718,8 @@
             "extraAttackRangeFromTalentSpecialization": false,
             "extraSkillCastRangeFromTalentSpecialization": false
           }
-        ]
+        ],
+        "slotInteractions": []
       },
       "106": {
         "name": "Shillien Templar",
@@ -213541,6 +215063,43 @@
             "preserveNaturalRange": true,
             "extraAttackRangeFromTalentSpecialization": false,
             "extraSkillCastRangeFromTalentSpecialization": false
+          }
+        ],
+        "slotInteractions": [
+          {
+            "key": "E",
+            "tapSkillId": 401,
+            "holdSkillId": 352,
+            "cooldownPolicy": "independent",
+            "decision": 254
+          },
+          {
+            "key": "Q",
+            "tapSkillId": 28,
+            "holdSkillId": 18,
+            "cooldownPolicy": "independent",
+            "decision": 254
+          },
+          {
+            "key": "W",
+            "tapSkillId": 122,
+            "holdSkillId": 129,
+            "cooldownPolicy": "independent",
+            "decision": 254
+          },
+          {
+            "key": "D",
+            "tapSkillId": 105,
+            "holdSkillId": 289,
+            "cooldownPolicy": "independent",
+            "decision": 254
+          },
+          {
+            "key": "R",
+            "tapSkillId": 402,
+            "holdSkillId": 279,
+            "cooldownPolicy": "independent",
+            "decision": 254
           }
         ]
       },
@@ -214014,6 +215573,29 @@
             "extraAttackRangeFromTalentSpecialization": false,
             "extraSkillCastRangeFromTalentSpecialization": false
           }
+        ],
+        "slotInteractions": [
+          {
+            "key": "E",
+            "tapSkillId": 223,
+            "holdSkillId": 408,
+            "cooldownPolicy": "independent",
+            "decision": 254
+          },
+          {
+            "key": "D",
+            "tapSkillId": 105,
+            "holdSkillId": 70,
+            "cooldownPolicy": "independent",
+            "decision": 254
+          },
+          {
+            "key": "R",
+            "tapSkillId": 367,
+            "holdSkillId": 366,
+            "cooldownPolicy": "independent",
+            "decision": 254
+          }
         ]
       },
       "108": {
@@ -214342,6 +215924,15 @@
             "preserveNaturalRange": true,
             "extraAttackRangeFromTalentSpecialization": false,
             "extraSkillCastRangeFromTalentSpecialization": false
+          }
+        ],
+        "slotInteractions": [
+          {
+            "key": "D",
+            "tapSkillId": 122,
+            "holdSkillId": 358,
+            "cooldownPolicy": "independent",
+            "decision": 254
           }
         ]
       },
@@ -214743,6 +216334,29 @@
             "extraAttackRangeFromTalentSpecialization": false,
             "extraSkillCastRangeFromTalentSpecialization": false
           }
+        ],
+        "slotInteractions": [
+          {
+            "key": "D",
+            "tapSkillId": 122,
+            "holdSkillId": 414,
+            "cooldownPolicy": "independent",
+            "decision": 254
+          },
+          {
+            "key": "Q",
+            "tapSkillId": 19,
+            "holdSkillId": 314,
+            "cooldownPolicy": "independent",
+            "decision": 254
+          },
+          {
+            "key": "W",
+            "tapSkillId": 101,
+            "holdSkillId": 343,
+            "cooldownPolicy": "independent",
+            "decision": 254
+          }
         ]
       },
       "110": {
@@ -214893,7 +216507,8 @@
             "extraAttackRangeFromTalentSpecialization": false,
             "extraSkillCastRangeFromTalentSpecialization": false
           }
-        ]
+        ],
+        "slotInteractions": []
       },
       "111": {
         "name": "Spectral Master",
@@ -215049,7 +216664,8 @@
             "extraAttackRangeFromTalentSpecialization": false,
             "extraSkillCastRangeFromTalentSpecialization": false
           }
-        ]
+        ],
+        "slotInteractions": []
       },
       "112": {
         "name": "Shillien Saint",
@@ -215199,7 +216815,8 @@
             "extraAttackRangeFromTalentSpecialization": false,
             "extraSkillCastRangeFromTalentSpecialization": false
           }
-        ]
+        ],
+        "slotInteractions": []
       },
       "113": {
         "name": "Titan",
@@ -215355,7 +216972,8 @@
             "extraAttackRangeFromTalentSpecialization": false,
             "extraSkillCastRangeFromTalentSpecialization": false
           }
-        ]
+        ],
+        "slotInteractions": []
       },
       "114": {
         "name": "Grand Khavatari",
@@ -215511,7 +217129,8 @@
             "extraAttackRangeFromTalentSpecialization": false,
             "extraSkillCastRangeFromTalentSpecialization": false
           }
-        ]
+        ],
+        "slotInteractions": []
       },
       "115": {
         "name": "Dominator",
@@ -215655,7 +217274,8 @@
             "extraAttackRangeFromTalentSpecialization": false,
             "extraSkillCastRangeFromTalentSpecialization": false
           }
-        ]
+        ],
+        "slotInteractions": []
       },
       "116": {
         "name": "Doomcryer",
@@ -215799,7 +217419,8 @@
             "extraAttackRangeFromTalentSpecialization": false,
             "extraSkillCastRangeFromTalentSpecialization": false
           }
-        ]
+        ],
+        "slotInteractions": []
       },
       "117": {
         "name": "Fortune Seeker",
@@ -215961,7 +217582,8 @@
             "extraAttackRangeFromTalentSpecialization": false,
             "extraSkillCastRangeFromTalentSpecialization": false
           }
-        ]
+        ],
+        "slotInteractions": []
       },
       "118": {
         "name": "Maestro",
@@ -216117,7 +217739,8 @@
             "extraAttackRangeFromTalentSpecialization": false,
             "extraSkillCastRangeFromTalentSpecialization": false
           }
-        ]
+        ],
+        "slotInteractions": []
       }
     },
     "skills": {

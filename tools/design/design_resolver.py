@@ -135,6 +135,30 @@ def apply_approved_deflect_arrow(nodes, design):
         class_record['bar'] = group_slots(slots)
 
 
+def apply_tap_hold_cooldown_policy(nodes):
+    """Materialize global decision 254 for actual paired tap/hold bindings."""
+    for class_record in nodes.values():
+        slots = class_record.get('slots', [])
+        tap_keys = []
+        for slot in slots:
+            key = slot['key']
+            if not key.startswith('Hold ') and any(held['key'] == 'Hold ' + key for held in slots):
+                if key not in tap_keys:
+                    tap_keys.append(key)
+        interactions = []
+        for key in tap_keys:
+            tap = next(slot for slot in slots if slot['key'] == key)
+            hold = next(slot for slot in slots if slot['key'] == 'Hold ' + key)
+            interactions.append({
+                'key': key,
+                'tapSkillId': tap.get('id'),
+                'holdSkillId': hold.get('id'),
+                'cooldownPolicy': 'independent',
+                'decision': 254,
+            })
+        class_record['slotInteractions'] = interactions
+
+
 def resolve_design(root):
     root = Path(root)
     validate_core_source_records(root)
@@ -433,6 +457,7 @@ def resolve_design(root):
         symbol_slots = {slot.get('id') for slot in c.get('slots', [])}.intersection(symbols['sourceIds'])
         if symbol_slots:
             raise ValueError(f'class {cid} binds globally excluded Symbols: {sorted(symbol_slots)}')
+    apply_tap_hold_cooldown_policy(nodes)
     with (root/'fighter-gear.tsv').open() as f:
         gear=list(csv.DictReader(f,delimiter='\t'))
     return {'tattoos':read(root, 'Shared/tattoo-catalog.json'),'sourceStats':source_skill_stats(root),'gear':gear,'classes':nodes,'skills':skills,'policy':policy,'performanceCast':dancer['sequence'],'passiveConversions':globals_['passiveConversions'],'counts':{'classes':len(nodes),'reviewed':sum(c['reviewed'] for c in nodes.values()),'sourceSkills':len(source['skills'])},'decision':globals_['symbolExclusion']['decision']}

@@ -191,7 +191,7 @@ class DesignQueryTests(unittest.TestCase):
         }
         for class_id, by_key in expected.items():
             query = self.query(class_id)
-            slots = query['resolved']['slots']
+            slots = query['resolved'].get('slots', [])
             mapped = [slot for slot in slots if slot.get('sequenceName') == 'songs']
             self.assertEqual({slot['key']: slot['sequenceIds'] for slot in mapped}, by_key)
             for slot in mapped:
@@ -365,6 +365,27 @@ class DesignQueryTests(unittest.TestCase):
             for index, slot in enumerate(query['resolved']['slots']):
                 if slot.get('id') in (105, 289):
                     self.assertIn(242, {ref['decision'] for ref in refs[f'/slots/{index}/id']})
+
+    def test_global_tap_hold_policy_is_materialized_and_traced_for_each_pair(self):
+        pair_count = 0
+        for class_id in self.design['classes']:
+            query = self.query(class_id)
+            slots = query['resolved'].get('slots', [])
+            expected_keys = []
+            for slot in slots:
+                key = slot['key']
+                if not key.startswith('Hold ') and any(other['key'] == 'Hold ' + key for other in slots):
+                    if key not in expected_keys:
+                        expected_keys.append(key)
+            interactions = query['resolved'].get('slotInteractions', [])
+            self.assertEqual([item['key'] for item in interactions], expected_keys, class_id)
+            for index, item in enumerate(interactions):
+                pair_count += 1
+                self.assertEqual(item['cooldownPolicy'], 'independent')
+                self.assertIn(254, {ref['decision'] for ref in
+                                    query['provenance']['resolvedFieldClauseRefs'][
+                                        f'/slotInteractions/{index}/cooldownPolicy']})
+        self.assertEqual(pair_count, 52)
 
     def test_hawk_eye_is_only_projected_as_decision_302_selected_passive(self):
         query = self.query('9')

@@ -51,6 +51,10 @@ def _scope_ids(root, scope, dimension):
         return None if direct is None else set(direct)
     referenced = json.loads((root / ref['path']).read_text(encoding='utf-8'))
     values = pointer_get(referenced, ref['pointer'])
+    if dimension == 'classIds' and isinstance(values, dict):
+        if any(not str(value).isdecimal() for value in values):
+            raise ValueError(f'classIds reference has non-numeric keys: {ref}')
+        return {int(value) for value in values}
     if not isinstance(values, list) or any(type(value) is not int for value in values):
         raise ValueError(f'{dimension} reference must resolve to an integer list: {ref}')
     return set(values)
@@ -162,6 +166,7 @@ def validate_clause_index(root=ROOT, document=None):
             errors.append(f'{cid}: an unprojected clause needs a projectionNote')
         allowed_output_patterns = {'/natural/*', '/talents/*', '/selectedPassiveTalents/*', '/armor/*',
                                    '/slots/*/id', '/slots/*/sequenceIds/*',
+                                   '/slotInteractions/*/cooldownPolicy',
                                    '/selectionConstraints/*/sourceSkillIds/*',
                                    '/buildEffects/*/sourceSkillIds/*'}
         for output in outputs:

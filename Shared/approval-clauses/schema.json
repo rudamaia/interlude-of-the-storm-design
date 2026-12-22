@@ -51,7 +51,7 @@
       "properties": {
         "entityType": { "enum": ["resolved-class-field", "design-talent"] },
         "pointerPattern": {
-          "enum": ["/natural/*", "/talents/*", "/selectedPassiveTalents/*", "/armor/*", "/slots/*/id", "/slots/*/sequenceIds/*", "/selectionConstraints/*/sourceSkillIds/*", "/buildEffects/*/sourceSkillIds/*"]
+          "enum": ["/natural/*", "/talents/*", "/selectedPassiveTalents/*", "/armor/*", "/slots/*/id", "/slots/*/sequenceIds/*", "/slotInteractions/*/cooldownPolicy", "/selectionConstraints/*/sourceSkillIds/*", "/buildEffects/*/sourceSkillIds/*"]
         },
         "sourceSkillIds": { "type": "array", "items": { "type": "integer", "minimum": 0 }, "uniqueItems": true },
         "designTalentIds": { "type": "array", "items": { "type": "string", "pattern": "^talent:[a-z0-9-]+(:[a-z0-9-]+)*$" }, "uniqueItems": true }

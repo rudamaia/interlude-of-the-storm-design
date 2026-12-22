@@ -97,6 +97,8 @@ def class_query(root, design, class_id, validated_clauses=None, selected_talent_
             add_field_refs(f'/slots/{index}/id', slot['id'])
         for source_index, source_id in enumerate(slot.get('sequenceIds', [])):
             add_field_refs(f'/slots/{index}/sequenceIds/{source_index}', source_id)
+    for index, interaction in enumerate(resolved.get('slotInteractions', [])):
+        add_field_refs(f'/slotInteractions/{index}/cooldownPolicy', interaction['cooldownPolicy'])
     for index, source_id in enumerate(resolved.get('selectedPassiveTalents', [])):
         add_field_refs(f'/selectedPassiveTalents/{index}', source_id)
     for index, constraint in enumerate(resolved.get('selectionConstraints', [])):

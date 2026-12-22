@@ -784,6 +784,28 @@
           "entityType": "resolved-class-field"
         }
       ]
+    },
+    {
+      "id": "decision:254:independent-tap-hold-cooldowns",
+      "decision": 254,
+      "approvalKind": "owner_correction",
+      "historyHeading": "Decision 254 — Independent Tap/Hold cooldowns (global owner correction)",
+      "scope": {
+        "classIdsRef": {
+          "path": "Shared/class-hierarchy.json",
+          "pointer": "/classes"
+        }
+      },
+      "targets": [{
+        "path": "Shared/dancer-singer-design.json",
+        "pointer": "/approvedDarkElf",
+        "fields": ["/tapHoldIndependent"]
+      }],
+      "supersedes": [],
+      "resolvedOutputs": [{
+        "pointerPattern": "/slotInteractions/*/cooldownPolicy",
+        "entityType": "resolved-class-field"
+      }]
     }
   ]
 }
