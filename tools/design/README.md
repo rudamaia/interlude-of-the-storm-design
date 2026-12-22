@@ -11,6 +11,7 @@ python3 tools/design/shared_registry.py --check
 python3 tools/design/shared_fighter_reconciliation.py --check
 python3 tools/design/shared_fighter_review.py --check
 python3 tools/design/self_buff_policy.py
+python3 tools/design/progression_docs.py --check
 python3 -m unittest discover -s tools/design -p 'test_*.py'
 python3 tools/design/build_wiki.py --output _site
 node tools/design/test_wiki_ui.js
@@ -46,5 +47,7 @@ python3 tools/design/design_query.py --class-id 92
 `python3 tools/design/semantic_impact.py --write` generates [`semantic-impact.json`](../../docs/maintenance/semantic-impact.json), a reverse map from each approval clause to resolved class-field pointers. The unit suite checks freshness, exact Elf scope, policy-only interactions, the superseded Critical Power offer and the projected Adventurer Esprit offer.
 
 `design_contract.py --write` generates [`design-contract.json`](../../docs/implementation/design-contract.json), a versioned handoff containing resolved design data, per-field clause links, coverage, canonical inputs and compatibility paths. CI validates its schema and freshness. It remains non-exportable for runtime because four starter bindings await owner-authorized reconciliation and runtime identity mappings and validation are outside this repository.
+
+`progression_docs.py --write` regenerates the stable [`PROGRESSION-TABLE.md`](../../PROGRESSION-TABLE.md) path from the shared resolver. It shows the 38 reviewed class records and lists the 51 source-only class identities separately without turning source rows into grants. The prior table is archived under [`docs/history/progression-table-legacy.md`](../../docs/history/progression-table-legacy.md). Pull request and Pages workflows check generated-table freshness.
 
 `design_resolver.resolve_design()` validates the pinned hierarchy and acquisition records, both legacy rosters, every `Shared/*-design.json` family overlay, and the global rule, self-buff, policy-override and tattoo records against versioned schemas before composition. The shared validator also checks numeric class and skill references in explicitly named reference fields, class identity/parent references, ancestry cycles and source-acquisition identities. The legacy roster sentinel parent `-1` is normalized to `null` only for the identity comparison; source data and stable file paths remain intact. Schemas validate record shape and types; approval clauses remain the authority source.

@@ -10,7 +10,7 @@ This repository is the source of truth for design **only**, not Unity implementa
 Define skill identity, effect families, acquisition policy and talent definitions once in `Shared/`. Prefer inheritance and references; write only unique class overrides. Preserve source IDs and rank evidence. Decisions 280/292 are historical delegated baseline; owner correction #303 supersedes generic family suppression and Rapid Shot reduction. Preserve original Rapid Shot +8/+12% and stacking with Haste. Only exact Attack Aura/Might and Defense Aura/Shield nonstack pairs are confirmed. Never infer a nerf or buff-slot exclusion from equal affected stats. Review source evidence before claiming equivalence. Update decision history, affected records, balance backlog and handoff together.
 
 ## Design-only workflow
-The owner explicitly excludes Unity integration here. Keep `HumanFighter/`, `DarkFighter/`, `fighter-gear.tsv`, and `PROGRESSION-TABLE.md` paths stable for the separate implementation agent. The two old generator-delimited sections of the progression table are historical input; the canonical Shared overlays take precedence. Do not run or modify sibling Unity generators here.
+The owner explicitly excludes Unity integration here. Keep `HumanFighter/`, `DarkFighter/`, `fighter-gear.tsv`, and `PROGRESSION-TABLE.md` paths stable for the separate implementation agent. The stable progression path is generated from the shared resolver; its former generator-delimited sections are preserved in `docs/history/progression-table-legacy.md`. Do not run or modify sibling Unity generators here.
 
 Run from this repository root:
 ```sh
@@ -20,6 +20,7 @@ python3 tools/design/shared_registry.py --check
 python3 tools/design/shared_fighter_reconciliation.py --check
 python3 tools/design/shared_fighter_review.py --check
 python3 tools/design/self_buff_policy.py
+python3 tools/design/progression_docs.py --check
 python3 -m unittest discover -s tools/design -p 'test_*.py'
 python3 tools/design/build_wiki.py --output _site
 node tools/design/test_wiki_ui.js
