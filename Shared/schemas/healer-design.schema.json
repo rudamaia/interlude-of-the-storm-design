@@ -1,0 +1,162 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://interlude-of-the-storm.invalid/schemas/healer-design.schema.json",
+  "title": "healer-design structural contract",
+  "description": "Strict structural validation of the reviewed record. Update this schema when the record shape changes. Field values remain governed by source evidence and approval clauses.",
+  "$ref": "#/$defs/record",
+  "$defs": {
+    "record": {
+      "type": "object",
+      "properties": {
+        "status": {
+          "type": "string"
+        },
+        "source": {
+          "type": "string"
+        },
+        "classes": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "integer"
+              },
+              "name": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "id",
+              "name"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "skills": {
+          "type": "array",
+          "items": {
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "integer"
+                  },
+                  "name": {
+                    "type": "string"
+                  },
+                  "eligible": {
+                    "type": "array",
+                    "items": {
+                      "type": "integer"
+                    }
+                  },
+                  "direct": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "classId": {
+                          "type": "integer"
+                        },
+                        "firstLevel": {
+                          "type": "integer"
+                        }
+                      },
+                      "required": [
+                        "classId",
+                        "firstLevel"
+                      ],
+                      "additionalProperties": false
+                    }
+                  }
+                },
+                "required": [
+                  "id",
+                  "name",
+                  "eligible",
+                  "direct"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "integer"
+                  },
+                  "name": {
+                    "type": "string"
+                  },
+                  "eligible": {
+                    "type": "array",
+                    "items": {
+                      "type": "integer"
+                    }
+                  },
+                  "direct": {
+                    "type": "array"
+                  }
+                },
+                "required": [
+                  "id",
+                  "name",
+                  "eligible",
+                  "direct"
+                ],
+                "additionalProperties": false
+              }
+            ]
+          }
+        },
+        "reviewCandidates": {
+          "type": "array",
+          "items": {
+            "type": "integer"
+          }
+        },
+        "constraints": {
+          "type": "object",
+          "properties": {
+            "canonicalIdentity": {
+              "type": "integer"
+            },
+            "independentTapHold": {
+              "type": "integer"
+            },
+            "talentUniqueness": {
+              "type": "integer"
+            },
+            "naturalOnlyWisdomHealth": {
+              "type": "integer"
+            }
+          },
+          "required": [
+            "canonicalIdentity",
+            "independentTapHold",
+            "talentUniqueness",
+            "naturalOnlyWisdomHealth"
+          ],
+          "additionalProperties": false
+        },
+        "pending": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "status",
+        "source",
+        "classes",
+        "skills",
+        "reviewCandidates",
+        "constraints",
+        "pending"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

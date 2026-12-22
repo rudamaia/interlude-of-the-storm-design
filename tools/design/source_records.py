@@ -24,6 +24,29 @@ def validate_core_source_records(root):
             location = '/'.join(str(part) for part in error.absolute_path)
             errors.append(f'{record_path}#{location}: {error.message}')
         loaded[record_path] = data
+
+    # Every maintained family/policy overlay has a strict structural schema.
+    # Discover pairs from the schema directory so fixtures and future records
+    # can add a family without adding another special-case resolver branch.
+    schema_dir = root / 'Shared/schemas'
+    for schema_file in sorted(schema_dir.glob('*-design.schema.json')) + [
+            schema_dir / 'global-design-rules.schema.json',
+            schema_dir / 'self-buff-policy.schema.json',
+            schema_dir / 'skill-policy-overrides.schema.json',
+            schema_dir / 'tattoo-catalog.schema.json']:
+        if not schema_file.exists():
+            continue
+        record_file = root / 'Shared' / schema_file.name.removesuffix('.schema.json')
+        if not record_file.exists():
+            continue
+        data = json.loads(record_file.read_text(encoding='utf-8'))
+        schema = json.loads(schema_file.read_text(encoding='utf-8'))
+        Draft202012Validator.check_schema(schema)
+        relative = record_file.relative_to(root).as_posix()
+        for error in Draft202012Validator(schema).iter_errors(data):
+            location = '/'.join(str(part) for part in error.absolute_path)
+            errors.append(f'{relative}#{location}: {error.message}')
+        loaded[relative] = data
     if errors:
         raise ValueError('\n'.join(sorted(errors)))
 
@@ -75,6 +98,41 @@ def validate_core_source_records(root):
         if 'sourceId' in choice and str(choice['sourceId']) not in source['skills']:
             errors.append(f'fighter-reconciliation replacement {index} has unknown source skill {choice["sourceId"]}')
     source_ids = set(source['skills'])
+    class_ids = set(hierarchy)
+
+    # Check the shared reference vocabulary used by family overlays. Context
+    # keys are intentionally explicit; free-form historical prose is not parsed
+    # as authority or treated as an identifier.
+    source_reference_keys = {
+        'sourceSkillId', 'sourceSkillIds', 'sourceId', 'sourceIds',
+        'skillId', 'skillIds', 'excludedSourceIds', 'members',
+    }
+    class_reference_keys = {'classId', 'classIds', 'eligible'}
+
+    def check_overlay_references(value, path, location=''):
+        if isinstance(value, dict):
+            for key, child in value.items():
+                pointer = f'{location}/{key}'
+                if key in source_reference_keys:
+                    values = child if isinstance(child, list) else [child]
+                    for value_id in values:
+                        if type(value_id) is int and str(value_id) not in source_ids:
+                            errors.append(f'{path}#{pointer} references unknown source skill {value_id}')
+                if key in class_reference_keys:
+                    values = child if isinstance(child, list) else [child]
+                    for value_id in values:
+                        if type(value_id) is int and str(value_id) not in class_ids:
+                            errors.append(f'{path}#{pointer} references unknown class {value_id}')
+                check_overlay_references(child, path, pointer)
+        elif isinstance(value, list):
+            for index, child in enumerate(value):
+                check_overlay_references(child, path, f'{location}/{index}')
+
+    for relative, data in loaded.items():
+        if relative.startswith('Shared/') and relative not in {
+                'Shared/class-hierarchy.json', 'Shared/source-acquisitions.json'}:
+            check_overlay_references(data, relative)
+
     elf_classes = elf_design['classes']
     for class_key, overlay in elf_classes.items():
         if class_key not in hierarchy:

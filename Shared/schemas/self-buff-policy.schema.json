@@ -1,0 +1,3859 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://interlude-of-the-storm.invalid/schemas/self-buff-policy.schema.json",
+  "title": "self-buff-policy structural contract",
+  "description": "Strict structural validation of the reviewed record. Update this schema when the record shape changes. Field values remain governed by source evidence and approval clauses.",
+  "$ref": "#/$defs/record",
+  "$defs": {
+    "record": {
+      "type": "object",
+      "properties": {
+        "schemaVersion": {
+          "type": "integer"
+        },
+        "decision": {
+          "type": "integer"
+        },
+        "status": {
+          "type": "string"
+        },
+        "sourceEvidence": {
+          "type": "object",
+          "properties": {
+            "repository": {
+              "type": "string"
+            },
+            "commit": {
+              "type": "string"
+            },
+            "directory": {
+              "type": "string"
+            },
+            "sourceSkillIdsScanned": {
+              "type": "integer"
+            },
+            "sourceSkillIdsExpected": {
+              "type": "integer"
+            },
+            "coverageComplete": {
+              "type": "boolean"
+            },
+            "scope": {
+              "type": "string"
+            },
+            "xmlFiles": {
+              "type": "object",
+              "properties": {
+                "0000-0099.xml": {
+                  "type": "string"
+                },
+                "0100-0199.xml": {
+                  "type": "string"
+                },
+                "0200-0299.xml": {
+                  "type": "string"
+                },
+                "0300-0399.xml": {
+                  "type": "string"
+                },
+                "0400-0499.xml": {
+                  "type": "string"
+                },
+                "1000-1099.xml": {
+                  "type": "string"
+                },
+                "1100-1199.xml": {
+                  "type": "string"
+                },
+                "1200-1299.xml": {
+                  "type": "string"
+                },
+                "1300-1399.xml": {
+                  "type": "string"
+                },
+                "1400-1499.xml": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "0000-0099.xml",
+                "0100-0199.xml",
+                "0200-0299.xml",
+                "0300-0399.xml",
+                "0400-0499.xml",
+                "1000-1099.xml",
+                "1100-1199.xml",
+                "1200-1299.xml",
+                "1300-1399.xml",
+                "1400-1499.xml"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "repository",
+            "commit",
+            "directory",
+            "sourceSkillIdsScanned",
+            "sourceSkillIdsExpected",
+            "coverageComplete",
+            "scope",
+            "xmlFiles"
+          ],
+          "additionalProperties": false
+        },
+        "rules": {
+          "type": "object",
+          "properties": {
+            "definition": {
+              "type": "string"
+            },
+            "suppression": {
+              "type": "string"
+            },
+            "stacking": {
+              "type": "string"
+            },
+            "acquisition": {
+              "type": "string"
+            },
+            "costs": {
+              "type": "string"
+            },
+            "balance": {
+              "type": "string"
+            },
+            "providerReview": {
+              "type": "string"
+            },
+            "suppressionPairPolicy": {
+              "type": "object",
+              "properties": {
+                "decision": {
+                  "type": "integer"
+                },
+                "approvedExactPairs": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "passive": {
+                        "type": "integer"
+                      },
+                      "provider": {
+                        "type": "integer"
+                      },
+                      "names": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "passive",
+                      "provider",
+                      "names"
+                    ],
+                    "additionalProperties": false
+                  }
+                },
+                "stackedPairs": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "passive": {
+                        "type": "integer"
+                      },
+                      "provider": {
+                        "type": "integer"
+                      },
+                      "names": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "passive",
+                      "provider",
+                      "names"
+                    ],
+                    "additionalProperties": false
+                  }
+                },
+                "otherPairs": {
+                  "type": "string"
+                },
+                "requiresExactProviderId": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "decision",
+                "approvedExactPairs",
+                "stackedPairs",
+                "otherPairs",
+                "requiresExactProviderId"
+              ],
+              "additionalProperties": false
+            },
+            "explicitOwnerOperationRestoration": {
+              "type": "object",
+              "properties": {
+                "review": {
+                  "type": "string"
+                },
+                "warCry": {
+                  "type": "object",
+                  "properties": {
+                    "sourceId": {
+                      "type": "integer"
+                    },
+                    "ownerDecision": {
+                      "type": "integer"
+                    },
+                    "sourceRankPAtkMultiplier": {
+                      "type": "array",
+                      "items": {
+                        "type": "number"
+                      }
+                    },
+                    "sourceDurationSeconds": {
+                      "type": "integer"
+                    },
+                    "sourceReuseSeconds": {
+                      "type": "integer"
+                    },
+                    "activeClassIds": {
+                      "type": "array",
+                      "items": {
+                        "type": "integer"
+                      }
+                    },
+                    "specialDuelistDecision": {
+                      "type": "integer"
+                    },
+                    "source": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "sourceId",
+                    "ownerDecision",
+                    "sourceRankPAtkMultiplier",
+                    "sourceDurationSeconds",
+                    "sourceReuseSeconds",
+                    "activeClassIds",
+                    "specialDuelistDecision",
+                    "source"
+                  ],
+                  "additionalProperties": false
+                },
+                "reflectDamage": {
+                  "type": "object",
+                  "properties": {
+                    "sourceId": {
+                      "type": "integer"
+                    },
+                    "ownerDecision": {
+                      "type": "integer"
+                    },
+                    "originalRankPercent": {
+                      "type": "array",
+                      "items": {
+                        "type": "integer"
+                      }
+                    },
+                    "durationSeconds": {
+                      "type": "integer"
+                    },
+                    "reuseSeconds": {
+                      "type": "integer"
+                    },
+                    "selectedTalent": {
+                      "type": "boolean"
+                    },
+                    "activeClassIds": {
+                      "type": "array",
+                      "items": {
+                        "type": "integer"
+                      }
+                    },
+                    "auxiliaryKey": {
+                      "type": "string"
+                    },
+                    "originalCostPreserved": {
+                      "type": "boolean"
+                    }
+                  },
+                  "required": [
+                    "sourceId",
+                    "ownerDecision",
+                    "originalRankPercent",
+                    "durationSeconds",
+                    "reuseSeconds",
+                    "selectedTalent",
+                    "activeClassIds",
+                    "auxiliaryKey",
+                    "originalCostPreserved"
+                  ],
+                  "additionalProperties": false
+                },
+                "note": {
+                  "type": "string"
+                },
+                "attackAura": {
+                  "type": "object",
+                  "properties": {
+                    "sourceId": {
+                      "type": "integer"
+                    },
+                    "ownerDecision": {
+                      "type": "integer"
+                    },
+                    "rankPercent": {
+                      "type": "array",
+                      "items": {
+                        "type": "integer"
+                      }
+                    },
+                    "manualBuffConvertedToNaturalPassive": {
+                      "type": "boolean"
+                    },
+                    "explicitSuppressionProviderId": {
+                      "type": "integer"
+                    }
+                  },
+                  "required": [
+                    "sourceId",
+                    "ownerDecision",
+                    "rankPercent",
+                    "manualBuffConvertedToNaturalPassive",
+                    "explicitSuppressionProviderId"
+                  ],
+                  "additionalProperties": false
+                },
+                "defenseAura": {
+                  "type": "object",
+                  "properties": {
+                    "sourceId": {
+                      "type": "integer"
+                    },
+                    "ownerDecision": {
+                      "type": "integer"
+                    },
+                    "rankPercent": {
+                      "type": "array",
+                      "items": {
+                        "type": "integer"
+                      }
+                    },
+                    "manualBuffConvertedToNaturalPassive": {
+                      "type": "boolean"
+                    },
+                    "explicitSuppressionProviderId": {
+                      "type": "integer"
+                    }
+                  },
+                  "required": [
+                    "sourceId",
+                    "ownerDecision",
+                    "rankPercent",
+                    "manualBuffConvertedToNaturalPassive",
+                    "explicitSuppressionProviderId"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "review",
+                "warCry",
+                "reflectDamage",
+                "note",
+                "attackAura",
+                "defenseAura"
+              ],
+              "additionalProperties": false
+            },
+            "provenanceAudit": {
+              "type": "object",
+              "properties": {
+                "completedFor": {
+                  "type": "array",
+                  "items": {
+                    "type": "integer"
+                  }
+                },
+                "directOwnerNumericalApprovals": {
+                  "type": "array",
+                  "items": {
+                    "type": "integer"
+                  }
+                },
+                "sourceMagnitudesRestoredAfterDelegated292": {
+                  "type": "array",
+                  "items": {
+                    "type": "integer"
+                  }
+                },
+                "sourceOnlyUnapprovedReductionProposals": {
+                  "type": "array",
+                  "items": {
+                    "type": "integer"
+                  }
+                },
+                "sourceOnlyHistoricalEntriesWithLaterApproval": {
+                  "type": "array",
+                  "items": {
+                    "type": "integer"
+                  }
+                },
+                "notBlanketApprovedBy292": {
+                  "type": "boolean"
+                },
+                "activeProviderSuppressionRequiresExactPair": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "completedFor",
+                "directOwnerNumericalApprovals",
+                "sourceMagnitudesRestoredAfterDelegated292",
+                "sourceOnlyUnapprovedReductionProposals",
+                "sourceOnlyHistoricalEntriesWithLaterApproval",
+                "notBlanketApprovedBy292",
+                "activeProviderSuppressionRequiresExactPair"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "definition",
+            "suppression",
+            "stacking",
+            "acquisition",
+            "costs",
+            "balance",
+            "providerReview",
+            "suppressionPairPolicy",
+            "explicitOwnerOperationRestoration",
+            "provenanceAudit"
+          ],
+          "additionalProperties": false
+        },
+        "families": {
+          "type": "object",
+          "properties": {
+            "physical_attack": {
+              "type": "object",
+              "properties": {
+                "label": {
+                  "type": "string"
+                },
+                "stats": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "providers": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "sourceId": {
+                        "type": "integer"
+                      },
+                      "name": {
+                        "type": "string"
+                      },
+                      "sourceTarget": {
+                        "type": "string"
+                      },
+                      "sourceStats": {
+                        "type": "array",
+                        "items": {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          }
+                        }
+                      },
+                      "sourceFile": {
+                        "type": "string"
+                      },
+                      "sourceOperation": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "sourceId",
+                      "name",
+                      "sourceTarget",
+                      "sourceStats",
+                      "sourceFile",
+                      "sourceOperation"
+                    ],
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "required": [
+                "label",
+                "stats",
+                "providers"
+              ],
+              "additionalProperties": false
+            },
+            "physical_defense": {
+              "type": "object",
+              "properties": {
+                "label": {
+                  "type": "string"
+                },
+                "stats": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "providers": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "sourceId": {
+                        "type": "integer"
+                      },
+                      "name": {
+                        "type": "string"
+                      },
+                      "sourceTarget": {
+                        "type": "string"
+                      },
+                      "sourceStats": {
+                        "type": "array",
+                        "items": {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          }
+                        }
+                      },
+                      "sourceFile": {
+                        "type": "string"
+                      },
+                      "sourceOperation": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "sourceId",
+                      "name",
+                      "sourceTarget",
+                      "sourceStats",
+                      "sourceFile",
+                      "sourceOperation"
+                    ],
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "required": [
+                "label",
+                "stats",
+                "providers"
+              ],
+              "additionalProperties": false
+            },
+            "magical_defense": {
+              "type": "object",
+              "properties": {
+                "label": {
+                  "type": "string"
+                },
+                "stats": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "providers": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "sourceId": {
+                        "type": "integer"
+                      },
+                      "name": {
+                        "type": "string"
+                      },
+                      "sourceTarget": {
+                        "type": "string"
+                      },
+                      "sourceStats": {
+                        "type": "array",
+                        "items": {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          }
+                        }
+                      },
+                      "sourceFile": {
+                        "type": "string"
+                      },
+                      "sourceOperation": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "sourceId",
+                      "name",
+                      "sourceTarget",
+                      "sourceStats",
+                      "sourceFile",
+                      "sourceOperation"
+                    ],
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "required": [
+                "label",
+                "stats",
+                "providers"
+              ],
+              "additionalProperties": false
+            },
+            "physical_attack_speed": {
+              "type": "object",
+              "properties": {
+                "label": {
+                  "type": "string"
+                },
+                "stats": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "providers": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "sourceId": {
+                        "type": "integer"
+                      },
+                      "name": {
+                        "type": "string"
+                      },
+                      "sourceTarget": {
+                        "type": "string"
+                      },
+                      "sourceStats": {
+                        "type": "array",
+                        "items": {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          }
+                        }
+                      },
+                      "sourceFile": {
+                        "type": "string"
+                      },
+                      "sourceOperation": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "sourceId",
+                      "name",
+                      "sourceTarget",
+                      "sourceStats",
+                      "sourceFile",
+                      "sourceOperation"
+                    ],
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "required": [
+                "label",
+                "stats",
+                "providers"
+              ],
+              "additionalProperties": false
+            },
+            "basic_attack_reflect": {
+              "type": "object",
+              "properties": {
+                "label": {
+                  "type": "string"
+                },
+                "stats": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "providers": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "sourceId": {
+                        "type": "integer"
+                      },
+                      "name": {
+                        "type": "string"
+                      },
+                      "sourceTarget": {
+                        "type": "string"
+                      },
+                      "sourceStats": {
+                        "type": "array",
+                        "items": {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          }
+                        }
+                      },
+                      "sourceFile": {
+                        "type": "string"
+                      },
+                      "sourceOperation": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "sourceId",
+                      "name",
+                      "sourceTarget",
+                      "sourceStats",
+                      "sourceFile",
+                      "sourceOperation"
+                    ],
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "required": [
+                "label",
+                "stats",
+                "providers"
+              ],
+              "additionalProperties": false
+            },
+            "movement_speed": {
+              "type": "object",
+              "properties": {
+                "label": {
+                  "type": "string"
+                },
+                "stats": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "providers": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "sourceId": {
+                        "type": "integer"
+                      },
+                      "name": {
+                        "type": "string"
+                      },
+                      "sourceTarget": {
+                        "type": "string"
+                      },
+                      "sourceStats": {
+                        "type": "array",
+                        "items": {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          }
+                        }
+                      },
+                      "sourceFile": {
+                        "type": "string"
+                      },
+                      "sourceOperation": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "sourceId",
+                      "name",
+                      "sourceTarget",
+                      "sourceStats",
+                      "sourceFile",
+                      "sourceOperation"
+                    ],
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "required": [
+                "label",
+                "stats",
+                "providers"
+              ],
+              "additionalProperties": false
+            },
+            "accuracy": {
+              "type": "object",
+              "properties": {
+                "label": {
+                  "type": "string"
+                },
+                "stats": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "providers": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "sourceId": {
+                        "type": "integer"
+                      },
+                      "name": {
+                        "type": "string"
+                      },
+                      "sourceTarget": {
+                        "type": "string"
+                      },
+                      "sourceStats": {
+                        "type": "array",
+                        "items": {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          }
+                        }
+                      },
+                      "sourceFile": {
+                        "type": "string"
+                      },
+                      "sourceOperation": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "sourceId",
+                      "name",
+                      "sourceTarget",
+                      "sourceStats",
+                      "sourceFile",
+                      "sourceOperation"
+                    ],
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "required": [
+                "label",
+                "stats",
+                "providers"
+              ],
+              "additionalProperties": false
+            },
+            "basic_critical_damage": {
+              "type": "object",
+              "properties": {
+                "label": {
+                  "type": "string"
+                },
+                "stats": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "providers": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "sourceId": {
+                        "type": "integer"
+                      },
+                      "name": {
+                        "type": "string"
+                      },
+                      "sourceTarget": {
+                        "type": "string"
+                      },
+                      "sourceStats": {
+                        "type": "array",
+                        "items": {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          }
+                        }
+                      },
+                      "sourceFile": {
+                        "type": "string"
+                      },
+                      "sourceOperation": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "sourceId",
+                      "name",
+                      "sourceTarget",
+                      "sourceStats",
+                      "sourceFile",
+                      "sourceOperation"
+                    ],
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "required": [
+                "label",
+                "stats",
+                "providers"
+              ],
+              "additionalProperties": false
+            },
+            "dark_resist": {
+              "type": "object",
+              "properties": {
+                "label": {
+                  "type": "string"
+                },
+                "stats": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "providers": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "sourceId": {
+                        "type": "integer"
+                      },
+                      "name": {
+                        "type": "string"
+                      },
+                      "sourceTarget": {
+                        "type": "string"
+                      },
+                      "sourceStats": {
+                        "type": "array",
+                        "items": {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          }
+                        }
+                      },
+                      "sourceFile": {
+                        "type": "string"
+                      },
+                      "sourceOperation": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "sourceId",
+                      "name",
+                      "sourceTarget",
+                      "sourceStats",
+                      "sourceFile",
+                      "sourceOperation"
+                    ],
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "required": [
+                "label",
+                "stats",
+                "providers"
+              ],
+              "additionalProperties": false
+            },
+            "fire_resist": {
+              "type": "object",
+              "properties": {
+                "label": {
+                  "type": "string"
+                },
+                "stats": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "providers": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "sourceId": {
+                        "type": "integer"
+                      },
+                      "name": {
+                        "type": "string"
+                      },
+                      "sourceTarget": {
+                        "type": "string"
+                      },
+                      "sourceStats": {
+                        "type": "array",
+                        "items": {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          }
+                        }
+                      },
+                      "sourceFile": {
+                        "type": "string"
+                      },
+                      "sourceOperation": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "sourceId",
+                      "name",
+                      "sourceTarget",
+                      "sourceStats",
+                      "sourceFile",
+                      "sourceOperation"
+                    ],
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "required": [
+                "label",
+                "stats",
+                "providers"
+              ],
+              "additionalProperties": false
+            },
+            "undead_damage": {
+              "type": "object",
+              "properties": {
+                "label": {
+                  "type": "string"
+                },
+                "stats": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "providers": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "sourceId": {
+                        "type": "integer"
+                      },
+                      "name": {
+                        "type": "string"
+                      },
+                      "sourceTarget": {
+                        "type": "string"
+                      },
+                      "sourceStats": {
+                        "type": "array",
+                        "items": {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          }
+                        }
+                      },
+                      "sourceFile": {
+                        "type": "string"
+                      },
+                      "sourceOperation": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "sourceId",
+                      "name",
+                      "sourceTarget",
+                      "sourceStats",
+                      "sourceFile",
+                      "sourceOperation"
+                    ],
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "required": [
+                "label",
+                "stats",
+                "providers"
+              ],
+              "additionalProperties": false
+            },
+            "physical_mp_cost": {
+              "type": "object",
+              "properties": {
+                "label": {
+                  "type": "string"
+                },
+                "stats": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "providers": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "sourceId": {
+                        "type": "integer"
+                      },
+                      "name": {
+                        "type": "string"
+                      },
+                      "sourceTarget": {
+                        "type": "string"
+                      },
+                      "sourceStats": {
+                        "type": "array",
+                        "items": {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          }
+                        }
+                      },
+                      "sourceFile": {
+                        "type": "string"
+                      },
+                      "sourceOperation": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "sourceId",
+                      "name",
+                      "sourceTarget",
+                      "sourceStats",
+                      "sourceFile",
+                      "sourceOperation"
+                    ],
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "required": [
+                "label",
+                "stats",
+                "providers"
+              ],
+              "additionalProperties": false
+            },
+            "physical_cooldown": {
+              "type": "object",
+              "properties": {
+                "label": {
+                  "type": "string"
+                },
+                "stats": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "providers": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "sourceId": {
+                        "type": "integer"
+                      },
+                      "name": {
+                        "type": "string"
+                      },
+                      "sourceTarget": {
+                        "type": "string"
+                      },
+                      "sourceStats": {
+                        "type": "array",
+                        "items": {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          }
+                        }
+                      },
+                      "sourceFile": {
+                        "type": "string"
+                      },
+                      "sourceOperation": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "sourceId",
+                      "name",
+                      "sourceTarget",
+                      "sourceStats",
+                      "sourceFile",
+                      "sourceOperation"
+                    ],
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "required": [
+                "label",
+                "stats",
+                "providers"
+              ],
+              "additionalProperties": false
+            },
+            "mana_regeneration": {
+              "type": "object",
+              "properties": {
+                "label": {
+                  "type": "string"
+                },
+                "stats": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "providers": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "sourceId": {
+                        "type": "integer"
+                      },
+                      "name": {
+                        "type": "string"
+                      },
+                      "sourceTarget": {
+                        "type": "string"
+                      },
+                      "sourceStats": {
+                        "type": "array",
+                        "items": {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          }
+                        }
+                      },
+                      "sourceFile": {
+                        "type": "string"
+                      },
+                      "sourceOperation": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "sourceId",
+                      "name",
+                      "sourceTarget",
+                      "sourceStats",
+                      "sourceFile",
+                      "sourceOperation"
+                    ],
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "required": [
+                "label",
+                "stats",
+                "providers"
+              ],
+              "additionalProperties": false
+            },
+            "stun_resist": {
+              "type": "object",
+              "properties": {
+                "label": {
+                  "type": "string"
+                },
+                "stats": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "providers": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "sourceId": {
+                        "type": "integer"
+                      },
+                      "name": {
+                        "type": "string"
+                      },
+                      "sourceTarget": {
+                        "type": "string"
+                      },
+                      "sourceStats": {
+                        "type": "array",
+                        "items": {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          }
+                        }
+                      },
+                      "sourceFile": {
+                        "type": "string"
+                      },
+                      "sourceOperation": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "sourceId",
+                      "name",
+                      "sourceTarget",
+                      "sourceStats",
+                      "sourceFile",
+                      "sourceOperation"
+                    ],
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "required": [
+                "label",
+                "stats",
+                "providers"
+              ],
+              "additionalProperties": false
+            },
+            "sleep_resist": {
+              "type": "object",
+              "properties": {
+                "label": {
+                  "type": "string"
+                },
+                "stats": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "providers": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "sourceId": {
+                        "type": "integer"
+                      },
+                      "name": {
+                        "type": "string"
+                      },
+                      "sourceTarget": {
+                        "type": "string"
+                      },
+                      "sourceStats": {
+                        "type": "array",
+                        "items": {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          }
+                        }
+                      },
+                      "sourceFile": {
+                        "type": "string"
+                      },
+                      "sourceOperation": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "sourceId",
+                      "name",
+                      "sourceTarget",
+                      "sourceStats",
+                      "sourceFile",
+                      "sourceOperation"
+                    ],
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "required": [
+                "label",
+                "stats",
+                "providers"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "physical_attack",
+            "physical_defense",
+            "magical_defense",
+            "physical_attack_speed",
+            "basic_attack_reflect",
+            "movement_speed",
+            "accuracy",
+            "basic_critical_damage",
+            "dark_resist",
+            "fire_resist",
+            "undead_damage",
+            "physical_mp_cost",
+            "physical_cooldown",
+            "mana_regeneration",
+            "stun_resist",
+            "sleep_resist"
+          ],
+          "additionalProperties": false
+        },
+        "fallbacks": {
+          "type": "object",
+          "properties": {
+            "72": {
+              "type": "object",
+              "properties": {
+                "sourceId": {
+                  "type": "integer"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "family": {
+                  "type": "string"
+                },
+                "designScope": {
+                  "type": "string"
+                },
+                "operation": {
+                  "type": "string"
+                },
+                "activationMp": {
+                  "type": "integer"
+                },
+                "recurringMp": {
+                  "type": "integer"
+                },
+                "binding": {
+                  "type": "null"
+                },
+                "gate": {
+                  "type": "string"
+                },
+                "magnitude": {
+                  "type": "object",
+                  "properties": {
+                    "unit": {
+                      "type": "string"
+                    },
+                    "ranks": {
+                      "type": "array",
+                      "items": {
+                        "type": "integer"
+                      }
+                    },
+                    "legacy": {
+                      "type": "array",
+                      "items": {
+                        "type": "integer"
+                      }
+                    }
+                  },
+                  "required": [
+                    "unit",
+                    "ranks",
+                    "legacy"
+                  ],
+                  "additionalProperties": false
+                },
+                "reason": {
+                  "type": "string"
+                },
+                "sourceEligibleClassIds": {
+                  "type": "array",
+                  "items": {
+                    "type": "integer"
+                  }
+                },
+                "preserveSourceRankAndPredicates": {
+                  "type": "boolean"
+                },
+                "gameplayValidationPending": {
+                  "type": "boolean"
+                },
+                "provenance": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "sourceId",
+                "name",
+                "family",
+                "designScope",
+                "operation",
+                "activationMp",
+                "recurringMp",
+                "binding",
+                "gate",
+                "magnitude",
+                "reason",
+                "sourceEligibleClassIds",
+                "preserveSourceRankAndPredicates",
+                "gameplayValidationPending",
+                "provenance"
+              ],
+              "additionalProperties": false
+            },
+            "77": {
+              "type": "object",
+              "properties": {
+                "sourceId": {
+                  "type": "integer"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "family": {
+                  "type": "string"
+                },
+                "designScope": {
+                  "type": "string"
+                },
+                "operation": {
+                  "type": "string"
+                },
+                "activationMp": {
+                  "type": "integer"
+                },
+                "recurringMp": {
+                  "type": "integer"
+                },
+                "binding": {
+                  "type": "null"
+                },
+                "gate": {
+                  "type": "string"
+                },
+                "magnitude": {
+                  "type": "object",
+                  "properties": {
+                    "unit": {
+                      "type": "string"
+                    },
+                    "ranks": {
+                      "type": "array",
+                      "items": {
+                        "type": "integer"
+                      }
+                    },
+                    "legacy": {
+                      "type": "array",
+                      "items": {
+                        "type": "integer"
+                      }
+                    }
+                  },
+                  "required": [
+                    "unit",
+                    "ranks",
+                    "legacy"
+                  ],
+                  "additionalProperties": false
+                },
+                "reason": {
+                  "type": "string"
+                },
+                "sourceEligibleClassIds": {
+                  "type": "array",
+                  "items": {
+                    "type": "integer"
+                  }
+                },
+                "preserveSourceRankAndPredicates": {
+                  "type": "boolean"
+                },
+                "gameplayValidationPending": {
+                  "type": "boolean"
+                },
+                "reviewedClassIds": {
+                  "type": "array",
+                  "items": {
+                    "type": "integer"
+                  }
+                },
+                "suppression": {
+                  "type": "string"
+                },
+                "sourceMagnitudeRestored": {
+                  "type": "boolean"
+                },
+                "provenance": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "sourceId",
+                "name",
+                "family",
+                "designScope",
+                "operation",
+                "activationMp",
+                "recurringMp",
+                "binding",
+                "gate",
+                "magnitude",
+                "reason",
+                "sourceEligibleClassIds",
+                "preserveSourceRankAndPredicates",
+                "gameplayValidationPending",
+                "reviewedClassIds",
+                "suppression",
+                "sourceMagnitudeRestored",
+                "provenance"
+              ],
+              "additionalProperties": false
+            },
+            "91": {
+              "type": "object",
+              "properties": {
+                "sourceId": {
+                  "type": "integer"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "family": {
+                  "type": "string"
+                },
+                "designScope": {
+                  "type": "string"
+                },
+                "operation": {
+                  "type": "string"
+                },
+                "activationMp": {
+                  "type": "integer"
+                },
+                "recurringMp": {
+                  "type": "integer"
+                },
+                "binding": {
+                  "type": "null"
+                },
+                "gate": {
+                  "type": "string"
+                },
+                "magnitude": {
+                  "type": "object",
+                  "properties": {
+                    "unit": {
+                      "type": "string"
+                    },
+                    "ranks": {
+                      "type": "array",
+                      "items": {
+                        "type": "integer"
+                      }
+                    },
+                    "legacy": {
+                      "type": "array",
+                      "items": {
+                        "type": "integer"
+                      }
+                    }
+                  },
+                  "required": [
+                    "unit",
+                    "ranks",
+                    "legacy"
+                  ],
+                  "additionalProperties": false
+                },
+                "reason": {
+                  "type": "string"
+                },
+                "sourceEligibleClassIds": {
+                  "type": "array",
+                  "items": {
+                    "type": "integer"
+                  }
+                },
+                "preserveSourceRankAndPredicates": {
+                  "type": "boolean"
+                },
+                "gameplayValidationPending": {
+                  "type": "boolean"
+                },
+                "reviewedClassIds": {
+                  "type": "array",
+                  "items": {
+                    "type": "integer"
+                  }
+                },
+                "suppression": {
+                  "type": "string"
+                },
+                "sourceMagnitudeRestored": {
+                  "type": "boolean"
+                },
+                "provenance": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "sourceId",
+                "name",
+                "family",
+                "designScope",
+                "operation",
+                "activationMp",
+                "recurringMp",
+                "binding",
+                "gate",
+                "magnitude",
+                "reason",
+                "sourceEligibleClassIds",
+                "preserveSourceRankAndPredicates",
+                "gameplayValidationPending",
+                "reviewedClassIds",
+                "suppression",
+                "sourceMagnitudeRestored",
+                "provenance"
+              ],
+              "additionalProperties": false
+            },
+            "99": {
+              "type": "object",
+              "properties": {
+                "sourceId": {
+                  "type": "integer"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "family": {
+                  "type": "string"
+                },
+                "designScope": {
+                  "type": "string"
+                },
+                "operation": {
+                  "type": "string"
+                },
+                "activationMp": {
+                  "type": "integer"
+                },
+                "recurringMp": {
+                  "type": "integer"
+                },
+                "binding": {
+                  "type": "null"
+                },
+                "gate": {
+                  "type": "string"
+                },
+                "magnitude": {
+                  "type": "object",
+                  "properties": {
+                    "unit": {
+                      "type": "string"
+                    },
+                    "ranks": {
+                      "type": "array",
+                      "items": {
+                        "type": "integer"
+                      }
+                    },
+                    "legacy": {
+                      "type": "array",
+                      "items": {
+                        "type": "integer"
+                      }
+                    }
+                  },
+                  "required": [
+                    "unit",
+                    "ranks",
+                    "legacy"
+                  ],
+                  "additionalProperties": false
+                },
+                "reason": {
+                  "type": "string"
+                },
+                "sourceEligibleClassIds": {
+                  "type": "array",
+                  "items": {
+                    "type": "integer"
+                  }
+                },
+                "preserveSourceRankAndPredicates": {
+                  "type": "boolean"
+                },
+                "gameplayValidationPending": {
+                  "type": "boolean"
+                },
+                "reviewedClassIds": {
+                  "type": "array",
+                  "items": {
+                    "type": "integer"
+                  }
+                },
+                "suppression": {
+                  "type": "string"
+                },
+                "stacksWithProviderIds": {
+                  "type": "array",
+                  "items": {
+                    "type": "integer"
+                  }
+                },
+                "decision": {
+                  "type": "integer"
+                },
+                "source": {
+                  "type": "string"
+                },
+                "provenance": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "sourceId",
+                "name",
+                "family",
+                "designScope",
+                "operation",
+                "activationMp",
+                "recurringMp",
+                "binding",
+                "gate",
+                "magnitude",
+                "reason",
+                "sourceEligibleClassIds",
+                "preserveSourceRankAndPredicates",
+                "gameplayValidationPending",
+                "reviewedClassIds",
+                "suppression",
+                "stacksWithProviderIds",
+                "decision",
+                "source",
+                "provenance"
+              ],
+              "additionalProperties": false
+            },
+            "123": {
+              "type": "object",
+              "properties": {
+                "sourceId": {
+                  "type": "integer"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "family": {
+                  "type": "string"
+                },
+                "designScope": {
+                  "type": "string"
+                },
+                "operation": {
+                  "type": "string"
+                },
+                "activationMp": {
+                  "type": "integer"
+                },
+                "recurringMp": {
+                  "type": "integer"
+                },
+                "binding": {
+                  "type": "null"
+                },
+                "gate": {
+                  "type": "string"
+                },
+                "magnitude": {
+                  "type": "object",
+                  "properties": {
+                    "unit": {
+                      "type": "string"
+                    },
+                    "ranks": {
+                      "type": "array",
+                      "items": {
+                        "type": "integer"
+                      }
+                    },
+                    "legacy": {
+                      "type": "array",
+                      "items": {
+                        "type": "integer"
+                      }
+                    }
+                  },
+                  "required": [
+                    "unit",
+                    "ranks",
+                    "legacy"
+                  ],
+                  "additionalProperties": false
+                },
+                "reason": {
+                  "type": "string"
+                },
+                "sourceEligibleClassIds": {
+                  "type": "array",
+                  "items": {
+                    "type": "integer"
+                  }
+                },
+                "preserveSourceRankAndPredicates": {
+                  "type": "boolean"
+                },
+                "gameplayValidationPending": {
+                  "type": "boolean"
+                },
+                "provenance": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "sourceId",
+                "name",
+                "family",
+                "designScope",
+                "operation",
+                "activationMp",
+                "recurringMp",
+                "binding",
+                "gate",
+                "magnitude",
+                "reason",
+                "sourceEligibleClassIds",
+                "preserveSourceRankAndPredicates",
+                "gameplayValidationPending",
+                "provenance"
+              ],
+              "additionalProperties": false
+            },
+            "196": {
+              "type": "object",
+              "properties": {
+                "sourceId": {
+                  "type": "integer"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "family": {
+                  "type": "string"
+                },
+                "designScope": {
+                  "type": "string"
+                },
+                "operation": {
+                  "type": "string"
+                },
+                "activationMp": {
+                  "type": "integer"
+                },
+                "recurringMp": {
+                  "type": "integer"
+                },
+                "binding": {
+                  "type": "null"
+                },
+                "gate": {
+                  "type": "string"
+                },
+                "magnitude": {
+                  "type": "object",
+                  "properties": {
+                    "unit": {
+                      "type": "string"
+                    },
+                    "ranks": {
+                      "type": "array",
+                      "items": {
+                        "type": "integer"
+                      }
+                    },
+                    "legacy": {
+                      "type": "array",
+                      "items": {
+                        "type": "integer"
+                      }
+                    }
+                  },
+                  "required": [
+                    "unit",
+                    "ranks",
+                    "legacy"
+                  ],
+                  "additionalProperties": false
+                },
+                "reason": {
+                  "type": "string"
+                },
+                "sourceEligibleClassIds": {
+                  "type": "array",
+                  "items": {
+                    "type": "integer"
+                  }
+                },
+                "preserveSourceRankAndPredicates": {
+                  "type": "boolean"
+                },
+                "gameplayValidationPending": {
+                  "type": "boolean"
+                },
+                "provenance": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "sourceId",
+                "name",
+                "family",
+                "designScope",
+                "operation",
+                "activationMp",
+                "recurringMp",
+                "binding",
+                "gate",
+                "magnitude",
+                "reason",
+                "sourceEligibleClassIds",
+                "preserveSourceRankAndPredicates",
+                "gameplayValidationPending",
+                "provenance"
+              ],
+              "additionalProperties": false
+            },
+            "197": {
+              "type": "object",
+              "properties": {
+                "sourceId": {
+                  "type": "integer"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "family": {
+                  "type": "string"
+                },
+                "designScope": {
+                  "type": "string"
+                },
+                "operation": {
+                  "type": "string"
+                },
+                "activationMp": {
+                  "type": "integer"
+                },
+                "recurringMp": {
+                  "type": "integer"
+                },
+                "binding": {
+                  "type": "null"
+                },
+                "gate": {
+                  "type": "string"
+                },
+                "magnitude": {
+                  "type": "object",
+                  "properties": {
+                    "canonicalRef": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "canonicalRef"
+                  ],
+                  "additionalProperties": false
+                },
+                "reason": {
+                  "type": "string"
+                },
+                "sourceEligibleClassIds": {
+                  "type": "array",
+                  "items": {
+                    "type": "integer"
+                  }
+                },
+                "preserveSourceRankAndPredicates": {
+                  "type": "boolean"
+                },
+                "gameplayValidationPending": {
+                  "type": "boolean"
+                },
+                "reviewedClassIds": {
+                  "type": "array",
+                  "items": {
+                    "type": "integer"
+                  }
+                },
+                "provenance": {
+                  "type": "string"
+                },
+                "providerSuppressionApproved": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "sourceId",
+                "name",
+                "family",
+                "designScope",
+                "operation",
+                "activationMp",
+                "recurringMp",
+                "binding",
+                "gate",
+                "magnitude",
+                "reason",
+                "sourceEligibleClassIds",
+                "preserveSourceRankAndPredicates",
+                "gameplayValidationPending",
+                "reviewedClassIds",
+                "provenance",
+                "providerSuppressionApproved"
+              ],
+              "additionalProperties": false
+            },
+            "230": {
+              "type": "object",
+              "properties": {
+                "sourceId": {
+                  "type": "integer"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "family": {
+                  "type": "string"
+                },
+                "designScope": {
+                  "type": "string"
+                },
+                "operation": {
+                  "type": "string"
+                },
+                "activationMp": {
+                  "type": "integer"
+                },
+                "recurringMp": {
+                  "type": "integer"
+                },
+                "binding": {
+                  "type": "null"
+                },
+                "gate": {
+                  "type": "string"
+                },
+                "magnitude": {
+                  "type": "object",
+                  "properties": {
+                    "unit": {
+                      "type": "string"
+                    },
+                    "ranks": {
+                      "type": "array",
+                      "items": {
+                        "type": "integer"
+                      }
+                    },
+                    "legacy": {
+                      "type": "array",
+                      "items": {
+                        "type": "integer"
+                      }
+                    }
+                  },
+                  "required": [
+                    "unit",
+                    "ranks",
+                    "legacy"
+                  ],
+                  "additionalProperties": false
+                },
+                "reason": {
+                  "type": "string"
+                },
+                "sourceEligibleClassIds": {
+                  "type": "array",
+                  "items": {
+                    "type": "integer"
+                  }
+                },
+                "preserveSourceRankAndPredicates": {
+                  "type": "boolean"
+                },
+                "gameplayValidationPending": {
+                  "type": "boolean"
+                },
+                "provenance": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "sourceId",
+                "name",
+                "family",
+                "designScope",
+                "operation",
+                "activationMp",
+                "recurringMp",
+                "binding",
+                "gate",
+                "magnitude",
+                "reason",
+                "sourceEligibleClassIds",
+                "preserveSourceRankAndPredicates",
+                "gameplayValidationPending",
+                "provenance"
+              ],
+              "additionalProperties": false
+            },
+            "256": {
+              "type": "object",
+              "properties": {
+                "sourceId": {
+                  "type": "integer"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "family": {
+                  "type": "string"
+                },
+                "designScope": {
+                  "type": "string"
+                },
+                "operation": {
+                  "type": "string"
+                },
+                "activationMp": {
+                  "type": "integer"
+                },
+                "recurringMp": {
+                  "type": "integer"
+                },
+                "binding": {
+                  "type": "null"
+                },
+                "gate": {
+                  "type": "string"
+                },
+                "magnitude": {
+                  "type": "object",
+                  "properties": {
+                    "canonicalRef": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "canonicalRef"
+                  ],
+                  "additionalProperties": false
+                },
+                "reason": {
+                  "type": "string"
+                },
+                "sourceEligibleClassIds": {
+                  "type": "array",
+                  "items": {
+                    "type": "integer"
+                  }
+                },
+                "preserveSourceRankAndPredicates": {
+                  "type": "boolean"
+                },
+                "gameplayValidationPending": {
+                  "type": "boolean"
+                },
+                "reviewedClassIds": {
+                  "type": "array",
+                  "items": {
+                    "type": "integer"
+                  }
+                },
+                "provenance": {
+                  "type": "string"
+                },
+                "providerSuppressionApproved": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "sourceId",
+                "name",
+                "family",
+                "designScope",
+                "operation",
+                "activationMp",
+                "recurringMp",
+                "binding",
+                "gate",
+                "magnitude",
+                "reason",
+                "sourceEligibleClassIds",
+                "preserveSourceRankAndPredicates",
+                "gameplayValidationPending",
+                "reviewedClassIds",
+                "provenance",
+                "providerSuppressionApproved"
+              ],
+              "additionalProperties": false
+            },
+            "312": {
+              "type": "object",
+              "properties": {
+                "sourceId": {
+                  "type": "integer"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "family": {
+                  "type": "string"
+                },
+                "designScope": {
+                  "type": "string"
+                },
+                "operation": {
+                  "type": "string"
+                },
+                "activationMp": {
+                  "type": "integer"
+                },
+                "recurringMp": {
+                  "type": "integer"
+                },
+                "binding": {
+                  "type": "null"
+                },
+                "gate": {
+                  "type": "string"
+                },
+                "magnitude": {
+                  "type": "object",
+                  "properties": {
+                    "canonicalRef": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "canonicalRef"
+                  ],
+                  "additionalProperties": false
+                },
+                "reason": {
+                  "type": "string"
+                },
+                "sourceEligibleClassIds": {
+                  "type": "array",
+                  "items": {
+                    "type": "integer"
+                  }
+                },
+                "preserveSourceRankAndPredicates": {
+                  "type": "boolean"
+                },
+                "gameplayValidationPending": {
+                  "type": "boolean"
+                },
+                "reviewedClassIds": {
+                  "type": "array",
+                  "items": {
+                    "type": "integer"
+                  }
+                },
+                "provenance": {
+                  "type": "string"
+                },
+                "providerSuppressionApproved": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "sourceId",
+                "name",
+                "family",
+                "designScope",
+                "operation",
+                "activationMp",
+                "recurringMp",
+                "binding",
+                "gate",
+                "magnitude",
+                "reason",
+                "sourceEligibleClassIds",
+                "preserveSourceRankAndPredicates",
+                "gameplayValidationPending",
+                "reviewedClassIds",
+                "provenance",
+                "providerSuppressionApproved"
+              ],
+              "additionalProperties": false
+            },
+            "415": {
+              "type": "object",
+              "properties": {
+                "sourceId": {
+                  "type": "integer"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "family": {
+                  "type": "string"
+                },
+                "designScope": {
+                  "type": "string"
+                },
+                "operation": {
+                  "type": "string"
+                },
+                "activationMp": {
+                  "type": "integer"
+                },
+                "recurringMp": {
+                  "type": "integer"
+                },
+                "binding": {
+                  "type": "null"
+                },
+                "gate": {
+                  "type": "string"
+                },
+                "magnitude": {
+                  "type": "object",
+                  "properties": {
+                    "unit": {
+                      "type": "string"
+                    },
+                    "ranks": {
+                      "type": "array",
+                      "items": {
+                        "type": "integer"
+                      }
+                    },
+                    "legacy": {
+                      "type": "array",
+                      "items": {
+                        "type": "integer"
+                      }
+                    }
+                  },
+                  "required": [
+                    "unit",
+                    "ranks",
+                    "legacy"
+                  ],
+                  "additionalProperties": false
+                },
+                "reason": {
+                  "type": "string"
+                },
+                "sourceEligibleClassIds": {
+                  "type": "array",
+                  "items": {
+                    "type": "integer"
+                  }
+                },
+                "preserveSourceRankAndPredicates": {
+                  "type": "boolean"
+                },
+                "gameplayValidationPending": {
+                  "type": "boolean"
+                },
+                "decision300Override": {
+                  "type": "object",
+                  "properties": {
+                    "decision": {
+                      "type": "integer"
+                    },
+                    "status": {
+                      "type": "string"
+                    },
+                    "canonicalRef": {
+                      "type": "string"
+                    },
+                    "noPlayableFallbackGrant": {
+                      "type": "boolean"
+                    },
+                    "sourceRankLevels": {
+                      "type": "array",
+                      "items": {
+                        "type": "integer"
+                      }
+                    },
+                    "originalMultipliers": {
+                      "type": "array",
+                      "items": {
+                        "type": "number"
+                      }
+                    }
+                  },
+                  "required": [
+                    "decision",
+                    "status",
+                    "canonicalRef",
+                    "noPlayableFallbackGrant",
+                    "sourceRankLevels",
+                    "originalMultipliers"
+                  ],
+                  "additionalProperties": false
+                },
+                "historical292ProposalPercent": {
+                  "type": "array",
+                  "items": {
+                    "type": "integer"
+                  }
+                },
+                "provenance": {
+                  "type": "string"
+                },
+                "notPlayablyGrantedFromThisPolicy": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "sourceId",
+                "name",
+                "family",
+                "designScope",
+                "operation",
+                "activationMp",
+                "recurringMp",
+                "binding",
+                "gate",
+                "magnitude",
+                "reason",
+                "sourceEligibleClassIds",
+                "preserveSourceRankAndPredicates",
+                "gameplayValidationPending",
+                "decision300Override",
+                "historical292ProposalPercent",
+                "provenance",
+                "notPlayablyGrantedFromThisPolicy"
+              ],
+              "additionalProperties": false
+            },
+            "416": {
+              "type": "object",
+              "properties": {
+                "sourceId": {
+                  "type": "integer"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "family": {
+                  "type": "string"
+                },
+                "designScope": {
+                  "type": "string"
+                },
+                "operation": {
+                  "type": "string"
+                },
+                "activationMp": {
+                  "type": "integer"
+                },
+                "recurringMp": {
+                  "type": "integer"
+                },
+                "binding": {
+                  "type": "null"
+                },
+                "gate": {
+                  "type": "string"
+                },
+                "magnitude": {
+                  "type": "object",
+                  "properties": {
+                    "unit": {
+                      "type": "string"
+                    },
+                    "ranks": {
+                      "type": "array",
+                      "items": {
+                        "type": "integer"
+                      }
+                    },
+                    "legacy": {
+                      "type": "array",
+                      "items": {
+                        "type": "integer"
+                      }
+                    }
+                  },
+                  "required": [
+                    "unit",
+                    "ranks",
+                    "legacy"
+                  ],
+                  "additionalProperties": false
+                },
+                "reason": {
+                  "type": "string"
+                },
+                "sourceEligibleClassIds": {
+                  "type": "array",
+                  "items": {
+                    "type": "integer"
+                  }
+                },
+                "preserveSourceRankAndPredicates": {
+                  "type": "boolean"
+                },
+                "gameplayValidationPending": {
+                  "type": "boolean"
+                },
+                "decision301Override": {
+                  "type": "object",
+                  "properties": {
+                    "decision": {
+                      "type": "integer"
+                    },
+                    "status": {
+                      "type": "string"
+                    },
+                    "canonicalRef": {
+                      "type": "string"
+                    },
+                    "noPlayableFallbackGrant": {
+                      "type": "boolean"
+                    },
+                    "sourceRankLevels": {
+                      "type": "array",
+                      "items": {
+                        "type": "integer"
+                      }
+                    },
+                    "sourceMultipliers": {
+                      "type": "array",
+                      "items": {
+                        "type": "number"
+                      }
+                    },
+                    "sourceAcquiringClassIds": {
+                      "type": "array",
+                      "items": {
+                        "type": "integer"
+                      }
+                    },
+                    "inheritedBy": {
+                      "type": "array",
+                      "items": {
+                        "type": "integer"
+                      }
+                    },
+                    "excludedClassIds": {
+                      "type": "array",
+                      "items": {
+                        "type": "integer"
+                      }
+                    }
+                  },
+                  "required": [
+                    "decision",
+                    "status",
+                    "canonicalRef",
+                    "noPlayableFallbackGrant",
+                    "sourceRankLevels",
+                    "sourceMultipliers",
+                    "sourceAcquiringClassIds",
+                    "inheritedBy",
+                    "excludedClassIds"
+                  ],
+                  "additionalProperties": false
+                },
+                "historical292ProposalPercent": {
+                  "type": "array",
+                  "items": {
+                    "type": "integer"
+                  }
+                },
+                "provenance": {
+                  "type": "string"
+                },
+                "notPlayablyGrantedFromThisPolicy": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "sourceId",
+                "name",
+                "family",
+                "designScope",
+                "operation",
+                "activationMp",
+                "recurringMp",
+                "binding",
+                "gate",
+                "magnitude",
+                "reason",
+                "sourceEligibleClassIds",
+                "preserveSourceRankAndPredicates",
+                "gameplayValidationPending",
+                "decision301Override",
+                "historical292ProposalPercent",
+                "provenance",
+                "notPlayablyGrantedFromThisPolicy"
+              ],
+              "additionalProperties": false
+            },
+            "422": {
+              "type": "object",
+              "properties": {
+                "sourceId": {
+                  "type": "integer"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "family": {
+                  "type": "string"
+                },
+                "designScope": {
+                  "type": "string"
+                },
+                "operation": {
+                  "type": "string"
+                },
+                "activationMp": {
+                  "type": "integer"
+                },
+                "recurringMp": {
+                  "type": "integer"
+                },
+                "binding": {
+                  "type": "null"
+                },
+                "gate": {
+                  "type": "string"
+                },
+                "magnitude": {
+                  "type": "object",
+                  "properties": {
+                    "unit": {
+                      "type": "string"
+                    },
+                    "ranks": {
+                      "type": "array",
+                      "items": {
+                        "type": "integer"
+                      }
+                    },
+                    "legacy": {
+                      "type": "array",
+                      "items": {
+                        "type": "integer"
+                      }
+                    }
+                  },
+                  "required": [
+                    "unit",
+                    "ranks",
+                    "legacy"
+                  ],
+                  "additionalProperties": false
+                },
+                "reason": {
+                  "type": "string"
+                },
+                "sourceEligibleClassIds": {
+                  "type": "array",
+                  "items": {
+                    "type": "integer"
+                  }
+                },
+                "preserveSourceRankAndPredicates": {
+                  "type": "boolean"
+                },
+                "gameplayValidationPending": {
+                  "type": "boolean"
+                },
+                "provenance": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "sourceId",
+                "name",
+                "family",
+                "designScope",
+                "operation",
+                "activationMp",
+                "recurringMp",
+                "binding",
+                "gate",
+                "magnitude",
+                "reason",
+                "sourceEligibleClassIds",
+                "preserveSourceRankAndPredicates",
+                "gameplayValidationPending",
+                "provenance"
+              ],
+              "additionalProperties": false
+            },
+            "423": {
+              "type": "object",
+              "properties": {
+                "sourceId": {
+                  "type": "integer"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "family": {
+                  "type": "string"
+                },
+                "designScope": {
+                  "type": "string"
+                },
+                "operation": {
+                  "type": "string"
+                },
+                "activationMp": {
+                  "type": "integer"
+                },
+                "recurringMp": {
+                  "type": "integer"
+                },
+                "binding": {
+                  "type": "null"
+                },
+                "gate": {
+                  "type": "string"
+                },
+                "magnitude": {
+                  "type": "object",
+                  "properties": {
+                    "unit": {
+                      "type": "string"
+                    },
+                    "ranks": {
+                      "type": "array",
+                      "items": {
+                        "type": "integer"
+                      }
+                    },
+                    "legacy": {
+                      "type": "array",
+                      "items": {
+                        "type": "integer"
+                      }
+                    }
+                  },
+                  "required": [
+                    "unit",
+                    "ranks",
+                    "legacy"
+                  ],
+                  "additionalProperties": false
+                },
+                "reason": {
+                  "type": "string"
+                },
+                "sourceEligibleClassIds": {
+                  "type": "array",
+                  "items": {
+                    "type": "integer"
+                  }
+                },
+                "preserveSourceRankAndPredicates": {
+                  "type": "boolean"
+                },
+                "gameplayValidationPending": {
+                  "type": "boolean"
+                },
+                "provenance": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "sourceId",
+                "name",
+                "family",
+                "designScope",
+                "operation",
+                "activationMp",
+                "recurringMp",
+                "binding",
+                "gate",
+                "magnitude",
+                "reason",
+                "sourceEligibleClassIds",
+                "preserveSourceRankAndPredicates",
+                "gameplayValidationPending",
+                "provenance"
+              ],
+              "additionalProperties": false
+            },
+            "424": {
+              "type": "object",
+              "properties": {
+                "sourceId": {
+                  "type": "integer"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "family": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "designScope": {
+                  "type": "string"
+                },
+                "operation": {
+                  "type": "string"
+                },
+                "activationMp": {
+                  "type": "integer"
+                },
+                "recurringMp": {
+                  "type": "integer"
+                },
+                "binding": {
+                  "type": "null"
+                },
+                "gate": {
+                  "type": "string"
+                },
+                "magnitude": {
+                  "type": "object",
+                  "properties": {
+                    "unit": {
+                      "type": "string"
+                    },
+                    "stunRanks": {
+                      "type": "array",
+                      "items": {
+                        "type": "integer"
+                      }
+                    },
+                    "sleepRanks": {
+                      "type": "array",
+                      "items": {
+                        "type": "integer"
+                      }
+                    },
+                    "legacyStun": {
+                      "type": "array",
+                      "items": {
+                        "type": "integer"
+                      }
+                    },
+                    "legacySleep": {
+                      "type": "array",
+                      "items": {
+                        "type": "integer"
+                      }
+                    }
+                  },
+                  "required": [
+                    "unit",
+                    "stunRanks",
+                    "sleepRanks",
+                    "legacyStun",
+                    "legacySleep"
+                  ],
+                  "additionalProperties": false
+                },
+                "reason": {
+                  "type": "string"
+                },
+                "sourceEligibleClassIds": {
+                  "type": "array",
+                  "items": {
+                    "type": "integer"
+                  }
+                },
+                "preserveSourceRankAndPredicates": {
+                  "type": "boolean"
+                },
+                "gameplayValidationPending": {
+                  "type": "boolean"
+                },
+                "provenance": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "sourceId",
+                "name",
+                "family",
+                "designScope",
+                "operation",
+                "activationMp",
+                "recurringMp",
+                "binding",
+                "gate",
+                "magnitude",
+                "reason",
+                "sourceEligibleClassIds",
+                "preserveSourceRankAndPredicates",
+                "gameplayValidationPending",
+                "provenance"
+              ],
+              "additionalProperties": false
+            },
+            "1001": {
+              "type": "object",
+              "properties": {
+                "sourceId": {
+                  "type": "integer"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "family": {
+                  "type": "string"
+                },
+                "designScope": {
+                  "type": "string"
+                },
+                "operation": {
+                  "type": "string"
+                },
+                "activationMp": {
+                  "type": "integer"
+                },
+                "recurringMp": {
+                  "type": "integer"
+                },
+                "binding": {
+                  "type": "null"
+                },
+                "gate": {
+                  "type": "string"
+                },
+                "magnitude": {
+                  "type": "object",
+                  "properties": {
+                    "unit": {
+                      "type": "string"
+                    },
+                    "legacy": {
+                      "type": "array",
+                      "items": {
+                        "anyOf": [
+                          {
+                            "type": "number"
+                          },
+                          {
+                            "type": "integer"
+                          }
+                        ]
+                      }
+                    },
+                    "rankMultiplier": {
+                      "type": "number"
+                    },
+                    "cap": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "unit",
+                    "legacy",
+                    "rankMultiplier",
+                    "cap"
+                  ],
+                  "additionalProperties": false
+                },
+                "reason": {
+                  "type": "string"
+                },
+                "sourceEligibleClassIds": {
+                  "type": "array",
+                  "items": {
+                    "type": "integer"
+                  }
+                },
+                "preserveSourceRankAndPredicates": {
+                  "type": "boolean"
+                },
+                "gameplayValidationPending": {
+                  "type": "boolean"
+                },
+                "provenance": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "sourceId",
+                "name",
+                "family",
+                "designScope",
+                "operation",
+                "activationMp",
+                "recurringMp",
+                "binding",
+                "gate",
+                "magnitude",
+                "reason",
+                "sourceEligibleClassIds",
+                "preserveSourceRankAndPredicates",
+                "gameplayValidationPending",
+                "provenance"
+              ],
+              "additionalProperties": false
+            },
+            "1047": {
+              "type": "object",
+              "properties": {
+                "sourceId": {
+                  "type": "integer"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "family": {
+                  "type": "string"
+                },
+                "designScope": {
+                  "type": "string"
+                },
+                "operation": {
+                  "type": "string"
+                },
+                "activationMp": {
+                  "type": "integer"
+                },
+                "recurringMp": {
+                  "type": "integer"
+                },
+                "binding": {
+                  "type": "null"
+                },
+                "gate": {
+                  "type": "string"
+                },
+                "magnitude": {
+                  "type": "object",
+                  "properties": {
+                    "unit": {
+                      "type": "string"
+                    },
+                    "ranks": {
+                      "type": "array",
+                      "items": {
+                        "anyOf": [
+                          {
+                            "type": "number"
+                          },
+                          {
+                            "type": "integer"
+                          }
+                        ]
+                      }
+                    },
+                    "legacy": {
+                      "type": "array",
+                      "items": {
+                        "type": "number"
+                      }
+                    },
+                    "cap": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "unit",
+                    "ranks",
+                    "legacy",
+                    "cap"
+                  ],
+                  "additionalProperties": false
+                },
+                "reason": {
+                  "type": "string"
+                },
+                "sourceEligibleClassIds": {
+                  "type": "array",
+                  "items": {
+                    "type": "integer"
+                  }
+                },
+                "preserveSourceRankAndPredicates": {
+                  "type": "boolean"
+                },
+                "gameplayValidationPending": {
+                  "type": "boolean"
+                },
+                "provenance": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "sourceId",
+                "name",
+                "family",
+                "designScope",
+                "operation",
+                "activationMp",
+                "recurringMp",
+                "binding",
+                "gate",
+                "magnitude",
+                "reason",
+                "sourceEligibleClassIds",
+                "preserveSourceRankAndPredicates",
+                "gameplayValidationPending",
+                "provenance"
+              ],
+              "additionalProperties": false
+            },
+            "1283": {
+              "type": "object",
+              "properties": {
+                "sourceId": {
+                  "type": "integer"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "family": {
+                  "type": "string"
+                },
+                "designScope": {
+                  "type": "string"
+                },
+                "operation": {
+                  "type": "string"
+                },
+                "activationMp": {
+                  "type": "integer"
+                },
+                "recurringMp": {
+                  "type": "integer"
+                },
+                "binding": {
+                  "type": "null"
+                },
+                "gate": {
+                  "type": "string"
+                },
+                "magnitude": {
+                  "type": "object",
+                  "properties": {
+                    "unit": {
+                      "type": "string"
+                    },
+                    "rankMultiplier": {
+                      "type": "number"
+                    },
+                    "cap": {
+                      "type": "string"
+                    },
+                    "legacy": {
+                      "type": "array",
+                      "items": {
+                        "anyOf": [
+                          {
+                            "type": "number"
+                          },
+                          {
+                            "type": "integer"
+                          }
+                        ]
+                      }
+                    }
+                  },
+                  "required": [
+                    "unit",
+                    "rankMultiplier",
+                    "cap",
+                    "legacy"
+                  ],
+                  "additionalProperties": false
+                },
+                "reason": {
+                  "type": "string"
+                },
+                "sourceEligibleClassIds": {
+                  "type": "array",
+                  "items": {
+                    "type": "integer"
+                  }
+                },
+                "preserveSourceRankAndPredicates": {
+                  "type": "boolean"
+                },
+                "gameplayValidationPending": {
+                  "type": "boolean"
+                },
+                "provenance": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "sourceId",
+                "name",
+                "family",
+                "designScope",
+                "operation",
+                "activationMp",
+                "recurringMp",
+                "binding",
+                "gate",
+                "magnitude",
+                "reason",
+                "sourceEligibleClassIds",
+                "preserveSourceRankAndPredicates",
+                "gameplayValidationPending",
+                "provenance"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "72",
+            "77",
+            "91",
+            "99",
+            "123",
+            "196",
+            "197",
+            "230",
+            "256",
+            "312",
+            "415",
+            "416",
+            "422",
+            "423",
+            "424",
+            "1001",
+            "1047",
+            "1283"
+          ],
+          "additionalProperties": false
+        },
+        "sourceInventory": {
+          "type": "array",
+          "items": {
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "sourceId": {
+                    "type": "integer"
+                  },
+                  "name": {
+                    "type": "string"
+                  },
+                  "sourceFile": {
+                    "type": "string"
+                  },
+                  "sourceTarget": {
+                    "type": "string"
+                  },
+                  "sourceOperation": {
+                    "type": "string"
+                  },
+                  "sourceType": {
+                    "type": "string"
+                  },
+                  "sourceStats": {
+                    "type": "array",
+                    "items": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    }
+                  },
+                  "sourceEffects": {
+                    "type": "array",
+                    "items": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    }
+                  },
+                  "disposition": {
+                    "type": "string"
+                  },
+                  "reason": {
+                    "type": "string"
+                  },
+                  "sourceEligibleClassIds": {
+                    "type": "array",
+                    "items": {
+                      "type": "integer"
+                    }
+                  }
+                },
+                "required": [
+                  "sourceId",
+                  "name",
+                  "sourceFile",
+                  "sourceTarget",
+                  "sourceOperation",
+                  "sourceType",
+                  "sourceStats",
+                  "sourceEffects",
+                  "disposition",
+                  "reason",
+                  "sourceEligibleClassIds"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "sourceId": {
+                    "type": "integer"
+                  },
+                  "name": {
+                    "type": "string"
+                  },
+                  "sourceFile": {
+                    "type": "string"
+                  },
+                  "sourceTarget": {
+                    "type": "string"
+                  },
+                  "sourceOperation": {
+                    "type": "string"
+                  },
+                  "sourceType": {
+                    "type": "string"
+                  },
+                  "sourceStats": {
+                    "type": "array",
+                    "items": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    }
+                  },
+                  "sourceEffects": {
+                    "type": "array",
+                    "items": {
+                      "type": "array",
+                      "items": {
+                        "anyOf": [
+                          {
+                            "type": "string"
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      }
+                    }
+                  },
+                  "disposition": {
+                    "type": "string"
+                  },
+                  "reason": {
+                    "type": "string"
+                  },
+                  "sourceEligibleClassIds": {
+                    "type": "array",
+                    "items": {
+                      "type": "integer"
+                    }
+                  }
+                },
+                "required": [
+                  "sourceId",
+                  "name",
+                  "sourceFile",
+                  "sourceTarget",
+                  "sourceOperation",
+                  "sourceType",
+                  "sourceStats",
+                  "sourceEffects",
+                  "disposition",
+                  "reason",
+                  "sourceEligibleClassIds"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "sourceId": {
+                    "type": "integer"
+                  },
+                  "name": {
+                    "type": "string"
+                  },
+                  "sourceFile": {
+                    "type": "string"
+                  },
+                  "sourceTarget": {
+                    "type": "string"
+                  },
+                  "sourceOperation": {
+                    "type": "string"
+                  },
+                  "sourceType": {
+                    "type": "string"
+                  },
+                  "sourceStats": {
+                    "type": "array"
+                  },
+                  "sourceEffects": {
+                    "type": "array"
+                  },
+                  "disposition": {
+                    "type": "string"
+                  },
+                  "reason": {
+                    "type": "string"
+                  },
+                  "sourceEligibleClassIds": {
+                    "type": "array",
+                    "items": {
+                      "type": "integer"
+                    }
+                  }
+                },
+                "required": [
+                  "sourceId",
+                  "name",
+                  "sourceFile",
+                  "sourceTarget",
+                  "sourceOperation",
+                  "sourceType",
+                  "sourceStats",
+                  "sourceEffects",
+                  "disposition",
+                  "reason",
+                  "sourceEligibleClassIds"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "sourceId": {
+                    "type": "integer"
+                  },
+                  "name": {
+                    "type": "string"
+                  },
+                  "sourceFile": {
+                    "type": "string"
+                  },
+                  "sourceTarget": {
+                    "type": "string"
+                  },
+                  "sourceOperation": {
+                    "type": "string"
+                  },
+                  "sourceType": {
+                    "type": "string"
+                  },
+                  "sourceStats": {
+                    "type": "array"
+                  },
+                  "sourceEffects": {
+                    "type": "array",
+                    "items": {
+                      "type": "array",
+                      "items": {
+                        "anyOf": [
+                          {
+                            "type": "string"
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      }
+                    }
+                  },
+                  "disposition": {
+                    "type": "string"
+                  },
+                  "reason": {
+                    "type": "string"
+                  },
+                  "sourceEligibleClassIds": {
+                    "type": "array",
+                    "items": {
+                      "type": "integer"
+                    }
+                  }
+                },
+                "required": [
+                  "sourceId",
+                  "name",
+                  "sourceFile",
+                  "sourceTarget",
+                  "sourceOperation",
+                  "sourceType",
+                  "sourceStats",
+                  "sourceEffects",
+                  "disposition",
+                  "reason",
+                  "sourceEligibleClassIds"
+                ],
+                "additionalProperties": false
+              }
+            ]
+          }
+        },
+        "classOverrides": {
+          "type": "object",
+          "properties": {
+            "gladiatorLionheart": {
+              "type": "object",
+              "properties": {
+                "classId": {
+                  "type": "integer"
+                },
+                "sourceId": {
+                  "type": "integer"
+                },
+                "onlyWhenSelected": {
+                  "type": "boolean"
+                },
+                "binding": {
+                  "type": "string"
+                },
+                "operation": {
+                  "type": "string"
+                },
+                "durationSeconds": {
+                  "type": "integer"
+                },
+                "reuseSeconds": {
+                  "type": "integer"
+                },
+                "activationMp": {
+                  "type": "integer"
+                },
+                "reason": {
+                  "type": "string"
+                },
+                "triggerSourceId": {
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "classId",
+                "sourceId",
+                "onlyWhenSelected",
+                "binding",
+                "operation",
+                "durationSeconds",
+                "reuseSeconds",
+                "activationMp",
+                "reason",
+                "triggerSourceId"
+              ],
+              "additionalProperties": false
+            },
+            "duelistWarCry": {
+              "type": "object",
+              "properties": {
+                "classId": {
+                  "type": "integer"
+                },
+                "sourceId": {
+                  "type": "integer"
+                },
+                "removeAdaptedWarCryComponent": {
+                  "type": "boolean"
+                },
+                "preserveNaturalMasterOfCombat": {
+                  "type": "boolean"
+                },
+                "inheritFallbackSourceId": {
+                  "type": "null"
+                },
+                "inheritedWarCryAction": {
+                  "type": "boolean"
+                },
+                "reason": {
+                  "type": "string"
+                },
+                "incorporateApprovedWarCryOffensiveComponent": {
+                  "type": "boolean"
+                },
+                "numericalRecalibrationPending": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "classId",
+                "sourceId",
+                "removeAdaptedWarCryComponent",
+                "preserveNaturalMasterOfCombat",
+                "inheritFallbackSourceId",
+                "inheritedWarCryAction",
+                "reason",
+                "incorporateApprovedWarCryOffensiveComponent",
+                "numericalRecalibrationPending"
+              ],
+              "additionalProperties": false
+            },
+            "dancerAuraSlots": {
+              "type": "object",
+              "properties": {
+                "classIds": {
+                  "type": "array",
+                  "items": {
+                    "type": "integer"
+                  }
+                },
+                "preserveAuraFallbacks": {
+                  "type": "array",
+                  "items": {
+                    "type": "integer"
+                  }
+                },
+                "removeAuraInputs": {
+                  "type": "boolean"
+                },
+                "danceGroupsUnchanged": {
+                  "type": "boolean"
+                },
+                "noCompaction": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "classIds",
+                "preserveAuraFallbacks",
+                "removeAuraInputs",
+                "danceGroupsUnchanged",
+                "noCompaction"
+              ],
+              "additionalProperties": false
+            },
+            "hawkeyeSnipe": {
+              "type": "object",
+              "properties": {
+                "classIds": {
+                  "type": "array",
+                  "items": {
+                    "type": "integer"
+                  }
+                },
+                "holdDRemainsSelectedSnipe": {
+                  "type": "boolean"
+                },
+                "tapDVacant": {
+                  "type": "boolean"
+                },
+                "independentCooldownsPreserved": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "classIds",
+                "holdDRemainsSelectedSnipe",
+                "tapDVacant",
+                "independentCooldownsPreserved"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "gladiatorLionheart",
+            "duelistWarCry",
+            "dancerAuraSlots",
+            "hawkeyeSnipe"
+          ],
+          "additionalProperties": false
+        },
+        "counts": {
+          "type": "object",
+          "properties": {
+            "selfAndTargetableCandidates": {
+              "type": "integer"
+            },
+            "newReviewedFallbacks": {
+              "type": "integer"
+            },
+            "existingPassivesWithSuppression": {
+              "type": "integer"
+            },
+            "sourceOnlyFallbacks": {
+              "type": "integer"
+            },
+            "uniqueRetained": {
+              "type": "integer"
+            },
+            "excluded": {
+              "type": "integer"
+            },
+            "targetableNotSelfOnly": {
+              "type": "integer"
+            }
+          },
+          "required": [
+            "selfAndTargetableCandidates",
+            "newReviewedFallbacks",
+            "existingPassivesWithSuppression",
+            "sourceOnlyFallbacks",
+            "uniqueRetained",
+            "excluded",
+            "targetableNotSelfOnly"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "schemaVersion",
+        "decision",
+        "status",
+        "sourceEvidence",
+        "rules",
+        "families",
+        "fallbacks",
+        "sourceInventory",
+        "classOverrides",
+        "counts"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

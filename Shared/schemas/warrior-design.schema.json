@@ -1,0 +1,783 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://interlude-of-the-storm.invalid/schemas/warrior-design.schema.json",
+  "title": "warrior-design structural contract",
+  "description": "Strict structural validation of the reviewed record. Update this schema when the record shape changes. Field values remain governed by source evidence and approval clauses.",
+  "$ref": "#/$defs/record",
+  "$defs": {
+    "record": {
+      "type": "object",
+      "properties": {
+        "status": {
+          "type": "string"
+        },
+        "source": {
+          "type": "string"
+        },
+        "classes": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "integer"
+              },
+              "name": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "id",
+              "name"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "sourceSkills": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "integer"
+              },
+              "name": {
+                "type": "string"
+              },
+              "eligible": {
+                "type": "array",
+                "items": {
+                  "type": "integer"
+                }
+              }
+            },
+            "required": [
+              "id",
+              "name",
+              "eligible"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "sharedRules": {
+          "type": "object",
+          "properties": {
+            "weaponSpecificMasteries": {
+              "type": "boolean"
+            },
+            "masteryRankEvolution": {
+              "type": "string"
+            },
+            "tapHoldIndependent": {
+              "type": "boolean"
+            },
+            "decision254": {
+              "type": "boolean"
+            },
+            "dualWeaponMasterySpecialization": {
+              "type": "object",
+              "properties": {
+                "sourceId": {
+                  "type": "integer"
+                },
+                "decisions": {
+                  "type": "array",
+                  "items": {
+                    "type": "integer"
+                  }
+                },
+                "approvedTalentOffers": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "classId": {
+                        "type": "integer"
+                      },
+                      "tier": {
+                        "type": "integer"
+                      }
+                    },
+                    "required": [
+                      "classId",
+                      "tier"
+                    ],
+                    "additionalProperties": false
+                  }
+                },
+                "naturalContributionMultiplier": {
+                  "type": "integer"
+                },
+                "stat": {
+                  "type": "string"
+                },
+                "weapons": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "preserveNaturalRanks": {
+                  "type": "boolean"
+                },
+                "balanceValidationPending": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "sourceId",
+                "decisions",
+                "approvedTalentOffers",
+                "naturalContributionMultiplier",
+                "stat",
+                "weapons",
+                "preserveNaturalRanks",
+                "balanceValidationPending"
+              ],
+              "additionalProperties": false
+            },
+            "adaptiveArmorMasterySpecialization": {
+              "type": "object",
+              "properties": {
+                "designKey": {
+                  "type": "string"
+                },
+                "decisions": {
+                  "type": "array",
+                  "items": {
+                    "type": "integer"
+                  }
+                },
+                "approvedTalentOffers": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "classId": {
+                        "type": "integer"
+                      },
+                      "tier": {
+                        "type": "integer"
+                      }
+                    },
+                    "required": [
+                      "classId",
+                      "tier"
+                    ],
+                    "additionalProperties": false
+                  }
+                },
+                "variants": {
+                  "type": "object",
+                  "properties": {
+                    "Light": {
+                      "type": "object",
+                      "properties": {
+                        "sourceId": {
+                          "type": "integer"
+                        },
+                        "naturalContributionMultiplier": {
+                          "type": "integer"
+                        },
+                        "stat": {
+                          "type": "string"
+                        },
+                        "preserveNaturalEvasion": {
+                          "type": "boolean"
+                        }
+                      },
+                      "required": [
+                        "sourceId",
+                        "naturalContributionMultiplier",
+                        "stat",
+                        "preserveNaturalEvasion"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "Heavy": {
+                      "type": "object",
+                      "properties": {
+                        "sourceId": {
+                          "type": "integer"
+                        },
+                        "naturalContributionMultiplier": {
+                          "type": "integer"
+                        },
+                        "stat": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "sourceId",
+                        "naturalContributionMultiplier",
+                        "stat"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "Light",
+                    "Heavy"
+                  ],
+                  "additionalProperties": false
+                },
+                "stacking": {
+                  "type": "boolean"
+                },
+                "selection": {
+                  "type": "string"
+                },
+                "mixedArmor": {
+                  "type": "string"
+                },
+                "preserveNaturalRanks": {
+                  "type": "boolean"
+                },
+                "balanceValidationPending": {
+                  "type": "boolean"
+                },
+                "currentEligibilityRef": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "designKey",
+                "decisions",
+                "approvedTalentOffers",
+                "variants",
+                "stacking",
+                "selection",
+                "mixedArmor",
+                "preserveNaturalRanks",
+                "balanceValidationPending",
+                "currentEligibilityRef"
+              ],
+              "additionalProperties": false
+            },
+            "finalFrenzySpecialization": {
+              "type": "object",
+              "properties": {
+                "sourceId": {
+                  "type": "integer"
+                },
+                "decisions": {
+                  "type": "array",
+                  "items": {
+                    "type": "integer"
+                  }
+                },
+                "approvedTalentOffers": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "classId": {
+                        "type": "integer"
+                      },
+                      "tier": {
+                        "type": "integer"
+                      }
+                    },
+                    "required": [
+                      "classId",
+                      "tier"
+                    ],
+                    "additionalProperties": false
+                  }
+                },
+                "naturalContributionMultiplier": {
+                  "type": "integer"
+                },
+                "stat": {
+                  "type": "string"
+                },
+                "preserveExistingProgressiveCurveAndThreshold": {
+                  "type": "boolean"
+                },
+                "curveAndThresholdValues": {
+                  "type": "string"
+                },
+                "preserveNaturalRanks": {
+                  "type": "boolean"
+                },
+                "tierException": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "sourceId",
+                "decisions",
+                "approvedTalentOffers",
+                "naturalContributionMultiplier",
+                "stat",
+                "preserveExistingProgressiveCurveAndThreshold",
+                "curveAndThresholdValues",
+                "preserveNaturalRanks",
+                "tierException"
+              ],
+              "additionalProperties": false
+            },
+            "convertedSharedTalentRef": {
+              "type": "string"
+            },
+            "passiveConversionRef": {
+              "type": "string"
+            },
+            "warCryActiveRef": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "weaponSpecificMasteries",
+            "masteryRankEvolution",
+            "tapHoldIndependent",
+            "decision254",
+            "dualWeaponMasterySpecialization",
+            "adaptiveArmorMasterySpecialization",
+            "finalFrenzySpecialization",
+            "convertedSharedTalentRef",
+            "passiveConversionRef",
+            "warCryActiveRef"
+          ],
+          "additionalProperties": false
+        },
+        "human": {
+          "type": "object",
+          "properties": {
+            "warrior": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "integer"
+                },
+                "Q": {
+                  "type": "string"
+                },
+                "W": {
+                  "type": "string"
+                },
+                "E": {
+                  "type": "string"
+                },
+                "D": {
+                  "type": "string"
+                },
+                "talents15Ref": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id",
+                "Q",
+                "W",
+                "E",
+                "D",
+                "talents15Ref"
+              ],
+              "additionalProperties": false
+            },
+            "gladiator": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "integer"
+                },
+                "Q": {
+                  "type": "string"
+                },
+                "W": {
+                  "type": "string"
+                },
+                "E": {
+                  "type": "string"
+                },
+                "D": {
+                  "type": "string"
+                },
+                "weapon": {
+                  "type": "string"
+                },
+                "talents25": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "finalFrenzyTalentRef": {
+                  "type": "string"
+                },
+                "lionheartTriggerRef": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id",
+                "Q",
+                "W",
+                "E",
+                "D",
+                "weapon",
+                "talents25",
+                "finalFrenzyTalentRef",
+                "lionheartTriggerRef"
+              ],
+              "additionalProperties": false
+            },
+            "warlord": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "integer"
+                },
+                "Q": {
+                  "type": "string"
+                },
+                "W": {
+                  "type": "string"
+                },
+                "E": {
+                  "type": "string"
+                },
+                "D": {
+                  "type": "string"
+                },
+                "weapon": {
+                  "type": "string"
+                },
+                "talents25": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "auxiliary": {
+                  "type": "object",
+                  "properties": {
+                    "1": {
+                      "type": "object",
+                      "properties": {
+                        "skill": {
+                          "type": "string"
+                        },
+                        "id": {
+                          "type": "integer"
+                        },
+                        "type": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "skill",
+                        "id",
+                        "type"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "2": {
+                      "type": "object",
+                      "properties": {
+                        "skill": {
+                          "type": "string"
+                        },
+                        "id": {
+                          "type": "integer"
+                        },
+                        "type": {
+                          "type": "string"
+                        },
+                        "durationSeconds": {
+                          "type": "integer"
+                        },
+                        "cooldownSeconds": {
+                          "type": "integer"
+                        },
+                        "cooldownStarts": {
+                          "type": "string"
+                        },
+                        "voluntaryCancel": {
+                          "type": "boolean"
+                        },
+                        "recurringMp": {
+                          "type": "boolean"
+                        },
+                        "attackSpeedPercent": {
+                          "type": "array",
+                          "items": {
+                            "type": "integer"
+                          }
+                        },
+                        "movementSpeedPercent": {
+                          "type": "integer"
+                        },
+                        "activationMp": {
+                          "type": "array",
+                          "items": {
+                            "type": "integer"
+                          }
+                        },
+                        "mobaRankAcquisitionLevels": {
+                          "type": "array",
+                          "items": {
+                            "type": "integer"
+                          }
+                        }
+                      },
+                      "required": [
+                        "skill",
+                        "id",
+                        "type",
+                        "durationSeconds",
+                        "cooldownSeconds",
+                        "cooldownStarts",
+                        "voluntaryCancel",
+                        "recurringMp",
+                        "attackSpeedPercent",
+                        "movementSpeedPercent",
+                        "activationMp",
+                        "mobaRankAcquisitionLevels"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "decisions": {
+                      "type": "array",
+                      "items": {
+                        "type": "integer"
+                      }
+                    },
+                    "sharedHold": {
+                      "type": "boolean"
+                    },
+                    "freedMainBarSlot": {
+                      "type": "string"
+                    },
+                    "inheritedLevel15SelectedPassives": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "1",
+                    "2",
+                    "decisions",
+                    "sharedHold",
+                    "freedMainBarSlot",
+                    "inheritedLevel15SelectedPassives"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "id",
+                "Q",
+                "W",
+                "E",
+                "D",
+                "weapon",
+                "talents25",
+                "auxiliary"
+              ],
+              "additionalProperties": false
+            },
+            "duelist": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "integer"
+                },
+                "E": {
+                  "type": "string"
+                },
+                "D": {
+                  "type": "object",
+                  "properties": {
+                    "tap": {
+                      "type": "string"
+                    },
+                    "hold": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "tap",
+                    "hold"
+                  ],
+                  "additionalProperties": false
+                },
+                "R": {
+                  "type": "string"
+                },
+                "talents35": {
+                  "type": "string"
+                },
+                "talents35Review": {
+                  "type": "object",
+                  "properties": {
+                    "choices": {
+                      "type": "array",
+                      "items": {
+                        "anyOf": [
+                          {
+                            "type": "integer"
+                          },
+                          {
+                            "type": "string"
+                          }
+                        ]
+                      }
+                    },
+                    "decisions": {
+                      "type": "array",
+                      "items": {
+                        "type": "integer"
+                      }
+                    },
+                    "status": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "choices",
+                    "decisions",
+                    "status"
+                  ],
+                  "additionalProperties": false
+                },
+                "warCryRef": {
+                  "type": "string"
+                },
+                "warCryOffensiveComponentInMasterOfCombat": {
+                  "type": "object",
+                  "properties": {
+                    "decision": {
+                      "type": "integer"
+                    },
+                    "preserve": {
+                      "type": "boolean"
+                    },
+                    "recalibrationPending": {
+                      "type": "boolean"
+                    },
+                    "activeWarCryAction": {
+                      "type": "boolean"
+                    }
+                  },
+                  "required": [
+                    "decision",
+                    "preserve",
+                    "recalibrationPending",
+                    "activeWarCryAction"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "id",
+                "E",
+                "D",
+                "R",
+                "talents35",
+                "talents35Review",
+                "warCryRef",
+                "warCryOffensiveComponentInMasterOfCombat"
+              ],
+              "additionalProperties": false
+            },
+            "dreadnought": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "integer"
+                },
+                "Q": {
+                  "type": "string"
+                },
+                "W": {
+                  "type": "string"
+                },
+                "E": {
+                  "type": "string"
+                },
+                "D": {
+                  "type": "string"
+                },
+                "R": {
+                  "type": "string"
+                },
+                "talents35": {
+                  "type": "string"
+                },
+                "talents35Review": {
+                  "type": "object",
+                  "properties": {
+                    "choices": {
+                      "type": "array",
+                      "items": {
+                        "anyOf": [
+                          {
+                            "type": "integer"
+                          },
+                          {
+                            "type": "string"
+                          }
+                        ]
+                      }
+                    },
+                    "decisions": {
+                      "type": "array",
+                      "items": {
+                        "type": "integer"
+                      }
+                    },
+                    "status": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "choices",
+                    "decisions",
+                    "status"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "id",
+                "Q",
+                "W",
+                "E",
+                "D",
+                "R",
+                "talents35",
+                "talents35Review"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "warrior",
+            "gladiator",
+            "warlord",
+            "duelist",
+            "dreadnought"
+          ],
+          "additionalProperties": false
+        },
+        "pending": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "status",
+        "source",
+        "classes",
+        "sourceSkills",
+        "sharedRules",
+        "human",
+        "pending"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

@@ -1,0 +1,657 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://interlude-of-the-storm.invalid/schemas/dancer-singer-design.schema.json",
+  "title": "dancer-singer-design structural contract",
+  "description": "Strict structural validation of the reviewed record. Update this schema when the record shape changes. Field values remain governed by source evidence and approval clauses.",
+  "$ref": "#/$defs/record",
+  "$defs": {
+    "record": {
+      "type": "object",
+      "properties": {
+        "status": {
+          "type": "string"
+        },
+        "source": {
+          "type": "string"
+        },
+        "classes": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "integer"
+              },
+              "name": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "id",
+              "name"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "skills": {
+          "type": "array",
+          "items": {
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "integer"
+                  },
+                  "name": {
+                    "type": "string"
+                  },
+                  "eligible": {
+                    "type": "array",
+                    "items": {
+                      "type": "integer"
+                    }
+                  }
+                },
+                "required": [
+                  "id",
+                  "name",
+                  "eligible"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "integer"
+                  },
+                  "name": {
+                    "type": "string"
+                  },
+                  "eligible": {
+                    "type": "array",
+                    "items": {
+                      "type": "integer"
+                    }
+                  },
+                  "designStatus": {
+                    "type": "string"
+                  },
+                  "decision": {
+                    "type": "integer"
+                  }
+                },
+                "required": [
+                  "id",
+                  "name",
+                  "eligible",
+                  "designStatus",
+                  "decision"
+                ],
+                "additionalProperties": false
+              }
+            ]
+          }
+        },
+        "approvedDarkElf": {
+          "type": "object",
+          "properties": {
+            "sequence": {
+              "type": "object",
+              "properties": {
+                "decision": {
+                  "type": "integer"
+                },
+                "continuousSegmentedCast": {
+                  "type": "boolean"
+                },
+                "applyAndChargeAtSegmentCompletion": {
+                  "type": "boolean"
+                },
+                "cancelPreservesCompletedSegments": {
+                  "type": "boolean"
+                },
+                "proximityPerSegment": {
+                  "type": "boolean"
+                },
+                "innerRhythmPerDance": {
+                  "type": "boolean"
+                },
+                "innerRhythmPerSegment": {
+                  "type": "boolean"
+                },
+                "innerRhythmCostMultiplier": {
+                  "type": "number"
+                },
+                "segmentOrder": {
+                  "type": "string"
+                },
+                "surchargeCountsActiveSupportSongsAndDances": {
+                  "type": "boolean"
+                },
+                "completedBuffsPersistOutsideRangeAndAfterCasterDeath": {
+                  "type": "boolean"
+                },
+                "sameEffectGroupStacks": {
+                  "type": "boolean"
+                },
+                "decisions": {
+                  "type": "array",
+                  "items": {
+                    "type": "integer"
+                  }
+                },
+                "pending": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "insufficientMPHandling": {
+                  "type": "object",
+                  "properties": {
+                    "decision": {
+                      "type": "integer"
+                    },
+                    "stopBeforeFirstUnaffordableSegment": {
+                      "type": "boolean"
+                    },
+                    "completedSegmentBuffsPersist": {
+                      "type": "boolean"
+                    },
+                    "completedSegmentMpChargesPersist": {
+                      "type": "boolean"
+                    },
+                    "unstartedSegmentMpCost": {
+                      "type": "integer"
+                    },
+                    "unstartedSegmentEffectApplied": {
+                      "type": "boolean"
+                    },
+                    "laterSegmentsAttempted": {
+                      "type": "boolean"
+                    }
+                  },
+                  "required": [
+                    "decision",
+                    "stopBeforeFirstUnaffordableSegment",
+                    "completedSegmentBuffsPersist",
+                    "completedSegmentMpChargesPersist",
+                    "unstartedSegmentMpCost",
+                    "unstartedSegmentEffectApplied",
+                    "laterSegmentsAttempted"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "decision",
+                "continuousSegmentedCast",
+                "applyAndChargeAtSegmentCompletion",
+                "cancelPreservesCompletedSegments",
+                "proximityPerSegment",
+                "innerRhythmPerDance",
+                "innerRhythmPerSegment",
+                "innerRhythmCostMultiplier",
+                "segmentOrder",
+                "surchargeCountsActiveSupportSongsAndDances",
+                "completedBuffsPersistOutsideRangeAndAfterCasterDeath",
+                "sameEffectGroupStacks",
+                "decisions",
+                "pending",
+                "insufficientMPHandling"
+              ],
+              "additionalProperties": false
+            },
+            "groups": {
+              "type": "object",
+              "properties": {
+                "fighter": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "sustain": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "mage": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "defense": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              },
+              "required": [
+                "fighter",
+                "sustain",
+                "mage",
+                "defense"
+              ],
+              "additionalProperties": false
+            },
+            "excluded": {
+              "type": "array",
+              "items": {
+                "type": "integer"
+              }
+            },
+            "auraEvolution": {
+              "type": "object",
+              "properties": {
+                "decision": {
+                  "type": "integer"
+                },
+                "attackAura": {
+                  "type": "string"
+                },
+                "defenseAura": {
+                  "type": "string"
+                },
+                "auxiliary": {
+                  "type": "object",
+                  "properties": {
+                    "1": {
+                      "type": "string"
+                    },
+                    "2": {
+                      "type": "string"
+                    },
+                    "3": {
+                      "type": "string"
+                    },
+                    "4": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "1",
+                    "2",
+                    "3",
+                    "4"
+                  ],
+                  "additionalProperties": false
+                },
+                "historicalDecision": {
+                  "type": "integer"
+                },
+                "canonicalRef": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "decision",
+                "attackAura",
+                "defenseAura",
+                "auxiliary",
+                "historicalDecision",
+                "canonicalRef"
+              ],
+              "additionalProperties": false
+            },
+            "layout": {
+              "type": "object",
+              "properties": {
+                "Q": {
+                  "type": "string"
+                },
+                "W": {
+                  "type": "string"
+                },
+                "E": {
+                  "type": "object",
+                  "properties": {
+                    "tap": {
+                      "type": "string"
+                    },
+                    "hold": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "tap",
+                    "hold"
+                  ],
+                  "additionalProperties": false
+                },
+                "D": {
+                  "type": "object",
+                  "properties": {
+                    "tap": {
+                      "type": "string"
+                    },
+                    "hold": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "tap",
+                    "hold"
+                  ],
+                  "additionalProperties": false
+                },
+                "R": {
+                  "type": "object",
+                  "properties": {
+                    "tap": {
+                      "type": "string"
+                    },
+                    "hold": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "tap",
+                    "hold"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "Q",
+                "W",
+                "E",
+                "D",
+                "R"
+              ],
+              "additionalProperties": false
+            },
+            "talents": {
+              "type": "object",
+              "properties": {
+                "15": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "25": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "35": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              },
+              "required": [
+                "15",
+                "25",
+                "35"
+              ],
+              "additionalProperties": false
+            },
+            "talentEffects": {
+              "type": "object",
+              "properties": {
+                "bladeDiscipline": {
+                  "type": "object",
+                  "properties": {
+                    "decision": {
+                      "type": "integer"
+                    },
+                    "dualSwordAttackSpeedPercent": {
+                      "type": "integer"
+                    }
+                  },
+                  "required": [
+                    "decision",
+                    "dualSwordAttackSpeedPercent"
+                  ],
+                  "additionalProperties": false
+                },
+                "vampiricBlade": {
+                  "type": "object",
+                  "properties": {
+                    "decision": {
+                      "type": "integer"
+                    },
+                    "meleeBasicLifestealPercent": {
+                      "type": "integer"
+                    },
+                    "stacksWithDanceOfVampire": {
+                      "type": "boolean"
+                    },
+                    "personalOnly": {
+                      "type": "boolean"
+                    }
+                  },
+                  "required": [
+                    "decision",
+                    "meleeBasicLifestealPercent",
+                    "stacksWithDanceOfVampire",
+                    "personalOnly"
+                  ],
+                  "additionalProperties": false
+                },
+                "innerRhythm": {
+                  "type": "object",
+                  "properties": {
+                    "costReductionPercent": {
+                      "type": "integer"
+                    },
+                    "totalCostMultiplier": {
+                      "type": "number"
+                    }
+                  },
+                  "required": [
+                    "costReductionPercent",
+                    "totalCostMultiplier"
+                  ],
+                  "additionalProperties": false
+                },
+                "noCastTimeTalent": {
+                  "type": "boolean"
+                },
+                "martialDiscipline": {
+                  "type": "object",
+                  "properties": {
+                    "decision": {
+                      "type": "integer"
+                    },
+                    "personal": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    },
+                    "values": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "decision",
+                    "personal",
+                    "values"
+                  ],
+                  "additionalProperties": false
+                },
+                "arcaneRitual": {
+                  "type": "object",
+                  "properties": {
+                    "decision": {
+                      "type": "integer"
+                    },
+                    "personal": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    },
+                    "values": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "decision",
+                    "personal",
+                    "values"
+                  ],
+                  "additionalProperties": false
+                },
+                "dualWeaponMastery": {
+                  "type": "object",
+                  "properties": {
+                    "sourceId": {
+                      "type": "integer"
+                    },
+                    "ref": {
+                      "type": "string"
+                    },
+                    "decisions": {
+                      "type": "array",
+                      "items": {
+                        "type": "integer"
+                      }
+                    }
+                  },
+                  "required": [
+                    "sourceId",
+                    "ref",
+                    "decisions"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "bladeDiscipline",
+                "vampiricBlade",
+                "innerRhythm",
+                "noCastTimeTalent",
+                "martialDiscipline",
+                "arcaneRitual",
+                "dualWeaponMastery"
+              ],
+              "additionalProperties": false
+            },
+            "tapHoldIndependent": {
+              "type": "integer"
+            },
+            "shadows": {
+              "type": "object",
+              "properties": {
+                "sourceId": {
+                  "type": "integer"
+                },
+                "scope": {
+                  "type": "array",
+                  "items": {
+                    "type": "integer"
+                  }
+                },
+                "decisions": {
+                  "type": "array",
+                  "items": {
+                    "type": "integer"
+                  }
+                },
+                "binding": {
+                  "type": "object",
+                  "properties": {
+                    "tapR": {
+                      "type": "string"
+                    },
+                    "holdR": {
+                      "type": "string"
+                    },
+                    "independentCooldown": {
+                      "type": "boolean"
+                    }
+                  },
+                  "required": [
+                    "tapR",
+                    "holdR",
+                    "independentCooldown"
+                  ],
+                  "additionalProperties": false
+                },
+                "group": {
+                  "type": "string"
+                },
+                "effect": {
+                  "type": "string"
+                },
+                "permanentCollectiveBreak": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "reconceal": {
+                  "type": "boolean"
+                },
+                "formation": {
+                  "type": "string"
+                },
+                "followEndsWithCamouflage": {
+                  "type": "boolean"
+                },
+                "pending": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              },
+              "required": [
+                "sourceId",
+                "scope",
+                "decisions",
+                "binding",
+                "group",
+                "effect",
+                "permanentCollectiveBreak",
+                "reconceal",
+                "formation",
+                "followEndsWithCamouflage",
+                "pending"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "sequence",
+            "groups",
+            "excluded",
+            "auraEvolution",
+            "layout",
+            "talents",
+            "talentEffects",
+            "tapHoldIndependent",
+            "shadows"
+          ],
+          "additionalProperties": false
+        },
+        "pending": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "status",
+        "source",
+        "classes",
+        "skills",
+        "approvedDarkElf",
+        "pending"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

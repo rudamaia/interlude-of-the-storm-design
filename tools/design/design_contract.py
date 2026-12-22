@@ -86,6 +86,11 @@ def build_contract(root=ROOT):
             'Shared/schemas/fighter-reconciliation.schema.json',
             'Shared/schemas/elven-fighter-design.schema.json',
             'Shared/schemas/legacy-class-roster.schema.json',
+            'Shared/schemas/*-design.schema.json',
+            'Shared/schemas/global-design-rules.schema.json',
+            'Shared/schemas/self-buff-policy.schema.json',
+            'Shared/schemas/skill-policy-overrides.schema.json',
+            'Shared/schemas/tattoo-catalog.schema.json',
             'HumanFighter/classes.json', 'DarkFighter/classes.json',
         ],
         'compatibilityPaths': [

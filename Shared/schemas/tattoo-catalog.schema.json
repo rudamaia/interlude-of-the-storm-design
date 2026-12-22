@@ -1,0 +1,120 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://interlude-of-the-storm.invalid/schemas/tattoo-catalog.schema.json",
+  "title": "tattoo-catalog structural contract",
+  "description": "Strict structural validation of the reviewed record. Update this schema when the record shape changes. Field values remain governed by source evidence and approval clauses.",
+  "$ref": "#/$defs/record",
+  "$defs": {
+    "record": {
+      "type": "object",
+      "properties": {
+        "scope": {
+          "type": "string"
+        },
+        "decisions": {
+          "type": "array",
+          "items": {
+            "type": "integer"
+          }
+        },
+        "source": {
+          "type": "object",
+          "properties": {
+            "henna": {
+              "type": "string"
+            },
+            "client": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "henna",
+            "client"
+          ],
+          "additionalProperties": false
+        },
+        "milestones": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "level": {
+                "type": "integer"
+              },
+              "slots": {
+                "type": "integer"
+              },
+              "maxPotency": {
+                "type": "integer"
+              },
+              "grade": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "level",
+              "slots",
+              "maxPotency",
+              "grade"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "items": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "integer"
+              },
+              "name": {
+                "type": "string"
+              },
+              "grade": {
+                "type": "string"
+              },
+              "gain": {
+                "type": "string"
+              },
+              "loss": {
+                "type": "string"
+              },
+              "potency": {
+                "type": "integer"
+              },
+              "classes": {
+                "type": "array",
+                "items": {
+                  "type": "integer"
+                }
+              },
+              "icon": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "id",
+              "name",
+              "grade",
+              "gain",
+              "loss",
+              "potency",
+              "classes",
+              "icon"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": [
+        "scope",
+        "decisions",
+        "source",
+        "milestones",
+        "items"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

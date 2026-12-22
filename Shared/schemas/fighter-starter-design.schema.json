@@ -1,0 +1,291 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://interlude-of-the-storm.invalid/schemas/fighter-starter-design.schema.json",
+  "title": "fighter-starter-design structural contract",
+  "description": "Strict structural validation of the reviewed record. Update this schema when the record shape changes. Field values remain governed by source evidence and approval clauses.",
+  "$ref": "#/$defs/record",
+  "$defs": {
+    "record": {
+      "type": "object",
+      "properties": {
+        "status": {
+          "type": "string"
+        },
+        "decisions": {
+          "type": "array",
+          "items": {
+            "type": "integer"
+          }
+        },
+        "skills": {
+          "type": "array",
+          "items": {
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "integer"
+                  },
+                  "name": {
+                    "type": "string"
+                  },
+                  "sourceStarterEligibility": {
+                    "type": "array",
+                    "items": {
+                      "type": "integer"
+                    }
+                  },
+                  "approvedClasses": {
+                    "type": "array",
+                    "items": {
+                      "type": "integer"
+                    }
+                  },
+                  "rule": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "id",
+                  "name",
+                  "sourceStarterEligibility",
+                  "approvedClasses",
+                  "rule"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "integer"
+                  },
+                  "name": {
+                    "type": "string"
+                  },
+                  "sourceStarterEligibility": {
+                    "type": "array",
+                    "items": {
+                      "type": "integer"
+                    }
+                  },
+                  "approvedClasses": {
+                    "type": "array"
+                  },
+                  "rule": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "id",
+                  "name",
+                  "sourceStarterEligibility",
+                  "approvedClasses",
+                  "rule"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "integer"
+                  },
+                  "name": {
+                    "type": "string"
+                  },
+                  "sourceStarterEligibility": {
+                    "type": "array",
+                    "items": {
+                      "type": "integer"
+                    }
+                  },
+                  "approvedClasses": {
+                    "type": "array",
+                    "items": {
+                      "type": "integer"
+                    }
+                  },
+                  "rule": {
+                    "type": "string"
+                  },
+                  "canonicalRef": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "id",
+                  "name",
+                  "sourceStarterEligibility",
+                  "approvedClasses",
+                  "rule",
+                  "canonicalRef"
+                ],
+                "additionalProperties": false
+              }
+            ]
+          }
+        },
+        "sharedRules": {
+          "type": "object",
+          "properties": {
+            "weaponCompatibility": {
+              "type": "boolean"
+            },
+            "polearmBasicAoE": {
+              "type": "boolean"
+            },
+            "simultaneousWeapons": {
+              "type": "boolean"
+            },
+            "masteryRankEvolution": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "weaponCompatibility",
+            "polearmBasicAoE",
+            "simultaneousWeapons",
+            "masteryRankEvolution"
+          ],
+          "additionalProperties": false
+        },
+        "pending": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "level5": {
+          "type": "object",
+          "properties": {
+            "classes": {
+              "type": "array",
+              "items": {
+                "type": "integer"
+              }
+            },
+            "type": {
+              "type": "string"
+            },
+            "decisions": {
+              "type": "array",
+              "items": {
+                "type": "integer"
+              }
+            }
+          },
+          "required": [
+            "classes",
+            "type",
+            "decisions"
+          ],
+          "additionalProperties": false
+        },
+        "naturalDarkFighter": {
+          "type": "object",
+          "properties": {
+            "77": {
+              "type": "object",
+              "properties": {
+                "role": {
+                  "type": "string"
+                },
+                "auxiliary": {
+                  "type": "null"
+                },
+                "decisions": {
+                  "type": "array",
+                  "items": {
+                    "type": "integer"
+                  }
+                },
+                "decision292": {
+                  "type": "boolean"
+                },
+                "canonicalRef": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "role",
+                "auxiliary",
+                "decisions",
+                "decision292",
+                "canonicalRef"
+              ],
+              "additionalProperties": false
+            },
+            "91": {
+              "type": "object",
+              "properties": {
+                "role": {
+                  "type": "string"
+                },
+                "auxiliary": {
+                  "type": "null"
+                },
+                "decisions": {
+                  "type": "array",
+                  "items": {
+                    "type": "integer"
+                  }
+                },
+                "decision292": {
+                  "type": "boolean"
+                },
+                "canonicalRef": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "role",
+                "auxiliary",
+                "decisions",
+                "decision292",
+                "canonicalRef"
+              ],
+              "additionalProperties": false
+            },
+            "294": {
+              "type": "object",
+              "properties": {
+                "role": {
+                  "type": "string"
+                },
+                "decisions": {
+                  "type": "array",
+                  "items": {
+                    "type": "integer"
+                  }
+                }
+              },
+              "required": [
+                "role",
+                "decisions"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "77",
+            "91",
+            "294"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "status",
+        "decisions",
+        "skills",
+        "sharedRules",
+        "pending",
+        "level5",
+        "naturalDarkFighter"
+      ],
+      "additionalProperties": false
+    }
+  }
+}
