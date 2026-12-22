@@ -12,13 +12,13 @@
   "coverage": {
     "classes": 89,
     "resolvedFields": 2230,
-    "mappedFields": 2068,
-    "unmappedFields": 162,
-    "coveragePercent": 92.7,
+    "mappedFields": 2069,
+    "unmappedFields": 161,
+    "coveragePercent": 92.8,
     "unmappedByFieldType": {
       "natural": 77,
       "slots": 78,
-      "talents": 7
+      "talents": 6
     }
   },
   "validatedSourceRecords": {
@@ -6500,6 +6500,38 @@
             ]
           }
         ],
+        "/talents/1": [
+          {
+            "id": "decision:280:holy-armor-selected-passive",
+            "decision": 280,
+            "approvalKind": "owner_approved",
+            "resolvedOutputs": [
+              {
+                "pointerPattern": "/talents/*",
+                "sourceSkillIds": [
+                  197
+                ]
+              }
+            ],
+            "targets": [
+              {
+                "path": "Shared/knight-design.json",
+                "pointer": "/shared/holyArmor",
+                "fields": [
+                  "/id",
+                  "/decision",
+                  "/operation",
+                  "/approvedClasses",
+                  "/activationMp",
+                  "/recurringMp",
+                  "/binding",
+                  "/approvedMagnitudeRef",
+                  "/suppressionRef"
+                ]
+              }
+            ]
+          }
+        ],
         "/slots/0/id": [
           {
             "id": "decision:293:human-knight-power-strike-continuity",
@@ -7204,7 +7236,6 @@
       },
       "unmapped": [
         "/talents/0",
-        "/talents/1",
         "/talents/2"
       ]
     },
@@ -100609,6 +100640,7 @@
     "Shared/approval-clauses/*.json",
     "Shared/schemas/class-hierarchy.schema.json",
     "Shared/schemas/source-acquisitions.schema.json",
+    "Shared/schemas/knight-design.schema.json",
     "Shared/schemas/legacy-class-roster.schema.json",
     "HumanFighter/classes.json",
     "DarkFighter/classes.json"

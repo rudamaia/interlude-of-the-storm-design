@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://rudamaia.github.io/interlude-of-the-storm-design/schemas/knight-design.schema.json",
+  "title": "Scoped validation for migrated Knight talent specializations",
+  "description": "Validates the currently normalized Focus Mind specialization only; other historical Knight overlay branches remain in staged migration.",
+  "type": "object",
+  "required": ["shared"],
+  "properties": {
+    "shared": {
+      "type": "object",
+      "required": ["focusMindTalent"],
+      "properties": {
+        "focusMindTalent": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "sourceId", "decision", "approvedTalentClasses", "tier",
+            "naturalContributionMultiplier", "stat", "rankValuesPer3Seconds",
+            "rank1AtSelection", "naturalAcquisitionLevels",
+            "preserveNaturalAcquisition", "tracksHighestEligibleNaturalRank",
+            "continuousInCombatAndOutOfCombat", "baseRecoveryUnchanged"
+          ],
+          "properties": {
+            "sourceId": { "const": 191 },
+            "decision": { "const": 173 },
+            "approvedTalentClasses": { "const": [4, 5, 6] },
+            "tier": { "const": 15 },
+            "naturalContributionMultiplier": { "const": 2 },
+            "stat": { "const": "flat MP regeneration contribution" },
+            "rankValuesPer3Seconds": {
+              "const": [1.1, 1.5, 1.9, 2.3, 2.7, 3.1]
+            },
+            "rank1AtSelection": { "const": true },
+            "naturalAcquisitionLevels": { "const": [36, 43, 49, 55, 64, 72] },
+            "preserveNaturalAcquisition": { "const": true },
+            "tracksHighestEligibleNaturalRank": { "const": true },
+            "continuousInCombatAndOutOfCombat": { "const": true },
+            "baseRecoveryUnchanged": { "const": true }
+          }
+        }
+      },
+      "additionalProperties": true
+    }
+  },
+  "additionalProperties": true
+}

@@ -21,7 +21,7 @@ class DesignContractTests(unittest.TestCase):
         self.assertEqual(len(contract['resolvedDesign']['classes']), 89)
         self.assertEqual(contract['readiness']['approvalProjection'], 'partial')
         self.assertFalse(contract['readiness']['runtimeExportable'])
-        self.assertEqual(contract['coverage']['unmappedFields'], 162)
+        self.assertEqual(contract['coverage']['unmappedFields'], 161)
         self.assertTrue(any(fields['unmapped'] for fields in contract['classFieldAuthority'].values()))
         self.assertTrue(all(fields['mapped'] or fields['unmapped']
                             for fields in contract['classFieldAuthority'].values()))

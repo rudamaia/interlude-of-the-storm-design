@@ -259,6 +259,47 @@
           ]
         }
       ]
+    },
+    {
+      "id": "decision:280:holy-armor-selected-passive",
+      "decision": 280,
+      "approvalKind": "owner_approved",
+      "historyHeading": "Decision 280 — Shared talent definitions and passive conversions (owner approved with balance amendment)",
+      "scope": {
+        "classIds": [
+          5,
+          90
+        ],
+        "sourceSkillIds": [
+          197
+        ]
+      },
+      "targets": [
+        {
+          "path": "Shared/knight-design.json",
+          "pointer": "/shared/holyArmor",
+          "fields": [
+            "/id",
+            "/decision",
+            "/operation",
+            "/approvedClasses",
+            "/activationMp",
+            "/recurringMp",
+            "/binding",
+            "/approvedMagnitudeRef",
+            "/suppressionRef"
+          ]
+        }
+      ],
+      "supersedes": [],
+      "resolvedOutputs": [
+        {
+          "pointerPattern": "/talents/*",
+          "sourceSkillIds": [
+            197
+          ]
+        }
+      ]
     }
   ]
 }

@@ -15,10 +15,10 @@ class ApprovalCoverageTests(unittest.TestCase):
         self.assertEqual(report['summary'], {
             'classes': 89,
             'resolvedFields': 2230,
-            'mappedFields': 2068,
-            'unmappedFields': 162,
-            'coveragePercent': 92.7,
-            'unmappedByFieldType': {'natural': 77, 'slots': 78, 'talents': 7},
+            'mappedFields': 2069,
+            'unmappedFields': 161,
+            'coveragePercent': 92.8,
+            'unmappedByFieldType': {'natural': 77, 'slots': 78, 'talents': 6},
         })
         self.assertIn('not infer approval', report['meaning'])
         self.assertEqual(len(report['classesById']), 89)

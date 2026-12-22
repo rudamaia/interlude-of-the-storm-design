@@ -1,4 +1,4 @@
-"""Schema and reference checks for canonical source hierarchy/acquisition inputs."""
+"""Schema and reference checks for canonical source records and migrated overlays."""
 import json
 from pathlib import Path
 
@@ -10,6 +10,7 @@ def validate_core_source_records(root):
     records = (
         ('Shared/class-hierarchy.json', 'Shared/schemas/class-hierarchy.schema.json'),
         ('Shared/source-acquisitions.json', 'Shared/schemas/source-acquisitions.schema.json'),
+        ('Shared/knight-design.json', 'Shared/schemas/knight-design.schema.json'),
     )
     loaded = {}
     errors = []
@@ -26,6 +27,7 @@ def validate_core_source_records(root):
 
     hierarchy = loaded['Shared/class-hierarchy.json']['classes']
     source = loaded['Shared/source-acquisitions.json']
+    focus_mind = loaded['Shared/knight-design.json']['shared']['focusMindTalent']
     for class_key, record in hierarchy.items():
         if record['id'] != int(class_key):
             errors.append(f'class-hierarchy class key {class_key} does not match embedded id {record["id"]}')
@@ -49,6 +51,11 @@ def validate_core_source_records(root):
         for row_index, row in enumerate(rows):
             if str(row[0]) not in source['skills']:
                 errors.append(f'source-acquisitions class {class_key} row {row_index} has unknown skill {row[0]}')
+    if str(focus_mind['sourceId']) not in source['skills']:
+        errors.append(f"knight-design focusMindTalent has unknown source skill {focus_mind['sourceId']}")
+    for class_id in focus_mind['approvedTalentClasses']:
+        if str(class_id) not in hierarchy:
+            errors.append(f'knight-design focusMindTalent has unknown class {class_id}')
     rosters = []
     roster_ids = set()
     roster_count = 0
