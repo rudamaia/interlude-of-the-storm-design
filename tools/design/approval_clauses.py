@@ -103,6 +103,10 @@ def validate_clause_index(root=ROOT, document=None):
     history = (root / 'docs/history/decisions.md').read_text(encoding='utf-8')
     headings = {}
     for line in history.splitlines():
+        legacy_numbered = re.match(r'^(\d+)\.\s+(.+)$', line)
+        if legacy_numbered:
+            headings.setdefault(int(legacy_numbered.group(1)), []).append(line)
+            continue
         match = re.match(r'^### Decision (\d+) — (.+)$', line)
         if match:
             headings.setdefault(int(match.group(1)), []).append(line[4:])

@@ -4,6 +4,73 @@
   "scope": "Approved grouped song and dance sequence mechanics for the Swordsinger, Bladedancer and their third classes.",
   "clauses": [
     {
+      "id": "decision:226:bladedancer-inherited-active-skills",
+      "decision": 226,
+      "approvalKind": "owner_approved",
+      "historyHeading": "Decision 226 — Bladedancer inherited active skills (owner approved, option D)",
+      "scope": {
+        "classIds": [34, 107],
+        "sourceSkillIds": [70, 105]
+      },
+      "targets": [{
+        "path": "Shared/dancer-singer-design.json",
+        "pointer": "/approvedDarkElf/layout",
+        "fields": ["/D/tap", "/D/hold"]
+      }],
+      "supersedes": [],
+      "resolvedOutputs": [{
+        "pointerPattern": "/slots/*/id",
+        "sourceSkillIds": [70, 105]
+      }]
+    },
+    {
+      "id": "decision:227:demonic-blade-dance-poison",
+      "decision": 227,
+      "approvalKind": "owner_approved",
+      "historyHeading": "Decision 227 — Demonic Blade Dance and Poison (owner approved, option D)",
+      "scope": {
+        "classIds": [34, 107],
+        "sourceSkillIds": [408, 129]
+      },
+      "targets": [{
+        "path": "Shared/dancer-singer-design.json",
+        "pointer": "/approvedDarkElf/layout",
+        "fields": ["/E/hold"]
+      }],
+      "supersedes": [],
+      "resolvedOutputs": [{
+        "pointerPattern": "/slots/*/id",
+        "sourceSkillIds": [408]
+      }]
+    },
+    {
+      "id": "decision:218:dance-of-shadows-binding",
+      "decision": 218,
+      "approvalKind": "owner_approved",
+      "historyHeading": "Decision 218 — Dance of Shadows binding (owner approved, option A)",
+      "scope": {
+        "classIds": [107],
+        "sourceSkillIds": [366, 367]
+      },
+      "targets": [
+        {
+          "path": "Shared/dancer-singer-design.json",
+          "pointer": "/approvedDarkElf/layout",
+          "fields": ["/R/tap", "/R/hold"]
+        },
+        {
+          "path": "Shared/dancer-singer-design.json",
+          "pointer": "/approvedDarkElf/shadows",
+          "fields": ["/sourceId", "/scope", "/decisions", "/binding"]
+        }
+      ],
+      "supersedes": [],
+      "resolvedOutputs": [{
+        "pointerPattern": "/slots/*/id",
+        "sourceSkillIds": [366, 367]
+      }]
+    },
+    {
       "id": "decision:304:stop-before-unaffordable-segment",
       "decision": 304,
       "approvalKind": "owner_approved",

@@ -4,6 +4,47 @@
   "scope": "Only the migrated Archer approvals listed here; this is not a repository-wide authority resolver.",
   "clauses": [
     {
+      "id": "decision:298:hawkeye-sagittarius-pain-and-snipe-slots",
+      "decision": 298,
+      "approvalKind": "owner_directed",
+      "historyHeading": "Decision 298 — Human archer progression and global Symbol exclusion",
+      "scope": {
+        "classIds": [
+          9,
+          92
+        ],
+        "sourceSkillIds": [
+          417,
+          313
+        ]
+      },
+      "targets": [
+        {
+          "path": "Shared/archer-design.json",
+          "pointer": "/humanOverrides/bowProgression",
+          "fields": [
+            "/decision",
+            "/sharedBindings/Q",
+            "/sharedBindings/D",
+            "/selectedActions",
+            "/overrides/9/W",
+            "/overrides/92/W",
+            "/overrides/92/E"
+          ]
+        }
+      ],
+      "supersedes": [],
+      "resolvedOutputs": [
+        {
+          "pointerPattern": "/slots/*/id",
+          "sourceSkillIds": [
+            417,
+            313
+          ]
+        }
+      ]
+    },
+    {
       "id": "decision:299:shared-archer-progression",
       "decision": 299,
       "approvalKind": "owner_correction",
@@ -209,6 +250,10 @@
           "sourceSkillIds": [
             131
           ]
+        },
+        {
+          "pointerPattern": "/talents/*",
+          "sourceSkillIds": [131]
         }
       ]
     },
@@ -312,6 +357,10 @@
           "sourceSkillIds": [
             313
           ]
+        },
+        {
+          "pointerPattern": "/talents/*",
+          "sourceSkillIds": [313]
         }
       ]
     }

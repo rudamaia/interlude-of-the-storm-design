@@ -334,6 +334,10 @@
           "sourceSkillIds": [
             112
           ]
+        },
+        {
+          "pointerPattern": "/talents/*",
+          "sourceSkillIds": [112]
         }
       ]
     }

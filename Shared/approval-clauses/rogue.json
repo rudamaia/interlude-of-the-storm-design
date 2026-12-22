@@ -4,6 +4,46 @@
   "scope": "Esprit shared specialization and tier offers; selected-build output is not resolved by the current class query.",
   "clauses": [
     {
+      "id": "decision:277:rogue-assassin-shared-weapon-inputs",
+      "decision": 277,
+      "approvalKind": "owner_approved",
+      "historyHeading": "Decision 277 — Rogue and Assassin shared weapon attack inputs (owner approved option A)",
+      "scope": {
+        "classIds": [7, 35],
+        "sourceSkillIds": [16, 56, 101]
+      },
+      "targets": [{
+        "path": "Shared/rogue-design.json",
+        "pointer": "/approvedMainBarBindings",
+        "fields": ["/decision", "/classIds", "/bindings", "/weapons", "/independentCooldowns", "/acquisitionPredicatesPreserved", "/preserveExistingED", "/noAutomaticDescendantOverrides", "/bleedAssassinNotApproved"]
+      }],
+      "supersedes": [],
+      "resolvedOutputs": [{
+        "pointerPattern": "/slots/*/id",
+        "sourceSkillIds": [16, 56, 101]
+      }]
+    },
+    {
+      "id": "decision:277:human-rogue-bleed-hold-q",
+      "decision": 277,
+      "approvalKind": "owner_approved",
+      "historyHeading": "Decision 277 — Rogue and Assassin shared weapon attack inputs (owner approved option A)",
+      "scope": {
+        "classIds": [7],
+        "sourceSkillIds": [96]
+      },
+      "targets": [{
+        "path": "Shared/rogue-design.json",
+        "pointer": "/approvedMainBarBindings",
+        "fields": ["/bindings/7/Q/hold", "/bleedAssassinNotApproved"]
+      }],
+      "supersedes": [],
+      "resolvedOutputs": [{
+        "pointerPattern": "/slots/*/id",
+        "sourceSkillIds": [96]
+      }]
+    },
+    {
       "id": "decision:195:esprit-direct-offers",
       "decision": 195,
       "approvalKind": "owner_approved",

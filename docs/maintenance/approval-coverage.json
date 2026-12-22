@@ -5,13 +5,13 @@
   "summary": {
     "classes": 89,
     "resolvedFields": 2178,
-    "mappedFields": 1876,
-    "unmappedFields": 302,
-    "coveragePercent": 86.1,
+    "mappedFields": 1949,
+    "unmappedFields": 229,
+    "coveragePercent": 89.5,
     "unmappedByFieldType": {
-      "natural": 83,
-      "slots": 139,
-      "talents": 80
+      "natural": 77,
+      "slots": 80,
+      "talents": 72
     }
   },
   "classesById": [
@@ -30,56 +30,6 @@
       "classId": 1,
       "className": "Warrior",
       "resolvedFieldCount": 31,
-      "mappedFieldCount": 23,
-      "unmappedFieldPointers": [
-        "/slots/0/id",
-        "/slots/1/id",
-        "/slots/2/id",
-        "/slots/3/id",
-        "/slots/4/id",
-        "/talents/0",
-        "/talents/1",
-        "/talents/2"
-      ]
-    },
-    {
-      "classId": 2,
-      "className": "Gladiator",
-      "resolvedFieldCount": 36,
-      "mappedFieldCount": 27,
-      "unmappedFieldPointers": [
-        "/slots/0/id",
-        "/slots/1/id",
-        "/slots/2/id",
-        "/slots/3/id",
-        "/slots/4/id",
-        "/slots/5/id",
-        "/talents/0",
-        "/talents/1",
-        "/talents/2"
-      ]
-    },
-    {
-      "classId": 3,
-      "className": "Warlord",
-      "resolvedFieldCount": 33,
-      "mappedFieldCount": 24,
-      "unmappedFieldPointers": [
-        "/slots/0/id",
-        "/slots/1/id",
-        "/slots/2/id",
-        "/slots/3/id",
-        "/slots/4/id",
-        "/slots/5/id",
-        "/talents/0",
-        "/talents/1",
-        "/talents/2"
-      ]
-    },
-    {
-      "classId": 4,
-      "className": "Human Knight",
-      "resolvedFieldCount": 31,
       "mappedFieldCount": 25,
       "unmappedFieldPointers": [
         "/slots/0/id",
@@ -91,16 +41,49 @@
       ]
     },
     {
-      "classId": 5,
-      "className": "Paladin",
-      "resolvedFieldCount": 34,
-      "mappedFieldCount": 26,
+      "classId": 2,
+      "className": "Gladiator",
+      "resolvedFieldCount": 36,
+      "mappedFieldCount": 28,
       "unmappedFieldPointers": [
         "/slots/0/id",
         "/slots/1/id",
         "/slots/2/id",
         "/slots/3/id",
         "/slots/4/id",
+        "/talents/0",
+        "/talents/1",
+        "/talents/2"
+      ]
+    },
+    {
+      "classId": 3,
+      "className": "Warlord",
+      "resolvedFieldCount": 33,
+      "mappedFieldCount": 29,
+      "unmappedFieldPointers": [
+        "/slots/0/id",
+        "/slots/1/id",
+        "/slots/2/id",
+        "/talents/2"
+      ]
+    },
+    {
+      "classId": 4,
+      "className": "Human Knight",
+      "resolvedFieldCount": 31,
+      "mappedFieldCount": 29,
+      "unmappedFieldPointers": [
+        "/talents/0",
+        "/talents/1"
+      ]
+    },
+    {
+      "classId": 5,
+      "className": "Paladin",
+      "resolvedFieldCount": 34,
+      "mappedFieldCount": 31,
+      "unmappedFieldPointers": [
         "/talents/0",
         "/talents/1",
         "/talents/2"
@@ -125,14 +108,10 @@
       "classId": 7,
       "className": "Rogue",
       "resolvedFieldCount": 38,
-      "mappedFieldCount": 29,
+      "mappedFieldCount": 33,
       "unmappedFieldPointers": [
         "/natural/13",
         "/slots/0/id",
-        "/slots/1/id",
-        "/slots/2/id",
-        "/slots/3/id",
-        "/slots/4/id",
         "/talents/0",
         "/talents/1",
         "/talents/2"
@@ -158,14 +137,10 @@
       "classId": 9,
       "className": "Hawkeye",
       "resolvedFieldCount": 41,
-      "mappedFieldCount": 35,
+      "mappedFieldCount": 39,
       "unmappedFieldPointers": [
         "/natural/13",
-        "/slots/0/id",
-        "/slots/1/id",
-        "/talents/0",
-        "/talents/1",
-        "/talents/2"
+        "/talents/1"
       ]
     },
     {
@@ -323,11 +298,8 @@
       "classId": 31,
       "className": "Dark Fighter",
       "resolvedFieldCount": 25,
-      "mappedFieldCount": 18,
+      "mappedFieldCount": 21,
       "unmappedFieldPointers": [
-        "/natural/0",
-        "/natural/1",
-        "/natural/2",
         "/slots/0/id",
         "/slots/1/id",
         "/slots/2/id",
@@ -338,29 +310,18 @@
       "classId": 32,
       "className": "Palus Knight",
       "resolvedFieldCount": 32,
-      "mappedFieldCount": 18,
+      "mappedFieldCount": 29,
       "unmappedFieldPointers": [
-        "/natural/0",
         "/natural/1",
-        "/natural/2",
         "/natural/3",
-        "/natural/4",
-        "/natural/5",
-        "/slots/0/id",
-        "/slots/1/id",
-        "/slots/2/id",
-        "/slots/3/id",
-        "/slots/4/id",
-        "/talents/0",
-        "/talents/1",
-        "/talents/2"
+        "/natural/5"
       ]
     },
     {
       "classId": 33,
       "className": "Shillien Knight",
       "resolvedFieldCount": 40,
-      "mappedFieldCount": 19,
+      "mappedFieldCount": 25,
       "unmappedFieldPointers": [
         "/natural/0",
         "/natural/1",
@@ -373,13 +334,7 @@
         "/natural/8",
         "/slots/0/id",
         "/slots/1/id",
-        "/slots/2/id",
-        "/slots/3/id",
-        "/slots/4/id",
         "/slots/5/id",
-        "/slots/6/id",
-        "/slots/7/id",
-        "/slots/8/id",
         "/talents/0",
         "/talents/1",
         "/talents/2"
@@ -389,7 +344,7 @@
       "classId": 34,
       "className": "Bladedancer",
       "resolvedFieldCount": 41,
-      "mappedFieldCount": 28,
+      "mappedFieldCount": 31,
       "unmappedFieldPointers": [
         "/natural/0",
         "/natural/1",
@@ -398,9 +353,6 @@
         "/slots/0/id",
         "/slots/1/id",
         "/slots/2/id",
-        "/slots/3/id",
-        "/slots/4/id",
-        "/slots/5/id",
         "/talents/0",
         "/talents/1",
         "/talents/2"
@@ -410,7 +362,7 @@
       "classId": 35,
       "className": "Assassin",
       "resolvedFieldCount": 32,
-      "mappedFieldCount": 18,
+      "mappedFieldCount": 21,
       "unmappedFieldPointers": [
         "/natural/0",
         "/natural/1",
@@ -420,9 +372,6 @@
         "/natural/5",
         "/natural/8",
         "/slots/0/id",
-        "/slots/1/id",
-        "/slots/2/id",
-        "/slots/3/id",
         "/talents/0",
         "/talents/1",
         "/talents/2"
@@ -617,13 +566,12 @@
       "classId": 88,
       "className": "Duelist",
       "resolvedFieldCount": 42,
-      "mappedFieldCount": 31,
+      "mappedFieldCount": 32,
       "unmappedFieldPointers": [
         "/slots/0/id",
         "/slots/1/id",
         "/slots/2/id",
         "/slots/3/id",
-        "/slots/4/id",
         "/slots/5/id",
         "/slots/6/id",
         "/slots/7/id",
@@ -636,15 +584,8 @@
       "classId": 89,
       "className": "Dreadnought",
       "resolvedFieldCount": 38,
-      "mappedFieldCount": 28,
+      "mappedFieldCount": 35,
       "unmappedFieldPointers": [
-        "/slots/0/id",
-        "/slots/1/id",
-        "/slots/2/id",
-        "/slots/3/id",
-        "/slots/4/id",
-        "/slots/5/id",
-        "/slots/6/id",
         "/talents/0",
         "/talents/1",
         "/talents/2"
@@ -689,11 +630,9 @@
       "classId": 92,
       "className": "Sagittarius",
       "resolvedFieldCount": 45,
-      "mappedFieldCount": 39,
+      "mappedFieldCount": 41,
       "unmappedFieldPointers": [
         "/natural/16",
-        "/slots/0/id",
-        "/slots/1/id",
         "/talents/0",
         "/talents/1",
         "/talents/2"
@@ -808,7 +747,7 @@
       "classId": 106,
       "className": "Shillien Templar",
       "resolvedFieldCount": 42,
-      "mappedFieldCount": 19,
+      "mappedFieldCount": 26,
       "unmappedFieldPointers": [
         "/natural/0",
         "/natural/1",
@@ -820,16 +759,9 @@
         "/natural/7",
         "/natural/8",
         "/natural/9",
-        "/slots/0/id",
-        "/slots/1/id",
         "/slots/2/id",
         "/slots/3/id",
-        "/slots/4/id",
-        "/slots/5/id",
         "/slots/6/id",
-        "/slots/7/id",
-        "/slots/8/id",
-        "/slots/9/id",
         "/talents/0",
         "/talents/1",
         "/talents/2"
@@ -839,7 +771,7 @@
       "classId": 107,
       "className": "Spectral Dancer",
       "resolvedFieldCount": 45,
-      "mappedFieldCount": 29,
+      "mappedFieldCount": 34,
       "unmappedFieldPointers": [
         "/natural/0",
         "/natural/1",
@@ -849,11 +781,6 @@
         "/slots/0/id",
         "/slots/1/id",
         "/slots/2/id",
-        "/slots/3/id",
-        "/slots/4/id",
-        "/slots/5/id",
-        "/slots/6/id",
-        "/slots/7/id",
         "/talents/0",
         "/talents/1",
         "/talents/2"

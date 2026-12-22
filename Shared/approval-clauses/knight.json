@@ -4,6 +4,200 @@
   "scope": "Approved Knight-lineage composite effect; the class query must report it as unprojected until build-conditioned effects are modeled.",
   "clauses": [
     {
+      "id": "decision:241:palus-knight-natural-passives",
+      "decision": 241,
+      "approvalKind": "owner_approved",
+      "historyHeading": "Decision 241 — Palus Knight level 15 talents (owner approved, option B)",
+      "scope": {
+        "classIds": [32],
+        "sourceSkillIds": [147, 191, 232]
+      },
+      "targets": [
+        {
+          "path": "Shared/knight-design.json",
+          "pointer": "/darkOverrides/palus",
+          "fields": ["/talents15"]
+        }
+      ],
+      "supersedes": [],
+      "resolvedOutputs": [
+        {
+          "pointerPattern": "/natural/*",
+          "sourceSkillIds": [147, 191, 232]
+        },
+        {
+          "pointerPattern": "/talents/*",
+          "sourceSkillIds": [147, 191, 232]
+        }
+      ]
+    },
+    {
+      "id": "decision:240:palus-knight-active-kit",
+      "decision": 240,
+      "approvalKind": "owner_approved",
+      "historyHeading": "Decision 240 — Palus Knight active kit (owner approved, option A)",
+      "scope": {
+        "classIds": [32],
+        "sourceSkillIds": [28, 70, 105, 129, 223]
+      },
+      "targets": [{
+        "path": "Shared/knight-design.json",
+        "pointer": "/darkOverrides/palus",
+        "fields": ["/decision", "/bindings"]
+      }],
+      "supersedes": [],
+      "resolvedOutputs": [{
+        "pointerPattern": "/slots/*/id",
+        "sourceSkillIds": [28, 70, 105, 129, 223]
+      }]
+    },
+    {
+      "id": "decision:242:shillien-knight-life-leech",
+      "decision": 242,
+      "approvalKind": "owner_approved",
+      "historyHeading": "Decision 242 — Shillien Knight Life Leech (owner approved, option A)",
+      "scope": {
+        "classIds": [33, 106],
+        "sourceSkillIds": [289]
+      },
+      "targets": [{
+        "path": "Shared/knight-design.json",
+        "pointer": "/darkOverrides/shillien",
+        "fields": ["/decisions", "/bindings/D/hold"]
+      }],
+      "supersedes": [],
+      "resolvedOutputs": [{
+        "pointerPattern": "/slots/*/id",
+        "sourceSkillIds": [289]
+      }]
+    },
+    {
+      "id": "decision:244:shillien-hex-and-poison",
+      "decision": 244,
+      "approvalKind": "owner_approved",
+      "historyHeading": "Decision 244 — Shillien Knight Hex and Poison (owner approved, option A)",
+      "scope": {
+        "classIds": [33, 106],
+        "sourceSkillIds": [122, 129]
+      },
+      "targets": [{
+        "path": "Shared/knight-design.json",
+        "pointer": "/darkOverrides/shillien",
+        "fields": ["/decisions", "/bindings/W"]
+      }],
+      "supersedes": [],
+      "resolvedOutputs": [{
+        "pointerPattern": "/slots/*/id",
+        "sourceSkillIds": [122, 129]
+      }]
+    },
+    {
+      "id": "decision:245:shillien-judgment-replaces-sting",
+      "decision": 245,
+      "approvalKind": "owner_approved",
+      "historyHeading": "Decision 245 — Judgment and Sting fusion (owner approved, option D)",
+      "scope": {
+        "classIds": [33, 106],
+        "sourceSkillIds": [401, 223]
+      },
+      "targets": [{
+        "path": "Shared/knight-design.json",
+        "pointer": "/darkOverrides/shillien",
+        "fields": ["/decisions", "/bindings/E"]
+      }],
+      "supersedes": [],
+      "resolvedOutputs": [{
+        "pointerPattern": "/slots/*/id",
+        "sourceSkillIds": [401]
+      }]
+    },
+    {
+      "id": "decision:246:shillien-arrest-and-lightning-strike",
+      "decision": 246,
+      "approvalKind": "owner_approved",
+      "historyHeading": "Decision 246 — Arrest and Lightning Strike (owner approved, option C)",
+      "scope": {
+        "classIds": [33, 106],
+        "sourceSkillIds": [402, 279]
+      },
+      "targets": [{
+        "path": "Shared/knight-design.json",
+        "pointer": "/darkOverrides/shillien",
+        "fields": ["/decisions", "/bindings/R"]
+      }],
+      "supersedes": [],
+      "resolvedOutputs": [{
+        "pointerPattern": "/slots/*/id",
+        "sourceSkillIds": [402, 279]
+      }]
+    },
+    {
+      "id": "decision:252:shillien-templar-shield-bash",
+      "decision": 252,
+      "approvalKind": "owner_approved",
+      "historyHeading": "Decision 252 — Shillien Templar Shield Bash (owner approved, option A)",
+      "scope": {
+        "classIds": [106],
+        "sourceSkillIds": [352, 401]
+      },
+      "targets": [{
+        "path": "Shared/knight-design.json",
+        "pointer": "/darkOverrides/templar",
+        "fields": ["/decision", "/E"]
+      }],
+      "supersedes": [],
+      "resolvedOutputs": [{
+        "pointerPattern": "/slots/*/id",
+        "sourceSkillIds": [352]
+      }]
+    },
+    {
+      "id": "decision:293:human-knight-power-strike-continuity",
+      "decision": 293,
+      "approvalKind": "owner_correction",
+      "historyHeading": "293 — Human Knight Power Strike continuity (owner correction)",
+      "scope": {
+        "classIds": [
+          4,
+          5
+        ],
+        "sourceSkillIds": [
+          3,
+          28,
+          92,
+          262,
+          69
+        ]
+      },
+      "targets": [
+        {
+          "path": "Shared/knight-design.json",
+          "pointer": "/humanOverrides/powerStrikeContinuity",
+          "fields": [
+            "/decision",
+            "/scope",
+            "/bindings",
+            "/weaponRequirement",
+            "/retireAtClassIds",
+            "/rationale"
+          ]
+        }
+      ],
+      "supersedes": [],
+      "resolvedOutputs": [
+        {
+          "pointerPattern": "/slots/*/id",
+          "sourceSkillIds": [
+            3,
+            28,
+            92,
+            262,
+            69
+          ]
+        }
+      ]
+    },
+    {
       "id": "decision:194:judgment-composite-shield-stun",
       "decision": 194,
       "approvalKind": "owner_approved",

@@ -38,7 +38,7 @@ class DesignQueryTests(unittest.TestCase):
         self.assertGreater(coverage['resolvedFieldCount'], 0)
         self.assertEqual(coverage['resolvedFieldCount'],
                          coverage['mappedFieldCount'] + len(coverage['unmappedFieldPointers']))
-        self.assertIn('/slots/', '\n'.join(coverage['unmappedFieldPointers']))
+        self.assertIn('/natural/', '\n'.join(coverage['unmappedFieldPointers']))
         self.assertIn('does not infer approval', coverage['meaning'])
 
     def test_decision_149_maps_natural_passives_only_in_its_human_lineage(self):
@@ -52,6 +52,37 @@ class DesignQueryTests(unittest.TestCase):
         dark = self.query('31')['provenance']['resolvedFieldClauseRefs']
         self.assertNotIn(149, {ref['decision'] for pointer, group in dark.items()
                                if pointer.startswith('/natural/') for ref in group})
+
+    def test_dark_starter_and_palus_natural_passives_have_scoped_authority(self):
+        starter = self.query('31')
+        natural_refs = starter['provenance']['resolvedFieldClauseRefs']
+        mapped_ids = {starter['resolved']['natural'][int(pointer.split('/')[-1])]:
+                      {ref['decision'] for ref in refs}
+                      for pointer, refs in natural_refs.items() if pointer.startswith('/natural/')}
+        for source_id in ('141', '142', '294'):
+            self.assertIn(239, mapped_ids[source_id])
+        palus = self.query('32')
+        mapped_ids = {palus['resolved']['natural'][int(pointer.split('/')[-1])]:
+                      {ref['decision'] for ref in refs}
+                      for pointer, refs in palus['provenance']['resolvedFieldClauseRefs'].items()
+                      if pointer.startswith('/natural/')}
+        for source_id in ('147', '191', '232'):
+            self.assertIn(241, mapped_ids[source_id])
+
+    def test_explicit_talent_offer_clauses_map_only_scoped_offers(self):
+        expectations = {'3': {26, 187}, '4': {193}, '32': {241}, '9': {273, 302}}
+        for class_id, expected in expectations.items():
+            query = self.query(class_id)
+            decisions = {ref['decision']
+                         for pointer, refs in query['provenance']['resolvedFieldClauseRefs'].items()
+                         if pointer.startswith('/talents/') for ref in refs}
+            self.assertTrue(expected.issubset(decisions), (class_id, expected, decisions))
+        for class_id in ('5', '92'):
+            query = self.query(class_id)
+            decisions = {ref['decision']
+                         for pointer, refs in query['provenance']['resolvedFieldClauseRefs'].items()
+                         if pointer.startswith('/talents/') for ref in refs}
+            self.assertNotIn(193 if class_id == '5' else 273, decisions)
 
     def test_approved_natural_passive_rules_map_only_their_source_ids(self):
         query = self.query('106')
@@ -289,6 +320,26 @@ class DesignQueryTests(unittest.TestCase):
         for class_id in ('19', '32', '99'):
             query = self.query(class_id)
             self.assertNotIn(193, {ref['decision'] for refs in query['provenance']['resolvedFieldClauseRefs'].values() for ref in refs})
+
+    def test_new_active_slot_clauses_follow_their_exact_class_scope(self):
+        expected = {
+            '1': {24, 34}, '2': {24},
+            '4': {293}, '5': {293}, '6': set(),
+            '9': {298}, '92': {298}, '37': set(),
+            '7': {277}, '35': {277}, '22': set(),
+            '32': {240}, '33': {242, 244, 245, 246},
+            '106': {242, 244, 245, 246, 252},
+            '34': {226, 227}, '107': {218, 226, 227},
+            '3': {34, 182, 187}, '88': {14}, '89': {15, 34, 182, 187},
+        }
+        for class_id, decisions in expected.items():
+            with self.subTest(class_id=class_id):
+                query = self.query(class_id)
+                actual = {ref['decision']
+                          for pointer, refs in query['provenance']['resolvedFieldClauseRefs'].items()
+                          if pointer.startswith('/slots/') for ref in refs
+                          if ref['decision'] in {14, 15, 24, 26, 34, 182, 187, 218, 226, 227, 240, 242, 244, 245, 246, 252, 277, 293, 298}}
+                self.assertEqual(actual, decisions)
 
     def test_hawk_eye_is_only_projected_as_decision_302_selected_passive(self):
         query = self.query('9')
