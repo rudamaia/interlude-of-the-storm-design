@@ -58,17 +58,17 @@
       "historyHeading": "Decision 242 — Shillien Knight Life Leech (owner approved, option A)",
       "scope": {
         "classIds": [33, 106],
-        "sourceSkillIds": [289]
+        "sourceSkillIds": [105, 289]
       },
       "targets": [{
         "path": "Shared/knight-design.json",
         "pointer": "/darkOverrides/shillien",
-        "fields": ["/decisions", "/bindings/D/hold"]
+        "fields": ["/decisions", "/bindings/D/tap", "/bindings/D/hold"]
       }],
       "supersedes": [],
       "resolvedOutputs": [{
         "pointerPattern": "/slots/*/id",
-        "sourceSkillIds": [289]
+        "sourceSkillIds": [105, 289]
       }]
     },
     {

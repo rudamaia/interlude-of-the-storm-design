@@ -358,6 +358,14 @@ class DesignQueryTests(unittest.TestCase):
                           if ref['decision'] in {14, 15, 24, 26, 34, 182, 187, 218, 226, 227, 240, 242, 244, 245, 246, 252, 277, 293, 298}}
                 self.assertEqual(actual, decisions)
 
+    def test_shillien_life_leech_decision_covers_both_segments_of_its_d_binding(self):
+        for class_id in ('33', '106'):
+            query = self.query(class_id)
+            refs = query['provenance']['resolvedFieldClauseRefs']
+            for index, slot in enumerate(query['resolved']['slots']):
+                if slot.get('id') in (105, 289):
+                    self.assertIn(242, {ref['decision'] for ref in refs[f'/slots/{index}/id']})
+
     def test_hawk_eye_is_only_projected_as_decision_302_selected_passive(self):
         query = self.query('9')
         refs = query['provenance']['resolvedFieldClauseRefs']['/selectedPassiveTalents/0']

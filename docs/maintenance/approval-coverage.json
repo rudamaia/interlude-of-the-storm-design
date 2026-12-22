@@ -5,12 +5,12 @@
   "summary": {
     "classes": 89,
     "resolvedFields": 2178,
-    "mappedFields": 1966,
-    "unmappedFields": 212,
-    "coveragePercent": 90.3,
+    "mappedFields": 1968,
+    "unmappedFields": 210,
+    "coveragePercent": 90.4,
     "unmappedByFieldType": {
       "natural": 77,
-      "slots": 80,
+      "slots": 78,
       "talents": 55
     }
   },
@@ -317,7 +317,7 @@
       "classId": 33,
       "className": "Shillien Knight",
       "resolvedFieldCount": 40,
-      "mappedFieldCount": 25,
+      "mappedFieldCount": 26,
       "unmappedFieldPointers": [
         "/natural/0",
         "/natural/1",
@@ -330,7 +330,6 @@
         "/natural/8",
         "/slots/0/id",
         "/slots/1/id",
-        "/slots/5/id",
         "/talents/0",
         "/talents/1",
         "/talents/2"
@@ -733,7 +732,7 @@
       "classId": 106,
       "className": "Shillien Templar",
       "resolvedFieldCount": 42,
-      "mappedFieldCount": 26,
+      "mappedFieldCount": 27,
       "unmappedFieldPointers": [
         "/natural/0",
         "/natural/1",
@@ -747,7 +746,6 @@
         "/natural/9",
         "/slots/2/id",
         "/slots/3/id",
-        "/slots/6/id",
         "/talents/0",
         "/talents/1",
         "/talents/2"
