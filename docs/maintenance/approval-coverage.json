@@ -5,13 +5,13 @@
   "summary": {
     "classes": 89,
     "resolvedFields": 2230,
-    "mappedFields": 2020,
-    "unmappedFields": 210,
-    "coveragePercent": 90.6,
+    "mappedFields": 2036,
+    "unmappedFields": 194,
+    "coveragePercent": 91.3,
     "unmappedByFieldType": {
       "natural": 77,
       "slots": 78,
-      "talents": 55
+      "talents": 39
     }
   },
   "classesById": [
@@ -30,30 +30,24 @@
       "classId": 1,
       "className": "Warrior",
       "resolvedFieldCount": 31,
-      "mappedFieldCount": 25,
+      "mappedFieldCount": 28,
       "unmappedFieldPointers": [
         "/slots/0/id",
         "/slots/1/id",
-        "/slots/2/id",
-        "/talents/0",
-        "/talents/1",
-        "/talents/2"
+        "/slots/2/id"
       ]
     },
     {
       "classId": 2,
       "className": "Gladiator",
       "resolvedFieldCount": 36,
-      "mappedFieldCount": 28,
+      "mappedFieldCount": 31,
       "unmappedFieldPointers": [
         "/slots/0/id",
         "/slots/1/id",
         "/slots/2/id",
         "/slots/3/id",
-        "/slots/4/id",
-        "/talents/0",
-        "/talents/1",
-        "/talents/2"
+        "/slots/4/id"
       ]
     },
     {
@@ -108,39 +102,32 @@
       "classId": 7,
       "className": "Rogue",
       "resolvedFieldCount": 40,
-      "mappedFieldCount": 35,
+      "mappedFieldCount": 38,
       "unmappedFieldPointers": [
         "/natural/13",
-        "/slots/0/id",
-        "/talents/0",
-        "/talents/1",
-        "/talents/2"
+        "/slots/0/id"
       ]
     },
     {
       "classId": 8,
       "className": "Treasure Hunter",
       "resolvedFieldCount": 38,
-      "mappedFieldCount": 30,
+      "mappedFieldCount": 33,
       "unmappedFieldPointers": [
         "/natural/13",
         "/slots/0/id",
         "/slots/1/id",
         "/slots/2/id",
-        "/slots/3/id",
-        "/talents/0",
-        "/talents/1",
-        "/talents/2"
+        "/slots/3/id"
       ]
     },
     {
       "classId": 9,
       "className": "Hawkeye",
       "resolvedFieldCount": 42,
-      "mappedFieldCount": 40,
+      "mappedFieldCount": 41,
       "unmappedFieldPointers": [
-        "/natural/13",
-        "/talents/1"
+        "/natural/13"
       ]
     },
     {
@@ -357,7 +344,7 @@
       "classId": 35,
       "className": "Assassin",
       "resolvedFieldCount": 33,
-      "mappedFieldCount": 22,
+      "mappedFieldCount": 25,
       "unmappedFieldPointers": [
         "/natural/0",
         "/natural/1",
@@ -366,10 +353,7 @@
         "/natural/4",
         "/natural/5",
         "/natural/8",
-        "/slots/0/id",
-        "/talents/0",
-        "/talents/1",
-        "/talents/2"
+        "/slots/0/id"
       ]
     },
     {

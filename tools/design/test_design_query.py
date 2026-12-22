@@ -387,6 +387,25 @@ class DesignQueryTests(unittest.TestCase):
                                         f'/slotInteractions/{index}/cooldownPolicy']})
         self.assertEqual(pair_count, 52)
 
+    def test_approved_accuracy_pair_and_tier_migrations_project_exact_offers(self):
+        expected = {
+            '1': {256: {279, 287}, 312: {279, 287}, 211: {287}},
+            '2': {451: {288}, 290: {288}, 287: {288}},
+            '7': {256: {279, 285}, 312: {279, 285}, 169: {285}},
+            '8': {171: {289}, 356: {289}, 137: {289}},
+            '9': {313: {290}, 137: {290}, 131: {290}},
+            '22': {256: {279}, 312: {279}},
+            '35': {256: {279, 286}, 312: {279, 286}, 169: {286}},
+        }
+        for class_id, offers in expected.items():
+            query = self.query(class_id)
+            refs = query['provenance']['resolvedFieldClauseRefs']
+            for index, talent_id in enumerate(query['resolved']['talents']):
+                if talent_id in offers:
+                    self.assertTrue(offers[talent_id].issubset(
+                        {ref['decision'] for ref in refs[f'/talents/{index}']}),
+                        (class_id, talent_id, refs.get(f'/talents/{index}')))
+
     def test_hawk_eye_is_only_projected_as_decision_302_selected_passive(self):
         query = self.query('9')
         refs = query['provenance']['resolvedFieldClauseRefs']['/selectedPassiveTalents/0']

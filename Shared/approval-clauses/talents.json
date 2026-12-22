@@ -9,14 +9,22 @@
       "approvalKind": "owner_approved",
       "historyHeading": "Decision 264 — Gladiator/Duelist adaptive Armor Mastery (owner approved, revised option C)",
       "scope": {
-        "classIds": [88],
-        "designTalentIds": ["talent:adaptive-armor-mastery:warrior"]
+        "classIds": [
+          88
+        ],
+        "designTalentIds": [
+          "talent:adaptive-armor-mastery:warrior"
+        ]
       },
       "targets": [
         {
           "path": "Shared/warrior-design.json",
           "pointer": "/human/duelist/talents35Review",
-          "fields": ["/choices", "/decisions", "/status"]
+          "fields": [
+            "/choices",
+            "/decisions",
+            "/status"
+          ]
         }
       ],
       "supersedes": [],
@@ -24,7 +32,9 @@
         {
           "entityType": "design-talent",
           "pointerPattern": "/talents/*",
-          "designTalentIds": ["talent:adaptive-armor-mastery:warrior"]
+          "designTalentIds": [
+            "talent:adaptive-armor-mastery:warrior"
+          ]
         }
       ]
     },
@@ -34,14 +44,22 @@
       "approvalKind": "owner_approved",
       "historyHeading": "Decision 265 — Dreadnought adaptive Armor Mastery (owner approved, option A)",
       "scope": {
-        "classIds": [89],
-        "designTalentIds": ["talent:adaptive-armor-mastery:warrior"]
+        "classIds": [
+          89
+        ],
+        "designTalentIds": [
+          "talent:adaptive-armor-mastery:warrior"
+        ]
       },
       "targets": [
         {
           "path": "Shared/warrior-design.json",
           "pointer": "/human/dreadnought/talents35Review",
-          "fields": ["/choices", "/decisions", "/status"]
+          "fields": [
+            "/choices",
+            "/decisions",
+            "/status"
+          ]
         }
       ],
       "supersedes": [],
@@ -49,7 +67,9 @@
         {
           "entityType": "design-talent",
           "pointerPattern": "/talents/*",
-          "designTalentIds": ["talent:adaptive-armor-mastery:warrior"]
+          "designTalentIds": [
+            "talent:adaptive-armor-mastery:warrior"
+          ]
         }
       ]
     },
@@ -59,21 +79,35 @@
       "approvalKind": "owner_approved",
       "historyHeading": "Decision 270 — Ghost Hunter Assassination (owner approved, option A)",
       "scope": {
-        "classIds": [108],
-        "sourceSkillIds": [330, 225, 432]
+        "classIds": [
+          108
+        ],
+        "sourceSkillIds": [
+          330,
+          225,
+          432
+        ]
       },
       "targets": [
         {
           "path": "Shared/dagger-design.json",
           "pointer": "/reviewedOverrides/darkElf/108/talents35Review",
-          "fields": ["/choices", "/decisions", "/status"]
+          "fields": [
+            "/choices",
+            "/decisions",
+            "/status"
+          ]
         }
       ],
       "supersedes": [],
       "resolvedOutputs": [
         {
           "pointerPattern": "/talents/*",
-          "sourceSkillIds": [330, 225, 432]
+          "sourceSkillIds": [
+            330,
+            225,
+            432
+          ]
         }
       ]
     },
@@ -83,27 +117,43 @@
       "approvalKind": "owner_approved",
       "historyHeading": "Decision 272 — Ghost Sentinel Fatal Counter Mastery (owner approved revised option A)",
       "scope": {
-        "classIds": [109],
-        "sourceSkillIds": [330, 225],
-        "designTalentIds": ["talent:fatal-counter-mastery"]
+        "classIds": [
+          109
+        ],
+        "sourceSkillIds": [
+          330,
+          225
+        ],
+        "designTalentIds": [
+          "talent:fatal-counter-mastery"
+        ]
       },
       "targets": [
         {
           "path": "Shared/archer-design.json",
           "pointer": "/darkOverrides/ghostSentinel/talents35Review",
-          "fields": ["/choices", "/decisions", "/status"]
+          "fields": [
+            "/choices",
+            "/decisions",
+            "/status"
+          ]
         }
       ],
       "supersedes": [],
       "resolvedOutputs": [
         {
           "pointerPattern": "/talents/*",
-          "sourceSkillIds": [330, 225]
+          "sourceSkillIds": [
+            330,
+            225
+          ]
         },
         {
           "entityType": "design-talent",
           "pointerPattern": "/talents/*",
-          "designTalentIds": ["talent:fatal-counter-mastery"]
+          "designTalentIds": [
+            "talent:fatal-counter-mastery"
+          ]
         }
       ]
     },
@@ -113,31 +163,357 @@
       "approvalKind": "owner_approved",
       "historyHeading": "Decision 196 — Skill Mastery specialization (owner approved)",
       "scope": {
-        "classIds": [88, 89, 93, 92],
-        "sourceSkillIds": [330]
+        "classIds": [
+          88,
+          89,
+          93,
+          92
+        ],
+        "sourceSkillIds": [
+          330
+        ]
       },
       "targets": [
         {
           "path": "Shared/warrior-design.json",
           "pointer": "/human",
-          "fields": ["/duelist/talents35Review/choices", "/dreadnought/talents35Review/choices"]
+          "fields": [
+            "/duelist/talents35Review/choices",
+            "/dreadnought/talents35Review/choices"
+          ]
         },
         {
           "path": "Shared/dagger-design.json",
           "pointer": "/reviewedOverrides/human/93",
-          "fields": ["/talents35Review/choices"]
+          "fields": [
+            "/talents35Review/choices"
+          ]
         },
         {
           "path": "Shared/archer-design.json",
           "pointer": "/humanOverrides/sagittarius",
-          "fields": ["/talents35Review/choices"]
+          "fields": [
+            "/talents35Review/choices"
+          ]
         }
       ],
       "supersedes": [],
       "resolvedOutputs": [
         {
           "pointerPattern": "/talents/*",
-          "sourceSkillIds": [330]
+          "sourceSkillIds": [
+            330
+          ]
+        }
+      ]
+    },
+    {
+      "id": "decision:279:accuracy-vicious-stance-talent-pair",
+      "decision": 279,
+      "approvalKind": "owner_approved",
+      "historyHeading": "Decision 279 — Global level-15 Accuracy/Vicious Stance talent pair (owner approved revised option B, expanded scope)",
+      "scope": {
+        "classIds": [
+          1,
+          2,
+          3,
+          7,
+          8,
+          9,
+          22,
+          23,
+          24,
+          35,
+          36,
+          37,
+          45,
+          46,
+          88,
+          89,
+          92,
+          93,
+          101,
+          102,
+          108,
+          109,
+          113
+        ],
+        "sourceSkillIds": [
+          256,
+          312
+        ]
+      },
+      "targets": [
+        {
+          "path": "Shared/global-design-rules.json",
+          "pointer": "/rules/accuracyViciousStanceTalentPair",
+          "fields": [
+            "/decision",
+            "/revision",
+            "/sourceIds",
+            "/tier",
+            "/mutuallyExclusive",
+            "/inheritSelectedTalent",
+            "/sourceEligibleClassIds",
+            "/noDuplicateLaterOffers",
+            "/operation"
+          ]
+        }
+      ],
+      "supersedes": [],
+      "resolvedOutputs": [
+        {
+          "pointerPattern": "/talents/*",
+          "sourceSkillIds": [
+            256,
+            312
+          ]
+        }
+      ]
+    },
+    {
+      "id": "decision:285:approved-tier-offers",
+      "decision": 285,
+      "approvalKind": "owner_approved",
+      "historyHeading": "Decision 285 — Rogue level-15 talent migration (owner approved A)",
+      "scope": {
+        "classIds": [
+          7
+        ],
+        "sourceSkillIds": [
+          256,
+          312,
+          169
+        ]
+      },
+      "targets": [
+        {
+          "path": "Shared/fighter-reconciliation-rules.json",
+          "pointer": "/approvedTierMigrationPlan/approvedReviews/0",
+          "fields": [
+            "/classId",
+            "/tier",
+            "/approvedOffers",
+            "/retireOfferIds",
+            "/state",
+            "/preserveNaturalPassives"
+          ]
+        }
+      ],
+      "supersedes": [],
+      "resolvedOutputs": [
+        {
+          "pointerPattern": "/talents/*",
+          "sourceSkillIds": [
+            256,
+            312,
+            169
+          ]
+        }
+      ]
+    },
+    {
+      "id": "decision:286:approved-tier-offers",
+      "decision": 286,
+      "approvalKind": "owner_approved",
+      "historyHeading": "Decision 286 — Assassin level-15 talent migration (owner approved A)",
+      "scope": {
+        "classIds": [
+          35
+        ],
+        "sourceSkillIds": [
+          256,
+          312,
+          169
+        ]
+      },
+      "targets": [
+        {
+          "path": "Shared/fighter-reconciliation-rules.json",
+          "pointer": "/approvedTierMigrationPlan/approvedReviews/1",
+          "fields": [
+            "/classId",
+            "/tier",
+            "/approvedOffers",
+            "/retireOfferIds",
+            "/state",
+            "/preserveNaturalPassives"
+          ]
+        }
+      ],
+      "supersedes": [],
+      "resolvedOutputs": [
+        {
+          "pointerPattern": "/talents/*",
+          "sourceSkillIds": [
+            256,
+            312,
+            169
+          ]
+        }
+      ]
+    },
+    {
+      "id": "decision:287:approved-tier-offers",
+      "decision": 287,
+      "approvalKind": "owner_delegated",
+      "historyHeading": "Decision 287 — Warrior level-15 talent migration (owner-delegated)",
+      "scope": {
+        "classIds": [
+          1
+        ],
+        "sourceSkillIds": [
+          256,
+          312,
+          211
+        ]
+      },
+      "targets": [
+        {
+          "path": "Shared/fighter-reconciliation-rules.json",
+          "pointer": "/approvedTierMigrationPlan/approvedReviews/2",
+          "fields": [
+            "/classId",
+            "/tier",
+            "/approvedOffers",
+            "/retireOfferIds",
+            "/state",
+            "/preserveNaturalPassives"
+          ]
+        }
+      ],
+      "supersedes": [],
+      "resolvedOutputs": [
+        {
+          "pointerPattern": "/talents/*",
+          "sourceSkillIds": [
+            256,
+            312,
+            211
+          ]
+        }
+      ]
+    },
+    {
+      "id": "decision:288:approved-tier-offers",
+      "decision": 288,
+      "approvalKind": "owner_delegated",
+      "historyHeading": "Decision 288 — Gladiator level-25 talent migration (owner-delegated)",
+      "scope": {
+        "classIds": [
+          2
+        ],
+        "sourceSkillIds": [
+          451,
+          290,
+          287
+        ]
+      },
+      "targets": [
+        {
+          "path": "Shared/fighter-reconciliation-rules.json",
+          "pointer": "/approvedTierMigrationPlan/approvedReviews/3",
+          "fields": [
+            "/classId",
+            "/tier",
+            "/approvedOffers",
+            "/retireOfferIds",
+            "/state",
+            "/preserveNaturalPassives"
+          ]
+        }
+      ],
+      "supersedes": [],
+      "resolvedOutputs": [
+        {
+          "pointerPattern": "/talents/*",
+          "sourceSkillIds": [
+            451,
+            290,
+            287
+          ]
+        }
+      ]
+    },
+    {
+      "id": "decision:289:approved-tier-offers",
+      "decision": 289,
+      "approvalKind": "owner_delegated",
+      "historyHeading": "Decision 289 — Treasure Hunter level-25 talent migration (owner-delegated)",
+      "scope": {
+        "classIds": [
+          8
+        ],
+        "sourceSkillIds": [
+          171,
+          356,
+          137
+        ]
+      },
+      "targets": [
+        {
+          "path": "Shared/fighter-reconciliation-rules.json",
+          "pointer": "/approvedTierMigrationPlan/approvedReviews/4",
+          "fields": [
+            "/classId",
+            "/tier",
+            "/approvedOffers",
+            "/retireOfferIds",
+            "/state",
+            "/preserveNaturalPassives"
+          ]
+        }
+      ],
+      "supersedes": [],
+      "resolvedOutputs": [
+        {
+          "pointerPattern": "/talents/*",
+          "sourceSkillIds": [
+            171,
+            356,
+            137
+          ]
+        }
+      ]
+    },
+    {
+      "id": "decision:290:approved-tier-offers",
+      "decision": 290,
+      "approvalKind": "owner_delegated",
+      "historyHeading": "Decision 290 — Hawkeye level-25 talent migration (owner-delegated)",
+      "scope": {
+        "classIds": [
+          9
+        ],
+        "sourceSkillIds": [
+          313,
+          137,
+          131
+        ]
+      },
+      "targets": [
+        {
+          "path": "Shared/fighter-reconciliation-rules.json",
+          "pointer": "/approvedTierMigrationPlan/approvedReviews/5",
+          "fields": [
+            "/classId",
+            "/tier",
+            "/approvedOffers",
+            "/retireOfferIds",
+            "/state",
+            "/preserveNaturalPassives"
+          ]
+        }
+      ],
+      "supersedes": [],
+      "resolvedOutputs": [
+        {
+          "pointerPattern": "/talents/*",
+          "sourceSkillIds": [
+            313,
+            137,
+            131
+          ]
         }
       ]
     }

@@ -12,13 +12,13 @@
   "coverage": {
     "classes": 89,
     "resolvedFields": 2230,
-    "mappedFields": 2020,
-    "unmappedFields": 210,
-    "coveragePercent": 90.6,
+    "mappedFields": 2036,
+    "unmappedFields": 194,
+    "coveragePercent": 91.3,
     "unmappedByFieldType": {
       "natural": 77,
       "slots": 78,
-      "talents": 55
+      "talents": 39
     }
   },
   "validatedSourceRecords": {
@@ -1230,6 +1230,161 @@
             ]
           }
         ],
+        "/talents/0": [
+          {
+            "id": "decision:279:accuracy-vicious-stance-talent-pair",
+            "decision": 279,
+            "approvalKind": "owner_approved",
+            "resolvedOutputs": [
+              {
+                "pointerPattern": "/talents/*",
+                "sourceSkillIds": [
+                  256,
+                  312
+                ]
+              }
+            ],
+            "targets": [
+              {
+                "path": "Shared/global-design-rules.json",
+                "pointer": "/rules/accuracyViciousStanceTalentPair",
+                "fields": [
+                  "/decision",
+                  "/revision",
+                  "/sourceIds",
+                  "/tier",
+                  "/mutuallyExclusive",
+                  "/inheritSelectedTalent",
+                  "/sourceEligibleClassIds",
+                  "/noDuplicateLaterOffers",
+                  "/operation"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "decision:287:approved-tier-offers",
+            "decision": 287,
+            "approvalKind": "owner_delegated",
+            "resolvedOutputs": [
+              {
+                "pointerPattern": "/talents/*",
+                "sourceSkillIds": [
+                  256,
+                  312,
+                  211
+                ]
+              }
+            ],
+            "targets": [
+              {
+                "path": "Shared/fighter-reconciliation-rules.json",
+                "pointer": "/approvedTierMigrationPlan/approvedReviews/2",
+                "fields": [
+                  "/classId",
+                  "/tier",
+                  "/approvedOffers",
+                  "/retireOfferIds",
+                  "/state",
+                  "/preserveNaturalPassives"
+                ]
+              }
+            ]
+          }
+        ],
+        "/talents/1": [
+          {
+            "id": "decision:279:accuracy-vicious-stance-talent-pair",
+            "decision": 279,
+            "approvalKind": "owner_approved",
+            "resolvedOutputs": [
+              {
+                "pointerPattern": "/talents/*",
+                "sourceSkillIds": [
+                  256,
+                  312
+                ]
+              }
+            ],
+            "targets": [
+              {
+                "path": "Shared/global-design-rules.json",
+                "pointer": "/rules/accuracyViciousStanceTalentPair",
+                "fields": [
+                  "/decision",
+                  "/revision",
+                  "/sourceIds",
+                  "/tier",
+                  "/mutuallyExclusive",
+                  "/inheritSelectedTalent",
+                  "/sourceEligibleClassIds",
+                  "/noDuplicateLaterOffers",
+                  "/operation"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "decision:287:approved-tier-offers",
+            "decision": 287,
+            "approvalKind": "owner_delegated",
+            "resolvedOutputs": [
+              {
+                "pointerPattern": "/talents/*",
+                "sourceSkillIds": [
+                  256,
+                  312,
+                  211
+                ]
+              }
+            ],
+            "targets": [
+              {
+                "path": "Shared/fighter-reconciliation-rules.json",
+                "pointer": "/approvedTierMigrationPlan/approvedReviews/2",
+                "fields": [
+                  "/classId",
+                  "/tier",
+                  "/approvedOffers",
+                  "/retireOfferIds",
+                  "/state",
+                  "/preserveNaturalPassives"
+                ]
+              }
+            ]
+          }
+        ],
+        "/talents/2": [
+          {
+            "id": "decision:287:approved-tier-offers",
+            "decision": 287,
+            "approvalKind": "owner_delegated",
+            "resolvedOutputs": [
+              {
+                "pointerPattern": "/talents/*",
+                "sourceSkillIds": [
+                  256,
+                  312,
+                  211
+                ]
+              }
+            ],
+            "targets": [
+              {
+                "path": "Shared/fighter-reconciliation-rules.json",
+                "pointer": "/approvedTierMigrationPlan/approvedReviews/2",
+                "fields": [
+                  "/classId",
+                  "/tier",
+                  "/approvedOffers",
+                  "/retireOfferIds",
+                  "/state",
+                  "/preserveNaturalPassives"
+                ]
+              }
+            ]
+          }
+        ],
         "/slots/3/id": [
           {
             "id": "decision:34:battle-roar-active-classes",
@@ -1763,10 +1918,7 @@
       "unmapped": [
         "/slots/0/id",
         "/slots/1/id",
-        "/slots/2/id",
-        "/talents/0",
-        "/talents/1",
-        "/talents/2"
+        "/slots/2/id"
       ]
     },
     "2": {
@@ -2557,6 +2709,99 @@
             ]
           }
         ],
+        "/talents/0": [
+          {
+            "id": "decision:288:approved-tier-offers",
+            "decision": 288,
+            "approvalKind": "owner_delegated",
+            "resolvedOutputs": [
+              {
+                "pointerPattern": "/talents/*",
+                "sourceSkillIds": [
+                  451,
+                  290,
+                  287
+                ]
+              }
+            ],
+            "targets": [
+              {
+                "path": "Shared/fighter-reconciliation-rules.json",
+                "pointer": "/approvedTierMigrationPlan/approvedReviews/3",
+                "fields": [
+                  "/classId",
+                  "/tier",
+                  "/approvedOffers",
+                  "/retireOfferIds",
+                  "/state",
+                  "/preserveNaturalPassives"
+                ]
+              }
+            ]
+          }
+        ],
+        "/talents/1": [
+          {
+            "id": "decision:288:approved-tier-offers",
+            "decision": 288,
+            "approvalKind": "owner_delegated",
+            "resolvedOutputs": [
+              {
+                "pointerPattern": "/talents/*",
+                "sourceSkillIds": [
+                  451,
+                  290,
+                  287
+                ]
+              }
+            ],
+            "targets": [
+              {
+                "path": "Shared/fighter-reconciliation-rules.json",
+                "pointer": "/approvedTierMigrationPlan/approvedReviews/3",
+                "fields": [
+                  "/classId",
+                  "/tier",
+                  "/approvedOffers",
+                  "/retireOfferIds",
+                  "/state",
+                  "/preserveNaturalPassives"
+                ]
+              }
+            ]
+          }
+        ],
+        "/talents/2": [
+          {
+            "id": "decision:288:approved-tier-offers",
+            "decision": 288,
+            "approvalKind": "owner_delegated",
+            "resolvedOutputs": [
+              {
+                "pointerPattern": "/talents/*",
+                "sourceSkillIds": [
+                  451,
+                  290,
+                  287
+                ]
+              }
+            ],
+            "targets": [
+              {
+                "path": "Shared/fighter-reconciliation-rules.json",
+                "pointer": "/approvedTierMigrationPlan/approvedReviews/3",
+                "fields": [
+                  "/classId",
+                  "/tier",
+                  "/approvedOffers",
+                  "/retireOfferIds",
+                  "/state",
+                  "/preserveNaturalPassives"
+                ]
+              }
+            ]
+          }
+        ],
         "/slots/5/id": [
           {
             "id": "decision:24:warrior-gladiator-war-cry-slot",
@@ -3066,10 +3311,7 @@
         "/slots/1/id",
         "/slots/2/id",
         "/slots/3/id",
-        "/slots/4/id",
-        "/talents/0",
-        "/talents/1",
-        "/talents/2"
+        "/slots/4/id"
       ]
     },
     "3": {
@@ -9061,6 +9303,161 @@
             ]
           }
         ],
+        "/talents/0": [
+          {
+            "id": "decision:279:accuracy-vicious-stance-talent-pair",
+            "decision": 279,
+            "approvalKind": "owner_approved",
+            "resolvedOutputs": [
+              {
+                "pointerPattern": "/talents/*",
+                "sourceSkillIds": [
+                  256,
+                  312
+                ]
+              }
+            ],
+            "targets": [
+              {
+                "path": "Shared/global-design-rules.json",
+                "pointer": "/rules/accuracyViciousStanceTalentPair",
+                "fields": [
+                  "/decision",
+                  "/revision",
+                  "/sourceIds",
+                  "/tier",
+                  "/mutuallyExclusive",
+                  "/inheritSelectedTalent",
+                  "/sourceEligibleClassIds",
+                  "/noDuplicateLaterOffers",
+                  "/operation"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "decision:285:approved-tier-offers",
+            "decision": 285,
+            "approvalKind": "owner_approved",
+            "resolvedOutputs": [
+              {
+                "pointerPattern": "/talents/*",
+                "sourceSkillIds": [
+                  256,
+                  312,
+                  169
+                ]
+              }
+            ],
+            "targets": [
+              {
+                "path": "Shared/fighter-reconciliation-rules.json",
+                "pointer": "/approvedTierMigrationPlan/approvedReviews/0",
+                "fields": [
+                  "/classId",
+                  "/tier",
+                  "/approvedOffers",
+                  "/retireOfferIds",
+                  "/state",
+                  "/preserveNaturalPassives"
+                ]
+              }
+            ]
+          }
+        ],
+        "/talents/1": [
+          {
+            "id": "decision:279:accuracy-vicious-stance-talent-pair",
+            "decision": 279,
+            "approvalKind": "owner_approved",
+            "resolvedOutputs": [
+              {
+                "pointerPattern": "/talents/*",
+                "sourceSkillIds": [
+                  256,
+                  312
+                ]
+              }
+            ],
+            "targets": [
+              {
+                "path": "Shared/global-design-rules.json",
+                "pointer": "/rules/accuracyViciousStanceTalentPair",
+                "fields": [
+                  "/decision",
+                  "/revision",
+                  "/sourceIds",
+                  "/tier",
+                  "/mutuallyExclusive",
+                  "/inheritSelectedTalent",
+                  "/sourceEligibleClassIds",
+                  "/noDuplicateLaterOffers",
+                  "/operation"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "decision:285:approved-tier-offers",
+            "decision": 285,
+            "approvalKind": "owner_approved",
+            "resolvedOutputs": [
+              {
+                "pointerPattern": "/talents/*",
+                "sourceSkillIds": [
+                  256,
+                  312,
+                  169
+                ]
+              }
+            ],
+            "targets": [
+              {
+                "path": "Shared/fighter-reconciliation-rules.json",
+                "pointer": "/approvedTierMigrationPlan/approvedReviews/0",
+                "fields": [
+                  "/classId",
+                  "/tier",
+                  "/approvedOffers",
+                  "/retireOfferIds",
+                  "/state",
+                  "/preserveNaturalPassives"
+                ]
+              }
+            ]
+          }
+        ],
+        "/talents/2": [
+          {
+            "id": "decision:285:approved-tier-offers",
+            "decision": 285,
+            "approvalKind": "owner_approved",
+            "resolvedOutputs": [
+              {
+                "pointerPattern": "/talents/*",
+                "sourceSkillIds": [
+                  256,
+                  312,
+                  169
+                ]
+              }
+            ],
+            "targets": [
+              {
+                "path": "Shared/fighter-reconciliation-rules.json",
+                "pointer": "/approvedTierMigrationPlan/approvedReviews/0",
+                "fields": [
+                  "/classId",
+                  "/tier",
+                  "/approvedOffers",
+                  "/retireOfferIds",
+                  "/state",
+                  "/preserveNaturalPassives"
+                ]
+              }
+            ]
+          }
+        ],
         "/slots/1/id": [
           {
             "id": "decision:277:rogue-assassin-shared-weapon-inputs",
@@ -9713,10 +10110,7 @@
       },
       "unmapped": [
         "/natural/13",
-        "/slots/0/id",
-        "/talents/0",
-        "/talents/1",
-        "/talents/2"
+        "/slots/0/id"
       ]
     },
     "8": {
@@ -10698,6 +11092,99 @@
             ]
           }
         ],
+        "/talents/0": [
+          {
+            "id": "decision:289:approved-tier-offers",
+            "decision": 289,
+            "approvalKind": "owner_delegated",
+            "resolvedOutputs": [
+              {
+                "pointerPattern": "/talents/*",
+                "sourceSkillIds": [
+                  171,
+                  356,
+                  137
+                ]
+              }
+            ],
+            "targets": [
+              {
+                "path": "Shared/fighter-reconciliation-rules.json",
+                "pointer": "/approvedTierMigrationPlan/approvedReviews/4",
+                "fields": [
+                  "/classId",
+                  "/tier",
+                  "/approvedOffers",
+                  "/retireOfferIds",
+                  "/state",
+                  "/preserveNaturalPassives"
+                ]
+              }
+            ]
+          }
+        ],
+        "/talents/1": [
+          {
+            "id": "decision:289:approved-tier-offers",
+            "decision": 289,
+            "approvalKind": "owner_delegated",
+            "resolvedOutputs": [
+              {
+                "pointerPattern": "/talents/*",
+                "sourceSkillIds": [
+                  171,
+                  356,
+                  137
+                ]
+              }
+            ],
+            "targets": [
+              {
+                "path": "Shared/fighter-reconciliation-rules.json",
+                "pointer": "/approvedTierMigrationPlan/approvedReviews/4",
+                "fields": [
+                  "/classId",
+                  "/tier",
+                  "/approvedOffers",
+                  "/retireOfferIds",
+                  "/state",
+                  "/preserveNaturalPassives"
+                ]
+              }
+            ]
+          }
+        ],
+        "/talents/2": [
+          {
+            "id": "decision:289:approved-tier-offers",
+            "decision": 289,
+            "approvalKind": "owner_delegated",
+            "resolvedOutputs": [
+              {
+                "pointerPattern": "/talents/*",
+                "sourceSkillIds": [
+                  171,
+                  356,
+                  137
+                ]
+              }
+            ],
+            "targets": [
+              {
+                "path": "Shared/fighter-reconciliation-rules.json",
+                "pointer": "/approvedTierMigrationPlan/approvedReviews/4",
+                "fields": [
+                  "/classId",
+                  "/tier",
+                  "/approvedOffers",
+                  "/retireOfferIds",
+                  "/state",
+                  "/preserveNaturalPassives"
+                ]
+              }
+            ]
+          }
+        ],
         "/slots/4/id": [
           {
             "id": "decision:191:focus-chance-active-buff",
@@ -11235,10 +11722,7 @@
         "/slots/0/id",
         "/slots/1/id",
         "/slots/2/id",
-        "/slots/3/id",
-        "/talents/0",
-        "/talents/1",
-        "/talents/2"
+        "/slots/3/id"
       ]
     },
     "9": {
@@ -12381,6 +12865,66 @@
                 ]
               }
             ]
+          },
+          {
+            "id": "decision:290:approved-tier-offers",
+            "decision": 290,
+            "approvalKind": "owner_delegated",
+            "resolvedOutputs": [
+              {
+                "pointerPattern": "/talents/*",
+                "sourceSkillIds": [
+                  313,
+                  137,
+                  131
+                ]
+              }
+            ],
+            "targets": [
+              {
+                "path": "Shared/fighter-reconciliation-rules.json",
+                "pointer": "/approvedTierMigrationPlan/approvedReviews/5",
+                "fields": [
+                  "/classId",
+                  "/tier",
+                  "/approvedOffers",
+                  "/retireOfferIds",
+                  "/state",
+                  "/preserveNaturalPassives"
+                ]
+              }
+            ]
+          }
+        ],
+        "/talents/1": [
+          {
+            "id": "decision:290:approved-tier-offers",
+            "decision": 290,
+            "approvalKind": "owner_delegated",
+            "resolvedOutputs": [
+              {
+                "pointerPattern": "/talents/*",
+                "sourceSkillIds": [
+                  313,
+                  137,
+                  131
+                ]
+              }
+            ],
+            "targets": [
+              {
+                "path": "Shared/fighter-reconciliation-rules.json",
+                "pointer": "/approvedTierMigrationPlan/approvedReviews/5",
+                "fields": [
+                  "/classId",
+                  "/tier",
+                  "/approvedOffers",
+                  "/retireOfferIds",
+                  "/state",
+                  "/preserveNaturalPassives"
+                ]
+              }
+            ]
           }
         ],
         "/talents/2": [
@@ -12413,6 +12957,35 @@
                   "/activationCost",
                   "/requiresManualInput",
                   "/sourceEffect"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "decision:290:approved-tier-offers",
+            "decision": 290,
+            "approvalKind": "owner_delegated",
+            "resolvedOutputs": [
+              {
+                "pointerPattern": "/talents/*",
+                "sourceSkillIds": [
+                  313,
+                  137,
+                  131
+                ]
+              }
+            ],
+            "targets": [
+              {
+                "path": "Shared/fighter-reconciliation-rules.json",
+                "pointer": "/approvedTierMigrationPlan/approvedReviews/5",
+                "fields": [
+                  "/classId",
+                  "/tier",
+                  "/approvedOffers",
+                  "/retireOfferIds",
+                  "/state",
+                  "/preserveNaturalPassives"
                 ]
               }
             ]
@@ -13089,8 +13662,7 @@
         ]
       },
       "unmapped": [
-        "/natural/13",
-        "/talents/1"
+        "/natural/13"
       ]
     },
     "10": {
@@ -30390,6 +30962,37 @@
                 ]
               }
             ]
+          },
+          {
+            "id": "decision:279:accuracy-vicious-stance-talent-pair",
+            "decision": 279,
+            "approvalKind": "owner_approved",
+            "resolvedOutputs": [
+              {
+                "pointerPattern": "/talents/*",
+                "sourceSkillIds": [
+                  256,
+                  312
+                ]
+              }
+            ],
+            "targets": [
+              {
+                "path": "Shared/global-design-rules.json",
+                "pointer": "/rules/accuracyViciousStanceTalentPair",
+                "fields": [
+                  "/decision",
+                  "/revision",
+                  "/sourceIds",
+                  "/tier",
+                  "/mutuallyExclusive",
+                  "/inheritSelectedTalent",
+                  "/sourceEligibleClassIds",
+                  "/noDuplicateLaterOffers",
+                  "/operation"
+                ]
+              }
+            ]
           }
         ],
         "/talents/1": [
@@ -30513,6 +31116,37 @@
                 "fields": [
                   "/classIds",
                   "/bindings"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "decision:279:accuracy-vicious-stance-talent-pair",
+            "decision": 279,
+            "approvalKind": "owner_approved",
+            "resolvedOutputs": [
+              {
+                "pointerPattern": "/talents/*",
+                "sourceSkillIds": [
+                  256,
+                  312
+                ]
+              }
+            ],
+            "targets": [
+              {
+                "path": "Shared/global-design-rules.json",
+                "pointer": "/rules/accuracyViciousStanceTalentPair",
+                "fields": [
+                  "/decision",
+                  "/revision",
+                  "/sourceIds",
+                  "/tier",
+                  "/mutuallyExclusive",
+                  "/inheritSelectedTalent",
+                  "/sourceEligibleClassIds",
+                  "/noDuplicateLaterOffers",
+                  "/operation"
                 ]
               }
             ]
@@ -45801,6 +46435,161 @@
             ]
           }
         ],
+        "/talents/0": [
+          {
+            "id": "decision:279:accuracy-vicious-stance-talent-pair",
+            "decision": 279,
+            "approvalKind": "owner_approved",
+            "resolvedOutputs": [
+              {
+                "pointerPattern": "/talents/*",
+                "sourceSkillIds": [
+                  256,
+                  312
+                ]
+              }
+            ],
+            "targets": [
+              {
+                "path": "Shared/global-design-rules.json",
+                "pointer": "/rules/accuracyViciousStanceTalentPair",
+                "fields": [
+                  "/decision",
+                  "/revision",
+                  "/sourceIds",
+                  "/tier",
+                  "/mutuallyExclusive",
+                  "/inheritSelectedTalent",
+                  "/sourceEligibleClassIds",
+                  "/noDuplicateLaterOffers",
+                  "/operation"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "decision:286:approved-tier-offers",
+            "decision": 286,
+            "approvalKind": "owner_approved",
+            "resolvedOutputs": [
+              {
+                "pointerPattern": "/talents/*",
+                "sourceSkillIds": [
+                  256,
+                  312,
+                  169
+                ]
+              }
+            ],
+            "targets": [
+              {
+                "path": "Shared/fighter-reconciliation-rules.json",
+                "pointer": "/approvedTierMigrationPlan/approvedReviews/1",
+                "fields": [
+                  "/classId",
+                  "/tier",
+                  "/approvedOffers",
+                  "/retireOfferIds",
+                  "/state",
+                  "/preserveNaturalPassives"
+                ]
+              }
+            ]
+          }
+        ],
+        "/talents/1": [
+          {
+            "id": "decision:279:accuracy-vicious-stance-talent-pair",
+            "decision": 279,
+            "approvalKind": "owner_approved",
+            "resolvedOutputs": [
+              {
+                "pointerPattern": "/talents/*",
+                "sourceSkillIds": [
+                  256,
+                  312
+                ]
+              }
+            ],
+            "targets": [
+              {
+                "path": "Shared/global-design-rules.json",
+                "pointer": "/rules/accuracyViciousStanceTalentPair",
+                "fields": [
+                  "/decision",
+                  "/revision",
+                  "/sourceIds",
+                  "/tier",
+                  "/mutuallyExclusive",
+                  "/inheritSelectedTalent",
+                  "/sourceEligibleClassIds",
+                  "/noDuplicateLaterOffers",
+                  "/operation"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "decision:286:approved-tier-offers",
+            "decision": 286,
+            "approvalKind": "owner_approved",
+            "resolvedOutputs": [
+              {
+                "pointerPattern": "/talents/*",
+                "sourceSkillIds": [
+                  256,
+                  312,
+                  169
+                ]
+              }
+            ],
+            "targets": [
+              {
+                "path": "Shared/fighter-reconciliation-rules.json",
+                "pointer": "/approvedTierMigrationPlan/approvedReviews/1",
+                "fields": [
+                  "/classId",
+                  "/tier",
+                  "/approvedOffers",
+                  "/retireOfferIds",
+                  "/state",
+                  "/preserveNaturalPassives"
+                ]
+              }
+            ]
+          }
+        ],
+        "/talents/2": [
+          {
+            "id": "decision:286:approved-tier-offers",
+            "decision": 286,
+            "approvalKind": "owner_approved",
+            "resolvedOutputs": [
+              {
+                "pointerPattern": "/talents/*",
+                "sourceSkillIds": [
+                  256,
+                  312,
+                  169
+                ]
+              }
+            ],
+            "targets": [
+              {
+                "path": "Shared/fighter-reconciliation-rules.json",
+                "pointer": "/approvedTierMigrationPlan/approvedReviews/1",
+                "fields": [
+                  "/classId",
+                  "/tier",
+                  "/approvedOffers",
+                  "/retireOfferIds",
+                  "/state",
+                  "/preserveNaturalPassives"
+                ]
+              }
+            ]
+          }
+        ],
         "/slots/1/id": [
           {
             "id": "decision:277:rogue-assassin-shared-weapon-inputs",
@@ -46412,10 +47201,7 @@
         "/natural/4",
         "/natural/5",
         "/natural/8",
-        "/slots/0/id",
-        "/talents/0",
-        "/talents/1",
-        "/talents/2"
+        "/slots/0/id"
       ]
     },
     "36": {
