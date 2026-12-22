@@ -1,6 +1,6 @@
 # Design data architecture and migration plan
 
-**Date:** 21 December 2026. **Scope:** design documentation and its tooling, not Unity implementation. **Status:** recommended target architecture; the navigation foundation and targeted consistency fixes described below are implemented. This document creates no new gameplay approval and does not ratify historical proposals.
+**Date:** 21 December 2026. **Scope:** design documentation and its tooling, not Unity implementation. **Status:** migration in progress; navigation, resolver extraction and a versioned non-runtime implementation handoff are implemented, while approval coverage and legacy-input normalization remain open. This document creates no new gameplay approval and does not ratify historical proposals.
 
 ## Outcome
 
@@ -170,6 +170,8 @@ Use [JSON Schema](https://json-schema.org/understanding-json-schema/reference/ob
 The Archer pilot must include positive and negative cases: Power Shot evolves into Double Shot; Lethal Shot is third-class only; tap/hold cooldowns are independent; Spirit remains natural on all six descendants; Blessing is absent from Dark Elf Archers; Hawk Eye remains selected; Rapid Shot stacks with Haste; Snipe adds no range. Preserve other independently approved mechanics.
 
 Do not automatically convert hundreds of historical decisions in one pass. Use explicit migration coverage so partial progress cannot be mistaken for global consistency.
+
+`docs/implementation/design-contract.json` now provides a versioned handoff with the resolved design, field-to-clause links, a coverage summary, unresolved field pointers, canonical input paths and preserved legacy compatibility paths. Its schema and freshness are checked in CI. It explicitly reports `runtimeExportable: false`; the remaining authority projections, runtime identity mappings and runtime validation are not certified by this artifact.
 
 ## 10. Keep the system proportionate
 

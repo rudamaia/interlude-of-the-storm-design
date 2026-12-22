@@ -1,0 +1,67 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://rudamaia.github.io/interlude-of-the-storm-design/schemas/design-contract.schema.json",
+  "title": "Interlude of the Storm design handoff contract",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion", "contractId", "readiness", "designHashSha256",
+    "coverage", "classFieldAuthority", "blockers", "canonicalInputs", "compatibilityPaths", "resolvedDesign"
+  ],
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "contractId": { "const": "interlude-of-the-storm-design" },
+    "readiness": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["designResolution", "approvalProjection", "implementationMapping", "runtimeValidation", "runtimeExportable"],
+      "properties": {
+        "designResolution": { "const": "resolved" },
+        "approvalProjection": { "enum": ["partial", "complete"] },
+        "implementationMapping": { "const": "not_defined" },
+        "runtimeValidation": { "const": "not_run" },
+        "runtimeExportable": { "const": false }
+      }
+    },
+    "designHashSha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+    "coverage": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["classes", "resolvedFields", "mappedFields", "unmappedFields", "coveragePercent", "unmappedByFieldType"],
+      "properties": {
+        "classes": { "type": "integer", "minimum": 1 },
+        "resolvedFields": { "type": "integer", "minimum": 1 },
+        "mappedFields": { "type": "integer", "minimum": 0 },
+        "unmappedFields": { "type": "integer", "minimum": 0 },
+        "coveragePercent": { "type": "number", "minimum": 0, "maximum": 100 },
+        "unmappedByFieldType": {
+          "type": "object",
+          "required": ["natural", "slots", "talents"],
+          "properties": {
+            "natural": { "type": "integer", "minimum": 0 },
+            "slots": { "type": "integer", "minimum": 0 },
+            "talents": { "type": "integer", "minimum": 0 }
+          },
+          "additionalProperties": false
+        }
+      }
+    },
+    "classFieldAuthority": {
+      "type": "object",
+      "propertyNames": { "pattern": "^[0-9]+$" },
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["mapped", "unmapped"],
+        "properties": {
+          "mapped": { "type": "object", "propertyNames": { "pattern": "^/" } },
+          "unmapped": { "type": "array", "items": { "type": "string", "pattern": "^/" }, "uniqueItems": true }
+        }
+      }
+    },
+    "blockers": { "type": "array", "minItems": 1, "items": { "type": "string", "minLength": 1 } },
+    "canonicalInputs": { "type": "array", "minItems": 1, "items": { "type": "string", "minLength": 1 }, "uniqueItems": true },
+    "compatibilityPaths": { "type": "array", "minItems": 1, "items": { "type": "string", "minLength": 1 }, "uniqueItems": true },
+    "resolvedDesign": { "type": "object", "required": ["classes"], "properties": { "classes": { "type": "object" } } }
+  }
+}

@@ -5,6 +5,8 @@ Run from the repository root:
 ```sh
 python3 tools/design/context_index.py --check
 python3 tools/design/approval_clauses.py --check
+python3 tools/design/approval_coverage.py --check
+python3 tools/design/design_contract.py --check
 python3 tools/design/shared_registry.py --check
 python3 tools/design/shared_fighter_reconciliation.py --check
 python3 tools/design/shared_fighter_review.py --check
@@ -40,3 +42,5 @@ The clause pilots cover owner-approved Human natural passive inheritance under d
 ```sh
 python3 tools/design/design_query.py --class-id 92
 ```
+
+`design_contract.py --write` generates [`design-contract.json`](../../docs/implementation/design-contract.json), a versioned handoff containing resolved design data, per-field clause links, coverage, canonical inputs and compatibility paths. CI validates its schema and freshness. It remains non-exportable for runtime while authority projection is partial and runtime identity mappings and validation are absent.
