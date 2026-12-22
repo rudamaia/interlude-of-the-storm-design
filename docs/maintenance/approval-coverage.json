@@ -4,14 +4,14 @@
   "meaning": "A mapped field has at least one explicit clause projection. An unmapped field has no migrated clause projection; this does not infer approval, rejection or pending status.",
   "summary": {
     "classes": 89,
-    "resolvedFields": 2230,
-    "mappedFields": 2070,
-    "unmappedFields": 160,
-    "coveragePercent": 92.8,
+    "resolvedFields": 2235,
+    "mappedFields": 2077,
+    "unmappedFields": 158,
+    "coveragePercent": 92.9,
     "unmappedByFieldType": {
       "natural": 77,
       "slots": 78,
-      "talents": 5
+      "talents": 3
     }
   },
   "classesById": [
@@ -72,22 +72,19 @@
       "classId": 5,
       "className": "Paladin",
       "resolvedFieldCount": 35,
-      "mappedFieldCount": 34,
-      "unmappedFieldPointers": [
-        "/talents/2"
-      ]
+      "mappedFieldCount": 35,
+      "unmappedFieldPointers": []
     },
     {
       "classId": 6,
       "className": "Dark Avenger",
       "resolvedFieldCount": 34,
-      "mappedFieldCount": 29,
+      "mappedFieldCount": 30,
       "unmappedFieldPointers": [
         "/slots/0/id",
         "/slots/1/id",
         "/slots/2/id",
-        "/slots/3/id",
-        "/talents/2"
+        "/slots/3/id"
       ]
     },
     {
@@ -103,8 +100,8 @@
     {
       "classId": 8,
       "className": "Treasure Hunter",
-      "resolvedFieldCount": 38,
-      "mappedFieldCount": 33,
+      "resolvedFieldCount": 39,
+      "mappedFieldCount": 34,
       "unmappedFieldPointers": [
         "/natural/13",
         "/slots/0/id",
@@ -346,8 +343,8 @@
     {
       "classId": 36,
       "className": "Abyss Walker",
-      "resolvedFieldCount": 35,
-      "mappedFieldCount": 21,
+      "resolvedFieldCount": 36,
+      "mappedFieldCount": 22,
       "unmappedFieldPointers": [
         "/natural/0",
         "/natural/1",
@@ -368,8 +365,8 @@
     {
       "classId": 37,
       "className": "Phantom Ranger",
-      "resolvedFieldCount": 38,
-      "mappedFieldCount": 27,
+      "resolvedFieldCount": 39,
+      "mappedFieldCount": 28,
       "unmappedFieldPointers": [
         "/natural/0",
         "/natural/1",
@@ -578,8 +575,8 @@
     {
       "classId": 92,
       "className": "Sagittarius",
-      "resolvedFieldCount": 47,
-      "mappedFieldCount": 46,
+      "resolvedFieldCount": 48,
+      "mappedFieldCount": 47,
       "unmappedFieldPointers": [
         "/natural/16"
       ]
@@ -587,8 +584,8 @@
     {
       "classId": 93,
       "className": "Adventurer",
-      "resolvedFieldCount": 42,
-      "mappedFieldCount": 36,
+      "resolvedFieldCount": 43,
+      "mappedFieldCount": 37,
       "unmappedFieldPointers": [
         "/natural/16",
         "/slots/0/id",

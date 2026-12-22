@@ -12,7 +12,7 @@ class SemanticImpactTests(unittest.TestCase):
         rendered = render_report(ROOT)
         self.assertEqual(rendered, (ROOT / OUTPUT).read_text(encoding='utf-8'))
         report = json.loads(rendered)
-        self.assertEqual(report['summary']['clauses'], 90)
+        self.assertEqual(report['summary']['clauses'], 93)
         self.assertEqual(report['summary']['affectedClasses'], 89)
         by_id = {clause['clauseId']: clause for clause in report['clauses']}
         focus_mind = by_id['decision:173:knight-focus-mind-talent']
@@ -20,12 +20,28 @@ class SemanticImpactTests(unittest.TestCase):
             'classId': 4,
             'resolvedFieldPointers': ['/talents/1'],
         }])
+        dark_avenger_lionheart = by_id['decision:180:dark-avenger-lionheart-talent']
+        self.assertEqual(dark_avenger_lionheart['affectedClasses'], [{
+            'classId': 6,
+            'resolvedFieldPointers': ['/talents/2'],
+        }])
+        sanctuary = by_id['decision:131:sanctuary-paladin-talent']
+        self.assertEqual(sanctuary['affectedClasses'], [{
+            'classId': 5,
+            'resolvedFieldPointers': ['/talents/2'],
+        }])
+        adventurer_esprit = by_id['decision:195:esprit-adventurer-inherited-offer']
+        self.assertEqual(adventurer_esprit['affectedClasses'], [{
+            'classId': 93,
+            'resolvedFieldPointers': ['/talentOffers/0/sourceSkillId'],
+        }])
         elf_songs = by_id['decision:297:elven-song-sequence']
         self.assertTrue(all(item['classId'] in (21, 100) for item in elf_songs['affectedClasses']))
         self.assertEqual(by_id['decision:268:phantom-ranger-critical-power']['projectionStatus'], 'superseded')
         self.assertEqual(by_id['decision:303:exact-aura-provider-pairs']['projectionStatus'], 'policy_only')
-        self.assertEqual(by_id['decision:195:esprit-adventurer-inherited-offer']['projectionStatus'], 'not_projected')
-        self.assertEqual(report['summary']['unprojectedClauses'], 1)
+        self.assertEqual(by_id['decision:195:esprit-adventurer-inherited-offer']['projectionStatus'], 'projected')
+        self.assertEqual(report['summary']['unprojectedClauses'], 0)
+        self.assertEqual(report['summary']['policyOnlyClauses'], 3)
         self.assertIn('navigational evidence', report['meaning'])
 
 

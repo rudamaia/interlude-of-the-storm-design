@@ -3,13 +3,13 @@
   "purpose": "reverse_semantic_impact_map_for_approval_clause_projections",
   "meaning": "Affected classes and fields are the class-query projections that matched a clause scope, source identity, and resolved output pointer. This map is navigational evidence, not a runtime dependency graph or proof that every target field authorizes every value.",
   "summary": {
-    "clauses": 90,
-    "projectedClauses": 86,
-    "unprojectedClauses": 1,
-    "policyOnlyClauses": 2,
+    "clauses": 93,
+    "projectedClauses": 89,
+    "unprojectedClauses": 0,
+    "policyOnlyClauses": 3,
     "supersededClauses": 1,
     "affectedClasses": 89,
-    "resolvedClassFieldLinks": 2205
+    "resolvedClassFieldLinks": 2212
   },
   "clauses": [
     {
@@ -158,6 +158,59 @@
           ]
         }
       ]
+    },
+    {
+      "clauseId": "decision:131:sanctuary-paladin-talent",
+      "decision": 131,
+      "approvalKind": "owner_approved",
+      "targets": [
+        {
+          "path": "Shared/knight-design.json",
+          "pointer": "/shared/sanctuaryEffect",
+          "fields": [
+            "/sourceId",
+            "/decisions",
+            "/approvedTalentClasses",
+            "/talentSelectedAtClassId",
+            "/inheritsWithoutReselectionAtClassId",
+            "/physicalDamageDealtReductionPercent",
+            "/magicalDamageDealtReductionPercent",
+            "/magicalReductionClassIds",
+            "/triggerSkills",
+            "/noReductionAgainstApplyingTank"
+          ]
+        }
+      ],
+      "projectionStatus": "projected",
+      "supersededBy": [],
+      "affectedClasses": [
+        {
+          "classId": 5,
+          "resolvedFieldPointers": [
+            "/talents/2"
+          ]
+        }
+      ]
+    },
+    {
+      "clauseId": "decision:132:sanctuary-duration",
+      "decision": 132,
+      "approvalKind": "owner_approved",
+      "targets": [
+        {
+          "path": "Shared/knight-design.json",
+          "pointer": "/shared/sanctuaryEffect",
+          "fields": [
+            "/durationSeconds",
+            "/noStacking",
+            "/independentPostTauntTimer"
+          ]
+        }
+      ],
+      "projectionStatus": "policy_only",
+      "supersededBy": [],
+      "affectedClasses": [],
+      "projectionNote": "Sanctuary timer behavior is an effect interaction; duration and timer lifecycle are not resolved class talent or slot fields."
     },
     {
       "clauseId": "decision:149:human-natural-passive-inheritance",
@@ -531,6 +584,44 @@
       ]
     },
     {
+      "clauseId": "decision:180:dark-avenger-lionheart-talent",
+      "decision": 180,
+      "approvalKind": "owner_approved",
+      "targets": [
+        {
+          "path": "Shared/knight-design.json",
+          "pointer": "/shared/darkAvengerLionheart",
+          "fields": [
+            "/sourceId",
+            "/decision",
+            "/approvedTalentClasses",
+            "/durationSeconds",
+            "/internalReuseSeconds",
+            "/additionalMpCost",
+            "/additionalSlot",
+            "/triggers",
+            "/stunVulnerabilityMultipliers",
+            "/rootVulnerabilityMultipliers",
+            "/sleepVulnerabilityMultipliers",
+            "/paralysisVulnerabilityMultipliers",
+            "/cancelVulnerabilityMultiplier",
+            "/noStackingOrRefreshDuringLockout",
+            "/darkAvengerRankMapping"
+          ]
+        }
+      ],
+      "projectionStatus": "projected",
+      "supersededBy": [],
+      "affectedClasses": [
+        {
+          "classId": 6,
+          "resolvedFieldPointers": [
+            "/talents/2"
+          ]
+        }
+      ]
+    },
+    {
       "clauseId": "decision:182:warlord-focus-attack-auxiliary",
       "decision": 182,
       "approvalKind": "owner_approved",
@@ -817,7 +908,7 @@
           "pointer": "/talentSpecializations/esprit",
           "fields": [
             "/sourceId",
-            "/approvedTalentOffers/0",
+            "/approvedTalentOffers/4",
             "/naturalContributionMultiplier",
             "/stat",
             "/preserveNaturalRanksAndPredicates",
@@ -825,9 +916,16 @@
           ]
         }
       ],
-      "projectionStatus": "not_projected",
+      "projectionStatus": "projected",
       "supersededBy": [],
-      "affectedClasses": []
+      "affectedClasses": [
+        {
+          "classId": 93,
+          "resolvedFieldPointers": [
+            "/talentOffers/0/sourceSkillId"
+          ]
+        }
+      ]
     },
     {
       "clauseId": "decision:195:esprit-direct-offers",
@@ -857,12 +955,14 @@
         {
           "classId": 8,
           "resolvedFieldPointers": [
+            "/talentOffers/0/sourceSkillId",
             "/talents/0"
           ]
         },
         {
           "classId": 92,
           "resolvedFieldPointers": [
+            "/talentOffers/0/sourceSkillId",
             "/talents/2"
           ]
         }
@@ -5566,12 +5666,14 @@
         {
           "classId": 36,
           "resolvedFieldPointers": [
+            "/talentOffers/0/sourceSkillId",
             "/talents/1"
           ]
         },
         {
           "classId": 37,
           "resolvedFieldPointers": [
+            "/talentOffers/0/sourceSkillId",
             "/talents/1"
           ]
         }

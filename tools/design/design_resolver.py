@@ -458,6 +458,21 @@ def resolve_design(root):
         if symbol_slots:
             raise ValueError(f'class {cid} binds globally excluded Symbols: {sorted(symbol_slots)}')
     apply_tap_hold_cooldown_policy(nodes)
+    esprit = read(root, 'Shared/rogue-design.json')['talentSpecializations']['esprit']
+    for class_key, class_record in nodes.items():
+        class_record['talentOffers'] = []
+        for offer in esprit['approvedTalentOffers']:
+            if offer['classId'] != int(class_key):
+                continue
+            offer_decision = offer.get('decision', 291 if int(class_key) in (36, 37) else 195)
+            resolved_offer = {
+                'sourceSkillId': esprit['sourceId'],
+                'tier': offer['tier'],
+                'decision': offer_decision,
+            }
+            if 'inheritedFromClassId' in offer:
+                resolved_offer['inheritedFromClassId'] = offer['inheritedFromClassId']
+            class_record['talentOffers'].append(resolved_offer)
     with (root/'fighter-gear.tsv').open() as f:
         gear=list(csv.DictReader(f,delimiter='\t'))
     return {'tattoos':read(root, 'Shared/tattoo-catalog.json'),'sourceStats':source_skill_stats(root),'gear':gear,'classes':nodes,'skills':skills,'policy':policy,'performanceCast':dancer['sequence'],'passiveConversions':globals_['passiveConversions'],'counts':{'classes':len(nodes),'reviewed':sum(c['reviewed'] for c in nodes.values()),'sourceSkills':len(source['skills'])},'decision':globals_['symbolExclusion']['decision']}

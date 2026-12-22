@@ -711,6 +711,72 @@
         }
       ],
       "balanceStatus": "approved design; gameplay and runtime validation pending"
+    },
+    "sanctuaryEffect": {
+      "sourceId": 97,
+      "decisions": [
+        131,
+        132
+      ],
+      "approvedTalentClasses": [
+        5,
+        90
+      ],
+      "talentSelectedAtClassId": 5,
+      "inheritsWithoutReselectionAtClassId": 90,
+      "durationSeconds": 15,
+      "noStacking": true,
+      "noReductionAgainstApplyingTank": true,
+      "triggerSkills": [
+        "Hate",
+        "Vengeance"
+      ],
+      "independentPostTauntTimer": true,
+      "physicalDamageDealtReductionPercent": 23,
+      "magicalDamageDealtReductionPercent": 23,
+      "magicalReductionClassIds": [
+        90
+      ],
+      "balanceStatus": "approved design; gameplay and runtime validation pending"
+    },
+    "darkAvengerLionheart": {
+      "sourceId": 287,
+      "decision": 180,
+      "approvedTalentClasses": [
+        6
+      ],
+      "durationSeconds": 60,
+      "internalReuseSeconds": 900,
+      "additionalMpCost": 0,
+      "additionalSlot": false,
+      "triggers": [
+        "Hate",
+        "Vengeance"
+      ],
+      "stunVulnerabilityMultipliers": [
+        0.6,
+        0.4,
+        0.2
+      ],
+      "rootVulnerabilityMultipliers": [
+        0.6,
+        0.4,
+        0.2
+      ],
+      "sleepVulnerabilityMultipliers": [
+        0.6,
+        0.4,
+        0.2
+      ],
+      "paralysisVulnerabilityMultipliers": [
+        0.6,
+        0.4,
+        0.2
+      ],
+      "cancelVulnerabilityMultiplier": 0.9,
+      "noStackingOrRefreshDuringLockout": true,
+      "darkAvengerRankMapping": "separate adaptation; rank mapping remains pending",
+      "balanceStatus": "approved triggers and legacy magnitude; gameplay and runtime validation pending"
     }
   },
   "darkOverrides": {

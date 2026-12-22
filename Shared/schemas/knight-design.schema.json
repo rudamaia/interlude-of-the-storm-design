@@ -12,7 +12,9 @@
       "type": "object",
       "required": [
         "focusMindTalent",
-        "majestyBuff"
+        "majestyBuff",
+        "sanctuaryEffect",
+        "darkAvengerLionheart"
       ],
       "properties": {
         "focusMindTalent": {
@@ -181,6 +183,174 @@
             },
             "balanceStatus": {
               "const": "approved design; gameplay and runtime validation pending"
+            }
+          }
+        },
+        "sanctuaryEffect": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "sourceId",
+            "decisions",
+            "approvedTalentClasses",
+            "talentSelectedAtClassId",
+            "inheritsWithoutReselectionAtClassId",
+            "durationSeconds",
+            "noStacking",
+            "noReductionAgainstApplyingTank",
+            "triggerSkills",
+            "independentPostTauntTimer",
+            "physicalDamageDealtReductionPercent",
+            "magicalDamageDealtReductionPercent",
+            "magicalReductionClassIds",
+            "balanceStatus"
+          ],
+          "properties": {
+            "sourceId": {
+              "const": 97
+            },
+            "decisions": {
+              "const": [
+                131,
+                132
+              ]
+            },
+            "approvedTalentClasses": {
+              "const": [
+                5,
+                90
+              ]
+            },
+            "talentSelectedAtClassId": {
+              "const": 5
+            },
+            "inheritsWithoutReselectionAtClassId": {
+              "const": 90
+            },
+            "durationSeconds": {
+              "const": 15
+            },
+            "noStacking": {
+              "const": true
+            },
+            "noReductionAgainstApplyingTank": {
+              "const": true
+            },
+            "triggerSkills": {
+              "const": [
+                "Hate",
+                "Vengeance"
+              ]
+            },
+            "independentPostTauntTimer": {
+              "const": true
+            },
+            "physicalDamageDealtReductionPercent": {
+              "const": 23
+            },
+            "magicalDamageDealtReductionPercent": {
+              "const": 23
+            },
+            "magicalReductionClassIds": {
+              "const": [
+                90
+              ]
+            },
+            "balanceStatus": {
+              "const": "approved design; gameplay and runtime validation pending"
+            }
+          }
+        },
+        "darkAvengerLionheart": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "sourceId",
+            "decision",
+            "approvedTalentClasses",
+            "durationSeconds",
+            "internalReuseSeconds",
+            "additionalMpCost",
+            "additionalSlot",
+            "triggers",
+            "stunVulnerabilityMultipliers",
+            "rootVulnerabilityMultipliers",
+            "sleepVulnerabilityMultipliers",
+            "paralysisVulnerabilityMultipliers",
+            "cancelVulnerabilityMultiplier",
+            "noStackingOrRefreshDuringLockout",
+            "darkAvengerRankMapping",
+            "balanceStatus"
+          ],
+          "properties": {
+            "sourceId": {
+              "const": 287
+            },
+            "decision": {
+              "const": 180
+            },
+            "approvedTalentClasses": {
+              "const": [
+                6
+              ]
+            },
+            "durationSeconds": {
+              "const": 60
+            },
+            "internalReuseSeconds": {
+              "const": 900
+            },
+            "additionalMpCost": {
+              "const": 0
+            },
+            "additionalSlot": {
+              "const": false
+            },
+            "triggers": {
+              "const": [
+                "Hate",
+                "Vengeance"
+              ]
+            },
+            "stunVulnerabilityMultipliers": {
+              "const": [
+                0.6,
+                0.4,
+                0.2
+              ]
+            },
+            "rootVulnerabilityMultipliers": {
+              "const": [
+                0.6,
+                0.4,
+                0.2
+              ]
+            },
+            "sleepVulnerabilityMultipliers": {
+              "const": [
+                0.6,
+                0.4,
+                0.2
+              ]
+            },
+            "paralysisVulnerabilityMultipliers": {
+              "const": [
+                0.6,
+                0.4,
+                0.2
+              ]
+            },
+            "cancelVulnerabilityMultiplier": {
+              "const": 0.9
+            },
+            "noStackingOrRefreshDuringLockout": {
+              "const": true
+            },
+            "darkAvengerRankMapping": {
+              "const": "separate adaptation; rank mapping remains pending"
+            },
+            "balanceStatus": {
+              "const": "approved triggers and legacy magnitude; gameplay and runtime validation pending"
             }
           }
         }

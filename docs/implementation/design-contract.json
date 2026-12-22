@@ -8,17 +8,17 @@
     "runtimeValidation": "not_run",
     "runtimeExportable": false
   },
-  "designHashSha256": "b8770a3df5a04c4f59a13a303bd468350f7b832017d99d768bb6e4b748baf77f",
+  "designHashSha256": "eb2aff62ef397e471488495bde424867b36ec8ea3c0991a0a4fd7196581e4431",
   "coverage": {
     "classes": 89,
-    "resolvedFields": 2230,
-    "mappedFields": 2070,
-    "unmappedFields": 160,
-    "coveragePercent": 92.8,
+    "resolvedFields": 2235,
+    "mappedFields": 2077,
+    "unmappedFields": 158,
+    "coveragePercent": 92.9,
     "unmappedByFieldType": {
       "natural": 77,
       "slots": 78,
-      "talents": 5
+      "talents": 3
     }
   },
   "validatedSourceRecords": {
@@ -6568,6 +6568,39 @@
             ]
           }
         ],
+        "/talents/2": [
+          {
+            "id": "decision:131:sanctuary-paladin-talent",
+            "decision": 131,
+            "approvalKind": "owner_approved",
+            "resolvedOutputs": [
+              {
+                "pointerPattern": "/talents/*",
+                "sourceSkillIds": [
+                  97
+                ]
+              }
+            ],
+            "targets": [
+              {
+                "path": "Shared/knight-design.json",
+                "pointer": "/shared/sanctuaryEffect",
+                "fields": [
+                  "/sourceId",
+                  "/decisions",
+                  "/approvedTalentClasses",
+                  "/talentSelectedAtClassId",
+                  "/inheritsWithoutReselectionAtClassId",
+                  "/physicalDamageDealtReductionPercent",
+                  "/magicalDamageDealtReductionPercent",
+                  "/magicalReductionClassIds",
+                  "/triggerSkills",
+                  "/noReductionAgainstApplyingTank"
+                ]
+              }
+            ]
+          }
+        ],
         "/slots/0/id": [
           {
             "id": "decision:293:human-knight-power-strike-continuity",
@@ -7270,9 +7303,7 @@
           }
         ]
       },
-      "unmapped": [
-        "/talents/2"
-      ]
+      "unmapped": []
     },
     "6": {
       "mapped": {
@@ -7990,6 +8021,44 @@
             ]
           }
         ],
+        "/talents/2": [
+          {
+            "id": "decision:180:dark-avenger-lionheart-talent",
+            "decision": 180,
+            "approvalKind": "owner_approved",
+            "resolvedOutputs": [
+              {
+                "pointerPattern": "/talents/*",
+                "sourceSkillIds": [
+                  287
+                ]
+              }
+            ],
+            "targets": [
+              {
+                "path": "Shared/knight-design.json",
+                "pointer": "/shared/darkAvengerLionheart",
+                "fields": [
+                  "/sourceId",
+                  "/decision",
+                  "/approvedTalentClasses",
+                  "/durationSeconds",
+                  "/internalReuseSeconds",
+                  "/additionalMpCost",
+                  "/additionalSlot",
+                  "/triggers",
+                  "/stunVulnerabilityMultipliers",
+                  "/rootVulnerabilityMultipliers",
+                  "/sleepVulnerabilityMultipliers",
+                  "/paralysisVulnerabilityMultipliers",
+                  "/cancelVulnerabilityMultiplier",
+                  "/noStackingOrRefreshDuringLockout",
+                  "/darkAvengerRankMapping"
+                ]
+              }
+            ]
+          }
+        ],
         "/slots/4/id": [
           {
             "id": "decision:190:reflect-damage-active-buff",
@@ -8541,8 +8610,7 @@
         "/slots/0/id",
         "/slots/1/id",
         "/slots/2/id",
-        "/slots/3/id",
-        "/talents/2"
+        "/slots/3/id"
       ]
     },
     "7": {
@@ -11432,6 +11500,39 @@
                   "/retireOfferIds",
                   "/state",
                   "/preserveNaturalPassives"
+                ]
+              }
+            ]
+          }
+        ],
+        "/talentOffers/0/sourceSkillId": [
+          {
+            "id": "decision:195:esprit-direct-offers",
+            "decision": 195,
+            "approvalKind": "owner_approved",
+            "resolvedOutputs": [
+              {
+                "pointerPattern": "/talentOffers/*/sourceSkillId",
+                "sourceSkillIds": [
+                  171
+                ]
+              }
+            ],
+            "targets": [
+              {
+                "path": "Shared/rogue-design.json",
+                "pointer": "/talentSpecializations/esprit",
+                "fields": [
+                  "/sourceId",
+                  "/approvedTalentOffers/0",
+                  "/approvedTalentOffers/3",
+                  "/naturalContributionMultiplier",
+                  "/stat",
+                  "/legacyHpPer3Seconds",
+                  "/legacyMpPer3Seconds",
+                  "/preserveNaturalRanksAndPredicates",
+                  "/requiresRunning",
+                  "/balanceValidationPending"
                 ]
               }
             ]
@@ -47859,6 +47960,31 @@
             ]
           }
         ],
+        "/talentOffers/0/sourceSkillId": [
+          {
+            "id": "decision:291:esprit-dark-rogue-tier25-offers",
+            "decision": 291,
+            "approvalKind": "owner_delegated",
+            "resolvedOutputs": [
+              {
+                "pointerPattern": "/talentOffers/*/sourceSkillId",
+                "sourceSkillIds": [
+                  171
+                ]
+              }
+            ],
+            "targets": [
+              {
+                "path": "Shared/rogue-design.json",
+                "pointer": "/talentSpecializations/esprit",
+                "fields": [
+                  "/approvedTalentOffers/1",
+                  "/approvedTalentOffers/2"
+                ]
+              }
+            ]
+          }
+        ],
         "/slotInteractions/0/cooldownPolicy": [
           {
             "id": "decision:254:independent-tap-hold-cooldowns",
@@ -48628,6 +48754,31 @@
             "resolvedOutputs": [
               {
                 "pointerPattern": "/talents/*",
+                "sourceSkillIds": [
+                  171
+                ]
+              }
+            ],
+            "targets": [
+              {
+                "path": "Shared/rogue-design.json",
+                "pointer": "/talentSpecializations/esprit",
+                "fields": [
+                  "/approvedTalentOffers/1",
+                  "/approvedTalentOffers/2"
+                ]
+              }
+            ]
+          }
+        ],
+        "/talentOffers/0/sourceSkillId": [
+          {
+            "id": "decision:291:esprit-dark-rogue-tier25-offers",
+            "decision": 291,
+            "approvalKind": "owner_delegated",
+            "resolvedOutputs": [
+              {
+                "pointerPattern": "/talentOffers/*/sourceSkillId",
                 "sourceSkillIds": [
                   171
                 ]
@@ -67030,6 +67181,39 @@
             ]
           }
         ],
+        "/talentOffers/0/sourceSkillId": [
+          {
+            "id": "decision:195:esprit-direct-offers",
+            "decision": 195,
+            "approvalKind": "owner_approved",
+            "resolvedOutputs": [
+              {
+                "pointerPattern": "/talentOffers/*/sourceSkillId",
+                "sourceSkillIds": [
+                  171
+                ]
+              }
+            ],
+            "targets": [
+              {
+                "path": "Shared/rogue-design.json",
+                "pointer": "/talentSpecializations/esprit",
+                "fields": [
+                  "/sourceId",
+                  "/approvedTalentOffers/0",
+                  "/approvedTalentOffers/3",
+                  "/naturalContributionMultiplier",
+                  "/stat",
+                  "/legacyHpPer3Seconds",
+                  "/legacyMpPer3Seconds",
+                  "/preserveNaturalRanksAndPredicates",
+                  "/requiresRunning",
+                  "/balanceValidationPending"
+                ]
+              }
+            ]
+          }
+        ],
         "/slots/0/id": [
           {
             "id": "decision:298:hawkeye-sagittarius-pain-and-snipe-slots",
@@ -69099,6 +69283,35 @@
                   "/choices",
                   "/decisions",
                   "/status"
+                ]
+              }
+            ]
+          }
+        ],
+        "/talentOffers/0/sourceSkillId": [
+          {
+            "id": "decision:195:esprit-adventurer-inherited-offer",
+            "decision": 195,
+            "approvalKind": "owner_approved",
+            "resolvedOutputs": [
+              {
+                "pointerPattern": "/talentOffers/*/sourceSkillId",
+                "sourceSkillIds": [
+                  171
+                ]
+              }
+            ],
+            "targets": [
+              {
+                "path": "Shared/rogue-design.json",
+                "pointer": "/talentSpecializations/esprit",
+                "fields": [
+                  "/sourceId",
+                  "/approvedTalentOffers/4",
+                  "/naturalContributionMultiplier",
+                  "/stat",
+                  "/preserveNaturalRanksAndPredicates",
+                  "/requiresRunning"
                 ]
               }
             ]
@@ -122956,7 +123169,8 @@
             "extraSkillCastRangeFromTalentSpecialization": false
           }
         ],
-        "slotInteractions": []
+        "slotInteractions": [],
+        "talentOffers": []
       },
       "1": {
         "name": "Warrior",
@@ -123804,7 +124018,8 @@
             "extraSkillCastRangeFromTalentSpecialization": false
           }
         ],
-        "slotInteractions": []
+        "slotInteractions": [],
+        "talentOffers": []
       },
       "2": {
         "name": "Gladiator",
@@ -126847,7 +127062,8 @@
             "extraSkillCastRangeFromTalentSpecialization": false
           }
         ],
-        "slotInteractions": []
+        "slotInteractions": [],
+        "talentOffers": []
       },
       "3": {
         "name": "Warlord",
@@ -128808,7 +129024,8 @@
             "extraSkillCastRangeFromTalentSpecialization": false
           }
         ],
-        "slotInteractions": []
+        "slotInteractions": [],
+        "talentOffers": []
       },
       "4": {
         "name": "Human Knight",
@@ -129576,7 +129793,8 @@
             "extraSkillCastRangeFromTalentSpecialization": false
           }
         ],
-        "slotInteractions": []
+        "slotInteractions": [],
+        "talentOffers": []
       },
       "5": {
         "name": "Paladin",
@@ -132220,7 +132438,8 @@
             "cooldownPolicy": "independent",
             "decision": 254
           }
-        ]
+        ],
+        "talentOffers": []
       },
       "6": {
         "name": "Dark Avenger",
@@ -134734,7 +134953,8 @@
             "extraSkillCastRangeFromTalentSpecialization": false
           }
         ],
-        "slotInteractions": []
+        "slotInteractions": [],
+        "talentOffers": []
       },
       "7": {
         "name": "Rogue",
@@ -135558,7 +135778,8 @@
             "cooldownPolicy": "independent",
             "decision": 254
           }
-        ]
+        ],
+        "talentOffers": []
       },
       "8": {
         "name": "Treasure Hunter",
@@ -137443,7 +137664,14 @@
             "extraSkillCastRangeFromTalentSpecialization": false
           }
         ],
-        "slotInteractions": []
+        "slotInteractions": [],
+        "talentOffers": [
+          {
+            "sourceSkillId": 171,
+            "tier": 25,
+            "decision": 195
+          }
+        ]
       },
       "9": {
         "name": "Hawkeye",
@@ -139211,7 +139439,8 @@
             "cooldownPolicy": "independent",
             "decision": 254
           }
-        ]
+        ],
+        "talentOffers": []
       },
       "10": {
         "name": "Mage",
@@ -139623,7 +139852,8 @@
             "extraSkillCastRangeFromTalentSpecialization": false
           }
         ],
-        "slotInteractions": []
+        "slotInteractions": [],
+        "talentOffers": []
       },
       "11": {
         "name": "Wizard",
@@ -140432,7 +140662,8 @@
             "extraSkillCastRangeFromTalentSpecialization": false
           }
         ],
-        "slotInteractions": []
+        "slotInteractions": [],
+        "talentOffers": []
       },
       "12": {
         "name": "Sorcerer",
@@ -142724,7 +142955,8 @@
             "extraSkillCastRangeFromTalentSpecialization": false
           }
         ],
-        "slotInteractions": []
+        "slotInteractions": [],
+        "talentOffers": []
       },
       "13": {
         "name": "Necromancer",
@@ -145478,7 +145710,8 @@
             "extraSkillCastRangeFromTalentSpecialization": false
           }
         ],
-        "slotInteractions": []
+        "slotInteractions": [],
+        "talentOffers": []
       },
       "14": {
         "name": "Warlock",
@@ -147584,7 +147817,8 @@
             "extraSkillCastRangeFromTalentSpecialization": false
           }
         ],
-        "slotInteractions": []
+        "slotInteractions": [],
+        "talentOffers": []
       },
       "15": {
         "name": "Cleric",
@@ -148381,7 +148615,8 @@
             "extraSkillCastRangeFromTalentSpecialization": false
           }
         ],
-        "slotInteractions": []
+        "slotInteractions": [],
+        "talentOffers": []
       },
       "16": {
         "name": "Bishop",
@@ -151411,7 +151646,8 @@
             "extraSkillCastRangeFromTalentSpecialization": false
           }
         ],
-        "slotInteractions": []
+        "slotInteractions": [],
+        "talentOffers": []
       },
       "17": {
         "name": "Prophet",
@@ -153403,7 +153639,8 @@
             "extraSkillCastRangeFromTalentSpecialization": false
           }
         ],
-        "slotInteractions": []
+        "slotInteractions": [],
+        "talentOffers": []
       },
       "18": {
         "name": "Elven Fighter",
@@ -153948,7 +154185,8 @@
             "extraSkillCastRangeFromTalentSpecialization": false
           }
         ],
-        "slotInteractions": []
+        "slotInteractions": [],
+        "talentOffers": []
       },
       "19": {
         "name": "Elven Knight",
@@ -154715,7 +154953,8 @@
             "extraSkillCastRangeFromTalentSpecialization": false
           }
         ],
-        "slotInteractions": []
+        "slotInteractions": [],
+        "talentOffers": []
       },
       "20": {
         "name": "Temple Knight",
@@ -157172,7 +157411,8 @@
             "cooldownPolicy": "independent",
             "decision": 254
           }
-        ]
+        ],
+        "talentOffers": []
       },
       "21": {
         "name": "Swordsinger",
@@ -158787,7 +159027,8 @@
             "cooldownPolicy": "independent",
             "decision": 254
           }
-        ]
+        ],
+        "talentOffers": []
       },
       "22": {
         "name": "Elven Scout",
@@ -159824,7 +160065,8 @@
             "cooldownPolicy": "independent",
             "decision": 254
           }
-        ]
+        ],
+        "talentOffers": []
       },
       "23": {
         "name": "Plains Walker",
@@ -162142,7 +162384,8 @@
             "cooldownPolicy": "independent",
             "decision": 254
           }
-        ]
+        ],
+        "talentOffers": []
       },
       "24": {
         "name": "Silver Ranger",
@@ -164415,7 +164658,8 @@
             "cooldownPolicy": "independent",
             "decision": 254
           }
-        ]
+        ],
+        "talentOffers": []
       },
       "25": {
         "name": "Elven Mage",
@@ -164815,7 +165059,8 @@
             "extraSkillCastRangeFromTalentSpecialization": false
           }
         ],
-        "slotInteractions": []
+        "slotInteractions": [],
+        "talentOffers": []
       },
       "26": {
         "name": "Elven Wizard",
@@ -165582,7 +165827,8 @@
             "extraSkillCastRangeFromTalentSpecialization": false
           }
         ],
-        "slotInteractions": []
+        "slotInteractions": [],
+        "talentOffers": []
       },
       "27": {
         "name": "Spellsinger",
@@ -168204,7 +168450,8 @@
             "extraSkillCastRangeFromTalentSpecialization": false
           }
         ],
-        "slotInteractions": []
+        "slotInteractions": [],
+        "talentOffers": []
       },
       "28": {
         "name": "Elemental Summoner",
@@ -170340,7 +170587,8 @@
             "extraSkillCastRangeFromTalentSpecialization": false
           }
         ],
-        "slotInteractions": []
+        "slotInteractions": [],
+        "talentOffers": []
       },
       "29": {
         "name": "Oracle",
@@ -171167,7 +171415,8 @@
             "extraSkillCastRangeFromTalentSpecialization": false
           }
         ],
-        "slotInteractions": []
+        "slotInteractions": [],
+        "talentOffers": []
       },
       "30": {
         "name": "Elder",
@@ -173765,7 +174014,8 @@
             "extraSkillCastRangeFromTalentSpecialization": false
           }
         ],
-        "slotInteractions": []
+        "slotInteractions": [],
+        "talentOffers": []
       },
       "31": {
         "name": "Dark Fighter",
@@ -174308,7 +174558,8 @@
             "extraSkillCastRangeFromTalentSpecialization": false
           }
         ],
-        "slotInteractions": []
+        "slotInteractions": [],
+        "talentOffers": []
       },
       "32": {
         "name": "Palus Knight",
@@ -175088,7 +175339,8 @@
             "cooldownPolicy": "independent",
             "decision": 254
           }
-        ]
+        ],
+        "talentOffers": []
       },
       "33": {
         "name": "Shillien Knight",
@@ -178032,7 +178284,8 @@
             "cooldownPolicy": "independent",
             "decision": 254
           }
-        ]
+        ],
+        "talentOffers": []
       },
       "34": {
         "name": "Bladedancer",
@@ -179990,7 +180243,8 @@
             "cooldownPolicy": "independent",
             "decision": 254
           }
-        ]
+        ],
+        "talentOffers": []
       },
       "35": {
         "name": "Assassin",
@@ -180987,7 +181241,8 @@
             "cooldownPolicy": "independent",
             "decision": 254
           }
-        ]
+        ],
+        "talentOffers": []
       },
       "36": {
         "name": "Abyss Walker",
@@ -183612,6 +183867,13 @@
             "cooldownPolicy": "independent",
             "decision": 254
           }
+        ],
+        "talentOffers": [
+          {
+            "sourceSkillId": 171,
+            "tier": 25,
+            "decision": 291
+          }
         ]
       },
       "37": {
@@ -186071,6 +186333,13 @@
             "cooldownPolicy": "independent",
             "decision": 254
           }
+        ],
+        "talentOffers": [
+          {
+            "sourceSkillId": 171,
+            "tier": 25,
+            "decision": 291
+          }
         ]
       },
       "38": {
@@ -186483,7 +186752,8 @@
             "extraSkillCastRangeFromTalentSpecialization": false
           }
         ],
-        "slotInteractions": []
+        "slotInteractions": [],
+        "talentOffers": []
       },
       "39": {
         "name": "Dark Wizard",
@@ -187286,7 +187556,8 @@
             "extraSkillCastRangeFromTalentSpecialization": false
           }
         ],
-        "slotInteractions": []
+        "slotInteractions": [],
+        "talentOffers": []
       },
       "40": {
         "name": "Spellhowler",
@@ -189866,7 +190137,8 @@
             "extraSkillCastRangeFromTalentSpecialization": false
           }
         ],
-        "slotInteractions": []
+        "slotInteractions": [],
+        "talentOffers": []
       },
       "41": {
         "name": "Phantom Summoner",
@@ -192002,7 +192274,8 @@
             "extraSkillCastRangeFromTalentSpecialization": false
           }
         ],
-        "slotInteractions": []
+        "slotInteractions": [],
+        "talentOffers": []
       },
       "42": {
         "name": "Shillien Oracle",
@@ -192823,7 +193096,8 @@
             "extraSkillCastRangeFromTalentSpecialization": false
           }
         ],
-        "slotInteractions": []
+        "slotInteractions": [],
+        "talentOffers": []
       },
       "43": {
         "name": "Shillien Elder",
@@ -194917,7 +195191,8 @@
             "extraSkillCastRangeFromTalentSpecialization": false
           }
         ],
-        "slotInteractions": []
+        "slotInteractions": [],
+        "talentOffers": []
       },
       "44": {
         "name": "Orc Fighter",
@@ -195263,7 +195538,8 @@
             "extraSkillCastRangeFromTalentSpecialization": false
           }
         ],
-        "slotInteractions": []
+        "slotInteractions": [],
+        "talentOffers": []
       },
       "45": {
         "name": "Orc Raider",
@@ -196006,7 +196282,8 @@
             "extraSkillCastRangeFromTalentSpecialization": false
           }
         ],
-        "slotInteractions": []
+        "slotInteractions": [],
+        "talentOffers": []
       },
       "46": {
         "name": "Destroyer",
@@ -198256,7 +198533,8 @@
             "extraSkillCastRangeFromTalentSpecialization": false
           }
         ],
-        "slotInteractions": []
+        "slotInteractions": [],
+        "talentOffers": []
       },
       "47": {
         "name": "Orc Monk",
@@ -198777,7 +199055,8 @@
             "extraSkillCastRangeFromTalentSpecialization": false
           }
         ],
-        "slotInteractions": []
+        "slotInteractions": [],
+        "talentOffers": []
       },
       "48": {
         "name": "Tyrant",
@@ -200829,7 +201108,8 @@
             "extraSkillCastRangeFromTalentSpecialization": false
           }
         ],
-        "slotInteractions": []
+        "slotInteractions": [],
+        "talentOffers": []
       },
       "49": {
         "name": "Orc Mage",
@@ -201193,7 +201473,8 @@
             "extraSkillCastRangeFromTalentSpecialization": false
           }
         ],
-        "slotInteractions": []
+        "slotInteractions": [],
+        "talentOffers": []
       },
       "50": {
         "name": "Orc Shaman",
@@ -201888,7 +202169,8 @@
             "extraSkillCastRangeFromTalentSpecialization": false
           }
         ],
-        "slotInteractions": []
+        "slotInteractions": [],
+        "talentOffers": []
       },
       "51": {
         "name": "Overlord",
@@ -204534,7 +204816,8 @@
             "extraSkillCastRangeFromTalentSpecialization": false
           }
         ],
-        "slotInteractions": []
+        "slotInteractions": [],
+        "talentOffers": []
       },
       "52": {
         "name": "Warcryer",
@@ -206694,7 +206977,8 @@
             "extraSkillCastRangeFromTalentSpecialization": false
           }
         ],
-        "slotInteractions": []
+        "slotInteractions": [],
+        "talentOffers": []
       },
       "53": {
         "name": "Dwarven Fighter",
@@ -206938,7 +207222,8 @@
             "extraSkillCastRangeFromTalentSpecialization": false
           }
         ],
-        "slotInteractions": []
+        "slotInteractions": [],
+        "talentOffers": []
       },
       "54": {
         "name": "Scavenger",
@@ -207531,7 +207816,8 @@
             "extraSkillCastRangeFromTalentSpecialization": false
           }
         ],
-        "slotInteractions": []
+        "slotInteractions": [],
+        "talentOffers": []
       },
       "55": {
         "name": "Bounty Hunter",
@@ -209271,7 +209557,8 @@
             "extraSkillCastRangeFromTalentSpecialization": false
           }
         ],
-        "slotInteractions": []
+        "slotInteractions": [],
+        "talentOffers": []
       },
       "56": {
         "name": "Artisan",
@@ -209870,7 +210157,8 @@
             "extraSkillCastRangeFromTalentSpecialization": false
           }
         ],
-        "slotInteractions": []
+        "slotInteractions": [],
+        "talentOffers": []
       },
       "57": {
         "name": "Warsmith",
@@ -211664,7 +211952,8 @@
             "extraSkillCastRangeFromTalentSpecialization": false
           }
         ],
-        "slotInteractions": []
+        "slotInteractions": [],
+        "talentOffers": []
       },
       "88": {
         "name": "Duelist",
@@ -212003,7 +212292,8 @@
             "cooldownPolicy": "independent",
             "decision": 254
           }
-        ]
+        ],
+        "talentOffers": []
       },
       "89": {
         "name": "Dreadnought",
@@ -212321,7 +212611,8 @@
             "extraSkillCastRangeFromTalentSpecialization": false
           }
         ],
-        "slotInteractions": []
+        "slotInteractions": [],
+        "talentOffers": []
       },
       "90": {
         "name": "Phoenix Knight",
@@ -212654,7 +212945,8 @@
             "cooldownPolicy": "independent",
             "decision": 254
           }
-        ]
+        ],
+        "talentOffers": []
       },
       "91": {
         "name": "Hell Knight",
@@ -212984,7 +213276,8 @@
             "cooldownPolicy": "independent",
             "decision": 254
           }
-        ]
+        ],
+        "talentOffers": []
       },
       "92": {
         "name": "Sagittarius",
@@ -213384,6 +213677,13 @@
             "cooldownPolicy": "independent",
             "decision": 254
           }
+        ],
+        "talentOffers": [
+          {
+            "sourceSkillId": 171,
+            "tier": 35,
+            "decision": 195
+          }
         ]
       },
       "93": {
@@ -213686,7 +213986,15 @@
             "extraSkillCastRangeFromTalentSpecialization": false
           }
         ],
-        "slotInteractions": []
+        "slotInteractions": [],
+        "talentOffers": [
+          {
+            "sourceSkillId": 171,
+            "tier": 25,
+            "decision": 195,
+            "inheritedFromClassId": 8
+          }
+        ]
       },
       "94": {
         "name": "Archmage",
@@ -213825,7 +214133,8 @@
             "extraSkillCastRangeFromTalentSpecialization": false
           }
         ],
-        "slotInteractions": []
+        "slotInteractions": [],
+        "talentOffers": []
       },
       "95": {
         "name": "Soultaker",
@@ -213994,7 +214303,8 @@
             "extraSkillCastRangeFromTalentSpecialization": false
           }
         ],
-        "slotInteractions": []
+        "slotInteractions": [],
+        "talentOffers": []
       },
       "96": {
         "name": "Arcana Lord",
@@ -214151,7 +214461,8 @@
             "extraSkillCastRangeFromTalentSpecialization": false
           }
         ],
-        "slotInteractions": []
+        "slotInteractions": [],
+        "talentOffers": []
       },
       "97": {
         "name": "Cardinal",
@@ -214326,7 +214637,8 @@
             "extraSkillCastRangeFromTalentSpecialization": false
           }
         ],
-        "slotInteractions": []
+        "slotInteractions": [],
+        "talentOffers": []
       },
       "98": {
         "name": "Hierophant",
@@ -214489,7 +214801,8 @@
             "extraSkillCastRangeFromTalentSpecialization": false
           }
         ],
-        "slotInteractions": []
+        "slotInteractions": [],
+        "talentOffers": []
       },
       "99": {
         "name": "Eva's Templar",
@@ -214862,7 +215175,8 @@
             "cooldownPolicy": "independent",
             "decision": 254
           }
-        ]
+        ],
+        "talentOffers": []
       },
       "100": {
         "name": "Sword Muse",
@@ -215292,7 +215606,8 @@
             "cooldownPolicy": "independent",
             "decision": 254
           }
-        ]
+        ],
+        "talentOffers": []
       },
       "101": {
         "name": "Wind Rider",
@@ -215694,7 +216009,8 @@
             "cooldownPolicy": "independent",
             "decision": 254
           }
-        ]
+        ],
+        "talentOffers": []
       },
       "102": {
         "name": "Moonlight Sentinel",
@@ -216152,7 +216468,8 @@
             "cooldownPolicy": "independent",
             "decision": 254
           }
-        ]
+        ],
+        "talentOffers": []
       },
       "103": {
         "name": "Mystic Muse",
@@ -216297,7 +216614,8 @@
             "extraSkillCastRangeFromTalentSpecialization": false
           }
         ],
-        "slotInteractions": []
+        "slotInteractions": [],
+        "talentOffers": []
       },
       "104": {
         "name": "Elemental Master",
@@ -216448,7 +216766,8 @@
             "extraSkillCastRangeFromTalentSpecialization": false
           }
         ],
-        "slotInteractions": []
+        "slotInteractions": [],
+        "talentOffers": []
       },
       "105": {
         "name": "Eva Saint",
@@ -216605,7 +216924,8 @@
             "extraSkillCastRangeFromTalentSpecialization": false
           }
         ],
-        "slotInteractions": []
+        "slotInteractions": [],
+        "talentOffers": []
       },
       "106": {
         "name": "Shillien Templar",
@@ -216987,7 +217307,8 @@
             "cooldownPolicy": "independent",
             "decision": 254
           }
-        ]
+        ],
+        "talentOffers": []
       },
       "107": {
         "name": "Spectral Dancer",
@@ -217482,7 +217803,8 @@
             "cooldownPolicy": "independent",
             "decision": 254
           }
-        ]
+        ],
+        "talentOffers": []
       },
       "108": {
         "name": "Ghost Hunter",
@@ -217820,7 +218142,8 @@
             "cooldownPolicy": "independent",
             "decision": 254
           }
-        ]
+        ],
+        "talentOffers": []
       },
       "109": {
         "name": "Ghost Sentinel",
@@ -218243,7 +218566,8 @@
             "cooldownPolicy": "independent",
             "decision": 254
           }
-        ]
+        ],
+        "talentOffers": []
       },
       "110": {
         "name": "Storm Screamer",
@@ -218394,7 +218718,8 @@
             "extraSkillCastRangeFromTalentSpecialization": false
           }
         ],
-        "slotInteractions": []
+        "slotInteractions": [],
+        "talentOffers": []
       },
       "111": {
         "name": "Spectral Master",
@@ -218551,7 +218876,8 @@
             "extraSkillCastRangeFromTalentSpecialization": false
           }
         ],
-        "slotInteractions": []
+        "slotInteractions": [],
+        "talentOffers": []
       },
       "112": {
         "name": "Shillien Saint",
@@ -218702,7 +219028,8 @@
             "extraSkillCastRangeFromTalentSpecialization": false
           }
         ],
-        "slotInteractions": []
+        "slotInteractions": [],
+        "talentOffers": []
       },
       "113": {
         "name": "Titan",
@@ -218859,7 +219186,8 @@
             "extraSkillCastRangeFromTalentSpecialization": false
           }
         ],
-        "slotInteractions": []
+        "slotInteractions": [],
+        "talentOffers": []
       },
       "114": {
         "name": "Grand Khavatari",
@@ -219016,7 +219344,8 @@
             "extraSkillCastRangeFromTalentSpecialization": false
           }
         ],
-        "slotInteractions": []
+        "slotInteractions": [],
+        "talentOffers": []
       },
       "115": {
         "name": "Dominator",
@@ -219161,7 +219490,8 @@
             "extraSkillCastRangeFromTalentSpecialization": false
           }
         ],
-        "slotInteractions": []
+        "slotInteractions": [],
+        "talentOffers": []
       },
       "116": {
         "name": "Doomcryer",
@@ -219306,7 +219636,8 @@
             "extraSkillCastRangeFromTalentSpecialization": false
           }
         ],
-        "slotInteractions": []
+        "slotInteractions": [],
+        "talentOffers": []
       },
       "117": {
         "name": "Fortune Seeker",
@@ -219469,7 +219800,8 @@
             "extraSkillCastRangeFromTalentSpecialization": false
           }
         ],
-        "slotInteractions": []
+        "slotInteractions": [],
+        "talentOffers": []
       },
       "118": {
         "name": "Maestro",
@@ -219626,7 +219958,8 @@
             "extraSkillCastRangeFromTalentSpecialization": false
           }
         ],
-        "slotInteractions": []
+        "slotInteractions": [],
+        "talentOffers": []
       }
     },
     "skills": {

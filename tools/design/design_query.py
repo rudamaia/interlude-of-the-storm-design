@@ -92,6 +92,8 @@ def class_query(root, design, class_id, validated_clauses=None, selected_talent_
         add_field_refs(f'/armor/{index}', None)
     for index, source_id in enumerate(resolved.get('talents', [])):
         add_field_refs(f'/talents/{index}', source_id)
+    for index, offer in enumerate(resolved.get('talentOffers', [])):
+        add_field_refs(f'/talentOffers/{index}/sourceSkillId', offer['sourceSkillId'])
     for index, slot in enumerate(resolved.get('slots', [])):
         if slot.get('id') is not None:
             add_field_refs(f'/slots/{index}/id', slot['id'])

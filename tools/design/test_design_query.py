@@ -434,6 +434,14 @@ class DesignQueryTests(unittest.TestCase):
         for class_id, decisions in expected.items():
             with self.subTest(class_id=class_id):
                 query = self.query(class_id, ['171'])
+                offer = next(offer for offer in query['resolved']['talentOffers']
+                             if offer['sourceSkillId'] == 171)
+                self.assertEqual(offer['decision'], decisions)
+                if class_id == '93':
+                    self.assertEqual(offer['tier'], 25)
+                    self.assertEqual(offer['inheritedFromClassId'], 8)
+                    self.assertEqual(query['provenance']['resolvedFieldClauseRefs'][
+                        '/talentOffers/0/sourceSkillId'][0]['decision'], 195)
                 effect = next(effect for effect in query['build']['effects'] if effect['sourceSkillIds'] == [171])
                 self.assertEqual(effect['decision'], decisions)
                 self.assertEqual(effect['specialization']['naturalContributionMultiplier'], 2)

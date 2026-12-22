@@ -164,7 +164,7 @@ def validate_clause_index(root=ROOT, document=None):
             outputs = []
         if not outputs and not isinstance(clause.get('projectionNote'), str):
             errors.append(f'{cid}: an unprojected clause needs a projectionNote')
-        allowed_output_patterns = {'/natural/*', '/talents/*', '/selectedPassiveTalents/*', '/armor/*',
+        allowed_output_patterns = {'/natural/*', '/talents/*', '/talentOffers/*/sourceSkillId', '/selectedPassiveTalents/*', '/armor/*',
                                    '/slots/*/id', '/slots/*/sequenceIds/*',
                                    '/slotInteractions/*/cooldownPolicy',
                                    '/selectionConstraints/*/sourceSkillIds/*',

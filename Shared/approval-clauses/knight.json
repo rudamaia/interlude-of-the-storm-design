@@ -804,6 +804,123 @@
           ]
         }
       ]
+    },
+    {
+      "id": "decision:131:sanctuary-paladin-talent",
+      "decision": 131,
+      "approvalKind": "owner_approved",
+      "historyHeading": "131. Owner approved Sanctuary evolution: Paladin level-25 selected talent reduces physical damage dealt by affected enemies to allies by 23% (original C6 skill97 pAtk multiplier .77 adapted to outgoing physical damage). On promotion to Phoenix Knight at level30, the inherited selected talent automatically extends the same 23% reduction to magical damage. No additional talent selection, no reduction against applying tank. Hate/Vengeance triggers and independent post-taunt window remain as approved. Post-taunt duration not yet approved; do not assume proposed 3 seconds is binding.",
+      "scope": {
+        "classIds": [
+          5,
+          90
+        ],
+        "sourceSkillIds": [
+          97
+        ]
+      },
+      "targets": [
+        {
+          "path": "Shared/knight-design.json",
+          "pointer": "/shared/sanctuaryEffect",
+          "fields": [
+            "/sourceId",
+            "/decisions",
+            "/approvedTalentClasses",
+            "/talentSelectedAtClassId",
+            "/inheritsWithoutReselectionAtClassId",
+            "/physicalDamageDealtReductionPercent",
+            "/magicalDamageDealtReductionPercent",
+            "/magicalReductionClassIds",
+            "/triggerSkills",
+            "/noReductionAgainstApplyingTank"
+          ]
+        }
+      ],
+      "supersedes": [],
+      "resolvedOutputs": [
+        {
+          "pointerPattern": "/talents/*",
+          "sourceSkillIds": [
+            97
+          ]
+        }
+      ]
+    },
+    {
+      "id": "decision:132:sanctuary-duration",
+      "decision": 132,
+      "approvalKind": "owner_approved",
+      "historyHeading": "Decision 132 — Sanctuary duration (owner approved)",
+      "scope": {
+        "classIds": [
+          5,
+          90
+        ],
+        "sourceSkillIds": [
+          97
+        ]
+      },
+      "targets": [
+        {
+          "path": "Shared/knight-design.json",
+          "pointer": "/shared/sanctuaryEffect",
+          "fields": [
+            "/durationSeconds",
+            "/noStacking",
+            "/independentPostTauntTimer"
+          ]
+        }
+      ],
+      "supersedes": [],
+      "resolvedOutputs": [],
+      "projectionNote": "Sanctuary timer behavior is an effect interaction; duration and timer lifecycle are not resolved class talent or slot fields."
+    },
+    {
+      "id": "decision:180:dark-avenger-lionheart-talent",
+      "decision": 180,
+      "approvalKind": "owner_approved",
+      "historyHeading": "Decision 180 — Lionheart (owner approved)",
+      "scope": {
+        "classIds": [
+          6
+        ],
+        "sourceSkillIds": [
+          287
+        ]
+      },
+      "targets": [
+        {
+          "path": "Shared/knight-design.json",
+          "pointer": "/shared/darkAvengerLionheart",
+          "fields": [
+            "/sourceId",
+            "/decision",
+            "/approvedTalentClasses",
+            "/durationSeconds",
+            "/internalReuseSeconds",
+            "/additionalMpCost",
+            "/additionalSlot",
+            "/triggers",
+            "/stunVulnerabilityMultipliers",
+            "/rootVulnerabilityMultipliers",
+            "/sleepVulnerabilityMultipliers",
+            "/paralysisVulnerabilityMultipliers",
+            "/cancelVulnerabilityMultiplier",
+            "/noStackingOrRefreshDuringLockout",
+            "/darkAvengerRankMapping"
+          ]
+        }
+      ],
+      "supersedes": [],
+      "resolvedOutputs": [
+        {
+          "pointerPattern": "/talents/*",
+          "sourceSkillIds": [
+            287
+          ]
+        }
+      ]
     }
   ]
 }

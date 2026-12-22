@@ -51,7 +51,7 @@ def validate_core_source_records(root):
         for row_index, row in enumerate(rows):
             if str(row[0]) not in source['skills']:
                 errors.append(f'source-acquisitions class {class_key} row {row_index} has unknown skill {row[0]}')
-    for overlay_key in ('focusMindTalent', 'majestyBuff'):
+    for overlay_key in ('focusMindTalent', 'majestyBuff', 'sanctuaryEffect', 'darkAvengerLionheart'):
         overlay = knight_shared[overlay_key]
         if str(overlay['sourceId']) not in source['skills']:
             errors.append(f"knight-design {overlay_key} has unknown source skill {overlay['sourceId']}")

@@ -708,6 +708,12 @@
         {
           "classId": 92,
           "tier": 35
+        },
+        {
+          "classId": 93,
+          "tier": 25,
+          "inheritedFromClassId": 8,
+          "decision": 195
         }
       ],
       "naturalContributionMultiplier": 2,

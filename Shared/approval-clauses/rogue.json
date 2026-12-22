@@ -126,6 +126,12 @@
           "sourceSkillIds": [
             171
           ]
+        },
+        {
+          "pointerPattern": "/talentOffers/*/sourceSkillId",
+          "sourceSkillIds": [
+            171
+          ]
         }
       ]
     },
@@ -148,7 +154,7 @@
           "pointer": "/talentSpecializations/esprit",
           "fields": [
             "/sourceId",
-            "/approvedTalentOffers/0",
+            "/approvedTalentOffers/4",
             "/naturalContributionMultiplier",
             "/stat",
             "/preserveNaturalRanksAndPredicates",
@@ -160,6 +166,12 @@
       "resolvedOutputs": [
         {
           "pointerPattern": "/buildEffects/*/sourceSkillIds/*",
+          "sourceSkillIds": [
+            171
+          ]
+        },
+        {
+          "pointerPattern": "/talentOffers/*/sourceSkillId",
           "sourceSkillIds": [
             171
           ]
@@ -202,6 +214,12 @@
         },
         {
           "pointerPattern": "/talents/*",
+          "sourceSkillIds": [
+            171
+          ]
+        },
+        {
+          "pointerPattern": "/talentOffers/*/sourceSkillId",
           "sourceSkillIds": [
             171
           ]
