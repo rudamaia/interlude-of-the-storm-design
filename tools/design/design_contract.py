@@ -98,7 +98,6 @@ def build_contract(root=ROOT):
         'validatedSourceRecords': validate_core_source_records(root),
         'classFieldAuthority': fields,
         'blockers': [
-            'Four Dark Fighter starter action identities remain unprojected because decision 239 leaves exact bindings subject to Human binding reconciliation.',
             'Runtime entity mappings and implementation behavior are outside this design repository.',
             'Runtime validation has not been performed by this design repository.',
         ],

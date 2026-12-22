@@ -32,14 +32,15 @@ class DesignContractTests(unittest.TestCase):
             'classes': 89, 'acquisitionClasses': 89, 'rosterClasses': 27, 'sourceSkillIds': 602,
         })
         self.assertEqual(len(contract['resolvedDesign']['classes']), 89)
-        self.assertEqual(contract['readiness']['approvalProjection'], 'partial')
+        self.assertEqual(contract['readiness']['approvalProjection'], 'complete')
         self.assertFalse(contract['readiness']['runtimeExportable'])
         self.assertEqual(contract['coverage']['resolvedFields'], 2235)
-        self.assertEqual(contract['coverage']['mappedFields'], 2231)
-        self.assertEqual(contract['coverage']['unmappedFields'], 4)
-        self.assertIn('decision 239 leaves exact bindings subject to Human binding reconciliation',
-                      contract['blockers'][0])
-        self.assertTrue(any(fields['unmapped'] for fields in contract['classFieldAuthority'].values()))
+        self.assertEqual(contract['coverage']['mappedFields'], 2235)
+        self.assertEqual(contract['coverage']['unmappedFields'], 0)
+        self.assertFalse(any(fields['unmapped'] for fields in contract['classFieldAuthority'].values()))
+        for index in range(4):
+            self.assertEqual(contract['classFieldAuthority']['31']['mapped'][f'/slots/{index}/id'],
+                             ['decision:305:dark-fighter-starter-bindings'])
         self.assertTrue(all(fields['mapped'] or fields['unmapped']
                             for fields in contract['classFieldAuthority'].values()))
 

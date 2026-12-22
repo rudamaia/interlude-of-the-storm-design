@@ -31,15 +31,16 @@ class DesignQueryTests(unittest.TestCase):
                                  'Shared/source-acquisitions.json')
                 self.assertIn('does not authorize', query['provenance']['sourceAcquisition']['meaning'])
 
-    def test_query_reports_partial_field_authority_coverage_without_guessing_status(self):
+    def test_dark_starter_projects_owner_approved_bindings(self):
         query = self.query('31')
         coverage = query['provenance']['fieldCoverage']
-        self.assertEqual(coverage['status'], 'partial')
-        self.assertGreater(coverage['resolvedFieldCount'], 0)
-        self.assertEqual(coverage['resolvedFieldCount'],
-                         coverage['mappedFieldCount'] + len(coverage['unmappedFieldPointers']))
-        self.assertIn('/slots/', '\n'.join(coverage['unmappedFieldPointers']))
-        self.assertIn('does not infer approval', coverage['meaning'])
+        self.assertEqual(coverage['status'], 'complete_for_query_fields')
+        self.assertEqual(coverage['unmappedFieldPointers'], [])
+        self.assertEqual([(slot['key'], slot['id']) for slot in query['resolved']['slots']],
+                         [('Q', 3), ('Q', 16), ('Q', 56), ('W', 70)])
+        for index in range(4):
+            refs = query['provenance']['resolvedFieldClauseRefs'][f'/slots/{index}/id']
+            self.assertEqual([ref['decision'] for ref in refs], [305])
 
     def test_decision_149_maps_natural_passives_only_in_its_human_lineage(self):
         human_ids = ('0', '1', '2', '3', '4', '5', '6', '7', '8', '9', '88', '89', '90', '91', '92', '93')

@@ -11,11 +11,11 @@ The comparison uses the resolved design from commit `295d2f6` as its baseline. R
 
 ## Final review scope
 
-The implemented trees are Human Fighter (16 reviewed stages), Dark Elf Fighter (11) and Elf Fighter (11). Use the [implementation contract](../implementation/design-contract.json) for exact ancestry, class deltas and field authority. The published wiki lists action identities with unprojected bindings separately from the key bar. For the current starter case, compare decision 239 with the [compatibility layout](../design/dark-fighter.md).
+The implemented trees are Human Fighter (16 reviewed stages), Dark Elf Fighter (11) and Elf Fighter (11). Use the [implementation contract](../implementation/design-contract.json) for exact ancestry, class deltas and field authority. The published wiki lists action identities with unprojected bindings separately from the key bar. Decision 305 confirms the [Dark Fighter starter layout](../design/dark-fighter.md) and closes its remaining binding review.
 
 ## Evidence and owner decisions
 
-- Dark Fighter starter bindings remain unresolved under decision 239.
+- Decision 305 closes the Dark Fighter starter bindings without changing the existing resolved kit.
 - The source-only classes await class design approval. Source scopes and review candidates supply evidence for that review.
 - Skill 1048 has an unresolved MP table. The [source evidence note](../research/c6-rank-table-evidence.md) records the pinned XML conflict and database comparisons.
 - Rank bounds in the pinned catalog establish acquisition coverage. They cannot authenticate retail formulas or reconcile later client and server extracts.

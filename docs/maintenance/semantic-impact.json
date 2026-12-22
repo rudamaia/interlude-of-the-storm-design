@@ -3,13 +3,13 @@
   "purpose": "reverse_semantic_impact_map_for_approval_clause_projections",
   "meaning": "Affected classes and fields are the class-query projections that matched a clause scope, source identity, and resolved output pointer. This map is navigational evidence, not a runtime dependency graph or proof that every target field authorizes every value.",
   "summary": {
-    "clauses": 109,
-    "projectedClauses": 106,
+    "clauses": 110,
+    "projectedClauses": 107,
     "unprojectedClauses": 0,
     "policyOnlyClauses": 2,
     "supersededClauses": 1,
     "affectedClasses": 89,
-    "resolvedClassFieldLinks": 2382
+    "resolvedClassFieldLinks": 2386
   },
   "clauses": [
     {
@@ -8860,6 +8860,40 @@
             "/slots/8/sequenceIds/2",
             "/slots/8/sequenceIds/3",
             "/slots/9/sequenceIds/0"
+          ]
+        }
+      ]
+    },
+    {
+      "clauseId": "decision:305:dark-fighter-starter-bindings",
+      "decision": 305,
+      "approvalKind": "owner_approved",
+      "targets": [
+        {
+          "path": "Shared/fighter-composition.json",
+          "pointer": "/templates/fighter",
+          "fields": [
+            "/slots"
+          ]
+        },
+        {
+          "path": "DarkFighter/classes.json",
+          "pointer": "/0",
+          "fields": [
+            "/skills/3"
+          ]
+        }
+      ],
+      "projectionStatus": "projected",
+      "supersededBy": [],
+      "affectedClasses": [
+        {
+          "classId": 31,
+          "resolvedFieldPointers": [
+            "/slots/0/id",
+            "/slots/1/id",
+            "/slots/2/id",
+            "/slots/3/id"
           ]
         }
       ]

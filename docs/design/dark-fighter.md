@@ -22,7 +22,7 @@ Use the [Palus Knight kits](../../DarkFighter/PALUS-KNIGHT.md) or [Assassin kits
 
 ## Level 1 · Dark Fighter (31)
 
-Decision 239 approves the starter action identities and leaves their exact bindings open. The layout below comes from the current compatibility roster. The generated progression and wiki list these action identities with their binding status.
+Decision 305 confirms the starter bindings for the action identities approved in decision 239.
 
 A weapon changes the opening attack. It never chooses the first job for you. A one-handed sword, blunt or greatsword gives **Q Power Strike (3)**. A dagger gives **Q Mortal Blow (16)**. A bow gives **Q Power Shot (56)**. A polearm relies on its multi-target basic and leaves Q empty. A shield is optional only with a one-handed sword or blunt.
 

@@ -938,3 +938,7 @@ If the caster cannot pay for the next song or dance segment, stop before that se
 ### Design tooling maintenance — shared composition and contract v2
 
 The [architecture guide](../architecture/design-data-architecture.md) records how existing decisions are composed and traced. This migration adds no gameplay approval.
+
+### Decision 305 — Dark Fighter starter bindings (owner approved)
+
+The owner confirms the current Dark Fighter starter layout. Q uses the shared Fighter weapon-specific attack template: Power Strike (3) for sword, blunt or greatsword, Mortal Blow (16) for dagger, and Power Shot (56) for bow. Polearm leaves Q empty. W casts Drain Health (70). This resolves the binding proposal in decision 239. Existing skill values, equipment predicates and passives retain their approved rules.

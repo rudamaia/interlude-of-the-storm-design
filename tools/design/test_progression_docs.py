@@ -18,13 +18,13 @@ class ProgressionDocsTests(unittest.TestCase):
         self.assertIn('**MOBA class milestone:** 1', base)
         self.assertNotIn('talent offer tier(s): 5', base)
 
-    def test_source_only_classes_and_unmapped_starter_bindings_are_not_granted(self):
+    def test_source_only_classes_and_approved_dark_starter_bindings(self):
         document = render(ROOT)
         self.assertIn('38 reviewed class records; 51 source-only class identities; 89 total source classes.', document)
         dark_starter = document.split('### Dark Fighter — class 31', 1)[1].split('\n### ', 1)[0]
-        self.assertIn('Unresolved binding: source skill Power Strike (ID 3)', dark_starter)
-        self.assertIn('Unresolved binding: source skill Drain Health (ID 70)', dark_starter)
-        self.assertNotIn('Q Power Strike (ID 3)', dark_starter)
+        self.assertIn('Q Power Strike (ID 3)', dark_starter)
+        self.assertIn('W Drain Health (ID 70)', dark_starter)
+        self.assertNotIn('Unresolved binding', dark_starter)
 
 
 if __name__ == '__main__':

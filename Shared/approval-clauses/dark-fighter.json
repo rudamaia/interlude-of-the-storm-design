@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "status": "migrated_delegated_active_kit_fields",
-  "scope": "Remaining Dark Fighter descendant active slots explicitly covered by the owner-delegated tree; excludes the starter bindings left unresolved by decision 239",
+  "scope": "Starter bindings approved by decision 305 and descendant active slots covered by the owner-delegated tree",
   "clauses": [
     {
       "id": "decision:94:dark-fighter-descendant-natural-passives",
@@ -56,6 +56,46 @@
         }
       ],
       "projectionNote": "Decision 94 delegates the complete Dark Fighter tree. The starter is excluded because decision 239 leaves its exact bindings subject to Human-binding reconciliation; descendant slots here correspond only to currently resolved fields that remain unmapped."
+    },
+    {
+      "id": "decision:305:dark-fighter-starter-bindings",
+      "decision": 305,
+      "approvalKind": "owner_approved",
+      "historyHeading": "Decision 305 — Dark Fighter starter bindings (owner approved)",
+      "scope": {
+        "classIds": [
+          31
+        ],
+        "sourceSkillIds": [
+          3,
+          16,
+          56,
+          70
+        ]
+      },
+      "targets": [
+        {
+          "path": "Shared/fighter-composition.json",
+          "pointer": "/templates/fighter",
+          "fields": [
+            "/slots"
+          ]
+        },
+        {
+          "path": "DarkFighter/classes.json",
+          "pointer": "/0",
+          "fields": [
+            "/skills/3"
+          ]
+        }
+      ],
+      "supersedes": [],
+      "resolvedOutputs": [
+        {
+          "pointerPattern": "/slots/*/id",
+          "sourceSkillIdsFromScope": true
+        }
+      ]
     }
   ]
 }

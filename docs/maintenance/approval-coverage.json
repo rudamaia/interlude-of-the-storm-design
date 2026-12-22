@@ -5,39 +5,12 @@
   "summary": {
     "classes": 89,
     "resolvedFields": 2235,
-    "mappedFields": 2231,
-    "unmappedFields": 4,
-    "coveragePercent": 99.8,
-    "unmappedByFieldType": {
-      "slots": 4
-    }
+    "mappedFields": 2235,
+    "unmappedFields": 0,
+    "coveragePercent": 100.0,
+    "unmappedByFieldType": {}
   },
-  "explicitUnmappedAuthority": [
-    {
-      "classId": 31,
-      "decision": 239,
-      "status": "exact_binding_reconciliation_pending",
-      "meaning": "Decision 239 lists the Dark Fighter starter actions and proposes Q/W/E/D bindings, but explicitly leaves the exact bindings subject to Human binding reconciliation.",
-      "fields": [
-        {
-          "pointer": "/slots/0/id",
-          "sourceSkillId": 3
-        },
-        {
-          "pointer": "/slots/1/id",
-          "sourceSkillId": 16
-        },
-        {
-          "pointer": "/slots/2/id",
-          "sourceSkillId": 56
-        },
-        {
-          "pointer": "/slots/3/id",
-          "sourceSkillId": 70
-        }
-      ]
-    }
-  ],
+  "explicitUnmappedAuthority": [],
   "classesById": [
     {
       "classId": 0,
@@ -260,13 +233,8 @@
       "classId": 31,
       "className": "Dark Fighter",
       "resolvedFieldCount": 25,
-      "mappedFieldCount": 21,
-      "unmappedFieldPointers": [
-        "/slots/0/id",
-        "/slots/1/id",
-        "/slots/2/id",
-        "/slots/3/id"
-      ]
+      "mappedFieldCount": 25,
+      "unmappedFieldPointers": []
     },
     {
       "classId": 32,

@@ -783,6 +783,50 @@
       ],
       "projectionNote": "Decision 94 delegates the complete Dark Fighter tree. The starter is excluded because decision 239 leaves its exact bindings subject to Human-binding reconciliation; descendant slots here correspond only to currently resolved fields that remain unmapped."
     },
+    "decision:305:dark-fighter-starter-bindings": {
+      "decision": 305,
+      "approvalKind": "owner_approved",
+      "historyHeading": "Decision 305 — Dark Fighter starter bindings (owner approved)",
+      "scope": {
+        "classIds": [
+          31
+        ],
+        "sourceSkillIds": [
+          3,
+          16,
+          56,
+          70
+        ]
+      },
+      "targets": [
+        {
+          "path": "Shared/fighter-composition.json",
+          "pointer": "/templates/fighter",
+          "fields": [
+            "/slots"
+          ]
+        },
+        {
+          "path": "DarkFighter/classes.json",
+          "pointer": "/0",
+          "fields": [
+            "/skills/3"
+          ]
+        }
+      ],
+      "supersedes": [],
+      "resolvedOutputs": [
+        {
+          "pointerPattern": "/slots/*/id",
+          "sourceSkillIds": [
+            3,
+            16,
+            56,
+            70
+          ]
+        }
+      ]
+    },
     "decision:296:elven-fighter-progression": {
       "decision": 296,
       "approvalKind": "owner_delegated",
@@ -6563,12 +6607,7 @@
         "/classes/31/slots/3"
       ],
       "slotsRemoved": [],
-      "unresolvedFields": [
-        "/slots/0/id",
-        "/slots/1/id",
-        "/slots/2/id",
-        "/slots/3/id"
-      ]
+      "unresolvedFields": []
     },
     "32": {
       "reviewedClassMilestone": 10,
@@ -7237,7 +7276,7 @@
   "contractId": "interlude-of-the-storm-design",
   "readiness": {
     "designResolution": "resolved",
-    "approvalProjection": "partial",
+    "approvalProjection": "complete",
     "implementationMapping": "not_defined",
     "runtimeValidation": "not_run",
     "runtimeExportable": false
@@ -7246,12 +7285,12 @@
   "coverage": {
     "classes": 89,
     "resolvedFields": 2235,
-    "mappedFields": 2231,
-    "unmappedFields": 4,
-    "coveragePercent": 99.8,
+    "mappedFields": 2235,
+    "unmappedFields": 0,
+    "coveragePercent": 100.0,
     "unmappedByFieldType": {
       "natural": 0,
-      "slots": 4,
+      "slots": 0,
       "talents": 0
     }
   },
@@ -9917,6 +9956,18 @@
         "/armor/0": [
           "decision:294:global-armor-eligibility"
         ],
+        "/slots/0/id": [
+          "decision:305:dark-fighter-starter-bindings"
+        ],
+        "/slots/1/id": [
+          "decision:305:dark-fighter-starter-bindings"
+        ],
+        "/slots/2/id": [
+          "decision:305:dark-fighter-starter-bindings"
+        ],
+        "/slots/3/id": [
+          "decision:305:dark-fighter-starter-bindings"
+        ],
         "/selectionConstraints/0/sourceSkillIds/0": [
           "decision:232:global-natural-only-wisdom-health"
         ],
@@ -9963,12 +10014,7 @@
           "decision:267:global-no-talent-range-amplification"
         ]
       },
-      "unmapped": [
-        "/slots/0/id",
-        "/slots/1/id",
-        "/slots/2/id",
-        "/slots/3/id"
-      ]
+      "unmapped": []
     },
     "32": {
       "mapped": {
@@ -14558,7 +14604,6 @@
     }
   },
   "blockers": [
-    "Four Dark Fighter starter action identities remain unprojected because decision 239 leaves exact bindings subject to Human binding reconciliation.",
     "Runtime entity mappings and implementation behavior are outside this design repository.",
     "Runtime validation has not been performed by this design repository."
   ],

@@ -34,7 +34,7 @@ See [START-HERE](docs/maintenance/START-HERE.md), the [architecture plan](docs/a
 
 - **Lineage:** Dark Fighter
 - **MOBA class milestone:** 1
-- **Active kit:** Unresolved binding: source skill Power Strike (ID 3) [Sword/Blunt/Greatsword]; Unresolved binding: source skill Mortal Blow (ID 16) [Dagger]; Unresolved binding: source skill Power Shot (ID 56) [Bow]; Unresolved binding: source skill Drain Health (ID 70)
+- **Active kit:** Q Power Strike (ID 3) [Sword/Blunt/Greatsword]; Q Mortal Blow (ID 16) [Dagger]; Q Power Shot (ID 56) [Bow]; W Drain Health (ID 70)
 - **Natural passives:** Weapon Mastery, Armor Mastery, Shadow Sense, Attack Aura, Defense Aura
 - **Talent choices:** none recorded
 - **Equipment:** Sword/Blunt/Greatsword/Polearm/Dagger/Bow; Light; shield optional.
