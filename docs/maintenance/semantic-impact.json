@@ -1324,7 +1324,7 @@
           "fields": [
             "/sourceId",
             "/ownerDecision",
-            "/originalRankPercent",
+            "/originalRankPercentRef",
             "/durationSeconds",
             "/reuseSeconds",
             "/selectedTalent",
@@ -8479,6 +8479,14 @@
             "/activationCost",
             "/preserveOriginalRanks"
           ]
+        },
+        {
+          "path": "Shared/self-buff-policy.json",
+          "pointer": "/fallbacks/415/magnitude",
+          "fields": [
+            "/unit",
+            "/inherit"
+          ]
         }
       ],
       "projectionStatus": "projected",
@@ -8557,6 +8565,14 @@
             "/noActivation",
             "/activationCost",
             "/preserveOriginalRanks"
+          ]
+        },
+        {
+          "path": "Shared/self-buff-policy.json",
+          "pointer": "/fallbacks/416/magnitude",
+          "fields": [
+            "/unit",
+            "/inherit"
           ]
         }
       ],

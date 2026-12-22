@@ -9,6 +9,7 @@ python3 tools/design/approval_coverage.py --check
 python3 tools/design/semantic_impact.py --check
 python3 tools/design/design_contract.py --check
 python3 tools/design/shared_registry.py --check
+python3 tools/design/source_family_views.py --check
 python3 tools/design/shared_fighter_reconciliation.py --check
 python3 tools/design/shared_fighter_review.py --check
 python3 tools/design/self_buff_policy.py
@@ -40,6 +41,7 @@ The `fighter_*` reference calculators still represent historical numerical model
 See the [architecture and v2 consumer guide](../../docs/architecture/design-data-architecture.md) for the flow diagram, source audit and focused queries. Regenerate projections after editing the owning records. Run the navigation index last.
 
 ```sh
+python3 tools/design/source_family_views.py --write
 python3 tools/design/approval_coverage.py --write
 python3 tools/design/semantic_impact.py --write
 python3 tools/design/design_contract.py --write

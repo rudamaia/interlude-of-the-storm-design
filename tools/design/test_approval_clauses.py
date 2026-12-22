@@ -20,7 +20,7 @@ class ApprovalClauseTests(unittest.TestCase):
         result = validate_clause_index(ROOT)
         self.assertEqual(result['validatedDecisions'], [2, 5, 6, 7, 9, 10, 14, 15, 17, 18, 19, 24, 25, 26, 34, 94, 131, 132, 149, 151, 172, 173, 180, 182, 187, 188, 190, 191, 193, 194, 195, 196, 200, 202, 203, 208, 210, 218, 226, 227, 231, 232, 234, 235, 237, 238, 239, 240, 241, 242, 244, 245, 246, 252, 253, 254, 258, 259, 260, 261, 262, 263, 264, 265, 266, 267, 268, 269, 270, 272, 273, 275, 277, 278, 279, 280, 285, 286, 287, 288, 289, 290, 291, 292, 293, 294, 296, 297, 298, 299, 300, 301, 302, 303, 304])
         self.assertEqual(result['clauses'], 109)
-        self.assertEqual(result['targets'], 129)
+        self.assertEqual(result['targets'], 131)
 
     def test_disjoint_skill_scopes_do_not_conflict(self):
         import json

@@ -79,6 +79,8 @@ class ContextIndexTests(unittest.TestCase):
             self.assertIn(target, refs)
             self.assertEqual(context['playableGrant'], 'not_resolved_by_navigation')
             self.assertTrue(context['sourceEvidence'])
+            self.assertIn('consumers', context)
+            self.assertGreater(context['consumers']['total'], 0)
             self.assertLess(len(json.dumps(context).encode()), 8000)
 
     def test_source_only_lookup_does_not_infer_approval(self):

@@ -1,0 +1,253 @@
+{
+  "dwarf": {
+    "status": "source-only; no playable grants",
+    "constraints": {
+      "canonicalIdentity": 256,
+      "independentTapHold": 254,
+      "talentUniqueness": 234,
+      "naturalOnlyWisdomHealth": 232
+    },
+    "pending": [
+      "Review Spoil and Sweep against MOBA economy",
+      "Review crafting and siege summons without assuming retail inventory or siege systems",
+      "Reuse compatible weapon and armor mechanics",
+      "Approve layouts and talents"
+    ],
+    "classIds": [
+      53,
+      54,
+      55,
+      56,
+      57,
+      117,
+      118
+    ]
+  },
+  "healer": {
+    "status": "source-only; no playable grants",
+    "reviewCandidates": [
+      329,
+      1011,
+      1012,
+      1013,
+      1015,
+      1016,
+      1018,
+      1027,
+      1216,
+      1217,
+      1218,
+      1219,
+      1254,
+      1258,
+      1335,
+      1355,
+      1357,
+      1397,
+      1401,
+      1402,
+      1409,
+      1410,
+      1428
+    ],
+    "constraints": {
+      "canonicalIdentity": 256,
+      "independentTapHold": 254,
+      "talentUniqueness": 234,
+      "naturalOnlyWisdomHealth": 232
+    },
+    "pending": [
+      "Define shared healing targeting and scaling",
+      "Review resurrection and death rules separately from Phoenix self-revival",
+      "Review MP recovery and dispel eligibility",
+      "Approve layouts and talents; runtime integration"
+    ],
+    "classIds": [
+      16,
+      30,
+      43,
+      97,
+      105,
+      112
+    ]
+  },
+  "summoner": {
+    "status": "source-only; no playable grants",
+    "reviewCandidates": [
+      10,
+      33,
+      67,
+      143,
+      435,
+      1111,
+      1126,
+      1127,
+      1128,
+      1139,
+      1140,
+      1141,
+      1144,
+      1145,
+      1146,
+      1225,
+      1226,
+      1227,
+      1228,
+      1262,
+      1276,
+      1277,
+      1278,
+      1279,
+      1280,
+      1281,
+      1299,
+      1300,
+      1301,
+      1328,
+      1329,
+      1330,
+      1331,
+      1332,
+      1333,
+      1346,
+      1347,
+      1348,
+      1349,
+      1380,
+      1403,
+      1406,
+      1407,
+      1408,
+      1424
+    ],
+    "constraints": {
+      "canonicalIdentity": 256,
+      "independentTapHold": 254,
+      "talentUniqueness": 234,
+      "naturalOnlyWisdomHealth": 232
+    },
+    "pending": [
+      "Define common servitor lifecycle and command rules; do not automatically inherit Panther or cubic contracts",
+      "Review summon replacement, capacity, resource costs and death behavior",
+      "Review racial summon effects and active layouts",
+      "Approve talents and runtime integration"
+    ],
+    "classIds": [
+      14,
+      28,
+      41,
+      96,
+      104,
+      111
+    ]
+  },
+  "support": {
+    "status": "source-only; no playable grants",
+    "reviewCandidates": [
+      1002,
+      1006,
+      1007,
+      1009,
+      1010,
+      1035,
+      1040,
+      1062,
+      1068,
+      1077,
+      1085,
+      1086,
+      1096,
+      1099,
+      1104,
+      1108,
+      1204,
+      1208,
+      1209,
+      1210,
+      1213,
+      1229,
+      1242,
+      1243,
+      1246,
+      1247,
+      1248,
+      1251,
+      1252,
+      1253,
+      1284,
+      1308,
+      1309,
+      1310,
+      1356,
+      1358,
+      1359,
+      1362,
+      1363,
+      1366,
+      1367,
+      1388,
+      1389,
+      1390,
+      1391,
+      1429
+    ],
+    "constraints": {
+      "canonicalIdentity": 256,
+      "independentTapHold": 254,
+      "talentUniqueness": 234,
+      "naturalOnlyWisdomHealth": 232
+    },
+    "pending": [
+      "Review buff effect families across different skill IDs without merging distinct source identities",
+      "Define ally targeting and party versus clan adaptations",
+      "Review stacking, refresh, dispel, costs and duration",
+      "Approve layouts and talents; runtime integration"
+    ],
+    "classIds": [
+      17,
+      50,
+      51,
+      52,
+      98,
+      115,
+      116
+    ]
+  },
+  "mystic": {
+    "status": "source-only candidate design; no new gameplay grants",
+    "globalRules": {
+      "talentUniqueness": 234,
+      "naturalOnlyWisdomHealth": 232,
+      "independentTapHold": 254,
+      "canonicalSkillIdentity": 256
+    },
+    "pending": [
+      "Review Orc Shaman under support rather than wizard progression",
+      "Review magic range and cast mechanics; no numeric range approved here",
+      "Approve active layouts and talents"
+    ],
+    "groups": {
+      "starter": [
+        10,
+        25,
+        38,
+        49
+      ],
+      "wizard": [
+        11,
+        26,
+        39
+      ],
+      "nuker": [
+        12,
+        13,
+        27,
+        40,
+        94,
+        95,
+        103,
+        110
+      ]
+    }
+  }
+}

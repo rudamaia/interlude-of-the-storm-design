@@ -232,17 +232,37 @@
                     },
                     "source": {
                       "type": "string"
+                    },
+                    "sourceRankPAtkMultiplierRef": {
+                      "type": "object",
+                      "properties": {
+                        "sourceId": {
+                          "const": 78
+                        },
+                        "table": {
+                          "const": "#pAtk"
+                        },
+                        "transform": {
+                          "const": "identityNumber"
+                        }
+                      },
+                      "required": [
+                        "sourceId",
+                        "table",
+                        "transform"
+                      ],
+                      "additionalProperties": false
                     }
                   },
                   "required": [
                     "sourceId",
                     "ownerDecision",
-                    "sourceRankPAtkMultiplier",
                     "sourceDurationSeconds",
                     "sourceReuseSeconds",
                     "activeClassIds",
                     "specialDuelistDecision",
-                    "source"
+                    "source",
+                    "sourceRankPAtkMultiplierRef"
                   ],
                   "additionalProperties": false
                 },
@@ -281,18 +301,38 @@
                     },
                     "originalCostPreserved": {
                       "type": "boolean"
+                    },
+                    "originalRankPercentRef": {
+                      "type": "object",
+                      "properties": {
+                        "sourceId": {
+                          "const": 86
+                        },
+                        "table": {
+                          "const": "#power"
+                        },
+                        "transform": {
+                          "const": "identityInteger"
+                        }
+                      },
+                      "required": [
+                        "sourceId",
+                        "table",
+                        "transform"
+                      ],
+                      "additionalProperties": false
                     }
                   },
                   "required": [
                     "sourceId",
                     "ownerDecision",
-                    "originalRankPercent",
                     "durationSeconds",
                     "reuseSeconds",
                     "selectedTalent",
                     "activeClassIds",
                     "auxiliaryKey",
-                    "originalCostPreserved"
+                    "originalCostPreserved",
+                    "originalRankPercentRef"
                   ],
                   "additionalProperties": false
                 },
@@ -2384,30 +2424,7 @@
                   "type": "string"
                 },
                 "magnitude": {
-                  "type": "object",
-                  "properties": {
-                    "unit": {
-                      "type": "string"
-                    },
-                    "ranks": {
-                      "type": "array",
-                      "items": {
-                        "type": "integer"
-                      }
-                    },
-                    "legacy": {
-                      "type": "array",
-                      "items": {
-                        "type": "integer"
-                      }
-                    }
-                  },
-                  "required": [
-                    "unit",
-                    "ranks",
-                    "legacy"
-                  ],
-                  "additionalProperties": false
+                  "$ref": "#/$defs/sourcePercentMagnitude"
                 },
                 "reason": {
                   "type": "string"
@@ -2528,30 +2545,7 @@
                   "type": "string"
                 },
                 "magnitude": {
-                  "type": "object",
-                  "properties": {
-                    "unit": {
-                      "type": "string"
-                    },
-                    "ranks": {
-                      "type": "array",
-                      "items": {
-                        "type": "integer"
-                      }
-                    },
-                    "legacy": {
-                      "type": "array",
-                      "items": {
-                        "type": "integer"
-                      }
-                    }
-                  },
-                  "required": [
-                    "unit",
-                    "ranks",
-                    "legacy"
-                  ],
-                  "additionalProperties": false
+                  "$ref": "#/$defs/sourcePercentMagnitude"
                 },
                 "reason": {
                   "type": "string"
@@ -3796,7 +3790,10 @@
               "type": "string"
             },
             "transform": {
-              "const": "multiplierToPercentBonus"
+              "enum": [
+                "multiplierToPercentBonus",
+                "rateToPercentReduction"
+              ]
             }
           },
           "required": [

@@ -649,12 +649,11 @@
           "id": 303,
           "name": "Soul of Sagittarius",
           "stat": "maxMp",
-          "multipliers": [
-            1.1,
-            1.15,
-            1.2,
-            1.25
-          ],
+          "sourceTableRef": {
+            "sourceId": 303,
+            "sourceFile": "Reference/interlude-c6/skills/0300-0399.json",
+            "table": "#mp"
+          },
           "originalHpCost": [
             185,
             271,
@@ -670,11 +669,6 @@
           "id": 415,
           "name": "Spirit of Sagittarius",
           "stat": "PhysicalMpConsumeRate",
-          "multipliers": [
-            0.9,
-            0.8,
-            0.7
-          ],
           "originalMpCost": [
             27,
             31,
@@ -683,7 +677,8 @@
           "originalDurationSeconds": 1200,
           "originalCooldownSeconds": 180,
           "originalCastSeconds": 2,
-          "activationCost": 0
+          "activationCost": 0,
+          "magnitudeRef": "Shared/self-buff-policy.json#/fallbacks/415/magnitude"
         }
       ],
       "preserveSourceRankEligibility": true,
@@ -835,12 +830,8 @@
       ],
       "approvedEffect": {
         "stat": "pReuse",
-        "multipliers": [
-          0.9,
-          0.8,
-          0.7
-        ],
-        "scope": "physical skill reuse only"
+        "scope": "physical skill reuse only",
+        "magnitudeRef": "Shared/self-buff-policy.json#/fallbacks/416/magnitude"
       },
       "operation": "natural_passive",
       "activationCost": 0,

@@ -60,10 +60,11 @@
       "warCry": {
         "sourceId": 78,
         "ownerDecision": 24,
-        "sourceRankPAtkMultiplier": [
-          1.2,
-          1.25
-        ],
+        "sourceRankPAtkMultiplierRef": {
+          "sourceId": 78,
+          "table": "#pAtk",
+          "transform": "identityNumber"
+        },
         "sourceDurationSeconds": 60,
         "sourceReuseSeconds": 180,
         "activeClassIds": [
@@ -76,11 +77,11 @@
       "reflectDamage": {
         "sourceId": 86,
         "ownerDecision": 190,
-        "originalRankPercent": [
-          10,
-          15,
-          20
-        ],
+        "originalRankPercentRef": {
+          "sourceId": 86,
+          "table": "#power",
+          "transform": "identityInteger"
+        },
         "durationSeconds": 60,
         "reuseSeconds": 90,
         "selectedTalent": true,
@@ -1625,16 +1626,11 @@
       "gate": "natural",
       "magnitude": {
         "unit": "percent physical skill MP cost reduction",
-        "ranks": [
-          10,
-          20,
-          30
-        ],
-        "legacy": [
-          10,
-          20,
-          30
-        ]
+        "inherit": {
+          "sourceId": 415,
+          "table": "#MpConsumeRate",
+          "transform": "rateToPercentReduction"
+        }
       },
       "reason": "Generic resource efficiency; Clarity/Champion equivalents; preserve physical-only predicate.",
       "sourceEligibleClassIds": [
@@ -1683,16 +1679,11 @@
       "gate": "natural",
       "magnitude": {
         "unit": "percent physical reuse reduction",
-        "ranks": [
-          10,
-          20,
-          30
-        ],
-        "legacy": [
-          10,
-          20,
-          30
-        ]
+        "inherit": {
+          "sourceId": 416,
+          "table": "#pReuseRate",
+          "transform": "rateToPercentReduction"
+        }
       },
       "reason": "Same family as Song of Renewal/Champion physical reuse; preserve physical-only predicate.",
       "sourceEligibleClassIds": [

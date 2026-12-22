@@ -229,6 +229,19 @@ def skill_query(root, skill_id, class_id=None, rank=None, *, design=None, projec
         'conditionalEffectsIfTalentSelected': conditional_effects,
         'approvalClauseIds': sorted(set(clause_ids)),
     }
+    # Keep source eligibility and resolved class presence side by side. These
+    # are factual deltas only; they do not interpret absence as rejection.
+    source_acquired = bool(rows)
+    resolved_presence = natural or talent or offered or bool(actions)
+    result['sourceDelta'] = {
+        'sourceAcquiredInAncestry': source_acquired,
+        'resolvedNatural': natural,
+        'resolvedTalent': talent,
+        'resolvedTalentOffer': offered,
+        'resolvedAction': bool(actions),
+        'sourceAcquisitionWithoutResolvedPresence': source_acquired and not resolved_presence,
+        'meaning': 'Presence differences are descriptive; source acquisition does not authorize a grant and absence does not establish rejection.',
+    }
     if not resolved.get('reviewed'):
         result['limits'] = 'Class record is unreviewed; its resolved fields are shown for navigation and are not a playable grant.'
     output['resolvedClass'] = result

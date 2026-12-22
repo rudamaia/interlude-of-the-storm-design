@@ -6,8 +6,8 @@ Start with one skill or class. Use the [authority map](../maintenance/authority-
 
 ```sh
 python3 tools/design/skill_query.py --skill-id 96 --class-id 7 --rank 1
-python3 tools/design/design_query.py --class-id 106 --include-timeline
-python3 tools/design/skill_source.py audit
+python3 tools/design/design_query.py --class-id 106 --include-timeline --compact
+python3 tools/design/skill_source.py audit --tables
 ```
 
 ```mermaid
@@ -22,6 +22,8 @@ flowchart TD
   R --> Q["Class, skill and progression queries"]
   R --> W["Wiki and progression table"]
   R --> H["Design contract v2"]
+  A --> F["Generate source-only family views"]
+  G["Source-only family IDs and review notes"] --> F
   S -->|evidence| Q
   S -->|coverage and digests| H
   B["Scoped approval clauses"] --> Q
@@ -40,6 +42,12 @@ flowchart TD
 For example, follow `rogue-design.json#sharedControls` to the base gestures, weapon requirements and `extensions.bleedHoldQ`. The extension names the classes and decisions that grant it. The original acquisition table also lists Assassin. Acquisition alone cannot activate the extension. Compare the first query above with class 22 or 35.
 
 The catalog audit checks IDs and rank bounds for the acquisitions present in this repository. It cannot establish the completeness of the original game, authenticate retail behavior, or verify every historic server extract and database citation. The skill query preserves raw XML names and values for selected cost, power, range and timing fields. Missing fields imply no default. Legacy Fighter extracts remain separate evidence. Only explicitly modeled inheritance reads through to an effective MOBA value.
+
+Edit class IDs and review notes for the five source-only families in [source-only-families.json](../../Shared/source-only-families.json). Generate their existing family files with `source_family_views.py --write`. The generator resolves ancestry and copies direct acquisition levels for display. The files retain their existing paths, record shapes and source-only status.
+
+Use `skill_source.py audit --tables` when relying on a specific original value. It audits active XML tables separately from acquisition coverage and exits nonzero on conflicts. See the [source evidence note for skill 1048](../research/c6-rank-table-evidence.md).
+
+Use `--compact` for class queries when field pointers and clause IDs are sufficient. Drop the flag for complete clause projections and source rows. Skill queries with a class ID report source acquisition alongside the resolved presence for that class.
 
 ## Implementation handoff v2
 

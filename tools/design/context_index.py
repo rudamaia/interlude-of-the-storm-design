@@ -353,7 +353,9 @@ def context(index, namespace, entity_id, limit=16):
            'referenceCoverage': index['referenceCoverage'],
            'references': bounded([expand(index, loc) for loc in rec['refs']], limit)}
     if namespace == 'skill':
+        consumer_paths = sorted({expand(index, loc)['path'] for loc in rec['refs']})
         out.update(names=rec['names'], sourceEvidence=[expand(index, loc) for loc in rec['source']],
+                   consumers=bounded(consumer_paths, limit),
                    sourcePin=index['sourcePin'], playableGrant='not_resolved_by_navigation')
         if 'acquisition' in rec:
             out['sourceAcquisitionIdentity'] = expand(index, rec['acquisition'])

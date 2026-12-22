@@ -263,8 +263,11 @@ def resolve_design(root):
         decision = elf_design['decision']
         c.update({key: design.get(key, baseline[key]) for key in ('weapons', 'armor', 'shield')})
         level = design['level']
+        cubic_provider = design.get('cubicsFrom')
+        cubics = (nodes[str(cubic_provider)].get('cubics', []) if cubic_provider is not None
+                  else design.get('cubics', []))
         c.update(reviewed=True, level=level, tier=level+5 if level > 1 else 5,
-                 name=design.get('name', c['name']), cubics=design.get('cubics', []))
+                 name=design.get('name', c['name']), cubics=cubics)
         removed = set(map(str, design.get('removeNatural', [])))
         c['natural'] = list(dict.fromkeys([sid for sid in natural if sid not in removed]
                                          + list(map(str, design.get('addNatural', [])))))

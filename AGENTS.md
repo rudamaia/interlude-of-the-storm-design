@@ -23,6 +23,7 @@ python3 tools/design/approval_coverage.py --check
 python3 tools/design/semantic_impact.py --check
 python3 tools/design/design_contract.py --check
 python3 tools/design/shared_registry.py --check
+python3 tools/design/source_family_views.py --check
 python3 tools/design/shared_fighter_reconciliation.py --check
 python3 tools/design/shared_fighter_review.py --check
 python3 tools/design/self_buff_policy.py

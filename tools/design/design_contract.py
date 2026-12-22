@@ -107,6 +107,7 @@ def build_contract(root=ROOT):
             'Reference/fighter/*', 'Shared/source-acquisitions.json', 'Shared/class-hierarchy.json',
             'Shared/*-design.json', 'Shared/global-design-rules.json', 'Shared/fighter-composition.json',
             'Shared/skill-policy-overrides.json', 'Shared/fighter-reconciliation-rules.json',
+            'Shared/source-only-families.json',
             'Shared/self-buff-policy.json', 'Shared/tattoo-catalog.json',
             'Shared/approval-clauses/*.json',
             'Shared/schemas/class-hierarchy.schema.json',

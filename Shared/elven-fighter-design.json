@@ -217,11 +217,7 @@
         335,
         "talent:cubic-mastery"
       ],
-      "cubics": [
-        10,
-        67,
-        449
-      ]
+      "cubicsFrom": 20
     },
     "100": {
       "level": 30,

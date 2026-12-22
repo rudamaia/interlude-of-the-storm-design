@@ -27,6 +27,21 @@
       "derived": ["Shared/resolved-source-trees.json", "Shared/resolved-archetype-matrices.json"]
     },
     {
+      "id": "source_only_families",
+      "paths": [
+        "Shared/source-only-families.json"
+      ],
+      "role": "source_family_grouping",
+      "editPolicy": "Edit class IDs and review notes here. Regenerate the existing family views. These records carry no playable grants.",
+      "generated": [
+        "Shared/dwarf-design.json",
+        "Shared/healer-design.json",
+        "Shared/summoner-design.json",
+        "Shared/support-design.json",
+        "Shared/mystic-design.json"
+      ]
+    },
+    {
       "id": "shared_design",
       "paths": ["Shared/*-design.json", "Shared/global-design-rules.json", "Shared/skill-policy-overrides.json", "Shared/toggle-review.json", "Shared/tattoo-catalog.json"],
       "role": "mixed_design_records",

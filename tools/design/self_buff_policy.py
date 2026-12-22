@@ -7,57 +7,65 @@ import xml.etree.ElementTree as ET
 from skill_source import SkillSourceCatalog
 ROOT = Path(__file__).resolve().parents[2]
 
+def _source_ranks(catalog, expected_id, ref):
+    source_id = ref.get('sourceId')
+    if str(source_id) != str(expected_id):
+        raise ValueError(f'Skill {expected_id} cannot inherit ranks from skill {source_id}')
+    source = catalog.get(source_id)
+    xml = catalog.get_xml(source_id)
+    if source['status'] != 'found' or xml['status'] != 'found':
+        raise ValueError(f'Skill {source_id} has missing or ambiguous source evidence')
+    try:
+        node = ET.fromstring(xml['xml'])
+    except ET.ParseError as exc:
+        raise ValueError(f'Skill {source_id} has invalid source XML') from exc
+    if node.get('id') != str(source_id) or node.get('levels') != str(source['levels']):
+        raise ValueError(f'Skill {source_id} XML identity or levels differ from the catalog')
+    table = ref['table']
+    entries = [entry for entry in node.iter('table') if entry.get('name') == table]
+    if len(entries) != 1:
+        raise ValueError(f'Skill {source_id} table {table} must appear once in active XML')
+    raw = (entries[0].text or '').split()
+    if not raw or raw != source['tables'].get(table) or len(raw) != source['levels']:
+        raise ValueError(f'Skill {source_id} table {table} differs from the extracted base ranks')
+    try:
+        values = [Decimal(value) for value in raw]
+    except InvalidOperation as exc:
+        raise ValueError(f'Skill {source_id} table {table} contains nonnumeric values') from exc
+    if any(not value.is_finite() for value in values):
+        raise ValueError(f'Skill {source_id} table {table} has a nonfinite value')
+
+    transform = ref['transform']
+    if transform == 'identityNumber':
+        return [float(value) for value in values]
+    if transform == 'multiplierToPercentBonus':
+        values = [(value - 1) * 100 for value in values]
+    elif transform == 'rateToPercentReduction':
+        values = [(1 - value) * 100 for value in values]
+    elif transform != 'identityInteger':
+        raise ValueError(f'Skill {source_id} has unsupported source transform {transform}')
+    if any(value != value.to_integral_value() for value in values):
+        raise ValueError(f'Skill {source_id} table {table} does not yield whole values')
+    return [int(value) for value in values]
+
+
 def load(root=ROOT):
-    root=Path(root)
-    policy=json.loads((root/'Shared/self-buff-policy.json').read_text())
-    inherited=[(sid,entry) for sid,entry in policy.get('fallbacks',{}).items()
-               if isinstance(entry.get('magnitude'),dict) and 'inherit' in entry['magnitude']]
-    if not inherited:
-        return policy
-    catalog=SkillSourceCatalog(root)
-    for fallback_id,entry in inherited:
-        magnitude=entry['magnitude']
-        inherit=magnitude['inherit']
-        source_id=inherit.get('sourceId')
-        if str(source_id) != fallback_id:
-            raise ValueError(f'Fallback {fallback_id} cannot inherit ranks from a different skill')
-        source=catalog.get(source_id)
-        xml_source=catalog.get_xml(source_id)
-        if source.get('status') != 'found' or xml_source.get('status') != 'found':
-            raise ValueError(f'Fallback {fallback_id} inherited source ID {source_id} is missing or ambiguous')
-        try:
-            node=ET.fromstring(xml_source['xml'])
-        except ET.ParseError as exc:
-            raise ValueError(f'Fallback {fallback_id} source XML is invalid') from exc
-        xml_levels=node.attrib.get('levels')
-        if xml_levels != str(source['levels']):
-            raise ValueError(f'Fallback {fallback_id} source level count differs between XML and catalog')
-        table=inherit.get('table')
-        tables=[element for element in node.iter('table') if element.attrib.get('name')==table]
-        if len(tables) != 1:
-            raise ValueError(f'Fallback {fallback_id} source table {table!r} must occur exactly once in active XML')
-        raw=(tables[0].text or '').split()
-        catalog_raw=source['tables'].get(table)
-        if not raw or raw != catalog_raw:
-            raise ValueError(f'Fallback {fallback_id} source table is missing, commented out, or differs from extracted XML')
-        if len(raw) != int(xml_levels):
-            raise ValueError(f'Fallback {fallback_id} source table length differs from source skill levels')
-        if inherit.get('transform') != 'multiplierToPercentBonus':
-            raise ValueError(f'Fallback {fallback_id} has an unsupported source transform')
-        ranks=[]
-        try:
-            for value in raw:
-                bonus=(Decimal(value)-Decimal(1))*Decimal(100)
-                if bonus != bonus.to_integral_value():
-                    raise ValueError(f'Fallback {fallback_id} multiplier {value!r} does not yield a whole percent bonus')
-                ranks.append(int(bonus))
-        except InvalidOperation as exc:
-            raise ValueError(f'Fallback {fallback_id} source table contains a nonnumeric multiplier') from exc
-        magnitude.pop('inherit')
-        magnitude['ranks']=ranks
-        magnitude['legacy']=list(ranks)
+    root = Path(root)
+    policy = json.loads((root / 'Shared/self-buff-policy.json').read_text())
+    catalog = SkillSourceCatalog(root)
+    for sid, entry in policy['fallbacks'].items():
+        magnitude = entry.get('magnitude')
+        if isinstance(magnitude, dict) and 'inherit' in magnitude:
+            ranks = _source_ranks(catalog, sid, magnitude.pop('inherit'))
+            magnitude.update(ranks=ranks, legacy=list(ranks))
     for operation in policy['rules']['explicitOwnerOperationRestoration'].values():
-        if isinstance(operation, dict) and 'rankPercentRef' in operation:
+        if not isinstance(operation, dict):
+            continue
+        for field in ('sourceRankPAtkMultiplier', 'originalRankPercent'):
+            reference = operation.pop(field + 'Ref', None)
+            if reference is not None:
+                operation[field] = _source_ranks(catalog, operation['sourceId'], reference)
+        if 'rankPercentRef' in operation:
             sid = str(operation['sourceId'])
             if operation.pop('rankPercentRef') != f'#/fallbacks/{sid}/magnitude':
                 raise ValueError(f'Invalid magnitude reference for {sid}')

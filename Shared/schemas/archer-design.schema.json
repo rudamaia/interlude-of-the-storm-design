@@ -839,12 +839,6 @@
                           "stat": {
                             "type": "string"
                           },
-                          "multipliers": {
-                            "type": "array",
-                            "items": {
-                              "type": "number"
-                            }
-                          },
                           "originalHpCost": {
                             "type": "array",
                             "items": {
@@ -862,13 +856,33 @@
                           },
                           "activationCost": {
                             "type": "integer"
+                          },
+                          "sourceTableRef": {
+                            "type": "object",
+                            "properties": {
+                              "sourceId": {
+                                "const": 303
+                              },
+                              "sourceFile": {
+                                "const": "Reference/interlude-c6/skills/0300-0399.json"
+                              },
+                              "table": {
+                                "const": "#mp"
+                              }
+                            },
+                            "required": [
+                              "sourceId",
+                              "sourceFile",
+                              "table"
+                            ],
+                            "additionalProperties": false
                           }
                         },
                         "required": [
                           "id",
                           "name",
                           "stat",
-                          "multipliers",
+                          "sourceTableRef",
                           "originalHpCost",
                           "originalDurationSeconds",
                           "originalCooldownSeconds",
@@ -889,12 +903,6 @@
                           "stat": {
                             "type": "string"
                           },
-                          "multipliers": {
-                            "type": "array",
-                            "items": {
-                              "type": "number"
-                            }
-                          },
                           "originalMpCost": {
                             "type": "array",
                             "items": {
@@ -912,13 +920,16 @@
                           },
                           "activationCost": {
                             "type": "integer"
+                          },
+                          "magnitudeRef": {
+                            "const": "Shared/self-buff-policy.json#/fallbacks/415/magnitude"
                           }
                         },
                         "required": [
                           "id",
                           "name",
                           "stat",
-                          "multipliers",
+                          "magnitudeRef",
                           "originalMpCost",
                           "originalDurationSeconds",
                           "originalCooldownSeconds",
@@ -1250,13 +1261,16 @@
                         "type": "number"
                       }
                     },
+                    "magnitudeRef": {
+                      "const": "Shared/self-buff-policy.json#/fallbacks/416/magnitude"
+                    },
                     "scope": {
                       "type": "string"
                     }
                   },
                   "required": [
                     "stat",
-                    "multipliers",
+                    "magnitudeRef",
                     "scope"
                   ],
                   "additionalProperties": false

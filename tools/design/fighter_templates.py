@@ -21,9 +21,15 @@ def with_template(row, templates):
 
 def lineage_base(overlay, node, nodes, composition):
     """Only a true ancestor may provide a full kit. Cross-lineage sharing is opt-in."""
-    for key in ('kitFrom', 'naturalFrom', 'auxFrom'):
+    if 'cubics' in overlay and 'cubicsFrom' in overlay:
+        raise ValueError(f"Class {node['id']}: cubics and cubicsFrom are mutually exclusive")
+    for key in ('kitFrom', 'naturalFrom', 'auxFrom', 'cubicsFrom'):
         if key in overlay and str(overlay[key]) not in node['ancestry'][:-1]:
             raise ValueError(f"Class {node['id']}: {key} must name a prior ancestor")
+    if 'cubicsFrom' in overlay:
+        provider = nodes[str(overlay['cubicsFrom'])]
+        if not isinstance(provider.get('cubics'), list) or not provider['cubics']:
+            raise ValueError(f"Class {node['id']}: cubicsFrom provider has no approved cubics")
     if 'template' in overlay:
         base = composition['templates'][overlay['template']]
     else:

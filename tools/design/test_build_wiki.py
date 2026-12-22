@@ -1,5 +1,6 @@
 import unittest
 from build_wiki import build_data
+from fighter_templates import lineage_base
 
 class WikiTests(unittest.TestCase):
     @classmethod
@@ -14,6 +15,20 @@ class WikiTests(unittest.TestCase):
                 self.assertNotIn('talents',c)
                 self.assertNotIn('slots',c)
                 self.assertNotIn('fallbacks',c)
+
+    def test_cubic_component_requires_an_approved_ancestor_provider(self):
+        overlay = {'cubicsFrom': 20, 'kitFrom': 20}
+        node = {'id': 99, 'ancestry': ['18', '19', '20', '99'], 'parent': 20}
+        provider = {'20': {'cubics': [10, 67, 449], 'natural': []}}
+        base, _ = lineage_base(overlay, node, provider, {'templates': {}, 'naturalGroups': {}})
+        self.assertEqual(base, provider['20'])
+
+        with self.assertRaisesRegex(ValueError, 'no approved cubics'):
+            lineage_base(overlay, node, {'20': {'natural': []}},
+                         {'templates': {}, 'naturalGroups': {}})
+        with self.assertRaisesRegex(ValueError, 'mutually exclusive'):
+            lineage_base({**overlay, 'cubics': [10]}, node, provider,
+                         {'templates': {}, 'naturalGroups': {}})
 
     def test_current_talents(self):
         for cid, ids in {'7':[256,312,169],'35':[256,312,169],'1':[256,312,211],
@@ -30,6 +45,7 @@ class WikiTests(unittest.TestCase):
         self.assertEqual(self.c['18']['bar'][1]['tap'][0]['id'], 58)
         self.assertEqual(self.c['19']['bar'][0]['tap'][0]['id'], 3)
         self.assertEqual(self.c['20']['cubics'], [10,67,449])
+        self.assertEqual(self.c['99']['cubics'], [10,67,449])
         for c in elves:
             eligible = {row[0] for ancestor in c['ancestry'] for row in self.c[ancestor]['sourceRows']}
             granted = set(c['cubics'])

@@ -144,6 +144,14 @@
             "/activationCost",
             "/preserveOriginalRanks"
           ]
+        },
+        {
+          "path": "Shared/self-buff-policy.json",
+          "pointer": "/fallbacks/415/magnitude",
+          "fields": [
+            "/unit",
+            "/inherit"
+          ]
         }
       ],
       "supersedes": [],
@@ -198,6 +206,14 @@
             "/noActivation",
             "/activationCost",
             "/preserveOriginalRanks"
+          ]
+        },
+        {
+          "path": "Shared/self-buff-policy.json",
+          "pointer": "/fallbacks/416/magnitude",
+          "fields": [
+            "/unit",
+            "/inherit"
           ]
         }
       ],
@@ -255,7 +271,9 @@
         },
         {
           "pointerPattern": "/talents/*",
-          "sourceSkillIds": [131]
+          "sourceSkillIds": [
+            131
+          ]
         }
       ]
     },
@@ -309,7 +327,9 @@
       "resolvedOutputs": [
         {
           "pointerPattern": "/natural/*",
-          "sourceSkillIds": [99]
+          "sourceSkillIds": [
+            99
+          ]
         }
       ],
       "projectionNote": "Projects Rapid Shot's approved natural passive identity to eligible class natural-skill fields. Passive magnitude and exact provider-pair semantics remain shared interaction policy rather than class-field outputs."
@@ -361,7 +381,9 @@
         },
         {
           "pointerPattern": "/talents/*",
-          "sourceSkillIds": [313]
+          "sourceSkillIds": [
+            313
+          ]
         }
       ]
     }

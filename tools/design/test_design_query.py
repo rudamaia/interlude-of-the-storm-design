@@ -4,7 +4,7 @@ import json
 
 from build_wiki import build_data
 from approval_clauses import load_clause_index, validate_clause_index
-from design_query import class_query
+from design_query import class_query, compact_class_query
 
 ROOT = Path(__file__).resolve().parents[2]
 
@@ -495,6 +495,20 @@ class DesignQueryTests(unittest.TestCase):
                     row = self.design['classes'][owner]['sourceRows'][int(index)]
                     self.assertEqual(row[:3], [int(acquisition['skillId']), rank, acquisition['sourceLevel']])
         self.assertNotIn('mobaUnlockLevel', str(timeline))
+
+    def test_compact_query_preserves_usable_fields_and_references(self):
+        full = class_query(ROOT, self.design, 106, validated_clauses=self.clauses,
+                           include_timeline=True)
+        compact = compact_class_query(full)
+        self.assertEqual(compact['resolved']['slots'], full['resolved']['slots'])
+        self.assertIn('sourceRows', full['resolved'])
+        self.assertNotIn('sourceRows', compact['resolved'])
+        for path, refs in full['provenance']['resolvedFieldClauseRefs'].items():
+            self.assertEqual(compact['provenance']['resolvedFieldClauseRefs'][path],
+                             [ref['id'] for ref in refs])
+        stages = compact['progressionTimeline']['stages']
+        self.assertEqual(stages[-1]['sourceAcquisitionRef'], 'Shared/source-acquisitions.json#/classes/106')
+        self.assertLess(len(json.dumps(compact)), len(json.dumps(full)))
 
     def test_unknown_class_is_not_guessed(self):
         with self.assertRaisesRegex(KeyError, 'Unknown class ID: 99999'):

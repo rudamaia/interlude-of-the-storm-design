@@ -139,6 +139,14 @@
             "/activationCost",
             "/preserveOriginalRanks"
           ]
+        },
+        {
+          "path": "Shared/self-buff-policy.json",
+          "pointer": "/fallbacks/415/magnitude",
+          "fields": [
+            "/unit",
+            "/inherit"
+          ]
         }
       ],
       "supersedes": [],
@@ -192,6 +200,14 @@
             "/noActivation",
             "/activationCost",
             "/preserveOriginalRanks"
+          ]
+        },
+        {
+          "path": "Shared/self-buff-policy.json",
+          "pointer": "/fallbacks/416/magnitude",
+          "fields": [
+            "/unit",
+            "/inherit"
           ]
         }
       ],
@@ -3999,7 +4015,7 @@
           "fields": [
             "/sourceId",
             "/ownerDecision",
-            "/originalRankPercent",
+            "/originalRankPercentRef",
             "/durationSeconds",
             "/reuseSeconds",
             "/selectedTalent",
@@ -14557,6 +14573,7 @@
     "Shared/fighter-composition.json",
     "Shared/skill-policy-overrides.json",
     "Shared/fighter-reconciliation-rules.json",
+    "Shared/source-only-families.json",
     "Shared/self-buff-policy.json",
     "Shared/tattoo-catalog.json",
     "Shared/approval-clauses/*.json",
@@ -137132,10 +137149,6 @@
           "warCry": {
             "sourceId": 78,
             "ownerDecision": 24,
-            "sourceRankPAtkMultiplier": [
-              1.2,
-              1.25
-            ],
             "sourceDurationSeconds": 60,
             "sourceReuseSeconds": 180,
             "activeClassIds": [
@@ -137143,16 +137156,15 @@
               2
             ],
             "specialDuelistDecision": 14,
-            "source": "Reference/interlude-c6/skills/0000-0099.json"
+            "source": "Reference/interlude-c6/skills/0000-0099.json",
+            "sourceRankPAtkMultiplier": [
+              1.2,
+              1.25
+            ]
           },
           "reflectDamage": {
             "sourceId": 86,
             "ownerDecision": 190,
-            "originalRankPercent": [
-              10,
-              15,
-              20
-            ],
             "durationSeconds": 60,
             "reuseSeconds": 90,
             "selectedTalent": true,
@@ -137161,7 +137173,12 @@
               91
             ],
             "auxiliaryKey": "1",
-            "originalCostPreserved": true
+            "originalCostPreserved": true,
+            "originalRankPercent": [
+              10,
+              15,
+              20
+            ]
           },
           "note": "Direct individually approved owner decisions supersede delegated #292 fallback adjustments. Other source-only proposals remain unchanged pending review.",
           "attackAura": {

@@ -44,6 +44,15 @@ class SkillSourceCatalogTests(unittest.TestCase):
             (shared / 'source-acquisitions.json').write_text(json.dumps({'columns': [], 'skills': {}, 'classes': {}}))
             self.assertEqual(SkillSourceCatalog(temp).get(4)['status'], 'ambiguous')
 
+    def test_audit_reports_ambiguous_active_table_without_selecting_a_value(self):
+        catalog = SkillSourceCatalog(ROOT)
+        report = catalog.audit_tables()
+        self.assertEqual(report['skillIdsChecked'], 602)
+        self.assertTrue(any(issue['skillId'] == 1048 and issue['table'] == '#mpConsume'
+                            and issue['kind'] == 'ambiguousTable' for issue in report['issues']))
+        rank = catalog.get(1048, 1)['rank']
+        self.assertNotIn('#mpConsume', rank['values'])
+
     def test_audit_carries_direct_acquisition_columns_and_digests(self):
         report = SkillSourceCatalog(ROOT).audit()
         self.assertIn('acquisitionRows', report['counts'])

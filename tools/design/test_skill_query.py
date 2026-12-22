@@ -36,6 +36,10 @@ class SkillQueryTests(unittest.TestCase):
                 self.assertEqual(result['sourceAcquisitions']['rows'][0]['rank'], 1)
                 self.assertEqual(result['resolvedClass']['status'], 'reviewed')
                 self.assertEqual(bool(result['resolvedClass']['actions']), class_id in (7, 22))
+                delta = result['resolvedClass']['sourceDelta']
+                self.assertTrue(delta['sourceAcquiredInAncestry'])
+                self.assertEqual(delta['resolvedAction'], class_id in (7, 22))
+                self.assertEqual(delta['sourceAcquisitionWithoutResolvedPresence'], class_id == 35)
                 self.assertIn('locator', result['source'])
                 rank = result['source']['requestedRank']
                 self.assertEqual(rank['sourceSets']['mpConsume'], rank['values']['#mpConsume'])
@@ -80,6 +84,14 @@ class SkillQueryTests(unittest.TestCase):
         self.assertEqual(result['sourceAcquisitions']['ancestry'], [0, 7])
         self.assertTrue(all(row['acquiringClassId'] in (0, 7)
                             for row in result['sourceAcquisitions']['rows']))
+
+    def test_source_only_class_reports_acquisition_delta_without_grant_inference(self):
+        result = skill_query(ROOT, 96, 35, design=design_for(35, ancestry=[0, 35]),
+                             projection=projection(35))
+        delta = result['resolvedClass']['sourceDelta']
+        self.assertTrue(delta['sourceAcquiredInAncestry'])
+        self.assertTrue(delta['sourceAcquisitionWithoutResolvedPresence'])
+        self.assertIn('does not authorize a grant', delta['meaning'])
 
 
 if __name__ == '__main__':

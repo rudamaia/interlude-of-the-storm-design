@@ -135,6 +135,49 @@ class SkillSourceCatalog:
         return {'sourceFile': path, 'xmlFile': self._sources[path]['sourcePath'],
                 'xmlLocator': f"skill[@id='{record['id']}']"}
 
+    def audit_tables(self):
+        """Inspect active XML tables used by acquired skills and report conflicts."""
+        acquired = {row[0] for rows in self.acquisitions['classes'].values() for row in rows}
+        issues = []
+        checked = 0
+        for skill_id in sorted(acquired):
+            matches = self._by_id.get(skill_id, [])
+            if len(matches) != 1:
+                issues.append({'skillId': skill_id, 'kind': 'unresolvedSkillIdentity'})
+                continue
+            path, record = matches[0]
+            locator = self._locator(path, record)
+
+            def report(kind, **details):
+                issues.append({'skillId': skill_id, 'kind': kind, **details, 'source': locator})
+
+            try:
+                node = ET.fromstring(record.get('xml') or '')
+            except ET.ParseError:
+                report('invalidXml')
+                continue
+            checked += 1
+            if node.get('id') != str(skill_id) or node.get('levels') != str(record.get('levels')):
+                report('inconsistentIdentityOrRanks')
+            tables = {}
+            for table in node.iter('table'):
+                name = table.get('name')
+                if name:
+                    tables.setdefault(name, []).append((table.text or '').split())
+            tables_summary = record.get('tables', {})
+            for name in sorted(tables.keys() | tables_summary.keys()):
+                candidates = tables.get(name, [])
+                if len(candidates) > 1:
+                    report('ambiguousTable', table=name, xmlOccurrences=len(candidates))
+                elif not candidates or not candidates[0] or tables_summary.get(name) != candidates[0]:
+                    report('inconsistentTable', table=name)
+        return {
+            'status': 'issues' if issues else 'ok',
+            'scope': 'Pinned XML and extracted tables of acquired skills',
+            'skillIdsChecked': checked,
+            'issues': issues,
+        }
+
     def audit(self):
         """Crosswalk direct source acquisitions to source IDs and C6 ranks."""
         total = 0
@@ -196,11 +239,16 @@ def main(argv=None):
     lookup = sub.add_parser('lookup', help='look up one source skill ID')
     lookup.add_argument('skill_id', type=int)
     lookup.add_argument('--rank', type=int)
-    sub.add_parser('audit', help='audit source-acquisition IDs and ranks')
+    audit = sub.add_parser('audit', help='audit source-acquisition IDs and ranks')
+    audit.add_argument('--tables', action='store_true', help='also check active XML rank tables')
     args = parser.parse_args(argv)
     catalog = SkillSourceCatalog(args.root)
     result = catalog.get(args.skill_id, args.rank) if args.command == 'lookup' else catalog.audit()
+    if args.command == 'audit' and args.tables:
+        result['rankTableAudit'] = catalog.audit_tables()
     print(json.dumps(result, indent=2, ensure_ascii=False))
+    if result.get('rankTableAudit', {}).get('status') == 'issues':
+        return 1
     return 0 if result.get('status') in ('found', 'ok') else 1
 
 

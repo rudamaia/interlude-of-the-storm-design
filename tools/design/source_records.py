@@ -138,7 +138,7 @@ def validate_core_source_records(root):
     for class_key, overlay in elf_classes.items():
         if class_key not in hierarchy:
             errors.append(f'elven-fighter-design class {class_key} is absent from class-hierarchy')
-        for field in ('kitFrom', 'naturalFrom', 'talentsFrom', 'auxFrom'):
+        for field in ('kitFrom', 'naturalFrom', 'talentsFrom', 'auxFrom', 'cubicsFrom'):
             parent_id = overlay.get(field)
             if parent_id is not None and str(parent_id) not in hierarchy:
                 errors.append(f'elven-fighter-design class {class_key} {field} references unknown class {parent_id}')

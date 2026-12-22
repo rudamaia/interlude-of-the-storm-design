@@ -173,11 +173,37 @@ def class_query(root, design, class_id, validated_clauses=None, selected_talent_
     return result
 
 
+def compact_class_query(result):
+    """Project a smaller CLI view with the same field locators and clause IDs."""
+    resolved = {key: value for key, value in result['resolved'].items()
+                if key not in ('sourceRows', 'bar')}
+    provenance = dict(result['provenance'])
+    provenance['sourceAcquisition'] = {
+        **provenance['sourceAcquisition'],
+        'directRowCount': len(result['resolved'].get('sourceRows', [])),
+    }
+    provenance['resolvedFieldClauseRefs'] = {
+        pointer: [clause['id'] for clause in clauses]
+        for pointer, clauses in provenance['resolvedFieldClauseRefs'].items()
+    }
+    compact = {**result, 'view': 'compact', 'resolved': resolved, 'provenance': provenance}
+    timeline = result.get('progressionTimeline')
+    if timeline:
+        stages = []
+        for stage in timeline['stages']:
+            item = {key: value for key, value in stage.items() if key != 'sourceAcquisitions'}
+            item['sourceAcquisitionRef'] = f"Shared/source-acquisitions.json#/classes/{stage['classId']}"
+            stages.append(item)
+        compact['progressionTimeline'] = {**timeline, 'stages': stages}
+    return compact
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--class-id', type=int, required=True)
     parser.add_argument('--selected-talent', type=str, action='append', default=None)
     parser.add_argument('--include-timeline', action='store_true')
+    parser.add_argument('--compact', action='store_true', help='omit expanded source rows and clause bodies')
     parser.add_argument('--root', type=Path, default=Path(__file__).resolve().parents[2])
     args = parser.parse_args()
     design = resolve_design(args.root)
@@ -186,7 +212,7 @@ def main():
                              include_timeline=args.include_timeline)
     except (KeyError, ValueError) as error:
         parser.error(str(error))
-    print(json.dumps(result, ensure_ascii=False, indent=2))
+    print(json.dumps(compact_class_query(result) if args.compact else result, ensure_ascii=False, indent=2))
 
 
 if __name__ == '__main__':

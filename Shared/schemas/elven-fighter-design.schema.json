@@ -225,6 +225,10 @@
         "cubics": {
           "$ref": "#/$defs/skillIds"
         },
+        "cubicsFrom": {
+          "type": "integer",
+          "minimum": 0
+        },
         "weapons": {
           "type": "array",
           "items": {

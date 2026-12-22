@@ -196,7 +196,7 @@
           "fields": [
             "/sourceId",
             "/ownerDecision",
-            "/originalRankPercent",
+            "/originalRankPercentRef",
             "/durationSeconds",
             "/reuseSeconds",
             "/selectedTalent",

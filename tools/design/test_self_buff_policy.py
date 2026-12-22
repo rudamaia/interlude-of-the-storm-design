@@ -141,6 +141,15 @@ class SelfBuffPolicyTests(unittest.TestCase):
             if f['designScope']=='source_policy_only':self.assertNotIn('reviewedClassIds',f)
         for sid in ('256','312','197'):
             self.assertEqual(self.p['fallbacks'][sid]['gate'],'selected_talent')
+    def test_approved_archer_magnitudes_inherit_exact_source_rates_without_granting(self):
+        for sid,expected,table in ((415,[10,20,30],'#MpConsumeRate'),(416,[10,20,30],'#pReuseRate')):
+            entry=self.p['fallbacks'][str(sid)]
+            self.assertEqual(entry['magnitude']['ranks'],expected)
+            self.assertEqual(entry['magnitude']['legacy'],expected)
+            self.assertEqual(entry['designScope'],'source_policy_only')
+            self.assertTrue(entry['notPlayablyGrantedFromThisPolicy'])
+            self.assertEqual(entry['decision'+str(sid-115)+'Override']['sourceRankLevels'],[58,66,74])
+
     def test_fallback_provenance_and_source_only_are_not_grants(self):
         p=self.p
         audit=p['rules']['provenanceAudit']

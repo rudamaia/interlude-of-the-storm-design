@@ -10,7 +10,7 @@ From the repository root:
 
 ```sh
 python3 tools/design/skill_query.py --skill-id 96 --class-id 7 --rank 1
-python3 tools/design/design_query.py --class-id 106 --include-timeline
+python3 tools/design/design_query.py --class-id 106 --include-timeline --compact
 python3 tools/design/context_index.py --check
 python3 tools/design/context_index.py --skill 99
 python3 tools/design/context_index.py --class 92
@@ -32,6 +32,7 @@ For a connector-only session, use the routing table below and fetch the relevant
 | Talent reconciliation | `Shared/fighter-reconciliation-rules.json` |
 | Elf class overrides | `Shared/elven-fighter-design.json` |
 | Original skill identity/effects | `Reference/interlude-c6/index.json`, then the indicated skill shard |
+| Source-only Mystic, Healer, Summoner, Support and Dwarf groupings | `Shared/source-only-families.json` |
 | Original acquisition and ancestry | `Shared/source-acquisitions.json`, `Shared/class-hierarchy.json` |
 | Why a design changed | Matching `Shared/approval-clauses/` records and `docs/history/decisions.md` |
 | Architecture and migration work | `docs/architecture/design-data-architecture.md` |
@@ -47,6 +48,6 @@ For a connector-only session, use the routing table below and fetch the relevant
 
 The owner chose a single-branch workflow. `main` is the only working and publication branch; no project pull requests are used. Main-push validation and Pages deployment are the integration path. The PR validation workflow file is retained but is not part of the project's workflow.
 
-See the [composition diagram and contract v2 guide](../architecture/design-data-architecture.md) for source limits, class deltas and implementation pointers. Use [generated coverage](approval-coverage.json) for current gaps.
+See the [composition diagram and contract v2 guide](../architecture/design-data-architecture.md) for source limits, class deltas and implementation pointers. Use [generated coverage](approval-coverage.json) for current gaps and the [normalization audit](normalization-audit.md) for remaining review areas.
 
 `handoff.md` preserves older session snapshots. Its historical “current” labels are not current state or authority over applicable approved records.
