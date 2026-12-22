@@ -58,7 +58,7 @@ def _scope_ids(root, scope, dimension):
 
 def _scopes_overlap(left, right):
     # Any explicit disjoint identity axis proves no semantic overlap.
-    for dimension in ('classIds', 'sourceSkillIds'):
+    for dimension in ('classIds', 'sourceSkillIds', 'designTalentIds'):
         a, b = left.get(dimension), right.get(dimension)
         if a is not None and b is not None and not (a & b):
             return False
@@ -150,9 +150,10 @@ def validate_clause_index(root=ROOT, document=None):
         try:
             class_ids = _scope_ids(root, scope, 'classIds')
             skill_ids = _scope_ids(root, scope, 'sourceSkillIds')
+            design_talent_ids = _scope_ids(root, scope, 'designTalentIds')
         except (KeyError, ValueError, TypeError) as error:
             errors.append(f'{cid}: invalid scope: {error}')
-            class_ids, skill_ids = None, None
+            class_ids, skill_ids, design_talent_ids = None, None, None
         outputs = clause.get('resolvedOutputs')
         if not isinstance(outputs, list):
             errors.append(f'{cid}: resolvedOutputs must be an explicit list')
@@ -168,9 +169,15 @@ def validate_clause_index(root=ROOT, document=None):
                 errors.append(f'{cid}: unsupported resolved output mapping: {output}')
                 continue
             mapped_ids = output.get('sourceSkillIds')
+            mapped_design_ids = output.get('designTalentIds')
             if output.get('entityType') == 'resolved-class-field':
-                if mapped_ids not in (None, []) or class_ids is None:
+                if mapped_ids not in (None, []) or mapped_design_ids not in (None, []) or class_ids is None:
                     errors.append(f'{cid}: resolved-class-field mapping needs class scope and no sourceSkillIds')
+            elif output.get('entityType') == 'design-talent':
+                if mapped_ids not in (None, []) or not isinstance(mapped_design_ids, list) or not mapped_design_ids:
+                    errors.append(f'{cid}: design-talent mapping needs designTalentIds and no sourceSkillIds')
+                elif design_talent_ids is not None and not set(mapped_design_ids).issubset(design_talent_ids):
+                    errors.append(f'{cid}: output designTalentIds exceed clause scope')
             elif not isinstance(mapped_ids, list) or not mapped_ids or any(type(x) is not int for x in mapped_ids):
                 errors.append(f'{cid}: output mapping needs integer sourceSkillIds')
             elif skill_ids is not None and not set(mapped_ids).issubset(skill_ids):
@@ -191,7 +198,8 @@ def validate_clause_index(root=ROOT, document=None):
                 for field in fields:
                     pointer_get(record, field)
                 flattened.append((cid, target['path'], target['pointer'], fields,
-                                  {'classIds': class_ids, 'sourceSkillIds': skill_ids},
+                                  {'classIds': class_ids, 'sourceSkillIds': skill_ids,
+                                   'designTalentIds': design_talent_ids},
                                   set(clause.get('supersedes', []))))
             except (KeyError, ValueError, TypeError) as error:
                 errors.append(f'{cid}: invalid target {target}: {error}')
@@ -231,10 +239,13 @@ def unprojected_clause_refs(root, class_id, design, document=None):
     cid = str(class_id)
     resolved_class = design['classes'][cid]
     acquired_ids = set()
+    acquired_design_ids = set()
     for ancestor_id in resolved_class.get('ancestry', [cid]):
         ancestor = design['classes'].get(str(ancestor_id), {})
         for key in ('natural', 'talents', 'selectedPassiveTalents'):
             acquired_ids.update(int(value) for value in ancestor.get(key, []) if str(value).isdigit())
+            acquired_design_ids.update(value for value in ancestor.get(key, [])
+                                       if isinstance(value, str) and value.startswith('talent:'))
         for slot in ancestor.get('slots', []):
             for key in ('id', 'talent'):
                 if str(slot.get(key, '')).isdigit():
@@ -246,14 +257,18 @@ def unprojected_clause_refs(root, class_id, design, document=None):
         scope = clause.get('scope', {})
         class_ids = _scope_ids(root, scope, 'classIds')
         skill_ids = _scope_ids(root, scope, 'sourceSkillIds')
+        design_talent_ids = _scope_ids(root, scope, 'designTalentIds')
         if class_ids is None or int(cid) not in class_ids:
             continue
         if skill_ids is not None and not acquired_ids.intersection(skill_ids):
+            continue
+        if design_talent_ids is not None and not acquired_design_ids.intersection(design_talent_ids):
             continue
         matches.append({
             'id': clause['id'], 'decision': clause['decision'],
             'approvalKind': clause['approvalKind'],
             'sourceSkillIds': sorted(skill_ids or []),
+            'designTalentIds': sorted(design_talent_ids or []),
             'targets': [{'path': target['path'], 'pointer': target['pointer'],
                          'fields': target['fields']} for target in clause['targets']],
             'projectionNote': clause['projectionNote'],
@@ -261,7 +276,8 @@ def unprojected_clause_refs(root, class_id, design, document=None):
     return matches
 
 
-def matching_clause_refs(root, class_id, source_skill_id, resolved_pointer=None, document=None):
+def matching_clause_refs(root, class_id, source_skill_id, resolved_pointer=None, document=None,
+                         resolved_value=None):
     """Return clause references whose declared class and skill scopes match.
 
     A match is a navigational link, not independent proof that every target
@@ -276,13 +292,19 @@ def matching_clause_refs(root, class_id, source_skill_id, resolved_pointer=None,
         scope = clause.get('scope', {})
         class_ids = _scope_ids(root, scope, 'classIds')
         skill_ids = _scope_ids(root, scope, 'sourceSkillIds')
+        design_talent_ids = _scope_ids(root, scope, 'designTalentIds')
         if class_ids is not None and class_id not in class_ids:
             continue
-        if skill_ids is not None and source_skill_id not in skill_ids:
+        # A clause may authorize a namespaced design talent alongside its
+        # source skill family. Let the resolved design ID satisfy that scope
+        # when the current field has no numeric source skill ID.
+        if (skill_ids is not None and source_skill_id not in skill_ids
+                and (design_talent_ids is None or resolved_value not in design_talent_ids)):
             continue
         outputs = [output for output in clause.get('resolvedOutputs', [])
                    if (source_skill_id is None and output.get('entityType') == 'resolved-class-field'
-                       or source_skill_id in output.get('sourceSkillIds', []))
+                       or source_skill_id in output.get('sourceSkillIds', [])
+                       or resolved_value in output.get('designTalentIds', []))
                    and (resolved_pointer is None or _pointer_pattern_matches(output['pointerPattern'], resolved_pointer))]
         if resolved_pointer is not None and not outputs:
             continue

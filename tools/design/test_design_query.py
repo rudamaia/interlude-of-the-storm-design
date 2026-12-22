@@ -73,6 +73,7 @@ class DesignQueryTests(unittest.TestCase):
         expectations = {
             '3': {26, 187}, '4': {193}, '32': {241}, '9': {273, 302},
             '88': {196}, '89': {196}, '93': {196}, '92': {196},
+            '108': {270}, '109': {272},
         }
         for class_id, expected in expectations.items():
             query = self.query(class_id)
@@ -86,6 +87,19 @@ class DesignQueryTests(unittest.TestCase):
                          for pointer, refs in query['provenance']['resolvedFieldClauseRefs'].items()
                          if pointer.startswith('/talents/') for ref in refs}
             self.assertNotIn(193 if class_id == '5' else 273, decisions)
+
+    def test_namespaced_design_talents_match_explicit_authority(self):
+        sentinel = self.query('109')
+        field = next(pointer for pointer in sentinel['provenance']['resolvedFieldClauseRefs']
+                     if pointer.startswith('/talents/') and
+                     sentinel['resolved']['talents'][int(pointer.split('/')[-1])] == 'talent:fatal-counter-mastery')
+        self.assertIn(272, {ref['decision'] for ref in sentinel['provenance']['resolvedFieldClauseRefs'][field]})
+        for class_id in ('18', '19', '20', '21', '22', '23', '24', '99', '100', '101', '102'):
+            query = self.query(class_id)
+            for index, talent_id in enumerate(query['resolved']['talents']):
+                if isinstance(talent_id, str) and talent_id.startswith('talent:'):
+                    refs = query['provenance']['resolvedFieldClauseRefs'][f'/talents/{index}']
+                    self.assertIn(296, {ref['decision'] for ref in refs}, (class_id, talent_id))
 
     def test_approved_natural_passive_rules_map_only_their_source_ids(self):
         query = self.query('106')

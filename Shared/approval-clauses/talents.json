@@ -4,6 +4,110 @@
   "scope": "Shared talent identity and explicit class-offer decisions",
   "clauses": [
     {
+      "id": "decision:264:duelist-adaptive-armor-mastery-offer",
+      "decision": 264,
+      "approvalKind": "owner_approved",
+      "historyHeading": "Decision 264 — Gladiator/Duelist adaptive Armor Mastery (owner approved, revised option C)",
+      "scope": {
+        "classIds": [88],
+        "designTalentIds": ["talent:adaptive-armor-mastery:warrior"]
+      },
+      "targets": [
+        {
+          "path": "Shared/warrior-design.json",
+          "pointer": "/human/duelist/talents35Review",
+          "fields": ["/choices", "/decisions", "/status"]
+        }
+      ],
+      "supersedes": [],
+      "resolvedOutputs": [
+        {
+          "entityType": "design-talent",
+          "pointerPattern": "/talents/*",
+          "designTalentIds": ["talent:adaptive-armor-mastery:warrior"]
+        }
+      ]
+    },
+    {
+      "id": "decision:265:dreadnought-adaptive-armor-mastery-offer",
+      "decision": 265,
+      "approvalKind": "owner_approved",
+      "historyHeading": "Decision 265 — Dreadnought adaptive Armor Mastery (owner approved, option A)",
+      "scope": {
+        "classIds": [89],
+        "designTalentIds": ["talent:adaptive-armor-mastery:warrior"]
+      },
+      "targets": [
+        {
+          "path": "Shared/warrior-design.json",
+          "pointer": "/human/dreadnought/talents35Review",
+          "fields": ["/choices", "/decisions", "/status"]
+        }
+      ],
+      "supersedes": [],
+      "resolvedOutputs": [
+        {
+          "entityType": "design-talent",
+          "pointerPattern": "/talents/*",
+          "designTalentIds": ["talent:adaptive-armor-mastery:warrior"]
+        }
+      ]
+    },
+    {
+      "id": "decision:270:ghost-hunter-talent-offers",
+      "decision": 270,
+      "approvalKind": "owner_approved",
+      "historyHeading": "Decision 270 — Ghost Hunter Assassination (owner approved, option A)",
+      "scope": {
+        "classIds": [108],
+        "sourceSkillIds": [330, 225, 432]
+      },
+      "targets": [
+        {
+          "path": "Shared/dagger-design.json",
+          "pointer": "/reviewedOverrides/darkElf/108/talents35Review",
+          "fields": ["/choices", "/decisions", "/status"]
+        }
+      ],
+      "supersedes": [],
+      "resolvedOutputs": [
+        {
+          "pointerPattern": "/talents/*",
+          "sourceSkillIds": [330, 225, 432]
+        }
+      ]
+    },
+    {
+      "id": "decision:272:ghost-sentinel-talent-offers",
+      "decision": 272,
+      "approvalKind": "owner_approved",
+      "historyHeading": "Decision 272 — Ghost Sentinel Fatal Counter Mastery (owner approved revised option A)",
+      "scope": {
+        "classIds": [109],
+        "sourceSkillIds": [330, 225],
+        "designTalentIds": ["talent:fatal-counter-mastery"]
+      },
+      "targets": [
+        {
+          "path": "Shared/archer-design.json",
+          "pointer": "/darkOverrides/ghostSentinel/talents35Review",
+          "fields": ["/choices", "/decisions", "/status"]
+        }
+      ],
+      "supersedes": [],
+      "resolvedOutputs": [
+        {
+          "pointerPattern": "/talents/*",
+          "sourceSkillIds": [330, 225]
+        },
+        {
+          "entityType": "design-talent",
+          "pointerPattern": "/talents/*",
+          "designTalentIds": ["talent:fatal-counter-mastery"]
+        }
+      ]
+    },
+    {
       "id": "decision:196:skill-mastery-offers",
       "decision": 196,
       "approvalKind": "owner_approved",

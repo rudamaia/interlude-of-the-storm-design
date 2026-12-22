@@ -5,13 +5,13 @@
   "summary": {
     "classes": 89,
     "resolvedFields": 2178,
-    "mappedFields": 1953,
-    "unmappedFields": 225,
-    "coveragePercent": 89.7,
+    "mappedFields": 1966,
+    "unmappedFields": 212,
+    "coveragePercent": 90.3,
     "unmappedByFieldType": {
       "natural": 77,
       "slots": 80,
-      "talents": 68
+      "talents": 55
     }
   },
   "classesById": [
@@ -224,12 +224,8 @@
       "classId": 21,
       "className": "Swordsinger",
       "resolvedFieldCount": 42,
-      "mappedFieldCount": 39,
-      "unmappedFieldPointers": [
-        "/talents/0",
-        "/talents/1",
-        "/talents/2"
-      ]
+      "mappedFieldCount": 42,
+      "unmappedFieldPointers": []
     },
     {
       "classId": 22,
@@ -566,7 +562,7 @@
       "classId": 88,
       "className": "Duelist",
       "resolvedFieldCount": 42,
-      "mappedFieldCount": 33,
+      "mappedFieldCount": 34,
       "unmappedFieldPointers": [
         "/slots/0/id",
         "/slots/1/id",
@@ -575,17 +571,15 @@
         "/slots/5/id",
         "/slots/6/id",
         "/slots/7/id",
-        "/talents/1",
-        "/talents/2"
+        "/talents/1"
       ]
     },
     {
       "classId": 89,
       "className": "Dreadnought",
       "resolvedFieldCount": 38,
-      "mappedFieldCount": 36,
+      "mappedFieldCount": 37,
       "unmappedFieldPointers": [
-        "/talents/1",
         "/talents/2"
       ]
     },
@@ -690,19 +684,15 @@
       "classId": 99,
       "className": "Eva's Templar",
       "resolvedFieldCount": 44,
-      "mappedFieldCount": 43,
-      "unmappedFieldPointers": [
-        "/talents/2"
-      ]
+      "mappedFieldCount": 44,
+      "unmappedFieldPointers": []
     },
     {
       "classId": 100,
       "className": "Sword Muse",
       "resolvedFieldCount": 50,
-      "mappedFieldCount": 49,
-      "unmappedFieldPointers": [
-        "/talents/2"
-      ]
+      "mappedFieldCount": 50,
+      "unmappedFieldPointers": []
     },
     {
       "classId": 101,
@@ -786,7 +776,7 @@
       "classId": 108,
       "className": "Ghost Hunter",
       "resolvedFieldCount": 36,
-      "mappedFieldCount": 18,
+      "mappedFieldCount": 21,
       "unmappedFieldPointers": [
         "/natural/0",
         "/natural/1",
@@ -802,17 +792,14 @@
         "/slots/2/id",
         "/slots/3/id",
         "/slots/4/id",
-        "/slots/5/id",
-        "/talents/0",
-        "/talents/1",
-        "/talents/2"
+        "/slots/5/id"
       ]
     },
     {
       "classId": 109,
       "className": "Ghost Sentinel",
       "resolvedFieldCount": 40,
-      "mappedFieldCount": 26,
+      "mappedFieldCount": 29,
       "unmappedFieldPointers": [
         "/natural/0",
         "/natural/1",
@@ -824,10 +811,7 @@
         "/natural/6",
         "/natural/7",
         "/slots/0/id",
-        "/slots/1/id",
-        "/talents/0",
-        "/talents/1",
-        "/talents/2"
+        "/slots/1/id"
       ]
     },
     {

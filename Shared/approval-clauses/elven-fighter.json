@@ -108,6 +108,15 @@
           437,
           446,
           453
+        ],
+        "designTalentIds": [
+          "talent:arcane-ritual",
+          "talent:blade-discipline",
+          "talent:cubic-mastery",
+          "talent:martial-discipline",
+          "talent:silent-verse",
+          "talent:symphonic-reach",
+          "talent:vampiric-blade"
         ]
       },
       "targets": [
@@ -587,6 +596,19 @@
             437,
             446,
             453
+          ]
+        },
+        {
+          "entityType": "design-talent",
+          "pointerPattern": "/talents/*",
+          "designTalentIds": [
+            "talent:arcane-ritual",
+            "talent:blade-discipline",
+            "talent:cubic-mastery",
+            "talent:martial-discipline",
+            "talent:silent-verse",
+            "talent:symphonic-reach",
+            "talent:vampiric-blade"
           ]
         }
       ]

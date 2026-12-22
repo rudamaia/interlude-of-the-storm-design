@@ -81,7 +81,8 @@ def class_query(root, design, class_id, validated_clauses=None, selected_talent_
             source_id = int(value)
         except (TypeError, ValueError):
             source_id = None
-        refs = matching_clause_refs(root, int(cid), source_id, pointer, validated_clauses)
+        refs = matching_clause_refs(root, int(cid), source_id, pointer, validated_clauses,
+                                    resolved_value=value)
         if refs:
             field_clause_refs[pointer] = refs
 
