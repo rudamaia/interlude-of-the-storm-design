@@ -32,13 +32,13 @@ class DesignQueryTests(unittest.TestCase):
                 self.assertIn('does not authorize', query['provenance']['sourceAcquisition']['meaning'])
 
     def test_query_reports_partial_field_authority_coverage_without_guessing_status(self):
-        query = self.query('35')
+        query = self.query('31')
         coverage = query['provenance']['fieldCoverage']
         self.assertEqual(coverage['status'], 'partial')
         self.assertGreater(coverage['resolvedFieldCount'], 0)
         self.assertEqual(coverage['resolvedFieldCount'],
                          coverage['mappedFieldCount'] + len(coverage['unmappedFieldPointers']))
-        self.assertIn('/natural/', '\n'.join(coverage['unmappedFieldPointers']))
+        self.assertIn('/slots/', '\n'.join(coverage['unmappedFieldPointers']))
         self.assertIn('does not infer approval', coverage['meaning'])
 
     def test_decision_149_maps_natural_passives_only_in_its_human_lineage(self):

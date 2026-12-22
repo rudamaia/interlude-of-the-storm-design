@@ -153,7 +153,12 @@ def validate_clause_index(root=ROOT, document=None):
                             for line in history.splitlines()[:3])
                     and not re.search(r'\bproposed\b', clause.get('historyHeading', ''), re.I))):
             errors.append(f'{cid}: owner_approved does not match the history heading')
-        elif kind == 'owner_delegated' and not re.search(r'owner[- ]delegated|owner delegated', clause.get('historyHeading', ''), re.I):
+        elif kind == 'owner_delegated' and not (
+                re.search(r'owner[- ]delegated|owner delegated', clause.get('historyHeading', ''), re.I)
+                or (clause.get('historyHeading', '').startswith(f'{decision}. ')
+                    and '(delegated)' in clause.get('historyHeading', '').lower()
+                    and any(line.startswith('Status: approved unless marked proposed/pending')
+                            for line in history.splitlines()[:3]))):
             errors.append(f'{cid}: owner_delegated does not match the history heading')
         scope = clause.get('scope', {})
         try:

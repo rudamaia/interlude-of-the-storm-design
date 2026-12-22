@@ -15,14 +15,26 @@ class ApprovalCoverageTests(unittest.TestCase):
         self.assertEqual(report['summary'], {
             'classes': 89,
             'resolvedFields': 2235,
-            'mappedFields': 2109,
-            'unmappedFields': 126,
-            'coveragePercent': 94.4,
-            'unmappedByFieldType': {'natural': 67, 'slots': 59},
+            'mappedFields': 2231,
+            'unmappedFields': 4,
+            'coveragePercent': 99.8,
+            'unmappedByFieldType': {'slots': 4},
         })
         self.assertIn('not infer approval', report['meaning'])
         self.assertEqual(len(report['classesById']), 89)
         self.assertTrue(any(item['unmappedFieldPointers'] for item in report['classesById']))
+        self.assertEqual(report['explicitUnmappedAuthority'], [{
+            'classId': 31,
+            'decision': 239,
+            'status': 'exact_binding_reconciliation_pending',
+            'meaning': 'Decision 239 lists the Dark Fighter starter actions and proposes Q/W/E/D bindings, but explicitly leaves the exact bindings subject to Human binding reconciliation.',
+            'fields': [
+                {'pointer': '/slots/0/id', 'sourceSkillId': 3},
+                {'pointer': '/slots/1/id', 'sourceSkillId': 16},
+                {'pointer': '/slots/2/id', 'sourceSkillId': 56},
+                {'pointer': '/slots/3/id', 'sourceSkillId': 70},
+            ],
+        }])
 
 
 if __name__ == '__main__':

@@ -12,7 +12,7 @@ class SemanticImpactTests(unittest.TestCase):
         rendered = render_report(ROOT)
         self.assertEqual(rendered, (ROOT / OUTPUT).read_text(encoding='utf-8'))
         report = json.loads(rendered)
-        self.assertEqual(report['summary']['clauses'], 101)
+        self.assertEqual(report['summary']['clauses'], 108)
         self.assertEqual(report['summary']['affectedClasses'], 89)
         by_id = {clause['clauseId']: clause for clause in report['clauses']}
         focus_mind = by_id['decision:173:knight-focus-mind-talent']
@@ -56,11 +56,31 @@ class SemanticImpactTests(unittest.TestCase):
             ('decision:7:warlord-active-kit', 3, 3),
             ('decision:9:dark-avenger-active-kit', 6, 4),
             ('decision:10:treasure-hunter-active-kit', 8, 4),
+            ('decision:14:duelist-riposte-stance-slot', 88, 8),
+            ('decision:17:phoenix-knight-active-kit', 90, 7),
+            ('decision:18:hell-knight-active-kit', 91, 6),
+            ('decision:19:adventurer-active-kit', 93, 5),
         ):
             self.assertEqual(by_id[clause_id]['affectedClasses'], [{
                 'classId': class_id,
                 'resolvedFieldPointers': [f'/slots/{index}/id' for index in range(expected_count)],
             }])
+        self.assertEqual(by_id['decision:25:rogue-level10-dash-binding']['affectedClasses'], [{
+            'classId': 7,
+            'resolvedFieldPointers': ['/slots/0/id'],
+        }])
+        dark_natural = by_id['decision:94:dark-fighter-descendant-natural-passives']
+        self.assertEqual([item['classId'] for item in dark_natural['affectedClasses']],
+                         [32, 33, 34, 35, 36, 37, 106, 107, 108, 109])
+        self.assertNotIn(31, [item['classId'] for item in dark_natural['affectedClasses']])
+        self.assertEqual([item['classId'] for item in
+                          by_id['decision:94:dark-fighter-descendant-active-kits']['affectedClasses']],
+                         [33, 34, 35, 36, 37, 106, 107, 108, 109])
+        human_starter = by_id['decision:2:human-fighter-contextual-weapon-attacks']
+        self.assertEqual(human_starter['affectedClasses'], [{
+            'classId': 0,
+            'resolvedFieldPointers': ['/slots/0/id', '/slots/1/id', '/slots/2/id'],
+        }])
         self.assertEqual(by_id['decision:268:phantom-ranger-critical-power']['projectionStatus'], 'superseded')
         self.assertEqual(by_id['decision:303:exact-aura-provider-pairs']['projectionStatus'], 'policy_only')
         self.assertEqual(by_id['decision:195:esprit-adventurer-inherited-offer']['projectionStatus'], 'projected')

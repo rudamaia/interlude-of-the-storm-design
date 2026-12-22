@@ -17,6 +17,7 @@ def render_report(root=ROOT):
     design = resolve_design(root)
     clauses = load_clause_index(root)
     classes = []
+    resolved_classes = design['classes']
     for class_id, resolved in design['classes'].items():
         coverage = class_query(root, design, class_id, validated_clauses=clauses)['provenance']['fieldCoverage']
         classes.append({
@@ -44,6 +45,22 @@ def render_report(root=ROOT):
             'coveragePercent': round(100 * mapped / total, 1) if total else 0.0,
             'unmappedByFieldType': dict(sorted(unmapped_by_field_type.items())),
         },
+        'explicitUnmappedAuthority': [
+            {
+                'classId': 31,
+                'decision': 239,
+                'status': 'exact_binding_reconciliation_pending',
+                'meaning': 'Decision 239 lists the Dark Fighter starter actions and proposes Q/W/E/D bindings, but explicitly leaves the exact bindings subject to Human binding reconciliation.',
+                'fields': [
+                    {
+                        'pointer': pointer,
+                        'sourceSkillId': int(resolved_classes['31']['slots'][int(pointer.split('/')[2])]['id']),
+                    }
+                    for pointer in next(item['unmappedFieldPointers'] for item in classes if item['classId'] == 31)
+                    if pointer.startswith('/slots/')
+                ],
+            }
+        ],
         'classesById': sorted(classes, key=lambda item: item['classId']),
     }
     return json.dumps(report, ensure_ascii=False, indent=2) + '\n'

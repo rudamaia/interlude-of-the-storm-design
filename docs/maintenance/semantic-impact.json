@@ -3,15 +3,42 @@
   "purpose": "reverse_semantic_impact_map_for_approval_clause_projections",
   "meaning": "Affected classes and fields are the class-query projections that matched a clause scope, source identity, and resolved output pointer. This map is navigational evidence, not a runtime dependency graph or proof that every target field authorizes every value.",
   "summary": {
-    "clauses": 101,
-    "projectedClauses": 98,
+    "clauses": 108,
+    "projectedClauses": 105,
     "unprojectedClauses": 0,
     "policyOnlyClauses": 2,
     "supersededClauses": 1,
     "affectedClasses": 89,
-    "resolvedClassFieldLinks": 2247
+    "resolvedClassFieldLinks": 2380
   },
   "clauses": [
+    {
+      "clauseId": "decision:2:human-fighter-contextual-weapon-attacks",
+      "decision": 2,
+      "approvalKind": "owner_approved",
+      "targets": [
+        {
+          "path": "HumanFighter/classes.json",
+          "pointer": "/0",
+          "fields": [
+            "/skills"
+          ]
+        }
+      ],
+      "projectionStatus": "projected",
+      "supersededBy": [],
+      "affectedClasses": [
+        {
+          "classId": 0,
+          "resolvedFieldPointers": [
+            "/slots/0/id",
+            "/slots/1/id",
+            "/slots/2/id"
+          ]
+        }
+      ],
+      "projectionNote": "Decision 2 approves contextual skills; decision 4 limits the starter to one selected weapon family, and decision 5 names the Power Strike lineage that remains on Q. The three weapon-gated source attacks are alternatives for the committed weapon, not simultaneous grants."
+    },
     {
       "clauseId": "decision:5:warrior-active-kit",
       "decision": 5,
@@ -160,10 +187,10 @@
       "approvalKind": "owner_approved",
       "targets": [
         {
-          "path": "Shared/warrior-design.json",
-          "pointer": "/human/duelist",
+          "path": "HumanFighter/classes.json",
+          "pointer": "/10",
           "fields": [
-            "/E"
+            "/skills"
           ]
         }
       ],
@@ -173,7 +200,14 @@
         {
           "classId": 88,
           "resolvedFieldPointers": [
-            "/slots/4/id"
+            "/slots/0/id",
+            "/slots/1/id",
+            "/slots/2/id",
+            "/slots/3/id",
+            "/slots/4/id",
+            "/slots/5/id",
+            "/slots/6/id",
+            "/slots/7/id"
           ]
         }
       ]
@@ -209,6 +243,93 @@
       ]
     },
     {
+      "clauseId": "decision:17:phoenix-knight-active-kit",
+      "decision": 17,
+      "approvalKind": "owner_delegated",
+      "targets": [
+        {
+          "path": "HumanFighter/classes.json",
+          "pointer": "/12",
+          "fields": [
+            "/skills"
+          ]
+        }
+      ],
+      "projectionStatus": "projected",
+      "supersededBy": [],
+      "affectedClasses": [
+        {
+          "classId": 90,
+          "resolvedFieldPointers": [
+            "/slots/0/id",
+            "/slots/1/id",
+            "/slots/2/id",
+            "/slots/3/id",
+            "/slots/4/id",
+            "/slots/5/id",
+            "/slots/6/id"
+          ]
+        }
+      ]
+    },
+    {
+      "clauseId": "decision:18:hell-knight-active-kit",
+      "decision": 18,
+      "approvalKind": "owner_delegated",
+      "targets": [
+        {
+          "path": "HumanFighter/classes.json",
+          "pointer": "/13",
+          "fields": [
+            "/skills"
+          ]
+        }
+      ],
+      "projectionStatus": "projected",
+      "supersededBy": [],
+      "affectedClasses": [
+        {
+          "classId": 91,
+          "resolvedFieldPointers": [
+            "/slots/0/id",
+            "/slots/1/id",
+            "/slots/2/id",
+            "/slots/3/id",
+            "/slots/4/id",
+            "/slots/5/id"
+          ]
+        }
+      ]
+    },
+    {
+      "clauseId": "decision:19:adventurer-active-kit",
+      "decision": 19,
+      "approvalKind": "owner_delegated",
+      "targets": [
+        {
+          "path": "HumanFighter/classes.json",
+          "pointer": "/15",
+          "fields": [
+            "/skills"
+          ]
+        }
+      ],
+      "projectionStatus": "projected",
+      "supersededBy": [],
+      "affectedClasses": [
+        {
+          "classId": 93,
+          "resolvedFieldPointers": [
+            "/slots/0/id",
+            "/slots/1/id",
+            "/slots/2/id",
+            "/slots/3/id",
+            "/slots/4/id"
+          ]
+        }
+      ]
+    },
+    {
       "clauseId": "decision:24:warrior-gladiator-war-cry-slot",
       "decision": 24,
       "approvalKind": "owner_approved",
@@ -235,6 +356,30 @@
           "classId": 2,
           "resolvedFieldPointers": [
             "/slots/5/id"
+          ]
+        }
+      ]
+    },
+    {
+      "clauseId": "decision:25:rogue-level10-dash-binding",
+      "decision": 25,
+      "approvalKind": "owner_approved",
+      "targets": [
+        {
+          "path": "HumanFighter/classes.json",
+          "pointer": "/7",
+          "fields": [
+            "/skills"
+          ]
+        }
+      ],
+      "projectionStatus": "projected",
+      "supersededBy": [],
+      "affectedClasses": [
+        {
+          "classId": 7,
+          "resolvedFieldPointers": [
+            "/slots/0/id"
           ]
         }
       ]
@@ -300,6 +445,308 @@
           ]
         }
       ]
+    },
+    {
+      "clauseId": "decision:94:dark-fighter-descendant-active-kits",
+      "decision": 94,
+      "approvalKind": "owner_delegated",
+      "targets": [
+        {
+          "path": "DarkFighter/classes.json",
+          "pointer": "/2",
+          "fields": [
+            "/skills"
+          ]
+        },
+        {
+          "path": "DarkFighter/classes.json",
+          "pointer": "/3",
+          "fields": [
+            "/skills"
+          ]
+        },
+        {
+          "path": "DarkFighter/classes.json",
+          "pointer": "/4",
+          "fields": [
+            "/skills"
+          ]
+        },
+        {
+          "path": "DarkFighter/classes.json",
+          "pointer": "/5",
+          "fields": [
+            "/skills"
+          ]
+        },
+        {
+          "path": "DarkFighter/classes.json",
+          "pointer": "/6",
+          "fields": [
+            "/skills"
+          ]
+        },
+        {
+          "path": "DarkFighter/classes.json",
+          "pointer": "/7",
+          "fields": [
+            "/skills"
+          ]
+        },
+        {
+          "path": "DarkFighter/classes.json",
+          "pointer": "/8",
+          "fields": [
+            "/skills"
+          ]
+        },
+        {
+          "path": "DarkFighter/classes.json",
+          "pointer": "/9",
+          "fields": [
+            "/skills"
+          ]
+        },
+        {
+          "path": "DarkFighter/classes.json",
+          "pointer": "/10",
+          "fields": [
+            "/skills"
+          ]
+        }
+      ],
+      "projectionStatus": "projected",
+      "supersededBy": [],
+      "affectedClasses": [
+        {
+          "classId": 33,
+          "resolvedFieldPointers": [
+            "/slots/0/id",
+            "/slots/1/id",
+            "/slots/2/id",
+            "/slots/5/id",
+            "/slots/7/id"
+          ]
+        },
+        {
+          "classId": 34,
+          "resolvedFieldPointers": [
+            "/slots/0/id",
+            "/slots/1/id",
+            "/slots/2/id",
+            "/slots/4/id"
+          ]
+        },
+        {
+          "classId": 35,
+          "resolvedFieldPointers": [
+            "/slots/0/id"
+          ]
+        },
+        {
+          "classId": 36,
+          "resolvedFieldPointers": [
+            "/slots/0/id",
+            "/slots/1/id",
+            "/slots/2/id",
+            "/slots/3/id",
+            "/slots/4/id"
+          ]
+        },
+        {
+          "classId": 37,
+          "resolvedFieldPointers": [
+            "/slots/0/id",
+            "/slots/1/id"
+          ]
+        },
+        {
+          "classId": 106,
+          "resolvedFieldPointers": [
+            "/slots/2/id",
+            "/slots/3/id",
+            "/slots/4/id",
+            "/slots/6/id",
+            "/slots/8/id"
+          ]
+        },
+        {
+          "classId": 107,
+          "resolvedFieldPointers": [
+            "/slots/0/id",
+            "/slots/1/id",
+            "/slots/2/id",
+            "/slots/4/id"
+          ]
+        },
+        {
+          "classId": 108,
+          "resolvedFieldPointers": [
+            "/slots/0/id",
+            "/slots/1/id",
+            "/slots/2/id",
+            "/slots/3/id",
+            "/slots/4/id",
+            "/slots/5/id"
+          ]
+        },
+        {
+          "classId": 109,
+          "resolvedFieldPointers": [
+            "/slots/0/id",
+            "/slots/1/id"
+          ]
+        }
+      ],
+      "projectionNote": "Decision 94 delegates the complete Dark Fighter tree. The starter is excluded because decision 239 leaves its exact bindings subject to Human-binding reconciliation; descendant slots here correspond only to currently resolved fields that remain unmapped."
+    },
+    {
+      "clauseId": "decision:94:dark-fighter-descendant-natural-passives",
+      "decision": 94,
+      "approvalKind": "owner_delegated",
+      "targets": [
+        {
+          "path": "DarkFighter/classes.json",
+          "pointer": "",
+          "fields": [
+            "/1/passives",
+            "/2/passives",
+            "/3/passives",
+            "/4/passives",
+            "/5/passives",
+            "/6/passives",
+            "/7/passives",
+            "/8/passives",
+            "/9/passives",
+            "/10/passives"
+          ]
+        }
+      ],
+      "projectionStatus": "projected",
+      "supersededBy": [],
+      "affectedClasses": [
+        {
+          "classId": 32,
+          "resolvedFieldPointers": [
+            "/natural/0",
+            "/natural/1",
+            "/natural/2",
+            "/natural/3",
+            "/natural/4",
+            "/natural/5"
+          ]
+        },
+        {
+          "classId": 33,
+          "resolvedFieldPointers": [
+            "/natural/0",
+            "/natural/1",
+            "/natural/2",
+            "/natural/3",
+            "/natural/4",
+            "/natural/5",
+            "/natural/6",
+            "/natural/7",
+            "/natural/8"
+          ]
+        },
+        {
+          "classId": 34,
+          "resolvedFieldPointers": [
+            "/natural/0",
+            "/natural/1",
+            "/natural/2",
+            "/natural/3"
+          ]
+        },
+        {
+          "classId": 35,
+          "resolvedFieldPointers": [
+            "/natural/0",
+            "/natural/1",
+            "/natural/2",
+            "/natural/3",
+            "/natural/4",
+            "/natural/5"
+          ]
+        },
+        {
+          "classId": 36,
+          "resolvedFieldPointers": [
+            "/natural/0",
+            "/natural/1",
+            "/natural/2",
+            "/natural/3",
+            "/natural/4",
+            "/natural/5",
+            "/natural/6"
+          ]
+        },
+        {
+          "classId": 37,
+          "resolvedFieldPointers": [
+            "/natural/0",
+            "/natural/1",
+            "/natural/2",
+            "/natural/3",
+            "/natural/4",
+            "/natural/5",
+            "/natural/6"
+          ]
+        },
+        {
+          "classId": 106,
+          "resolvedFieldPointers": [
+            "/natural/0",
+            "/natural/1",
+            "/natural/2",
+            "/natural/3",
+            "/natural/4",
+            "/natural/5",
+            "/natural/6",
+            "/natural/7",
+            "/natural/8",
+            "/natural/9"
+          ]
+        },
+        {
+          "classId": 107,
+          "resolvedFieldPointers": [
+            "/natural/0",
+            "/natural/1",
+            "/natural/2",
+            "/natural/3",
+            "/natural/4"
+          ]
+        },
+        {
+          "classId": 108,
+          "resolvedFieldPointers": [
+            "/natural/0",
+            "/natural/1",
+            "/natural/2",
+            "/natural/3",
+            "/natural/4",
+            "/natural/5",
+            "/natural/6",
+            "/natural/7"
+          ]
+        },
+        {
+          "classId": 109,
+          "resolvedFieldPointers": [
+            "/natural/0",
+            "/natural/1",
+            "/natural/2",
+            "/natural/3",
+            "/natural/4",
+            "/natural/5",
+            "/natural/6",
+            "/natural/7"
+          ]
+        }
+      ],
+      "projectionNote": "Decision 94 delegates the complete Dark Fighter tree, including source-verified natural passives in its descendant classes. Decision 239 separately controls the starter and leaves its unlisted inherited passive identities outside this projection."
     },
     {
       "clauseId": "decision:131:sanctuary-paladin-talent",

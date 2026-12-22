@@ -58,20 +58,20 @@
       "historyHeading": "14. Duelist final (owner approved): Master of Combat automatic incorporates War Cry's offensive component after recalibration, freeing E for Riposte Stance toggle; Q/W/D/R remain as already decided. Level 35 Skill Mastery, Wisdom, Health. Owner rejected adding buttons, and rejected turning further active abilities into passive talents merely to fill space. Braveheart depends on CP; group symbols/eyes lower priority. Preserve earlier talent triggers through evolution (see class specification). Structure is final; numbers later.",
       "scope": {
         "classIds": [88],
-        "sourceSkillIds": [340]
+        "sourceSkillIds": [1, 5, 261, 6, 340, 8, 345, 442]
       },
       "targets": [
         {
-          "path": "Shared/warrior-design.json",
-          "pointer": "/human/duelist",
-          "fields": ["/E"]
+          "path": "HumanFighter/classes.json",
+          "pointer": "/10",
+          "fields": ["/skills"]
         }
       ],
       "supersedes": [],
       "resolvedOutputs": [
         {
           "pointerPattern": "/slots/*/id",
-          "sourceSkillIds": [340]
+          "sourceSkillIds": [1, 5, 261, 6, 340, 8, 345, 442]
         }
       ]
     },
@@ -122,6 +122,31 @@
           "sourceSkillIds": [255, 245, 100]
         }
       ]
+    },
+    {
+      "id": "decision:2:human-fighter-contextual-weapon-attacks",
+      "decision": 2,
+      "approvalKind": "owner_approved",
+      "historyHeading": "2. Skill lineages replace obsolete skills rather than accumulate. Preserve slot purpose where practical. Four core slots plus R; contextual skills accepted. No need to fill every slot.",
+      "scope": {
+        "classIds": [0],
+        "sourceSkillIds": [3, 16, 56]
+      },
+      "targets": [
+        {
+          "path": "HumanFighter/classes.json",
+          "pointer": "/0",
+          "fields": ["/skills"]
+        }
+      ],
+      "supersedes": [],
+      "resolvedOutputs": [
+        {
+          "pointerPattern": "/slots/*/id",
+          "sourceSkillIds": [3, 16, 56]
+        }
+      ],
+      "projectionNote": "Decision 2 approves contextual skills; decision 4 limits the starter to one selected weapon family, and decision 5 names the Power Strike lineage that remains on Q. The three weapon-gated source attacks are alternatives for the committed weapon, not simultaneous grants."
     },
     {
       "id": "decision:6:gladiator-active-kit",
@@ -216,6 +241,102 @@
         {
           "pointerPattern": "/slots/*/id",
           "sourceSkillIds": [263, 30, 4, 11]
+        }
+      ]
+    },
+    {
+      "id": "decision:25:rogue-level10-dash-binding",
+      "decision": 25,
+      "approvalKind": "owner_approved",
+      "historyHeading": "25. Owner approved Rogue level-10 kit: Q Mortal Blow dagger-only, W Power Shot bow-only, E Dash for both weapons, D empty. Automatic Dagger Mastery, Bow Mastery, Light Armor Mastery, Relax. Later automatic passives enter at second job as already specified.",
+      "scope": {
+        "classIds": [7],
+        "sourceSkillIds": [4]
+      },
+      "targets": [
+        {
+          "path": "HumanFighter/classes.json",
+          "pointer": "/7",
+          "fields": ["/skills"]
+        }
+      ],
+      "supersedes": [],
+      "resolvedOutputs": [
+        {
+          "pointerPattern": "/slots/*/id",
+          "sourceSkillIds": [4]
+        }
+      ]
+    },
+    {
+      "id": "decision:17:phoenix-knight-active-kit",
+      "decision": 17,
+      "approvalKind": "owner_delegated",
+      "historyHeading": "17. Phoenix Knight (delegated): keep directional Hate and both shield-control variants on W; Holy Blessing/Touch of Life keeps the mana vs self-HP healing choice; Vengeance evolves Ultimate Defense; self-resurrection R defines protective tank identity. Knighthood automatic; Wisdom/Health/extra Shield Mastery rank. No Skill Mastery or conversion of Fortitude/Physical Mirror into passive talents.",
+      "scope": {
+        "classIds": [90],
+        "sourceSkillIds": [28, 92, 353, 262, 341, 368, 438]
+      },
+      "targets": [
+        {
+          "path": "HumanFighter/classes.json",
+          "pointer": "/12",
+          "fields": ["/skills"]
+        }
+      ],
+      "supersedes": [],
+      "resolvedOutputs": [
+        {
+          "pointerPattern": "/slots/*/id",
+          "sourceSkillIds": [28, 92, 353, 262, 341, 368, 438]
+        }
+      ]
+    },
+    {
+      "id": "decision:18:hell-knight-active-kit",
+      "decision": 18,
+      "approvalKind": "owner_delegated",
+      "historyHeading": "18. Hell Knight (delegated): shield variants share W as above, retain Hate and the iconic panther, Touch of Death replaces Drain Health by exchanging sustain for offensive curse; Vengeance R differentiates from resurrection; Knighthood automatic and Wisdom/Health/Magic Resistance talents. Omit Shield of Revenge and Physical Mirror rather than duplicate reflect focus or add a slot.",
+      "scope": {
+        "classIds": [91],
+        "sourceSkillIds": [28, 92, 353, 342, 283, 368]
+      },
+      "targets": [
+        {
+          "path": "HumanFighter/classes.json",
+          "pointer": "/13",
+          "fields": ["/skills"]
+        }
+      ],
+      "supersedes": [],
+      "resolvedOutputs": [
+        {
+          "pointerPattern": "/slots/*/id",
+          "sourceSkillIds": [28, 92, 353, 342, 283, 368]
+        }
+      ]
+    },
+    {
+      "id": "decision:19:adventurer-active-kit",
+      "decision": 19,
+      "approvalKind": "owner_delegated",
+      "historyHeading": "19. Adventurer (delegated): Lethal Blow advances Deadly Blow, Bluff advances Trick, retain Backstab/Dash, Mirage R offers target disruption under pressure; Assassination automatic, Skill Mastery/Wisdom/Acrobatic Move talents. Focus Chance was an approved earlier placement and remains unchanged despite later acquisition in the source; no new conversions. Lethal effects are not automatic kills.",
+      "scope": {
+        "classIds": [93],
+        "sourceSkillIds": [344, 30, 4, 358, 445]
+      },
+      "targets": [
+        {
+          "path": "HumanFighter/classes.json",
+          "pointer": "/15",
+          "fields": ["/skills"]
+        }
+      ],
+      "supersedes": [],
+      "resolvedOutputs": [
+        {
+          "pointerPattern": "/slots/*/id",
+          "sourceSkillIds": [344, 30, 4, 358, 445]
         }
       ]
     },

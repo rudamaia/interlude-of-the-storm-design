@@ -22,8 +22,10 @@ class DesignContractTests(unittest.TestCase):
         self.assertEqual(contract['readiness']['approvalProjection'], 'partial')
         self.assertFalse(contract['readiness']['runtimeExportable'])
         self.assertEqual(contract['coverage']['resolvedFields'], 2235)
-        self.assertEqual(contract['coverage']['mappedFields'], 2109)
-        self.assertEqual(contract['coverage']['unmappedFields'], 126)
+        self.assertEqual(contract['coverage']['mappedFields'], 2231)
+        self.assertEqual(contract['coverage']['unmappedFields'], 4)
+        self.assertIn('decision 239 leaves exact bindings subject to Human binding reconciliation',
+                      contract['blockers'][0])
         self.assertTrue(any(fields['unmapped'] for fields in contract['classFieldAuthority'].values()))
         self.assertTrue(all(fields['mapped'] or fields['unmapped']
                             for fields in contract['classFieldAuthority'].values()))

@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "status": "migrated_delegated_active_kit_fields",
+  "scope": "Remaining Dark Fighter descendant active slots explicitly covered by the owner-delegated tree; excludes the starter bindings left unresolved by decision 239",
+  "clauses": [
+    {
+      "id": "decision:94:dark-fighter-descendant-natural-passives",
+      "decision": 94,
+      "approvalKind": "owner_delegated",
+      "historyHeading": "94. The owner delegated all Dark Fighter choices under the Human Fighter scaffold. The project name is **Interlude of the Storm**. The [class design](../design/dark-fighter.md) covers 11 jobs and 33 talent options. This decision does not revise Human Fighter kits.",
+      "scope": {
+        "classIds": [32, 33, 34, 35, 36, 37, 106, 107, 108, 109],
+        "sourceSkillIds": [113, 143, 144, 147, 153, 169, 191, 193, 198, 208, 209, 217, 232, 233, 291, 294, 316, 428, 429, 431, 432]
+      },
+      "targets": [
+        {
+          "path": "DarkFighter/classes.json",
+          "pointer": "",
+          "fields": ["/1/passives", "/2/passives", "/3/passives", "/4/passives", "/5/passives", "/6/passives", "/7/passives", "/8/passives", "/9/passives", "/10/passives"]
+        }
+      ],
+      "supersedes": [],
+      "resolvedOutputs": [
+        {
+          "pointerPattern": "/natural/*",
+          "sourceSkillIds": [113, 143, 144, 147, 153, 169, 191, 193, 198, 208, 209, 217, 232, 233, 291, 294, 316, 428, 429, 431, 432]
+        }
+      ],
+      "projectionNote": "Decision 94 delegates the complete Dark Fighter tree, including source-verified natural passives in its descendant classes. Decision 239 separately controls the starter and leaves its unlisted inherited passive identities outside this projection."
+    },
+    {
+      "id": "decision:94:dark-fighter-descendant-active-kits",
+      "decision": 94,
+      "approvalKind": "owner_delegated",
+      "historyHeading": "94. The owner delegated all Dark Fighter choices under the Human Fighter scaffold. The project name is **Interlude of the Storm**. The [class design](../design/dark-fighter.md) covers 11 jobs and 33 talent options. This decision does not revise Human Fighter kits.",
+      "scope": {
+        "classIds": [33, 34, 35, 36, 37, 106, 107, 108, 109],
+        "sourceSkillIds": [28, 18, 402, 122, 223, 105, 263, 30, 321, 11, 414, 344, 358, 447]
+      },
+      "targets": [
+        { "path": "DarkFighter/classes.json", "pointer": "/2", "fields": ["/skills"] },
+        { "path": "DarkFighter/classes.json", "pointer": "/3", "fields": ["/skills"] },
+        { "path": "DarkFighter/classes.json", "pointer": "/4", "fields": ["/skills"] },
+        { "path": "DarkFighter/classes.json", "pointer": "/5", "fields": ["/skills"] },
+        { "path": "DarkFighter/classes.json", "pointer": "/6", "fields": ["/skills"] },
+        { "path": "DarkFighter/classes.json", "pointer": "/7", "fields": ["/skills"] },
+        { "path": "DarkFighter/classes.json", "pointer": "/8", "fields": ["/skills"] },
+        { "path": "DarkFighter/classes.json", "pointer": "/9", "fields": ["/skills"] },
+        { "path": "DarkFighter/classes.json", "pointer": "/10", "fields": ["/skills"] }
+      ],
+      "supersedes": [],
+      "resolvedOutputs": [
+        {
+          "pointerPattern": "/slots/*/id",
+          "sourceSkillIds": [28, 18, 402, 122, 223, 105, 263, 30, 321, 11, 414, 344, 358, 447]
+        }
+      ],
+      "projectionNote": "Decision 94 delegates the complete Dark Fighter tree. The starter is excluded because decision 239 leaves its exact bindings subject to Human-binding reconciliation; descendant slots here correspond only to currently resolved fields that remain unmapped."
+    }
+  ]
+}

@@ -5,25 +5,46 @@
   "summary": {
     "classes": 89,
     "resolvedFields": 2235,
-    "mappedFields": 2109,
-    "unmappedFields": 126,
-    "coveragePercent": 94.4,
+    "mappedFields": 2231,
+    "unmappedFields": 4,
+    "coveragePercent": 99.8,
     "unmappedByFieldType": {
-      "natural": 67,
-      "slots": 59
+      "slots": 4
     }
   },
+  "explicitUnmappedAuthority": [
+    {
+      "classId": 31,
+      "decision": 239,
+      "status": "exact_binding_reconciliation_pending",
+      "meaning": "Decision 239 lists the Dark Fighter starter actions and proposes Q/W/E/D bindings, but explicitly leaves the exact bindings subject to Human binding reconciliation.",
+      "fields": [
+        {
+          "pointer": "/slots/0/id",
+          "sourceSkillId": 3
+        },
+        {
+          "pointer": "/slots/1/id",
+          "sourceSkillId": 16
+        },
+        {
+          "pointer": "/slots/2/id",
+          "sourceSkillId": 56
+        },
+        {
+          "pointer": "/slots/3/id",
+          "sourceSkillId": 70
+        }
+      ]
+    }
+  ],
   "classesById": [
     {
       "classId": 0,
       "className": "Human Fighter",
       "resolvedFieldCount": 21,
-      "mappedFieldCount": 18,
-      "unmappedFieldPointers": [
-        "/slots/0/id",
-        "/slots/1/id",
-        "/slots/2/id"
-      ]
+      "mappedFieldCount": 21,
+      "unmappedFieldPointers": []
     },
     {
       "classId": 1,
@@ -71,10 +92,8 @@
       "classId": 7,
       "className": "Rogue",
       "resolvedFieldCount": 40,
-      "mappedFieldCount": 39,
-      "unmappedFieldPointers": [
-        "/slots/0/id"
-      ]
+      "mappedFieldCount": 40,
+      "unmappedFieldPointers": []
     },
     {
       "classId": 8,
@@ -253,98 +272,43 @@
       "classId": 32,
       "className": "Palus Knight",
       "resolvedFieldCount": 33,
-      "mappedFieldCount": 30,
-      "unmappedFieldPointers": [
-        "/natural/1",
-        "/natural/3",
-        "/natural/5"
-      ]
+      "mappedFieldCount": 33,
+      "unmappedFieldPointers": []
     },
     {
       "classId": 33,
       "className": "Shillien Knight",
       "resolvedFieldCount": 44,
-      "mappedFieldCount": 33,
-      "unmappedFieldPointers": [
-        "/natural/0",
-        "/natural/1",
-        "/natural/2",
-        "/natural/3",
-        "/natural/4",
-        "/natural/5",
-        "/natural/6",
-        "/natural/7",
-        "/natural/8",
-        "/slots/0/id",
-        "/slots/1/id"
-      ]
+      "mappedFieldCount": 44,
+      "unmappedFieldPointers": []
     },
     {
       "classId": 34,
       "className": "Bladedancer",
       "resolvedFieldCount": 43,
-      "mappedFieldCount": 36,
-      "unmappedFieldPointers": [
-        "/natural/0",
-        "/natural/1",
-        "/natural/2",
-        "/natural/3",
-        "/slots/0/id",
-        "/slots/1/id",
-        "/slots/2/id"
-      ]
+      "mappedFieldCount": 43,
+      "unmappedFieldPointers": []
     },
     {
       "classId": 35,
       "className": "Assassin",
       "resolvedFieldCount": 33,
-      "mappedFieldCount": 26,
-      "unmappedFieldPointers": [
-        "/natural/0",
-        "/natural/1",
-        "/natural/2",
-        "/natural/3",
-        "/natural/4",
-        "/natural/5",
-        "/slots/0/id"
-      ]
+      "mappedFieldCount": 33,
+      "unmappedFieldPointers": []
     },
     {
       "classId": 36,
       "className": "Abyss Walker",
       "resolvedFieldCount": 36,
-      "mappedFieldCount": 24,
-      "unmappedFieldPointers": [
-        "/natural/0",
-        "/natural/1",
-        "/natural/2",
-        "/natural/3",
-        "/natural/4",
-        "/natural/5",
-        "/natural/6",
-        "/slots/0/id",
-        "/slots/1/id",
-        "/slots/2/id",
-        "/slots/3/id",
-        "/slots/4/id"
-      ]
+      "mappedFieldCount": 36,
+      "unmappedFieldPointers": []
     },
     {
       "classId": 37,
       "className": "Phantom Ranger",
       "resolvedFieldCount": 39,
-      "mappedFieldCount": 30,
-      "unmappedFieldPointers": [
-        "/natural/0",
-        "/natural/1",
-        "/natural/2",
-        "/natural/3",
-        "/natural/4",
-        "/natural/5",
-        "/natural/6",
-        "/slots/0/id",
-        "/slots/1/id"
-      ]
+      "mappedFieldCount": 39,
+      "unmappedFieldPointers": []
     },
     {
       "classId": 38,
@@ -490,16 +454,8 @@
       "classId": 88,
       "className": "Duelist",
       "resolvedFieldCount": 43,
-      "mappedFieldCount": 36,
-      "unmappedFieldPointers": [
-        "/slots/0/id",
-        "/slots/1/id",
-        "/slots/2/id",
-        "/slots/3/id",
-        "/slots/5/id",
-        "/slots/6/id",
-        "/slots/7/id"
-      ]
+      "mappedFieldCount": 43,
+      "unmappedFieldPointers": []
     },
     {
       "classId": 89,
@@ -512,30 +468,15 @@
       "classId": 90,
       "className": "Phoenix Knight",
       "resolvedFieldCount": 41,
-      "mappedFieldCount": 34,
-      "unmappedFieldPointers": [
-        "/slots/0/id",
-        "/slots/1/id",
-        "/slots/2/id",
-        "/slots/3/id",
-        "/slots/4/id",
-        "/slots/5/id",
-        "/slots/6/id"
-      ]
+      "mappedFieldCount": 41,
+      "unmappedFieldPointers": []
     },
     {
       "classId": 91,
       "className": "Hell Knight",
       "resolvedFieldCount": 40,
-      "mappedFieldCount": 34,
-      "unmappedFieldPointers": [
-        "/slots/0/id",
-        "/slots/1/id",
-        "/slots/2/id",
-        "/slots/3/id",
-        "/slots/4/id",
-        "/slots/5/id"
-      ]
+      "mappedFieldCount": 40,
+      "unmappedFieldPointers": []
     },
     {
       "classId": 92,
@@ -548,14 +489,8 @@
       "classId": 93,
       "className": "Adventurer",
       "resolvedFieldCount": 43,
-      "mappedFieldCount": 38,
-      "unmappedFieldPointers": [
-        "/slots/0/id",
-        "/slots/1/id",
-        "/slots/2/id",
-        "/slots/3/id",
-        "/slots/4/id"
-      ]
+      "mappedFieldCount": 43,
+      "unmappedFieldPointers": []
     },
     {
       "classId": 94,
@@ -645,77 +580,29 @@
       "classId": 106,
       "className": "Shillien Templar",
       "resolvedFieldCount": 47,
-      "mappedFieldCount": 35,
-      "unmappedFieldPointers": [
-        "/natural/0",
-        "/natural/1",
-        "/natural/2",
-        "/natural/3",
-        "/natural/4",
-        "/natural/5",
-        "/natural/6",
-        "/natural/7",
-        "/natural/8",
-        "/natural/9",
-        "/slots/2/id",
-        "/slots/3/id"
-      ]
+      "mappedFieldCount": 47,
+      "unmappedFieldPointers": []
     },
     {
       "classId": 107,
       "className": "Spectral Dancer",
       "resolvedFieldCount": 48,
-      "mappedFieldCount": 40,
-      "unmappedFieldPointers": [
-        "/natural/0",
-        "/natural/1",
-        "/natural/2",
-        "/natural/3",
-        "/natural/4",
-        "/slots/0/id",
-        "/slots/1/id",
-        "/slots/2/id"
-      ]
+      "mappedFieldCount": 48,
+      "unmappedFieldPointers": []
     },
     {
       "classId": 108,
       "className": "Ghost Hunter",
       "resolvedFieldCount": 37,
-      "mappedFieldCount": 23,
-      "unmappedFieldPointers": [
-        "/natural/0",
-        "/natural/1",
-        "/natural/2",
-        "/natural/3",
-        "/natural/4",
-        "/natural/5",
-        "/natural/6",
-        "/natural/7",
-        "/slots/0/id",
-        "/slots/1/id",
-        "/slots/2/id",
-        "/slots/3/id",
-        "/slots/4/id",
-        "/slots/5/id"
-      ]
+      "mappedFieldCount": 37,
+      "unmappedFieldPointers": []
     },
     {
       "classId": 109,
       "className": "Ghost Sentinel",
       "resolvedFieldCount": 43,
-      "mappedFieldCount": 33,
-      "unmappedFieldPointers": [
-        "/natural/0",
-        "/natural/1",
-        "/natural/2",
-        "/natural/3",
-        "/natural/4",
-        "/natural/5",
-        "/natural/6",
-        "/natural/7",
-        "/slots/0/id",
-        "/slots/1/id"
-      ]
+      "mappedFieldCount": 43,
+      "unmappedFieldPointers": []
     },
     {
       "classId": 110,
