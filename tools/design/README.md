@@ -28,7 +28,7 @@ python3 tools/design/context_index.py --impact Shared/rogue-design.json
 
 These queries locate existing evidence and design references; they do not resolve approval or authorize grants. They reject a stale index. After inspecting changes to indexed inputs, regenerate with `python3 tools/design/context_index.py --write`, then run the checks above. Commit the source changes and regenerated index together. See [the entry point](../../docs/maintenance/START-HERE.md) for routing and [the architecture plan](../../docs/architecture/design-data-architecture.md) for migration boundaries.
 
-Pull requests run the same design checks through `.github/workflows/design-validation.yml`; that workflow does not deploy Pages.
+Main pushes trigger the Pages workflow, which runs the design test suite and repository checks before publishing. The pull-request validation workflow remains in the repository but is dormant under the documented main-only policy.
 
 The `fighter_*` reference calculators still represent historical numerical models, not an approved runtime implementation. The shared validators and wiki build consume the canonical records. Do not use a reference calculator to authorize a new grant.
 
@@ -48,6 +48,6 @@ python3 tools/design/design_query.py --class-id 92
 
 `design_contract.py --write` generates [`design-contract.json`](../../docs/implementation/design-contract.json), a versioned handoff containing resolved design data, per-field clause links, coverage, canonical inputs and compatibility paths. CI validates its schema and freshness. It remains non-exportable for runtime because four starter bindings await owner-authorized reconciliation and runtime identity mappings and validation are outside this repository.
 
-`progression_docs.py --write` regenerates the stable [`PROGRESSION-TABLE.md`](../../PROGRESSION-TABLE.md) path from the shared resolver. It shows the 38 reviewed class records and lists the 51 source-only class identities separately without turning source rows into grants. The prior table is archived under [`docs/history/progression-table-legacy.md`](../../docs/history/progression-table-legacy.md). Pull request and Pages workflows check generated-table freshness.
+`progression_docs.py --write` regenerates the stable [`PROGRESSION-TABLE.md`](../../PROGRESSION-TABLE.md) path from the shared resolver. It shows the 38 reviewed class records and lists the 51 source-only class identities separately without turning source rows into grants. The prior table is archived under [`docs/history/progression-table-legacy.md`](../../docs/history/progression-table-legacy.md). The freshness regression runs in the main-push test suite.
 
 `design_resolver.resolve_design()` validates the pinned hierarchy and acquisition records, both legacy rosters, every `Shared/*-design.json` family overlay, and the global rule, self-buff, policy-override and tattoo records against versioned schemas before composition. The shared validator also checks numeric class and skill references in explicitly named reference fields, class identity/parent references, ancestry cycles and source-acquisition identities. The legacy roster sentinel parent `-1` is normalized to `null` only for the identity comparison; source data and stable file paths remain intact. Schemas validate record shape and types; approval clauses remain the authority source.

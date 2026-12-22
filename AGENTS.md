@@ -12,6 +12,9 @@ Define skill identity, effect families, acquisition policy and talent definition
 ## Design-only workflow
 The owner explicitly excludes Unity integration here. Keep `HumanFighter/`, `DarkFighter/`, `fighter-gear.tsv`, and `PROGRESSION-TABLE.md` paths stable for the separate implementation agent. The stable progression path is generated from the shared resolver; its former generator-delimited sections are preserved in `docs/history/progression-table-legacy.md`. Do not run or modify sibling Unity generators here.
 
+## Repository workflow — main only
+Work directly on `main`. Do not create or use topic branches, and do not open pull requests. Run the design checks before committing, confirm `origin/main` is current, then commit and push a fast-forward update to `main`. Main-push CI and Pages are the project validation and publication path. Never force-push.
+
 Run from this repository root:
 ```sh
 python3 tools/design/context_index.py --check

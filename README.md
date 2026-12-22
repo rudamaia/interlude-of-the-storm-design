@@ -20,3 +20,5 @@ Design source of truth for a class-based MOBA. [Open the interactive design wiki
 | Validation and site build | [tools/design](tools/design/README.md) · [wiki](wiki/README.md) |
 
 **Design only.** Source availability across 89 classes is not approval; 38 Human, Dark Elf and Elf Fighter class records are reviewed but not certified playable. The implementation agent owns the separate Unity checkout. No runtime implementation or generated playable export is part of this repository's latest work.
+
+**Workflow:** `main` only. Work and publish directly on `main`; do not create project branches or pull requests. See [the workflow decision](docs/maintenance/START-HERE.md#project-workflow-decision).
