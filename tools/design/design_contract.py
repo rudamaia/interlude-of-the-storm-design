@@ -83,6 +83,7 @@ def build_contract(root=ROOT):
             'Shared/schemas/class-hierarchy.schema.json',
             'Shared/schemas/source-acquisitions.schema.json',
             'Shared/schemas/knight-design.schema.json',
+            'Shared/schemas/fighter-reconciliation.schema.json',
             'Shared/schemas/legacy-class-roster.schema.json',
             'HumanFighter/classes.json', 'DarkFighter/classes.json',
         ],

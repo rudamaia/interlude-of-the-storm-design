@@ -22,6 +22,7 @@ class SourceRecordTests(unittest.TestCase):
                              'Shared/schemas/class-hierarchy.schema.json',
                              'Shared/schemas/source-acquisitions.schema.json',
                              'Shared/schemas/knight-design.schema.json', 'Shared/knight-design.json',
+                             'Shared/schemas/fighter-reconciliation.schema.json', 'Shared/fighter-reconciliation-rules.json',
                              'Shared/schemas/legacy-class-roster.schema.json',
                              'HumanFighter/classes.json', 'DarkFighter/classes.json'):
                 target = root / relative
@@ -41,6 +42,7 @@ class SourceRecordTests(unittest.TestCase):
                              'Shared/schemas/class-hierarchy.schema.json',
                              'Shared/schemas/source-acquisitions.schema.json',
                              'Shared/schemas/knight-design.schema.json', 'Shared/knight-design.json',
+                             'Shared/schemas/fighter-reconciliation.schema.json', 'Shared/fighter-reconciliation-rules.json',
                              'Shared/schemas/legacy-class-roster.schema.json',
                              'HumanFighter/classes.json', 'DarkFighter/classes.json'):
                 target = root / relative
@@ -61,6 +63,7 @@ class SourceRecordTests(unittest.TestCase):
                              'Shared/schemas/source-acquisitions.schema.json',
                              'Shared/schemas/legacy-class-roster.schema.json',
                              'Shared/schemas/knight-design.schema.json', 'Shared/knight-design.json',
+                             'Shared/schemas/fighter-reconciliation.schema.json', 'Shared/fighter-reconciliation-rules.json',
                              'HumanFighter/classes.json', 'DarkFighter/classes.json'):
                 target = root / relative
                 target.parent.mkdir(parents=True, exist_ok=True)
@@ -72,6 +75,27 @@ class SourceRecordTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, 'knight-design.json.*rankValuesPer3Seconds'):
                 validate_core_source_records(root)
 
+    def test_fighter_reconciliation_schema_rejects_talent_choice_without_stable_identity(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            for relative in ('Shared/class-hierarchy.json', 'Shared/source-acquisitions.json',
+                             'Shared/schemas/class-hierarchy.schema.json',
+                             'Shared/schemas/source-acquisitions.schema.json',
+                             'Shared/schemas/legacy-class-roster.schema.json',
+                             'Shared/schemas/knight-design.schema.json', 'Shared/knight-design.json',
+                             'Shared/schemas/fighter-reconciliation.schema.json',
+                             'Shared/fighter-reconciliation-rules.json',
+                             'HumanFighter/classes.json', 'DarkFighter/classes.json'):
+                target = root / relative
+                target.parent.mkdir(parents=True, exist_ok=True)
+                target.write_bytes((ROOT / relative).read_bytes())
+            rules_path = root / 'Shared/fighter-reconciliation-rules.json'
+            rules = json.loads(rules_path.read_text(encoding='utf-8'))
+            rules['approvedTalentSets']['34']['choices'][0].pop('sourceId')
+            rules_path.write_text(json.dumps(rules), encoding='utf-8')
+            with self.assertRaisesRegex(ValueError, 'fighter-reconciliation-rules.json.*choice'):
+                validate_core_source_records(root)
+
     def test_scoped_knight_overlay_schema_rejects_changed_majesty_cooldown(self):
         with tempfile.TemporaryDirectory() as temp:
             root = Path(temp)
@@ -80,6 +104,7 @@ class SourceRecordTests(unittest.TestCase):
                              'Shared/schemas/source-acquisitions.schema.json',
                              'Shared/schemas/legacy-class-roster.schema.json',
                              'Shared/schemas/knight-design.schema.json', 'Shared/knight-design.json',
+                             'Shared/schemas/fighter-reconciliation.schema.json', 'Shared/fighter-reconciliation-rules.json',
                              'HumanFighter/classes.json', 'DarkFighter/classes.json'):
                 target = root / relative
                 target.parent.mkdir(parents=True, exist_ok=True)

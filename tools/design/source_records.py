@@ -11,6 +11,7 @@ def validate_core_source_records(root):
         ('Shared/class-hierarchy.json', 'Shared/schemas/class-hierarchy.schema.json'),
         ('Shared/source-acquisitions.json', 'Shared/schemas/source-acquisitions.schema.json'),
         ('Shared/knight-design.json', 'Shared/schemas/knight-design.schema.json'),
+        ('Shared/fighter-reconciliation-rules.json', 'Shared/schemas/fighter-reconciliation.schema.json'),
     )
     loaded = {}
     errors = []
@@ -28,6 +29,7 @@ def validate_core_source_records(root):
     hierarchy = loaded['Shared/class-hierarchy.json']['classes']
     source = loaded['Shared/source-acquisitions.json']
     knight_shared = loaded['Shared/knight-design.json']['shared']
+    reconciliation = loaded['Shared/fighter-reconciliation-rules.json']
     for class_key, record in hierarchy.items():
         if record['id'] != int(class_key):
             errors.append(f'class-hierarchy class key {class_key} does not match embedded id {record["id"]}')
@@ -58,6 +60,18 @@ def validate_core_source_records(root):
         for class_id in overlay['approvedTalentClasses']:
             if str(class_id) not in hierarchy:
                 errors.append(f'knight-design {overlay_key} has unknown class {class_id}')
+    for class_key, talent_set in reconciliation['approvedTalentSets'].items():
+        if class_key not in hierarchy:
+            errors.append(f'fighter-reconciliation approved talent set has unknown class {class_key}')
+        for choice in talent_set['choices']:
+            if 'sourceId' in choice and str(choice['sourceId']) not in source['skills']:
+                errors.append(f"fighter-reconciliation talent set {class_key} has unknown source skill {choice['sourceId']}")
+    for index, replacement in enumerate(reconciliation['approvedIndividualTalentReplacements']):
+        if str(replacement['classId']) not in hierarchy:
+            errors.append(f'fighter-reconciliation replacement {index} has unknown class {replacement["classId"]}')
+        choice = replacement['choice']
+        if 'sourceId' in choice and str(choice['sourceId']) not in source['skills']:
+            errors.append(f'fighter-reconciliation replacement {index} has unknown source skill {choice["sourceId"]}')
     rosters = []
     roster_ids = set()
     roster_count = 0
