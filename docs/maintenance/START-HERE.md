@@ -2,6 +2,20 @@
 
 This is a **design repository** for the Interlude-to-MOBA adaptation. Begin with `AGENTS.md` and this page. Repository content is English; owner discussion may be Portuguese.
 
+## Resume class design
+
+Human Fighter, Dark Elf Fighter and Elf Fighter are the reviewed design baseline. Decision 305 closes the Dark Fighter starter binding review. The [coverage report](approval-coverage.json) and [design contract](../implementation/design-contract.json) describe the current baseline.
+
+When design resumes, start with **Orc Fighter (44)** if the owner wants to continue the Fighter trees. This follows the Elf/Orc direction recorded in the [historical handoff](handoff.md). Orc Fighter has original acquisition data and an unreviewed kit. Confirm the starting class for the next design session before recording any gameplay decisions.
+
+```sh
+python3 tools/design/design_query.py --class-id 44 --include-timeline --compact
+python3 tools/design/context_index.py --class 44
+python3 tools/design/skill_query.py --skill-id 3 --class-id 44 --rank 1
+```
+
+Use the [Fighter composition](../../Shared/fighter-composition.json) and the [shared rules](../../Shared/global-design-rules.json) as design references. Discuss which components fit the class, then record approved reuse and class-specific differences. The [progression table](../../PROGRESSION-TABLE.md) lists the remaining source-only classes. Runtime work and deferred balance validation stay in their respective handoffs.
+
 ## Find the relevant context
 
 Use [the authority map](authority-map.json) to choose an editable record and distinguish evidence, approved clauses, proposals, history and generated views. Do not read the entire historical handoff or all class documents as a routine startup step.
