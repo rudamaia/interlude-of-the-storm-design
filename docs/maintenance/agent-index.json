@@ -612,7 +612,7 @@
     ["tools/design/test_approval_coverage.py","f9cfc942e25968037181af4e3ac18798f896692ed8be7b35179f8d77bd997353","tooling"],
     ["tools/design/test_archer_controls.py","94e6e684a6ba46bc80027cd3e1f33041677f0f30c38f163530896f83302829d9","tooling"],
     ["tools/design/test_build_wiki.py","32d684516ce31ec2a7b7cad7785f26c9d9b56624a9b24532e8e4ac49fecc0863","tooling"],
-    ["tools/design/test_context_index.py","acda9c0c272d66a25cc355a07aad1e9bc575d3e1dc5d2c5eebdee974c9261a91","tooling"],
+    ["tools/design/test_context_index.py","baaf9f557ed113846dc5ebd41ba3b88c287f3c50ebd7e243b9b89c9f541075f6","tooling"],
     ["tools/design/test_design_contract.py","942e6edf05dd1dc2b5c71c1d2255fc9c610dd5dacdded070769c541d19641a58","tooling"],
     ["tools/design/test_design_query.py","aff6521fe0be79da351c26d1fc2a12a50e942e9fb52b16ccc2bcb1d91abf1193","tooling"],
     ["tools/design/test_fighter_blow_damage.py","e45326c09d96a65b9cbb309bb291b3a00fffea3a691dc2c127e25663860e2050","tooling"],
