@@ -955,3 +955,7 @@ War Cry 78: +20/+25% P.Atk 60s/180s original active on Warrior and Gladiator (#2
 
 ### Post-303 source-only fallback audit
 See `docs/design/self-buff-approval-audit.md` for the ten still-ungranted reduced #292 proposals, separate owner-approved numeric changes and source-group stacking verification. Conversion, rank magnitude and provider compatibility are distinct choices. Do not automatically apply a candidate's proposed magnitude because a similar support buff exists. Wiki deploy occurs automatically on `main` push after CI passes.
+
+### Decision 306 — Opening travel time
+
+Measure how long each base takes to reach the two rivals. Compare the first reinforcement time with time to first defeat for same-class and mixed-class openings. The draw leaves starter stats unchanged.

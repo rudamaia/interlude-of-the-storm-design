@@ -603,6 +603,20 @@
         "pointer": "/fallbacks/99/magnitude/inherit"
       },
       "bowRequired": true
+    },
+    "rivalryOpening": {
+      "decision": 306,
+      "draw": "oneRandomPlayerPerTeam",
+      "rivalSpawn": "mapCenter",
+      "otherSpawn": "ownBase",
+      "prototype": {
+        "botCount": 9,
+        "starterClassIds": [
+          0,
+          31
+        ],
+        "startingLevel": 1
+      }
     }
   },
   "pending": [

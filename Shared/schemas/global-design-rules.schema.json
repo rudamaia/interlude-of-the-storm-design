@@ -1531,6 +1531,54 @@
                 "bowRequired"
               ],
               "additionalProperties": false
+            },
+            "rivalryOpening": {
+              "type": "object",
+              "properties": {
+                "decision": {
+                  "type": "integer"
+                },
+                "draw": {
+                  "type": "string"
+                },
+                "rivalSpawn": {
+                  "type": "string"
+                },
+                "otherSpawn": {
+                  "type": "string"
+                },
+                "prototype": {
+                  "type": "object",
+                  "properties": {
+                    "botCount": {
+                      "type": "integer"
+                    },
+                    "starterClassIds": {
+                      "type": "array",
+                      "items": {
+                        "type": "integer"
+                      }
+                    },
+                    "startingLevel": {
+                      "type": "integer"
+                    }
+                  },
+                  "required": [
+                    "botCount",
+                    "starterClassIds",
+                    "startingLevel"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "decision",
+                "draw",
+                "rivalSpawn",
+                "otherSpawn",
+                "prototype"
+              ],
+              "additionalProperties": false
             }
           },
           "required": [
@@ -1552,7 +1600,8 @@
             "armorEligibility",
             "archerResourcePassives",
             "hawkEyeSelectedPassive",
-            "rapidShotSourceRestoration"
+            "rapidShotSourceRestoration",
+            "rivalryOpening"
           ],
           "additionalProperties": false
         },

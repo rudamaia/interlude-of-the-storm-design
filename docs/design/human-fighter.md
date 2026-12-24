@@ -1,5 +1,7 @@
 # Human Fighter tree
 
+The [rivalry opening](principles.md#rivalry-opening) uses the level 1 Human Fighter for this branch. Transfers follow the normal progression.
+
 **Current override #298:** Rogue's bow Power Shot gives way to Double Shot when Hawkeye unlocks at level 20. Sagittarius retains Double Shot and puts Lethal Shot on R. All planted Symbols are source-only. The [current archer controls](../../Shared/archer-design.json) supersede older layouts below.
 
 | Class | Q | W tap / hold | E | D tap / hold | R | Auxiliary 4 |

@@ -942,3 +942,9 @@ The [architecture guide](../architecture/design-data-architecture.md) records ho
 ### Decision 305 — Dark Fighter starter bindings (owner approved)
 
 The owner confirms the current Dark Fighter starter layout. Q uses the shared Fighter weapon-specific attack template: Power Strike (3) for sword, blunt or greatsword, Mortal Blow (16) for dagger, and Power Shot (56) for bow. Polearm leaves Q empty. W casts Drain Health (70). This resolves the binding proposal in decision 239. Existing skill values, equipment predicates and passives retain their approved rules.
+
+### Decision 306 — Rivalry at the opening of a match (owner approved)
+
+After the ten players confirm their starting classes, draw one random player from each team. The two rivals face each other at the center of the map in the opening sequence. The other four players on each side start at their own base and travel to the fight. The draw selects players independently of their race, gender or class. Decision 111 still allows duplicate picks.
+
+The offline prototype fills nine slots with random bot picks. Each player starts at level 1 as a Human Fighter or Dark Fighter. Selecting a rival grants no class transfer, equipment or bonus.

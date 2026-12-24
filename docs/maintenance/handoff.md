@@ -929,3 +929,7 @@ The new `tools/design/talent_family_audit.py` inventories all 10 canonical speci
 
 ## Post-303 provenance pass and wiki auto-deploy
 The Design Wiki workflow (`.github/workflows/pages.yml`) already triggers on `push` to `main`, runs Python + JS tests/build, then deploys to Pages. No manual workflow dispatch needed. Last verified prior run `50699238154` succeeded on commit `4f1c187f5dcffb8de3c3b28f731a1043d863d32b` including deployment. Updated source-level self-buff provenance audit: `docs/design/self-buff-approval-audit.md`. Do **not** infer provider suppression from a common attribute or same family: the reference resolver emits distinct effects by source ID. Source-only #292 reduction candidates remain unapproved/ungranted; later #300/#301 passives 415/416 now report full original magnitudes while historical draft values are kept separately. Independently approved numerical nerfs for 197/256/312 are preserved. Inspect actual GitHub Actions run after push, and do not manually trigger the wiki workflow.
+
+### Decision 306 — Rivalry
+
+The [rivalry opening](../design/principles.md#rivalry-opening) is recorded in `Shared/global-design-rules.json` under `rules.rivalryOpening`. See [the balance backlog](../balance/backlog.md) for the travel-time check.
