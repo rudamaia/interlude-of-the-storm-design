@@ -630,7 +630,7 @@
           "towerRange": 21,
           "towerDamage": 24,
           "towerIntervalSeconds": 1.6,
-          "towerTarget": "nearestExposedEnemyHero",
+          "towerTarget": "nearestVisibleEnemyMinionThenExposedHero",
           "gateModel": "physicalDoors",
           "alliedAppearance": "spectralOnApproach",
           "enemyAppearance": "solidUntilDestroyed",
@@ -659,6 +659,24 @@
             "gateHealth": 350,
             "towerHealth": 300
           }
+        },
+        "laneWaves": {
+          "status": "prototype",
+          "firstWaveSeconds": 5,
+          "intervalSeconds": 28,
+          "speed": 4,
+          "guardsPerLane": {
+            "swordsmen": 3,
+            "archers": 2
+          },
+          "guardHealth": 100,
+          "guardDamage": 20,
+          "attackIntervalSeconds": 1,
+          "meleeRange": 1.6,
+          "archerRange": 5,
+          "bodyRadius": 0.48,
+          "soakRadius": 14,
+          "teamXpPerGuard": 12
         }
       }
     },

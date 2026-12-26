@@ -964,6 +964,8 @@ Measure how long each base takes to reach the two rivals. Compare the first rein
 
 Check paired runs from the five spawn slots, Core to gate, and gate to lane midpoint separately. Check camp routes with gates closed. Test escapes under pursuit, attacks that resolve as a defender enters safety, and the time to retake a threatened Core. Treat the level-one prototype’s three-second respawn and 1,100 Core HP as trial values. Review siege duration and the respawn curve together before tuning gate or tower damage.
 
-Compare a single starter and a coordinated group breaching both defense lines. Measure HP lost to focused tower volleys, time to break through, and how often camp paths draw fire. Compare rushing the gate with removing one or both towers first. Revisit those tradeoffs once lane waves and structure XP participate in the match.
+Compare a single starter and a coordinated group breaching both defense lines. Measure HP lost to focused tower volleys, time to break through, and how often camp paths draw fire. Compare rushing the gate with removing one or both towers first. Compare solo breaches with escorted waves, then revisit the tradeoff when structure XP is enabled.
 
 On the wider bridge, check both teams’ view of a defender crossing a damaged gate. Verify the wood fragments leave a clear lane and that a fallen tower remains distinct from an active one. Compare the trial six and seven hits per gate and five and six per tower against observed siege times, especially after progression or waves change starter damage.
+
+Measure first contact per lane, how many guards survive a breach and the time a hero can fight under two towers before drawing fire. Check the 14-unit soak boundary with zero, one and multiple living allies. Compare team XP and travel times for both cities over several waves.

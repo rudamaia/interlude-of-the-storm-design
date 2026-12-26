@@ -1793,6 +1793,79 @@
                         "city"
                       ],
                       "additionalProperties": false
+                    },
+                    "laneWaves": {
+                      "type": "object",
+                      "properties": {
+                        "status": {
+                          "type": "string"
+                        },
+                        "firstWaveSeconds": {
+                          "type": "integer"
+                        },
+                        "intervalSeconds": {
+                          "type": "integer"
+                        },
+                        "speed": {
+                          "type": "integer"
+                        },
+                        "guardsPerLane": {
+                          "type": "object",
+                          "properties": {
+                            "swordsmen": {
+                              "type": "integer"
+                            },
+                            "archers": {
+                              "type": "integer"
+                            }
+                          },
+                          "required": [
+                            "swordsmen",
+                            "archers"
+                          ],
+                          "additionalProperties": false
+                        },
+                        "guardHealth": {
+                          "type": "integer"
+                        },
+                        "guardDamage": {
+                          "type": "integer"
+                        },
+                        "attackIntervalSeconds": {
+                          "type": "integer"
+                        },
+                        "meleeRange": {
+                          "type": "number"
+                        },
+                        "archerRange": {
+                          "type": "integer"
+                        },
+                        "bodyRadius": {
+                          "type": "number"
+                        },
+                        "soakRadius": {
+                          "type": "integer"
+                        },
+                        "teamXpPerGuard": {
+                          "type": "integer"
+                        }
+                      },
+                      "required": [
+                        "status",
+                        "firstWaveSeconds",
+                        "intervalSeconds",
+                        "speed",
+                        "guardsPerLane",
+                        "guardHealth",
+                        "guardDamage",
+                        "attackIntervalSeconds",
+                        "meleeRange",
+                        "archerRange",
+                        "bodyRadius",
+                        "soakRadius",
+                        "teamXpPerGuard"
+                      ],
+                      "additionalProperties": false
                     }
                   },
                   "required": [
@@ -1803,7 +1876,8 @@
                     "units",
                     "dion",
                     "giran",
-                    "laneDefenses"
+                    "laneDefenses",
+                    "laneWaves"
                   ],
                   "additionalProperties": false
                 }

@@ -960,3 +960,5 @@ The owner clarified that each gate and each of its two towers is a separate stru
 The owner requested physical gate models from the client at every defensive post. Keep the energy field at the spawn sanctuary. The March prototype fits folding timber and iron doors to the existing arches.
 
 The owner requested a ghostly appearance for allied passage through the physical doors, plus visible destruction and HP based on Heroes of the Storm. This supersedes folding doors. Show an intact solid barrier to attackers and keep each flanking tower independent. The prototype uses the [Fort and Keep structure data](https://hots.epixors.com/structures/) at one twentieth the listed HP, rounded to whole points. The conversion and time to breach remain open to playtesting.
+
+The March playtest now includes mirrored lane waves. Apply decisions 74–76, 104 and 107 to guard deaths, shared XP and blocking. The first pass gives towers a preference for enemy guards so that escorted pushes can reach the gate. Wave composition, timing, targeting, distances and amounts remain provisional.
