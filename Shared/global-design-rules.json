@@ -632,7 +632,8 @@
           "towerRange": 21,
           "towerDamage": 24,
           "towerIntervalSeconds": 1.6,
-          "towerTarget": "nearestExposedEnemyHero"
+          "towerTarget": "nearestExposedEnemyHero",
+          "gateModel": "physicalDoors"
         }
       }
     },

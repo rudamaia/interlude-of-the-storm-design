@@ -956,3 +956,5 @@ The owner requested a protected spawn behind each Core. Enemies cannot enter the
 On Black Lion’s March, use three broad routes from the gates to each Core. Place Dion’s sanctuary by the church and Giran’s in the square behind the statue. The owner requested twice the original Giran spacing for both cities. The resulting center-to-center standard is 26.81156 arena units. The owner also requested equal defensive distances. Mirror the routes from spawn to Core, Core to each city exit, and exit through the outpost to the lane midpoint. Preserve jungle access when lane gates close. Architecture may differ. Structure health remains a tuning measurement.
 
 The owner clarified that each gate and each of its two towers is a separate structure. A breach opens the lane. Each surviving tower continues to fire until destroyed. Losing either or both towers leaves an intact gate in place. The initial combat values under decisions 110 and 307 are provisional.
+
+The owner requested physical gate models from the client at every defensive post. Keep the energy field at the spawn sanctuary. The March prototype fits folding timber and iron doors to the existing arches.

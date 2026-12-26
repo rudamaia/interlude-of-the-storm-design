@@ -1666,6 +1666,9 @@
                         },
                         "towerTarget": {
                           "type": "string"
+                        },
+                        "gateModel": {
+                          "type": "string"
                         }
                       },
                       "required": [
@@ -1681,7 +1684,8 @@
                         "towerRange",
                         "towerDamage",
                         "towerIntervalSeconds",
-                        "towerTarget"
+                        "towerTarget",
+                        "gateModel"
                       ],
                       "additionalProperties": false
                     }

@@ -511,6 +511,6 @@ Each lane has its own route through an outpost and a city gate to the defending 
 
 ### Lane defenses on Black Lion’s March
 
-At each outpost and city entrance the energy gate lets allies through, stops enemies and prevents melee attacks across it. An attack order breaches any hostile gate in the way and then resumes. A movement order stops at a hostile gate. The gate and the two flanking towers each have independent health. Breaking the gate opens the passage for the rest of the match. Each surviving tower keeps firing. Destroying a tower leaves its stone base in place.
+Each outpost and city entrance has a physical gate. The doors fold back as allied heroes approach and close behind them. Even during an allied crossing, the intact gate stops enemies and blocks melee attacks across the threshold. Only the spawn sanctuary uses an energy barrier. An attack order breaches any hostile gate in the way and then resumes. A movement order stops at a hostile gate. The gate and the two flanking towers each have independent health. Breaking the gate opens the passage for the rest of the match. Each surviving tower keeps firing. Destroying a tower leaves its stone base in place.
 
 Prototype tuning for level one gives each gate 275 HP and each tower 385 HP. Each tower fires for 24 damage every 1.6 seconds while a target is available. Each picks its nearest exposed enemy hero within 21 arena units. Sanctuary protection still applies. Both cities use this rule across all three lanes.

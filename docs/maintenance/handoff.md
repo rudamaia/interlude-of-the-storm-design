@@ -938,4 +938,4 @@ The [rivalry opening](../design/principles.md#rivalry-opening) is recorded in `S
 
 See [team sanctuaries](../design/principles.md#team-sanctuaries) and `rules.baseSanctuary` in `Shared/global-design-rules.json`. Preserve decisions 77, 110, 120 and 306. The March prototype mirrors the spawn, Core, gates, outposts and lanes on a shared layout. Structure combat beyond the Core and level-based respawn timing still need balance work.
 
-See [lane defenses](../design/principles.md#lane-defenses-on-black-lions-march) and the prototype values under `rules.baseSanctuary.blackLionsMarch.laneDefenses`. Preserve independent destruction of gates and towers. Review mirrored breach timing and camp access before treating any tuning as settled.
+See [lane defenses](../design/principles.md#lane-defenses-on-black-lions-march) and the prototype values under `rules.baseSanctuary.blackLionsMarch.laneDefenses`. Use physical lane gates and reserve the energy field for spawn protection. Preserve independent destruction of gates and towers. Review mirrored breach timing and camp access before treating any tuning as settled.
