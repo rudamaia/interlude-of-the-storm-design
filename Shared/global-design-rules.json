@@ -672,6 +672,13 @@
           "guardHealth": 100,
           "guardDamage": 20,
           "attackIntervalSeconds": 1,
+          "attackTiming": {
+            "swordContact": 0.413043469,
+            "arrowNock": 0.108695649,
+            "arrowRelease": 0.595652163,
+            "arrowAccelerationUuPerSecondSquared": 3000,
+            "archerDamageAt": "arrival"
+          },
           "meleeRange": 1.6,
           "archerRange": 5,
           "bodyRadius": 0.48,

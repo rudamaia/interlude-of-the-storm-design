@@ -1831,6 +1831,44 @@
                         "guardDamage": {
                           "type": "integer"
                         },
+                        "attackTiming": {
+                          "type": "object",
+                          "properties": {
+                            "swordContact": {
+                              "type": "number",
+                              "minimum": 0,
+                              "maximum": 1
+                            },
+                            "arrowNock": {
+                              "type": "number",
+                              "minimum": 0,
+                              "maximum": 1
+                            },
+                            "arrowRelease": {
+                              "type": "number",
+                              "minimum": 0,
+                              "maximum": 1
+                            },
+                            "arrowAccelerationUuPerSecondSquared": {
+                              "type": "integer",
+                              "minimum": 1
+                            },
+                            "archerDamageAt": {
+                              "type": "string",
+                              "enum": [
+                                "arrival"
+                              ]
+                            }
+                          },
+                          "required": [
+                            "swordContact",
+                            "arrowNock",
+                            "arrowRelease",
+                            "arrowAccelerationUuPerSecondSquared",
+                            "archerDamageAt"
+                          ],
+                          "additionalProperties": false
+                        },
                         "attackIntervalSeconds": {
                           "type": "integer"
                         },
@@ -1859,6 +1897,7 @@
                         "guardHealth",
                         "guardDamage",
                         "attackIntervalSeconds",
+                        "attackTiming",
                         "meleeRange",
                         "archerRange",
                         "bodyRadius",

@@ -969,3 +969,5 @@ Compare a single starter and a coordinated group breaching both defense lines. M
 On the wider bridge, check both teams’ view of a defender crossing a damaged gate. Verify the wood fragments leave a clear lane and that a fallen tower remains distinct from an active one. Compare the trial six and seven hits per gate and five and six per tower against observed siege times, especially after progression or waves change starter damage.
 
 Measure first contact per lane, how many guards survive a breach and the time a hero can fight under two towers before drawing fire. Check the 14-unit soak boundary with zero, one and multiple living allies. Compare team XP and travel times for both cities over several waves.
+
+Check sword contact and bow release against the guard animations. Test a kill during flight, a hero entering sanctuary and the last arrow of a defeated archer. Compare the time of the first clash and gate breach with arrival-based damage.
