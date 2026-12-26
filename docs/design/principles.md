@@ -502,3 +502,9 @@ Vicious Stance (312) and Critical Power (193) both add flat cAtkAdd in the pinne
 ### Rivalry opening
 
 Under [decision 306](../history/decisions.md#decision-306--rivalry-at-the-opening-of-a-match-owner-approved), each side sends one randomly selected player to the center for the opening clash. Everyone else leaves from their own base. Teammates can pick the same class. The draw uses player identity, so identical picks remain distinct rivals.
+
+### Team sanctuaries
+
+[Decision 307](../history/decisions.md#decision-307--gated-team-sanctuaries-and-core-approaches) puts a gated recovery area behind each Core. Only that team can enter. Heroes in their sanctuary are immune to hostile attacks and must leave to attack. Restore 10% of maximum HP and MP each second in place of natural regeneration, capped at full. Respawning heroes return with full resources and keep their cooldowns. The two opening rivals bypass this start.
+
+Each lane has its own route through an outpost and a city gate to the defending Core. Match the length of each leg on both sides and keep the camp paths accessible around the towers. Destroy the enemy Core to win. A team wipe leaves both Cores in their current condition.

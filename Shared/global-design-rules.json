@@ -604,6 +604,23 @@
       },
       "bowRequired": true
     },
+    "baseSanctuary": {
+      "decision": 307,
+      "entry": "alliesOnly",
+      "hostileAttacksInside": false,
+      "recoveryDecision": 120,
+      "respawnDecision": 77,
+      "victoryDecision": 110,
+      "blackLionsMarch": {
+        "lanes": 3,
+        "coreToSpawnCenters": 26.81156,
+        "mirrorLaneDistances": true,
+        "campAccessWithGatesClosed": true,
+        "units": "arenaUnits",
+        "dion": "churchApproach",
+        "giran": "statueSquare"
+      }
+    },
     "rivalryOpening": {
       "decision": 306,
       "draw": "oneRandomPlayerPerTeam",

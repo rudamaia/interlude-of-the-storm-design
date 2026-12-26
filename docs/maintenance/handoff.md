@@ -933,3 +933,7 @@ The Design Wiki workflow (`.github/workflows/pages.yml`) already triggers on `pu
 ### Decision 306 — Rivalry
 
 The [rivalry opening](../design/principles.md#rivalry-opening) is recorded in `Shared/global-design-rules.json` under `rules.rivalryOpening`. See [the balance backlog](../balance/backlog.md) for the travel-time check.
+
+### Decision 307 — Protected bases
+
+See [team sanctuaries](../design/principles.md#team-sanctuaries) and `rules.baseSanctuary` in `Shared/global-design-rules.json`. Preserve decisions 77, 110, 120 and 306. The March prototype mirrors the spawn, Core, gates, outposts and lanes on a shared layout. Structure combat beyond the Core and level-based respawn timing still need balance work.

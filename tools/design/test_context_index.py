@@ -24,7 +24,7 @@ class ContextIndexTests(unittest.TestCase):
         self.assertEqual(counts['sourceSkillRecords'], 2684)
         self.assertEqual(counts['classes'], 89)
         self.assertEqual(counts['skillIdentities'], 2683)
-        self.assertEqual(counts['primaryHistoryDecisionIds'], 288)
+        self.assertEqual(counts['primaryHistoryDecisionIds'], 289)
 
     def test_duplicate_original_occurrences_are_not_overwritten(self):
         record = self.index['skills']['4457']

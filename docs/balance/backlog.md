@@ -959,3 +959,7 @@ See `docs/design/self-buff-approval-audit.md` for the ten still-ungranted reduce
 ### Decision 306 — Opening travel time
 
 Measure how long each base takes to reach the two rivals. Compare the first reinforcement time with time to first defeat for same-class and mixed-class openings. The draw leaves starter stats unchanged.
+
+### Decision 307 — Gate timing and sieges
+
+Check paired runs from the five spawn slots, Core to gate, and gate to lane midpoint separately. Check camp routes with gates closed. Test escapes under pursuit, attacks that resolve as a defender enters safety, and the time to retake a threatened Core. Treat the level-one prototype’s three-second respawn and 1,100 Core HP as trial values. Review siege duration and the respawn curve together before tuning gate or tower damage.

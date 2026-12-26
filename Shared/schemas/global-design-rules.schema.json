@@ -1579,6 +1579,75 @@
                 "prototype"
               ],
               "additionalProperties": false
+            },
+            "baseSanctuary": {
+              "type": "object",
+              "properties": {
+                "decision": {
+                  "type": "integer"
+                },
+                "entry": {
+                  "type": "string"
+                },
+                "hostileAttacksInside": {
+                  "type": "boolean"
+                },
+                "recoveryDecision": {
+                  "type": "integer"
+                },
+                "respawnDecision": {
+                  "type": "integer"
+                },
+                "victoryDecision": {
+                  "type": "integer"
+                },
+                "blackLionsMarch": {
+                  "type": "object",
+                  "properties": {
+                    "lanes": {
+                      "type": "integer"
+                    },
+                    "coreToSpawnCenters": {
+                      "type": "number"
+                    },
+                    "mirrorLaneDistances": {
+                      "type": "boolean"
+                    },
+                    "campAccessWithGatesClosed": {
+                      "type": "boolean"
+                    },
+                    "units": {
+                      "type": "string"
+                    },
+                    "dion": {
+                      "type": "string"
+                    },
+                    "giran": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "lanes",
+                    "coreToSpawnCenters",
+                    "mirrorLaneDistances",
+                    "campAccessWithGatesClosed",
+                    "units",
+                    "dion",
+                    "giran"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "decision",
+                "entry",
+                "hostileAttacksInside",
+                "recoveryDecision",
+                "respawnDecision",
+                "victoryDecision",
+                "blackLionsMarch"
+              ],
+              "additionalProperties": false
             }
           },
           "required": [
@@ -1601,7 +1670,8 @@
             "archerResourcePassives",
             "hawkEyeSelectedPassive",
             "rapidShotSourceRestoration",
-            "rivalryOpening"
+            "rivalryOpening",
+            "baseSanctuary"
           ],
           "additionalProperties": false
         },

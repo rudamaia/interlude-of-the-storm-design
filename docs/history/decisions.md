@@ -948,3 +948,9 @@ The owner confirms the current Dark Fighter starter layout. Q uses the shared Fi
 After the ten players confirm their starting classes, draw one random player from each team. The two rivals face each other at the center of the map in the opening sequence. The other four players on each side start at their own base and travel to the fight. The draw selects players independently of their race, gender or class. Decision 111 still allows duplicate picks.
 
 The offline prototype fills nine slots with random bot picks. Each player starts at level 1 as a Human Fighter or Dark Fighter. Selecting a rival grants no class transfer, equipment or bonus.
+
+### Decision 307 — Gated team sanctuaries and Core approaches
+
+The owner requested a protected spawn behind each Core. Enemies cannot enter the energy gate or attack heroes inside. The prototype also prevents attacks from safety. Use the accelerated recovery from decision 120 and full resources on respawn from decision 77. The opening rivals still start at center under decision 306. Destroying the opposing Core wins under decision 110.
+
+On Black Lion’s March, use three broad routes from the gates to each Core. Place Dion’s sanctuary by the church and Giran’s in the square behind the statue. The owner requested twice the original Giran spacing for both cities. The resulting center-to-center standard is 26.81156 arena units. The owner also requested equal defensive distances. Mirror the routes from spawn to Core, Core to each city exit, and exit through the outpost to the lane midpoint. Preserve jungle access when lane gates close. Architecture may differ. Structure health remains a tuning measurement.
