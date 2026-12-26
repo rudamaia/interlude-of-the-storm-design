@@ -625,15 +625,40 @@
           "alliesPass": true,
           "blocksEnemyMovement": true,
           "blocksMeleeAcrossGate": true,
-          "gateHealth": 275,
           "towersPerGate": 2,
-          "towerHealth": 385,
           "independentDestruction": true,
           "towerRange": 21,
           "towerDamage": 24,
           "towerIntervalSeconds": 1.6,
           "towerTarget": "nearestExposedEnemyHero",
-          "gateModel": "physicalDoors"
+          "gateModel": "physicalDoors",
+          "alliedAppearance": "spectralOnApproach",
+          "enemyAppearance": "solidUntilDestroyed",
+          "healthReference": {
+            "source": "https://hots.epixors.com/structures/",
+            "sourceHpPerPrototypeHp": 20,
+            "rounding": "nearestHalfUp",
+            "outpost": {
+              "gate": "TownGateL2",
+              "gateHealth": 6000,
+              "tower": "TownCannonTowerL2",
+              "towerHealth": 4850
+            },
+            "city": {
+              "gate": "TownGateL3",
+              "gateHealth": 7000,
+              "tower": "TownCannonTowerL3",
+              "towerHealth": 6000
+            }
+          },
+          "outpost": {
+            "gateHealth": 300,
+            "towerHealth": 243
+          },
+          "city": {
+            "gateHealth": 350,
+            "towerHealth": 300
+          }
         }
       }
     },

@@ -511,6 +511,13 @@ Each lane has its own route through an outpost and a city gate to the defending 
 
 ### Lane defenses on Black Lion’s March
 
-Each outpost and city entrance has a physical gate. The doors fold back as allied heroes approach and close behind them. Even during an allied crossing, the intact gate stops enemies and blocks melee attacks across the threshold. Only the spawn sanctuary uses an energy barrier. An attack order breaches any hostile gate in the way and then resumes. A movement order stops at a hostile gate. The gate and the two flanking towers each have independent health. Breaking the gate opens the passage for the rest of the match. Each surviving tower keeps firing. Destroying a tower leaves its stone base in place.
+Each outpost and city entrance has a physical gate. Defenders see spectral timber and iron that becomes more transparent as a friendly hero approaches. Attackers see a solid door until it breaks. Even during an allied crossing, the intact gate stops enemies and blocks melee attacks across the threshold. Only the spawn sanctuary uses an energy barrier. An attack order breaches any hostile gate in the way and then resumes. A movement order stops at a hostile gate. The gate and the two flanking towers each have independent health. Breaking the gate opens the passage for the rest of the match. Each surviving tower keeps firing. Destroying a tower leaves its stone base in place.
 
-Prototype tuning for level one gives each gate 275 HP and each tower 385 HP. Each tower fires for 24 damage every 1.6 seconds while a target is available. Each picks its nearest exposed enemy hero within 21 arena units. Sanctuary protection still applies. Both cities use this rule across all three lanes.
+Use the [HotSixors structure table](https://hots.epixors.com/structures/) for the two defense tiers. The outpost corresponds to a Fort, the city to a Keep. The prototype divides reference durability by 20 and rounds halves up to fit the level-one attack scale. At 55 damage per basic attack, gates take six or seven hits and towers take five or six. These are provisional targets until lane waves arrive.
+
+| Line | Reference gate HP | Reference tower HP | March gate HP | March HP per tower |
+|---|---:|---:|---:|---:|
+| Outpost | 6,000 | 4,850 | 300 | 243 |
+| City | 7,000 | 6,000 | 350 | 300 |
+
+Damage should be visible before the final blow. At zero HP, timber falls away from the passage or the tower collapses onto its own footing. Debris never obstructs movement. Each tower fires for 24 damage every 1.6 seconds while a target is available. Each picks its nearest exposed enemy hero within 21 arena units. Sanctuary protection still applies. Both cities use this rule across all three lanes.

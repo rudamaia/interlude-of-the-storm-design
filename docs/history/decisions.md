@@ -958,3 +958,5 @@ On Black Lion’s March, use three broad routes from the gates to each Core. Pla
 The owner clarified that each gate and each of its two towers is a separate structure. A breach opens the lane. Each surviving tower continues to fire until destroyed. Losing either or both towers leaves an intact gate in place. The initial combat values under decisions 110 and 307 are provisional.
 
 The owner requested physical gate models from the client at every defensive post. Keep the energy field at the spawn sanctuary. The March prototype fits folding timber and iron doors to the existing arches.
+
+The owner requested a ghostly appearance for allied passage through the physical doors, plus visible destruction and HP based on Heroes of the Storm. This supersedes folding doors. Show an intact solid barrier to attackers and keep each flanking tower independent. The prototype uses the [Fort and Keep structure data](https://hots.epixors.com/structures/) at one twentieth the listed HP, rounded to whole points. The conversion and time to breach remain open to playtesting.

@@ -1643,13 +1643,7 @@
                         "blocksMeleeAcrossGate": {
                           "type": "boolean"
                         },
-                        "gateHealth": {
-                          "type": "integer"
-                        },
                         "towersPerGate": {
-                          "type": "integer"
-                        },
-                        "towerHealth": {
                           "type": "integer"
                         },
                         "independentDestruction": {
@@ -1669,6 +1663,114 @@
                         },
                         "gateModel": {
                           "type": "string"
+                        },
+                        "alliedAppearance": {
+                          "type": "string"
+                        },
+                        "enemyAppearance": {
+                          "type": "string"
+                        },
+                        "healthReference": {
+                          "type": "object",
+                          "properties": {
+                            "source": {
+                              "type": "string"
+                            },
+                            "sourceHpPerPrototypeHp": {
+                              "type": "integer"
+                            },
+                            "rounding": {
+                              "type": "string"
+                            },
+                            "outpost": {
+                              "type": "object",
+                              "properties": {
+                                "gate": {
+                                  "type": "string"
+                                },
+                                "gateHealth": {
+                                  "type": "integer"
+                                },
+                                "tower": {
+                                  "type": "string"
+                                },
+                                "towerHealth": {
+                                  "type": "integer"
+                                }
+                              },
+                              "required": [
+                                "gate",
+                                "gateHealth",
+                                "tower",
+                                "towerHealth"
+                              ],
+                              "additionalProperties": false
+                            },
+                            "city": {
+                              "type": "object",
+                              "properties": {
+                                "gate": {
+                                  "type": "string"
+                                },
+                                "gateHealth": {
+                                  "type": "integer"
+                                },
+                                "tower": {
+                                  "type": "string"
+                                },
+                                "towerHealth": {
+                                  "type": "integer"
+                                }
+                              },
+                              "required": [
+                                "gate",
+                                "gateHealth",
+                                "tower",
+                                "towerHealth"
+                              ],
+                              "additionalProperties": false
+                            }
+                          },
+                          "required": [
+                            "source",
+                            "sourceHpPerPrototypeHp",
+                            "rounding",
+                            "outpost",
+                            "city"
+                          ],
+                          "additionalProperties": false
+                        },
+                        "outpost": {
+                          "type": "object",
+                          "properties": {
+                            "gateHealth": {
+                              "type": "integer"
+                            },
+                            "towerHealth": {
+                              "type": "integer"
+                            }
+                          },
+                          "required": [
+                            "gateHealth",
+                            "towerHealth"
+                          ],
+                          "additionalProperties": false
+                        },
+                        "city": {
+                          "type": "object",
+                          "properties": {
+                            "gateHealth": {
+                              "type": "integer"
+                            },
+                            "towerHealth": {
+                              "type": "integer"
+                            }
+                          },
+                          "required": [
+                            "gateHealth",
+                            "towerHealth"
+                          ],
+                          "additionalProperties": false
                         }
                       },
                       "required": [
@@ -1677,15 +1779,18 @@
                         "alliesPass",
                         "blocksEnemyMovement",
                         "blocksMeleeAcrossGate",
-                        "gateHealth",
                         "towersPerGate",
-                        "towerHealth",
                         "independentDestruction",
                         "towerRange",
                         "towerDamage",
                         "towerIntervalSeconds",
                         "towerTarget",
-                        "gateModel"
+                        "gateModel",
+                        "alliedAppearance",
+                        "enemyAppearance",
+                        "healthReference",
+                        "outpost",
+                        "city"
                       ],
                       "additionalProperties": false
                     }

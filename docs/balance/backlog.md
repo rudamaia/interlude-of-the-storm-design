@@ -966,4 +966,4 @@ Check paired runs from the five spawn slots, Core to gate, and gate to lane midp
 
 Compare a single starter and a coordinated group breaching both defense lines. Measure HP lost to focused tower volleys, time to break through, and how often camp paths draw fire. Compare rushing the gate with removing one or both towers first. Revisit those tradeoffs once lane waves and structure XP participate in the match.
 
-Check whether attackers can read the intact gate during an allied crossing, especially on the wider bridge. A moving door must preserve equal travel time for defenders.
+On the wider bridge, check both teams’ view of a defender crossing a damaged gate. Verify the wood fragments leave a clear lane and that a fallen tower remains distinct from an active one. Compare the trial six and seven hits per gate and five and six per tower against observed siege times, especially after progression or waves change starter damage.
