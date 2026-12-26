@@ -618,7 +618,22 @@
         "campAccessWithGatesClosed": true,
         "units": "arenaUnits",
         "dion": "churchApproach",
-        "giran": "statueSquare"
+        "giran": "statueSquare",
+        "laneDefenses": {
+          "status": "prototype",
+          "sitesPerTeamPerLane": 2,
+          "alliesPass": true,
+          "blocksEnemyMovement": true,
+          "blocksMeleeAcrossGate": true,
+          "gateHealth": 275,
+          "towersPerGate": 2,
+          "towerHealth": 385,
+          "independentDestruction": true,
+          "towerRange": 21,
+          "towerDamage": 24,
+          "towerIntervalSeconds": 1.6,
+          "towerTarget": "nearestExposedEnemyHero"
+        }
       }
     },
     "rivalryOpening": {

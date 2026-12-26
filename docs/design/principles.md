@@ -508,3 +508,9 @@ Under [decision 306](../history/decisions.md#decision-306--rivalry-at-the-openin
 [Decision 307](../history/decisions.md#decision-307--gated-team-sanctuaries-and-core-approaches) puts a gated recovery area behind each Core. Only that team can enter. Heroes in their sanctuary are immune to hostile attacks and must leave to attack. Restore 10% of maximum HP and MP each second in place of natural regeneration, capped at full. Respawning heroes return with full resources and keep their cooldowns. The two opening rivals bypass this start.
 
 Each lane has its own route through an outpost and a city gate to the defending Core. Match the length of each leg on both sides and keep the camp paths accessible around the towers. Destroy the enemy Core to win. A team wipe leaves both Cores in their current condition.
+
+### Lane defenses on Black Lion’s March
+
+At each outpost and city entrance the energy gate lets allies through, stops enemies and prevents melee attacks across it. An attack order breaches any hostile gate in the way and then resumes. A movement order stops at a hostile gate. The gate and the two flanking towers each have independent health. Breaking the gate opens the passage for the rest of the match. Each surviving tower keeps firing. Destroying a tower leaves its stone base in place.
+
+Prototype tuning for level one gives each gate 275 HP and each tower 385 HP. Each tower fires for 24 damage every 1.6 seconds while a target is available. Each picks its nearest exposed enemy hero within 21 arena units. Sanctuary protection still applies. Both cities use this rule across all three lanes.

@@ -1624,6 +1624,66 @@
                     },
                     "giran": {
                       "type": "string"
+                    },
+                    "laneDefenses": {
+                      "type": "object",
+                      "properties": {
+                        "status": {
+                          "type": "string"
+                        },
+                        "sitesPerTeamPerLane": {
+                          "type": "integer"
+                        },
+                        "alliesPass": {
+                          "type": "boolean"
+                        },
+                        "blocksEnemyMovement": {
+                          "type": "boolean"
+                        },
+                        "blocksMeleeAcrossGate": {
+                          "type": "boolean"
+                        },
+                        "gateHealth": {
+                          "type": "integer"
+                        },
+                        "towersPerGate": {
+                          "type": "integer"
+                        },
+                        "towerHealth": {
+                          "type": "integer"
+                        },
+                        "independentDestruction": {
+                          "type": "boolean"
+                        },
+                        "towerRange": {
+                          "type": "integer"
+                        },
+                        "towerDamage": {
+                          "type": "integer"
+                        },
+                        "towerIntervalSeconds": {
+                          "type": "number"
+                        },
+                        "towerTarget": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "status",
+                        "sitesPerTeamPerLane",
+                        "alliesPass",
+                        "blocksEnemyMovement",
+                        "blocksMeleeAcrossGate",
+                        "gateHealth",
+                        "towersPerGate",
+                        "towerHealth",
+                        "independentDestruction",
+                        "towerRange",
+                        "towerDamage",
+                        "towerIntervalSeconds",
+                        "towerTarget"
+                      ],
+                      "additionalProperties": false
                     }
                   },
                   "required": [
@@ -1633,7 +1693,8 @@
                     "campAccessWithGatesClosed",
                     "units",
                     "dion",
-                    "giran"
+                    "giran",
+                    "laneDefenses"
                   ],
                   "additionalProperties": false
                 }
