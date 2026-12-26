@@ -1884,6 +1884,17 @@
                         "soakRadius": {
                           "type": "integer"
                         },
+                        "laneEligibility": {
+                          "const": "nearestRoad"
+                        },
+                        "missedXpGlobeSeconds": {
+                          "type": "number",
+                          "exclusiveMinimum": 0
+                        },
+                        "globePickupRadius": {
+                          "type": "number",
+                          "exclusiveMinimum": 0
+                        },
                         "teamXpPerGuard": {
                           "type": "integer"
                         }
@@ -1902,6 +1913,9 @@
                         "archerRange",
                         "bodyRadius",
                         "soakRadius",
+                        "laneEligibility",
+                        "missedXpGlobeSeconds",
+                        "globePickupRadius",
                         "teamXpPerGuard"
                       ],
                       "additionalProperties": false

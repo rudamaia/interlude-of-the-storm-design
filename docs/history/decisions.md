@@ -964,3 +964,7 @@ The owner requested a ghostly appearance for allied passage through the physical
 The March playtest now includes mirrored lane waves. Apply decisions 74–76, 104 and 107 to guard deaths, shared XP and blocking. The first pass gives towers a preference for enemy guards so that escorted pushes can reach the gate. Wave composition, timing, targeting, distances and amounts remain provisional.
 
 For the provisional March playtest, use the Fineage guard attack markers on the current wave cadence. A released arrow travels to its target before damage. Review the effect on simultaneous kills before tuning attack speed or damage.
+
+The owner requested that March deploy guards before players to prevent a wave appearing among departing heroes. This replaces the five-second opening delay under decision 307. The opening wave is already on the field at time zero. The owner also clarified that hero bots may cross open ground to reach their own lane safely without a compulsory detour through mid. The two rivals still meet at center.
+
+For the March playtest the owner chose hybrid lane XP. This supersedes the immediate forfeiture and exclusion of XP globes in decision 75 on this map. Credit nearby allies on the same lane immediately. Only missed awards leave an XP globe for six seconds. Preserve one team award per death and exclude cross-lane collection by a single hero. The nearest road and a four-unit automatic pickup radius are provisional. Decision 107 still excludes healing globes.

@@ -125,7 +125,7 @@ Owner approved editing future, unapplied template choices during a match, includ
 
 Owner approved Heroes of the Storm-style team-wide shared XP: one XP pool and level per team, independent opposing team progression. Each eligible XP event is credited once, not multiplied by nearby allies. All team members unlock class, talent and equipment milestones simultaneously, with individual choices and existing nonblocking equipment rules preserved. XP collection eligibility, minion soak mechanics, sources, catch-up and numerical XP curve remain open; HotS-style shared XP does not automatically approve every HotS collection rule.
 
-Owner approved automatic proximity-based minion XP collection: at minion death, at least one living allied hero must be within XP radius. Credit full XP once to the shared team pool, regardless of number of eligible heroes; no last-hit requirement or experience globes. Without an eligible nearby hero, XP is lost. Exact radius deferred to balance.
+Decision 75 gives nearby living heroes automatic shared minion XP, with no last-hit requirement. For the Black Lion’s March playtest, decision 307 supersedes the rule that a missed award is immediately lost. A missed guard leaves a team XP globe.
 
 Owner approved six team XP sources: lane minions (proximity), neutral monsters (team kill), enemy heroes (team kill), enemy structures (team destruction), map objectives (team capture), and passive XP over time. All credit the shared team pool once. XP values, passive rate, curve and catch-up mechanics deferred to balancing.
 
@@ -943,3 +943,7 @@ See [lane defenses](../design/principles.md#lane-defenses-on-black-lions-march) 
 See [lane waves](../design/principles.md#lane-waves-on-black-lions-march) and `rules.baseSanctuary.blackLionsMarch.laneWaves`. The level-one prototype displays shared lane XP. Test the provisional guard priority on towers and compare assisted breaches with solo runs before tuning durability. Other XP sources and the progression curve still need integration.
 
 The March guard timing playtest uses the client animation markers and arrow flight under [decision 307](../design/principles.md#lane-waves-on-black-lions-march). See `rules.baseSanctuary.blackLionsMarch.laneWaves.attackTiming` and the siege checks in the balance backlog. This has no effect on hero loadouts or attack speeds.
+
+March now stages the opening [guard columns](../design/principles.md#lane-waves-on-black-lions-march) before hero control. See `rules.baseSanctuary.blackLionsMarch.laneWaves` for timing. Watch side-lane heroes take direct routes while guards stay on their roads.
+
+March uses the owner-approved hybrid rule for lane XP. See the lane wave record for proximity, recovery time and pickup distance. Ensure the original death and its globe can only credit the eligible team once. The rule leaves decision 107 on regeneration intact.

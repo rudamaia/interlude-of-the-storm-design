@@ -85,7 +85,7 @@ S Grade level 40: owner approved Forgotten Blade, Basalt Battlehammer, Heaven's 
 
 Owner approved Heroes of the Storm-style team-wide shared XP: one XP pool and level per team, independent opposing team progression. Each eligible XP event is credited once, not multiplied by nearby allies. All team members unlock class, talent and equipment milestones simultaneously, with individual choices and existing nonblocking equipment rules preserved. XP collection eligibility, minion soak mechanics, sources, catch-up and numerical XP curve remain open; HotS-style shared XP does not automatically approve every HotS collection rule.
 
-Owner approved automatic proximity-based minion XP collection: at minion death, at least one living allied hero must be within XP radius. Credit full XP once to the shared team pool, regardless of number of eligible heroes; no last-hit requirement or experience globes. Without an eligible nearby hero, XP is lost. Exact radius deferred to balance.
+Decision 75 gives nearby living heroes automatic shared minion XP, with no last-hit requirement. For the Black Lion’s March playtest, decision 307 supersedes the rule that a missed award is immediately lost. A missed guard leaves a team XP globe.
 
 Owner approved six team XP sources: lane minions (proximity), neutral monsters (team kill), enemy heroes (team kill), enemy structures (team destruction), map objectives (team capture), and passive XP over time. All credit the shared team pool once. XP values, passive rate, curve and catch-up mechanics deferred to balancing.
 
@@ -971,3 +971,7 @@ On the wider bridge, check both teams’ view of a defender crossing a damaged g
 Measure first contact per lane, how many guards survive a breach and the time a hero can fight under two towers before drawing fire. Check the 14-unit soak boundary with zero, one and multiple living allies. Compare team XP and travel times for both cities over several waves.
 
 Check sword contact and bow release against the guard animations. Test a kill during flight, a hero entering sanctuary and the last arrow of a defeated archer. Compare the time of the first clash and gate breach with arrival-based damage.
+
+Repeat the opening race to the first clash with guards present at handoff. Compare side-lane arrival times in both directions, check for unwanted detours through the rivalry fight and observe unsupported chases near hostile towers. Stand at a departure point during the next wave to check spacing.
+
+Measure immediate and late XP separately. At both city forks test that one stationary hero cannot collect two lanes, that a rotating hero can recover a recent miss and that no award is available at expiry. Review the provisional four-unit pickup radius against the six-second lifetime.

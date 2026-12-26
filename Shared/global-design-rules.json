@@ -662,7 +662,7 @@
         },
         "laneWaves": {
           "status": "prototype",
-          "firstWaveSeconds": 5,
+          "firstWaveSeconds": 0,
           "intervalSeconds": 28,
           "speed": 4,
           "guardsPerLane": {
@@ -683,6 +683,9 @@
           "archerRange": 5,
           "bodyRadius": 0.48,
           "soakRadius": 14,
+          "laneEligibility": "nearestRoad",
+          "missedXpGlobeSeconds": 6,
+          "globePickupRadius": 4,
           "teamXpPerGuard": 12
         }
       }
