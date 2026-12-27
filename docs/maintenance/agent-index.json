@@ -641,7 +641,7 @@
     ["tools/design/test_progression_timeline.py","9574e22ff7d95c0ad8e614aab677fbd17ff68e23323fa4ef57d481805ba522ce","tooling"],
     ["tools/design/test_rogue_controls.py","6cbaeeff9a77a1af23b6cfd04668a5e309cf893d6bad8b4a0984f73c834d5a21","tooling"],
     ["tools/design/test_self_buff_policy.py","d14997246c65a57c537fb4261b376f0cf8f9bccfe20006c1e4a590b3d624322a","tooling"],
-    ["tools/design/test_semantic_impact.py","4eb158ff0d28b343c42ebaea6319f0c8c050adeb6b89878d9bc316de126752ec","tooling"],
+    ["tools/design/test_semantic_impact.py","1910538e349aa780774fe8f549e9f1f5797aa79f10e745a41b0f90a51d1e9bb6","tooling"],
     ["tools/design/test_shared_fighter_reconciliation.py","ba4dc4ba4dda8a0ca6e4784706e535f09bad844c73cd17603b83e6ee813044f3","tooling"],
     ["tools/design/test_shared_fighter_review.py","b6e572e8d620764274b874d048b1724006c0646c0ef7ace75df04df7cbea7d08","tooling"],
     ["tools/design/test_shared_registry.py","97f90acaec3d3f7d99874b4eec13a64529e2472dc31d2d1bcc600108cb31a9cb","tooling"],
