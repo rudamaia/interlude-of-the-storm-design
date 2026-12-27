@@ -970,3 +970,5 @@ The owner requested that March deploy guards before players to prevent a wave ap
 For the March playtest the owner chose hybrid lane XP. This supersedes the immediate forfeiture and exclusion of XP globes in decision 75 on this map. Credit nearby allies on the same lane immediately. Only missed awards leave an XP globe for six seconds. Preserve one team award per death and exclude cross-lane collection by a single hero. The nearest road and a four-unit automatic pickup radius are provisional. Decision 107 still excludes healing globes.
 
 The owner approved a stronger lane captain with a higher XP reward and a nearby soldier buff. Every fourth wave in Black Lion’s March promotes the center swordsman. The lane-wave section of the design principles records the playtest tuning.
+
+The owner requested Human Mystic Wind Strike for both cities’ Court Sorcerers, with its original casting animation, spell effects and at least its cast range. The March playtest uses the source range and retains the existing wave attack cadence. See the Court Sorcerer section of the design principles.

@@ -534,6 +534,12 @@ The nearest road centerline determines a hero’s lane at collection time. An ex
 
 The guard attack clips have 46 frames at 30 Hz. Fit each full clip to the one-second playtest interval. The Fineage catalog in `Assets/StreamingAssets/Data/Meta/AnimNotifies/anim-sequence-notifies.tsv` gives `a_guard_MHuman_anim` sword contact at 41.30% of `Atk01_1HS`, bow nock at 10.87% and release at 59.57% of `Atk01_Bow`. The client uses attack speed to determine its cycle. The March cadence remains independent of the visible equipment. For bows use the Fineage `ProjectileFlightTimeCalculator` acceleration of 3,000 Unreal units per second squared from rest. Lock a valid target at release and apply damage on arrival even if the archer dies in flight. A fallen or protected target takes no hit. The timing values are provisional under decision 307.
 
+#### March Court Sorcerers
+
+Both sides use Human Mystic Wind Strike (1177) for the Court Sorcerer's ranged attack. Use the original 600 Unreal unit cast range, about 11.43 arena units at 52.5 units per meter. The separate 1,100 unit effect range does not determine target acquisition.
+
+The playtest fits the three phases of animation combo E (CastMid, CastEnd and MagicShot) into the existing 1.25-second lane attack. Release at the Human Mystic MagicShot marker. A committed shot takes 0.4 seconds to reach the target. Keep the lane unit's own damage and growth. This decision applies only to the March wave unit.
+
 #### Lane captains in the current March playtest
 
 The owner approved promoting the center swordsman every fourth wave on every lane for both teams. The time-zero formation is wave 1. Captains are tougher, award more XP and buff nearby soldiers. Use Royal Guard A, the model worn by Sir Kristof Rodemai, as the visual reference.
