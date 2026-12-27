@@ -34,8 +34,8 @@ class DesignContractTests(unittest.TestCase):
         self.assertEqual(len(contract['resolvedDesign']['classes']), 89)
         self.assertEqual(contract['readiness']['approvalProjection'], 'complete')
         self.assertFalse(contract['readiness']['runtimeExportable'])
-        self.assertEqual(contract['coverage']['resolvedFields'], 2235)
-        self.assertEqual(contract['coverage']['mappedFields'], 2235)
+        self.assertEqual(contract['coverage']['resolvedFields'], 2268)
+        self.assertEqual(contract['coverage']['mappedFields'], 2268)
         self.assertEqual(contract['coverage']['unmappedFields'], 0)
         self.assertFalse(any(fields['unmapped'] for fields in contract['classFieldAuthority'].values()))
         for index in range(4):

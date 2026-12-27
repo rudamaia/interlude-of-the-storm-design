@@ -102,16 +102,19 @@ def compile_review(root):
     ultimate_review = shared.read(root, "Shared/global-design-rules.json")["rules"]["ultimateReview"]
     vengeance_review = shared.read(root, "Shared/knight-design.json")["shared"]["vengeanceReview"]
     shared.require(ultimate_review["decision"] == 274 and ultimate_review["status"] == "deferred_for_dedicated_review" and
-                   ultimate_review["preservePriorExclusions"] and ultimate_review["noNewGrantsOrTuning"] and
-                   ultimate_review["explicitShillienTemplarExclusion"] and
-                   vengeance_review["decision"] == 274 and vengeance_review["retainExistingHumanDesign"] and
-                   vengeance_review["excludedClassIds"] == [106] and
+                   ultimate_review["vengeanceRestorationDecision"] == 316 and ultimate_review["noNewTuning"] and
+                   not ultimate_review["explicitShillienTemplarExclusion"] and
+                   vengeance_review["decision"] == 316 and vengeance_review["retainExistingHumanDesign"] and
+                   vengeance_review["excludedClassIds"] == [] and
+                   vengeance_review["classIds"] == [90,91,99,106] and
                    vengeance_review["provisionalHumanBindings"] == {"90": "D", "91": "R"} and
-                   any(p["state"] == "excluded" for p in shared.active_policies(registry, 368, 106)) and
-                   all(not any(p["state"] == "excluded" for p in shared.active_policies(registry, 368, cid)) and
-                       any(x["id"] == 368 and x["key"] == vengeance_review["provisionalHumanBindings"][str(cid)]
-                           for x in rows[cid]["skills"]) for cid in (90,91)),
-                   "deferred ultimate review must preserve prior Vengeance decisions")
+                   all(not any(p["state"] == "excluded" for p in shared.active_policies(registry, 368, cid))
+                       for cid in (90,91,99,106)) and
+                   all(any(x["id"] == 368 and x["key"] == vengeance_review["provisionalHumanBindings"][str(cid)]
+                           for x in rows[cid]["skills"]) for cid in (90,91)) and
+                   vengeance_review["newBindings"]["106"] == {"R":{"tap":368,"hold":279},"4":402} and
+                   vengeance_review["newBindings"]["99"] == {"D":{"tap":58,"hold":341},"R":{"tap":368,"hold":351}},
+                   "Vengeance restoration must preserve approved unlock, controls and pending tuning")
     rogue = shared.read(root, "Shared/rogue-design.json")
     approved_aux = rogue["approvedAuxiliaryBindings"]
     shared.require(approved_aux["decision"] == 275 and approved_aux["accuracy"] ==

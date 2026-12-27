@@ -34,7 +34,7 @@ class SelfBuffPolicyTests(unittest.TestCase):
         with patch('self_buff_policy.load',return_value=policy):
             self.assertEqual(fallback_state(eligible,active_provider_ids={1068,1040}),
                              {77:{'family':'physical_attack','strength':12}})
-        self.assertEqual(len(self.p['rules']['suppressionPairPolicy']['approvedExactPairs']),2)
+        self.assertEqual(len(self.p['rules']['suppressionPairPolicy']['approvedExactPairs']),4)
         self.assertEqual(fallback_state(eligible,active_provider_ids={1068,1040}),{})
 
     def test_pair_policy_requires_exact_provider_identity(self):
@@ -129,6 +129,15 @@ class SelfBuffPolicyTests(unittest.TestCase):
         self.assertEqual(fallback_state(eligible,set(),{1068}),
                          {78:{'family':'physical_attack','strength':20}})
 
+    def test_elf_original_buff_ranks_and_exact_suppression(self):
+        for sid,provider,ranks in [(230,1204,[20,33]),(123,1036,[15,23,30])]:
+            entry=self.p['fallbacks'][str(sid)]
+            self.assertEqual(entry['magnitude']['ranks'],ranks)
+            self.assertEqual(entry['magnitude']['legacy'],ranks)
+            eligible=[(sid,entry['family'],ranks[-1])]
+            self.assertTrue(fallback_state(eligible, active_provider_ids={1068}))
+            self.assertFalse(fallback_state(eligible, active_provider_ids={provider}))
+
     def test_provider_mapping_might_and_haste(self):
         self.assertIn(1068,[r['sourceId'] for r in self.p['families']['physical_attack']['providers']])
         self.assertIn(1086,[r['sourceId'] for r in self.p['families']['physical_attack_speed']['providers']])
@@ -154,7 +163,7 @@ class SelfBuffPolicyTests(unittest.TestCase):
         p=self.p
         audit=p['rules']['provenanceAudit']
         unapproved=set(audit['sourceOnlyUnapprovedReductionProposals'])
-        self.assertEqual(unapproved,{72,123,196,230,422,423,424,1001,1047,1283})
+        self.assertEqual(unapproved,{72,196,422,423,424,1001,1047,1283})
         for sid in unapproved:
             entry=p['fallbacks'][str(sid)]
             self.assertEqual(entry['designScope'],'source_policy_only')
@@ -177,7 +186,7 @@ class SelfBuffPolicyTests(unittest.TestCase):
         for sid in (78,86):
             self.assertNotIn(str(sid),self.p['fallbacks'])
             self.assertEqual(inventory[sid]['disposition'],'retain_unique')
-        self.assertEqual(self.p['counts']['newReviewedFallbacks'],3)
+        self.assertEqual(self.p['counts']['newReviewedFallbacks'],5)
         self.assertEqual(self.p['counts']['uniqueRetained'],65)
         for sid in ('77','91'):
             self.assertEqual(self.p['fallbacks'][sid]['magnitude']['ranks'],[8,12])

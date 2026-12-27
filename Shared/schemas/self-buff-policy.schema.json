@@ -145,6 +145,9 @@
                       },
                       "names": {
                         "type": "string"
+                      },
+                      "decision": {
+                        "type": "integer"
                       }
                     },
                     "required": [
@@ -1911,6 +1914,21 @@
                 },
                 "provenance": {
                   "type": "string"
+                },
+                "ownerDecision": {
+                  "type": "integer"
+                },
+                "reviewedClassIds": {
+                  "type": "array",
+                  "items": {
+                    "type": "integer"
+                  }
+                },
+                "sourceMagnitudeRestored": {
+                  "type": "boolean"
+                },
+                "suppression": {
+                  "type": "string"
                 }
               },
               "required": [
@@ -2189,6 +2207,21 @@
                   "type": "boolean"
                 },
                 "provenance": {
+                  "type": "string"
+                },
+                "ownerDecision": {
+                  "type": "integer"
+                },
+                "reviewedClassIds": {
+                  "type": "array",
+                  "items": {
+                    "type": "integer"
+                  }
+                },
+                "sourceMagnitudeRestored": {
+                  "type": "boolean"
+                },
+                "suppression": {
                   "type": "string"
                 }
               },

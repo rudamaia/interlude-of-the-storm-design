@@ -1,6 +1,6 @@
 # Elven Fighter
 
-Decisions 296–297 record the Elf martial design and kit audit. The [class overlay](../../Shared/elven-fighter-design.json) references the existing Fighter kits and only records changes, alternate inheritance or new class identities. Match levels refer to this MOBA. Original acquisition is available in the wiki as reference.
+Decisions 296–297 record the delegated Elf martial baseline. Decisions 308–318 supersede it where specified and close the joint Starter / Temple Knight / Eva’s Templar review; Singer and Scout branches remain open. The [class overlay](../../Shared/elven-fighter-design.json) references the existing Fighter kits and only records changes, alternate inheritance or new class identities. Match levels refer to this MOBA. Original acquisition is available in the wiki as reference.
 
 ## Progression and controls
 
@@ -9,7 +9,7 @@ Decisions 296–297 record the Elf martial design and kit audit. The [class over
 | 1 | Elven Fighter | Power Strike by sword, blunt or greatsword. Mortal Blow by dagger. Power Shot by bow. | Elemental Heal | | | |
 | 10 | Elven Knight | Power Strike | Aggression | Entangle | Elemental Heal | |
 | 20 | Temple Knight | Tribunal | Aggression / Aura of Hate | Entangle | Elemental Heal | |
-| 30 | Eva's Templar | Tribunal | Aggression / Aura of Hate | Entangle / Shield Bash | Elemental Heal | Touch of Life / Magical Mirror |
+| 30 | Eva's Templar | Tribunal | Aggression / Aura of Hate | Entangle / Shield Bash | Elemental Heal / Touch of Life | Vengeance / Magical Mirror |
 | 20 | Swordsinger | Arrest / Poison Recovery | Entangle / Deflect Arrow¹ | Sword Symphony | Elemental Heal / Cure Bleeding | |
 | 30 | Sword Muse | Arrest / Poison Recovery | Entangle / Deflect Arrow¹ | Sword Symphony / Psycho Symphony | Elemental Heal / Cure Bleeding | Song of Silence |
 | 10 | Elven Scout | Mortal Blow / Bleed with dagger | Power Shot / Stun Shot with bow | Entangle | Elemental Heal | |
@@ -44,9 +44,9 @@ Songs and dances use the same [segmented cast policy](../../Shared/dancer-singer
 ### Talent differences
 
 - Elven Scout, Plains Walker and Silver Ranger reuse the respective Assassin, Abyss Walker and Phantom Ranger sets. Wind Rider reuses Ghost Hunter's set (Skill Mastery, Assassination, Acrobatic Move). Moonlight Sentinel retains Skill Mastery and Acrobatic Move and takes Archery in place of Fatal Counter Mastery.
-- Elven Knight offers Magic Resistance, Focus Mind or Deflect Arrow, reusing the existing timed talent under decision 193. Temple Knight reuses Shillien Knight’s full Shield Mastery, Sword Blunt Mastery and Final Fortress set. Aegis remains natural. Eva's Templar offers Knighthood, Fortitude or Cubic Mastery.
+- Elven Knight offers Magic Resistance, Focus Mind or Deflect Arrow, reusing the existing timed talent under decision 193. Temple Knight reuses Shillien Knight’s full Shield Mastery, Sword Blunt Mastery and Final Fortress set. Aegis remains natural. Eva's Templar offers Knighthood, Cubic Mastery (20% shorter independent cubic attempt intervals) or Touch of Life Mastery (25% lower caster HP cost, unchanged recipient effects). Fortitude is a natural third-job tank passive under decision 317.
 - Swordsinger reuses Martial Discipline and Arcane Ritual and adds **Symphonic Reach**, an area-size specialization for Sword Symphony. Sword Muse offers Inner Rhythm, Sword Blunt Mastery or **Silent Verse**, which reduces the MP cost of Song of Silence. Numerical values for new specializations are pending.
-- Attack Aura and Defense Aura inherit their existing zero-MP fallback magnitudes and suppression. Rapid Shot follows the existing bow fallback on the scout and archer routes. Shadow Sense and Drain Health are Dark Elf differences. Source-only Sprint, Spirit Barrier, Holy Blade, crafting, and excluded defensive ultimates grant no new action here.
+- Attack Aura and Defense Aura inherit their existing zero-MP fallback magnitudes and suppression. Rapid Shot follows the existing bow fallback on the scout and archer routes. Shadow Sense and Drain Health are Dark Elf differences. Sprint and Spirit Barrier are natural passives with original ranks and exact approved Wind Walk/Magic Barrier exclusions. Holy Blade and crafting remain source-only; Ultimate Defense/Evasion remain excluded. Vengeance is restored at third job.
 
 ## Decision 297 kit audit
 
@@ -55,10 +55,10 @@ The audit compares each stage’s current kit against the pinned [C6 source tree
 | Class | Coverage change and auxiliary keys | Reviewed exclusions |
 |---|---|---|
 | Elven Fighter | Starter complete. Keep Elemental Heal, the three weapon attacks, masteries and aura fallbacks. | Lucky, expertise and crafting belong to the source catalog. |
-| Elven Knight | **1 Poison Recovery**, **2 Cure Bleeding**, **3 Deflect Arrow** if selected. The two cleanses remain self-only and remove their own effect types. | Charm’s threat reduction lacks a separate role on the tank kit. Sprint remains covered by the existing movement-buff policy for future rollout. |
-| Temple Knight | Keeps the Knight utility and gains Tribunal, Aura of Hate and all three cubics. | Holy Aura targets only undead; Arrest overlaps the existing Entangle control. Holy Armor remains a global selected passive without a grant in this kit. |
-| Eva’s Templar | **Hold R Magical Mirror** restores the shield-dependent debuff reflection option alongside Touch of Life. | Vengeance remains excluded. Symbol of Defense is source-only. |
-| Swordsinger | The four auxiliary keys remain dedicated to songs. Poison Recovery, selected Deflect Arrow and Cure Bleeding move to **Hold Q**, **Hold W** and **Hold D**. | Holy Blade is undead-specific. Spirit Barrier stays under the existing source-only fallback classification. |
+| Elven Knight | **1 Poison Recovery**, **2 Cure Bleeding**, **3 Deflect Arrow** if selected. The two cleanses remain self-only and remove their own effect types. | Charm is excluded from the Knight branch by decision 310; Scout review pending. Sprint is approved natural under 309. |
+| Temple Knight | Keeps Knight utility, gains Tribunal, Aura of Hate, all three cubics, Spirit Barrier and auxiliary 4 Arrest. | Holy Aura and Holy Armor explicitly excluded under decisions 313 and 315; Entangle and Arrest remain distinct. |
+| Eva’s Templar | **R Vengeance / Hold R Magical Mirror; D Elemental Heal / Hold D Touch of Life.** | Vengeance restored under 316; the original defensive window requires playtesting. Symbol of Defense is source-only. |
+| Swordsinger | The four auxiliary keys remain dedicated to songs. Poison Recovery, selected Deflect Arrow and Cure Bleeding move to **Hold Q**, **Hold W** and **Hold D**. | Holy Blade is undead-specific. Spirit Barrier is natural under 312. |
 | Sword Muse | Inherits both cleanses and adds Renewal, Meditation and Champion to the song groups. Keeps Song of Silence as a separate R cast. | Symbol of Noise is source-only for both Sword Muse and Spectral Dancer. |
 | Elven Scout | **Hold Q Bleed** restores sustained dagger pressure. **1 Poison Recovery**, **2 Cure Bleeding** carry into both scout branches. | Ultimate Evasion remains excluded. Unlock is encounter utility with no match interaction defined. |
 | Plains Walker | **Hold D Switch** restores target removal before Bluff. **Hold E Sand Bomb** applies its accuracy debuff. **3 Escape Shackle** retains the original eligible control removal and casting restrictions. | Lure, Fake Death and Silent Move retain their PvE source roles; no new PvP stealth or escape. Mortal Strike overlaps the retained dagger accuracy and positional tools. |
@@ -67,3 +67,7 @@ The audit compares each stage’s current kit against the pinned [C6 source tree
 | Moonlight Sentinel | Inherits Soul of Sagittarius and adds Lethal Shot, Hamstring Shot and Evade Shot. | Evade Shot keeps R. Symbol of the Sniper is source-only for Moonlight Sentinel. |
 
 Decision 298 excludes planted Symbols globally. All Symbol skills remain in the source catalog for reference.
+
+## Joint review checkpoint (308–318)
+
+See [decision history](../history/decisions.md). Source evidence, rank eligibility and scoped rules are authoritative. Singer and Scout class kits, offers and exclusions remain to be reviewed separately. No new Unity or gameplay-balance certification.

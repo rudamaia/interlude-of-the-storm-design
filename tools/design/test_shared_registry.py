@@ -31,8 +31,8 @@ class SharedRegistryTests(unittest.TestCase):
             self.assertEqual(set(entry), {"sourceRef", "policies"})
 
     def test_policy_scoping(self):
-        self.assertEqual(sr.active_policies(self.registry, 368, 106)[0]["state"], "excluded")
-        self.assertEqual(sr.active_policies(self.registry, 368, 90), [])
+        self.assertEqual(sr.active_policies(self.registry, 368, 106)[0]["state"], "approved_policy_reference")
+        self.assertEqual(sr.active_policies(self.registry, 368, 90)[0]["state"], "approved_policy_reference")
         self.assertEqual(sr.active_policies(self.registry, 328, 90)[0]["state"], "natural_only")
         self.assertEqual(sr.active_policies(self.registry, 130, 89)[0]["state"], "approved_policy_reference")
         self.assertEqual(sr.active_policies(self.registry, 130, 88), [])
@@ -83,7 +83,7 @@ class SharedRegistryTests(unittest.TestCase):
         def has(kind, cid, sid):
             return any(f["kind"] == kind and f["classId"] == cid and f["skillId"] == sid
                        for f in self.report["findings"])
-        self.assertTrue(has("legacy_policy_conflict", 106, 368))
+        self.assertFalse(has("legacy_policy_conflict", 106, 368))
         self.assertTrue(has("legacy_policy_conflict", 88, 328))
         self.assertTrue(has("repeated_legacy_talent_id", 1, 211))
         self.assertTrue(has("outside_source_ancestry_review", 4, 288))

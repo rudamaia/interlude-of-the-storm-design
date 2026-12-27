@@ -4,9 +4,9 @@ This is a **design repository** for the Interlude-to-MOBA adaptation. Begin with
 
 ## Resume class design
 
-Human Fighter, Dark Elf Fighter and Elf Fighter are the reviewed design baseline. Decision 305 closes the Dark Fighter starter binding review. The [coverage report](approval-coverage.json) and [design contract](../implementation/design-contract.json) describe the current baseline.
+Human Fighter and Dark Elf Fighter are the reviewed baseline. Elf Fighter is undergoing an explicit joint audit of the delegated baseline: starter, Knight, Temple Knight and Eva’s Templar decisions 308–318 are approved; Singer and Scout branches are next. Do not continue to Orc before closing the Elf review. Decision 305 closes the Dark Fighter starter binding review. The [coverage report](approval-coverage.json) and [design contract](../implementation/design-contract.json) describe the current baseline.
 
-When design resumes, start with **Orc Fighter (44)** if the owner wants to continue the Fighter trees. This follows the Elf/Orc direction recorded in the [historical handoff](handoff.md). Orc Fighter has original acquisition data and an unreviewed kit. Confirm the starting class for the next design session before recording any gameplay decisions.
+When design resumes, continue **Swordsinger (21)** and Sword Muse (100), then the Scout branches. Orc Fighter (44) follows only after the Elf review is complete. This follows the Elf/Orc direction recorded in the [historical handoff](handoff.md). Orc Fighter has original acquisition data and an unreviewed kit. Confirm the starting class for the next design session before recording any gameplay decisions.
 
 ```sh
 python3 tools/design/design_query.py --class-id 44 --include-timeline --compact

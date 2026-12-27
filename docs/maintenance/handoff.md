@@ -947,3 +947,7 @@ The March guard timing playtest uses the client animation markers and arrow flig
 March now stages the opening [guard columns](../design/principles.md#lane-waves-on-black-lions-march) before hero control. See `rules.baseSanctuary.blackLionsMarch.laneWaves` for timing. Watch side-lane heroes take direct routes while guards stay on their roads.
 
 March uses the owner-approved hybrid rule for lane XP. See the lane wave record for proximity, recovery time and pickup distance. Ensure the original death and its globe can only credit the eligible team once. The rule leaves decision 107 on regeneration intact.
+
+### Joint Elf review checkpoint (308–318)
+
+Starter and Temple Knight/Eva complete for qualitative review. Sprint and Spirit Barrier use original magnitudes; Vengeance and Fortitude restored across all four third-job tanks; Elf Deflect Arrow corrected and Eva talent replaced with Touch of Life Mastery. Next joint review: Swordsinger/Sword Muse, then Scout branches; compare full source acquisition against resolved output. Do not advance to Orc or infer new approvals.

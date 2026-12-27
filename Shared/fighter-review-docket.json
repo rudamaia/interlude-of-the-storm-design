@@ -346,6 +346,35 @@
     "preserveEquipmentRankAndEligibility": true,
     "recurringMp": 0,
     "scope": "all eligible lineages, preserve previously approved gates",
+    "scopedNaturalConversions": {
+      "335": {
+        "activationMp": 0,
+        "binding": null,
+        "classIds": [
+          90,
+          91,
+          99,
+          106
+        ],
+        "decision": 317,
+        "gameplayValidationPending": true,
+        "legacyPeriodicMp": 35,
+        "legacyPeriodicSeconds": 3,
+        "operation": "natural_passive",
+        "paralyzeVulnerabilityMultiplier": 0.85,
+        "recurringMp": 0,
+        "requiresTalent": false,
+        "sourceEligibleDeferredClassIds": [
+          113,
+          114
+        ],
+        "sourceId": 335,
+        "sourceLevel": 76,
+        "sourceOriginalMultiplier": 0.7,
+        "sourceRank": 1,
+        "stunVulnerabilityMultiplier": 0.85
+      }
+    },
     "selectedTalentIds": [
       256,
       312,
@@ -537,12 +566,14 @@
   },
   "deferredUltimateReview": {
     "decision": 274,
-    "explicitShillienTemplarExclusion": true,
+    "explicitShillienTemplarExclusion": false,
     "include": [
       {
         "classIds": [
           90,
-          91
+          91,
+          99,
+          106
         ],
         "sourceId": 368
       },
@@ -557,10 +588,12 @@
       "90": "D",
       "91": "R"
     },
-    "noNewGrantsOrTuning": true,
+    "noNewGrantsOrTuning": false,
+    "noNewTuning": true,
     "option": "C",
     "preserveExistingHumanVengeanceProvisionally": true,
     "preservePriorExclusions": true,
+    "preservePriorExclusionsExceptVengeance": true,
     "review": [
       "class identity",
       "role and counterplay",
@@ -571,7 +604,8 @@
     ],
     "revision": 2,
     "scope": "all playable classes with an ultimate; review existing R and other advanced ultimate-style skills individually",
-    "status": "deferred_for_dedicated_review"
+    "status": "deferred_for_dedicated_review",
+    "vengeanceRestorationDecision": 316
   },
   "lastApprovedDecision": {
     "authority": "owner-delegated",

@@ -14,8 +14,8 @@ class ApprovalCoverageTests(unittest.TestCase):
         report = json.loads(rendered)
         self.assertEqual(report['summary'], {
             'classes': 89,
-            'resolvedFields': 2235,
-            'mappedFields': 2235,
+            'resolvedFields': 2268,
+            'mappedFields': 2268,
             'unmappedFields': 0,
             'coveragePercent': 100.0,
             'unmappedByFieldType': {},

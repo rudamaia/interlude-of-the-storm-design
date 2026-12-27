@@ -972,3 +972,47 @@ For the March playtest the owner chose hybrid lane XP. This supersedes the immed
 The owner approved a stronger lane captain with a higher XP reward and a nearby soldier buff. Every fourth wave in Black Lion’s March promotes the center swordsman. The lane-wave section of the design principles records the playtest tuning.
 
 The owner requested Human Mystic Wind Strike for both cities’ Court Sorcerers, with its original casting animation, spell effects and at least its cast range. The March playtest uses the source range and retains the existing wave attack cadence. See the Court Sorcerer section of the design principles.
+
+### Decision 308 — Elven Fighter starter (owner approved)
+
+Confirm the starter Q weapon-specific attacks (3, 16, 56), W Elemental Heal (58), original self-heal effect, MP, base cast and source rank evidence. Keep natural masteries, existing aura rules and level-five Tattoos. No new balance values.
+
+### Decision 309 — Sprint natural passive (owner approved)
+
+Restore Sprint (230) to its original eligible Elf Knight and Scout lineages, rank 1 at original level 32 and rank 2 at 52. Apply +20/+33 flat movement speed with no input or MP; original 1,200-second duration and 10-second reuse make continuous upkeep practical. Explicitly do not stack with Wind Walk (1204), which shares SpeedUp and the same source ranks. Supersede the unapproved +8/+12 proposal. Do not infer other speed exclusions.
+
+### Decision 310 — Knight Charm exclusion (owner approved)
+
+Exclude Charm (15) from the Elven Knight lineage; its self-threat reduction is opposite to the tank's Aggression role. Review the Scout lineage separately, rather than treating this as a global Elf exclusion.
+
+### Decision 311 — Elven Knight level-15 talents and Deflect Arrow (owner approved)
+
+Keep Magic Resistance, Focus Mind and Deflect Arrow. Extend decision 193's selected active (60-second duration, 90-second reuse, original MP and bow-vulnerability ranks) to the Elf lineage. Auxiliary 3 on Elven Knight, Temple Knight and Eva's Templar; Hold W on Swordsinger and Sword Muse. Only the inherited selected talent grants the action. The singer branch inherits ranks 1–2 only; Temple Knight learns ranks 3–4. Preserve Human bindings.
+
+### Decision 312 — Spirit Barrier natural passive (owner approved)
+
+Restore Spirit Barrier (123) as a zero-MP natural passive, with original +15/+23/+30% M.Def and source acquisition 40/49/58 for the four Elf second jobs and their descendants. Original 1,200-second duration / six-second reuse permits continuous upkeep. Do not stack with Magic Barrier (1036), the exact matching MagicDefUp source effect. Supersedes the unapproved +6/+9/+12 proposal. No unrelated Human change.
+
+### Decision 313 — Holy Aura exclusion (owner approved)
+
+The undead-only area root Holy Aura (107) is too situational to occupy a dedicated Temple Knight/Eva's Templar action, even with undead encounters in March. Keep the source evidence; no new grant.
+
+### Decision 314 — Temple Knight Arrest (owner approved)
+
+Keep long-range Entangle (102) on E and restore shorter-range Arrest (402) on auxiliary 4 for Temple Knight and Eva's Templar. Preserve the separate original slow and root effects and eligible ranks. No new numeric tuning or inferred PvP taunt; retain Shield Bash's later Hold E.
+
+### Decision 315 — Temple Knight level-25 talents (owner approved)
+
+Keep Shield Mastery, Sword/Blunt Mastery and Final Fortress using the established +100% natural contribution specializations with existing predicates. Exclude Holy Armor (197) from Temple Knight/Eva because Spirit Barrier and the existing choices provide sufficient distinct defensive options. The Paladin choice remains unchanged.
+
+### Decision 316 — Vengeance restored to all original third-job tanks (owner approved)
+
+The original acquisition table grants Vengeance (368) at level 77 to Phoenix Knight, Hell Knight, Eva's Templar and Shillien Templar. Restore the two omitted classes, superseding their exclusions while retaining the global Ultimate Defense/Evasion exclusion. Preserve the shield-dependent immobility, defensive window and area taunt identity; potency, duration and reuse remain provisional pending a dedicated joint ultimate playtest. Phoenix Knight retains D Vengeance and R resurrection, Hell Knight retains R Vengeance. Eva uses D Elemental Heal / Hold D Touch of Life, R Vengeance / Hold R Magical Mirror. Shillien uses R Vengeance / Hold R Lightning Strike, and Arrest on auxiliary 4. Tap/hold cooldowns are independent under 254. No other Human or Dark Elf kit changes.
+
+### Decision 317 — Fortitude natural passive (owner approved)
+
+Fortitude (335) is original level-76 rank 1 for the four third-job tanks. Convert it to a natural zero-MP passive applying 0.85 stun and paralysis vulnerability multipliers (15% relative resistance, not duration reduction). The lower permanent effect replaces the original 0.70 multipliers and recurring 35 MP/3 seconds toggle, pending gameplay validation. Do not provide a separate selected talent. Titan and Grand Khavatari also acquire the source skill but remain unreviewed, without this grant. Preserve CON and other resistance modifiers.
+
+### Decision 318 — Eva's Templar level-35 talents (owner approved)
+
+Keep Knighthood and Cubic Mastery (20% shorter independent cubic attempt intervals). Replace the vacated Fortitude choice with Touch of Life Mastery: multiply the tank's own HP cost by 0.75 only when the talent is selected. Preserve healing amount, recipient buffs, targeting another ally, caster-survival eligibility and reuse. No free additional action or cooldown change; underlying Touch of Life match values remain pending. This completes the joint starter and Temple Knight/Eva review, not all Elf branches.

@@ -528,14 +528,14 @@
       "convert_to_approved_passive": 3,
       "document_approved_adaptation": 3,
       "exclude_resting_recovery": 16,
-      "remove_excluded_active": 4,
+      "remove_excluded_active": 3,
       "replace_with_approved_individual_talent": 14,
       "replace_with_approved_talent_set": 4,
       "replace_with_approved_tier_migration": 1,
       "retire_starter_talent": 6,
       "superseded_starter_tier": 2
     },
-    "legacyAuditFindingsReconciled": 53,
+    "legacyAuditFindingsReconciled": 52,
     "legacyStarterTalentsRetired": 6,
     "pendingTalentReviews": 0
   },
@@ -1408,26 +1408,6 @@
       "role": "talent",
       "roster": "DarkFighter/classes.json",
       "skillId": 113
-    },
-    {
-      "classId": 106,
-      "decisions": [
-        252
-      ],
-      "disposition": "remove_excluded_active",
-      "instruction": "remove Vengeance; decision 240 reserves Hold Q for Aura of Hate, exact inherited binding/acquisition review pending",
-      "kind": "legacy_policy_conflict",
-      "names": [
-        "Vengeance"
-      ],
-      "resolutionDecisions": [
-        230,
-        240,
-        252
-      ],
-      "role": "active",
-      "roster": "DarkFighter/classes.json",
-      "skillId": 368
     },
     {
       "classId": 106,

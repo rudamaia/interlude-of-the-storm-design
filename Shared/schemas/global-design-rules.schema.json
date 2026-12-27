@@ -523,6 +523,15 @@
                     "91"
                   ],
                   "additionalProperties": false
+                },
+                "noNewTuning": {
+                  "type": "boolean"
+                },
+                "preservePriorExclusionsExceptVengeance": {
+                  "type": "boolean"
+                },
+                "vengeanceRestorationDecision": {
+                  "type": "integer"
                 }
               },
               "required": [
@@ -1113,6 +1122,97 @@
                 },
                 "suppressionRef": {
                   "type": "string"
+                },
+                "scopedNaturalConversions": {
+                  "type": "object",
+                  "properties": {
+                    "335": {
+                      "type": "object",
+                      "properties": {
+                        "decision": {
+                          "type": "integer"
+                        },
+                        "sourceId": {
+                          "type": "integer"
+                        },
+                        "classIds": {
+                          "type": "array",
+                          "items": {
+                            "type": "integer"
+                          }
+                        },
+                        "sourceEligibleDeferredClassIds": {
+                          "type": "array",
+                          "items": {
+                            "type": "integer"
+                          }
+                        },
+                        "sourceRank": {
+                          "type": "integer"
+                        },
+                        "sourceLevel": {
+                          "type": "integer"
+                        },
+                        "operation": {
+                          "type": "string"
+                        },
+                        "activationMp": {
+                          "type": "integer"
+                        },
+                        "recurringMp": {
+                          "type": "integer"
+                        },
+                        "binding": {
+                          "type": "null"
+                        },
+                        "stunVulnerabilityMultiplier": {
+                          "type": "number"
+                        },
+                        "paralyzeVulnerabilityMultiplier": {
+                          "type": "number"
+                        },
+                        "sourceOriginalMultiplier": {
+                          "type": "number"
+                        },
+                        "legacyPeriodicMp": {
+                          "type": "integer"
+                        },
+                        "legacyPeriodicSeconds": {
+                          "type": "integer"
+                        },
+                        "requiresTalent": {
+                          "type": "boolean"
+                        },
+                        "gameplayValidationPending": {
+                          "type": "boolean"
+                        }
+                      },
+                      "required": [
+                        "decision",
+                        "sourceId",
+                        "classIds",
+                        "sourceEligibleDeferredClassIds",
+                        "sourceRank",
+                        "sourceLevel",
+                        "operation",
+                        "activationMp",
+                        "recurringMp",
+                        "binding",
+                        "stunVulnerabilityMultiplier",
+                        "paralyzeVulnerabilityMultiplier",
+                        "sourceOriginalMultiplier",
+                        "legacyPeriodicMp",
+                        "legacyPeriodicSeconds",
+                        "requiresTalent",
+                        "gameplayValidationPending"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "335"
+                  ],
+                  "additionalProperties": false
                 }
               },
               "required": [

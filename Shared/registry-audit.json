@@ -2,14 +2,14 @@
   "counts": {
     "directSourceRows": 13798,
     "findingsByKind": {
-      "legacy_policy_conflict": 44,
+      "legacy_policy_conflict": 43,
       "outside_source_ancestry_review": 6,
       "repeated_legacy_talent_id": 3
     },
     "legacyClassesAudited": 27,
     "resolvedClassSkillRanks": 35664,
     "sameNameDistinctIdGroups": 7,
-    "skillsWithPolicyReferences": 51,
+    "skillsWithPolicyReferences": 52,
     "sourceClasses": 89,
     "sourceSkillIds": 602
   },
@@ -594,19 +594,6 @@
       "role": "talent",
       "roster": "DarkFighter/classes.json",
       "skillId": 113
-    },
-    {
-      "classId": 106,
-      "decisions": [
-        252
-      ],
-      "kind": "legacy_policy_conflict",
-      "names": [
-        "Vengeance"
-      ],
-      "role": "active",
-      "roster": "DarkFighter/classes.json",
-      "skillId": 368
     },
     {
       "classId": 106,

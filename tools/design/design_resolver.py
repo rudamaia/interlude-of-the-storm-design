@@ -69,6 +69,7 @@ def source_skill_stats(root):
 def apply_approved_deflect_arrow(nodes, design):
     rule = design['humanOverrides']['deflectArrowActiveBuff']
     eligible = {str(class_id) for class_id in rule['classIds']}
+    elf = rule['elfExtension']
     for cid, class_record in nodes.items():
         slots = class_record.get('slots')
         if slots is None:
@@ -80,6 +81,12 @@ def apply_approved_deflect_arrow(nodes, design):
                 'decision': rule['decision'], 'requiresSelectedAncestorTalent': True,
                 'talentSelectionLineageClassId': rule['sourceTalentClassId'],
             })
+        if int(cid) in elf['classIds']:
+            slots.append({'key': elf['bindings'][cid], 'id': rule['sourceId'],
+                          'talent': rule['sourceId'], 'decision': elf['decision'],
+                          'requiresSelectedAncestorTalent': True,
+                          'talentSelectionLineageClassId': elf['sourceTalentClassId'],
+                          'sourceRankCap': elf['rankCaps'][cid]})
         class_record['bar'] = group_slots(slots)
 
 
@@ -271,6 +278,9 @@ def resolve_design(root):
         removed = set(map(str, design.get('removeNatural', [])))
         c['natural'] = list(dict.fromkeys([sid for sid in natural if sid not in removed]
                                          + list(map(str, design.get('addNatural', [])))))
+        for sid in ('230', '123'):
+            if c['id'] in policy['fallbacks'][sid]['reviewedClassIds'] and sid not in c['natural']:
+                c['natural'].append(sid)
         c['fallbacks'] = [sid for sid in c['natural'] if sid in policy['fallbacks']]
         c['talents'] = [value if isinstance(value, str) else choice(value) for value in design.get('talents', [])]
         if 'offerGroup' in design:
@@ -300,6 +310,20 @@ def resolve_design(root):
         c['bar'] = group_slots(slots)
     apply_shared_archer_design(nodes, source, archer, slot_override)
     apply_approved_deflect_arrow(nodes, knight)
+    # Approved shared third-tank correction. Keep the original source ancestry gate.
+    vengeance = knight['shared']['vengeanceReview']
+    for cid, bindings in vengeance['newBindings'].items():
+        slot_override(nodes[cid]['slots'], bindings, vengeance['decision'])
+        nodes[cid]['bar'] = group_slots(nodes[cid]['slots'])
+    fortitude = globals_['passiveConversions']['scopedNaturalConversions']['335']
+    for cid in map(str, fortitude['classIds']):
+        c = nodes[cid]
+        if not any(row[0] == fortitude['sourceId'] for row in c['sourceRows']):
+            raise ValueError(f'Fortitude source eligibility missing for {cid}')
+        c['natural'] = list(dict.fromkeys(c['natural'] + [str(fortitude['sourceId'])]))
+        c['talents'] = [sid for sid in c['talents'] if sid != str(fortitude['sourceId'])]
+        c['slots'] = [s for s in c['slots'] if s.get('id') != fortitude['sourceId']]
+        c['bar'] = group_slots(c['slots'])
     excluded_symbols = set(globals_['symbolExclusion']['sourceIds'])
     uniqueness = globals_['talentUniqueness']
     family_source_ids = {int(source_id)

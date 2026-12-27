@@ -52,7 +52,7 @@ class WikiTests(unittest.TestCase):
             granted.update(sid for slot in c['slots'] for sid in slot.get('sequenceIds', [slot.get('id')]))
             granted.update(int(sid) for sid in c['talents']+c['natural'] if sid.isdigit())
             self.assertLessEqual(granted, eligible)
-            self.assertFalse({70,110,111,197,294,368} & granted)
+            self.assertFalse({70,110,111,197,294} & granted)
             self.assertEqual(bool(c['bar'][4]['tap']), c['level']==30)
             ancestry_talents = [sid for ancestor in c['ancestry'] for sid in self.c[ancestor]['talents']]
             self.assertEqual(len(ancestry_talents), len(set(ancestry_talents)))
@@ -143,7 +143,7 @@ class WikiTests(unittest.TestCase):
             self.assertEqual(d['hold'][0]['talent'],313)
         t=self.c['106']['bar']
         self.assertEqual([(g['tap'][0]['id'],g['hold'][0]['id']) for g in t[:5]],
-                         [(28,18),(122,129),(401,352),(105,289),(402,279)])
+                         [(28,18),(122,129),(401,352),(105,289),(368,279)])
 
     def test_human_archer_progression_and_global_symbol_exclusion(self):
         self.assertEqual(self.c['7']['bar'][1]['tap'][0]['id'], 56)
@@ -246,7 +246,7 @@ class WikiTests(unittest.TestCase):
         self.assertEqual(self.d['passiveConversions']['approvedMagnitudes']['256']['accuracy'],2)
         self.assertIn('effects',stats['141']['1'])
 
-    def test_deflect_arrow_is_selected_active_buff_only_in_approved_human_knight_lineage(self):
+    def test_deflect_arrow_is_selected_active_buff_in_approved_human_and_elf_knight_lineages(self):
         self.assertIn('lasts 60 seconds', self.d['skills']['112']['description']['HumanFighter'])
         eligible = ('4', '5', '6', '90', '91')
         for cid in eligible:
@@ -256,9 +256,35 @@ class WikiTests(unittest.TestCase):
                 self.assertEqual((slots[0]['key'], slots[0]['talent'], slots[0]['decision']), ('3', 112, 193))
                 self.assertTrue(slots[0]['requiresSelectedAncestorTalent'])
                 self.assertEqual(slots[0]['talentSelectionLineageClassId'], 4)
-        for cid in ('19', '20', '21', '32', '33', '34', '99', '100', '106', '107'):
+        for cid in ('19','20','21','99','100'):
+            slot, = [slot for slot in self.c[cid]['slots'] if slot.get('id') == 112]
+            self.assertEqual(slot['key'], 'Hold W' if cid in ('21','100') else '3')
+            self.assertEqual(slot['talentSelectionLineageClassId'], 19)
+            self.assertEqual(slot['decision'], 311)
+            self.assertTrue(slot['requiresSelectedAncestorTalent'])
+            self.assertEqual(slot['sourceRankCap'], 4 if cid in ('20','99') else 2)
+        for cid in ('32', '33', '34', '106', '107'):
             with self.subTest(class_id=cid):
                 self.assertFalse(any(slot.get('id') == 112 for slot in self.c[cid]['slots']))
+
+    def test_joint_elf_tank_review(self):
+        for cid in ('19','20','21','22','23','24','99','100','101','102'):
+            self.assertIn('230', self.c[cid]['natural'])
+            self.assertEqual('123' in self.c[cid]['natural'], int(cid) not in (19,22))
+        for cid in ('90','91','99','106'):
+            c=self.c[cid]
+            self.assertIn('335', c['natural'])
+            self.assertNotIn('335', c['talents'])
+            self.assertEqual(sum(s.get('id') == 368 for s in c['slots']), 1)
+        self.assertEqual(self.d['passiveConversions']['scopedNaturalConversions']['335']['stunVulnerabilityMultiplier'], .85)
+        for cid in ('20','99','106'):
+            self.assertEqual(next(s['id'] for s in self.c[cid]['slots'] if s['key']=='4'),402)
+        eva = self.c['99']
+        self.assertEqual({s['key']:s['id'] for s in eva['slots'] if s['key'] in ('D','Hold D','R','Hold R')}, {'D':58,'Hold D':341,'R':368,'Hold R':351})
+        self.assertEqual(eva['talents'], ['429','talent:cubic-mastery','talent:touch-of-life-mastery'])
+        self.assertEqual(self.d['skills']['talent:touch-of-life-mastery']['design']['hpCostMultiplier'], .75)
+        for cid in ('113','114'):
+            self.assertNotIn('335',self.c[cid].get('natural',[]))
 
     def test_knight_power_strike_continuity(self):
         for cid in ('4','5'):

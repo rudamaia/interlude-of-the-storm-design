@@ -599,18 +599,47 @@
     },
     "vengeanceReview": {
       "sourceId": 368,
-      "decision": 274,
-      "status": "deferred_for_dedicated_review",
+      "decision": 316,
+      "status": "restored_all_four_third_tanks_balance_pending",
       "provisionalHumanBindings": {
         "90": "D",
         "91": "R"
       },
-      "excludedClassIds": [
-        106
-      ],
+      "excludedClassIds": [],
       "retainExistingHumanDesign": true,
       "noNewTuning": true,
-      "globalRef": "global-design-rules.json#rules.ultimateReview"
+      "globalRef": "global-design-rules.json#rules.ultimateReview",
+      "classIds": [
+        90,
+        91,
+        99,
+        106
+      ],
+      "approvedBindings": {
+        "90": "D",
+        "91": "R",
+        "99": "R",
+        "106": "R"
+      },
+      "newBindings": {
+        "99": {
+          "D": {
+            "tap": 58,
+            "hold": 341
+          },
+          "R": {
+            "tap": 368,
+            "hold": 351
+          }
+        },
+        "106": {
+          "R": {
+            "tap": 368,
+            "hold": 279
+          },
+          "4": 402
+        }
+      }
     },
     "holyArmor": {
       "id": 197,
@@ -972,7 +1001,38 @@
         22,
         24
       ],
-      "note": "Owner-approved active buff. Supersedes the permanent passive adaptation in decision 174."
+      "note": "Owner-approved active buff. Supersedes the permanent passive adaptation in decision 174.",
+      "elfExtension": {
+        "decision": 311,
+        "sourceTalentClassId": 19,
+        "classIds": [
+          19,
+          20,
+          21,
+          99,
+          100
+        ],
+        "bindings": {
+          "19": "3",
+          "20": "3",
+          "99": "3",
+          "21": "Hold W",
+          "100": "Hold W"
+        },
+        "rankCaps": {
+          "19": 2,
+          "20": 4,
+          "99": 4,
+          "21": 2,
+          "100": 2
+        },
+        "sourceRankLevels": [
+          24,
+          32,
+          43,
+          49
+        ]
+      }
     },
     "judgmentComposition": {
       "decision": 194,

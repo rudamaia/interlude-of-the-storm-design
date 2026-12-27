@@ -4,8 +4,8 @@
   "meaning": "A mapped field has at least one explicit clause projection. An unmapped field has no migrated clause projection; this does not infer approval, rejection or pending status.",
   "summary": {
     "classes": 89,
-    "resolvedFields": 2235,
-    "mappedFields": 2235,
+    "resolvedFields": 2268,
+    "mappedFields": 2268,
     "unmappedFields": 0,
     "coveragePercent": 100.0,
     "unmappedByFieldType": {}
@@ -148,43 +148,43 @@
     {
       "classId": 19,
       "className": "Elven Knight",
-      "resolvedFieldCount": 32,
-      "mappedFieldCount": 32,
+      "resolvedFieldCount": 34,
+      "mappedFieldCount": 34,
       "unmappedFieldPointers": []
     },
     {
       "classId": 20,
       "className": "Temple Knight",
-      "resolvedFieldCount": 38,
-      "mappedFieldCount": 38,
+      "resolvedFieldCount": 42,
+      "mappedFieldCount": 42,
       "unmappedFieldPointers": []
     },
     {
       "classId": 21,
       "className": "Swordsinger",
-      "resolvedFieldCount": 44,
-      "mappedFieldCount": 44,
+      "resolvedFieldCount": 48,
+      "mappedFieldCount": 48,
       "unmappedFieldPointers": []
     },
     {
       "classId": 22,
       "className": "Elven Scout",
-      "resolvedFieldCount": 40,
-      "mappedFieldCount": 40,
+      "resolvedFieldCount": 41,
+      "mappedFieldCount": 41,
       "unmappedFieldPointers": []
     },
     {
       "classId": 23,
       "className": "Plains Walker",
-      "resolvedFieldCount": 38,
-      "mappedFieldCount": 38,
+      "resolvedFieldCount": 40,
+      "mappedFieldCount": 40,
       "unmappedFieldPointers": []
     },
     {
       "classId": 24,
       "className": "Silver Ranger",
-      "resolvedFieldCount": 40,
-      "mappedFieldCount": 40,
+      "resolvedFieldCount": 42,
+      "mappedFieldCount": 42,
       "unmappedFieldPointers": []
     },
     {
@@ -435,15 +435,15 @@
     {
       "classId": 90,
       "className": "Phoenix Knight",
-      "resolvedFieldCount": 41,
-      "mappedFieldCount": 41,
+      "resolvedFieldCount": 42,
+      "mappedFieldCount": 42,
       "unmappedFieldPointers": []
     },
     {
       "classId": 91,
       "className": "Hell Knight",
-      "resolvedFieldCount": 40,
-      "mappedFieldCount": 40,
+      "resolvedFieldCount": 41,
+      "mappedFieldCount": 41,
       "unmappedFieldPointers": []
     },
     {
@@ -498,29 +498,29 @@
     {
       "classId": 99,
       "className": "Eva's Templar",
-      "resolvedFieldCount": 47,
-      "mappedFieldCount": 47,
-      "unmappedFieldPointers": []
-    },
-    {
-      "classId": 100,
-      "className": "Sword Muse",
       "resolvedFieldCount": 53,
       "mappedFieldCount": 53,
       "unmappedFieldPointers": []
     },
     {
+      "classId": 100,
+      "className": "Sword Muse",
+      "resolvedFieldCount": 57,
+      "mappedFieldCount": 57,
+      "unmappedFieldPointers": []
+    },
+    {
       "classId": 101,
       "className": "Wind Rider",
-      "resolvedFieldCount": 43,
-      "mappedFieldCount": 43,
+      "resolvedFieldCount": 45,
+      "mappedFieldCount": 45,
       "unmappedFieldPointers": []
     },
     {
       "classId": 102,
       "className": "Moonlight Sentinel",
-      "resolvedFieldCount": 48,
-      "mappedFieldCount": 48,
+      "resolvedFieldCount": 50,
+      "mappedFieldCount": 50,
       "unmappedFieldPointers": []
     },
     {
@@ -547,8 +547,8 @@
     {
       "classId": 106,
       "className": "Shillien Templar",
-      "resolvedFieldCount": 47,
-      "mappedFieldCount": 47,
+      "resolvedFieldCount": 49,
+      "mappedFieldCount": 49,
       "unmappedFieldPointers": []
     },
     {

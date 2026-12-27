@@ -25,7 +25,7 @@
   },
   "rules": {
     "definition": "Audit categories are not proof of owner approval for all numerical changes or stacking interactions. Natural passive conversions preserve source effects unless separately authorized.",
-    "suppression": "Only source-specific owner-confirmed pairs suppress: Attack Aura (77) with Might (1068), Defense Aura (91) with Shield (1040). No blanket effect-family suppressions. Rapid Shot (99) retains source +8/+12% and stacks with Haste (1086).",
+    "suppression": "Only exact owner-confirmed pairs suppress: Attack Aura / Might, Defense Aura / Shield, Sprint / Wind Walk, Spirit Barrier / Magic Barrier. No blanket effect-family suppressions; Rapid Shot stacks with Haste.",
     "stacking": "Preserve each eligible skill's independent source effect unless original XML stackType or an exact owner-approved exclusion explicitly warrants replacement. Merely changing the same stat does not imply exclusive slots. The design-only fallback_state resolver returns effects by source ID and never selects a single strongest entry on family name alone.",
     "acquisition": "Natural acquisition and chosen talents preserved; existing explicit exclusions stay. Class inheritance retains learned fallback even when a former active slot was replaced; predicates still apply. Source-only matches record design disposition and draft rank tuning, not a playable grant.",
     "costs": "No activation/upkeep MP, cast, duration, recast, action slot, mana/item cost or manual cancel for fallback; zero new slot compaction.",
@@ -43,6 +43,18 @@
           "passive": 91,
           "provider": 1040,
           "names": "Defense Aura / Shield"
+        },
+        {
+          "passive": 230,
+          "provider": 1204,
+          "names": "Sprint / Wind Walk",
+          "decision": 309
+        },
+        {
+          "passive": 123,
+          "provider": 1036,
+          "names": "Spirit Barrier / Magic Barrier",
+          "decision": 312
         }
       ],
       "stackedPairs": [
@@ -119,7 +131,9 @@
         256,
         312,
         415,
-        416
+        416,
+        123,
+        230
       ],
       "directOwnerNumericalApprovals": [
         197,
@@ -133,13 +147,13 @@
         78,
         86,
         91,
-        99
+        99,
+        123,
+        230
       ],
       "sourceOnlyUnapprovedReductionProposals": [
         72,
-        123,
         196,
-        230,
         422,
         423,
         424,
@@ -1361,7 +1375,7 @@
       "sourceId": 123,
       "name": "Spirit Barrier",
       "family": "magical_defense",
-      "designScope": "source_policy_only",
+      "designScope": "approved_reviewed",
       "operation": "fallback_passive",
       "activationMp": 0,
       "recurringMp": 0,
@@ -1370,9 +1384,9 @@
       "magnitude": {
         "unit": "percent M.Def",
         "ranks": [
-          6,
-          9,
-          12
+          15,
+          23,
+          30
         ],
         "legacy": [
           15,
@@ -1380,7 +1394,7 @@
           30
         ]
       },
-      "reason": "Same canonical M.Def fallback ranks as Iron Will; Elf design not yet approved.",
+      "reason": "Owner-approved original ranks and continuous-uptime passive conversion, decision 312; exact provider pair confirmed.",
       "sourceEligibleClassIds": [
         20,
         21,
@@ -1393,7 +1407,20 @@
       ],
       "preserveSourceRankAndPredicates": true,
       "gameplayValidationPending": true,
-      "provenance": "Unapproved source-only #292 numeric proposal; source acquisition is evidence only. Do not grant or treat this reduced magnitude as an owner decision."
+      "provenance": "Owner-approved original ranks and continuous-uptime passive conversion, decision 312; exact provider pair confirmed.",
+      "reviewedClassIds": [
+        20,
+        21,
+        23,
+        24,
+        99,
+        100,
+        101,
+        102
+      ],
+      "sourceMagnitudeRestored": true,
+      "ownerDecision": 312,
+      "suppression": "only active provider 1036"
     },
     "196": {
       "sourceId": 196,
@@ -1458,7 +1485,7 @@
       "sourceId": 230,
       "name": "Sprint",
       "family": "movement_speed",
-      "designScope": "source_policy_only",
+      "designScope": "approved_reviewed",
       "operation": "fallback_passive",
       "activationMp": 0,
       "recurringMp": 0,
@@ -1467,15 +1494,15 @@
       "magnitude": {
         "unit": "flat movement speed",
         "ranks": [
-          8,
-          12
+          20,
+          33
         ],
         "legacy": [
           20,
           33
         ]
       },
-      "reason": "Equivalent sustained Wind Walk, unlike the tactical Dash burst.",
+      "reason": "Owner-approved original ranks and continuous-uptime passive conversion, decision 309; exact provider pair confirmed.",
       "sourceEligibleClassIds": [
         19,
         20,
@@ -1490,7 +1517,22 @@
       ],
       "preserveSourceRankAndPredicates": true,
       "gameplayValidationPending": true,
-      "provenance": "Unapproved source-only #292 numeric proposal; source acquisition is evidence only. Do not grant or treat this reduced magnitude as an owner decision."
+      "provenance": "Owner-approved original ranks and continuous-uptime passive conversion, decision 309; exact provider pair confirmed.",
+      "reviewedClassIds": [
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        99,
+        100,
+        101,
+        102
+      ],
+      "sourceMagnitudeRestored": true,
+      "ownerDecision": 309,
+      "suppression": "only active provider 1204"
     },
     "256": {
       "sourceId": 256,
@@ -2759,7 +2801,7 @@
         ]
       ],
       "disposition": "fallback",
-      "reason": "Same canonical M.Def fallback ranks as Iron Will; Elf design not yet approved.",
+      "reason": "Owner-approved original ranks and continuous-uptime passive conversion, decision 312; exact provider pair confirmed.",
       "sourceEligibleClassIds": [
         20,
         21,
@@ -3107,7 +3149,7 @@
         ]
       ],
       "disposition": "fallback",
-      "reason": "Equivalent sustained Wind Walk, unlike the tactical Dash burst.",
+      "reason": "Owner-approved original ranks and continuous-uptime passive conversion, decision 309; exact provider pair confirmed.",
       "sourceEligibleClassIds": [
         19,
         20,
@@ -3705,7 +3747,7 @@
         ]
       ],
       "disposition": "retain_unique",
-      "reason": "Composite stun/paralysis resistance includes distinct paralysis defense; tactical upkeep retained pending unreviewed toggle design.",
+      "reason": "Historical source toggle retained as evidence; decision 317 approves scoped 15% natural resistance for four third-job tanks, while Orc acquisition remains unreviewed.",
       "sourceEligibleClassIds": [
         90,
         91,
@@ -5154,9 +5196,9 @@
   },
   "counts": {
     "selfAndTargetableCandidates": 89,
-    "newReviewedFallbacks": 3,
+    "newReviewedFallbacks": 5,
     "existingPassivesWithSuppression": 3,
-    "sourceOnlyFallbacks": 12,
+    "sourceOnlyFallbacks": 10,
     "uniqueRetained": 65,
     "excluded": 3,
     "targetableNotSelfOnly": 3

@@ -1,0 +1,483 @@
+{
+  "schemaVersion": 1,
+  "status": "owner-approved",
+  "scope": "Joint review of Elven starter and Temple/Eva, with explicitly shared third-tank corrections.",
+  "clauses": [
+    {
+      "id": "decision:308:elf-starter",
+      "decision": 308,
+      "approvalKind": "owner_approved",
+      "historyHeading": "Decision 308 \u2014 Elven Fighter starter (owner approved)",
+      "scope": {
+        "classIds": [
+          18
+        ],
+        "sourceSkillIds": [
+          3,
+          16,
+          56,
+          58
+        ]
+      },
+      "targets": [
+        {
+          "path": "Shared/elven-fighter-design.json",
+          "pointer": "/ownerReview/starter",
+          "fields": [
+            "/originalEffectCostCastAndRankEligibility"
+          ]
+        },
+        {
+          "path": "Shared/elven-fighter-design.json",
+          "pointer": "/classes/18",
+          "fields": [
+            "/bindings"
+          ]
+        }
+      ],
+      "supersedes": [],
+      "resolvedOutputs": [
+        {
+          "pointerPattern": "/slots/*/id",
+          "sourceSkillIds": [
+            3,
+            16,
+            56,
+            58
+          ]
+        }
+      ]
+    },
+    {
+      "id": "decision:309:sprint",
+      "decision": 309,
+      "approvalKind": "owner_approved",
+      "historyHeading": "Decision 309 \u2014 Sprint natural passive (owner approved)",
+      "scope": {
+        "classIds": [
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          99,
+          100,
+          101,
+          102
+        ],
+        "sourceSkillIds": [
+          230
+        ]
+      },
+      "targets": [
+        {
+          "path": "Shared/self-buff-policy.json",
+          "pointer": "/fallbacks/230",
+          "fields": [
+            "/magnitude",
+            "/reviewedClassIds",
+            "/operation"
+          ]
+        },
+        {
+          "path": "Shared/self-buff-policy.json",
+          "pointer": "/rules/suppressionPairPolicy",
+          "fields": [
+            "/approvedExactPairs/2"
+          ]
+        }
+      ],
+      "supersedes": [],
+      "resolvedOutputs": [
+        {
+          "pointerPattern": "/natural/*",
+          "sourceSkillIds": [
+            230
+          ]
+        }
+      ]
+    },
+    {
+      "id": "decision:310:charm-exclusion",
+      "decision": 310,
+      "approvalKind": "owner_approved",
+      "historyHeading": "Decision 310 \u2014 Knight Charm exclusion (owner approved)",
+      "scope": {
+        "classIds": [
+          19,
+          20,
+          21,
+          99,
+          100
+        ],
+        "sourceSkillIds": [
+          15
+        ]
+      },
+      "targets": [
+        {
+          "path": "Shared/elven-fighter-design.json",
+          "pointer": "/ownerReview/knightExclusions",
+          "fields": [
+            "/charm",
+            "/charmScoutReviewPending"
+          ]
+        }
+      ],
+      "supersedes": [],
+      "resolvedOutputs": [],
+      "projectionNote": "Excluded on Knight ancestry; Scout review pending."
+    },
+    {
+      "id": "decision:311:elf-deflect-arrow",
+      "decision": 311,
+      "approvalKind": "owner_approved",
+      "historyHeading": "Decision 311 \u2014 Elven Knight level-15 talents and Deflect Arrow (owner approved)",
+      "scope": {
+        "classIds": [
+          19,
+          20,
+          21,
+          99,
+          100
+        ],
+        "sourceSkillIds": [
+          112,
+          147,
+          191
+        ]
+      },
+      "targets": [
+        {
+          "path": "Shared/knight-design.json",
+          "pointer": "/humanOverrides/deflectArrowActiveBuff/elfExtension",
+          "fields": [
+            "/bindings",
+            "/rankCaps",
+            "/sourceTalentClassId"
+          ]
+        },
+        {
+          "path": "Shared/elven-fighter-design.json",
+          "pointer": "/classes/19",
+          "fields": [
+            "/talents"
+          ]
+        }
+      ],
+      "supersedes": [],
+      "resolvedOutputs": [
+        {
+          "pointerPattern": "/slots/*/id",
+          "sourceSkillIds": [
+            112
+          ]
+        },
+        {
+          "pointerPattern": "/talents/*",
+          "sourceSkillIds": [
+            112,
+            147,
+            191
+          ]
+        }
+      ]
+    },
+    {
+      "id": "decision:312:spirit-barrier",
+      "decision": 312,
+      "approvalKind": "owner_approved",
+      "historyHeading": "Decision 312 \u2014 Spirit Barrier natural passive (owner approved)",
+      "scope": {
+        "classIds": [
+          20,
+          21,
+          23,
+          24,
+          99,
+          100,
+          101,
+          102
+        ],
+        "sourceSkillIds": [
+          123
+        ]
+      },
+      "targets": [
+        {
+          "path": "Shared/self-buff-policy.json",
+          "pointer": "/fallbacks/123",
+          "fields": [
+            "/magnitude",
+            "/reviewedClassIds",
+            "/operation"
+          ]
+        },
+        {
+          "path": "Shared/self-buff-policy.json",
+          "pointer": "/rules/suppressionPairPolicy",
+          "fields": [
+            "/approvedExactPairs/3"
+          ]
+        }
+      ],
+      "supersedes": [],
+      "resolvedOutputs": [
+        {
+          "pointerPattern": "/natural/*",
+          "sourceSkillIds": [
+            123
+          ]
+        }
+      ]
+    },
+    {
+      "id": "decision:313:holy-aura-exclusion",
+      "decision": 313,
+      "approvalKind": "owner_approved",
+      "historyHeading": "Decision 313 \u2014 Holy Aura exclusion (owner approved)",
+      "scope": {
+        "classIds": [
+          20,
+          99
+        ],
+        "sourceSkillIds": [
+          107
+        ]
+      },
+      "targets": [
+        {
+          "path": "Shared/elven-fighter-design.json",
+          "pointer": "/ownerReview/knightExclusions",
+          "fields": [
+            "/templeLineOnly/0"
+          ]
+        }
+      ],
+      "supersedes": [],
+      "resolvedOutputs": [],
+      "projectionNote": "Excluded despite undead encounters."
+    },
+    {
+      "id": "decision:314:elf-arrest",
+      "decision": 314,
+      "approvalKind": "owner_approved",
+      "historyHeading": "Decision 314 \u2014 Temple Knight Arrest (owner approved)",
+      "scope": {
+        "classIds": [
+          20,
+          99
+        ],
+        "sourceSkillIds": [
+          402,
+          102
+        ]
+      },
+      "targets": [
+        {
+          "path": "Shared/elven-fighter-design.json",
+          "pointer": "/ownerReview/arrest",
+          "fields": [
+            "/binding",
+            "/retainsEntangle"
+          ]
+        },
+        {
+          "path": "Shared/elven-fighter-design.json",
+          "pointer": "/classes/20/bindings",
+          "fields": [
+            "/4"
+          ]
+        }
+      ],
+      "supersedes": [],
+      "resolvedOutputs": [
+        {
+          "pointerPattern": "/slots/*/id",
+          "sourceSkillIds": [
+            402,
+            102
+          ]
+        }
+      ]
+    },
+    {
+      "id": "decision:315:temple-talents",
+      "decision": 315,
+      "approvalKind": "owner_approved",
+      "historyHeading": "Decision 315 \u2014 Temple Knight level-25 talents (owner approved)",
+      "scope": {
+        "classIds": [
+          20,
+          99
+        ],
+        "sourceSkillIds": [
+          153,
+          217,
+          291,
+          197
+        ]
+      },
+      "targets": [
+        {
+          "path": "Shared/elven-fighter-design.json",
+          "pointer": "/ownerReview/reviewedTankTalentTiers",
+          "fields": [
+            "/sourceIds"
+          ]
+        },
+        {
+          "path": "Shared/elven-fighter-design.json",
+          "pointer": "/ownerReview/knightExclusions",
+          "fields": [
+            "/templeLineOnly/1"
+          ]
+        }
+      ],
+      "supersedes": [],
+      "resolvedOutputs": [
+        {
+          "pointerPattern": "/talents/*",
+          "sourceSkillIds": [
+            153,
+            217,
+            291
+          ]
+        }
+      ]
+    },
+    {
+      "id": "decision:316:vengeance-restoration",
+      "decision": 316,
+      "approvalKind": "owner_approved",
+      "historyHeading": "Decision 316 \u2014 Vengeance restored to all original third-job tanks (owner approved)",
+      "scope": {
+        "classIds": [
+          90,
+          91,
+          99,
+          106
+        ],
+        "sourceSkillIds": [
+          368,
+          58,
+          341,
+          351,
+          279,
+          402
+        ]
+      },
+      "targets": [
+        {
+          "path": "Shared/knight-design.json",
+          "pointer": "/shared/vengeanceReview",
+          "fields": [
+            "/classIds",
+            "/approvedBindings",
+            "/newBindings",
+            "/status"
+          ]
+        }
+      ],
+      "supersedes": [],
+      "resolvedOutputs": [
+        {
+          "pointerPattern": "/slots/*/id",
+          "sourceSkillIds": [
+            368,
+            58,
+            341,
+            351,
+            279,
+            402
+          ]
+        }
+      ]
+    },
+    {
+      "id": "decision:317:fortitude",
+      "decision": 317,
+      "approvalKind": "owner_approved",
+      "historyHeading": "Decision 317 \u2014 Fortitude natural passive (owner approved)",
+      "scope": {
+        "classIds": [
+          90,
+          91,
+          99,
+          106
+        ],
+        "sourceSkillIds": [
+          335
+        ]
+      },
+      "targets": [
+        {
+          "path": "Shared/global-design-rules.json",
+          "pointer": "/rules/passiveConversions/scopedNaturalConversions/335",
+          "fields": [
+            "/classIds",
+            "/operation",
+            "/stunVulnerabilityMultiplier",
+            "/paralyzeVulnerabilityMultiplier",
+            "/requiresTalent"
+          ]
+        }
+      ],
+      "supersedes": [],
+      "resolvedOutputs": [
+        {
+          "pointerPattern": "/natural/*",
+          "sourceSkillIds": [
+            335
+          ]
+        }
+      ]
+    },
+    {
+      "id": "decision:318:eva-talents",
+      "decision": 318,
+      "approvalKind": "owner_approved",
+      "historyHeading": "Decision 318 \u2014 Eva's Templar level-35 talents (owner approved)",
+      "scope": {
+        "classIds": [
+          99
+        ],
+        "sourceSkillIds": [
+          429,
+          341
+        ],
+        "designTalentIds": [
+          "talent:cubic-mastery",
+          "talent:touch-of-life-mastery"
+        ]
+      },
+      "targets": [
+        {
+          "path": "Shared/elven-fighter-design.json",
+          "pointer": "/classes/99",
+          "fields": [
+            "/talents"
+          ]
+        }
+      ],
+      "supersedes": [],
+      "resolvedOutputs": [
+        {
+          "pointerPattern": "/talents/*",
+          "sourceSkillIds": [
+            429
+          ]
+        },
+        {
+          "entityType": "design-talent",
+          "pointerPattern": "/talents/*",
+          "designTalentIds": [
+            "talent:cubic-mastery",
+            "talent:touch-of-life-mastery"
+          ]
+        }
+      ]
+    }
+  ]
+}

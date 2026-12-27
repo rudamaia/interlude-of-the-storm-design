@@ -1745,6 +1745,39 @@
                 ],
                 "additionalProperties": false
               }
+            },
+            "335": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "scope": {
+                    "type": "array",
+                    "items": {
+                      "type": "integer"
+                    }
+                  },
+                  "state": {
+                    "type": "string"
+                  },
+                  "decisions": {
+                    "type": "array",
+                    "items": {
+                      "type": "integer"
+                    }
+                  },
+                  "ref": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "scope",
+                  "state",
+                  "decisions",
+                  "ref"
+                ],
+                "additionalProperties": false
+              }
             }
           },
           "required": [

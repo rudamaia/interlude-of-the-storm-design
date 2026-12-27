@@ -183,17 +183,6 @@
       "disposition": "remove; approved D tap Freezing Strike / hold Drain Health, gated by acquisition"
     },
     {
-      "classId": 106,
-      "skillId": 368,
-      "legacyBinding": "Hold Q",
-      "decisions": [
-        230,
-        240,
-        252
-      ],
-      "disposition": "remove Vengeance; decision 240 reserves Hold Q for Aura of Hate, exact inherited binding/acquisition review pending"
-    },
-    {
       "classId": 35,
       "skillId": 115,
       "legacyBinding": "D",

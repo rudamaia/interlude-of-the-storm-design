@@ -70,8 +70,8 @@ See [START-HERE](docs/maintenance/START-HERE.md), the [architecture plan](docs/a
 
 - **Lineage:** Elven Fighter → Elven Knight
 - **MOBA class milestone:** 10; **talent offer tier(s):** 15
-- **Active kit:** 1 Poison Recovery (ID 21) [decision 297]; 2 Cure Bleeding (ID 61) [decision 297]; Q Power Strike (ID 3) [decision 297]; W Aggression (ID 28) [decision 297]; E Entangle (ID 102) [decision 297]; D Elemental Heal (ID 58) [decision 297]
-- **Natural passives:** Magic Resistance, Shield Mastery, Focus Mind, Sword Blunt Mastery, Heavy Armor Mastery, Attack Aura, Defense Aura
+- **Active kit:** 1 Poison Recovery (ID 21) [decision 297]; 2 Cure Bleeding (ID 61) [decision 297]; Q Power Strike (ID 3) [decision 297]; W Aggression (ID 28) [decision 297]; E Entangle (ID 102) [decision 297]; D Elemental Heal (ID 58) [decision 297]; 3 Deflect Arrow (ID 112) [selected talent required] [decision 311]
+- **Natural passives:** Magic Resistance, Shield Mastery, Focus Mind, Sword Blunt Mastery, Heavy Armor Mastery, Attack Aura, Defense Aura, Sprint
 - **Talent choices:** Magic Resistance, Focus Mind, Deflect Arrow
 - **Equipment:** Sword/Blunt; Heavy; shield required.
 
@@ -80,7 +80,7 @@ See [START-HERE](docs/maintenance/START-HERE.md), the [architecture plan](docs/a
 - **Lineage:** Elven Fighter → Elven Scout
 - **MOBA class milestone:** 10; **talent offer tier(s):** 15
 - **Active kit:** W Power Shot (ID 56) [Bow] [decision 277]; Hold W Stun Shot (ID 101) [Bow] [decision 277]; 1 Poison Recovery (ID 21) [decision 297]; 2 Cure Bleeding (ID 61) [decision 297]; Q Mortal Blow (ID 16) [Dagger] [decision 297]; Hold Q Bleed (ID 96) [Dagger] [decision 297]; E Entangle (ID 102) [decision 297]; D Elemental Heal (ID 58) [decision 297]
-- **Natural passives:** Bow Mastery, Dagger Mastery, Light Armor Mastery, Long Shot, Attack Aura, Defense Aura, Rapid Shot, Critical Chance, Quick Step, Esprit, Boost Evasion
+- **Natural passives:** Bow Mastery, Dagger Mastery, Light Armor Mastery, Long Shot, Attack Aura, Defense Aura, Rapid Shot, Critical Chance, Quick Step, Esprit, Boost Evasion, Sprint
 - **Talent choices:** Accuracy, Vicious Stance, Quick Step
 - **Equipment:** Dagger/Bow; Light; shield none.
 
@@ -160,8 +160,8 @@ See [START-HERE](docs/maintenance/START-HERE.md), the [architecture plan](docs/a
 
 - **Lineage:** Elven Fighter → Elven Knight → Temple Knight
 - **MOBA class milestone:** 20; **talent offer tier(s):** 25
-- **Active kit:** 1 Poison Recovery (ID 21) [decision 297]; 2 Cure Bleeding (ID 61) [decision 297]; E Entangle (ID 102) [decision 297]; D Elemental Heal (ID 58) [decision 297]; Q Tribunal (ID 400) [decision 297]; W Aggression (ID 28) [decision 297]; Hold W Aura of Hate (ID 18) [decision 297]
-- **Natural passives:** Magic Resistance, Shield Mastery, Focus Mind, Sword Blunt Mastery, Heavy Armor Mastery, Attack Aura, Defense Aura, Cubic Mastery, Guard Stance, Final Fortress, Aegis
+- **Active kit:** 1 Poison Recovery (ID 21) [decision 297]; 2 Cure Bleeding (ID 61) [decision 297]; E Entangle (ID 102) [decision 297]; D Elemental Heal (ID 58) [decision 297]; Q Tribunal (ID 400) [decision 297]; W Aggression (ID 28) [decision 297]; Hold W Aura of Hate (ID 18) [decision 297]; 4 Arrest (ID 402) [decision 297]; 3 Deflect Arrow (ID 112) [selected talent required] [decision 311]
+- **Natural passives:** Magic Resistance, Shield Mastery, Focus Mind, Sword Blunt Mastery, Heavy Armor Mastery, Attack Aura, Defense Aura, Sprint, Cubic Mastery, Guard Stance, Final Fortress, Aegis, Spirit Barrier
 - **Talent choices:** Shield Mastery, Sword Blunt Mastery, Final Fortress
 - **Equipment:** Sword/Blunt; Heavy; shield required.
 
@@ -169,8 +169,8 @@ See [START-HERE](docs/maintenance/START-HERE.md), the [architecture plan](docs/a
 
 - **Lineage:** Elven Fighter → Elven Knight → Swordsinger
 - **MOBA class milestone:** 20; **talent offer tier(s):** 25
-- **Active kit:** Q Arrest (ID 402) [decision 297]; Hold Q Poison Recovery (ID 21) [decision 297]; W Entangle (ID 102) [decision 297]; E Sword Symphony (ID 98) [decision 297]; D Elemental Heal (ID 58) [decision 297]; Hold D Cure Bleeding (ID 61) [decision 297]; 1 Offense sequence (Song of Hunter) [decision 297]; 2 Recovery sequence (Song of Life, Song of Vitality) [decision 297]; 3 Defense sequence (Song of Warding, Song of Invocation, Song of Earth, Song of Flame Guard, Song of Storm Guard) [decision 297]; 4 Mobility sequence (Song of Wind, Song of Water) [decision 297]
-- **Natural passives:** Magic Resistance, Shield Mastery, Focus Mind, Sword Blunt Mastery, Attack Aura, Defense Aura, Armor Mastery
+- **Active kit:** Q Arrest (ID 402) [decision 297]; Hold Q Poison Recovery (ID 21) [decision 297]; W Entangle (ID 102) [decision 297]; E Sword Symphony (ID 98) [decision 297]; D Elemental Heal (ID 58) [decision 297]; Hold D Cure Bleeding (ID 61) [decision 297]; 1 Offense sequence (Song of Hunter) [decision 297]; 2 Recovery sequence (Song of Life, Song of Vitality) [decision 297]; 3 Defense sequence (Song of Warding, Song of Invocation, Song of Earth, Song of Flame Guard, Song of Storm Guard) [decision 297]; 4 Mobility sequence (Song of Wind, Song of Water) [decision 297]; Hold W Deflect Arrow (ID 112) [selected talent required] [decision 311]
+- **Natural passives:** Magic Resistance, Shield Mastery, Focus Mind, Sword Blunt Mastery, Attack Aura, Defense Aura, Sprint, Armor Mastery, Spirit Barrier
 - **Talent choices:** Martial Discipline, Arcane Ritual, Symphonic Reach
 - **Equipment:** Sword/Blunt; Light; shield optional.
 
@@ -179,7 +179,7 @@ See [START-HERE](docs/maintenance/START-HERE.md), the [architecture plan](docs/a
 - **Lineage:** Elven Fighter → Elven Scout → Plains Walker
 - **MOBA class milestone:** 20; **talent offer tier(s):** 25
 - **Active kit:** Q Deadly Blow (ID 263) [Dagger]; W Backstab (ID 30) [Dagger]; 1 Poison Recovery (ID 21) [decision 297]; 2 Cure Bleeding (ID 61) [decision 297]; 3 Escape Shackle (ID 453) [decision 297]; D Elemental Heal (ID 58) [decision 297]; Hold D Switch (ID 12) [Dagger] [decision 297]; E Blinding Blow (ID 321) [Dagger] [decision 297]; Hold E Sand Bomb (ID 412) [decision 297]
-- **Natural passives:** Dagger Mastery, Light Armor Mastery, Attack Aura, Defense Aura, Critical Chance, Quick Step, Esprit, Boost Evasion
+- **Natural passives:** Dagger Mastery, Light Armor Mastery, Attack Aura, Defense Aura, Critical Chance, Quick Step, Esprit, Boost Evasion, Sprint, Spirit Barrier
 - **Talent choices:** Dagger Mastery, Esprit, Light Armor Mastery
 - **Equipment:** Dagger; Light; shield none.
 
@@ -188,7 +188,7 @@ See [START-HERE](docs/maintenance/START-HERE.md), the [architecture plan](docs/a
 - **Lineage:** Elven Fighter → Elven Scout → Silver Ranger
 - **MOBA class milestone:** 20; **talent offer tier(s):** 25
 - **Active kit:** 1 Poison Recovery (ID 21) [decision 297]; 2 Cure Bleeding (ID 61) [decision 297]; E Entangle (ID 102) [decision 297]; D Elemental Heal (ID 58) [decision 297]; Hold D Rapid Fire (ID 413) [Bow] [decision 297]; Q Double Shot (ID 19) [Bow] [decision 299]; W Stun Shot (ID 101) [Bow] [decision 299]
-- **Natural passives:** Bow Mastery, Light Armor Mastery, Long Shot, Attack Aura, Defense Aura, Rapid Shot, Critical Chance, Quick Step, Esprit, Boost Evasion, Soul of Sagittarius, Spirit of Sagittarius, Blessing of Sagittarius
+- **Natural passives:** Bow Mastery, Light Armor Mastery, Long Shot, Attack Aura, Defense Aura, Rapid Shot, Critical Chance, Quick Step, Esprit, Boost Evasion, Sprint, Spirit Barrier, Soul of Sagittarius, Spirit of Sagittarius, Blessing of Sagittarius
 - **Talent choices:** Bow Mastery, Esprit, Light Armor Mastery
 - **Equipment:** Bow; Light; shield none.
 
@@ -251,7 +251,7 @@ See [START-HERE](docs/maintenance/START-HERE.md), the [architecture plan](docs/a
 - **Lineage:** Human Fighter → Human Knight → Paladin → Phoenix Knight
 - **MOBA class milestone:** 30; **talent offer tier(s):** 35
 - **Active kit:** Q Aggression (ID 28); W Shield Stun (ID 92); Hold W Shield Slam (ID 353); E Holy Blessing (ID 262); Hold E Touch of Life (ID 341); D Vengeance (ID 368); R Soul of the Phoenix (ID 438); 3 Deflect Arrow (ID 112) [selected talent required] [decision 193]
-- **Natural passives:** Weapon Mastery, Armor Mastery, Magic Resistance, Shield Mastery, Focus Mind, Sword Blunt Mastery, Heavy Armor Mastery, Final Fortress, Wisdom, Health, Knighthood, Shield Fortress
+- **Natural passives:** Weapon Mastery, Armor Mastery, Magic Resistance, Shield Mastery, Focus Mind, Sword Blunt Mastery, Heavy Armor Mastery, Final Fortress, Wisdom, Health, Knighthood, Shield Fortress, Fortitude
 - **Talent choices:** Magic Resistance, Sword Blunt Mastery, Knighthood
 - **Equipment:** Sword/Blunt; Heavy; shield required.
 
@@ -260,7 +260,7 @@ See [START-HERE](docs/maintenance/START-HERE.md), the [architecture plan](docs/a
 - **Lineage:** Human Fighter → Human Knight → Dark Avenger → Hell Knight
 - **MOBA class milestone:** 30; **talent offer tier(s):** 35
 - **Active kit:** Q Aggression (ID 28); W Shield Stun (ID 92); Hold W Shield Slam (ID 353); E Touch of Death (ID 342); D Summon Dark Panther (ID 283); R Vengeance (ID 368); 1 Reflect Damage (ID 86) [selected talent required] [decision 190]; 3 Deflect Arrow (ID 112) [selected talent required] [decision 193]
-- **Natural passives:** Weapon Mastery, Armor Mastery, Magic Resistance, Shield Mastery, Focus Mind, Sword Blunt Mastery, Heavy Armor Mastery, Final Fortress, Wisdom, Health, Knighthood, Shield Fortress
+- **Natural passives:** Weapon Mastery, Armor Mastery, Magic Resistance, Shield Mastery, Focus Mind, Sword Blunt Mastery, Heavy Armor Mastery, Final Fortress, Wisdom, Health, Knighthood, Shield Fortress, Fortitude
 - **Talent choices:** Knighthood, Sword Blunt Mastery, Magic Resistance
 - **Equipment:** Sword/Blunt; Heavy; shield required.
 
@@ -286,17 +286,17 @@ See [START-HERE](docs/maintenance/START-HERE.md), the [architecture plan](docs/a
 
 - **Lineage:** Elven Fighter → Elven Knight → Temple Knight → Eva's Templar
 - **MOBA class milestone:** 30; **talent offer tier(s):** 35
-- **Active kit:** 1 Poison Recovery (ID 21) [decision 297]; 2 Cure Bleeding (ID 61) [decision 297]; D Elemental Heal (ID 58) [decision 297]; Q Tribunal (ID 400) [decision 297]; W Aggression (ID 28) [decision 297]; Hold W Aura of Hate (ID 18) [decision 297]; E Entangle (ID 102) [decision 297]; Hold E Shield Bash (ID 352) [decision 297]; R Touch of Life (ID 341) [decision 297]; Hold R Magical Mirror (ID 351) [decision 297]
-- **Natural passives:** Magic Resistance, Shield Mastery, Focus Mind, Sword Blunt Mastery, Heavy Armor Mastery, Attack Aura, Defense Aura, Cubic Mastery, Final Fortress, Aegis, Shield Fortress, Wisdom, Health, Fortitude, Knighthood
-- **Talent choices:** Knighthood, Fortitude, Cubic Mastery
+- **Active kit:** 1 Poison Recovery (ID 21) [decision 297]; 2 Cure Bleeding (ID 61) [decision 297]; Q Tribunal (ID 400) [decision 297]; W Aggression (ID 28) [decision 297]; Hold W Aura of Hate (ID 18) [decision 297]; 4 Arrest (ID 402) [decision 297]; E Entangle (ID 102) [decision 297]; Hold E Shield Bash (ID 352) [decision 297]; 3 Deflect Arrow (ID 112) [selected talent required] [decision 311]; D Elemental Heal (ID 58) [decision 316]; Hold D Touch of Life (ID 341) [decision 316]; R Vengeance (ID 368) [decision 316]; Hold R Magical Mirror (ID 351) [decision 316]
+- **Natural passives:** Magic Resistance, Shield Mastery, Focus Mind, Sword Blunt Mastery, Heavy Armor Mastery, Attack Aura, Defense Aura, Sprint, Cubic Mastery, Final Fortress, Aegis, Spirit Barrier, Shield Fortress, Wisdom, Health, Knighthood, Fortitude
+- **Talent choices:** Knighthood, Cubic Mastery, Touch of Life Mastery
 - **Equipment:** Sword/Blunt; Heavy; shield required.
 
 ### Sword Muse — class 100
 
 - **Lineage:** Elven Fighter → Elven Knight → Swordsinger → Sword Muse
 - **MOBA class milestone:** 30; **talent offer tier(s):** 35
-- **Active kit:** Q Arrest (ID 402) [decision 297]; Hold Q Poison Recovery (ID 21) [decision 297]; W Entangle (ID 102) [decision 297]; D Elemental Heal (ID 58) [decision 297]; Hold D Cure Bleeding (ID 61) [decision 297]; E Sword Symphony (ID 98) [decision 297]; Hold E Psycho Symphony (ID 407) [decision 297]; R Song of Silence (ID 437) [decision 297]; 1 Offense sequence (Song of Hunter, Song of Champion) [decision 297]; 2 Recovery sequence (Song of Life, Song of Vitality, Song of Renewal, Song of Meditation) [decision 297]; 3 Defense sequence (Song of Warding, Song of Invocation, Song of Earth, Song of Flame Guard, Song of Storm Guard) [decision 297]; 4 Mobility sequence (Song of Wind, Song of Water) [decision 297]
-- **Natural passives:** Magic Resistance, Shield Mastery, Focus Mind, Sword Blunt Mastery, Attack Aura, Defense Aura, Armor Mastery, Wisdom, Health, Inner Rhythm
+- **Active kit:** Q Arrest (ID 402) [decision 297]; Hold Q Poison Recovery (ID 21) [decision 297]; W Entangle (ID 102) [decision 297]; D Elemental Heal (ID 58) [decision 297]; Hold D Cure Bleeding (ID 61) [decision 297]; E Sword Symphony (ID 98) [decision 297]; Hold E Psycho Symphony (ID 407) [decision 297]; R Song of Silence (ID 437) [decision 297]; 1 Offense sequence (Song of Hunter, Song of Champion) [decision 297]; 2 Recovery sequence (Song of Life, Song of Vitality, Song of Renewal, Song of Meditation) [decision 297]; 3 Defense sequence (Song of Warding, Song of Invocation, Song of Earth, Song of Flame Guard, Song of Storm Guard) [decision 297]; 4 Mobility sequence (Song of Wind, Song of Water) [decision 297]; Hold W Deflect Arrow (ID 112) [selected talent required] [decision 311]
+- **Natural passives:** Magic Resistance, Shield Mastery, Focus Mind, Sword Blunt Mastery, Attack Aura, Defense Aura, Sprint, Armor Mastery, Spirit Barrier, Wisdom, Health, Inner Rhythm
 - **Talent choices:** Inner Rhythm, Sword Blunt Mastery, Silent Verse
 - **Equipment:** Sword/Blunt; Light; shield optional.
 
@@ -305,7 +305,7 @@ See [START-HERE](docs/maintenance/START-HERE.md), the [architecture plan](docs/a
 - **Lineage:** Elven Fighter → Elven Scout → Plains Walker → Wind Rider
 - **MOBA class milestone:** 30; **talent offer tier(s):** 35
 - **Active kit:** W Backstab (ID 30) [Dagger]; 1 Poison Recovery (ID 21) [decision 297]; 2 Cure Bleeding (ID 61) [decision 297]; 3 Escape Shackle (ID 453) [decision 297]; E Blinding Blow (ID 321) [Dagger] [decision 297]; Hold E Sand Bomb (ID 412) [decision 297]; 4 Focus Death (ID 355) [Dagger] [decision 297]; Q Lethal Blow (ID 344) [Dagger] [decision 297]; D Elemental Heal (ID 58) [decision 297]; Hold D Bluff (ID 358) [decision 297]; R Dodge (ID 446) [Dagger] [decision 297]
-- **Natural passives:** Dagger Mastery, Light Armor Mastery, Attack Aura, Defense Aura, Critical Chance, Quick Step, Esprit, Boost Evasion, Acrobatic Move, Wisdom, Assassination
+- **Natural passives:** Dagger Mastery, Light Armor Mastery, Attack Aura, Defense Aura, Critical Chance, Quick Step, Esprit, Boost Evasion, Sprint, Spirit Barrier, Acrobatic Move, Wisdom, Assassination
 - **Talent choices:** Skill Mastery, Assassination, Acrobatic Move
 - **Equipment:** Dagger; Light; shield none.
 
@@ -314,7 +314,7 @@ See [START-HERE](docs/maintenance/START-HERE.md), the [architecture plan](docs/a
 - **Lineage:** Elven Fighter → Elven Scout → Silver Ranger → Moonlight Sentinel
 - **MOBA class milestone:** 30; **talent offer tier(s):** 35
 - **Active kit:** 1 Poison Recovery (ID 21) [decision 297]; 2 Cure Bleeding (ID 61) [decision 297]; D Elemental Heal (ID 58) [decision 297]; Hold D Rapid Fire (ID 413) [Bow] [decision 297]; R Evade Shot (ID 369) [Bow] [decision 297]; Q Double Shot (ID 19) [Bow] [decision 299]; W Stun Shot (ID 101) [Bow] [decision 299]; Hold W Lethal Shot (ID 343) [Bow] [decision 299]; E Entangle (ID 102) [decision 299]; Hold E Hamstring Shot (ID 354) [Bow] [decision 299]
-- **Natural passives:** Bow Mastery, Light Armor Mastery, Long Shot, Attack Aura, Defense Aura, Rapid Shot, Critical Chance, Quick Step, Esprit, Boost Evasion, Acrobatic Move, Wisdom, Archery, Soul of Sagittarius, Spirit of Sagittarius, Blessing of Sagittarius
+- **Natural passives:** Bow Mastery, Light Armor Mastery, Long Shot, Attack Aura, Defense Aura, Rapid Shot, Critical Chance, Quick Step, Esprit, Boost Evasion, Sprint, Spirit Barrier, Acrobatic Move, Wisdom, Archery, Soul of Sagittarius, Spirit of Sagittarius, Blessing of Sagittarius
 - **Talent choices:** Skill Mastery, Archery, Acrobatic Move
 - **Equipment:** Bow; Light; shield none.
 
@@ -322,8 +322,8 @@ See [START-HERE](docs/maintenance/START-HERE.md), the [architecture plan](docs/a
 
 - **Lineage:** Dark Fighter → Palus Knight → Shillien Knight → Shillien Templar
 - **MOBA class milestone:** 30; **talent offer tier(s):** 35
-- **Active kit:** E Judgment (ID 401) [decision 252]; Hold E Shield Bash (ID 352) [decision 252]; Q Aggression (ID 28) [decision 240]; Hold Q Aura of Hate (ID 18); W Hex (ID 122) [decision 244]; Hold W Poison (ID 129) [decision 244]; D Freezing Strike (ID 105) [decision 242]; Hold D Life Leech (ID 289) [decision 242]; R Arrest (ID 402) [decision 246]; Hold R Lightning Strike (ID 279) [decision 246]
-- **Natural passives:** Cubic Mastery, Magic Resistance, Shield Mastery, Focus Mind, Sword Blunt Mastery, Heavy Armor Mastery, Final Fortress, Aegis, Knighthood, Shadow Sense, Attack Aura, Defense Aura, Shield Fortress
+- **Active kit:** E Judgment (ID 401) [decision 252]; Hold E Shield Bash (ID 352) [decision 252]; Q Aggression (ID 28) [decision 240]; Hold Q Aura of Hate (ID 18); W Hex (ID 122) [decision 244]; Hold W Poison (ID 129) [decision 244]; D Freezing Strike (ID 105) [decision 242]; Hold D Life Leech (ID 289) [decision 242]; R Vengeance (ID 368) [decision 316]; Hold R Lightning Strike (ID 279) [decision 316]; 4 Arrest (ID 402) [decision 316]
+- **Natural passives:** Cubic Mastery, Magic Resistance, Shield Mastery, Focus Mind, Sword Blunt Mastery, Heavy Armor Mastery, Final Fortress, Aegis, Knighthood, Shadow Sense, Attack Aura, Defense Aura, Shield Fortress, Fortitude
 - **Talent choices:** Knighthood, Cubic Mastery, Life Leech Mastery
 - **Equipment:** Sword/Blunt; Heavy; shield required.
 

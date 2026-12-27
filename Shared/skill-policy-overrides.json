@@ -136,7 +136,7 @@
         "scope": "global",
         "state": "passive_only",
         "decisions": [
-          292
+          312
         ],
         "ref": "self-buff-policy.json#fallbacks.123"
       }
@@ -333,7 +333,7 @@
         "scope": "global",
         "state": "passive_only",
         "decisions": [
-          292
+          309
         ],
         "ref": "self-buff-policy.json#fallbacks.230"
       }
@@ -595,18 +595,6 @@
         "ref": "dancer-singer-design.json#approvedDarkElf.shadows"
       }
     ],
-    "368": [
-      {
-        "scope": [
-          106
-        ],
-        "state": "excluded",
-        "decisions": [
-          252
-        ],
-        "ref": "global-design-rules.json#rules.defensiveExclusions"
-      }
-    ],
     "415": [
       {
         "scope": "global",
@@ -725,6 +713,36 @@
           292
         ],
         "ref": "self-buff-policy.json#fallbacks.1283"
+      }
+    ],
+    "335": [
+      {
+        "scope": [
+          90,
+          91,
+          99,
+          106
+        ],
+        "state": "passive_only",
+        "decisions": [
+          317
+        ],
+        "ref": "global-design-rules.json#rules.passiveConversions.scopedNaturalConversions.335"
+      }
+    ],
+    "368": [
+      {
+        "scope": [
+          90,
+          91,
+          99,
+          106
+        ],
+        "state": "approved_policy_reference",
+        "decisions": [
+          316
+        ],
+        "ref": "knight-design.json#shared.vengeanceReview"
       }
     ]
   }

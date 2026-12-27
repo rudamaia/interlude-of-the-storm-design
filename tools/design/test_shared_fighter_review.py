@@ -66,7 +66,8 @@ class FighterReviewTests(unittest.TestCase):
         ultimate = self.report["deferredUltimateReview"]
         self.assertEqual(ultimate["status"], "deferred_for_dedicated_review")
         self.assertTrue(ultimate["preservePriorExclusions"])
-        self.assertTrue(ultimate["noNewGrantsOrTuning"])
+        self.assertTrue(ultimate["noNewTuning"])
+        self.assertEqual(ultimate["vengeanceRestorationDecision"],316)
         self.assertEqual({x["sourceId"] for x in ultimate["include"]}, {368, 442})
         self.assertEqual(ultimate["legacyBindings"], {"90": "D", "91": "R"})
         self.assertEqual(self.report["rejectedTalentProposals"][0]["sourceId"], 294)

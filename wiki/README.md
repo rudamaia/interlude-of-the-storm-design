@@ -71,3 +71,5 @@ with the approved Greater Dye remap. No Unity implementation.
 Decision 294: Only occupied keys are shown in compact and detailed bars, including weapon filtering. Equipment eligibility resolves through the shared armor policy; historical acquisition rows are untouched. Shared adaptive armor mastery uses the class-specific eligible component(s).
 
 All authored UI and canonical design data are English. The source-level projection is optional and disabled by default. Original source records remain unchanged.
+
+Sprint (230) and Spirit Barrier (123) original 32×32 icons were restored from the indexed, verified Interlude cold archive, UModel Icon package exports. Their PNG SHA-256 values are e32dc25dba33b0d422202a01b96eb3c3f6c35cfb5d40272310cbeeddde40a80b and c1af4b51778b77a8fd230221641eeb16e9062c8cd4135949fb556f09ccca45b1 respectively. The wiki stores the corresponding Git blob identifiers.

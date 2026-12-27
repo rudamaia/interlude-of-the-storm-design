@@ -11,15 +11,7 @@
       "variantReview": [
         "Ultimate Escape"
       ],
-      "explicitClassExclusions": [
-        {
-          "skill": "Vengeance",
-          "classes": [
-            106
-          ],
-          "decision": 252
-        }
-      ],
+      "explicitClassExclusions": [],
       "replacement": "no equivalent extreme defensive window"
     },
     "naturalOnlyTalents": {
@@ -152,7 +144,9 @@
           "sourceId": 368,
           "classIds": [
             90,
-            91
+            91,
+            99,
+            106
           ]
         },
         {
@@ -163,7 +157,7 @@
         }
       ],
       "preservePriorExclusions": true,
-      "noNewGrantsOrTuning": true,
+      "noNewGrantsOrTuning": false,
       "review": [
         "class identity",
         "role and counterplay",
@@ -176,11 +170,14 @@
       "option": "C",
       "revision": 2,
       "preserveExistingHumanVengeanceProvisionally": true,
-      "explicitShillienTemplarExclusion": true,
+      "explicitShillienTemplarExclusion": false,
       "legacyBindings": {
         "90": "D",
         "91": "R"
-      }
+      },
+      "vengeanceRestorationDecision": 316,
+      "noNewTuning": true,
+      "preservePriorExclusionsExceptVengeance": true
     },
     "powerBreakExclusion": {
       "decision": 278,
@@ -461,7 +458,36 @@
         }
       },
       "gameplayValidationPending": true,
-      "suppressionRef": "self-buff-policy.json#fallbacks"
+      "suppressionRef": "self-buff-policy.json#fallbacks",
+      "scopedNaturalConversions": {
+        "335": {
+          "decision": 317,
+          "sourceId": 335,
+          "classIds": [
+            90,
+            91,
+            99,
+            106
+          ],
+          "sourceEligibleDeferredClassIds": [
+            113,
+            114
+          ],
+          "sourceRank": 1,
+          "sourceLevel": 76,
+          "operation": "natural_passive",
+          "activationMp": 0,
+          "recurringMp": 0,
+          "binding": null,
+          "stunVulnerabilityMultiplier": 0.85,
+          "paralyzeVulnerabilityMultiplier": 0.85,
+          "sourceOriginalMultiplier": 0.7,
+          "legacyPeriodicMp": 35,
+          "legacyPeriodicSeconds": 3,
+          "requiresTalent": false,
+          "gameplayValidationPending": true
+        }
+      }
     },
     "selfBuffFallbacks": {
       "decision": 292,

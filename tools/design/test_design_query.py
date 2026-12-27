@@ -100,7 +100,7 @@ class DesignQueryTests(unittest.TestCase):
             for index, talent_id in enumerate(query['resolved']['talents']):
                 if isinstance(talent_id, str) and talent_id.startswith('talent:'):
                     refs = query['provenance']['resolvedFieldClauseRefs'][f'/talents/{index}']
-                    self.assertIn(296, {ref['decision'] for ref in refs}, (class_id, talent_id))
+                    self.assertIn(318 if talent_id == 'talent:touch-of-life-mastery' else 296, {ref['decision'] for ref in refs}, (class_id, talent_id))
 
     def test_approved_natural_passive_rules_map_only_their_source_ids(self):
         query = self.query('106')
@@ -404,7 +404,7 @@ class DesignQueryTests(unittest.TestCase):
                 self.assertIn(254, {ref['decision'] for ref in
                                     query['provenance']['resolvedFieldClauseRefs'][
                                         f'/slotInteractions/{index}/cooldownPolicy']})
-        self.assertEqual(pair_count, 52)
+        self.assertEqual(pair_count, 55)
 
     def test_approved_accuracy_pair_and_tier_migrations_project_exact_offers(self):
         expected = {

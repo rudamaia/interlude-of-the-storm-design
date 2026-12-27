@@ -33,6 +33,9 @@
       "template": "knight",
       "naturalGroups": [
         "auraPair"
+      ],
+      "addNatural": [
+        230
       ]
     },
     "20": {
@@ -43,13 +46,15 @@
         "W": {
           "tap": 28,
           "hold": 18
-        }
+        },
+        "4": 402
       },
       "addNatural": [
         143,
         288,
         291,
-        316
+        316,
+        123
       ],
       "talents": [
         153,
@@ -98,7 +103,8 @@
         232
       ],
       "addNatural": [
-        142
+        142,
+        123
       ],
       "talents": [
         "talent:martial-discipline",
@@ -122,7 +128,8 @@
         137,
         169,
         171,
-        198
+        198,
+        230
       ],
       "rogueControlDelta": {
         "decision": 297,
@@ -168,7 +175,10 @@
         208
       ],
       "template": "dagger",
-      "offerGroup": "dagger25"
+      "offerGroup": "dagger25",
+      "addNatural": [
+        123
+      ]
     },
     "24": {
       "level": 20,
@@ -186,7 +196,10 @@
         209
       ],
       "template": "archer",
-      "offerGroup": "archer25"
+      "offerGroup": "archer25",
+      "addNatural": [
+        123
+      ]
     },
     "99": {
       "level": 30,
@@ -198,8 +211,12 @@
           "hold": 352
         },
         "R": {
-          "tap": 341,
+          "tap": 368,
           "hold": 351
+        },
+        "D": {
+          "tap": 58,
+          "hold": 341
         }
       },
       "removeNatural": [
@@ -209,13 +226,23 @@
         322,
         328,
         329,
-        335,
         429
       ],
       "talents": [
         429,
-        335,
-        "talent:cubic-mastery"
+        "talent:cubic-mastery",
+        {
+          "designKey": "talent:touch-of-life-mastery",
+          "name": "Touch of Life Mastery",
+          "kind": "Selected HP sacrifice specialization",
+          "sourceSkillId": 341,
+          "hpCostMultiplier": 0.75,
+          "healingUnchanged": true,
+          "buffsUnchanged": true,
+          "reuseUnchanged": true,
+          "requiresCasterSurvival": true,
+          "decision": 318
+        }
       ],
       "cubicsFrom": 20
     },
@@ -323,5 +350,53 @@
         ]
       }
     }
+  },
+  "ownerReview": {
+    "starter": {
+      "decision": 308,
+      "classId": 18,
+      "sourceId": 58,
+      "originalEffectCostCastAndRankEligibility": true
+    },
+    "knightExclusions": {
+      "decisions": [
+        310,
+        313,
+        315
+      ],
+      "classIds": [
+        19,
+        20,
+        21,
+        99,
+        100
+      ],
+      "charm": 15,
+      "templeLineOnly": [
+        107,
+        197
+      ],
+      "charmScoutReviewPending": true
+    },
+    "arrest": {
+      "decision": 314,
+      "classIds": [
+        20,
+        99
+      ],
+      "binding": "4",
+      "sourceId": 402,
+      "retainsEntangle": true
+    },
+    "reviewedTankTalentTiers": {
+      "decision": 315,
+      "classId": 20,
+      "sourceIds": [
+        153,
+        217,
+        291
+      ]
+    },
+    "reviewStatus": "Starter and Temple Knight/Eva branch jointly reviewed; Singer and Scout branches pending. Source and runtime balance remain separate."
   }
 }
