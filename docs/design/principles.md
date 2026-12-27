@@ -533,3 +533,11 @@ A fallen guard grants 12 team XP once. A living opposing hero within 14 units on
 The nearest road centerline determines a hero’s lane at collection time. An exact tie uses the first road in map order. This keeps a single hero from collecting two lanes at a fork and lets a roaming hero change lanes. The local match records lane XP at level one while the progression curve is pending.
 
 The guard attack clips have 46 frames at 30 Hz. Fit each full clip to the one-second playtest interval. The Fineage catalog in `Assets/StreamingAssets/Data/Meta/AnimNotifies/anim-sequence-notifies.tsv` gives `a_guard_MHuman_anim` sword contact at 41.30% of `Atk01_1HS`, bow nock at 10.87% and release at 59.57% of `Atk01_Bow`. The client uses attack speed to determine its cycle. The March cadence remains independent of the visible equipment. For bows use the Fineage `ProjectileFlightTimeCalculator` acceleration of 3,000 Unreal units per second squared from rest. Lock a valid target at release and apply damage on arrival even if the archer dies in flight. A fallen or protected target takes no hit. The timing values are provisional under decision 307.
+
+#### Lane captains in the current March playtest
+
+The owner approved promoting the center swordsman every fourth wave on every lane for both teams. The time-zero formation is wave 1. Captains are tougher, award more XP and buff nearby soldiers. Use Royal Guard A, the model worn by Sir Kristof Rodemai, as the visual reference.
+
+The current Unity playtest runs on 30-second waves with three swordsmen, a Court Sorcerer and three archers before any eligible catapult. The first promotion is at 1:30 and repeats every two minutes. The captain occupies the existing center slot.
+
+Initial implementation values for playtesting are 50% more health and 25% more base damage than the same-minute swordsman, with the same range and attack interval. The captain pays 18 base shared XP through the existing lane award, including the current 2.5% growth per completed minute through minute 30. Within six arena units, a living captain grants 10% damage against units to allied swordsmen, archers and Court Sorcerers on the same lane. The bonus does not stack and is checked at hit resolution. It excludes damage to structures.
