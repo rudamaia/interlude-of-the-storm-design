@@ -20,7 +20,7 @@ id	description	target
 122	Attempt to reduce an enemy's physical defense against all attackers.	Enemy
 141	Increase your physical attack.	Passive
 142	Increase your physical defense.	Passive
-143	Allows both types of cubic to be active at the same time.	Passive
+143	Increases active cubic capacity by rank: one at base, two at rank 1, and three at rank 2.	Passive
 144	Increase physical attack while wielding dual swords.	Passive
 147	Increase your magic defense.	Passive
 153	Increase shield defense while carrying a shield.	Passive

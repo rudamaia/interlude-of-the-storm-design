@@ -4473,6 +4473,34 @@
         }
       ]
     },
+    "decision:336:cubic-capacity-progression": {
+      "decision": 336,
+      "approvalKind": "owner_approved",
+      "historyHeading": "Decision 336 — Cubic capacity progression (owner approved)",
+      "scope": {
+        "classIds": [
+          20,
+          33,
+          99,
+          106
+        ],
+        "sourceSkillIds": [
+          143
+        ]
+      },
+      "targets": [
+        {
+          "path": "Shared/knight-design.json",
+          "pointer": "/shared",
+          "fields": [
+            "/cubicCapacity"
+          ]
+        }
+      ],
+      "supersedes": [],
+      "resolvedOutputs": [],
+      "projectionNote": "Capacity is a natural rank progression shared by both Knight lineages and inherited by their third jobs. It does not change automatic cubic maintenance or the separate level-35 attempt-interval talent."
+    },
     "decision:149:human-natural-passive-inheritance": {
       "decision": 149,
       "approvalKind": "owner_approved",
@@ -8571,7 +8599,7 @@
     "runtimeValidation": "not_run",
     "runtimeExportable": false
   },
-  "designHashSha256": "87f618db3d916d1ac61526204e3f6ba50deea1a4f48c11ccb66ecdcb2768fd90",
+  "designHashSha256": "80cc170a153e3574347a045676bcae76f4e724a07c8ee050b001033313e40a88",
   "coverage": {
     "classes": 89,
     "resolvedFields": 2310,
@@ -136587,7 +136615,7 @@
         "name": "Cubic Mastery",
         "aliases": [],
         "description": {
-          "DarkFighter": "Allows both types of cubic to be active at the same time."
+          "DarkFighter": "Increases active cubic capacity by rank: one at base, two at rank 1, and three at rank 2."
         }
       },
       "144": {

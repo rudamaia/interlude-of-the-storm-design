@@ -806,6 +806,48 @@
       "noStackingOrRefreshDuringLockout": true,
       "darkAvengerRankMapping": "separate adaptation; rank mapping remains pending",
       "balanceStatus": "approved triggers and legacy magnitude; gameplay and runtime validation pending"
+    },
+    "cubicCapacity": {
+      "decision": 336,
+      "sourceSkillId": 143,
+      "classIds": [
+        20,
+        33
+      ],
+      "base": {
+        "sourceLevelRange": [
+          40,
+          42
+        ],
+        "maxActive": 1
+      },
+      "ranks": [
+        {
+          "rank": 1,
+          "sourceLevel": 43,
+          "maxActive": 2
+        },
+        {
+          "rank": 2,
+          "sourceLevel": 55,
+          "maxActive": 3
+        }
+      ],
+      "inheritedBy": {
+        "20": [
+          99
+        ],
+        "33": [
+          106
+        ]
+      },
+      "scope": "maximum concurrently active distinct cubic types; does not change cubic acquisition or types",
+      "talentSeparation": {
+        "designKey": "talent:cubic-mastery",
+        "decision": 253,
+        "effect": "20% shorter independent cubic attempt intervals",
+        "changesCapacity": false
+      }
     }
   },
   "darkOverrides": {

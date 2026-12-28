@@ -931,6 +931,35 @@
           ]
         }
       ]
+    },
+    {
+      "id": "decision:336:cubic-capacity-progression",
+      "decision": 336,
+      "approvalKind": "owner_approved",
+      "historyHeading": "Decision 336 — Cubic capacity progression (owner approved)",
+      "scope": {
+        "classIds": [
+          20,
+          33,
+          99,
+          106
+        ],
+        "sourceSkillIds": [
+          143
+        ]
+      },
+      "targets": [
+        {
+          "path": "Shared/knight-design.json",
+          "pointer": "/shared",
+          "fields": [
+            "/cubicCapacity"
+          ]
+        }
+      ],
+      "supersedes": [],
+      "resolvedOutputs": [],
+      "projectionNote": "Capacity is a natural rank progression shared by both Knight lineages and inherited by their third jobs. It does not change automatic cubic maintenance or the separate level-35 attempt-interval talent."
     }
   ]
 }

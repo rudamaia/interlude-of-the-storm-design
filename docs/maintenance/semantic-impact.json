@@ -3,10 +3,10 @@
   "purpose": "reverse_semantic_impact_map_for_approval_clause_projections",
   "meaning": "Affected classes and fields are the class-query projections that matched a clause scope, source identity, and resolved output pointer. This map is navigational evidence, not a runtime dependency graph or proof that every target field authorizes every value.",
   "summary": {
-    "clauses": 138,
+    "clauses": 139,
     "projectedClauses": 130,
     "unprojectedClauses": 0,
-    "policyOnlyClauses": 7,
+    "policyOnlyClauses": 8,
     "supersededClauses": 1,
     "affectedClasses": 89,
     "resolvedClassFieldLinks": 2584
@@ -10128,6 +10128,24 @@
           ]
         }
       ]
+    },
+    {
+      "clauseId": "decision:336:cubic-capacity-progression",
+      "decision": 336,
+      "approvalKind": "owner_approved",
+      "targets": [
+        {
+          "path": "Shared/knight-design.json",
+          "pointer": "/shared",
+          "fields": [
+            "/cubicCapacity"
+          ]
+        }
+      ],
+      "projectionStatus": "policy_only",
+      "supersededBy": [],
+      "affectedClasses": [],
+      "projectionNote": "Capacity is a natural rank progression shared by both Knight lineages and inherited by their third jobs. It does not change automatic cubic maintenance or the separate level-35 attempt-interval talent."
     }
   ]
 }
