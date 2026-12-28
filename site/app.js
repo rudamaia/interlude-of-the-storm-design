@@ -2,6 +2,7 @@
 const D=window.DESIGN, C=D.classes, S=D.skills, P=D.policy;
 const root=document.querySelector('main'), tree=document.querySelector('#tree'), search=document.querySelector('#search');
 const races={HUMAN:'Human',ELF:'Elf',DARK_ELF:'Dark Elf',ORC:'Orc',DWARF:'Dwarf'};
+const raceEmblem=c=>'<span class="storm-emblem" data-race="'+e(c.race)+'" aria-hidden="true"></span>';
 const e=v=>String(v??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
 const cls=k=>C[String(k)];
 const name=k=>S[String(k)]?.name??'Skill #'+k;
@@ -178,14 +179,17 @@ function compactKeys(c,weapon=''){
   const choices=[...tap.map(s=>[s,'Tap']),...hold.map(s=>[s,'Hold'])];
   if(!choices.length)return '';
   const label=choices.map(([s,mode])=>mode+' '+(s.label??name(s.id))+(s.weapons?.length?' ('+s.weapons.join('/')+')':'')).join(' · ');
-  const seen=new Set();
-  const icons=choices.map(([s])=>s.sequenceIds?.[0]??s.id).filter(id=>id&&!seen.has(id)&&seen.add(id)).map(id=>icon(id)).join('');
-  const kind=hold.length&&tap.length?'Tap / Hold':hold.length?'Hold':tap.length>1&&tap.every(s=>s.weapons?.length)?'By weapon':tap.length>1?'By charges':'';
+  const mainId=choices[0][0].sequenceIds?.[0]??choices[0][0].id;
+  const holdId=hold[0]?.sequenceIds?.[0]??hold[0]?.id;
+  const hasHold=tap.length>0&&hold.length>0;
+  const primary=icon(mainId);
+  const alternate=hasHold&&holdId!==mainId?icon(holdId).replace('class="game-icon"','class="game-icon hold-preview"'):'';
+  const kind=hasHold?'Tap / Hold':hold.length?'Hold':tap.length>1&&tap.every(s=>s.weapons?.length)?'By weapon':tap.length>1?'By charges':'';
   const caption=kind||(choices[0][0].label??name(choices[0][0].id));
-  return '<div class="mini-key" title="'+e(label)+'"><kbd>'+e(g.key)+'</kbd><div class="mini-icons">'+icons+'</div><small>'+e(caption)+'</small></div>';
+  return '<div class="mini-key" data-hold="'+String(Boolean(hasHold))+'" title="'+e(label)+'"><kbd><span>'+e(hold.length&&!tap.length?'Hold '+g.key:g.key)+'</span>'+(hasHold?'<i aria-hidden="true"></i>':'')+'</kbd><div class="mini-icons">'+primary+alternate+'</div><small>'+e(caption)+'</small></div>';
  }
  const main=c.bar.slice(0,5).map(item).join(''),aux=c.bar.slice(5).map(item).join('');
- return (main?'<div class="mini-bar">'+main+'</div>':'')+(aux?'<div class="mini-bar mini-aux">'+aux+'</div>':'');
+ return (aux?'<div class="mini-bar mini-aux">'+aux+'</div>':'')+(main?'<div class="mini-bar">'+main+'</div>':'');
 }
 function compactBar(c, heading='<strong>Skill bar</strong>'){
  const bindingReview=c.unmappedBindingSkillIds?.length
@@ -274,7 +278,7 @@ function overview(tab='skills'){
  for(const [i,c] of roots.entries()){
   const options=children(c.id).filter(x=>x.reviewed);
   const selected=branchSelections.get(c.id)??'';
-  html+='<details class="atlas-family" data-family-id="'+c.id+'" '+((familyOpen.get(c.id)??(i===0))?'open':'')+'><summary><strong>'+e(c.name)+'</strong><span>'+e(races[c.race])+' · class lineage</span></summary><div class="atlas-family-controls"><label>Compare evolutions <select data-family-branch="'+c.id+'"><option value="">All</option>'+options.map(x=>'<option value="'+x.id+'" '+(String(x.id)===selected?'selected':'')+'>'+e(x.name)+'</option>').join('')+'</select></label></div><div class="atlas-body">'+branchTree(c,tab)+'</div></details>';
+  html+='<details class="atlas-family" data-family-id="'+c.id+'" '+((familyOpen.get(c.id)??(i===0))?'open':'')+'><summary>'+raceEmblem(c)+'<strong>'+e(c.name)+'</strong><span>'+e(races[c.race])+' · class lineage</span></summary><div class="atlas-family-controls"><label>Compare evolutions <select data-family-branch="'+c.id+'"><option value="">All</option>'+options.map(x=>'<option value="'+x.id+'" '+(String(x.id)===selected?'selected':'')+'>'+e(x.name)+'</option>').join('')+'</select></label></div><div class="atlas-body">'+branchTree(c,tab)+'</div></details>';
  }
  return html;
 }
@@ -305,7 +309,7 @@ function renderBar(c,weapon=''){
 function classPage(c,tab='skills'){
  if(!c?.reviewed)return hero('Class not available','Explore the available class progressions.');
  const path=c.ancestry.map(k=>classLink(cls(k),tab)).join(' <span>›</span> ');
- let html='<div class="crumb">'+path+'</div>'+hero(c.name,(races[c.race]||c.race)+' · Level '+c.level+'–'+endLevel(c), '', 'Class progression');
+ let html='<div class="crumb">'+path+'</div><div class="storm-class-hero">'+raceEmblem(c)+hero(c.name,(races[c.race]||c.race)+' · Level '+c.level+'–'+endLevel(c), '', 'Class progression')+'</div>';
  const next=children(c.id);
  html+=stickyNav(tab,'#class/'+c.id,tab==='skills');
  if(tab!=='skills')return html+'<div class="timeline-route">'+c.ancestry.map(k=>itemStage(cls(k),tab)).join('')+'</div>';
@@ -531,3 +535,65 @@ function observeNavigation(){
 }
 window.addEventListener('resize',scheduleTimelineAlignment);
 window.addEventListener('hashchange',render);render();
+
+const STORM_FRAGMENT = "#version 300 es\nprecision highp float;\nuniform vec2 u_resolution;\nuniform float u_time;\nuniform float u_motion;\nout vec4 stormColor;\n            float Hash(vec2 samplePosition)\n            {\n                vec3 bits = fract(vec3(samplePosition.xyx) * .1031);\n                bits += dot(bits, bits.yzx + 33.33);\n                return fract((bits.x + bits.y) * bits.z);\n            }\n\n            float Noise(vec2 samplePosition)\n            {\n                vec2 cell = floor(samplePosition);\n                vec2 weight = fract(samplePosition);\n                weight *= weight * (3.0 - 2.0 * weight);\n                float lower = mix(Hash(cell), Hash(cell + vec2(1.0, 0.0)), weight.x);\n                float upper = mix(Hash(cell + vec2(0.0, 1.0)), Hash(cell + 1.0), weight.x);\n                return mix(lower, upper, weight.y);\n            }\n\n            float Clouds(vec2 samplePosition)\n            {\n                mat2 turn = mat2(1.71, -1.12, 1.12, 1.71);\n                float value = Noise(samplePosition) * .49;\n                samplePosition = turn * samplePosition + 19.7;\n                value += Noise(samplePosition) * .26;\n                samplePosition = turn * samplePosition + 13.2;\n                value += Noise(samplePosition) * .14;\n                samplePosition = turn * samplePosition + 7.8;\n                return value + Noise(samplePosition) * .08;\n            }\n\n            float Jagged(float height, float seed)\n            {\n                float cell = floor(height);\n                return mix(Hash(vec2(cell, seed)), Hash(vec2(cell + 1.0, seed)), fract(height)) - .5;\n            }\n\n            float BoltX(float height, float seed)\n            {\n                return .11 * height\n                    + .13 * Jagged(height * 4.0, seed)\n                    + .044 * Jagged(height * 13.0, seed + 41.0)\n                    + .012 * Jagged(height * 35.0, seed + 17.0);\n            }\n\n            // Each flash has its own channel through the cloud bank. The weaker return\n            // stroke can be seen through a larger cloud halo after the channels fade.\n            vec2 Lightning(vec2 uv, float seconds, float phase, float side)\n            {\n                float period = 13.3 + phase * .21;\n                float strike = floor((seconds + phase) / period);\n                float age = fract((seconds + phase) / period) * period;\n                if (age >= .68)\n                    return vec2(0.0);\n\n                float seed = strike + phase * 4.0;\n                float y = (uv.y - .34) / .52;\n                float location = side * (.58 + .13 * Hash(vec2(seed, 9.0)));\n                float x = (uv.x - location) * side;\n                float mainDistance = abs(x - BoltX(y, seed));\n                float mainMask = smoothstep(.07, .29, y) * (1.0 - smoothstep(.86, 1.03, y));\n\n                float forkProgress = (.64 - y) / .42;\n                float forkX = BoltX(.64, seed) + .20 * forkProgress\n                    + .05 * (Jagged(forkProgress * 7.0, seed + 8.0) - Jagged(0.0, seed + 8.0));\n                float forkDistance = abs(x - forkX);\n                float forkMask = smoothstep(0.0, .13, forkProgress) * (1.0 - smoothstep(.65, 1.0, forkProgress));\n\n                float branchProgress = (.78 - y) / .33;\n                float branchX = BoltX(.78, seed) - .18 * branchProgress\n                    + .041 * (Jagged(branchProgress * 8.0, seed + 25.0) - Jagged(0.0, seed + 25.0));\n                float branchDistance = abs(x - branchX);\n                float branchMask = smoothstep(0.0, .19, branchProgress) * (1.0 - smoothstep(.50, 1.0, branchProgress));\n\n                float pixelWidth = max(.0013, 1.10 / u_resolution.y);\n                float core = (1.0 - smoothstep(0.0, pixelWidth * 2.25, mainDistance)) * mainMask;\n                core += (1.0 - smoothstep(0.0, pixelWidth * 1.7, forkDistance)) * forkMask * .47;\n                core += (1.0 - smoothstep(0.0, pixelWidth * 1.3, branchDistance)) * branchMask * .33;\n                float halo = exp2(-mainDistance * 50.0) * mainMask * .19;\n                halo += exp2(-forkDistance * 45.0) * forkMask * .10;\n                halo += exp2(-dot(vec2(x, uv.y - .69), vec2(x, uv.y - .69)) * 13.0) * .27;\n\n                float returnStroke = exp2(-abs(age - .13) * 43.0) * .29;\n                float flash = exp2(-age * 35.0) * .74 + returnStroke;\n                return vec2(clamp(core, 0.0, 1.0) * flash, halo * max(flash, exp2(-age * 13.0) * .27));\n            }\n\n            float Dust(vec2 uv, float seconds, float scale, float seed)\n            {\n                vec2 samplePosition = uv * scale + vec2(-.09, -.14) * seconds;\n                vec2 cell = floor(samplePosition);\n                vec2 fraction = fract(samplePosition);\n                float random = Hash(cell + seed);\n                vec2 center = .2 + .6 * vec2(random, Hash(cell.yx + seed));\n                center += .1 * sin(center.yx * 17.0 + seconds * .43);\n                float distanceToCenter = length(fraction - center);\n                float twinkle = .42 + .58 * sin(random * 16.0 + seconds * .9);\n                float core = 1.0 - smoothstep(.008, .028, distanceToCenter);\n                float halo = 1.0 - smoothstep(0.0, .086, distanceToCenter);\n                return (core + .24 * halo) * max(twinkle, 0.0) * smoothstep(.67, .97, random);\n            }\n\n            void main()\n            {\n                float time = u_time;\n                vec2 uv = gl_FragCoord.xy / u_resolution;\n                float aspect = u_resolution.x / max(1.0, u_resolution.y);\n                vec2 view = vec2((uv.x - .5) * aspect, uv.y);\n                vec2 distanceFromLight = (view - vec2(.01, .51)) * vec2(1.02, 1.65);\n                float light = exp2(-dot(distanceFromLight, distanceFromLight) * 2.65);\n                vec2 position = view * vec2(3.6, 5.9) + vec2(.03, -.004) * time;\n                float warp = Noise(position * .57 + vec2(-.014, .018) * time);\n                float mass = Clouds(position + vec2(warp * 1.7, warp * 1.24));\n                float lowerCloud = Clouds(view * vec2(5.8, 10.0) - vec2(.044, -.008) * time + 31.6);\n                float billow = smoothstep(.2, .75, mass);\n                float smoke = smoothstep(.23, .76, lowerCloud);\n                float openSky = smoothstep(.13, .68, uv.y);\n                vec3 color = mix(vec3(.045, .088, .147), vec3(.043, .073, .126), openSky);\n                color += vec3(.12, .182, .244) * light;\n                color += vec3(.047, .080, .112) * billow;\n                color += vec3(.154, .202, .240) * light * billow;\n                color -= vec3(.038, .050, .060) * smoke * (.37 + .42 * light);\n\n                // Two distant ridgelines emerge through the shallower, horizontal fog.\n                float distantRidge = .18 + .107 * Noise(vec2(view.x * 4.6 + 3.0, 8.2))\n                    + .020 * Noise(vec2(view.x * 13.2, 4.4));\n                float nearRidge = .105 + .09 * Noise(vec2(view.x * 6.1 + .8, 19.0))\n                    + .023 * Noise(vec2(view.x * 17.6, 8.0));\n                float distanceMask = 1.0 - smoothstep(-.03, .038, uv.y - distantRidge);\n                float nearMask = 1.0 - smoothstep(-.033, .025, uv.y - nearRidge);\n                color = mix(color, vec3(.069, .108, .160) + .08 * light, distanceMask * .49);\n                color = mix(color, vec3(.041, .068, .114) + .06 * light, nearMask * .70);\n                float groundFog = exp2(-abs(uv.y - (.16 + .055 * smoke)) * 12.0);\n                float upperFog = exp2(-abs(uv.y - (.34 + .040 * billow)) * 18.0);\n                color += vec3(.101, .150, .191) * (groundFog * smoke * .72 + upperFog * light * .26);\n                vec2 groundFalloff = vec2(view.x * 2.1, (uv.y - .025) * 8.0);\n                float floorLight = exp2(-dot(groundFalloff, groundFalloff));\n                color += vec3(.075, .103, .132) * floorLight;\n\n                vec2 flashes = u_motion * .35 * (Lightning(view, time, 2.9, -1.0) + Lightning(view, time, 8.1, 1.0));\n                color += vec3(.52, .69, .87) * flashes.x * (.46 + .38 * billow);\n                color += vec3(.20, .36, .57) * flashes.y * (.56 + .44 * billow);\n\n                float particles = Dust(view, time, 8.1, 37.0) * .49 + Dust(view, time * .68, 15.9, 81.0) * .31;\n                color += vec3(.39, .64, .76) * particles * (.50 + .50 * light);\n                float vignette = smoothstep(.16, .69, length((uv - .5) * vec2(1.05, .8)));\n                color *= 1.0 - .33 * vignette;\n                color += (Hash(floor(gl_FragCoord.xy)) - .5) * .004;\n                color = clamp(color, 0.0, 1.0);\n\n    stormColor = vec4(color, 1.0);\n}\n";
+// The GLSL fragment is generated from the Character Select Storm.shader.
+(() => {
+  const canvas = document.getElementById('stormBackground');
+  if (!canvas || typeof canvas.getContext !== 'function') return;
+  const gl = canvas.getContext('webgl2', {alpha:false, antialias:false, powerPreference:'low-power'});
+  if (!gl) return; // CSS atmosphere remains visible.
+  const motion = matchMedia('(prefers-reduced-motion: reduce)');
+  let frame = 0, last = -Infinity, time = 0, lost = false;
+  const compile = (type, source) => {
+    const shader = gl.createShader(type);
+    gl.shaderSource(shader,source); gl.compileShader(shader);
+    if (!gl.getShaderParameter(shader,gl.COMPILE_STATUS)) throw Error(gl.getShaderInfoLog(shader));
+    return shader;
+  };
+  const program = gl.createProgram();
+  try {
+    gl.attachShader(program,compile(gl.VERTEX_SHADER,'#version 300 es\nvoid main(){vec2 p=vec2(float((gl_VertexID<<1)&2),float(gl_VertexID&2));gl_Position=vec4(p*2.0-1.0,0.0,1.0);}'));
+    gl.attachShader(program,compile(gl.FRAGMENT_SHADER,STORM_FRAGMENT));
+    gl.linkProgram(program);
+    if (!gl.getProgramParameter(program,gl.LINK_STATUS)) throw Error(gl.getProgramInfoLog(program));
+  } catch (error) { console.warn('Storm background unavailable:', error); return; }
+  gl.useProgram(program);
+  const resolution=gl.getUniformLocation(program,'u_resolution');
+  const seconds=gl.getUniformLocation(program,'u_time');
+  const animated=gl.getUniformLocation(program,'u_motion');
+  function draw(now) {
+    frame=0;
+    if (document.hidden || lost) return;
+    if (now-last >= 41 || motion.matches) {
+      if (!motion.matches && Number.isFinite(last)) time += Math.min(now-last,100)/1000;
+      last=now;
+      // Bound fill rate (especially on retina and mobile screens).
+      const scale=Math.min(.65,960/Math.max(1,canvas.clientWidth),600/Math.max(1,canvas.clientHeight));
+      const width=Math.max(1,Math.round(canvas.clientWidth*scale));
+      const height=Math.max(1,Math.round(canvas.clientHeight*scale));
+      if (canvas.width!==width || canvas.height!==height) {
+        canvas.width=width; canvas.height=height; gl.viewport(0,0,width,height);
+      }
+      gl.uniform2f(resolution,width,height);
+      gl.uniform1f(seconds,motion.matches?1:time);
+      gl.uniform1f(animated,motion.matches?0:1);
+      gl.drawArrays(gl.TRIANGLES,0,3);
+      canvas.dataset.stormState=motion.matches?'static':'animated';
+    }
+    if (!motion.matches) frame=requestAnimationFrame(draw);
+  }
+  function restart() {
+    if (frame) cancelAnimationFrame(frame);
+    frame=0; last=-Infinity;
+    if (!document.hidden && !lost) frame=requestAnimationFrame(draw);
+  }
+  document.addEventListener('visibilitychange',restart);
+  window.addEventListener('resize',restart,{passive:true});
+  motion.addEventListener('change',restart);
+  canvas.addEventListener('webglcontextlost',event=>{
+    event.preventDefault(); lost=true; restart(); canvas.dataset.stormState='fallback';
+  });
+  // A restore can use the CSS fallback until reload, rather than reuse invalid GL objects.
+  restart();
+})();
