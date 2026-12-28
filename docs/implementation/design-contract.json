@@ -516,6 +516,7 @@
           275,
           276,
           304,
+          305,
           306,
           307,
           308,
@@ -557,6 +558,7 @@
             275,
             276,
             304,
+            305,
             306,
             307,
             308,
@@ -1288,6 +1290,770 @@
           "designTalentIds": [
             "talent:cubic-mastery",
             "talent:touch-of-life-mastery"
+          ]
+        }
+      ]
+    },
+    "decision:319:songGroupsReview": {
+      "decision": 319,
+      "approvalKind": "owner_approved",
+      "historyHeading": "Decision 319 — Elven song groups (owner approved)",
+      "scope": {
+        "classIds": [
+          21,
+          100
+        ],
+        "sourceSkillIds": [
+          264,
+          265,
+          266,
+          267,
+          268,
+          269,
+          270,
+          304,
+          305,
+          306,
+          308,
+          349,
+          363,
+          364
+        ]
+      },
+      "targets": [
+        {
+          "path": "Shared/elven-fighter-design.json",
+          "pointer": "/ownerReview/songGroupsReview",
+          "fields": [
+            "/groupRef",
+            "/vengeanceReflectMultiplier",
+            "/vengeanceDurationSeconds",
+            "/independentTapHold"
+          ]
+        }
+      ],
+      "supersedes": [],
+      "resolvedOutputs": [
+        {
+          "pointerPattern": "/slots/*/sequenceIds/*",
+          "sourceSkillIds": [
+            264,
+            265,
+            266,
+            267,
+            268,
+            269,
+            270,
+            304,
+            305,
+            306,
+            308,
+            349,
+            363,
+            364
+          ]
+        }
+      ]
+    },
+    "decision:320:symphonyEvolution": {
+      "decision": 320,
+      "approvalKind": "owner_approved",
+      "historyHeading": "Decision 320 — Psycho Symphony evolution (owner approved)",
+      "scope": {
+        "classIds": [
+          21,
+          100
+        ],
+        "sourceSkillIds": [
+          98,
+          407
+        ]
+      },
+      "targets": [
+        {
+          "path": "Shared/elven-fighter-design.json",
+          "pointer": "/ownerReview/symphonyEvolution",
+          "fields": [
+            "/classId",
+            "/fromSkillId",
+            "/toSkillId",
+            "/binding",
+            "/level",
+            "/components",
+            "/singleCast",
+            "/numericBalancePending"
+          ]
+        }
+      ],
+      "supersedes": [],
+      "resolvedOutputs": [
+        {
+          "pointerPattern": "/slots/*/id",
+          "sourceSkillIds": [
+            98,
+            407
+          ]
+        }
+      ]
+    },
+    "decision:321:holyBladeExclusion": {
+      "decision": 321,
+      "approvalKind": "owner_approved",
+      "historyHeading": "Decision 321 — Exclude Holy Blade (owner approved)",
+      "scope": {
+        "classIds": [
+          21,
+          100
+        ],
+        "sourceSkillIds": [
+          196
+        ]
+      },
+      "targets": [
+        {
+          "path": "Shared/elven-fighter-design.json",
+          "pointer": "/ownerReview/holyBladeExclusion",
+          "fields": [
+            "/excluded"
+          ]
+        }
+      ],
+      "supersedes": [],
+      "resolvedOutputs": [],
+      "projectionNote": "Explicit source-only exclusion; absence of the action is validated by scoped regression tests."
+    },
+    "decision:322:singer25": {
+      "decision": 322,
+      "approvalKind": "owner_approved",
+      "historyHeading": "Decision 322 — Swordsinger level 25 talents (owner approved)",
+      "scope": {
+        "classIds": [
+          21,
+          100
+        ],
+        "sourceSkillIds": [
+          217
+        ],
+        "designTalentIds": [
+          "talent:martial-discipline",
+          "talent:arcane-ritual"
+        ]
+      },
+      "targets": [
+        {
+          "path": "Shared/elven-fighter-design.json",
+          "pointer": "/ownerReview/singer25",
+          "fields": [
+            "/classId",
+            "/talents",
+            "/sourceContributionMultiplier",
+            "/customValuesPending"
+          ]
+        }
+      ],
+      "supersedes": [],
+      "resolvedOutputs": [
+        {
+          "pointerPattern": "/talents/*",
+          "sourceSkillIds": [
+            217
+          ]
+        },
+        {
+          "pointerPattern": "/talents/*",
+          "entityType": "design-talent",
+          "designTalentIds": [
+            "talent:martial-discipline",
+            "talent:arcane-ritual"
+          ]
+        }
+      ]
+    },
+    "decision:323:muse35": {
+      "decision": 323,
+      "approvalKind": "owner_approved",
+      "historyHeading": "Decision 323 — Sword Muse level 35 talents (owner approved)",
+      "scope": {
+        "classIds": [
+          100
+        ],
+        "sourceSkillIds": [
+          428,
+          437
+        ],
+        "designTalentIds": [
+          "talent:elven-blade-discipline",
+          "talent:silent-verse"
+        ]
+      },
+      "targets": [
+        {
+          "path": "Shared/elven-fighter-design.json",
+          "pointer": "/ownerReview/muse35",
+          "fields": [
+            "/classId",
+            "/innerRhythmNaturalCostMultiplier",
+            "/innerRhythmSelectedCostMultiplier",
+            "/bladeDisciplineAttackSpeedMultiplier",
+            "/weapons",
+            "/silentVerseReuseMultiplier"
+          ]
+        }
+      ],
+      "supersedes": [],
+      "resolvedOutputs": [
+        {
+          "pointerPattern": "/talents/*",
+          "sourceSkillIds": [
+            428,
+            437
+          ]
+        },
+        {
+          "pointerPattern": "/talents/*",
+          "entityType": "design-talent",
+          "designTalentIds": [
+            "talent:elven-blade-discipline",
+            "talent:silent-verse"
+          ]
+        }
+      ]
+    },
+    "decision:324:scoutCharmExclusion": {
+      "decision": 324,
+      "approvalKind": "owner_approved",
+      "historyHeading": "Decision 324 — Exclude Charm from Scout line (owner approved)",
+      "scope": {
+        "classIds": [
+          22,
+          23,
+          24,
+          101,
+          102
+        ],
+        "sourceSkillIds": [
+          15
+        ]
+      },
+      "targets": [
+        {
+          "path": "Shared/elven-fighter-design.json",
+          "pointer": "/ownerReview/scoutCharmExclusion",
+          "fields": [
+            "/excluded"
+          ]
+        }
+      ],
+      "supersedes": [],
+      "resolvedOutputs": [],
+      "projectionNote": "Explicit source-only exclusion; absence of the action is validated by scoped regression tests."
+    },
+    "decision:325:acrobaticMove": {
+      "decision": 325,
+      "approvalKind": "owner_approved",
+      "historyHeading": "Decision 325 — Restore Acrobatic Move (owner approved)",
+      "scope": {
+        "classIds": [
+          22,
+          23,
+          24,
+          101,
+          102,
+          35,
+          36,
+          37,
+          108,
+          109
+        ],
+        "sourceSkillIds": [
+          225
+        ]
+      },
+      "targets": [
+        {
+          "path": "Shared/elven-fighter-design.json",
+          "pointer": "/ownerReview/acrobaticMove",
+          "fields": [
+            "/naturalAdditions",
+            "/classIds",
+            "/flatEvasionByRank",
+            "/requiresVoluntaryRunningDisplacement"
+          ]
+        }
+      ],
+      "supersedes": [],
+      "resolvedOutputs": [
+        {
+          "pointerPattern": "/natural/*",
+          "sourceSkillIds": [
+            225
+          ]
+        }
+      ]
+    },
+    "decision:326:scout15": {
+      "decision": 326,
+      "approvalKind": "owner_approved",
+      "historyHeading": "Decision 326 — Elven Scout level 15 talents (owner approved)",
+      "scope": {
+        "classIds": [
+          22
+        ],
+        "sourceSkillIds": [
+          256,
+          312,
+          169
+        ]
+      },
+      "targets": [
+        {
+          "path": "Shared/elven-fighter-design.json",
+          "pointer": "/ownerReview/scout15",
+          "fields": [
+            "/classId",
+            "/talents",
+            "/sharedOfferRef"
+          ]
+        }
+      ],
+      "supersedes": [],
+      "resolvedOutputs": [
+        {
+          "pointerPattern": "/talents/*",
+          "sourceSkillIds": [
+            256,
+            312,
+            169
+          ]
+        }
+      ]
+    },
+    "decision:327:mortalStrikeEvolution": {
+      "decision": 327,
+      "approvalKind": "owner_approved",
+      "historyHeading": "Decision 327 — Mortal Strike and Focus Death (owner approved)",
+      "scope": {
+        "classIds": [
+          23,
+          36,
+          101,
+          108
+        ],
+        "sourceSkillIds": [
+          410,
+          355
+        ]
+      },
+      "targets": [
+        {
+          "path": "Shared/elven-fighter-design.json",
+          "pointer": "/ownerReview/mortalStrikeEvolution",
+          "fields": [
+            "/secondClassIds",
+            "/thirdClassIds",
+            "/fromSkillId",
+            "/toSkillId",
+            "/binding",
+            "/weapons",
+            "/mortalStrikeMagnitudePending",
+            "/focusDeath"
+          ]
+        }
+      ],
+      "supersedes": [],
+      "resolvedOutputs": [
+        {
+          "pointerPattern": "/slots/*/id",
+          "sourceSkillIds": [
+            410,
+            355
+          ]
+        }
+      ]
+    },
+    "decision:328:bleed": {
+      "decision": 328,
+      "approvalKind": "owner_approved",
+      "historyHeading": "Decision 328 — Bleed continuity across daggers (owner approved)",
+      "scope": {
+        "classIds": [
+          7,
+          22,
+          35,
+          8,
+          23,
+          36,
+          93,
+          101,
+          108
+        ],
+        "sourceSkillIds": [
+          96
+        ]
+      },
+      "targets": [
+        {
+          "path": "Shared/elven-fighter-design.json",
+          "pointer": "/ownerReview/bleed",
+          "fields": [
+            "/classIds",
+            "/binding",
+            "/skillId",
+            "/weapons",
+            "/ticks",
+            "/tickSeconds",
+            "/reuseSeconds",
+            "/archerCarryover"
+          ]
+        }
+      ],
+      "supersedes": [],
+      "resolvedOutputs": [
+        {
+          "pointerPattern": "/slots/*/id",
+          "sourceSkillIds": [
+            96
+          ]
+        }
+      ]
+    },
+    "decision:329:plainsEntangle": {
+      "decision": 329,
+      "approvalKind": "owner_approved",
+      "historyHeading": "Decision 329 — Plains Walker Entangle (owner approved)",
+      "scope": {
+        "classIds": [
+          23,
+          101
+        ],
+        "sourceSkillIds": [
+          30,
+          102
+        ]
+      },
+      "targets": [
+        {
+          "path": "Shared/elven-fighter-design.json",
+          "pointer": "/ownerReview/plainsEntangle",
+          "fields": [
+            "/classIds",
+            "/bindings"
+          ]
+        }
+      ],
+      "supersedes": [],
+      "resolvedOutputs": [
+        {
+          "pointerPattern": "/slots/*/id",
+          "sourceSkillIds": [
+            30,
+            102
+          ]
+        }
+      ]
+    },
+    "decision:330:daggerUtilityExclusion": {
+      "decision": 330,
+      "approvalKind": "owner_approved",
+      "historyHeading": "Decision 330 — Exclude MMO-only Elf dagger utility (owner approved)",
+      "scope": {
+        "classIds": [
+          22,
+          23,
+          101
+        ],
+        "sourceSkillIds": [
+          27,
+          51,
+          60,
+          221,
+          296,
+          419
+        ]
+      },
+      "targets": [
+        {
+          "path": "Shared/elven-fighter-design.json",
+          "pointer": "/ownerReview/daggerUtilityExclusion",
+          "fields": [
+            "/excluded"
+          ]
+        }
+      ],
+      "supersedes": [],
+      "resolvedOutputs": [],
+      "projectionNote": "Explicit source-only exclusion; absence of the action is validated by scoped regression tests."
+    },
+    "decision:331:plains25": {
+      "decision": 331,
+      "approvalKind": "owner_approved",
+      "historyHeading": "Decision 331 — Plains Walker level 25 talents (owner approved)",
+      "scope": {
+        "classIds": [
+          23
+        ],
+        "sourceSkillIds": [
+          209,
+          171,
+          233
+        ]
+      },
+      "targets": [
+        {
+          "path": "Shared/elven-fighter-design.json",
+          "pointer": "/ownerReview/plains25",
+          "fields": [
+            "/classId",
+            "/talents"
+          ]
+        }
+      ],
+      "supersedes": [],
+      "resolvedOutputs": [
+        {
+          "pointerPattern": "/talents/*",
+          "sourceSkillIds": [
+            209,
+            171,
+            233
+          ]
+        }
+      ]
+    },
+    "decision:332:daggerFocusPairs": {
+      "decision": 332,
+      "approvalKind": "owner_approved",
+      "historyHeading": "Decision 332 — Third dagger focus pairs (owner approved)",
+      "scope": {
+        "classIds": [
+          93,
+          101,
+          108
+        ],
+        "sourceSkillIds": [
+          355,
+          356,
+          357
+        ]
+      },
+      "targets": [
+        {
+          "path": "Shared/elven-fighter-design.json",
+          "pointer": "/ownerReview/daggerFocusPairs",
+          "fields": [
+            "/bindings",
+            "/weapons",
+            "/mutuallyExclusiveSourceStackType",
+            "/durationSeconds",
+            "/reuseSeconds",
+            "/focusChance",
+            "/focusPower"
+          ]
+        }
+      ],
+      "supersedes": [],
+      "resolvedOutputs": [
+        {
+          "pointerPattern": "/slots/*/id",
+          "sourceSkillIds": [
+            355,
+            356,
+            357
+          ]
+        }
+      ]
+    },
+    "decision:333:focusSkillMastery": {
+      "decision": 333,
+      "approvalKind": "owner_approved",
+      "historyHeading": "Decision 333 — Remove Focus Skill Mastery toggle (owner approved)",
+      "scope": {
+        "classIds": [
+          92,
+          93,
+          101,
+          102,
+          108,
+          109
+        ],
+        "sourceSkillIds": [
+          334,
+          330,
+          328
+        ]
+      },
+      "targets": [
+        {
+          "path": "Shared/elven-fighter-design.json",
+          "pointer": "/ownerReview/focusSkillMastery",
+          "fields": [
+            "/classIds",
+            "/excluded",
+            "/restoreNatural",
+            "/selectedSkillMasteryContributionMultiplier"
+          ]
+        }
+      ],
+      "supersedes": [],
+      "resolvedOutputs": [
+        {
+          "pointerPattern": "/natural/*",
+          "sourceSkillIds": [
+            334,
+            330,
+            328
+          ]
+        },
+        {
+          "pointerPattern": "/talents/*",
+          "sourceSkillIds": [
+            334,
+            330,
+            328
+          ]
+        }
+      ]
+    },
+    "decision:334:windRider35": {
+      "decision": 334,
+      "approvalKind": "owner_approved",
+      "historyHeading": "Decision 334 — Wind Rider Dodge and level 35 talents (owner approved)",
+      "scope": {
+        "classIds": [
+          101
+        ],
+        "sourceSkillIds": [
+          446,
+          330,
+          432,
+          225
+        ]
+      },
+      "targets": [
+        {
+          "path": "Shared/elven-fighter-design.json",
+          "pointer": "/ownerReview/windRider35",
+          "fields": [
+            "/classId",
+            "/dodge",
+            "/talents",
+            "/selectedNaturalContributionMultiplier"
+          ]
+        }
+      ],
+      "supersedes": [],
+      "resolvedOutputs": [
+        {
+          "pointerPattern": "/slots/*/id",
+          "sourceSkillIds": [
+            446,
+            330,
+            432,
+            225
+          ]
+        },
+        {
+          "pointerPattern": "/talents/*",
+          "sourceSkillIds": [
+            446,
+            330,
+            432,
+            225
+          ]
+        }
+      ]
+    },
+    "decision:335:archerClosure": {
+      "decision": 335,
+      "approvalKind": "owner_delegated",
+      "historyHeading": "Decision 335 — Silver Ranger and Moonlight Sentinel closure (owner delegated)",
+      "scope": {
+        "classIds": [
+          24,
+          102
+        ],
+        "sourceSkillIds": [
+          413,
+          369,
+          99,
+          102,
+          354,
+          19,
+          101,
+          343,
+          208,
+          171,
+          233,
+          330,
+          431,
+          225,
+          303,
+          415,
+          416,
+          113
+        ]
+      },
+      "targets": [
+        {
+          "path": "Shared/elven-fighter-design.json",
+          "pointer": "/ownerReview/archerClosure",
+          "fields": [
+            "/classIds",
+            "/rapidFire",
+            "/evadeShot",
+            "/tier25",
+            "/tier35",
+            "/excluded",
+            "/numericBalancePending"
+          ]
+        }
+      ],
+      "supersedes": [],
+      "resolvedOutputs": [
+        {
+          "pointerPattern": "/slots/*/id",
+          "sourceSkillIds": [
+            413,
+            369,
+            99,
+            102,
+            354,
+            19,
+            101,
+            343,
+            208,
+            171,
+            233,
+            330,
+            431,
+            225,
+            303,
+            415,
+            416,
+            113
+          ]
+        },
+        {
+          "pointerPattern": "/talents/*",
+          "sourceSkillIds": [
+            413,
+            369,
+            99,
+            102,
+            354,
+            19,
+            101,
+            343,
+            208,
+            171,
+            233,
+            330,
+            431,
+            225,
+            303,
+            415,
+            416,
+            113
           ]
         }
       ]
@@ -6750,7 +7516,6 @@
       ],
       "slotsRemoved": [
         "/classes/7/slots/1",
-        "/classes/7/slots/2",
         "/classes/7/slots/3",
         "/classes/7/slots/4"
       ],
@@ -6909,9 +7674,9 @@
         {
           "tier": 25,
           "choices": [
+            "217",
             "talent:arcane-ritual",
-            "talent:martial-discipline",
-            "talent:symphonic-reach"
+            "talent:martial-discipline"
           ]
         }
       ],
@@ -6926,7 +7691,8 @@
         "/classes/21/slots/7",
         "/classes/21/slots/8",
         "/classes/21/slots/9",
-        "/classes/21/slots/10"
+        "/classes/21/slots/10",
+        "/classes/21/slots/11"
       ],
       "slotsRemoved": [
         "/classes/19/slots/0",
@@ -6951,7 +7717,8 @@
         "169",
         "171",
         "198",
-        "230"
+        "230",
+        "225"
       ],
       "naturalRemoved": [
         "141",
@@ -7008,17 +7775,18 @@
       "evolutions": [],
       "slotsAdded": [
         "/classes/23/slots/0",
-        "/classes/23/slots/1",
-        "/classes/23/slots/4",
+        "/classes/23/slots/3",
+        "/classes/23/slots/5",
         "/classes/23/slots/6",
         "/classes/23/slots/7",
-        "/classes/23/slots/8"
+        "/classes/23/slots/9",
+        "/classes/23/slots/10",
+        "/classes/23/slots/11"
       ],
       "slotsRemoved": [
         "/classes/22/slots/0",
         "/classes/22/slots/1",
         "/classes/22/slots/4",
-        "/classes/22/slots/5",
         "/classes/22/slots/6"
       ],
       "unresolvedFields": []
@@ -7223,7 +7991,8 @@
         "233",
         "193",
         "113",
-        "99"
+        "99",
+        "225"
       ],
       "naturalRemoved": [
         "141",
@@ -7243,7 +8012,8 @@
       "slotsAdded": [
         "/classes/35/slots/0",
         "/classes/35/slots/2",
-        "/classes/35/slots/3"
+        "/classes/35/slots/3",
+        "/classes/35/slots/4"
       ],
       "slotsRemoved": [
         "/classes/31/slots/0",
@@ -7278,13 +8048,14 @@
         "/classes/36/slots/1",
         "/classes/36/slots/2",
         "/classes/36/slots/3",
-        "/classes/36/slots/4"
+        "/classes/36/slots/4",
+        "/classes/36/slots/6"
       ],
       "slotsRemoved": [
         "/classes/35/slots/0",
         "/classes/35/slots/1",
-        "/classes/35/slots/2",
-        "/classes/35/slots/3"
+        "/classes/35/slots/3",
+        "/classes/35/slots/4"
       ],
       "unresolvedFields": []
     },
@@ -7328,7 +8099,8 @@
         "/classes/35/slots/0",
         "/classes/35/slots/1",
         "/classes/35/slots/2",
-        "/classes/35/slots/3"
+        "/classes/35/slots/3",
+        "/classes/35/slots/4"
       ],
       "unresolvedFields": []
     },
@@ -7513,11 +8285,14 @@
       "slotsAdded": [
         "/classes/93/slots/0",
         "/classes/93/slots/3",
-        "/classes/93/slots/4"
+        "/classes/93/slots/4",
+        "/classes/93/slots/5",
+        "/classes/93/slots/7"
       ],
       "slotsRemoved": [
         "/classes/8/slots/0",
-        "/classes/8/slots/3"
+        "/classes/8/slots/3",
+        "/classes/8/slots/4"
       ],
       "unresolvedFields": []
     },
@@ -7567,22 +8342,30 @@
         {
           "tier": 35,
           "choices": [
-            "217",
             "428",
+            "talent:elven-blade-discipline",
             "talent:silent-verse"
           ]
         }
       ],
-      "evolutions": [],
+      "evolutions": [
+        {
+          "fromSkillId": 98,
+          "toSkillId": 407,
+          "decision": 320,
+          "component": "physical damage and speed debuffs"
+        }
+      ],
       "slotsAdded": [
+        "/classes/100/slots/5",
         "/classes/100/slots/6",
         "/classes/100/slots/7",
-        "/classes/100/slots/8",
-        "/classes/100/slots/9"
+        "/classes/100/slots/10"
       ],
       "slotsRemoved": [
+        "/classes/21/slots/3",
         "/classes/21/slots/6",
-        "/classes/21/slots/7"
+        "/classes/21/slots/9"
       ],
       "unresolvedFields": []
     },
@@ -7590,9 +8373,9 @@
       "reviewedClassMilestone": 30,
       "selectionTier": 35,
       "naturalAdded": [
-        "225",
         "328",
-        "432"
+        "432",
+        "330"
       ],
       "naturalRemoved": [],
       "talentOffers": [
@@ -7605,16 +8388,24 @@
           ]
         }
       ],
-      "evolutions": [],
+      "evolutions": [
+        {
+          "fromSkillId": 410,
+          "toSkillId": 355,
+          "decision": 327
+        }
+      ],
       "slotsAdded": [
-        "/classes/101/slots/6",
+        "/classes/101/slots/5",
         "/classes/101/slots/7",
-        "/classes/101/slots/9",
-        "/classes/101/slots/10"
+        "/classes/101/slots/8",
+        "/classes/101/slots/10",
+        "/classes/101/slots/11"
       ],
       "slotsRemoved": [
         "/classes/23/slots/0",
-        "/classes/23/slots/6"
+        "/classes/23/slots/5",
+        "/classes/23/slots/9"
       ],
       "unresolvedFields": []
     },
@@ -7622,9 +8413,9 @@
       "reviewedClassMilestone": 30,
       "selectionTier": 35,
       "naturalAdded": [
-        "225",
         "328",
-        "431"
+        "431",
+        "330"
       ],
       "naturalRemoved": [],
       "talentOffers": [
@@ -7707,7 +8498,9 @@
       "reviewedClassMilestone": 30,
       "selectionTier": 35,
       "naturalAdded": [
-        "432"
+        "432",
+        "330",
+        "328"
       ],
       "naturalRemoved": [],
       "talentOffers": [
@@ -7720,15 +8513,24 @@
           ]
         }
       ],
-      "evolutions": [],
+      "evolutions": [
+        {
+          "fromSkillId": 410,
+          "toSkillId": 355,
+          "decision": 327
+        }
+      ],
       "slotsAdded": [
         "/classes/108/slots/0",
         "/classes/108/slots/4",
-        "/classes/108/slots/5"
+        "/classes/108/slots/5",
+        "/classes/108/slots/7",
+        "/classes/108/slots/8"
       ],
       "slotsRemoved": [
         "/classes/36/slots/0",
-        "/classes/36/slots/4"
+        "/classes/36/slots/4",
+        "/classes/36/slots/6"
       ],
       "unresolvedFields": []
     },
@@ -7736,7 +8538,9 @@
       "reviewedClassMilestone": 30,
       "selectionTier": 35,
       "naturalAdded": [
-        "431"
+        "431",
+        "330",
+        "328"
       ],
       "naturalRemoved": [],
       "talentOffers": [
@@ -7767,11 +8571,11 @@
     "runtimeValidation": "not_run",
     "runtimeExportable": false
   },
-  "designHashSha256": "f6cdfede006556961b56c62339737f091030024c3c22742dd5f2cbef70b6c50a",
+  "designHashSha256": "87f618db3d916d1ac61526204e3f6ba50deea1a4f48c11ccb66ecdcb2768fd90",
   "coverage": {
     "classes": 89,
-    "resolvedFields": 2268,
-    "mappedFields": 2268,
+    "resolvedFields": 2310,
+    "mappedFields": 2310,
     "unmappedFields": 0,
     "coveragePercent": 100.0,
     "unmappedByFieldType": {
@@ -8552,6 +9356,7 @@
           "decision:277:rogue-assassin-shared-weapon-inputs"
         ],
         "/slots/2/id": [
+          "decision:328:bleed",
           "decision:277:human-rogue-bleed-hold-q"
         ],
         "/slots/3/id": [
@@ -8689,6 +9494,12 @@
         "/slots/4/id": [
           "decision:191:focus-chance-active-buff",
           "decision:275:focus-chance-auxiliary-three"
+        ],
+        "/slots/5/id": [
+          "decision:328:bleed"
+        ],
+        "/slotInteractions/0/cooldownPolicy": [
+          "decision:254:independent-tap-hold-cooldowns"
         ],
         "/selectionConstraints/0/sourceSkillIds/0": [
           "decision:232:global-natural-only-wisdom-health"
@@ -9642,12 +10453,15 @@
           "decision:294:global-armor-eligibility"
         ],
         "/talents/0": [
+          "decision:322:singer25",
           "decision:296:elven-fighter-progression"
         ],
         "/talents/1": [
+          "decision:322:singer25",
           "decision:296:elven-fighter-progression"
         ],
         "/talents/2": [
+          "decision:322:singer25",
           "decision:296:elven-fighter-progression"
         ],
         "/slots/0/id": [
@@ -9660,6 +10474,7 @@
           "decision:296:elven-fighter-progression"
         ],
         "/slots/3/id": [
+          "decision:320:symphonyEvolution",
           "decision:296:elven-fighter-progression"
         ],
         "/slots/4/id": [
@@ -9670,55 +10485,69 @@
         ],
         "/slots/6/sequenceIds/0": [
           "decision:304:stop-before-unaffordable-segment",
+          "decision:319:songGroupsReview",
+          "decision:296:elven-fighter-progression",
+          "decision:297:elven-song-sequence"
+        ],
+        "/slots/6/sequenceIds/1": [
+          "decision:304:stop-before-unaffordable-segment",
+          "decision:319:songGroupsReview",
           "decision:296:elven-fighter-progression",
           "decision:297:elven-song-sequence"
         ],
         "/slots/7/sequenceIds/0": [
           "decision:304:stop-before-unaffordable-segment",
+          "decision:319:songGroupsReview",
           "decision:296:elven-fighter-progression",
           "decision:297:elven-song-sequence"
         ],
         "/slots/7/sequenceIds/1": [
           "decision:304:stop-before-unaffordable-segment",
+          "decision:319:songGroupsReview",
           "decision:296:elven-fighter-progression",
           "decision:297:elven-song-sequence"
         ],
         "/slots/8/sequenceIds/0": [
           "decision:304:stop-before-unaffordable-segment",
+          "decision:319:songGroupsReview",
           "decision:296:elven-fighter-progression",
           "decision:297:elven-song-sequence"
         ],
         "/slots/8/sequenceIds/1": [
           "decision:304:stop-before-unaffordable-segment",
+          "decision:319:songGroupsReview",
           "decision:296:elven-fighter-progression",
           "decision:297:elven-song-sequence"
         ],
         "/slots/8/sequenceIds/2": [
           "decision:304:stop-before-unaffordable-segment",
-          "decision:296:elven-fighter-progression",
-          "decision:297:elven-song-sequence"
-        ],
-        "/slots/8/sequenceIds/3": [
-          "decision:304:stop-before-unaffordable-segment",
-          "decision:296:elven-fighter-progression",
-          "decision:297:elven-song-sequence"
-        ],
-        "/slots/8/sequenceIds/4": [
-          "decision:304:stop-before-unaffordable-segment",
-          "decision:296:elven-fighter-progression",
-          "decision:297:elven-song-sequence"
+          "decision:319:songGroupsReview"
         ],
         "/slots/9/sequenceIds/0": [
           "decision:304:stop-before-unaffordable-segment",
+          "decision:319:songGroupsReview",
           "decision:296:elven-fighter-progression",
           "decision:297:elven-song-sequence"
         ],
-        "/slots/9/sequenceIds/1": [
+        "/slots/10/sequenceIds/0": [
           "decision:304:stop-before-unaffordable-segment",
+          "decision:319:songGroupsReview",
           "decision:296:elven-fighter-progression",
           "decision:297:elven-song-sequence"
         ],
-        "/slots/10/id": [
+        "/slots/10/sequenceIds/1": [
+          "decision:304:stop-before-unaffordable-segment",
+          "decision:319:songGroupsReview",
+          "decision:296:elven-fighter-progression",
+          "decision:297:elven-song-sequence"
+        ],
+        "/slots/10/sequenceIds/2": [
+          "decision:304:stop-before-unaffordable-segment",
+          "decision:319:songGroupsReview",
+          "decision:296:elven-fighter-progression",
+          "decision:297:elven-song-sequence"
+        ],
+        "/slots/11/id": [
           "decision:311:elf-deflect-arrow",
           "decision:296:elven-fighter-progression"
         ],
@@ -9729,6 +10558,9 @@
           "decision:254:independent-tap-hold-cooldowns"
         ],
         "/slotInteractions/2/cooldownPolicy": [
+          "decision:254:independent-tap-hold-cooldowns"
+        ],
+        "/slotInteractions/3/cooldownPolicy": [
           "decision:254:independent-tap-hold-cooldowns"
         ],
         "/selectionConstraints/0/sourceSkillIds/0": [
@@ -9820,18 +10652,25 @@
         "/natural/11": [
           "decision:309:sprint"
         ],
+        "/natural/12": [
+          "decision:325:acrobaticMove",
+          "decision:296:elven-fighter-progression"
+        ],
         "/armor/0": [
           "decision:294:global-armor-eligibility"
         ],
         "/talents/0": [
+          "decision:326:scout15",
           "decision:296:elven-fighter-progression",
           "decision:279:accuracy-vicious-stance-talent-pair"
         ],
         "/talents/1": [
+          "decision:326:scout15",
           "decision:296:elven-fighter-progression",
           "decision:279:accuracy-vicious-stance-talent-pair"
         ],
         "/talents/2": [
+          "decision:326:scout15",
           "decision:296:elven-fighter-progression"
         ],
         "/slots/0/id": [
@@ -9851,6 +10690,7 @@
           "decision:297:elf-rogue-bleed-q-hold"
         ],
         "/slots/5/id": [
+          "decision:328:bleed",
           "decision:296:elven-fighter-progression",
           "decision:297:elf-rogue-bleed-q-hold"
         ],
@@ -9948,16 +10788,23 @@
         "/natural/9": [
           "decision:312:spirit-barrier"
         ],
+        "/natural/10": [
+          "decision:325:acrobaticMove",
+          "decision:296:elven-fighter-progression"
+        ],
         "/armor/0": [
           "decision:294:global-armor-eligibility"
         ],
         "/talents/0": [
+          "decision:331:plains25",
           "decision:296:elven-fighter-progression"
         ],
         "/talents/1": [
+          "decision:331:plains25",
           "decision:296:elven-fighter-progression"
         ],
         "/talents/2": [
+          "decision:331:plains25",
           "decision:296:elven-fighter-progression"
         ],
         "/slots/0/id": [
@@ -9985,12 +10832,30 @@
           "decision:296:elven-fighter-progression"
         ],
         "/slots/8/id": [
+          "decision:328:bleed",
+          "decision:296:elven-fighter-progression"
+        ],
+        "/slots/9/id": [
+          "decision:327:mortalStrikeEvolution"
+        ],
+        "/slots/10/id": [
+          "decision:329:plainsEntangle",
+          "decision:296:elven-fighter-progression"
+        ],
+        "/slots/11/id": [
+          "decision:329:plainsEntangle",
           "decision:296:elven-fighter-progression"
         ],
         "/slotInteractions/0/cooldownPolicy": [
           "decision:254:independent-tap-hold-cooldowns"
         ],
         "/slotInteractions/1/cooldownPolicy": [
+          "decision:254:independent-tap-hold-cooldowns"
+        ],
+        "/slotInteractions/2/cooldownPolicy": [
+          "decision:254:independent-tap-hold-cooldowns"
+        ],
+        "/slotInteractions/3/cooldownPolicy": [
           "decision:254:independent-tap-hold-cooldowns"
         ],
         "/selectionConstraints/0/sourceSkillIds/0": [
@@ -10094,16 +10959,23 @@
           "decision:301:blessing-resource-conversion",
           "decision:296:elven-fighter-progression"
         ],
+        "/natural/15": [
+          "decision:325:acrobaticMove",
+          "decision:296:elven-fighter-progression"
+        ],
         "/armor/0": [
           "decision:294:global-armor-eligibility"
         ],
         "/talents/0": [
+          "decision:335:archerClosure",
           "decision:296:elven-fighter-progression"
         ],
         "/talents/1": [
+          "decision:335:archerClosure",
           "decision:296:elven-fighter-progression"
         ],
         "/talents/2": [
+          "decision:335:archerClosure",
           "decision:296:elven-fighter-progression"
         ],
         "/slots/0/id": [
@@ -10113,20 +10985,24 @@
           "decision:296:elven-fighter-progression"
         ],
         "/slots/2/id": [
+          "decision:335:archerClosure",
           "decision:296:elven-fighter-progression"
         ],
         "/slots/3/id": [
           "decision:296:elven-fighter-progression"
         ],
         "/slots/4/id": [
+          "decision:335:archerClosure",
           "decision:296:elven-fighter-progression"
         ],
         "/slots/5/id": [
           "decision:299:shared-archer-progression",
+          "decision:335:archerClosure",
           "decision:296:elven-fighter-progression"
         ],
         "/slots/6/id": [
           "decision:299:shared-archer-progression",
+          "decision:335:archerClosure",
           "decision:296:elven-fighter-progression"
         ],
         "/slotInteractions/0/cooldownPolicy": [
@@ -10981,6 +11857,9 @@
         "/natural/8": [
           "decision:303:rapid-shot-owner-correction"
         ],
+        "/natural/9": [
+          "decision:325:acrobaticMove"
+        ],
         "/armor/0": [
           "decision:294:global-armor-eligibility"
         ],
@@ -11002,12 +11881,18 @@
           "decision:277:rogue-assassin-shared-weapon-inputs"
         ],
         "/slots/2/id": [
-          "decision:277:rogue-assassin-shared-weapon-inputs"
+          "decision:328:bleed"
         ],
         "/slots/3/id": [
           "decision:277:rogue-assassin-shared-weapon-inputs"
         ],
+        "/slots/4/id": [
+          "decision:277:rogue-assassin-shared-weapon-inputs"
+        ],
         "/slotInteractions/0/cooldownPolicy": [
+          "decision:254:independent-tap-hold-cooldowns"
+        ],
+        "/slotInteractions/1/cooldownPolicy": [
           "decision:254:independent-tap-hold-cooldowns"
         ],
         "/selectionConstraints/0/sourceSkillIds/0": [
@@ -11092,6 +11977,9 @@
         "/natural/9": [
           "decision:303:rapid-shot-owner-correction"
         ],
+        "/natural/10": [
+          "decision:325:acrobaticMove"
+        ],
         "/armor/0": [
           "decision:294:global-armor-eligibility"
         ],
@@ -11122,7 +12010,16 @@
         "/slots/4/id": [
           "decision:94:dark-fighter-descendant-active-kits"
         ],
+        "/slots/5/id": [
+          "decision:328:bleed"
+        ],
+        "/slots/6/id": [
+          "decision:327:mortalStrikeEvolution"
+        ],
         "/slotInteractions/0/cooldownPolicy": [
+          "decision:254:independent-tap-hold-cooldowns"
+        ],
+        "/slotInteractions/1/cooldownPolicy": [
           "decision:254:independent-tap-hold-cooldowns"
         ],
         "/selectionConstraints/0/sourceSkillIds/0": [
@@ -11212,6 +12109,9 @@
         ],
         "/natural/11": [
           "decision:300:sagittarius-resource-conversion"
+        ],
+        "/natural/12": [
+          "decision:325:acrobaticMove"
         ],
         "/armor/0": [
           "decision:294:global-armor-eligibility"
@@ -12862,10 +13762,12 @@
           "decision:149:human-natural-passive-inheritance"
         ],
         "/natural/13": [
+          "decision:333:focusSkillMastery",
           "decision:232:global-natural-only-wisdom-health",
           "decision:149:human-natural-passive-inheritance"
         ],
         "/natural/14": [
+          "decision:333:focusSkillMastery",
           "decision:149:human-natural-passive-inheritance"
         ],
         "/natural/15": [
@@ -12887,6 +13789,7 @@
           "decision:294:global-armor-eligibility"
         ],
         "/talents/0": [
+          "decision:333:focusSkillMastery",
           "decision:196:skill-mastery-offers"
         ],
         "/talents/1": [
@@ -13012,10 +13915,12 @@
           "decision:149:human-natural-passive-inheritance"
         ],
         "/natural/13": [
+          "decision:333:focusSkillMastery",
           "decision:232:global-natural-only-wisdom-health",
           "decision:149:human-natural-passive-inheritance"
         ],
         "/natural/14": [
+          "decision:333:focusSkillMastery",
           "decision:149:human-natural-passive-inheritance"
         ],
         "/natural/15": [
@@ -13028,6 +13933,7 @@
           "decision:294:global-armor-eligibility"
         ],
         "/talents/0": [
+          "decision:333:focusSkillMastery",
           "decision:196:skill-mastery-offers"
         ],
         "/talents/1": [
@@ -13055,8 +13961,18 @@
           "decision:19:adventurer-active-kit"
         ],
         "/slots/5/id": [
+          "decision:332:daggerFocusPairs",
           "decision:191:focus-chance-active-buff",
           "decision:275:focus-chance-auxiliary-three"
+        ],
+        "/slots/6/id": [
+          "decision:328:bleed"
+        ],
+        "/slots/7/id": [
+          "decision:332:daggerFocusPairs"
+        ],
+        "/slotInteractions/0/cooldownPolicy": [
+          "decision:254:independent-tap-hold-cooldowns"
         ],
         "/selectionConstraints/0/sourceSkillIds/0": [
           "decision:232:global-natural-only-wisdom-health"
@@ -13581,12 +14497,14 @@
           "decision:294:global-armor-eligibility"
         ],
         "/talents/0": [
+          "decision:323:muse35",
           "decision:296:elven-fighter-progression"
         ],
         "/talents/1": [
-          "decision:296:elven-fighter-progression"
+          "decision:323:muse35"
         ],
         "/talents/2": [
+          "decision:323:muse35",
           "decision:296:elven-fighter-progression"
         ],
         "/slots/0/id": [
@@ -13605,76 +14523,91 @@
           "decision:296:elven-fighter-progression"
         ],
         "/slots/5/id": [
+          "decision:320:symphonyEvolution",
           "decision:296:elven-fighter-progression"
         ],
         "/slots/6/id": [
           "decision:296:elven-fighter-progression"
         ],
-        "/slots/7/id": [
-          "decision:296:elven-fighter-progression"
+        "/slots/7/sequenceIds/0": [
+          "decision:304:stop-before-unaffordable-segment",
+          "decision:319:songGroupsReview",
+          "decision:296:elven-fighter-progression",
+          "decision:297:elven-song-sequence"
+        ],
+        "/slots/7/sequenceIds/1": [
+          "decision:304:stop-before-unaffordable-segment",
+          "decision:319:songGroupsReview",
+          "decision:296:elven-fighter-progression",
+          "decision:297:elven-song-sequence"
+        ],
+        "/slots/7/sequenceIds/2": [
+          "decision:304:stop-before-unaffordable-segment",
+          "decision:319:songGroupsReview",
+          "decision:296:elven-fighter-progression",
+          "decision:297:elven-song-sequence"
         ],
         "/slots/8/sequenceIds/0": [
           "decision:304:stop-before-unaffordable-segment",
+          "decision:319:songGroupsReview",
           "decision:296:elven-fighter-progression",
           "decision:297:elven-song-sequence"
         ],
         "/slots/8/sequenceIds/1": [
           "decision:304:stop-before-unaffordable-segment",
+          "decision:319:songGroupsReview",
           "decision:296:elven-fighter-progression",
           "decision:297:elven-song-sequence"
         ],
         "/slots/9/sequenceIds/0": [
           "decision:304:stop-before-unaffordable-segment",
+          "decision:319:songGroupsReview",
           "decision:296:elven-fighter-progression",
           "decision:297:elven-song-sequence"
         ],
         "/slots/9/sequenceIds/1": [
           "decision:304:stop-before-unaffordable-segment",
+          "decision:319:songGroupsReview",
           "decision:296:elven-fighter-progression",
           "decision:297:elven-song-sequence"
         ],
         "/slots/9/sequenceIds/2": [
           "decision:304:stop-before-unaffordable-segment",
-          "decision:296:elven-fighter-progression",
-          "decision:297:elven-song-sequence"
-        ],
-        "/slots/9/sequenceIds/3": [
-          "decision:304:stop-before-unaffordable-segment",
-          "decision:296:elven-fighter-progression",
-          "decision:297:elven-song-sequence"
+          "decision:319:songGroupsReview"
         ],
         "/slots/10/sequenceIds/0": [
           "decision:304:stop-before-unaffordable-segment",
+          "decision:319:songGroupsReview",
           "decision:296:elven-fighter-progression",
           "decision:297:elven-song-sequence"
         ],
         "/slots/10/sequenceIds/1": [
           "decision:304:stop-before-unaffordable-segment",
+          "decision:319:songGroupsReview",
           "decision:296:elven-fighter-progression",
           "decision:297:elven-song-sequence"
         ],
         "/slots/10/sequenceIds/2": [
           "decision:304:stop-before-unaffordable-segment",
-          "decision:296:elven-fighter-progression",
-          "decision:297:elven-song-sequence"
-        ],
-        "/slots/10/sequenceIds/3": [
-          "decision:304:stop-before-unaffordable-segment",
-          "decision:296:elven-fighter-progression",
-          "decision:297:elven-song-sequence"
-        ],
-        "/slots/10/sequenceIds/4": [
-          "decision:304:stop-before-unaffordable-segment",
+          "decision:319:songGroupsReview",
           "decision:296:elven-fighter-progression",
           "decision:297:elven-song-sequence"
         ],
         "/slots/11/sequenceIds/0": [
           "decision:304:stop-before-unaffordable-segment",
+          "decision:319:songGroupsReview",
           "decision:296:elven-fighter-progression",
           "decision:297:elven-song-sequence"
         ],
         "/slots/11/sequenceIds/1": [
           "decision:304:stop-before-unaffordable-segment",
+          "decision:319:songGroupsReview",
+          "decision:296:elven-fighter-progression",
+          "decision:297:elven-song-sequence"
+        ],
+        "/slots/11/sequenceIds/2": [
+          "decision:304:stop-before-unaffordable-segment",
+          "decision:319:songGroupsReview",
           "decision:296:elven-fighter-progression",
           "decision:297:elven-song-sequence"
         ],
@@ -13777,25 +14710,35 @@
           "decision:312:spirit-barrier"
         ],
         "/natural/10": [
+          "decision:325:acrobaticMove",
           "decision:296:elven-fighter-progression"
         ],
         "/natural/11": [
+          "decision:333:focusSkillMastery",
           "decision:296:elven-fighter-progression",
           "decision:232:global-natural-only-wisdom-health"
         ],
         "/natural/12": [
           "decision:296:elven-fighter-progression"
         ],
+        "/natural/13": [
+          "decision:333:focusSkillMastery",
+          "decision:296:elven-fighter-progression"
+        ],
         "/armor/0": [
           "decision:294:global-armor-eligibility"
         ],
         "/talents/0": [
+          "decision:333:focusSkillMastery",
+          "decision:334:windRider35",
           "decision:296:elven-fighter-progression"
         ],
         "/talents/1": [
+          "decision:334:windRider35",
           "decision:296:elven-fighter-progression"
         ],
         "/talents/2": [
+          "decision:334:windRider35",
           "decision:296:elven-fighter-progression"
         ],
         "/slots/0/id": [
@@ -13823,18 +14766,42 @@
           "decision:296:elven-fighter-progression"
         ],
         "/slots/8/id": [
+          "decision:334:windRider35",
           "decision:296:elven-fighter-progression"
         ],
         "/slots/9/id": [
+          "decision:328:bleed",
           "decision:296:elven-fighter-progression"
         ],
         "/slots/10/id": [
+          "decision:327:mortalStrikeEvolution",
+          "decision:332:daggerFocusPairs",
+          "decision:296:elven-fighter-progression"
+        ],
+        "/slots/11/id": [
+          "decision:332:daggerFocusPairs"
+        ],
+        "/slots/12/id": [
+          "decision:329:plainsEntangle",
+          "decision:296:elven-fighter-progression"
+        ],
+        "/slots/13/id": [
+          "decision:329:plainsEntangle",
           "decision:296:elven-fighter-progression"
         ],
         "/slotInteractions/0/cooldownPolicy": [
           "decision:254:independent-tap-hold-cooldowns"
         ],
         "/slotInteractions/1/cooldownPolicy": [
+          "decision:254:independent-tap-hold-cooldowns"
+        ],
+        "/slotInteractions/2/cooldownPolicy": [
+          "decision:254:independent-tap-hold-cooldowns"
+        ],
+        "/slotInteractions/3/cooldownPolicy": [
+          "decision:254:independent-tap-hold-cooldowns"
+        ],
+        "/slotInteractions/4/cooldownPolicy": [
           "decision:254:independent-tap-hold-cooldowns"
         ],
         "/selectionConstraints/0/sourceSkillIds/0": [
@@ -13927,9 +14894,11 @@
           "decision:312:spirit-barrier"
         ],
         "/natural/12": [
+          "decision:325:acrobaticMove",
           "decision:296:elven-fighter-progression"
         ],
         "/natural/13": [
+          "decision:333:focusSkillMastery",
           "decision:296:elven-fighter-progression",
           "decision:232:global-natural-only-wisdom-health"
         ],
@@ -13937,7 +14906,7 @@
           "decision:296:elven-fighter-progression"
         ],
         "/natural/15": [
-          "decision:300:sagittarius-resource-conversion",
+          "decision:333:focusSkillMastery",
           "decision:296:elven-fighter-progression"
         ],
         "/natural/16": [
@@ -13945,6 +14914,10 @@
           "decision:296:elven-fighter-progression"
         ],
         "/natural/17": [
+          "decision:300:sagittarius-resource-conversion",
+          "decision:296:elven-fighter-progression"
+        ],
+        "/natural/18": [
           "decision:301:blessing-resource-conversion",
           "decision:296:elven-fighter-progression"
         ],
@@ -13952,13 +14925,17 @@
           "decision:294:global-armor-eligibility"
         ],
         "/talents/0": [
+          "decision:333:focusSkillMastery",
+          "decision:335:archerClosure",
           "decision:296:elven-fighter-progression"
         ],
         "/talents/1": [
+          "decision:335:archerClosure",
           "decision:296:elven-fighter-progression",
           "decision:267:global-no-talent-range-amplification"
         ],
         "/talents/2": [
+          "decision:335:archerClosure",
           "decision:296:elven-fighter-progression"
         ],
         "/slots/0/id": [
@@ -13971,29 +14948,36 @@
           "decision:296:elven-fighter-progression"
         ],
         "/slots/3/id": [
+          "decision:335:archerClosure",
           "decision:296:elven-fighter-progression"
         ],
         "/slots/4/id": [
           "decision:299:shared-archer-progression",
+          "decision:335:archerClosure",
           "decision:296:elven-fighter-progression"
         ],
         "/slots/5/id": [
           "decision:299:shared-archer-progression",
+          "decision:335:archerClosure",
           "decision:296:elven-fighter-progression"
         ],
         "/slots/6/id": [
           "decision:299:shared-archer-progression",
+          "decision:335:archerClosure",
           "decision:296:elven-fighter-progression"
         ],
         "/slots/7/id": [
           "decision:299:shared-archer-progression",
+          "decision:335:archerClosure",
           "decision:296:elven-fighter-progression"
         ],
         "/slots/8/id": [
+          "decision:335:archerClosure",
           "decision:296:elven-fighter-progression"
         ],
         "/slots/9/id": [
           "decision:299:shared-archer-progression",
+          "decision:335:archerClosure",
           "decision:296:elven-fighter-progression"
         ],
         "/slotInteractions/0/cooldownPolicy": [
@@ -14551,10 +15535,21 @@
         "/natural/10": [
           "decision:303:rapid-shot-owner-correction"
         ],
+        "/natural/11": [
+          "decision:325:acrobaticMove"
+        ],
+        "/natural/12": [
+          "decision:333:focusSkillMastery"
+        ],
+        "/natural/13": [
+          "decision:333:focusSkillMastery",
+          "decision:232:global-natural-only-wisdom-health"
+        ],
         "/armor/0": [
           "decision:294:global-armor-eligibility"
         ],
         "/talents/0": [
+          "decision:333:focusSkillMastery",
           "decision:270:ghost-hunter-talent-offers"
         ],
         "/talents/1": [
@@ -14581,7 +15576,23 @@
         "/slots/5/id": [
           "decision:94:dark-fighter-descendant-active-kits"
         ],
+        "/slots/6/id": [
+          "decision:328:bleed"
+        ],
+        "/slots/7/id": [
+          "decision:327:mortalStrikeEvolution",
+          "decision:332:daggerFocusPairs"
+        ],
+        "/slots/8/id": [
+          "decision:332:daggerFocusPairs"
+        ],
         "/slotInteractions/0/cooldownPolicy": [
+          "decision:254:independent-tap-hold-cooldowns"
+        ],
+        "/slotInteractions/1/cooldownPolicy": [
+          "decision:254:independent-tap-hold-cooldowns"
+        ],
+        "/slotInteractions/2/cooldownPolicy": [
           "decision:254:independent-tap-hold-cooldowns"
         ],
         "/selectionConstraints/0/sourceSkillIds/0": [
@@ -14675,10 +15686,21 @@
         "/natural/12": [
           "decision:300:sagittarius-resource-conversion"
         ],
+        "/natural/13": [
+          "decision:325:acrobaticMove"
+        ],
+        "/natural/14": [
+          "decision:333:focusSkillMastery"
+        ],
+        "/natural/15": [
+          "decision:333:focusSkillMastery",
+          "decision:232:global-natural-only-wisdom-health"
+        ],
         "/armor/0": [
           "decision:294:global-armor-eligibility"
         ],
         "/talents/0": [
+          "decision:333:focusSkillMastery",
           "decision:272:ghost-sentinel-talent-offers"
         ],
         "/talents/1": [
@@ -43054,7 +44076,7 @@
           },
           {
             "key": "Q",
-            "decision": 277,
+            "decision": 328,
             "id": 16,
             "weapons": [
               "Dagger"
@@ -43062,7 +44084,7 @@
           },
           {
             "key": "Hold Q",
-            "decision": 277,
+            "decision": 328,
             "id": 96,
             "weapons": [
               "Dagger"
@@ -43091,7 +44113,7 @@
             "tap": [
               {
                 "key": "Q",
-                "decision": 277,
+                "decision": 328,
                 "id": 16,
                 "weapons": [
                   "Dagger"
@@ -43101,7 +44123,7 @@
             "hold": [
               {
                 "key": "Hold Q",
-                "decision": 277,
+                "decision": 328,
                 "id": 96,
                 "weapons": [
                   "Dagger"
@@ -46436,7 +47458,8 @@
           "169",
           "171",
           "198",
-          "230"
+          "230",
+          "225"
         ],
         "fallbacks": [
           "77",
@@ -46478,7 +47501,7 @@
           },
           {
             "key": "Q",
-            "decision": 297,
+            "decision": 328,
             "id": 16,
             "weapons": [
               "Dagger"
@@ -46486,7 +47509,7 @@
           },
           {
             "key": "Hold Q",
-            "decision": 297,
+            "decision": 328,
             "id": 96,
             "weapons": [
               "Dagger"
@@ -46509,7 +47532,7 @@
             "tap": [
               {
                 "key": "Q",
-                "decision": 297,
+                "decision": 328,
                 "id": 16,
                 "weapons": [
                   "Dagger"
@@ -46519,7 +47542,7 @@
             "hold": [
               {
                 "key": "Hold Q",
-                "decision": 297,
+                "decision": 328,
                 "id": 96,
                 "weapons": [
                   "Dagger"
@@ -49866,7 +50889,8 @@
           "113",
           "77",
           "91",
-          "99"
+          "99",
+          "225"
         ],
         "fallbacks": [
           "77",
@@ -49886,8 +50910,16 @@
           },
           {
             "key": "Q",
-            "decision": 277,
+            "decision": 328,
             "id": 16,
+            "weapons": [
+              "Dagger"
+            ]
+          },
+          {
+            "key": "Hold Q",
+            "decision": 328,
+            "id": 96,
             "weapons": [
               "Dagger"
             ]
@@ -49915,14 +50947,23 @@
             "tap": [
               {
                 "key": "Q",
-                "decision": 277,
+                "decision": 328,
                 "id": 16,
                 "weapons": [
                   "Dagger"
                 ]
               }
             ],
-            "hold": []
+            "hold": [
+              {
+                "key": "Hold Q",
+                "decision": 328,
+                "id": 96,
+                "weapons": [
+                  "Dagger"
+                ]
+              }
+            ]
           },
           {
             "key": "W",
@@ -50054,6 +51095,13 @@
           }
         ],
         "slotInteractions": [
+          {
+            "key": "Q",
+            "tapSkillId": 16,
+            "holdSkillId": 96,
+            "cooldownPolicy": "independent",
+            "decision": 254
+          },
           {
             "key": "W",
             "tapSkillId": 56,
@@ -66758,6 +67806,14 @@
             "id": 356,
             "talent": 356,
             "decision": 275
+          },
+          {
+            "key": "Hold Q",
+            "id": 96,
+            "weapons": [
+              "Dagger"
+            ],
+            "decision": 328
           }
         ],
         "bar": [
@@ -66769,7 +67825,16 @@
                 "id": 263
               }
             ],
-            "hold": []
+            "hold": [
+              {
+                "key": "Hold Q",
+                "id": 96,
+                "weapons": [
+                  "Dagger"
+                ],
+                "decision": 328
+              }
+            ]
           },
           {
             "key": "W",
@@ -66895,7 +67960,15 @@
             "extraSkillCastRangeFromTalentSpecialization": false
           }
         ],
-        "slotInteractions": [],
+        "slotInteractions": [
+          {
+            "key": "Q",
+            "tapSkillId": 263,
+            "holdSkillId": 96,
+            "cooldownPolicy": "independent",
+            "decision": 254
+          }
+        ],
         "talentOffers": [
           {
             "sourceSkillId": 171,
@@ -84685,9 +85758,9 @@
           "123"
         ],
         "talents": [
+          "217",
           "talent:martial-discipline",
-          "talent:arcane-ritual",
-          "talent:symphonic-reach"
+          "talent:arcane-ritual"
         ],
         "slots": [
           {
@@ -84722,45 +85795,54 @@
           },
           {
             "key": "1",
-            "label": "Offense",
+            "label": "Fighter Core",
             "sequenceName": "songs",
             "sequenceIds": [
+              268,
               269
             ],
-            "decision": 297
+            "decision": 319
           },
           {
             "key": "2",
-            "label": "Recovery",
+            "label": "Sustain",
             "sequenceName": "songs",
             "sequenceIds": [
               265,
               304
             ],
-            "decision": 297
+            "decision": 319
+          },
+          {
+            "key": "Hold 2",
+            "label": "Physical Defense",
+            "sequenceName": "songs",
+            "sequenceIds": [
+              264,
+              266,
+              305
+            ],
+            "decision": 319
           },
           {
             "key": "3",
-            "label": "Defense",
+            "label": "Mage Core",
             "sequenceName": "songs",
             "sequenceIds": [
-              267,
-              270,
-              264,
-              306,
-              308
+              267
             ],
-            "decision": 297
+            "decision": 319
           },
           {
             "key": "4",
-            "label": "Mobility",
+            "label": "Elemental Defense",
             "sequenceName": "songs",
             "sequenceIds": [
-              268,
-              266
+              270,
+              306,
+              308
             ],
-            "decision": 297
+            "decision": 319
           },
           {
             "key": "Hold W",
@@ -84849,12 +85931,13 @@
             "tap": [
               {
                 "key": "1",
-                "label": "Offense",
+                "label": "Fighter Core",
                 "sequenceName": "songs",
                 "sequenceIds": [
+                  268,
                   269
                 ],
-                "decision": 297
+                "decision": 319
               }
             ],
             "hold": []
@@ -84864,32 +85947,40 @@
             "tap": [
               {
                 "key": "2",
-                "label": "Recovery",
+                "label": "Sustain",
                 "sequenceName": "songs",
                 "sequenceIds": [
                   265,
                   304
                 ],
-                "decision": 297
+                "decision": 319
               }
             ],
-            "hold": []
+            "hold": [
+              {
+                "key": "Hold 2",
+                "label": "Physical Defense",
+                "sequenceName": "songs",
+                "sequenceIds": [
+                  264,
+                  266,
+                  305
+                ],
+                "decision": 319
+              }
+            ]
           },
           {
             "key": "3",
             "tap": [
               {
                 "key": "3",
-                "label": "Defense",
+                "label": "Mage Core",
                 "sequenceName": "songs",
                 "sequenceIds": [
-                  267,
-                  270,
-                  264,
-                  306,
-                  308
+                  267
                 ],
-                "decision": 297
+                "decision": 319
               }
             ],
             "hold": []
@@ -84899,13 +85990,14 @@
             "tap": [
               {
                 "key": "4",
-                "label": "Mobility",
+                "label": "Elemental Defense",
                 "sequenceName": "songs",
                 "sequenceIds": [
-                  268,
-                  266
+                  270,
+                  306,
+                  308
                 ],
-                "decision": 297
+                "decision": 319
               }
             ],
             "hold": []
@@ -84991,6 +86083,22 @@
             "key": "D",
             "tapSkillId": 58,
             "holdSkillId": 61,
+            "cooldownPolicy": "independent",
+            "decision": 254
+          },
+          {
+            "key": "2",
+            "tapSkillId": null,
+            "holdSkillId": null,
+            "tapSequenceIds": [
+              265,
+              304
+            ],
+            "holdSequenceIds": [
+              264,
+              266,
+              305
+            ],
             "cooldownPolicy": "independent",
             "decision": 254
           }
@@ -87060,7 +88168,8 @@
           "171",
           "198",
           "230",
-          "123"
+          "123",
+          "225"
         ],
         "fallbacks": [
           "77",
@@ -87077,13 +88186,6 @@
           {
             "key": "Q",
             "id": 263,
-            "weapons": [
-              "Dagger"
-            ]
-          },
-          {
-            "key": "W",
-            "id": 30,
             "weapons": [
               "Dagger"
             ]
@@ -87128,6 +88230,35 @@
             "key": "Hold E",
             "decision": 297,
             "id": 412
+          },
+          {
+            "key": "Hold Q",
+            "id": 96,
+            "weapons": [
+              "Dagger"
+            ],
+            "decision": 328
+          },
+          {
+            "key": "4",
+            "decision": 327,
+            "id": 410,
+            "weapons": [
+              "Dagger"
+            ]
+          },
+          {
+            "key": "W",
+            "decision": 329,
+            "id": 30,
+            "weapons": [
+              "Dagger"
+            ]
+          },
+          {
+            "key": "Hold W",
+            "decision": 329,
+            "id": 102
           }
         ],
         "bar": [
@@ -87142,20 +88273,36 @@
                 ]
               }
             ],
-            "hold": []
+            "hold": [
+              {
+                "key": "Hold Q",
+                "id": 96,
+                "weapons": [
+                  "Dagger"
+                ],
+                "decision": 328
+              }
+            ]
           },
           {
             "key": "W",
             "tap": [
               {
                 "key": "W",
+                "decision": 329,
                 "id": 30,
                 "weapons": [
                   "Dagger"
                 ]
               }
             ],
-            "hold": []
+            "hold": [
+              {
+                "key": "Hold W",
+                "decision": 329,
+                "id": 102
+              }
+            ]
           },
           {
             "key": "E",
@@ -87237,7 +88384,16 @@
           },
           {
             "key": "4",
-            "tap": [],
+            "tap": [
+              {
+                "key": "4",
+                "decision": 327,
+                "id": 410,
+                "weapons": [
+                  "Dagger"
+                ]
+              }
+            ],
             "hold": []
           }
         ],
@@ -87304,6 +88460,13 @@
         ],
         "slotInteractions": [
           {
+            "key": "Q",
+            "tapSkillId": 263,
+            "holdSkillId": 96,
+            "cooldownPolicy": "independent",
+            "decision": 254
+          },
+          {
             "key": "D",
             "tapSkillId": 58,
             "holdSkillId": 12,
@@ -87314,6 +88477,13 @@
             "key": "E",
             "tapSkillId": 321,
             "holdSkillId": 412,
+            "cooldownPolicy": "independent",
+            "decision": 254
+          },
+          {
+            "key": "W",
+            "tapSkillId": 30,
+            "holdSkillId": 102,
             "cooldownPolicy": "independent",
             "decision": 254
           }
@@ -89310,7 +90480,8 @@
           "123",
           "303",
           "415",
-          "416"
+          "416",
+          "225"
         ],
         "fallbacks": [
           "77",
@@ -104303,7 +105474,8 @@
           "113",
           "77",
           "91",
-          "99"
+          "99",
+          "225"
         ],
         "fallbacks": [
           "77",
@@ -104347,6 +105519,22 @@
             "weapons": [
               "Dagger"
             ]
+          },
+          {
+            "key": "Hold Q",
+            "id": 96,
+            "weapons": [
+              "Dagger"
+            ],
+            "decision": 328
+          },
+          {
+            "key": "4",
+            "decision": 327,
+            "id": 410,
+            "weapons": [
+              "Dagger"
+            ]
           }
         ],
         "bar": [
@@ -104361,7 +105549,16 @@
                 ]
               }
             ],
-            "hold": []
+            "hold": [
+              {
+                "key": "Hold Q",
+                "id": 96,
+                "weapons": [
+                  "Dagger"
+                ],
+                "decision": 328
+              }
+            ]
           },
           {
             "key": "W",
@@ -104432,7 +105629,16 @@
           },
           {
             "key": "4",
-            "tap": [],
+            "tap": [
+              {
+                "key": "4",
+                "decision": 327,
+                "id": 410,
+                "weapons": [
+                  "Dagger"
+                ]
+              }
+            ],
             "hold": []
           }
         ],
@@ -104498,6 +105704,13 @@
           }
         ],
         "slotInteractions": [
+          {
+            "key": "Q",
+            "tapSkillId": 263,
+            "holdSkillId": 96,
+            "cooldownPolicy": "independent",
+            "decision": 254
+          },
           {
             "key": "D",
             "tapSkillId": 122,
@@ -106715,7 +107928,8 @@
           "91",
           "99",
           "303",
-          "415"
+          "415",
+          "225"
         ],
         "fallbacks": [
           "77",
@@ -128338,7 +129552,25 @@
             "key": "3",
             "id": 356,
             "talent": 356,
-            "decision": 275
+            "decision": 275,
+            "exclusiveBuffGroup": "focus"
+          },
+          {
+            "key": "Hold Q",
+            "id": 96,
+            "weapons": [
+              "Dagger"
+            ],
+            "decision": 328
+          },
+          {
+            "key": "4",
+            "decision": 332,
+            "id": 357,
+            "weapons": [
+              "Dagger"
+            ],
+            "exclusiveBuffGroup": "focus"
           }
         ],
         "bar": [
@@ -128350,7 +129582,16 @@
                 "id": 344
               }
             ],
-            "hold": []
+            "hold": [
+              {
+                "key": "Hold Q",
+                "id": 96,
+                "weapons": [
+                  "Dagger"
+                ],
+                "decision": 328
+              }
+            ]
           },
           {
             "key": "W",
@@ -128409,14 +129650,25 @@
                 "key": "3",
                 "id": 356,
                 "talent": 356,
-                "decision": 275
+                "decision": 275,
+                "exclusiveBuffGroup": "focus"
               }
             ],
             "hold": []
           },
           {
             "key": "4",
-            "tap": [],
+            "tap": [
+              {
+                "key": "4",
+                "decision": 332,
+                "id": 357,
+                "weapons": [
+                  "Dagger"
+                ],
+                "exclusiveBuffGroup": "focus"
+              }
+            ],
             "hold": []
           }
         ],
@@ -128481,7 +129733,15 @@
             "extraSkillCastRangeFromTalentSpecialization": false
           }
         ],
-        "slotInteractions": [],
+        "slotInteractions": [
+          {
+            "key": "Q",
+            "tapSkillId": 344,
+            "holdSkillId": 96,
+            "cooldownPolicy": "independent",
+            "decision": 254
+          }
+        ],
         "talentOffers": [
           {
             "sourceSkillId": 171,
@@ -129840,7 +131100,7 @@
         ],
         "talents": [
           "428",
-          "217",
+          "talent:elven-blade-discipline",
           "talent:silent-verse"
         ],
         "slots": [
@@ -129872,11 +131132,6 @@
           {
             "key": "E",
             "decision": 297,
-            "id": 98
-          },
-          {
-            "key": "Hold E",
-            "decision": 297,
             "id": 407
           },
           {
@@ -129886,48 +131141,57 @@
           },
           {
             "key": "1",
-            "label": "Offense",
-            "sequenceName": "songs",
-            "sequenceIds": [
-              269,
-              364
-            ],
-            "decision": 297
-          },
-          {
-            "key": "2",
-            "label": "Recovery",
-            "sequenceName": "songs",
-            "sequenceIds": [
-              265,
-              304,
-              349,
-              363
-            ],
-            "decision": 297
-          },
-          {
-            "key": "3",
-            "label": "Defense",
-            "sequenceName": "songs",
-            "sequenceIds": [
-              267,
-              270,
-              264,
-              306,
-              308
-            ],
-            "decision": 297
-          },
-          {
-            "key": "4",
-            "label": "Mobility",
+            "label": "Fighter Core",
             "sequenceName": "songs",
             "sequenceIds": [
               268,
-              266
+              269,
+              364
             ],
-            "decision": 297
+            "decision": 319
+          },
+          {
+            "key": "2",
+            "label": "Sustain",
+            "sequenceName": "songs",
+            "sequenceIds": [
+              265,
+              304
+            ],
+            "decision": 319
+          },
+          {
+            "key": "Hold 2",
+            "label": "Physical Defense",
+            "sequenceName": "songs",
+            "sequenceIds": [
+              264,
+              266,
+              305
+            ],
+            "decision": 319
+          },
+          {
+            "key": "3",
+            "label": "Mage Core",
+            "sequenceName": "songs",
+            "sequenceIds": [
+              267,
+              349,
+              363
+            ],
+            "decision": 319
+          },
+          {
+            "key": "4",
+            "label": "Elemental Defense",
+            "sequenceName": "songs",
+            "sequenceIds": [
+              270,
+              306,
+              308
+            ],
+            "decision": 319
           },
           {
             "key": "Hold W",
@@ -129984,16 +131248,10 @@
               {
                 "key": "E",
                 "decision": 297,
-                "id": 98
-              }
-            ],
-            "hold": [
-              {
-                "key": "Hold E",
-                "decision": 297,
                 "id": 407
               }
-            ]
+            ],
+            "hold": []
           },
           {
             "key": "D",
@@ -130028,13 +131286,14 @@
             "tap": [
               {
                 "key": "1",
-                "label": "Offense",
+                "label": "Fighter Core",
                 "sequenceName": "songs",
                 "sequenceIds": [
+                  268,
                   269,
                   364
                 ],
-                "decision": 297
+                "decision": 319
               }
             ],
             "hold": []
@@ -130044,34 +131303,42 @@
             "tap": [
               {
                 "key": "2",
-                "label": "Recovery",
+                "label": "Sustain",
                 "sequenceName": "songs",
                 "sequenceIds": [
                   265,
-                  304,
-                  349,
-                  363
+                  304
                 ],
-                "decision": 297
+                "decision": 319
               }
             ],
-            "hold": []
+            "hold": [
+              {
+                "key": "Hold 2",
+                "label": "Physical Defense",
+                "sequenceName": "songs",
+                "sequenceIds": [
+                  264,
+                  266,
+                  305
+                ],
+                "decision": 319
+              }
+            ]
           },
           {
             "key": "3",
             "tap": [
               {
                 "key": "3",
-                "label": "Defense",
+                "label": "Mage Core",
                 "sequenceName": "songs",
                 "sequenceIds": [
                   267,
-                  270,
-                  264,
-                  306,
-                  308
+                  349,
+                  363
                 ],
-                "decision": 297
+                "decision": 319
               }
             ],
             "hold": []
@@ -130081,16 +131348,25 @@
             "tap": [
               {
                 "key": "4",
-                "label": "Mobility",
+                "label": "Elemental Defense",
                 "sequenceName": "songs",
                 "sequenceIds": [
-                  268,
-                  266
+                  270,
+                  306,
+                  308
                 ],
-                "decision": 297
+                "decision": 319
               }
             ],
             "hold": []
+          }
+        ],
+        "evolutions": [
+          {
+            "fromSkillId": 98,
+            "toSkillId": 407,
+            "decision": 320,
+            "component": "physical damage and speed debuffs"
           }
         ],
         "selectionConstraints": [
@@ -130177,9 +131453,18 @@
             "decision": 254
           },
           {
-            "key": "E",
-            "tapSkillId": 98,
-            "holdSkillId": 407,
+            "key": "2",
+            "tapSkillId": null,
+            "holdSkillId": null,
+            "tapSequenceIds": [
+              265,
+              304
+            ],
+            "holdSequenceIds": [
+              264,
+              266,
+              305
+            ],
             "cooldownPolicy": "independent",
             "decision": 254
           }
@@ -130303,7 +131588,8 @@
           "123",
           "225",
           "328",
-          "432"
+          "432",
+          "330"
         ],
         "fallbacks": [
           "77",
@@ -130317,13 +131603,6 @@
           "225"
         ],
         "slots": [
-          {
-            "key": "W",
-            "id": 30,
-            "weapons": [
-              "Dagger"
-            ]
-          },
           {
             "key": "1",
             "decision": 297,
@@ -130353,14 +131632,6 @@
             "id": 412
           },
           {
-            "key": "4",
-            "decision": 297,
-            "id": 355,
-            "weapons": [
-              "Dagger"
-            ]
-          },
-          {
             "key": "Q",
             "decision": 297,
             "id": 344,
@@ -130385,6 +131656,45 @@
             "weapons": [
               "Dagger"
             ]
+          },
+          {
+            "key": "Hold Q",
+            "id": 96,
+            "weapons": [
+              "Dagger"
+            ],
+            "decision": 328
+          },
+          {
+            "key": "4",
+            "decision": 332,
+            "id": 355,
+            "weapons": [
+              "Dagger"
+            ],
+            "exclusiveBuffGroup": "focus"
+          },
+          {
+            "key": "Hold 4",
+            "decision": 332,
+            "id": 356,
+            "weapons": [
+              "Dagger"
+            ],
+            "exclusiveBuffGroup": "focus"
+          },
+          {
+            "key": "W",
+            "decision": 329,
+            "id": 30,
+            "weapons": [
+              "Dagger"
+            ]
+          },
+          {
+            "key": "Hold W",
+            "decision": 329,
+            "id": 102
           }
         ],
         "bar": [
@@ -130400,20 +131710,36 @@
                 ]
               }
             ],
-            "hold": []
+            "hold": [
+              {
+                "key": "Hold Q",
+                "id": 96,
+                "weapons": [
+                  "Dagger"
+                ],
+                "decision": 328
+              }
+            ]
           },
           {
             "key": "W",
             "tap": [
               {
                 "key": "W",
+                "decision": 329,
                 "id": 30,
                 "weapons": [
                   "Dagger"
                 ]
               }
             ],
-            "hold": []
+            "hold": [
+              {
+                "key": "Hold W",
+                "decision": 329,
+                "id": 102
+              }
+            ]
           },
           {
             "key": "E",
@@ -130504,14 +131830,32 @@
             "tap": [
               {
                 "key": "4",
-                "decision": 297,
+                "decision": 332,
                 "id": 355,
                 "weapons": [
                   "Dagger"
-                ]
+                ],
+                "exclusiveBuffGroup": "focus"
               }
             ],
-            "hold": []
+            "hold": [
+              {
+                "key": "Hold 4",
+                "decision": 332,
+                "id": 356,
+                "weapons": [
+                  "Dagger"
+                ],
+                "exclusiveBuffGroup": "focus"
+              }
+            ]
+          }
+        ],
+        "evolutions": [
+          {
+            "fromSkillId": 410,
+            "toSkillId": 355,
+            "decision": 327
           }
         ],
         "selectionConstraints": [
@@ -130584,9 +131928,30 @@
             "decision": 254
           },
           {
+            "key": "Q",
+            "tapSkillId": 344,
+            "holdSkillId": 96,
+            "cooldownPolicy": "independent",
+            "decision": 254
+          },
+          {
             "key": "D",
             "tapSkillId": 58,
             "holdSkillId": 358,
+            "cooldownPolicy": "independent",
+            "decision": 254
+          },
+          {
+            "key": "4",
+            "tapSkillId": 355,
+            "holdSkillId": 356,
+            "cooldownPolicy": "independent",
+            "decision": 254
+          },
+          {
+            "key": "W",
+            "tapSkillId": 30,
+            "holdSkillId": 102,
             "cooldownPolicy": "independent",
             "decision": 254
           }
@@ -130701,6 +132066,7 @@
           "225",
           "328",
           "431",
+          "330",
           "303",
           "415",
           "416"
@@ -132522,7 +133888,10 @@
           "113",
           "77",
           "91",
-          "99"
+          "99",
+          "225",
+          "330",
+          "328"
         ],
         "fallbacks": [
           "77",
@@ -132573,6 +133942,32 @@
             "weapons": [
               "Dagger"
             ]
+          },
+          {
+            "key": "Hold Q",
+            "id": 96,
+            "weapons": [
+              "Dagger"
+            ],
+            "decision": 328
+          },
+          {
+            "key": "4",
+            "decision": 332,
+            "id": 355,
+            "weapons": [
+              "Dagger"
+            ],
+            "exclusiveBuffGroup": "focus"
+          },
+          {
+            "key": "Hold 4",
+            "decision": 332,
+            "id": 357,
+            "weapons": [
+              "Dagger"
+            ],
+            "exclusiveBuffGroup": "focus"
           }
         ],
         "bar": [
@@ -132587,7 +133982,16 @@
                 ]
               }
             ],
-            "hold": []
+            "hold": [
+              {
+                "key": "Hold Q",
+                "id": 96,
+                "weapons": [
+                  "Dagger"
+                ],
+                "decision": 328
+              }
+            ]
           },
           {
             "key": "W",
@@ -132666,8 +134070,35 @@
           },
           {
             "key": "4",
-            "tap": [],
-            "hold": []
+            "tap": [
+              {
+                "key": "4",
+                "decision": 332,
+                "id": 355,
+                "weapons": [
+                  "Dagger"
+                ],
+                "exclusiveBuffGroup": "focus"
+              }
+            ],
+            "hold": [
+              {
+                "key": "Hold 4",
+                "decision": 332,
+                "id": 357,
+                "weapons": [
+                  "Dagger"
+                ],
+                "exclusiveBuffGroup": "focus"
+              }
+            ]
+          }
+        ],
+        "evolutions": [
+          {
+            "fromSkillId": 410,
+            "toSkillId": 355,
+            "decision": 327
           }
         ],
         "selectionConstraints": [
@@ -132733,9 +134164,23 @@
         ],
         "slotInteractions": [
           {
+            "key": "Q",
+            "tapSkillId": 344,
+            "holdSkillId": 96,
+            "cooldownPolicy": "independent",
+            "decision": 254
+          },
+          {
             "key": "D",
             "tapSkillId": 122,
             "holdSkillId": 358,
+            "cooldownPolicy": "independent",
+            "decision": 254
+          },
+          {
+            "key": "4",
+            "tapSkillId": 355,
+            "holdSkillId": 357,
             "cooldownPolicy": "independent",
             "decision": 254
           }
@@ -132851,7 +134296,10 @@
           "91",
           "99",
           "303",
-          "415"
+          "415",
+          "225",
+          "330",
+          "328"
         ],
         "fallbacks": [
           "77",
@@ -137930,14 +139378,6 @@
           "canonicalRef": "archer-design.json#darkOverrides.ghostSentinel.fatalCounterMastery"
         }
       },
-      "talent:symphonic-reach": {
-        "name": "Symphonic Reach",
-        "design": {
-          "designKey": "talent:symphonic-reach",
-          "name": "Symphonic Reach",
-          "kind": "Sword Symphony area specialization"
-        }
-      },
       "talent:touch-of-life-mastery": {
         "name": "Touch of Life Mastery",
         "design": {
@@ -137953,12 +139393,29 @@
           "decision": 318
         }
       },
+      "talent:elven-blade-discipline": {
+        "name": "Blade Discipline",
+        "design": {
+          "designKey": "talent:elven-blade-discipline",
+          "name": "Blade Discipline",
+          "kind": "Personal sword/blunt attack speed",
+          "weapons": [
+            "Sword",
+            "Blunt"
+          ],
+          "attackSpeedMultiplier": 1.1,
+          "decision": 323
+        }
+      },
       "talent:silent-verse": {
         "name": "Silent Verse",
         "design": {
           "designKey": "talent:silent-verse",
           "name": "Silent Verse",
-          "kind": "Reduces only the MP cost of Song of Silence"
+          "kind": "Song of Silence cooldown specialization",
+          "sourceSkillId": 437,
+          "reuseMultiplier": 0.75,
+          "decision": 323
         }
       }
     },
@@ -143222,6 +144679,347 @@
         "unstartedSegmentMpCost": 0,
         "unstartedSegmentEffectApplied": false,
         "laterSegmentsAttempted": false
+      }
+    },
+    "elfReview": {
+      "starter": {
+        "decision": 308,
+        "classId": 18,
+        "sourceId": 58,
+        "originalEffectCostCastAndRankEligibility": true
+      },
+      "knightExclusions": {
+        "decisions": [
+          310,
+          313,
+          315
+        ],
+        "classIds": [
+          19,
+          20,
+          21,
+          99,
+          100
+        ],
+        "charm": 15,
+        "templeLineOnly": [
+          107,
+          197
+        ],
+        "charmScoutReviewPending": false
+      },
+      "arrest": {
+        "decision": 314,
+        "classIds": [
+          20,
+          99
+        ],
+        "binding": "4",
+        "sourceId": 402,
+        "retainsEntangle": true
+      },
+      "reviewedTankTalentTiers": {
+        "decision": 315,
+        "classId": 20,
+        "sourceIds": [
+          153,
+          217,
+          291
+        ]
+      },
+      "reviewStatus": "Joint starter, knight, singer and dagger review complete; archer closure delegated explicitly. Numerical balance and runtime validation remain separate.",
+      "songGroupsReview": {
+        "decision": 319,
+        "groupRef": "elven-fighter-design.json#songGroups",
+        "vengeanceReflectMultiplier": 0.2,
+        "vengeanceDurationSeconds": 120,
+        "independentTapHold": true
+      },
+      "symphonyEvolution": {
+        "decision": 320,
+        "classId": 100,
+        "fromSkillId": 98,
+        "toSkillId": 407,
+        "binding": "E",
+        "level": 30,
+        "components": [
+          "physical area damage",
+          "movement speed debuff",
+          "attack speed debuff",
+          "cast speed debuff"
+        ],
+        "singleCast": true,
+        "numericBalancePending": true
+      },
+      "holyBladeExclusion": {
+        "decision": 321,
+        "excluded": [
+          196
+        ]
+      },
+      "singer25": {
+        "decision": 322,
+        "classId": 21,
+        "talents": [
+          217,
+          "talent:martial-discipline",
+          "talent:arcane-ritual"
+        ],
+        "sourceContributionMultiplier": 2,
+        "customValuesPending": true
+      },
+      "muse35": {
+        "decision": 323,
+        "classId": 100,
+        "innerRhythmNaturalCostMultiplier": 0.9,
+        "innerRhythmSelectedCostMultiplier": 0.8,
+        "bladeDisciplineAttackSpeedMultiplier": 1.1,
+        "weapons": [
+          "Sword",
+          "Blunt"
+        ],
+        "silentVerseReuseMultiplier": 0.75
+      },
+      "scoutCharmExclusion": {
+        "decision": 324,
+        "excluded": [
+          15
+        ]
+      },
+      "acrobaticMove": {
+        "decision": 325,
+        "naturalAdditions": [
+          225
+        ],
+        "classIds": [
+          22,
+          23,
+          24,
+          101,
+          102,
+          35,
+          36,
+          37,
+          108,
+          109
+        ],
+        "flatEvasionByRank": [
+          4,
+          5,
+          6
+        ],
+        "requiresVoluntaryRunningDisplacement": true
+      },
+      "scout15": {
+        "decision": 326,
+        "classId": 22,
+        "talents": [
+          256,
+          312,
+          169
+        ],
+        "sharedOfferRef": "fighter-composition.json#offerGroups.rogue15"
+      },
+      "mortalStrikeEvolution": {
+        "decision": 327,
+        "secondClassIds": [
+          23,
+          36
+        ],
+        "thirdClassIds": [
+          101,
+          108
+        ],
+        "fromSkillId": 410,
+        "toSkillId": 355,
+        "binding": "4",
+        "weapons": [
+          "Dagger"
+        ],
+        "mortalStrikeMagnitudePending": true,
+        "focusDeath": {
+          "blowRate": 1.6,
+          "criticalRate": 0.7,
+          "frontCriticalDamage": 0.7,
+          "rearCriticalDamage": 1.9,
+          "durationSeconds": 120,
+          "reuseSeconds": 120
+        }
+      },
+      "bleed": {
+        "decision": 328,
+        "classIds": [
+          7,
+          22,
+          35,
+          8,
+          23,
+          36,
+          93,
+          101,
+          108
+        ],
+        "binding": "Hold Q",
+        "skillId": 96,
+        "weapons": [
+          "Dagger"
+        ],
+        "ticks": 7,
+        "tickSeconds": 3,
+        "reuseSeconds": 13,
+        "archerCarryover": false
+      },
+      "plainsEntangle": {
+        "decision": 329,
+        "classIds": [
+          23,
+          101
+        ],
+        "bindings": {
+          "W": {
+            "tap": 30,
+            "hold": 102
+          }
+        }
+      },
+      "daggerUtilityExclusion": {
+        "decision": 330,
+        "excluded": [
+          27,
+          51,
+          60,
+          221,
+          296,
+          419
+        ]
+      },
+      "plains25": {
+        "decision": 331,
+        "classId": 23,
+        "talents": [
+          209,
+          171,
+          233
+        ]
+      },
+      "daggerFocusPairs": {
+        "decision": 332,
+        "bindings": {
+          "93": {
+            "4": 357
+          },
+          "101": {
+            "4": {
+              "tap": 355,
+              "hold": 356
+            }
+          },
+          "108": {
+            "4": {
+              "tap": 355,
+              "hold": 357
+            }
+          }
+        },
+        "weapons": [
+          "Dagger"
+        ],
+        "mutuallyExclusiveSourceStackType": "focus",
+        "durationSeconds": 120,
+        "reuseSeconds": 120,
+        "focusChance": {
+          "front": 0.7,
+          "side": 1.3,
+          "rear": 1.6,
+          "stat": "rCrit"
+        },
+        "focusPower": {
+          "front": 0.7,
+          "side": 1.3,
+          "rear": 1.6,
+          "stat": "cAtk"
+        }
+      },
+      "focusSkillMastery": {
+        "decision": 333,
+        "classIds": [
+          92,
+          93,
+          101,
+          102,
+          108,
+          109
+        ],
+        "excluded": [
+          334
+        ],
+        "restoreNatural": [
+          330,
+          328
+        ],
+        "selectedSkillMasteryContributionMultiplier": 2
+      },
+      "windRider35": {
+        "decision": 334,
+        "classId": 101,
+        "dodge": {
+          "binding": "R",
+          "durationSeconds": 5,
+          "sourceReuseSeconds": 600,
+          "physicalSkillEvasionOnly": true
+        },
+        "talents": [
+          330,
+          432,
+          225
+        ],
+        "selectedNaturalContributionMultiplier": 2
+      },
+      "archerClosure": {
+        "decision": 335,
+        "classIds": [
+          24,
+          102
+        ],
+        "rapidFire": {
+          "durationSeconds": 120,
+          "reuseSeconds": 180,
+          "flatPAtkByRank": [
+            62,
+            67,
+            73,
+            78,
+            83,
+            88,
+            94,
+            100
+          ],
+          "attackSpeedMultiplier": 1.2,
+          "bowRangeDelta": -300,
+          "stacksWithNaturalRapidShot": true
+        },
+        "evadeShot": {
+          "power": 2020,
+          "evasion": 6,
+          "durationSeconds": 30,
+          "sourceReuseSeconds": 300
+        },
+        "tier25": [
+          208,
+          171,
+          233
+        ],
+        "tier35": [
+          330,
+          431,
+          225
+        ],
+        "excluded": [
+          24,
+          323,
+          324
+        ],
+        "numericBalancePending": true
       }
     },
     "passiveConversions": {

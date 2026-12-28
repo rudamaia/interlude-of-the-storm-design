@@ -16,13 +16,13 @@ class RogueControlTests(unittest.TestCase):
 
     def test_core_and_partial_bleed_deltas_preserve_order_weapons_and_owners(self):
         expected = {
-            7: [('Q', 16, 277, 'Dagger'), ('Hold Q', 96, 277, 'Dagger'),
+            7: [('Q', 16, 328, 'Dagger'), ('Hold Q', 96, 328, 'Dagger'),
                 ('W', 56, 277, 'Bow'), ('Hold W', 101, 277, 'Bow')],
-            35: [('Q', 16, 277, 'Dagger'), ('W', 56, 277, 'Bow'),
+            35: [('Q', 16, 328, 'Dagger'), ('Hold Q',96,328,'Dagger'), ('W', 56, 277, 'Bow'),
                  ('Hold W', 101, 277, 'Bow')],
             22: [('W', 56, 277, 'Bow'), ('Hold W', 101, 277, 'Bow'),
                  ('1', 21, 297, None), ('2', 61, 297, None),
-                 ('Q', 16, 297, 'Dagger'), ('Hold Q', 96, 297, 'Dagger'),
+                 ('Q', 16, 328, 'Dagger'), ('Hold Q', 96, 328, 'Dagger'),
                  ('E', 102, 297, None), ('D', 58, 297, None)],
         }
         for cid, want in expected.items():
@@ -44,7 +44,7 @@ class RogueControlTests(unittest.TestCase):
     def test_rejects_bleed_scope_conflict(self):
         rogue = copy.deepcopy(self.rogue)
         rogue['sharedControls']['extensions']['bleedHoldQ']['eligibleClassIds'].append(35)
-        with self.assertRaisesRegex(ValueError, 'Bleed Hold Q is approved only'):
+        with self.assertRaisesRegex(ValueError, 'Bleed Hold Q is approved for'):
             validate_rogue_controls(rogue, self.source, self.elf)
 
 

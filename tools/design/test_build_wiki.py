@@ -133,7 +133,7 @@ class WikiTests(unittest.TestCase):
             self.assertEqual(q['tap'][0]['weapons'], ['Dagger'])
             self.assertEqual(w['tap'][0]['weapons'], ['Bow'])
             self.assertEqual(w['hold'][0]['weapons'], ['Bow'])
-            self.assertEqual(bool(q['hold']),cid=='7')
+            self.assertEqual(bool(q['hold']),True)
         for cid in ('3','89'):
             self.assertEqual(self.c[cid]['bar'][5]['tap'][0]['id'],317)
             self.assertEqual(self.c[cid]['bar'][6]['tap'][0]['talent'],130)

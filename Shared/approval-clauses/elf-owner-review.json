@@ -1,13 +1,13 @@
 {
   "schemaVersion": 1,
   "status": "owner-approved",
-  "scope": "Joint review of Elven starter and Temple/Eva, with explicitly shared third-tank corrections.",
+  "scope": "Joint Elf Fighter review and explicitly shared corrections.",
   "clauses": [
     {
       "id": "decision:308:elf-starter",
       "decision": 308,
       "approvalKind": "owner_approved",
-      "historyHeading": "Decision 308 \u2014 Elven Fighter starter (owner approved)",
+      "historyHeading": "Decision 308 — Elven Fighter starter (owner approved)",
       "scope": {
         "classIds": [
           18
@@ -52,7 +52,7 @@
       "id": "decision:309:sprint",
       "decision": 309,
       "approvalKind": "owner_approved",
-      "historyHeading": "Decision 309 \u2014 Sprint natural passive (owner approved)",
+      "historyHeading": "Decision 309 — Sprint natural passive (owner approved)",
       "scope": {
         "classIds": [
           19,
@@ -102,7 +102,7 @@
       "id": "decision:310:charm-exclusion",
       "decision": 310,
       "approvalKind": "owner_approved",
-      "historyHeading": "Decision 310 \u2014 Knight Charm exclusion (owner approved)",
+      "historyHeading": "Decision 310 — Knight Charm exclusion (owner approved)",
       "scope": {
         "classIds": [
           19,
@@ -133,7 +133,7 @@
       "id": "decision:311:elf-deflect-arrow",
       "decision": 311,
       "approvalKind": "owner_approved",
-      "historyHeading": "Decision 311 \u2014 Elven Knight level-15 talents and Deflect Arrow (owner approved)",
+      "historyHeading": "Decision 311 — Elven Knight level-15 talents and Deflect Arrow (owner approved)",
       "scope": {
         "classIds": [
           19,
@@ -188,7 +188,7 @@
       "id": "decision:312:spirit-barrier",
       "decision": 312,
       "approvalKind": "owner_approved",
-      "historyHeading": "Decision 312 \u2014 Spirit Barrier natural passive (owner approved)",
+      "historyHeading": "Decision 312 — Spirit Barrier natural passive (owner approved)",
       "scope": {
         "classIds": [
           20,
@@ -236,7 +236,7 @@
       "id": "decision:313:holy-aura-exclusion",
       "decision": 313,
       "approvalKind": "owner_approved",
-      "historyHeading": "Decision 313 \u2014 Holy Aura exclusion (owner approved)",
+      "historyHeading": "Decision 313 — Holy Aura exclusion (owner approved)",
       "scope": {
         "classIds": [
           20,
@@ -263,7 +263,7 @@
       "id": "decision:314:elf-arrest",
       "decision": 314,
       "approvalKind": "owner_approved",
-      "historyHeading": "Decision 314 \u2014 Temple Knight Arrest (owner approved)",
+      "historyHeading": "Decision 314 — Temple Knight Arrest (owner approved)",
       "scope": {
         "classIds": [
           20,
@@ -306,7 +306,7 @@
       "id": "decision:315:temple-talents",
       "decision": 315,
       "approvalKind": "owner_approved",
-      "historyHeading": "Decision 315 \u2014 Temple Knight level-25 talents (owner approved)",
+      "historyHeading": "Decision 315 — Temple Knight level-25 talents (owner approved)",
       "scope": {
         "classIds": [
           20,
@@ -351,7 +351,7 @@
       "id": "decision:316:vengeance-restoration",
       "decision": 316,
       "approvalKind": "owner_approved",
-      "historyHeading": "Decision 316 \u2014 Vengeance restored to all original third-job tanks (owner approved)",
+      "historyHeading": "Decision 316 — Vengeance restored to all original third-job tanks (owner approved)",
       "scope": {
         "classIds": [
           90,
@@ -399,7 +399,7 @@
       "id": "decision:317:fortitude",
       "decision": 317,
       "approvalKind": "owner_approved",
-      "historyHeading": "Decision 317 \u2014 Fortitude natural passive (owner approved)",
+      "historyHeading": "Decision 317 — Fortitude natural passive (owner approved)",
       "scope": {
         "classIds": [
           90,
@@ -438,7 +438,7 @@
       "id": "decision:318:eva-talents",
       "decision": 318,
       "approvalKind": "owner_approved",
-      "historyHeading": "Decision 318 \u2014 Eva's Templar level-35 talents (owner approved)",
+      "historyHeading": "Decision 318 — Eva's Templar level-35 talents (owner approved)",
       "scope": {
         "classIds": [
           99
@@ -475,6 +475,787 @@
           "designTalentIds": [
             "talent:cubic-mastery",
             "talent:touch-of-life-mastery"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "decision:319:songGroupsReview",
+      "decision": 319,
+      "approvalKind": "owner_approved",
+      "historyHeading": "Decision 319 — Elven song groups (owner approved)",
+      "scope": {
+        "classIds": [
+          21,
+          100
+        ],
+        "sourceSkillIds": [
+          264,
+          265,
+          266,
+          267,
+          268,
+          269,
+          270,
+          304,
+          305,
+          306,
+          308,
+          349,
+          363,
+          364
+        ]
+      },
+      "targets": [
+        {
+          "path": "Shared/elven-fighter-design.json",
+          "pointer": "/ownerReview/songGroupsReview",
+          "fields": [
+            "/groupRef",
+            "/vengeanceReflectMultiplier",
+            "/vengeanceDurationSeconds",
+            "/independentTapHold"
+          ]
+        }
+      ],
+      "supersedes": [],
+      "resolvedOutputs": [
+        {
+          "pointerPattern": "/slots/*/sequenceIds/*",
+          "sourceSkillIds": [
+            264,
+            265,
+            266,
+            267,
+            268,
+            269,
+            270,
+            304,
+            305,
+            306,
+            308,
+            349,
+            363,
+            364
+          ]
+        }
+      ]
+    },
+    {
+      "id": "decision:320:symphonyEvolution",
+      "decision": 320,
+      "approvalKind": "owner_approved",
+      "historyHeading": "Decision 320 — Psycho Symphony evolution (owner approved)",
+      "scope": {
+        "classIds": [
+          21,
+          100
+        ],
+        "sourceSkillIds": [
+          98,
+          407
+        ]
+      },
+      "targets": [
+        {
+          "path": "Shared/elven-fighter-design.json",
+          "pointer": "/ownerReview/symphonyEvolution",
+          "fields": [
+            "/classId",
+            "/fromSkillId",
+            "/toSkillId",
+            "/binding",
+            "/level",
+            "/components",
+            "/singleCast",
+            "/numericBalancePending"
+          ]
+        }
+      ],
+      "supersedes": [],
+      "resolvedOutputs": [
+        {
+          "pointerPattern": "/slots/*/id",
+          "sourceSkillIds": [
+            98,
+            407
+          ]
+        }
+      ]
+    },
+    {
+      "id": "decision:321:holyBladeExclusion",
+      "decision": 321,
+      "approvalKind": "owner_approved",
+      "historyHeading": "Decision 321 — Exclude Holy Blade (owner approved)",
+      "scope": {
+        "classIds": [
+          21,
+          100
+        ],
+        "sourceSkillIds": [
+          196
+        ]
+      },
+      "targets": [
+        {
+          "path": "Shared/elven-fighter-design.json",
+          "pointer": "/ownerReview/holyBladeExclusion",
+          "fields": [
+            "/excluded"
+          ]
+        }
+      ],
+      "supersedes": [],
+      "resolvedOutputs": [],
+      "projectionNote": "Explicit source-only exclusion; absence of the action is validated by scoped regression tests."
+    },
+    {
+      "id": "decision:322:singer25",
+      "decision": 322,
+      "approvalKind": "owner_approved",
+      "historyHeading": "Decision 322 — Swordsinger level 25 talents (owner approved)",
+      "scope": {
+        "classIds": [
+          21,
+          100
+        ],
+        "sourceSkillIds": [
+          217
+        ],
+        "designTalentIds": [
+          "talent:martial-discipline",
+          "talent:arcane-ritual"
+        ]
+      },
+      "targets": [
+        {
+          "path": "Shared/elven-fighter-design.json",
+          "pointer": "/ownerReview/singer25",
+          "fields": [
+            "/classId",
+            "/talents",
+            "/sourceContributionMultiplier",
+            "/customValuesPending"
+          ]
+        }
+      ],
+      "supersedes": [],
+      "resolvedOutputs": [
+        {
+          "pointerPattern": "/talents/*",
+          "sourceSkillIds": [
+            217
+          ]
+        },
+        {
+          "pointerPattern": "/talents/*",
+          "entityType": "design-talent",
+          "designTalentIds": [
+            "talent:martial-discipline",
+            "talent:arcane-ritual"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "decision:323:muse35",
+      "decision": 323,
+      "approvalKind": "owner_approved",
+      "historyHeading": "Decision 323 — Sword Muse level 35 talents (owner approved)",
+      "scope": {
+        "classIds": [
+          100
+        ],
+        "sourceSkillIds": [
+          428,
+          437
+        ],
+        "designTalentIds": [
+          "talent:elven-blade-discipline",
+          "talent:silent-verse"
+        ]
+      },
+      "targets": [
+        {
+          "path": "Shared/elven-fighter-design.json",
+          "pointer": "/ownerReview/muse35",
+          "fields": [
+            "/classId",
+            "/innerRhythmNaturalCostMultiplier",
+            "/innerRhythmSelectedCostMultiplier",
+            "/bladeDisciplineAttackSpeedMultiplier",
+            "/weapons",
+            "/silentVerseReuseMultiplier"
+          ]
+        }
+      ],
+      "supersedes": [],
+      "resolvedOutputs": [
+        {
+          "pointerPattern": "/talents/*",
+          "sourceSkillIds": [
+            428,
+            437
+          ]
+        },
+        {
+          "pointerPattern": "/talents/*",
+          "entityType": "design-talent",
+          "designTalentIds": [
+            "talent:elven-blade-discipline",
+            "talent:silent-verse"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "decision:324:scoutCharmExclusion",
+      "decision": 324,
+      "approvalKind": "owner_approved",
+      "historyHeading": "Decision 324 — Exclude Charm from Scout line (owner approved)",
+      "scope": {
+        "classIds": [
+          22,
+          23,
+          24,
+          101,
+          102
+        ],
+        "sourceSkillIds": [
+          15
+        ]
+      },
+      "targets": [
+        {
+          "path": "Shared/elven-fighter-design.json",
+          "pointer": "/ownerReview/scoutCharmExclusion",
+          "fields": [
+            "/excluded"
+          ]
+        }
+      ],
+      "supersedes": [],
+      "resolvedOutputs": [],
+      "projectionNote": "Explicit source-only exclusion; absence of the action is validated by scoped regression tests."
+    },
+    {
+      "id": "decision:325:acrobaticMove",
+      "decision": 325,
+      "approvalKind": "owner_approved",
+      "historyHeading": "Decision 325 — Restore Acrobatic Move (owner approved)",
+      "scope": {
+        "classIds": [
+          22,
+          23,
+          24,
+          101,
+          102,
+          35,
+          36,
+          37,
+          108,
+          109
+        ],
+        "sourceSkillIds": [
+          225
+        ]
+      },
+      "targets": [
+        {
+          "path": "Shared/elven-fighter-design.json",
+          "pointer": "/ownerReview/acrobaticMove",
+          "fields": [
+            "/naturalAdditions",
+            "/classIds",
+            "/flatEvasionByRank",
+            "/requiresVoluntaryRunningDisplacement"
+          ]
+        }
+      ],
+      "supersedes": [],
+      "resolvedOutputs": [
+        {
+          "pointerPattern": "/natural/*",
+          "sourceSkillIds": [
+            225
+          ]
+        }
+      ]
+    },
+    {
+      "id": "decision:326:scout15",
+      "decision": 326,
+      "approvalKind": "owner_approved",
+      "historyHeading": "Decision 326 — Elven Scout level 15 talents (owner approved)",
+      "scope": {
+        "classIds": [
+          22
+        ],
+        "sourceSkillIds": [
+          256,
+          312,
+          169
+        ]
+      },
+      "targets": [
+        {
+          "path": "Shared/elven-fighter-design.json",
+          "pointer": "/ownerReview/scout15",
+          "fields": [
+            "/classId",
+            "/talents",
+            "/sharedOfferRef"
+          ]
+        }
+      ],
+      "supersedes": [],
+      "resolvedOutputs": [
+        {
+          "pointerPattern": "/talents/*",
+          "sourceSkillIds": [
+            256,
+            312,
+            169
+          ]
+        }
+      ]
+    },
+    {
+      "id": "decision:327:mortalStrikeEvolution",
+      "decision": 327,
+      "approvalKind": "owner_approved",
+      "historyHeading": "Decision 327 — Mortal Strike and Focus Death (owner approved)",
+      "scope": {
+        "classIds": [
+          23,
+          36,
+          101,
+          108
+        ],
+        "sourceSkillIds": [
+          410,
+          355
+        ]
+      },
+      "targets": [
+        {
+          "path": "Shared/elven-fighter-design.json",
+          "pointer": "/ownerReview/mortalStrikeEvolution",
+          "fields": [
+            "/secondClassIds",
+            "/thirdClassIds",
+            "/fromSkillId",
+            "/toSkillId",
+            "/binding",
+            "/weapons",
+            "/mortalStrikeMagnitudePending",
+            "/focusDeath"
+          ]
+        }
+      ],
+      "supersedes": [],
+      "resolvedOutputs": [
+        {
+          "pointerPattern": "/slots/*/id",
+          "sourceSkillIds": [
+            410,
+            355
+          ]
+        }
+      ]
+    },
+    {
+      "id": "decision:328:bleed",
+      "decision": 328,
+      "approvalKind": "owner_approved",
+      "historyHeading": "Decision 328 — Bleed continuity across daggers (owner approved)",
+      "scope": {
+        "classIds": [
+          7,
+          22,
+          35,
+          8,
+          23,
+          36,
+          93,
+          101,
+          108
+        ],
+        "sourceSkillIds": [
+          96
+        ]
+      },
+      "targets": [
+        {
+          "path": "Shared/elven-fighter-design.json",
+          "pointer": "/ownerReview/bleed",
+          "fields": [
+            "/classIds",
+            "/binding",
+            "/skillId",
+            "/weapons",
+            "/ticks",
+            "/tickSeconds",
+            "/reuseSeconds",
+            "/archerCarryover"
+          ]
+        }
+      ],
+      "supersedes": [],
+      "resolvedOutputs": [
+        {
+          "pointerPattern": "/slots/*/id",
+          "sourceSkillIds": [
+            96
+          ]
+        }
+      ]
+    },
+    {
+      "id": "decision:329:plainsEntangle",
+      "decision": 329,
+      "approvalKind": "owner_approved",
+      "historyHeading": "Decision 329 — Plains Walker Entangle (owner approved)",
+      "scope": {
+        "classIds": [
+          23,
+          101
+        ],
+        "sourceSkillIds": [
+          30,
+          102
+        ]
+      },
+      "targets": [
+        {
+          "path": "Shared/elven-fighter-design.json",
+          "pointer": "/ownerReview/plainsEntangle",
+          "fields": [
+            "/classIds",
+            "/bindings"
+          ]
+        }
+      ],
+      "supersedes": [],
+      "resolvedOutputs": [
+        {
+          "pointerPattern": "/slots/*/id",
+          "sourceSkillIds": [
+            30,
+            102
+          ]
+        }
+      ]
+    },
+    {
+      "id": "decision:330:daggerUtilityExclusion",
+      "decision": 330,
+      "approvalKind": "owner_approved",
+      "historyHeading": "Decision 330 — Exclude MMO-only Elf dagger utility (owner approved)",
+      "scope": {
+        "classIds": [
+          22,
+          23,
+          101
+        ],
+        "sourceSkillIds": [
+          27,
+          51,
+          60,
+          221,
+          296,
+          419
+        ]
+      },
+      "targets": [
+        {
+          "path": "Shared/elven-fighter-design.json",
+          "pointer": "/ownerReview/daggerUtilityExclusion",
+          "fields": [
+            "/excluded"
+          ]
+        }
+      ],
+      "supersedes": [],
+      "resolvedOutputs": [],
+      "projectionNote": "Explicit source-only exclusion; absence of the action is validated by scoped regression tests."
+    },
+    {
+      "id": "decision:331:plains25",
+      "decision": 331,
+      "approvalKind": "owner_approved",
+      "historyHeading": "Decision 331 — Plains Walker level 25 talents (owner approved)",
+      "scope": {
+        "classIds": [
+          23
+        ],
+        "sourceSkillIds": [
+          209,
+          171,
+          233
+        ]
+      },
+      "targets": [
+        {
+          "path": "Shared/elven-fighter-design.json",
+          "pointer": "/ownerReview/plains25",
+          "fields": [
+            "/classId",
+            "/talents"
+          ]
+        }
+      ],
+      "supersedes": [],
+      "resolvedOutputs": [
+        {
+          "pointerPattern": "/talents/*",
+          "sourceSkillIds": [
+            209,
+            171,
+            233
+          ]
+        }
+      ]
+    },
+    {
+      "id": "decision:332:daggerFocusPairs",
+      "decision": 332,
+      "approvalKind": "owner_approved",
+      "historyHeading": "Decision 332 — Third dagger focus pairs (owner approved)",
+      "scope": {
+        "classIds": [
+          93,
+          101,
+          108
+        ],
+        "sourceSkillIds": [
+          355,
+          356,
+          357
+        ]
+      },
+      "targets": [
+        {
+          "path": "Shared/elven-fighter-design.json",
+          "pointer": "/ownerReview/daggerFocusPairs",
+          "fields": [
+            "/bindings",
+            "/weapons",
+            "/mutuallyExclusiveSourceStackType",
+            "/durationSeconds",
+            "/reuseSeconds",
+            "/focusChance",
+            "/focusPower"
+          ]
+        }
+      ],
+      "supersedes": [],
+      "resolvedOutputs": [
+        {
+          "pointerPattern": "/slots/*/id",
+          "sourceSkillIds": [
+            355,
+            356,
+            357
+          ]
+        }
+      ]
+    },
+    {
+      "id": "decision:333:focusSkillMastery",
+      "decision": 333,
+      "approvalKind": "owner_approved",
+      "historyHeading": "Decision 333 — Remove Focus Skill Mastery toggle (owner approved)",
+      "scope": {
+        "classIds": [
+          92,
+          93,
+          101,
+          102,
+          108,
+          109
+        ],
+        "sourceSkillIds": [
+          334,
+          330,
+          328
+        ]
+      },
+      "targets": [
+        {
+          "path": "Shared/elven-fighter-design.json",
+          "pointer": "/ownerReview/focusSkillMastery",
+          "fields": [
+            "/classIds",
+            "/excluded",
+            "/restoreNatural",
+            "/selectedSkillMasteryContributionMultiplier"
+          ]
+        }
+      ],
+      "supersedes": [],
+      "resolvedOutputs": [
+        {
+          "pointerPattern": "/natural/*",
+          "sourceSkillIds": [
+            334,
+            330,
+            328
+          ]
+        },
+        {
+          "pointerPattern": "/talents/*",
+          "sourceSkillIds": [
+            334,
+            330,
+            328
+          ]
+        }
+      ]
+    },
+    {
+      "id": "decision:334:windRider35",
+      "decision": 334,
+      "approvalKind": "owner_approved",
+      "historyHeading": "Decision 334 — Wind Rider Dodge and level 35 talents (owner approved)",
+      "scope": {
+        "classIds": [
+          101
+        ],
+        "sourceSkillIds": [
+          446,
+          330,
+          432,
+          225
+        ]
+      },
+      "targets": [
+        {
+          "path": "Shared/elven-fighter-design.json",
+          "pointer": "/ownerReview/windRider35",
+          "fields": [
+            "/classId",
+            "/dodge",
+            "/talents",
+            "/selectedNaturalContributionMultiplier"
+          ]
+        }
+      ],
+      "supersedes": [],
+      "resolvedOutputs": [
+        {
+          "pointerPattern": "/slots/*/id",
+          "sourceSkillIds": [
+            446,
+            330,
+            432,
+            225
+          ]
+        },
+        {
+          "pointerPattern": "/talents/*",
+          "sourceSkillIds": [
+            446,
+            330,
+            432,
+            225
+          ]
+        }
+      ]
+    },
+    {
+      "id": "decision:335:archerClosure",
+      "decision": 335,
+      "approvalKind": "owner_delegated",
+      "historyHeading": "Decision 335 — Silver Ranger and Moonlight Sentinel closure (owner delegated)",
+      "scope": {
+        "classIds": [
+          24,
+          102
+        ],
+        "sourceSkillIds": [
+          413,
+          369,
+          99,
+          102,
+          354,
+          19,
+          101,
+          343,
+          208,
+          171,
+          233,
+          330,
+          431,
+          225,
+          303,
+          415,
+          416,
+          113
+        ]
+      },
+      "targets": [
+        {
+          "path": "Shared/elven-fighter-design.json",
+          "pointer": "/ownerReview/archerClosure",
+          "fields": [
+            "/classIds",
+            "/rapidFire",
+            "/evadeShot",
+            "/tier25",
+            "/tier35",
+            "/excluded",
+            "/numericBalancePending"
+          ]
+        }
+      ],
+      "supersedes": [],
+      "resolvedOutputs": [
+        {
+          "pointerPattern": "/slots/*/id",
+          "sourceSkillIds": [
+            413,
+            369,
+            99,
+            102,
+            354,
+            19,
+            101,
+            343,
+            208,
+            171,
+            233,
+            330,
+            431,
+            225,
+            303,
+            415,
+            416,
+            113
+          ]
+        },
+        {
+          "pointerPattern": "/talents/*",
+          "sourceSkillIds": [
+            413,
+            369,
+            99,
+            102,
+            354,
+            19,
+            101,
+            343,
+            208,
+            171,
+            233,
+            330,
+            431,
+            225,
+            303,
+            415,
+            416,
+            113
           ]
         }
       ]

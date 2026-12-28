@@ -13,8 +13,8 @@ def validate_rogue_controls(rogue, source, elf):
         raise ValueError('Shared Hold Q Bleed extension is malformed')
     eligible = extension.get('eligibleClassIds')
     decisions = extension.get('decisionByClass')
-    if eligible != [7, 22] or not isinstance(decisions, dict) or set(decisions) != {'7', '22'}:
-        raise ValueError('Bleed Hold Q is approved only for Rogue 7 and Elf 22')
+    if eligible != [7, 22, 35] or not isinstance(decisions, dict) or set(decisions) != {'7', '22', '35'}:
+        raise ValueError('Bleed Hold Q is approved for Rogue 7, Scout 22 and Assassin 35')
     weapons = controls.get('weapons')
     skill_ids = set()
     for value in controls['baseBindings'].values():

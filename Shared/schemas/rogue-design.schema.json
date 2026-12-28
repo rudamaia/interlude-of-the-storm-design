@@ -1637,21 +1637,26 @@
                     "eligibleClassIds": {
                       "const": [
                         7,
-                        22
+                        22,
+                        35
                       ]
                     },
                     "decisionByClass": {
                       "type": "object",
                       "required": [
                         "7",
-                        "22"
+                        "22",
+                        "35"
                       ],
                       "properties": {
                         "7": {
-                          "const": 277
+                          "const": 328
                         },
                         "22": {
-                          "const": 297
+                          "const": 328
+                        },
+                        "35": {
+                          "const": 328
                         }
                       },
                       "additionalProperties": false

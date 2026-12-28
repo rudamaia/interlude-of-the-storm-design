@@ -108,6 +108,8 @@ def apply_tap_hold_cooldown_policy(nodes, rule):
                 'key': key,
                 'tapSkillId': tap.get('id'),
                 'holdSkillId': hold.get('id'),
+                **({'tapSequenceIds': tap['sequenceIds']} if 'sequenceIds' in tap else {}),
+                **({'holdSequenceIds': hold['sequenceIds']} if 'sequenceIds' in hold else {}),
                 'cooldownPolicy': 'independent',
                 'decision': rule['decision'],
             })
@@ -305,7 +307,7 @@ def resolve_design(root):
                 members = [sid for sid in group['members'] if sid in source_levels]
                 if members:
                     slots.append({'key': key, 'label': group['label'], 'sequenceName': 'songs',
-                                  'sequenceIds': sorted(members, key=source_levels.__getitem__), 'decision': decision})
+                                  'sequenceIds': sorted(members, key=source_levels.__getitem__), 'decision': groups.get('decision', decision)})
         c['slots'] = slots
         c['bar'] = group_slots(slots)
     apply_shared_archer_design(nodes, source, archer, slot_override)
@@ -324,6 +326,67 @@ def resolve_design(root):
         c['talents'] = [sid for sid in c['talents'] if sid != str(fortitude['sourceId'])]
         c['slots'] = [s for s in c['slots'] if s.get('id') != fortitude['sourceId']]
         c['bar'] = group_slots(c['slots'])
+    # Explicitly approved cross-lineage corrections, with original acquisition gates.
+    review = elf_design['ownerReview']
+    def source_eligible(cid, sid):
+        return any(row[0] == sid for ancestor in nodes[cid]['ancestry']
+                   for row in source['classes'].get(ancestor, []))
+    for key, field in [('acrobaticMove', 'naturalAdditions'), ('focusSkillMastery', 'restoreNatural')]:
+        rule = review[key]
+        for cid in map(str, rule['classIds']):
+            for sid in rule[field]:
+                if not source_eligible(cid, sid):
+                    raise ValueError(f'Class {cid} missing source acquisition {sid}')
+                if str(sid) not in nodes[cid]['natural']:
+                    nodes[cid]['natural'].append(str(sid))
+    bleed = review['bleed']
+    for cid in map(str, bleed['classIds']):
+        if not source_eligible(cid, bleed['skillId']):
+            raise ValueError(f'Class {cid} missing Bleed acquisition')
+        slots = nodes[cid]['slots']
+        existing = [x for x in slots if x['key'] == bleed['binding']]
+        if existing:
+            if any(x.get('id') != bleed['skillId'] for x in existing):
+                raise ValueError(f'Class {cid} conflicts with approved Bleed gesture')
+            for x in existing:
+                x.update(weapons=bleed['weapons'], decision=bleed['decision'])
+        else:
+            slots.append({'key': bleed['binding'], 'id': bleed['skillId'], 'weapons': bleed['weapons'],
+                          'decision': bleed['decision']})
+    mortal = review['mortalStrikeEvolution']
+    for cid in map(str, mortal['secondClassIds']):
+        if not source_eligible(cid, mortal['fromSkillId']):
+            raise ValueError(f'Class {cid} missing Mortal Strike acquisition')
+        slot_override(nodes[cid]['slots'], {mortal['binding']: mortal['fromSkillId']},
+                      mortal['decision'], {str(mortal['fromSkillId']): mortal['weapons']})
+    focus = review['daggerFocusPairs']
+    for cid, bindings in focus['bindings'].items():
+        slot_override(nodes[cid]['slots'], bindings, focus['decision'],
+                      {str(sid): focus['weapons'] for sid in (355, 356, 357)})
+        for slot in nodes[cid]['slots']:
+            if slot.get('id') in (355, 356, 357):
+                slot['exclusiveBuffGroup'] = focus['mutuallyExclusiveSourceStackType']
+        if int(cid) in mortal['thirdClassIds']:
+            nodes[cid].setdefault('evolutions', []).append({
+                'fromSkillId': 410, 'toSkillId': 355, 'decision': mortal['decision']})
+    entangle = review['plainsEntangle']
+    for cid in map(str, entangle['classIds']):
+        slot_override(nodes[cid]['slots'], entangle['bindings'], entangle['decision'],
+                      {'30': ['Dagger']})
+    sym = review['symphonyEvolution']
+    nodes[str(sym['classId'])].setdefault('evolutions', []).append({
+        'fromSkillId': sym['fromSkillId'], 'toSkillId': sym['toSkillId'],
+        'decision': sym['decision'], 'component': 'physical damage and speed debuffs'})
+    for key, class_ids in [('holyBladeExclusion', [21,100]), ('scoutCharmExclusion',[22,23,24,101,102]),
+                           ('daggerUtilityExclusion',[22,23,101]), ('focusSkillMastery', review['focusSkillMastery']['classIds'])]:
+        excluded = set(review[key]['excluded'])
+        for cid in map(str,class_ids):
+            nodes[cid]['slots'] = [s for s in nodes[cid]['slots'] if s.get('id') not in excluded]
+            nodes[cid]['natural'] = [s for s in nodes[cid]['natural'] if int(s) not in excluded]
+            nodes[cid]['talents'] = [s for s in nodes[cid]['talents'] if not s.isdigit() or int(s) not in excluded]
+    for c in nodes.values():
+        if 'slots' in c:
+            c['bar'] = group_slots(c['slots'])
     excluded_symbols = set(globals_['symbolExclusion']['sourceIds'])
     uniqueness = globals_['talentUniqueness']
     family_source_ids = {int(source_id)
@@ -420,5 +483,5 @@ def resolve_design(root):
             class_record['talentOffers'].append(resolved_offer)
     with (root/'fighter-gear.tsv').open() as f:
         gear=list(csv.DictReader(f,delimiter='\t'))
-    return {'tattoos':read(root, 'Shared/tattoo-catalog.json'),'sourceStats':source_skill_stats(root),'gear':gear,'classes':nodes,'skills':skills,'policy':policy,'performanceCast':dancer['sequence'],'passiveConversions':globals_['passiveConversions'],'counts':{'classes':len(nodes),'reviewed':sum(c['reviewed'] for c in nodes.values()),'sourceSkills':len(source['skills'])},'decision':globals_['symbolExclusion']['decision']}
+    return {'tattoos':read(root, 'Shared/tattoo-catalog.json'),'sourceStats':source_skill_stats(root),'gear':gear,'classes':nodes,'skills':skills,'policy':policy,'performanceCast':dancer['sequence'],'elfReview':elf_design['ownerReview'],'passiveConversions':globals_['passiveConversions'],'counts':{'classes':len(nodes),'reviewed':sum(c['reviewed'] for c in nodes.values()),'sourceSkills':len(source['skills'])},'decision':globals_['symbolExclusion']['decision']}
 

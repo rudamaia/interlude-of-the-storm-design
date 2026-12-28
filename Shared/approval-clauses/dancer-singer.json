@@ -9,19 +9,35 @@
       "approvalKind": "owner_approved",
       "historyHeading": "Decision 226 — Bladedancer inherited active skills (owner approved, option D)",
       "scope": {
-        "classIds": [34, 107],
-        "sourceSkillIds": [70, 105]
+        "classIds": [
+          34,
+          107
+        ],
+        "sourceSkillIds": [
+          70,
+          105
+        ]
       },
-      "targets": [{
-        "path": "Shared/dancer-singer-design.json",
-        "pointer": "/approvedDarkElf/layout",
-        "fields": ["/D/tap", "/D/hold"]
-      }],
+      "targets": [
+        {
+          "path": "Shared/dancer-singer-design.json",
+          "pointer": "/approvedDarkElf/layout",
+          "fields": [
+            "/D/tap",
+            "/D/hold"
+          ]
+        }
+      ],
       "supersedes": [],
-      "resolvedOutputs": [{
-        "pointerPattern": "/slots/*/id",
-        "sourceSkillIds": [70, 105]
-      }]
+      "resolvedOutputs": [
+        {
+          "pointerPattern": "/slots/*/id",
+          "sourceSkillIds": [
+            70,
+            105
+          ]
+        }
+      ]
     },
     {
       "id": "decision:227:demonic-blade-dance-poison",
@@ -29,19 +45,33 @@
       "approvalKind": "owner_approved",
       "historyHeading": "Decision 227 — Demonic Blade Dance and Poison (owner approved, option D)",
       "scope": {
-        "classIds": [34, 107],
-        "sourceSkillIds": [408, 129]
+        "classIds": [
+          34,
+          107
+        ],
+        "sourceSkillIds": [
+          408,
+          129
+        ]
       },
-      "targets": [{
-        "path": "Shared/dancer-singer-design.json",
-        "pointer": "/approvedDarkElf/layout",
-        "fields": ["/E/hold"]
-      }],
+      "targets": [
+        {
+          "path": "Shared/dancer-singer-design.json",
+          "pointer": "/approvedDarkElf/layout",
+          "fields": [
+            "/E/hold"
+          ]
+        }
+      ],
       "supersedes": [],
-      "resolvedOutputs": [{
-        "pointerPattern": "/slots/*/id",
-        "sourceSkillIds": [408]
-      }]
+      "resolvedOutputs": [
+        {
+          "pointerPattern": "/slots/*/id",
+          "sourceSkillIds": [
+            408
+          ]
+        }
+      ]
     },
     {
       "id": "decision:218:dance-of-shadows-binding",
@@ -49,26 +79,44 @@
       "approvalKind": "owner_approved",
       "historyHeading": "Decision 218 — Dance of Shadows binding (owner approved, option A)",
       "scope": {
-        "classIds": [107],
-        "sourceSkillIds": [366, 367]
+        "classIds": [
+          107
+        ],
+        "sourceSkillIds": [
+          366,
+          367
+        ]
       },
       "targets": [
         {
           "path": "Shared/dancer-singer-design.json",
           "pointer": "/approvedDarkElf/layout",
-          "fields": ["/R/tap", "/R/hold"]
+          "fields": [
+            "/R/tap",
+            "/R/hold"
+          ]
         },
         {
           "path": "Shared/dancer-singer-design.json",
           "pointer": "/approvedDarkElf/shadows",
-          "fields": ["/sourceId", "/scope", "/decisions", "/binding"]
+          "fields": [
+            "/sourceId",
+            "/scope",
+            "/decisions",
+            "/binding"
+          ]
         }
       ],
       "supersedes": [],
-      "resolvedOutputs": [{
-        "pointerPattern": "/slots/*/id",
-        "sourceSkillIds": [366, 367]
-      }]
+      "resolvedOutputs": [
+        {
+          "pointerPattern": "/slots/*/id",
+          "sourceSkillIds": [
+            366,
+            367
+          ]
+        }
+      ]
     },
     {
       "id": "decision:304:stop-before-unaffordable-segment",
@@ -97,6 +145,7 @@
           275,
           276,
           304,
+          305,
           306,
           307,
           308,
@@ -138,6 +187,7 @@
             275,
             276,
             304,
+            305,
             306,
             307,
             308,

@@ -107,13 +107,9 @@
         123
       ],
       "talents": [
+        217,
         "talent:martial-discipline",
-        "talent:arcane-ritual",
-        {
-          "designKey": "talent:symphonic-reach",
-          "name": "Symphonic Reach",
-          "kind": "Sword Symphony area specialization"
-        }
+        "talent:arcane-ritual"
       ]
     },
     "22": {
@@ -165,7 +161,12 @@
         "E": {
           "tap": 321,
           "hold": 412
-        }
+        },
+        "W": {
+          "tap": 30,
+          "hold": 102
+        },
+        "4": 410
       },
       "auxFrom": 22,
       "naturalFrom": 22,
@@ -178,12 +179,17 @@
       "offerGroup": "dagger25",
       "addNatural": [
         123
-      ]
+      ],
+      "weaponsBySkill": {
+        "410": [
+          "Dagger"
+        ]
+      }
     },
     "24": {
       "level": 20,
       "bindings": {
-        "3": 303,
+        "3": null,
         "E": 102,
         "D": {
           "tap": 58,
@@ -250,10 +256,7 @@
       "level": 30,
       "kitFrom": 21,
       "bindings": {
-        "E": {
-          "tap": 98,
-          "hold": 407
-        },
+        "E": 407,
         "R": 437
       },
       "addNatural": [
@@ -263,11 +266,24 @@
       ],
       "talents": [
         428,
-        217,
+        {
+          "designKey": "talent:elven-blade-discipline",
+          "name": "Blade Discipline",
+          "kind": "Personal sword/blunt attack speed",
+          "weapons": [
+            "Sword",
+            "Blunt"
+          ],
+          "attackSpeedMultiplier": 1.1,
+          "decision": 323
+        },
         {
           "designKey": "talent:silent-verse",
           "name": "Silent Verse",
-          "kind": "Reduces only the MP cost of Song of Silence"
+          "kind": "Song of Silence cooldown specialization",
+          "sourceSkillId": 437,
+          "reuseMultiplier": 0.75,
+          "decision": 323
         }
       ]
     },
@@ -275,7 +291,10 @@
       "level": 30,
       "kitFrom": 23,
       "bindings": {
-        "4": 355,
+        "4": {
+          "tap": 355,
+          "hold": 356
+        },
         "Q": 344,
         "D": {
           "tap": 58,
@@ -300,7 +319,8 @@
       "addNatural": [
         225,
         328,
-        431
+        431,
+        330
       ],
       "talents": [
         330,
@@ -317,39 +337,46 @@
     "castPolicy": "dancer-singer-design.json#approvedDarkElf.sequence",
     "bindings": {
       "1": {
-        "label": "Offense",
+        "label": "Fighter Core",
         "members": [
+          268,
           269,
           364
         ]
       },
       "2": {
-        "label": "Recovery",
+        "label": "Sustain",
         "members": [
           265,
-          304,
+          304
+        ]
+      },
+      "Hold 2": {
+        "label": "Physical Defense",
+        "members": [
+          264,
+          266,
+          305
+        ]
+      },
+      "3": {
+        "label": "Mage Core",
+        "members": [
+          267,
           349,
           363
         ]
       },
-      "3": {
-        "label": "Defense",
+      "4": {
+        "label": "Elemental Defense",
         "members": [
-          264,
-          267,
           270,
           306,
           308
         ]
-      },
-      "4": {
-        "label": "Mobility",
-        "members": [
-          266,
-          268
-        ]
       }
-    }
+    },
+    "decision": 319
   },
   "ownerReview": {
     "starter": {
@@ -376,7 +403,7 @@
         107,
         197
       ],
-      "charmScoutReviewPending": true
+      "charmScoutReviewPending": false
     },
     "arrest": {
       "decision": 314,
@@ -397,6 +424,299 @@
         291
       ]
     },
-    "reviewStatus": "Starter and Temple Knight/Eva branch jointly reviewed; Singer and Scout branches pending. Source and runtime balance remain separate."
+    "reviewStatus": "Joint starter, knight, singer and dagger review complete; archer closure delegated explicitly. Numerical balance and runtime validation remain separate.",
+    "songGroupsReview": {
+      "decision": 319,
+      "groupRef": "elven-fighter-design.json#songGroups",
+      "vengeanceReflectMultiplier": 0.2,
+      "vengeanceDurationSeconds": 120,
+      "independentTapHold": true
+    },
+    "symphonyEvolution": {
+      "decision": 320,
+      "classId": 100,
+      "fromSkillId": 98,
+      "toSkillId": 407,
+      "binding": "E",
+      "level": 30,
+      "components": [
+        "physical area damage",
+        "movement speed debuff",
+        "attack speed debuff",
+        "cast speed debuff"
+      ],
+      "singleCast": true,
+      "numericBalancePending": true
+    },
+    "holyBladeExclusion": {
+      "decision": 321,
+      "excluded": [
+        196
+      ]
+    },
+    "singer25": {
+      "decision": 322,
+      "classId": 21,
+      "talents": [
+        217,
+        "talent:martial-discipline",
+        "talent:arcane-ritual"
+      ],
+      "sourceContributionMultiplier": 2,
+      "customValuesPending": true
+    },
+    "muse35": {
+      "decision": 323,
+      "classId": 100,
+      "innerRhythmNaturalCostMultiplier": 0.9,
+      "innerRhythmSelectedCostMultiplier": 0.8,
+      "bladeDisciplineAttackSpeedMultiplier": 1.1,
+      "weapons": [
+        "Sword",
+        "Blunt"
+      ],
+      "silentVerseReuseMultiplier": 0.75
+    },
+    "scoutCharmExclusion": {
+      "decision": 324,
+      "excluded": [
+        15
+      ]
+    },
+    "acrobaticMove": {
+      "decision": 325,
+      "naturalAdditions": [
+        225
+      ],
+      "classIds": [
+        22,
+        23,
+        24,
+        101,
+        102,
+        35,
+        36,
+        37,
+        108,
+        109
+      ],
+      "flatEvasionByRank": [
+        4,
+        5,
+        6
+      ],
+      "requiresVoluntaryRunningDisplacement": true
+    },
+    "scout15": {
+      "decision": 326,
+      "classId": 22,
+      "talents": [
+        256,
+        312,
+        169
+      ],
+      "sharedOfferRef": "fighter-composition.json#offerGroups.rogue15"
+    },
+    "mortalStrikeEvolution": {
+      "decision": 327,
+      "secondClassIds": [
+        23,
+        36
+      ],
+      "thirdClassIds": [
+        101,
+        108
+      ],
+      "fromSkillId": 410,
+      "toSkillId": 355,
+      "binding": "4",
+      "weapons": [
+        "Dagger"
+      ],
+      "mortalStrikeMagnitudePending": true,
+      "focusDeath": {
+        "blowRate": 1.6,
+        "criticalRate": 0.7,
+        "frontCriticalDamage": 0.7,
+        "rearCriticalDamage": 1.9,
+        "durationSeconds": 120,
+        "reuseSeconds": 120
+      }
+    },
+    "bleed": {
+      "decision": 328,
+      "classIds": [
+        7,
+        22,
+        35,
+        8,
+        23,
+        36,
+        93,
+        101,
+        108
+      ],
+      "binding": "Hold Q",
+      "skillId": 96,
+      "weapons": [
+        "Dagger"
+      ],
+      "ticks": 7,
+      "tickSeconds": 3,
+      "reuseSeconds": 13,
+      "archerCarryover": false
+    },
+    "plainsEntangle": {
+      "decision": 329,
+      "classIds": [
+        23,
+        101
+      ],
+      "bindings": {
+        "W": {
+          "tap": 30,
+          "hold": 102
+        }
+      }
+    },
+    "daggerUtilityExclusion": {
+      "decision": 330,
+      "excluded": [
+        27,
+        51,
+        60,
+        221,
+        296,
+        419
+      ]
+    },
+    "plains25": {
+      "decision": 331,
+      "classId": 23,
+      "talents": [
+        209,
+        171,
+        233
+      ]
+    },
+    "daggerFocusPairs": {
+      "decision": 332,
+      "bindings": {
+        "93": {
+          "4": 357
+        },
+        "101": {
+          "4": {
+            "tap": 355,
+            "hold": 356
+          }
+        },
+        "108": {
+          "4": {
+            "tap": 355,
+            "hold": 357
+          }
+        }
+      },
+      "weapons": [
+        "Dagger"
+      ],
+      "mutuallyExclusiveSourceStackType": "focus",
+      "durationSeconds": 120,
+      "reuseSeconds": 120,
+      "focusChance": {
+        "front": 0.7,
+        "side": 1.3,
+        "rear": 1.6,
+        "stat": "rCrit"
+      },
+      "focusPower": {
+        "front": 0.7,
+        "side": 1.3,
+        "rear": 1.6,
+        "stat": "cAtk"
+      }
+    },
+    "focusSkillMastery": {
+      "decision": 333,
+      "classIds": [
+        92,
+        93,
+        101,
+        102,
+        108,
+        109
+      ],
+      "excluded": [
+        334
+      ],
+      "restoreNatural": [
+        330,
+        328
+      ],
+      "selectedSkillMasteryContributionMultiplier": 2
+    },
+    "windRider35": {
+      "decision": 334,
+      "classId": 101,
+      "dodge": {
+        "binding": "R",
+        "durationSeconds": 5,
+        "sourceReuseSeconds": 600,
+        "physicalSkillEvasionOnly": true
+      },
+      "talents": [
+        330,
+        432,
+        225
+      ],
+      "selectedNaturalContributionMultiplier": 2
+    },
+    "archerClosure": {
+      "decision": 335,
+      "classIds": [
+        24,
+        102
+      ],
+      "rapidFire": {
+        "durationSeconds": 120,
+        "reuseSeconds": 180,
+        "flatPAtkByRank": [
+          62,
+          67,
+          73,
+          78,
+          83,
+          88,
+          94,
+          100
+        ],
+        "attackSpeedMultiplier": 1.2,
+        "bowRangeDelta": -300,
+        "stacksWithNaturalRapidShot": true
+      },
+      "evadeShot": {
+        "power": 2020,
+        "evasion": 6,
+        "durationSeconds": 30,
+        "sourceReuseSeconds": 300
+      },
+      "tier25": [
+        208,
+        171,
+        233
+      ],
+      "tier35": [
+        330,
+        431,
+        225
+      ],
+      "excluded": [
+        24,
+        323,
+        324
+      ],
+      "numericBalancePending": true
+    }
   }
 }

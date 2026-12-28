@@ -191,10 +191,22 @@ function compactBar(c, heading='<strong>Skill bar</strong>'){
 }
 function talentName(c,id){
  const profiles=c.talentArmorVariants?.[id];
+ if(c.id===100){
+  if(id==='428')return '20% total song/dance MP reduction (10% natural)';
+  if(id==='talent:elven-blade-discipline')return '+10% personal sword/blunt attack speed';
+  if(id==='talent:silent-verse')return '25% less Song of Silence cooldown';
+ }
+ if(c.id===102&&id==='431')return '+100% of natural bow P.Atk contribution; range unchanged';
  return profiles?.length===1?profiles[0]+' Armor Mastery':name(id);
 }
 function talentMeta(c,id){
  const profiles=c.talentArmorVariants?.[id];
+ if(c.id===100){
+  if(id==='428')return '20% total song/dance MP reduction (10% natural)';
+  if(id==='talent:elven-blade-discipline')return '+10% personal sword/blunt attack speed';
+  if(id==='talent:silent-verse')return '25% less Song of Silence cooldown';
+ }
+ if(c.id===102&&id==='431')return '+100% of natural bow P.Atk contribution; range unchanged';
  return profiles?'+100% of natural P.Def contribution · '+profiles.join(' / '):null;
 }
 function stageHeader(c,tab='skills'){
@@ -282,7 +294,7 @@ function renderBar(c,weapon=''){
     return '<div class="bar-variant dance-group"><strong>'+e(s.label)+'</strong><small>Includes '+e(s.sequenceName)+' as they are learned.</small><ul>'+members+'</ul></div>';
    }
    const charges=s.minCharges!=null||s.maxCharges!=null?(s.maxCharges==null?s.minCharges+'+ charges':s.minCharges===s.maxCharges?s.minCharges+' charges':(s.minCharges??0)+'–'+s.maxCharges+' charges'):null;
-   const detail=[s.weapons?.length?'Weapon: '+s.weapons.join(' / '):null,charges,s.talent?'Requires selected talent':null].filter(Boolean).join(' · ');
+   const detail=[s.weapons?.length?'Weapon: '+s.weapons.join(' / '):null,charges,s.talent?'Requires selected talent':null,s.exclusiveBuffGroup==='focus'?'Exclusive focus stance':null,c.id===100&&s.id===407?'Evolves Sword Symphony: area damage and speed debuffs. Composite tuning pending.':null].filter(Boolean).join(' · ');
    return '<div class="bar-variant">'+icon(s.id)+(s.id?(s.label&&s.label!==name(s.id)?'<a href="#skill/'+encodeURIComponent(s.id)+'">'+e(s.label)+'</a>':skillLink(s.id)):'<strong>'+e(s.label)+'</strong>')+(detail?'<small>'+e(detail)+'</small>':'')+'</div>';
   }).join('')+'</div>';
  }

@@ -978,4 +978,13 @@ Measure immediate and late XP separately. At both city forks test that one stati
 
 ### Joint tank and Elf review (308–318)
 
-Playtest Vengeance across all four third-job tanks together: immobility, area taunt, defense magnitude, uptime, cooldown, counterplay and overlap. Verify Fortitude 0.85 stun/paralysis vulnerability independently of CON and other modifiers. Validate Sprint and Spirit Barrier ranks and exact Wind Walk/Magic Barrier suppression, Temple Arrest and Entangle control, Elf-selected Deflect Arrow rank caps and Touch of Life Mastery HP-cost multiplier. Original C6 numbers do not certify match balance. Singer and Scout review remains pending.
+Playtest Vengeance across all four third-job tanks together: immobility, area taunt, defense magnitude, uptime, cooldown, counterplay and overlap. Verify Fortitude 0.85 stun/paralysis vulnerability independently of CON and other modifiers. Validate Sprint and Spirit Barrier ranks and exact Wind Walk/Magic Barrier suppression, Temple Arrest and Entangle control, Elf-selected Deflect Arrow rank caps and Touch of Life Mastery HP-cost multiplier. Original C6 numbers do not certify match balance. Singer, Scout and archer review is now complete (319–335).
+
+### Joint Elf closure (319–335)
+
+- Test the five song groups with acquisition-ordered segmented casts, independent tap/hold group cooldowns and insufficient MP, including Song of Vengeance basic melee reflection. Validate personal Inner Rhythm and Blade Discipline modifiers separately from party buffs. Finish the agreed Martial Discipline and Arcane Ritual magnitudes.
+- Tune the Psycho Symphony composite (one damage event and three speed debuffs): rank mapping, mana, cast and reuse, without losing Sword Symphony damage. Verify Silent Verse only changes Song of Silence reuse.
+- Verify source Mortal Strike rank chances before numeric tuning; the pinned base table is ambiguous. Validate Focus Death/Chance/Power exclusive stances and dagger restrictions, Bleed rank continuity and independent reuse, Dodge physical skill evasion, and Acrobatic Move voluntary-running predicate.
+- Test Silver Ranger Rapid Fire with Rapid Shot and Haste stacking, shortened bow attack range, movement/range feedback, P.Atk rank mapping, and Moonlight Sentinel Evade Shot damage, 30s evasion and cooldown. Keep original reference values pending controlled playtests. Verify no selected Archery range amplification.
+
+No Unity implementation or match-balance certification is implied.

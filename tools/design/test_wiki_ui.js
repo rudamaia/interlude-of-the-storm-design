@@ -187,3 +187,10 @@ for(const sid of [313,354]){
 }
 assert(evalJS('skillPage("303")').includes('Historical source audit'));
 console.log('Current stacking pairs, resource passive visibility, source-only scope and historical-description precedence passed');
+
+assert(evalJS('renderBar(C[100])').includes('Physical Defense'));
+assert(evalJS('renderBar(C[100])').includes('icons/skills/305.png'));
+assert(evalJS('renderBar(C[100])').includes('Evolves Sword Symphony'));
+assert(evalJS('renderBar(C[101],"Dagger")').includes('Focus Chance'));
+assert(evalJS('classPage(C[100])').includes('25% less Song of Silence cooldown'));
+console.log('Reviewed Elf song groups, dagger stances and selected talents passed');

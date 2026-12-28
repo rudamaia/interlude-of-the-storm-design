@@ -61,7 +61,7 @@ See [START-HERE](docs/maintenance/START-HERE.md), the [architecture plan](docs/a
 
 - **Lineage:** Human Fighter → Rogue
 - **MOBA class milestone:** 10; **talent offer tier(s):** 15
-- **Active kit:** E Dash (ID 4); Q Mortal Blow (ID 16) [Dagger] [decision 277]; Hold Q Bleed (ID 96) [Dagger] [decision 277]; W Power Shot (ID 56) [Bow] [decision 277]; Hold W Stun Shot (ID 101) [Bow] [decision 277]
+- **Active kit:** E Dash (ID 4); Q Mortal Blow (ID 16) [Dagger] [decision 328]; Hold Q Bleed (ID 96) [Dagger] [decision 328]; W Power Shot (ID 56) [Bow] [decision 277]; Hold W Stun Shot (ID 101) [Bow] [decision 277]
 - **Natural passives:** Long Shot, Critical Chance, Weapon Mastery, Armor Mastery, Boost Attack Speed, Quick Step, Esprit, Critical Power, Boost Evasion, Bow Mastery, Dagger Mastery, Acrobatic Move, Light Armor Mastery, Rapid Shot
 - **Talent choices:** Accuracy, Vicious Stance, Quick Step
 - **Equipment:** Dagger/Bow; Light; shield none.
@@ -79,8 +79,8 @@ See [START-HERE](docs/maintenance/START-HERE.md), the [architecture plan](docs/a
 
 - **Lineage:** Elven Fighter → Elven Scout
 - **MOBA class milestone:** 10; **talent offer tier(s):** 15
-- **Active kit:** W Power Shot (ID 56) [Bow] [decision 277]; Hold W Stun Shot (ID 101) [Bow] [decision 277]; 1 Poison Recovery (ID 21) [decision 297]; 2 Cure Bleeding (ID 61) [decision 297]; Q Mortal Blow (ID 16) [Dagger] [decision 297]; Hold Q Bleed (ID 96) [Dagger] [decision 297]; E Entangle (ID 102) [decision 297]; D Elemental Heal (ID 58) [decision 297]
-- **Natural passives:** Bow Mastery, Dagger Mastery, Light Armor Mastery, Long Shot, Attack Aura, Defense Aura, Rapid Shot, Critical Chance, Quick Step, Esprit, Boost Evasion, Sprint
+- **Active kit:** W Power Shot (ID 56) [Bow] [decision 277]; Hold W Stun Shot (ID 101) [Bow] [decision 277]; 1 Poison Recovery (ID 21) [decision 297]; 2 Cure Bleeding (ID 61) [decision 297]; Q Mortal Blow (ID 16) [Dagger] [decision 328]; Hold Q Bleed (ID 96) [Dagger] [decision 328]; E Entangle (ID 102) [decision 297]; D Elemental Heal (ID 58) [decision 297]
+- **Natural passives:** Bow Mastery, Dagger Mastery, Light Armor Mastery, Long Shot, Attack Aura, Defense Aura, Rapid Shot, Critical Chance, Quick Step, Esprit, Boost Evasion, Sprint, Acrobatic Move
 - **Talent choices:** Accuracy, Vicious Stance, Quick Step
 - **Equipment:** Dagger/Bow; Light; shield none.
 
@@ -97,8 +97,8 @@ See [START-HERE](docs/maintenance/START-HERE.md), the [architecture plan](docs/a
 
 - **Lineage:** Dark Fighter → Assassin
 - **MOBA class milestone:** 10; **talent offer tier(s):** 15
-- **Active kit:** E Freezing Strike (ID 105) [Dagger/Bow]; Q Mortal Blow (ID 16) [Dagger] [decision 277]; W Power Shot (ID 56) [Bow] [decision 277]; Hold W Stun Shot (ID 101) [Bow] [decision 277]
-- **Natural passives:** Bow Mastery, Dagger Mastery, Light Armor Mastery, Shadow Sense, Critical Power, Long Shot, Attack Aura, Defense Aura, Rapid Shot
+- **Active kit:** E Freezing Strike (ID 105) [Dagger/Bow]; Q Mortal Blow (ID 16) [Dagger] [decision 328]; Hold Q Bleed (ID 96) [Dagger] [decision 328]; W Power Shot (ID 56) [Bow] [decision 277]; Hold W Stun Shot (ID 101) [Bow] [decision 277]
+- **Natural passives:** Bow Mastery, Dagger Mastery, Light Armor Mastery, Shadow Sense, Critical Power, Long Shot, Attack Aura, Defense Aura, Rapid Shot, Acrobatic Move
 - **Talent choices:** Accuracy, Vicious Stance, Quick Step
 - **Equipment:** Dagger/Bow; Light; shield none.
 
@@ -142,7 +142,7 @@ See [START-HERE](docs/maintenance/START-HERE.md), the [architecture plan](docs/a
 
 - **Lineage:** Human Fighter → Rogue → Treasure Hunter
 - **MOBA class milestone:** 20; **talent offer tier(s):** 25
-- **Active kit:** Q Deadly Blow (ID 263); W Backstab (ID 30); E Dash (ID 4); D Trick (ID 11); 3 Focus Chance (ID 356) [decision 275]
+- **Active kit:** Q Deadly Blow (ID 263); W Backstab (ID 30); E Dash (ID 4); D Trick (ID 11); 3 Focus Chance (ID 356) [decision 275]; Hold Q Bleed (ID 96) [Dagger] [decision 328]
 - **Natural passives:** Long Shot, Critical Chance, Weapon Mastery, Armor Mastery, Boost Attack Speed, Quick Step, Esprit, Critical Power, Boost Evasion, Bow Mastery, Dagger Mastery, Acrobatic Move, Light Armor Mastery, Rapid Shot
 - **Talent choices:** Esprit, Focus Chance, Critical Chance
 - **Equipment:** Dagger; Light; shield none.
@@ -169,17 +169,17 @@ See [START-HERE](docs/maintenance/START-HERE.md), the [architecture plan](docs/a
 
 - **Lineage:** Elven Fighter → Elven Knight → Swordsinger
 - **MOBA class milestone:** 20; **talent offer tier(s):** 25
-- **Active kit:** Q Arrest (ID 402) [decision 297]; Hold Q Poison Recovery (ID 21) [decision 297]; W Entangle (ID 102) [decision 297]; E Sword Symphony (ID 98) [decision 297]; D Elemental Heal (ID 58) [decision 297]; Hold D Cure Bleeding (ID 61) [decision 297]; 1 Offense sequence (Song of Hunter) [decision 297]; 2 Recovery sequence (Song of Life, Song of Vitality) [decision 297]; 3 Defense sequence (Song of Warding, Song of Invocation, Song of Earth, Song of Flame Guard, Song of Storm Guard) [decision 297]; 4 Mobility sequence (Song of Wind, Song of Water) [decision 297]; Hold W Deflect Arrow (ID 112) [selected talent required] [decision 311]
+- **Active kit:** Q Arrest (ID 402) [decision 297]; Hold Q Poison Recovery (ID 21) [decision 297]; W Entangle (ID 102) [decision 297]; E Sword Symphony (ID 98) [decision 297]; D Elemental Heal (ID 58) [decision 297]; Hold D Cure Bleeding (ID 61) [decision 297]; 1 Fighter Core sequence (Song of Wind, Song of Hunter) [decision 319]; 2 Sustain sequence (Song of Life, Song of Vitality) [decision 319]; Hold 2 Physical Defense sequence (Song of Earth, Song of Water, Song of Vengeance) [decision 319]; 3 Mage Core sequence (Song of Warding) [decision 319]; 4 Elemental Defense sequence (Song of Invocation, Song of Flame Guard, Song of Storm Guard) [decision 319]; Hold W Deflect Arrow (ID 112) [selected talent required] [decision 311]
 - **Natural passives:** Magic Resistance, Shield Mastery, Focus Mind, Sword Blunt Mastery, Attack Aura, Defense Aura, Sprint, Armor Mastery, Spirit Barrier
-- **Talent choices:** Martial Discipline, Arcane Ritual, Symphonic Reach
+- **Talent choices:** Sword Blunt Mastery, Martial Discipline, Arcane Ritual
 - **Equipment:** Sword/Blunt; Light; shield optional.
 
 ### Plains Walker — class 23
 
 - **Lineage:** Elven Fighter → Elven Scout → Plains Walker
 - **MOBA class milestone:** 20; **talent offer tier(s):** 25
-- **Active kit:** Q Deadly Blow (ID 263) [Dagger]; W Backstab (ID 30) [Dagger]; 1 Poison Recovery (ID 21) [decision 297]; 2 Cure Bleeding (ID 61) [decision 297]; 3 Escape Shackle (ID 453) [decision 297]; D Elemental Heal (ID 58) [decision 297]; Hold D Switch (ID 12) [Dagger] [decision 297]; E Blinding Blow (ID 321) [Dagger] [decision 297]; Hold E Sand Bomb (ID 412) [decision 297]
-- **Natural passives:** Dagger Mastery, Light Armor Mastery, Attack Aura, Defense Aura, Critical Chance, Quick Step, Esprit, Boost Evasion, Sprint, Spirit Barrier
+- **Active kit:** Q Deadly Blow (ID 263) [Dagger]; 1 Poison Recovery (ID 21) [decision 297]; 2 Cure Bleeding (ID 61) [decision 297]; 3 Escape Shackle (ID 453) [decision 297]; D Elemental Heal (ID 58) [decision 297]; Hold D Switch (ID 12) [Dagger] [decision 297]; E Blinding Blow (ID 321) [Dagger] [decision 297]; Hold E Sand Bomb (ID 412) [decision 297]; Hold Q Bleed (ID 96) [Dagger] [decision 328]; 4 Mortal Strike (ID 410) [Dagger] [decision 327]; W Backstab (ID 30) [Dagger] [decision 329]; Hold W Entangle (ID 102) [decision 329]
+- **Natural passives:** Dagger Mastery, Light Armor Mastery, Attack Aura, Defense Aura, Critical Chance, Quick Step, Esprit, Boost Evasion, Sprint, Spirit Barrier, Acrobatic Move
 - **Talent choices:** Dagger Mastery, Esprit, Light Armor Mastery
 - **Equipment:** Dagger; Light; shield none.
 
@@ -188,7 +188,7 @@ See [START-HERE](docs/maintenance/START-HERE.md), the [architecture plan](docs/a
 - **Lineage:** Elven Fighter → Elven Scout → Silver Ranger
 - **MOBA class milestone:** 20; **talent offer tier(s):** 25
 - **Active kit:** 1 Poison Recovery (ID 21) [decision 297]; 2 Cure Bleeding (ID 61) [decision 297]; E Entangle (ID 102) [decision 297]; D Elemental Heal (ID 58) [decision 297]; Hold D Rapid Fire (ID 413) [Bow] [decision 297]; Q Double Shot (ID 19) [Bow] [decision 299]; W Stun Shot (ID 101) [Bow] [decision 299]
-- **Natural passives:** Bow Mastery, Light Armor Mastery, Long Shot, Attack Aura, Defense Aura, Rapid Shot, Critical Chance, Quick Step, Esprit, Boost Evasion, Sprint, Spirit Barrier, Soul of Sagittarius, Spirit of Sagittarius, Blessing of Sagittarius
+- **Natural passives:** Bow Mastery, Light Armor Mastery, Long Shot, Attack Aura, Defense Aura, Rapid Shot, Critical Chance, Quick Step, Esprit, Boost Evasion, Sprint, Spirit Barrier, Soul of Sagittarius, Spirit of Sagittarius, Blessing of Sagittarius, Acrobatic Move
 - **Talent choices:** Bow Mastery, Esprit, Light Armor Mastery
 - **Equipment:** Bow; Light; shield none.
 
@@ -214,8 +214,8 @@ See [START-HERE](docs/maintenance/START-HERE.md), the [architecture plan](docs/a
 
 - **Lineage:** Dark Fighter → Assassin → Abyss Walker
 - **MOBA class milestone:** 20; **talent offer tier(s):** 25
-- **Active kit:** Q Deadly Blow (ID 263) [Dagger]; W Backstab (ID 30) [Dagger]; E Blinding Blow (ID 321) [Dagger]; D Hex (ID 122) [Dagger]; Hold D Trick (ID 11) [Dagger]
-- **Natural passives:** Dagger Mastery, Light Armor Mastery, Quick Step, Boost Evasion, Critical Power, Shadow Sense, Long Shot, Attack Aura, Defense Aura, Rapid Shot
+- **Active kit:** Q Deadly Blow (ID 263) [Dagger]; W Backstab (ID 30) [Dagger]; E Blinding Blow (ID 321) [Dagger]; D Hex (ID 122) [Dagger]; Hold D Trick (ID 11) [Dagger]; Hold Q Bleed (ID 96) [Dagger] [decision 328]; 4 Mortal Strike (ID 410) [Dagger] [decision 327]
+- **Natural passives:** Dagger Mastery, Light Armor Mastery, Quick Step, Boost Evasion, Critical Power, Shadow Sense, Long Shot, Attack Aura, Defense Aura, Rapid Shot, Acrobatic Move
 - **Talent choices:** Dagger Mastery, Esprit, Light Armor Mastery
 - **Equipment:** Dagger; Light; shield none.
 
@@ -224,7 +224,7 @@ See [START-HERE](docs/maintenance/START-HERE.md), the [architecture plan](docs/a
 - **Lineage:** Dark Fighter → Assassin → Phantom Ranger
 - **MOBA class milestone:** 20; **talent offer tier(s):** 25
 - **Active kit:** D Hex (ID 122) [Bow]; Hold D Dead Eye (ID 414) [Bow]; Q Double Shot (ID 19) [Bow] [decision 299]; Hold Q Fatal Counter (ID 314) [Bow] [decision 299]; W Stun Shot (ID 101) [Bow] [decision 299]
-- **Natural passives:** Bow Mastery, Light Armor Mastery, Quick Step, Boost Evasion, Long Shot, Shadow Sense, Critical Power, Attack Aura, Defense Aura, Rapid Shot, Soul of Sagittarius, Spirit of Sagittarius
+- **Natural passives:** Bow Mastery, Light Armor Mastery, Quick Step, Boost Evasion, Long Shot, Shadow Sense, Critical Power, Attack Aura, Defense Aura, Rapid Shot, Soul of Sagittarius, Spirit of Sagittarius, Acrobatic Move
 - **Talent choices:** Bow Mastery, Esprit, Light Armor Mastery
 - **Equipment:** Bow; Light; shield none.
 
@@ -268,7 +268,7 @@ See [START-HERE](docs/maintenance/START-HERE.md), the [architecture plan](docs/a
 
 - **Lineage:** Human Fighter → Rogue → Treasure Hunter → Adventurer
 - **MOBA class milestone:** 30; **talent offer tier(s):** 35
-- **Active kit:** Q Lethal Blow (ID 344); W Backstab (ID 30); E Dash (ID 4); D Bluff (ID 358); R Mirage (ID 445); 3 Focus Chance (ID 356) [decision 275]
+- **Active kit:** Q Lethal Blow (ID 344); W Backstab (ID 30); E Dash (ID 4); D Bluff (ID 358); R Mirage (ID 445); 3 Focus Chance (ID 356) [decision 275]; Hold Q Bleed (ID 96) [Dagger] [decision 328]; 4 Focus Power (ID 357) [Dagger] [decision 332]
 - **Natural passives:** Long Shot, Critical Chance, Weapon Mastery, Armor Mastery, Boost Attack Speed, Quick Step, Esprit, Critical Power, Boost Evasion, Bow Mastery, Dagger Mastery, Acrobatic Move, Light Armor Mastery, Wisdom, Skill Mastery, Assassination, Rapid Shot
 - **Talent choices:** Skill Mastery, Dagger Mastery, Acrobatic Move
 - **Equipment:** Dagger; Light; shield none.
@@ -295,17 +295,17 @@ See [START-HERE](docs/maintenance/START-HERE.md), the [architecture plan](docs/a
 
 - **Lineage:** Elven Fighter → Elven Knight → Swordsinger → Sword Muse
 - **MOBA class milestone:** 30; **talent offer tier(s):** 35
-- **Active kit:** Q Arrest (ID 402) [decision 297]; Hold Q Poison Recovery (ID 21) [decision 297]; W Entangle (ID 102) [decision 297]; D Elemental Heal (ID 58) [decision 297]; Hold D Cure Bleeding (ID 61) [decision 297]; E Sword Symphony (ID 98) [decision 297]; Hold E Psycho Symphony (ID 407) [decision 297]; R Song of Silence (ID 437) [decision 297]; 1 Offense sequence (Song of Hunter, Song of Champion) [decision 297]; 2 Recovery sequence (Song of Life, Song of Vitality, Song of Renewal, Song of Meditation) [decision 297]; 3 Defense sequence (Song of Warding, Song of Invocation, Song of Earth, Song of Flame Guard, Song of Storm Guard) [decision 297]; 4 Mobility sequence (Song of Wind, Song of Water) [decision 297]; Hold W Deflect Arrow (ID 112) [selected talent required] [decision 311]
+- **Active kit:** Q Arrest (ID 402) [decision 297]; Hold Q Poison Recovery (ID 21) [decision 297]; W Entangle (ID 102) [decision 297]; D Elemental Heal (ID 58) [decision 297]; Hold D Cure Bleeding (ID 61) [decision 297]; E Psycho Symphony (ID 407) [decision 297]; R Song of Silence (ID 437) [decision 297]; 1 Fighter Core sequence (Song of Wind, Song of Hunter, Song of Champion) [decision 319]; 2 Sustain sequence (Song of Life, Song of Vitality) [decision 319]; Hold 2 Physical Defense sequence (Song of Earth, Song of Water, Song of Vengeance) [decision 319]; 3 Mage Core sequence (Song of Warding, Song of Renewal, Song of Meditation) [decision 319]; 4 Elemental Defense sequence (Song of Invocation, Song of Flame Guard, Song of Storm Guard) [decision 319]; Hold W Deflect Arrow (ID 112) [selected talent required] [decision 311]
 - **Natural passives:** Magic Resistance, Shield Mastery, Focus Mind, Sword Blunt Mastery, Attack Aura, Defense Aura, Sprint, Armor Mastery, Spirit Barrier, Wisdom, Health, Inner Rhythm
-- **Talent choices:** Inner Rhythm, Sword Blunt Mastery, Silent Verse
+- **Talent choices:** Inner Rhythm, Blade Discipline, Silent Verse
 - **Equipment:** Sword/Blunt; Light; shield optional.
 
 ### Wind Rider — class 101
 
 - **Lineage:** Elven Fighter → Elven Scout → Plains Walker → Wind Rider
 - **MOBA class milestone:** 30; **talent offer tier(s):** 35
-- **Active kit:** W Backstab (ID 30) [Dagger]; 1 Poison Recovery (ID 21) [decision 297]; 2 Cure Bleeding (ID 61) [decision 297]; 3 Escape Shackle (ID 453) [decision 297]; E Blinding Blow (ID 321) [Dagger] [decision 297]; Hold E Sand Bomb (ID 412) [decision 297]; 4 Focus Death (ID 355) [Dagger] [decision 297]; Q Lethal Blow (ID 344) [Dagger] [decision 297]; D Elemental Heal (ID 58) [decision 297]; Hold D Bluff (ID 358) [decision 297]; R Dodge (ID 446) [Dagger] [decision 297]
-- **Natural passives:** Dagger Mastery, Light Armor Mastery, Attack Aura, Defense Aura, Critical Chance, Quick Step, Esprit, Boost Evasion, Sprint, Spirit Barrier, Acrobatic Move, Wisdom, Assassination
+- **Active kit:** 1 Poison Recovery (ID 21) [decision 297]; 2 Cure Bleeding (ID 61) [decision 297]; 3 Escape Shackle (ID 453) [decision 297]; E Blinding Blow (ID 321) [Dagger] [decision 297]; Hold E Sand Bomb (ID 412) [decision 297]; Q Lethal Blow (ID 344) [Dagger] [decision 297]; D Elemental Heal (ID 58) [decision 297]; Hold D Bluff (ID 358) [decision 297]; R Dodge (ID 446) [Dagger] [decision 297]; Hold Q Bleed (ID 96) [Dagger] [decision 328]; 4 Focus Death (ID 355) [Dagger] [decision 332]; Hold 4 Focus Chance (ID 356) [Dagger] [decision 332]; W Backstab (ID 30) [Dagger] [decision 329]; Hold W Entangle (ID 102) [decision 329]
+- **Natural passives:** Dagger Mastery, Light Armor Mastery, Attack Aura, Defense Aura, Critical Chance, Quick Step, Esprit, Boost Evasion, Sprint, Spirit Barrier, Acrobatic Move, Wisdom, Assassination, Skill Mastery
 - **Talent choices:** Skill Mastery, Assassination, Acrobatic Move
 - **Equipment:** Dagger; Light; shield none.
 
@@ -314,7 +314,7 @@ See [START-HERE](docs/maintenance/START-HERE.md), the [architecture plan](docs/a
 - **Lineage:** Elven Fighter → Elven Scout → Silver Ranger → Moonlight Sentinel
 - **MOBA class milestone:** 30; **talent offer tier(s):** 35
 - **Active kit:** 1 Poison Recovery (ID 21) [decision 297]; 2 Cure Bleeding (ID 61) [decision 297]; D Elemental Heal (ID 58) [decision 297]; Hold D Rapid Fire (ID 413) [Bow] [decision 297]; R Evade Shot (ID 369) [Bow] [decision 297]; Q Double Shot (ID 19) [Bow] [decision 299]; W Stun Shot (ID 101) [Bow] [decision 299]; Hold W Lethal Shot (ID 343) [Bow] [decision 299]; E Entangle (ID 102) [decision 299]; Hold E Hamstring Shot (ID 354) [Bow] [decision 299]
-- **Natural passives:** Bow Mastery, Light Armor Mastery, Long Shot, Attack Aura, Defense Aura, Rapid Shot, Critical Chance, Quick Step, Esprit, Boost Evasion, Sprint, Spirit Barrier, Acrobatic Move, Wisdom, Archery, Soul of Sagittarius, Spirit of Sagittarius, Blessing of Sagittarius
+- **Natural passives:** Bow Mastery, Light Armor Mastery, Long Shot, Attack Aura, Defense Aura, Rapid Shot, Critical Chance, Quick Step, Esprit, Boost Evasion, Sprint, Spirit Barrier, Acrobatic Move, Wisdom, Archery, Skill Mastery, Soul of Sagittarius, Spirit of Sagittarius, Blessing of Sagittarius
 - **Talent choices:** Skill Mastery, Archery, Acrobatic Move
 - **Equipment:** Bow; Light; shield none.
 
@@ -340,8 +340,8 @@ See [START-HERE](docs/maintenance/START-HERE.md), the [architecture plan](docs/a
 
 - **Lineage:** Dark Fighter → Assassin → Abyss Walker → Ghost Hunter
 - **MOBA class milestone:** 30; **talent offer tier(s):** 35
-- **Active kit:** Q Lethal Blow (ID 344) [Dagger]; W Backstab (ID 30) [Dagger]; E Blinding Blow (ID 321) [Dagger]; D Hex (ID 122) [Dagger]; Hold D Bluff (ID 358) [Dagger]; R Counterattack (ID 447) [Dagger]
-- **Natural passives:** Dagger Mastery, Light Armor Mastery, Quick Step, Boost Evasion, Critical Power, Assassination, Shadow Sense, Long Shot, Attack Aura, Defense Aura, Rapid Shot
+- **Active kit:** Q Lethal Blow (ID 344) [Dagger]; W Backstab (ID 30) [Dagger]; E Blinding Blow (ID 321) [Dagger]; D Hex (ID 122) [Dagger]; Hold D Bluff (ID 358) [Dagger]; R Counterattack (ID 447) [Dagger]; Hold Q Bleed (ID 96) [Dagger] [decision 328]; 4 Focus Death (ID 355) [Dagger] [decision 332]; Hold 4 Focus Power (ID 357) [Dagger] [decision 332]
+- **Natural passives:** Dagger Mastery, Light Armor Mastery, Quick Step, Boost Evasion, Critical Power, Assassination, Shadow Sense, Long Shot, Attack Aura, Defense Aura, Rapid Shot, Acrobatic Move, Skill Mastery, Wisdom
 - **Talent choices:** Skill Mastery, Assassination, Acrobatic Move
 - **Equipment:** Dagger; Light; shield none.
 
@@ -350,7 +350,7 @@ See [START-HERE](docs/maintenance/START-HERE.md), the [architecture plan](docs/a
 - **Lineage:** Dark Fighter → Assassin → Phantom Ranger → Ghost Sentinel
 - **MOBA class milestone:** 30; **talent offer tier(s):** 35
 - **Active kit:** D Hex (ID 122) [Bow]; Hold D Dead Eye (ID 414) [Bow]; R Evade Shot (ID 369) [Bow]; Q Double Shot (ID 19) [Bow] [decision 299]; Hold Q Fatal Counter (ID 314) [Bow] [decision 299]; W Stun Shot (ID 101) [Bow] [decision 299]; Hold W Lethal Shot (ID 343) [Bow] [decision 299]; Hold E Hamstring Shot (ID 354) [Bow] [decision 299]
-- **Natural passives:** Bow Mastery, Light Armor Mastery, Quick Step, Boost Evasion, Long Shot, Archery, Shadow Sense, Critical Power, Attack Aura, Defense Aura, Rapid Shot, Soul of Sagittarius, Spirit of Sagittarius
+- **Natural passives:** Bow Mastery, Light Armor Mastery, Quick Step, Boost Evasion, Long Shot, Archery, Shadow Sense, Critical Power, Attack Aura, Defense Aura, Rapid Shot, Soul of Sagittarius, Spirit of Sagittarius, Acrobatic Move, Skill Mastery, Wisdom
 - **Talent choices:** Skill Mastery, Fatal Counter Mastery, Acrobatic Move
 - **Equipment:** Bow; Light; shield none.
 

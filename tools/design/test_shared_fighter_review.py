@@ -60,7 +60,7 @@ class FighterReviewTests(unittest.TestCase):
         rogue = shared.read(shared.ROOT, "Shared/rogue-design.json")
         self.assertEqual(rogue["approvedRapidShot"]["bindings"]["35"]["D"], {})
         self.assertTrue(rogue["approvedRapidShot"]["requiresBow"])
-        self.assertNotIn(35, rogue["sharedControls"]["extensions"]["bleedHoldQ"]["eligibleClassIds"])
+        self.assertIn(35, rogue["sharedControls"]["extensions"]["bleedHoldQ"]["eligibleClassIds"])
         self.assertTrue(rogue["sharedControls"]["independentCooldowns"])
         self.assertEqual(len(self.report["resolvedRogueInputConflicts"]), 5)
         ultimate = self.report["deferredUltimateReview"]

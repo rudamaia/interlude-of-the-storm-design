@@ -3,13 +3,13 @@
   "purpose": "reverse_semantic_impact_map_for_approval_clause_projections",
   "meaning": "Affected classes and fields are the class-query projections that matched a clause scope, source identity, and resolved output pointer. This map is navigational evidence, not a runtime dependency graph or proof that every target field authorizes every value.",
   "summary": {
-    "clauses": 121,
-    "projectedClauses": 116,
+    "clauses": 138,
+    "projectedClauses": 130,
     "unprojectedClauses": 0,
-    "policyOnlyClauses": 4,
+    "policyOnlyClauses": 7,
     "supersededClauses": 1,
     "affectedClasses": 89,
-    "resolvedClassFieldLinks": 2450
+    "resolvedClassFieldLinks": 2584
   },
   "clauses": [
     {
@@ -2819,6 +2819,7 @@
         {
           "classId": 108,
           "resolvedFieldPointers": [
+            "/natural/13",
             "/selectionConstraints/0/sourceSkillIds/0",
             "/selectionConstraints/0/sourceSkillIds/1"
           ]
@@ -2826,6 +2827,7 @@
         {
           "classId": 109,
           "resolvedFieldPointers": [
+            "/natural/15",
             "/selectionConstraints/0/sourceSkillIds/0",
             "/selectionConstraints/0/sourceSkillIds/1"
           ]
@@ -3955,6 +3957,12 @@
           ]
         },
         {
+          "classId": 8,
+          "resolvedFieldPointers": [
+            "/slotInteractions/0/cooldownPolicy"
+          ]
+        },
+        {
           "classId": 9,
           "resolvedFieldPointers": [
             "/slotInteractions/0/cooldownPolicy"
@@ -3971,7 +3979,8 @@
           "resolvedFieldPointers": [
             "/slotInteractions/0/cooldownPolicy",
             "/slotInteractions/1/cooldownPolicy",
-            "/slotInteractions/2/cooldownPolicy"
+            "/slotInteractions/2/cooldownPolicy",
+            "/slotInteractions/3/cooldownPolicy"
           ]
         },
         {
@@ -3985,7 +3994,9 @@
           "classId": 23,
           "resolvedFieldPointers": [
             "/slotInteractions/0/cooldownPolicy",
-            "/slotInteractions/1/cooldownPolicy"
+            "/slotInteractions/1/cooldownPolicy",
+            "/slotInteractions/2/cooldownPolicy",
+            "/slotInteractions/3/cooldownPolicy"
           ]
         },
         {
@@ -4019,13 +4030,15 @@
         {
           "classId": 35,
           "resolvedFieldPointers": [
-            "/slotInteractions/0/cooldownPolicy"
+            "/slotInteractions/0/cooldownPolicy",
+            "/slotInteractions/1/cooldownPolicy"
           ]
         },
         {
           "classId": 36,
           "resolvedFieldPointers": [
-            "/slotInteractions/0/cooldownPolicy"
+            "/slotInteractions/0/cooldownPolicy",
+            "/slotInteractions/1/cooldownPolicy"
           ]
         },
         {
@@ -4062,6 +4075,12 @@
           ]
         },
         {
+          "classId": 93,
+          "resolvedFieldPointers": [
+            "/slotInteractions/0/cooldownPolicy"
+          ]
+        },
+        {
           "classId": 99,
           "resolvedFieldPointers": [
             "/slotInteractions/0/cooldownPolicy",
@@ -4083,7 +4102,10 @@
           "classId": 101,
           "resolvedFieldPointers": [
             "/slotInteractions/0/cooldownPolicy",
-            "/slotInteractions/1/cooldownPolicy"
+            "/slotInteractions/1/cooldownPolicy",
+            "/slotInteractions/2/cooldownPolicy",
+            "/slotInteractions/3/cooldownPolicy",
+            "/slotInteractions/4/cooldownPolicy"
           ]
         },
         {
@@ -4115,7 +4137,9 @@
         {
           "classId": 108,
           "resolvedFieldPointers": [
-            "/slotInteractions/0/cooldownPolicy"
+            "/slotInteractions/0/cooldownPolicy",
+            "/slotInteractions/1/cooldownPolicy",
+            "/slotInteractions/2/cooldownPolicy"
           ]
         },
         {
@@ -5359,8 +5383,8 @@
           "classId": 35,
           "resolvedFieldPointers": [
             "/slots/1/id",
-            "/slots/2/id",
-            "/slots/3/id"
+            "/slots/3/id",
+            "/slots/4/id"
           ]
         }
       ]
@@ -6939,21 +6963,21 @@
             "/natural/7",
             "/slots/0/id",
             "/slots/1/id",
-            "/slots/10/id",
+            "/slots/10/sequenceIds/0",
+            "/slots/10/sequenceIds/1",
+            "/slots/10/sequenceIds/2",
+            "/slots/11/id",
             "/slots/2/id",
             "/slots/3/id",
             "/slots/4/id",
             "/slots/5/id",
             "/slots/6/sequenceIds/0",
+            "/slots/6/sequenceIds/1",
             "/slots/7/sequenceIds/0",
             "/slots/7/sequenceIds/1",
             "/slots/8/sequenceIds/0",
             "/slots/8/sequenceIds/1",
-            "/slots/8/sequenceIds/2",
-            "/slots/8/sequenceIds/3",
-            "/slots/8/sequenceIds/4",
             "/slots/9/sequenceIds/0",
-            "/slots/9/sequenceIds/1",
             "/talents/0",
             "/talents/1",
             "/talents/2"
@@ -6965,6 +6989,7 @@
             "/natural/0",
             "/natural/1",
             "/natural/10",
+            "/natural/12",
             "/natural/2",
             "/natural/3",
             "/natural/4",
@@ -6991,6 +7016,7 @@
           "resolvedFieldPointers": [
             "/natural/0",
             "/natural/1",
+            "/natural/10",
             "/natural/2",
             "/natural/3",
             "/natural/4",
@@ -6999,6 +7025,8 @@
             "/natural/7",
             "/slots/0/id",
             "/slots/1/id",
+            "/slots/10/id",
+            "/slots/11/id",
             "/slots/2/id",
             "/slots/3/id",
             "/slots/4/id",
@@ -7019,6 +7047,7 @@
             "/natural/12",
             "/natural/13",
             "/natural/14",
+            "/natural/15",
             "/natural/2",
             "/natural/3",
             "/natural/4",
@@ -7091,25 +7120,23 @@
             "/slots/10/sequenceIds/0",
             "/slots/10/sequenceIds/1",
             "/slots/10/sequenceIds/2",
-            "/slots/10/sequenceIds/3",
-            "/slots/10/sequenceIds/4",
             "/slots/11/sequenceIds/0",
             "/slots/11/sequenceIds/1",
+            "/slots/11/sequenceIds/2",
             "/slots/12/id",
             "/slots/2/id",
             "/slots/3/id",
             "/slots/4/id",
             "/slots/5/id",
             "/slots/6/id",
-            "/slots/7/id",
+            "/slots/7/sequenceIds/0",
+            "/slots/7/sequenceIds/1",
+            "/slots/7/sequenceIds/2",
             "/slots/8/sequenceIds/0",
             "/slots/8/sequenceIds/1",
             "/slots/9/sequenceIds/0",
             "/slots/9/sequenceIds/1",
-            "/slots/9/sequenceIds/2",
-            "/slots/9/sequenceIds/3",
             "/talents/0",
-            "/talents/1",
             "/talents/2"
           ]
         },
@@ -7121,6 +7148,7 @@
             "/natural/10",
             "/natural/11",
             "/natural/12",
+            "/natural/13",
             "/natural/2",
             "/natural/3",
             "/natural/4",
@@ -7130,6 +7158,8 @@
             "/slots/0/id",
             "/slots/1/id",
             "/slots/10/id",
+            "/slots/12/id",
+            "/slots/13/id",
             "/slots/2/id",
             "/slots/3/id",
             "/slots/4/id",
@@ -7154,6 +7184,7 @@
             "/natural/15",
             "/natural/16",
             "/natural/17",
+            "/natural/18",
             "/natural/2",
             "/natural/3",
             "/natural/4",
@@ -7226,16 +7257,16 @@
         {
           "classId": 21,
           "resolvedFieldPointers": [
+            "/slots/10/sequenceIds/0",
+            "/slots/10/sequenceIds/1",
+            "/slots/10/sequenceIds/2",
             "/slots/6/sequenceIds/0",
+            "/slots/6/sequenceIds/1",
             "/slots/7/sequenceIds/0",
             "/slots/7/sequenceIds/1",
             "/slots/8/sequenceIds/0",
             "/slots/8/sequenceIds/1",
-            "/slots/8/sequenceIds/2",
-            "/slots/8/sequenceIds/3",
-            "/slots/8/sequenceIds/4",
-            "/slots/9/sequenceIds/0",
-            "/slots/9/sequenceIds/1"
+            "/slots/9/sequenceIds/0"
           ]
         },
         {
@@ -7244,16 +7275,16 @@
             "/slots/10/sequenceIds/0",
             "/slots/10/sequenceIds/1",
             "/slots/10/sequenceIds/2",
-            "/slots/10/sequenceIds/3",
-            "/slots/10/sequenceIds/4",
             "/slots/11/sequenceIds/0",
             "/slots/11/sequenceIds/1",
+            "/slots/11/sequenceIds/2",
+            "/slots/7/sequenceIds/0",
+            "/slots/7/sequenceIds/1",
+            "/slots/7/sequenceIds/2",
             "/slots/8/sequenceIds/0",
             "/slots/8/sequenceIds/1",
             "/slots/9/sequenceIds/0",
-            "/slots/9/sequenceIds/1",
-            "/slots/9/sequenceIds/2",
-            "/slots/9/sequenceIds/3"
+            "/slots/9/sequenceIds/1"
           ]
         }
       ]
@@ -8532,8 +8563,8 @@
         {
           "classId": 102,
           "resolvedFieldPointers": [
-            "/natural/15",
-            "/natural/16"
+            "/natural/16",
+            "/natural/17"
           ]
         },
         {
@@ -8609,7 +8640,7 @@
         {
           "classId": 102,
           "resolvedFieldPointers": [
-            "/natural/17"
+            "/natural/18"
           ]
         }
       ]
@@ -8810,16 +8841,17 @@
         {
           "classId": 21,
           "resolvedFieldPointers": [
+            "/slots/10/sequenceIds/0",
+            "/slots/10/sequenceIds/1",
+            "/slots/10/sequenceIds/2",
             "/slots/6/sequenceIds/0",
+            "/slots/6/sequenceIds/1",
             "/slots/7/sequenceIds/0",
             "/slots/7/sequenceIds/1",
             "/slots/8/sequenceIds/0",
             "/slots/8/sequenceIds/1",
             "/slots/8/sequenceIds/2",
-            "/slots/8/sequenceIds/3",
-            "/slots/8/sequenceIds/4",
-            "/slots/9/sequenceIds/0",
-            "/slots/9/sequenceIds/1"
+            "/slots/9/sequenceIds/0"
           ]
         },
         {
@@ -8843,16 +8875,17 @@
             "/slots/10/sequenceIds/0",
             "/slots/10/sequenceIds/1",
             "/slots/10/sequenceIds/2",
-            "/slots/10/sequenceIds/3",
-            "/slots/10/sequenceIds/4",
             "/slots/11/sequenceIds/0",
             "/slots/11/sequenceIds/1",
+            "/slots/11/sequenceIds/2",
+            "/slots/7/sequenceIds/0",
+            "/slots/7/sequenceIds/1",
+            "/slots/7/sequenceIds/2",
             "/slots/8/sequenceIds/0",
             "/slots/8/sequenceIds/1",
             "/slots/9/sequenceIds/0",
             "/slots/9/sequenceIds/1",
-            "/slots/9/sequenceIds/2",
-            "/slots/9/sequenceIds/3"
+            "/slots/9/sequenceIds/2"
           ]
         },
         {
@@ -9090,7 +9123,7 @@
         {
           "classId": 21,
           "resolvedFieldPointers": [
-            "/slots/10/id"
+            "/slots/11/id"
           ]
         },
         {
@@ -9390,6 +9423,705 @@
         {
           "classId": 99,
           "resolvedFieldPointers": [
+            "/talents/0",
+            "/talents/1",
+            "/talents/2"
+          ]
+        }
+      ]
+    },
+    {
+      "clauseId": "decision:319:songGroupsReview",
+      "decision": 319,
+      "approvalKind": "owner_approved",
+      "targets": [
+        {
+          "path": "Shared/elven-fighter-design.json",
+          "pointer": "/ownerReview/songGroupsReview",
+          "fields": [
+            "/groupRef",
+            "/vengeanceReflectMultiplier",
+            "/vengeanceDurationSeconds",
+            "/independentTapHold"
+          ]
+        }
+      ],
+      "projectionStatus": "projected",
+      "supersededBy": [],
+      "affectedClasses": [
+        {
+          "classId": 21,
+          "resolvedFieldPointers": [
+            "/slots/10/sequenceIds/0",
+            "/slots/10/sequenceIds/1",
+            "/slots/10/sequenceIds/2",
+            "/slots/6/sequenceIds/0",
+            "/slots/6/sequenceIds/1",
+            "/slots/7/sequenceIds/0",
+            "/slots/7/sequenceIds/1",
+            "/slots/8/sequenceIds/0",
+            "/slots/8/sequenceIds/1",
+            "/slots/8/sequenceIds/2",
+            "/slots/9/sequenceIds/0"
+          ]
+        },
+        {
+          "classId": 100,
+          "resolvedFieldPointers": [
+            "/slots/10/sequenceIds/0",
+            "/slots/10/sequenceIds/1",
+            "/slots/10/sequenceIds/2",
+            "/slots/11/sequenceIds/0",
+            "/slots/11/sequenceIds/1",
+            "/slots/11/sequenceIds/2",
+            "/slots/7/sequenceIds/0",
+            "/slots/7/sequenceIds/1",
+            "/slots/7/sequenceIds/2",
+            "/slots/8/sequenceIds/0",
+            "/slots/8/sequenceIds/1",
+            "/slots/9/sequenceIds/0",
+            "/slots/9/sequenceIds/1",
+            "/slots/9/sequenceIds/2"
+          ]
+        }
+      ]
+    },
+    {
+      "clauseId": "decision:320:symphonyEvolution",
+      "decision": 320,
+      "approvalKind": "owner_approved",
+      "targets": [
+        {
+          "path": "Shared/elven-fighter-design.json",
+          "pointer": "/ownerReview/symphonyEvolution",
+          "fields": [
+            "/classId",
+            "/fromSkillId",
+            "/toSkillId",
+            "/binding",
+            "/level",
+            "/components",
+            "/singleCast",
+            "/numericBalancePending"
+          ]
+        }
+      ],
+      "projectionStatus": "projected",
+      "supersededBy": [],
+      "affectedClasses": [
+        {
+          "classId": 21,
+          "resolvedFieldPointers": [
+            "/slots/3/id"
+          ]
+        },
+        {
+          "classId": 100,
+          "resolvedFieldPointers": [
+            "/slots/5/id"
+          ]
+        }
+      ]
+    },
+    {
+      "clauseId": "decision:321:holyBladeExclusion",
+      "decision": 321,
+      "approvalKind": "owner_approved",
+      "targets": [
+        {
+          "path": "Shared/elven-fighter-design.json",
+          "pointer": "/ownerReview/holyBladeExclusion",
+          "fields": [
+            "/excluded"
+          ]
+        }
+      ],
+      "projectionStatus": "policy_only",
+      "supersededBy": [],
+      "affectedClasses": [],
+      "projectionNote": "Explicit source-only exclusion; absence of the action is validated by scoped regression tests."
+    },
+    {
+      "clauseId": "decision:322:singer25",
+      "decision": 322,
+      "approvalKind": "owner_approved",
+      "targets": [
+        {
+          "path": "Shared/elven-fighter-design.json",
+          "pointer": "/ownerReview/singer25",
+          "fields": [
+            "/classId",
+            "/talents",
+            "/sourceContributionMultiplier",
+            "/customValuesPending"
+          ]
+        }
+      ],
+      "projectionStatus": "projected",
+      "supersededBy": [],
+      "affectedClasses": [
+        {
+          "classId": 21,
+          "resolvedFieldPointers": [
+            "/talents/0",
+            "/talents/1",
+            "/talents/2"
+          ]
+        }
+      ]
+    },
+    {
+      "clauseId": "decision:323:muse35",
+      "decision": 323,
+      "approvalKind": "owner_approved",
+      "targets": [
+        {
+          "path": "Shared/elven-fighter-design.json",
+          "pointer": "/ownerReview/muse35",
+          "fields": [
+            "/classId",
+            "/innerRhythmNaturalCostMultiplier",
+            "/innerRhythmSelectedCostMultiplier",
+            "/bladeDisciplineAttackSpeedMultiplier",
+            "/weapons",
+            "/silentVerseReuseMultiplier"
+          ]
+        }
+      ],
+      "projectionStatus": "projected",
+      "supersededBy": [],
+      "affectedClasses": [
+        {
+          "classId": 100,
+          "resolvedFieldPointers": [
+            "/talents/0",
+            "/talents/1",
+            "/talents/2"
+          ]
+        }
+      ]
+    },
+    {
+      "clauseId": "decision:324:scoutCharmExclusion",
+      "decision": 324,
+      "approvalKind": "owner_approved",
+      "targets": [
+        {
+          "path": "Shared/elven-fighter-design.json",
+          "pointer": "/ownerReview/scoutCharmExclusion",
+          "fields": [
+            "/excluded"
+          ]
+        }
+      ],
+      "projectionStatus": "policy_only",
+      "supersededBy": [],
+      "affectedClasses": [],
+      "projectionNote": "Explicit source-only exclusion; absence of the action is validated by scoped regression tests."
+    },
+    {
+      "clauseId": "decision:325:acrobaticMove",
+      "decision": 325,
+      "approvalKind": "owner_approved",
+      "targets": [
+        {
+          "path": "Shared/elven-fighter-design.json",
+          "pointer": "/ownerReview/acrobaticMove",
+          "fields": [
+            "/naturalAdditions",
+            "/classIds",
+            "/flatEvasionByRank",
+            "/requiresVoluntaryRunningDisplacement"
+          ]
+        }
+      ],
+      "projectionStatus": "projected",
+      "supersededBy": [],
+      "affectedClasses": [
+        {
+          "classId": 22,
+          "resolvedFieldPointers": [
+            "/natural/12"
+          ]
+        },
+        {
+          "classId": 23,
+          "resolvedFieldPointers": [
+            "/natural/10"
+          ]
+        },
+        {
+          "classId": 24,
+          "resolvedFieldPointers": [
+            "/natural/15"
+          ]
+        },
+        {
+          "classId": 35,
+          "resolvedFieldPointers": [
+            "/natural/9"
+          ]
+        },
+        {
+          "classId": 36,
+          "resolvedFieldPointers": [
+            "/natural/10"
+          ]
+        },
+        {
+          "classId": 37,
+          "resolvedFieldPointers": [
+            "/natural/12"
+          ]
+        },
+        {
+          "classId": 101,
+          "resolvedFieldPointers": [
+            "/natural/10"
+          ]
+        },
+        {
+          "classId": 102,
+          "resolvedFieldPointers": [
+            "/natural/12"
+          ]
+        },
+        {
+          "classId": 108,
+          "resolvedFieldPointers": [
+            "/natural/11"
+          ]
+        },
+        {
+          "classId": 109,
+          "resolvedFieldPointers": [
+            "/natural/13"
+          ]
+        }
+      ]
+    },
+    {
+      "clauseId": "decision:326:scout15",
+      "decision": 326,
+      "approvalKind": "owner_approved",
+      "targets": [
+        {
+          "path": "Shared/elven-fighter-design.json",
+          "pointer": "/ownerReview/scout15",
+          "fields": [
+            "/classId",
+            "/talents",
+            "/sharedOfferRef"
+          ]
+        }
+      ],
+      "projectionStatus": "projected",
+      "supersededBy": [],
+      "affectedClasses": [
+        {
+          "classId": 22,
+          "resolvedFieldPointers": [
+            "/talents/0",
+            "/talents/1",
+            "/talents/2"
+          ]
+        }
+      ]
+    },
+    {
+      "clauseId": "decision:327:mortalStrikeEvolution",
+      "decision": 327,
+      "approvalKind": "owner_approved",
+      "targets": [
+        {
+          "path": "Shared/elven-fighter-design.json",
+          "pointer": "/ownerReview/mortalStrikeEvolution",
+          "fields": [
+            "/secondClassIds",
+            "/thirdClassIds",
+            "/fromSkillId",
+            "/toSkillId",
+            "/binding",
+            "/weapons",
+            "/mortalStrikeMagnitudePending",
+            "/focusDeath"
+          ]
+        }
+      ],
+      "projectionStatus": "projected",
+      "supersededBy": [],
+      "affectedClasses": [
+        {
+          "classId": 23,
+          "resolvedFieldPointers": [
+            "/slots/9/id"
+          ]
+        },
+        {
+          "classId": 36,
+          "resolvedFieldPointers": [
+            "/slots/6/id"
+          ]
+        },
+        {
+          "classId": 101,
+          "resolvedFieldPointers": [
+            "/slots/10/id"
+          ]
+        },
+        {
+          "classId": 108,
+          "resolvedFieldPointers": [
+            "/slots/7/id"
+          ]
+        }
+      ]
+    },
+    {
+      "clauseId": "decision:328:bleed",
+      "decision": 328,
+      "approvalKind": "owner_approved",
+      "targets": [
+        {
+          "path": "Shared/elven-fighter-design.json",
+          "pointer": "/ownerReview/bleed",
+          "fields": [
+            "/classIds",
+            "/binding",
+            "/skillId",
+            "/weapons",
+            "/ticks",
+            "/tickSeconds",
+            "/reuseSeconds",
+            "/archerCarryover"
+          ]
+        }
+      ],
+      "projectionStatus": "projected",
+      "supersededBy": [],
+      "affectedClasses": [
+        {
+          "classId": 7,
+          "resolvedFieldPointers": [
+            "/slots/2/id"
+          ]
+        },
+        {
+          "classId": 8,
+          "resolvedFieldPointers": [
+            "/slots/5/id"
+          ]
+        },
+        {
+          "classId": 22,
+          "resolvedFieldPointers": [
+            "/slots/5/id"
+          ]
+        },
+        {
+          "classId": 23,
+          "resolvedFieldPointers": [
+            "/slots/8/id"
+          ]
+        },
+        {
+          "classId": 35,
+          "resolvedFieldPointers": [
+            "/slots/2/id"
+          ]
+        },
+        {
+          "classId": 36,
+          "resolvedFieldPointers": [
+            "/slots/5/id"
+          ]
+        },
+        {
+          "classId": 93,
+          "resolvedFieldPointers": [
+            "/slots/6/id"
+          ]
+        },
+        {
+          "classId": 101,
+          "resolvedFieldPointers": [
+            "/slots/9/id"
+          ]
+        },
+        {
+          "classId": 108,
+          "resolvedFieldPointers": [
+            "/slots/6/id"
+          ]
+        }
+      ]
+    },
+    {
+      "clauseId": "decision:329:plainsEntangle",
+      "decision": 329,
+      "approvalKind": "owner_approved",
+      "targets": [
+        {
+          "path": "Shared/elven-fighter-design.json",
+          "pointer": "/ownerReview/plainsEntangle",
+          "fields": [
+            "/classIds",
+            "/bindings"
+          ]
+        }
+      ],
+      "projectionStatus": "projected",
+      "supersededBy": [],
+      "affectedClasses": [
+        {
+          "classId": 23,
+          "resolvedFieldPointers": [
+            "/slots/10/id",
+            "/slots/11/id"
+          ]
+        },
+        {
+          "classId": 101,
+          "resolvedFieldPointers": [
+            "/slots/12/id",
+            "/slots/13/id"
+          ]
+        }
+      ]
+    },
+    {
+      "clauseId": "decision:330:daggerUtilityExclusion",
+      "decision": 330,
+      "approvalKind": "owner_approved",
+      "targets": [
+        {
+          "path": "Shared/elven-fighter-design.json",
+          "pointer": "/ownerReview/daggerUtilityExclusion",
+          "fields": [
+            "/excluded"
+          ]
+        }
+      ],
+      "projectionStatus": "policy_only",
+      "supersededBy": [],
+      "affectedClasses": [],
+      "projectionNote": "Explicit source-only exclusion; absence of the action is validated by scoped regression tests."
+    },
+    {
+      "clauseId": "decision:331:plains25",
+      "decision": 331,
+      "approvalKind": "owner_approved",
+      "targets": [
+        {
+          "path": "Shared/elven-fighter-design.json",
+          "pointer": "/ownerReview/plains25",
+          "fields": [
+            "/classId",
+            "/talents"
+          ]
+        }
+      ],
+      "projectionStatus": "projected",
+      "supersededBy": [],
+      "affectedClasses": [
+        {
+          "classId": 23,
+          "resolvedFieldPointers": [
+            "/talents/0",
+            "/talents/1",
+            "/talents/2"
+          ]
+        }
+      ]
+    },
+    {
+      "clauseId": "decision:332:daggerFocusPairs",
+      "decision": 332,
+      "approvalKind": "owner_approved",
+      "targets": [
+        {
+          "path": "Shared/elven-fighter-design.json",
+          "pointer": "/ownerReview/daggerFocusPairs",
+          "fields": [
+            "/bindings",
+            "/weapons",
+            "/mutuallyExclusiveSourceStackType",
+            "/durationSeconds",
+            "/reuseSeconds",
+            "/focusChance",
+            "/focusPower"
+          ]
+        }
+      ],
+      "projectionStatus": "projected",
+      "supersededBy": [],
+      "affectedClasses": [
+        {
+          "classId": 93,
+          "resolvedFieldPointers": [
+            "/slots/5/id",
+            "/slots/7/id"
+          ]
+        },
+        {
+          "classId": 101,
+          "resolvedFieldPointers": [
+            "/slots/10/id",
+            "/slots/11/id"
+          ]
+        },
+        {
+          "classId": 108,
+          "resolvedFieldPointers": [
+            "/slots/7/id",
+            "/slots/8/id"
+          ]
+        }
+      ]
+    },
+    {
+      "clauseId": "decision:333:focusSkillMastery",
+      "decision": 333,
+      "approvalKind": "owner_approved",
+      "targets": [
+        {
+          "path": "Shared/elven-fighter-design.json",
+          "pointer": "/ownerReview/focusSkillMastery",
+          "fields": [
+            "/classIds",
+            "/excluded",
+            "/restoreNatural",
+            "/selectedSkillMasteryContributionMultiplier"
+          ]
+        }
+      ],
+      "projectionStatus": "projected",
+      "supersededBy": [],
+      "affectedClasses": [
+        {
+          "classId": 92,
+          "resolvedFieldPointers": [
+            "/natural/13",
+            "/natural/14",
+            "/talents/0"
+          ]
+        },
+        {
+          "classId": 93,
+          "resolvedFieldPointers": [
+            "/natural/13",
+            "/natural/14",
+            "/talents/0"
+          ]
+        },
+        {
+          "classId": 101,
+          "resolvedFieldPointers": [
+            "/natural/11",
+            "/natural/13",
+            "/talents/0"
+          ]
+        },
+        {
+          "classId": 102,
+          "resolvedFieldPointers": [
+            "/natural/13",
+            "/natural/15",
+            "/talents/0"
+          ]
+        },
+        {
+          "classId": 108,
+          "resolvedFieldPointers": [
+            "/natural/12",
+            "/natural/13",
+            "/talents/0"
+          ]
+        },
+        {
+          "classId": 109,
+          "resolvedFieldPointers": [
+            "/natural/14",
+            "/natural/15",
+            "/talents/0"
+          ]
+        }
+      ]
+    },
+    {
+      "clauseId": "decision:334:windRider35",
+      "decision": 334,
+      "approvalKind": "owner_approved",
+      "targets": [
+        {
+          "path": "Shared/elven-fighter-design.json",
+          "pointer": "/ownerReview/windRider35",
+          "fields": [
+            "/classId",
+            "/dodge",
+            "/talents",
+            "/selectedNaturalContributionMultiplier"
+          ]
+        }
+      ],
+      "projectionStatus": "projected",
+      "supersededBy": [],
+      "affectedClasses": [
+        {
+          "classId": 101,
+          "resolvedFieldPointers": [
+            "/slots/8/id",
+            "/talents/0",
+            "/talents/1",
+            "/talents/2"
+          ]
+        }
+      ]
+    },
+    {
+      "clauseId": "decision:335:archerClosure",
+      "decision": 335,
+      "approvalKind": "owner_delegated",
+      "targets": [
+        {
+          "path": "Shared/elven-fighter-design.json",
+          "pointer": "/ownerReview/archerClosure",
+          "fields": [
+            "/classIds",
+            "/rapidFire",
+            "/evadeShot",
+            "/tier25",
+            "/tier35",
+            "/excluded",
+            "/numericBalancePending"
+          ]
+        }
+      ],
+      "projectionStatus": "projected",
+      "supersededBy": [],
+      "affectedClasses": [
+        {
+          "classId": 24,
+          "resolvedFieldPointers": [
+            "/slots/2/id",
+            "/slots/4/id",
+            "/slots/5/id",
+            "/slots/6/id",
+            "/talents/0",
+            "/talents/1",
+            "/talents/2"
+          ]
+        },
+        {
+          "classId": 102,
+          "resolvedFieldPointers": [
+            "/slots/3/id",
+            "/slots/4/id",
+            "/slots/5/id",
+            "/slots/6/id",
+            "/slots/7/id",
+            "/slots/8/id",
+            "/slots/9/id",
             "/talents/0",
             "/talents/1",
             "/talents/2"

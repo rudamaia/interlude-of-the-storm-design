@@ -152,9 +152,11 @@
             "additionalProperties": false,
             "required": ["key", "tapSkillId", "holdSkillId", "cooldownPolicy", "decision"],
             "properties": {
-              "key": { "type": "string", "pattern": "^(Q|W|E|D|R)$" },
+              "key": { "type": "string", "pattern": "^(Q|W|E|D|R|1|2|3|4)$" },
               "tapSkillId": { "type": ["integer", "null"], "minimum": 0 },
               "holdSkillId": { "type": ["integer", "null"], "minimum": 0 },
+              "tapSequenceIds": {"type":"array","items":{"type":"integer"}},
+              "holdSequenceIds": {"type":"array","items":{"type":"integer"}},
               "cooldownPolicy": { "const": "independent" },
               "decision": { "const": 254 }
             }

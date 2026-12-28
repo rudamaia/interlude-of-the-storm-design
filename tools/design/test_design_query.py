@@ -100,7 +100,7 @@ class DesignQueryTests(unittest.TestCase):
             for index, talent_id in enumerate(query['resolved']['talents']):
                 if isinstance(talent_id, str) and talent_id.startswith('talent:'):
                     refs = query['provenance']['resolvedFieldClauseRefs'][f'/talents/{index}']
-                    self.assertIn(318 if talent_id == 'talent:touch-of-life-mastery' else 296, {ref['decision'] for ref in refs}, (class_id, talent_id))
+                    self.assertIn(318 if talent_id == 'talent:touch-of-life-mastery' else 323 if talent_id in ('talent:elven-blade-discipline','talent:silent-verse') else 296, {ref['decision'] for ref in refs}, (class_id, talent_id))
 
     def test_approved_natural_passive_rules_map_only_their_source_ids(self):
         query = self.query('106')
@@ -187,8 +187,8 @@ class DesignQueryTests(unittest.TestCase):
         self.assertTrue(sequence['surchargeCountsActiveSupportSongsAndDances'])
         self.assertTrue(sequence['innerRhythmPerSegment'])
         expected = {
-            '21': {'1': [269], '2': [265, 304], '3': [267, 270, 264, 306, 308], '4': [268, 266]},
-            '100': {'1': [269, 364], '2': [265, 304, 349, 363], '3': [267, 270, 264, 306, 308], '4': [268, 266]},
+            '21': {'1': [268, 269], '2': [265, 304], 'Hold 2': [264,266,305], '3': [267], '4': [270,306,308]},
+            '100': {'1': [268,269,364], '2': [265,304], 'Hold 2': [264,266,305], '3': [267,349,363], '4': [270,306,308]},
         }
         for class_id, by_key in expected.items():
             query = self.query(class_id)
@@ -200,7 +200,7 @@ class DesignQueryTests(unittest.TestCase):
                 for source_index, source_id in enumerate(slot['sequenceIds']):
                     refs = query['provenance']['resolvedFieldClauseRefs'][
                         f'/slots/{index}/sequenceIds/{source_index}']
-                    self.assertIn(297, {ref['decision'] for ref in refs})
+                    self.assertIn(319, {ref['decision'] for ref in refs})
 
     def test_insufficient_mp_stops_shared_song_and_dance_sequences(self):
         policy = json.loads((ROOT / 'Shared/dancer-singer-design.json').read_text())['approvedDarkElf']['sequence']
@@ -341,7 +341,7 @@ class DesignQueryTests(unittest.TestCase):
             pointer, refs = mapped[0]
             slot = query['resolved']['slots'][int(pointer.split('/')[2])]
             self.assertEqual((slot['key'], slot['id']), ('3', 356))
-            self.assertEqual([ref['decision'] for ref in refs], [191, 275])
+            self.assertEqual([ref['decision'] for ref in refs], [191, 275] if class_id == '8' else [332, 191, 275])
 
     def test_deflect_arrow_authority_maps_to_human_knight_active_slot(self):
         for class_id in ('4', '5', '6', '90', '91'):
@@ -404,7 +404,7 @@ class DesignQueryTests(unittest.TestCase):
                 self.assertIn(254, {ref['decision'] for ref in
                                     query['provenance']['resolvedFieldClauseRefs'][
                                         f'/slotInteractions/{index}/cooldownPolicy']})
-        self.assertEqual(pair_count, 55)
+        self.assertEqual(pair_count, 67)
 
     def test_approved_accuracy_pair_and_tier_migrations_project_exact_offers(self):
         expected = {

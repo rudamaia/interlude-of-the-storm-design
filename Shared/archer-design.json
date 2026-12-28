@@ -434,6 +434,10 @@
         {
           "classId": 92,
           "tier": 35
+        },
+        {
+          "classId": 102,
+          "tier": 35
         }
       ],
       "naturalBowPAtkContributionMultiplier": 2,
@@ -948,7 +952,6 @@
     }
   },
   "pending": [
-    "Elf design approval",
     "Verify Lethal Shot proc eligibility, rates and damage ordering under global decisions 54–57",
     "Runtime integration",
     "Validate approved no-range Snipe adaptation in balance, generator and runtime",

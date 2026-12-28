@@ -1016,3 +1016,72 @@ Fortitude (335) is original level-76 rank 1 for the four third-job tanks. Conver
 ### Decision 318 — Eva's Templar level-35 talents (owner approved)
 
 Keep Knighthood and Cubic Mastery (20% shorter independent cubic attempt intervals). Replace the vacated Fortitude choice with Touch of Life Mastery: multiply the tank's own HP cost by 0.75 only when the talent is selected. Preserve healing amount, recipient buffs, targeting another ally, caster-survival eligibility and reuse. No free additional action or cooldown change; underlying Touch of Life match values remain pending. This completes the joint starter and Temple Knight/Eva review, not all Elf branches.
+
+
+### Decision 319 — Elven song groups (owner approved)
+
+Five learned-only sequences: 1 Fighter (Wind, Hunter, Champion); tap 2 Sustain (Life, Vitality); hold 2 Physical Defense (Earth, Water, Vengeance); 3 Mage (Warding, Renewal, Meditation); 4 Elemental (Invocation, Flame Guard, Storm Guard). Follow the same segmented cast and MP rules as dances, independent tap/hold cooldowns. Vengeance retains original 20% melee basic attack reflect for 120 seconds.
+
+### Decision 320 — Psycho Symphony evolution (owner approved)
+
+At level 30 Psycho Symphony replaces Sword Symphony on E with one cast combining the physical area damage of Sword Symphony and the movement, attack and cast speed debuffs of Psycho Symphony. Preserve source effect identities; composite power, MP, timing and rank mapping remain pending balance. Silence remains R.
+
+### Decision 321 — Exclude Holy Blade (owner approved)
+
+Holy Blade is situational undead utility and excluded from Singer/Muse; retain original source evidence.
+
+### Decision 322 — Swordsinger level 25 talents (owner approved)
+
+Offer Sword/Blunt Mastery (+100% of natural flat P.Atk), Martial Discipline (personal P.Def/M.Def), Arcane Ritual (personal max MP/MP regeneration). Custom stat magnitudes remain pending. Retire Symphonic Reach; do not repeat Sword/Blunt Mastery at 35.
+
+### Decision 323 — Sword Muse level 35 talents (owner approved)
+
+Inner Rhythm natural 10% song/dance MP reduction, selected total 20%; personal Blade Discipline +10% sword/blunt attack speed (separate from dual-sword BD variant); Silent Verse 25% less Song of Silence reuse alone, all other components unchanged.
+
+### Decision 324 — Exclude Charm from Scout line (owner approved)
+
+Exclude Charm as situational PvE utility throughout the Elf Scout branch, completing the Elf review.
+
+### Decision 325 — Restore Acrobatic Move (owner approved)
+
+Restore the source-eligible natural running evasion +4/+5/+6 while voluntary movement at a run occurs. Keep selected +100% specialization where already offered. No new talent or standing-still evasion.
+
+### Decision 326 — Elven Scout level 15 talents (owner approved)
+
+Retain the shared Rogue/Assassin offers: Accuracy +2, Vicious Stance 60% source flat basic critical damage, Quick Step +100% of source flat movement speed contribution.
+
+### Decision 327 — Mortal Strike and Focus Death (owner approved)
+
+Mortal Strike is active dagger-only auxiliary 4 in Plains Walker and Abyss Walker; replaced by Focus Death at third class, not a concurrent buff. Preserve source rank eligibility and original timing. Mortal Strike rank rates unresolved because the base source chance table is ambiguous; no guessed values. Focus Death keeps original blowRate 1.6, critical rate 0.7, front critical damage 0.7, rear 1.9, 120s duration/reuse.
+
+### Decision 328 — Bleed continuity across daggers (owner approved)
+
+Retain dagger-only Bleed on Hold Q in all three first-profession dagger/bow classes and their dagger descendants; Q remains Mortal/Deadly/Lethal Blow. No archer carryover. Source seven ticks every three seconds, original rank-dependent damage and CON resistance; no invented slow.
+
+### Decision 329 — Plains Walker Entangle (owner approved)
+
+W tap Backstab, hold W Entangle; retain original acquired Entangle slow and independent reuse.
+
+### Decision 330 — Exclude MMO-only Elf dagger utility (owner approved)
+
+Exclude Unlock, Lure, Fake Death, Silent Move, Rest of Chameleon and Summon Treasure Key where source eligible; no additional PvP concealment or effect.
+
+### Decision 331 — Plains Walker level 25 talents (owner approved)
+
+Retain Dagger Mastery (+100% natural flat P.Atk), Esprit (+100% running HP/MP recovery contribution), and shared Light Armor Mastery specialization.
+
+### Decision 332 — Third dagger focus pairs (owner approved)
+
+Wind Rider tap 4 Focus Death, hold 4 Focus Chance; Ghost Hunter tap 4 Focus Death, hold 4 Focus Power. Adventurer preserves its previously selected Focus Chance on 3 and receives Focus Power on 4. All focus buffs mutually exclusive using original focus stack group; exact positional source modifiers, dagger gate, independent reuse.
+
+### Decision 333 — Remove Focus Skill Mastery toggle (owner approved)
+
+Exclude Focus Skill Mastery toggle (334); preserve natural Skill Mastery (330) and its selected +100% specialization. Restore omitted natural Skill Mastery and previously approved natural-only Wisdom wherever source eligible; do not change prior Human choices.
+
+### Decision 334 — Wind Rider Dodge and level 35 talents (owner approved)
+
+Dodge on R: original five-second melee physical skill-evasion window, not universal invulnerability. Keep original 600-second reuse as source reference pending MOBA balance. Skill Mastery, Assassination (blow success only) and Acrobatic Move (running evasion) each grant +100% of natural contribution when selected.
+
+### Decision 335 — Silver Ranger and Moonlight Sentinel closure (owner delegated)
+
+Delegated final review: source-eligible original Rapid Fire remains an active bow stance on Hold D (120s/180s, +62–100 P.Atk by rank, +20% attack speed, -300 bow range); Rapid Shot natural +8/+12% remains effective, because neither source declares a common stackType and no nonstack exception was approved. No new nerf. Moonlight Sentinel R Evade Shot: bow hit power 2020, +6 Evasion for 30s, source 300s cooldown; retain source values pending MOBA balance. Keep Q Double Shot, W Stunning Shot, third Hold W Lethal Shot, E Entangle, third Hold E Hamstring, D Elemental Heal, shared resource passives; Burst Shot excluded under 299 and inventory quivers excluded. Level 25 Bow Mastery, Esprit, Light Armor Mastery; level 35 Skill Mastery, Archery (natural range preserved, no selected range amplification), Acrobatic Move. No new slot or tuning.

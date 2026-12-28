@@ -58,14 +58,16 @@
             "1",
             "2",
             "3",
-            "4"
+            "4",
+            "Hold 2"
           ],
           "propertyNames": {
             "enum": [
               "1",
               "2",
               "3",
-              "4"
+              "4",
+              "Hold 2"
             ]
           },
           "additionalProperties": {
@@ -91,6 +93,9 @@
             },
             "additionalProperties": false
           }
+        },
+        "decision": {
+          "const": 319
         }
       },
       "additionalProperties": false
