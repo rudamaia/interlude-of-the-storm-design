@@ -186,7 +186,7 @@ function compactKeys(c,weapon=''){
   const alternate=hasHold&&holdId!==mainId?icon(holdId).replace('class="game-icon"','class="game-icon hold-preview"'):'';
   const kind=hasHold?'Tap / Hold':hold.length?'Hold':tap.length>1&&tap.every(s=>s.weapons?.length)?'By weapon':tap.length>1?'By charges':'';
   const caption=kind||(choices[0][0].label??name(choices[0][0].id));
-  return '<div class="mini-key" data-hold="'+String(Boolean(hasHold))+'" title="'+e(label)+'"><kbd><span>'+e(hold.length&&!tap.length?'Hold '+g.key:g.key)+'</span>'+(hasHold?'<i aria-hidden="true"></i>':'')+'</kbd><div class="mini-icons">'+primary+alternate+'</div><small>'+e(caption)+'</small></div>';
+  return '<div class="mini-key" data-hold="'+String(hold.length>0)+'" title="'+e(label)+'"><kbd><span>'+e(g.key)+'</span>'+(hold.length?'<i aria-hidden="true"></i>':'')+'</kbd><div class="mini-icons">'+primary+alternate+'</div><small>'+e(caption)+'</small></div>';
  }
  const main=c.bar.slice(0,5).map(item).join(''),aux=c.bar.slice(5).map(item).join('');
  return (aux?'<div class="mini-bar mini-aux">'+aux+'</div>':'')+(main?'<div class="mini-bar">'+main+'</div>':'');
