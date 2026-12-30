@@ -104,7 +104,7 @@ function sourceMetrics(id,rank,kind,compact=false){
  };
  if(kind==='active'){
   const parts=[value('power')!==null?'Power '+value('power'):null,value('mp')!==null?'Mana '+value('mp'):null,
-   all.some(r=>r.mpInitial>0)?'Initial mana '+value('mpInitial'):null,all.some(r=>r.hp>0)?'Health cost '+value('hp'):null,
+   all.some(r=>r.mpInitial>0)?'Initial mana '+value('mpInitial'):null,all.some(r=>r.levelOneTotalMana!=null)?'Level 1 total mana '+value('levelOneTotalMana'):null,all.some(r=>r.hp>0)?'Health cost '+value('hp'):null,
    !compact&&value('reuseMs',1000)!==null?'Cooldown '+value('reuseMs',1000)+'s':null,
    !compact&&value('hitMs',1000)!==null?'Cast '+value('hitMs',1000)+'s':null,
    !compact&&value('durationSeconds')!==null?'Duration '+value('durationSeconds')+'s':null];
@@ -408,6 +408,7 @@ function skillPage(id){
  const ranks=D.sourceStats?.[id]??{},active=roles.actions.length>0;
  if(Object.keys(ranks).length){
   const values=Object.values(ranks);
+  if(values.some(row=>row.levelOneTotalMana!=null))html+='<p class="skill-interaction">At level 1: '+e(values.find(row=>row.levelOneTotalMana!=null).levelOneTotalMana)+' total mana. From level 2 onward, use the ranked mana costs below.</p>';
   const fields=active?[['power','Power',1,''],['mp','Mana cost',1,''],['mpInitial','Initial mana',1,''],['hp','Health cost',1,''],['reuseMs','Cooldown',1000,'s'],['hitMs','Cast',1000,'s'],['durationSeconds','Duration',1,'s']]:[];
   const retained=fields.filter(([key])=>values.some(row=>row[key]!=null&&row[key]>0));
   const common=retained.filter(([key])=>values.every(row=>row[key]===values[0][key]));
