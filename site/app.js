@@ -241,7 +241,7 @@ function timelineStage(c){
  for(const id of newPassives)start.passive.push(timelineCard('passive',name(id),'',id,c.level));
  const parent=c.parent==null?null:cls(c.parent);
  for(const id of c.cubics??[])if(!parent?.cubics?.includes(id))
-  start.passive.push(timelineCard('passive',name(id),'Automatic cubic',id,c.level));
+  {const unlock=c.cubicUnlockLevels?.[String(id)]??c.level; event(unlock).passive.push(timelineCard('passive',name(id),'Automatic cubic',id,unlock));}
  for(const row of rankEvents(c))event(row.lv).ranks.push({...row,html:timelineCard(row.kind,name(row.id),'',row.id,row.lv,row.rank)});
  if(c.talents.length){
   const tier=event(c.tier);
@@ -428,7 +428,7 @@ function skillPage(id){
  }));
  const links=(title,items)=>items.length?'<h2>'+title+'</h2><div class="skill-classes">'+items.join('')+'</div>':'';
  const classItems=arr=>arr.map(c=>'<a class="skill-class" href="#class/'+c.id+'"><strong>'+e(c.name)+'</strong></a>');
- html+=links('Available on',actions)+links('Passive on',classItems(roles.natural))+links('Talent choices',roles.talents.map(c=>'<a class="skill-class" href="#class/'+c.id+'"><strong>'+e(c.name)+'</strong><small>Level '+e(c.tier)+(talentMeta(c,id)?' · '+e(friendlyText(talentMeta(c,id))):'')+'</small></a>'))+links('Automatic cubics',classItems(roles.cubics));
+ html+=links('Available on',actions)+links('Passive on',classItems(roles.natural))+links('Talent choices',roles.talents.map(c=>'<a class="skill-class" href="#class/'+c.id+'"><strong>'+e(c.name)+'</strong><small>Level '+e(c.tier)+(talentMeta(c,id)?' · '+e(friendlyText(talentMeta(c,id))):'')+'</small></a>'))+links('Automatic cubics',roles.cubics.map(c=>'<a class="skill-class" href="#class/'+c.id+'"><strong>'+e(c.name)+'</strong><small>Unlocks Lv '+e(c.cubicUnlockLevels?.[String(id)]??c.level)+'</small></a>'));
  return html;
 }
 function skills(){
